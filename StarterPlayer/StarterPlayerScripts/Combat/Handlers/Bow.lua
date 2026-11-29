@@ -34,10 +34,17 @@ function Class.SyncPool(self)
       name: SyncPool
       line: 35
       upvalues:
-        Hud (copy, index: 1)
-        Util (copy, index: 2)
+        Util (copy, index: 1)
+        Hud (copy, index: 2)
     ]]
-    if const ammo = self.tuning.ammo then
+    local ammo = self.tuning.ammo
+
+    if ammo and Util.AmmoFree(self.ctx.char) then
+        Hud.SetAmmoCount(nil)
+        return
+    end
+
+    if ammo then
         Hud.SetAmmoCount(Util.AmmoShown(self.ctx.char, ammo))
     end
 end
@@ -45,7 +52,7 @@ end
 function Class.OutOfAmmo(self)
     --[[
       name: OutOfAmmo
-      line: 43
+      line: 45
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -70,7 +77,7 @@ end
 function Class.Equip(self)
     --[[
       name: Equip
-      line: 57
+      line: 59
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -92,7 +99,7 @@ function Class.Equip(self)
             ammo,
             function()
                 --[[
-                  line: 67
+                  line: 69
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -105,7 +112,7 @@ end
 function Class.Unequip(self)
     --[[
       name: Unequip
-      line: 73
+      line: 75
       upvalues:
         Util (copy, index: 1)
         Effects (copy, index: 2)
@@ -143,7 +150,7 @@ end
 function Class.Charge(self)
     --[[
       name: Charge
-      line: 97
+      line: 99
     ]]
     if not self.drawing then
         return 0
@@ -155,7 +162,7 @@ end
 function Class.StartDraw(self)
     --[[
       name: StartDraw
-      line: 104
+      line: 106
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -203,7 +210,7 @@ end
 function Class.CancelDraw(self)
     --[[
       name: CancelDraw
-      line: 137
+      line: 139
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -229,7 +236,7 @@ end
 function Class.Fire(self)
     --[[
       name: Fire
-      line: 153
+      line: 155
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -295,7 +302,7 @@ end
 function Class.Input(self, a49, a50)
     --[[
       name: Input
-      line: 204
+      line: 206
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -329,7 +336,7 @@ end
 function Class.Update(self, a54)
     --[[
       name: Update
-      line: 226
+      line: 228
       upvalues:
         Hud (copy, index: 1)
         Effects (copy, index: 2)
@@ -360,7 +367,7 @@ end
 function Class.Interrupt(self)
     --[[
       name: Interrupt
-      line: 247
+      line: 249
     ]]
     if self.drawing then
         self:CancelDraw()
@@ -370,7 +377,7 @@ end
 function Class.OnDenied(self, a59)
     --[[
       name: OnDenied
-      line: 254
+      line: 256
     ]]
     if a59 == "NoAmmo" then
         self.lastDry = 0

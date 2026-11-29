@@ -13,6 +13,7 @@ function Class.new(ctx)
       line: 20
       upvalues:
         Class (copy, index: 1)
+        Util (copy, index: 2)
     ]]
     local v9 = setmetatable({}, Class)
     v9.ctx = ctx
@@ -26,7 +27,7 @@ function Class.new(ctx)
     v9.m1Down = false
     v9.preview = false
     v9.charges = 0
-    v9.maxCharges = ctx.tuning.charges or 0
+    v9.maxCharges = Util.AmmoFree(ctx.char, ctx.tuning) and 0 or ctx.tuning.charges or 0
     v9.bufferedAt = nil
     v9.conns = {}
     v9.stopLoop = nil
@@ -36,7 +37,7 @@ end
 function Class.StopLoop(self)
     --[[
       name: StopLoop
-      line: 40
+      line: 41
     ]]
     if self.stopLoop then
         self.stopLoop(0.15)
@@ -47,7 +48,7 @@ end
 function Class.StartLoop(self, a12)
     --[[
       name: StartLoop
-      line: 47
+      line: 48
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -62,7 +63,7 @@ end
 function Class.Sync(self)
     --[[
       name: Sync
-      line: 55
+      line: 56
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -99,7 +100,7 @@ end
 function Class.Equip(self)
     --[[
       name: Equip
-      line: 77
+      line: 78
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -116,7 +117,7 @@ function Class.Equip(self)
         tool:GetAttributeChangedSignal("Charges"):Connect(
             function()
                 --[[
-                  line: 85
+                  line: 86
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -129,7 +130,7 @@ function Class.Equip(self)
         tool:GetAttributeChangedSignal("NextCharge"):Connect(
             function()
                 --[[
-                  line: 88
+                  line: 89
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -142,7 +143,7 @@ end
 function Class.Unequip(self)
     --[[
       name: Unequip
-      line: 93
+      line: 94
       upvalues:
         Util (copy, index: 1)
         Effects (copy, index: 2)
@@ -174,7 +175,7 @@ end
 function Class.Charge(self)
     --[[
       name: Charge
-      line: 112
+      line: 113
     ]]
     if not self.winding then
         return 0
@@ -186,7 +187,7 @@ end
 function Class.Launch(self, a27, a28)
     --[[
       name: Launch
-      line: 120
+      line: 121
       upvalues:
         Util (copy, index: 1)
         Combat (copy, index: 2)
@@ -218,7 +219,7 @@ end
 function Class.HasCharge(self)
     --[[
       name: HasCharge
-      line: 144
+      line: 145
     ]]
     return (self.maxCharges <= 0) or (1 <= self.charges)
 end
@@ -226,7 +227,7 @@ end
 function Class.NoneLeft(self)
     --[[
       name: NoneLeft
-      line: 149
+      line: 150
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -243,7 +244,7 @@ end
 function Class.Start(self)
     --[[
       name: Start
-      line: 158
+      line: 159
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -286,7 +287,7 @@ end
 function Class.Cancel(self)
     --[[
       name: Cancel
-      line: 186
+      line: 187
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -306,7 +307,7 @@ end
 function Class.Release(self, charge)
     --[[
       name: Release
-      line: 198
+      line: 199
       upvalues:
         Util (copy, index: 1)
         Combat (copy, index: 2)
@@ -373,7 +374,7 @@ end
 function Class.Quick(self)
     --[[
       name: Quick
-      line: 241
+      line: 242
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -383,6 +384,7 @@ function Class.Quick(self)
     if timestamp - self.lastThrow < v64 or 0 < Util.GuardRecovery(self.ctx.tool) then
         return "cooldown"
     end
+
     if not Util.CanAct() then
         return "frozen"
     end
@@ -403,7 +405,7 @@ end
 function Class.Throw(self)
     --[[
       name: Throw
-      line: 260
+      line: 261
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -441,7 +443,7 @@ end
 function Class.Input(self, a70, a71)
     --[[
       name: Input
-      line: 287
+      line: 288
       upvalues:
         Util (copy, index: 1)
         Effects (copy, index: 2)
@@ -497,7 +499,7 @@ end
 function Class.Update(self, a77)
     --[[
       name: Update
-      line: 327
+      line: 328
       upvalues:
         Hud (copy, index: 1)
         Effects (copy, index: 2)
@@ -554,7 +556,7 @@ end
 function Class.Interrupt(self)
     --[[
       name: Interrupt
-      line: 363
+      line: 364
     ]]
     if self.winding then
         self:Cancel()

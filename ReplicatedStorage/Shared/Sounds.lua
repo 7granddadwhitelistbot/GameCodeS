@@ -154,6 +154,10 @@ local v3 = {
     Gauntlet_Hit = {id = 132504023010884, vol = 0.85, pitch = 1.05, jitter = 0.07, src = "Out Alive Hit_Punch + BW sledgehammer impact", use = "combat: gauntlet punch into a body", roll = roll.hit, layers = {{"Club_Hit", 0.35}}},
     Gauntlet_Dash = {id = 119573908217733, vol = 0.75, pitch = 1.15, jitter = 0.04, src = "Out Alive Lunge (Creator Store)", use = "combat: gauntlets dash punch", roll = roll.melee, layers = {{"Gauntlet_Swing", 0.8}}},
     Gauntlet_Equip = {id = 7886392785, vol = 0.5, pitch = 1.25, src = "Out Alive Equip_Heavy (Creator Store)", use = "combat: gauntlets drawn (fists knocked together)", roll = roll.melee, layers = {{"Hit_Punch", 0.25}}},
+    Fist_Swing = {id = 74248579135630, vol = 0.5, pitch = 1.28, jitter = 0.09, src = "Out Alive Swing_Punch (Creator Store)", use = "combat: bare fist punch whoosh (gun game)", roll = roll.melee},
+    Fist_Hit = {id = 132504023010884, vol = 0.8, pitch = 1.14, jitter = 0.08, src = "Out Alive Hit_Punch (Creator Store)", use = "combat: bare fist into a body (gun game)", roll = roll.hit},
+    Fist_Dash = {id = 119573908217733, vol = 0.65, pitch = 1.22, jitter = 0.04, src = "Out Alive Lunge (Creator Store)", use = "combat: bare fists dash punch (gun game)", roll = roll.melee, layers = {{"Fist_Swing", 0.8}}},
+    Fist_Equip = {id = 132504023010884, vol = 0.3, pitch = 1.45, jitter = 0.05, src = "Out Alive Hit_Punch, light", use = "combat: bare fists raised (knuckles knocked together)", roll = roll.melee},
     Scythe_Swing = {id = 92204765901636, vol = 0.8, pitch = 0.82, jitter = 0.05, src = "AB Weapons/Warhammer/b_Warhammer_Swing_Iron_01.wav, slowed", use = "combat: scythe sweep", roll = roll.melee, layers = {{"Swing_Heavy", 0.45}}},
     Scythe_Hit = {id = 132627523631533, vol = 0.9, pitch = 0.82, jitter = 0.05, src = "AB Weapons/Sword/b_Sword_Hit_01.wav, lower", use = "combat: scythe blade into a body", roll = roll.hit, layers = {{"Hit_Melee_Heavy", 0.45}}},
     Scythe_Reap = {id = 121263146891457, vol = 0.9, pitch = 0.86, jitter = 0.03, src = "BW weapons/sledgehammer/sledgehammer_swing.ogg, slowed", use = "combat: the scythe's reaping dash", roll = roll.melee, layers = {{"Scythe_Swing", 0.6}}},
@@ -206,6 +210,7 @@ local v3 = {
     ["Match/Elimination"] = {id = 114802634846689, vol = 0.45, jitter = 0, src = "BW gameplay/match/kill.ogg", use = "audio: your own elimination banner"},
     ["Match/Final_Round"] = {id = 131304880023328, vol = 0.85, pitch = 0.74, jitter = 0, src = "BW gameplay/lucky_blocks/lucky_block_slam.ogg (the drop reveal's landing slam, pitched down to a deep hit)", use = "vfx: FINAL ROUND slams in (Screens/Decider)"},
     ["Match/Tribe_Clash"] = {id = 131304880023328, vol = 0.8, pitch = 0.82, jitter = 0, src = "BW lucky_block_slam.ogg (the drop reveal's landing slam), pitched down", use = "ui: the TRIBE CLASH intro's crests colliding (Screens/Banners, 2026-10-11)"},
+    ["Match/Final_Weapon"] = {id = 9114820307, vol = 0.55, pitch = 1.04, jitter = 0, fade = 0.8, src = "PSE Horn Blow 6 (old conch shell, first 2.6 s) + the FINAL ROUND slam", use = "ui: someone else reached the gun game's last weapon (Screens/GunHud, 2026-11-28)", region = {0, 2.6}, layers = {{"Match/Final_Round", 0.7}}},
     ["Match/Final_Heartbeat"] = {id = 119226227195420, vol = 1.2, pitch = 0.94, jitter = 0, throttle = 0.2, src = "BW kits/beast/werewolf_heartbeat.ogg (one lub-dub: its first 0.5 s)", use = "vfx: each FINAL ROUND countdown digit (Screens/Decider)", region = {0, 0.5}},
     ["Match/Victory"] = {id = 89143136685639, vol = 0.7, group = "Music", src = "AB Match/b_Game_Victory.wav", use = "audio: MatchEnd, won"},
     ["Match/Defeat"] = {id = 97253601264356, vol = 0.65, group = "Music", src = "AB Match/b_Game_Defeat.wav", use = "audio: MatchEnd, lost"},
@@ -289,7 +294,7 @@ local v4 = {UI = "UI", Music = "Music", Ambience = "Ambient"}
 function v1.Get(key)
     --[[
       name: Get
-      line: 615
+      line: 623
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -299,7 +304,7 @@ end
 function v1.All()
     --[[
       name: All
-      line: 619
+      line: 627
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -309,7 +314,7 @@ end
 function v1.groupOf(text: string)
     --[[
       name: groupOf
-      line: 624
+      line: 632
       upvalues:
         v3 (copy, index: 1)
         v4 (copy, index: 2)

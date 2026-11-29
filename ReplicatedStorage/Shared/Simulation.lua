@@ -586,6 +586,7 @@ local function tryStartSlide(s, humanoid, a166, assemblyLinearVelocity, isNotAir
     if s.SSlide ~= nil or s.SSlideCD ~= nil or not isNotAir then
         return false
     end
+
     if Vector3.new(assemblyLinearVelocity.X, 0, assemblyLinearVelocity.Z).Magnitude < 11
         or a166.Magnitude < 0.2
     then
@@ -2882,6 +2883,7 @@ local function ensureHull(humanoidRootPart)
     if tribesHull2 and tribesHull2:IsA("BasePart") then
         return tribesHull2
     end
+
     if simAuditOff then
         return nil
     end
@@ -3256,6 +3258,7 @@ local function fire(a629)
     if not v630 or v631 == nil or v626[a629] == v631 then
         return
     end
+
     if clientAuthority and v88[a629] then
         return
     end
@@ -3658,6 +3661,7 @@ function v9.StepSource()
     if fallback then
         return "fallback"
     end
+
     if v687 then
         return "engine"
     end
@@ -3790,9 +3794,11 @@ local function startRemoteCollisionGuard(localPlayer: Player?, a706)
                         if not humanoidRootPart2 then
                             continue
                         end
+
                         if not humanoidRootPart2:IsA("BasePart") then
                             continue
                         end
+
                         if 70 < (humanoidRootPart2.Position - position).Magnitude then
                             continue
                         end
@@ -4265,15 +4271,18 @@ function v9.Initialize()
         Inputs (copy, index: 10)
         v625 (copy, index: 11)
         fire (copy, index: 12)
-        startPredictionPolicy (copy, index: 13)
-        watchHold (copy, index: 14)
-        clientAuthority (copy, index: 15)
-        startArrivalGuard (copy, index: 16)
-        workspace2 (copy, index: 17)
-        jumpProp (copy, index: 18)
-        jumpHeight (copy, index: 19)
-        WriteGuard (copy, index: 20)
-        step (copy, index: 21)
+        v87 (copy, index: 13)
+        v627 (copy, index: 14)
+        v626 (copy, index: 15)
+        startPredictionPolicy (copy, index: 16)
+        watchHold (copy, index: 17)
+        clientAuthority (copy, index: 18)
+        startArrivalGuard (copy, index: 19)
+        workspace2 (copy, index: 20)
+        jumpProp (copy, index: 21)
+        jumpHeight (copy, index: 22)
+        WriteGuard (copy, index: 23)
+        step (copy, index: 24)
     ]]
     if hasRun2 then
         return
@@ -4283,7 +4292,8 @@ function v9.Initialize()
 
     if isServer then
         for _, player in players:GetPlayers() do
-            onPlayer(player)
+            local player2 = player
+            onPlayer(player2)
         end
 
         players.PlayerAdded:Connect(onPlayer)
@@ -4298,21 +4308,21 @@ function v9.Initialize()
                 ]]
                 if player.Character then
                     local character = player.Character
-                    local v788 = v45[character]
-                    if not v788 then
+                    local v789 = v45[character]
+                    if not v789 then
                         return
                     end
 
                     v45[character] = nil
 
-                    for _, conn in v788.conns do
+                    for _, conn in v789.conns do
                         conn:Disconnect()
                     end
 
                     table.clear(v46)
 
-                    for _, v792 in v45 do
-                        table.insert(v46, v792)
+                    for _, v793 in v45 do
+                        table.insert(v46, v793)
                     end
                 end
             end
@@ -4322,7 +4332,7 @@ function v9.Initialize()
             local simulationDebug = Instance.new("BindableFunction")
             simulationDebug.Name = "SimulationDebug"
 
-            simulationDebug.OnInvoke = function(a794, a795, a796)
+            simulationDebug.OnInvoke = function(a795, a796, a797)
                 --[[
                   line: 2461
                   upvalues:
@@ -4331,31 +4341,34 @@ function v9.Initialize()
                     v9 (copy, index: 3)
                     v46 (copy, index: 4)
                 ]]
-                local v797 = a795 and a795.Character and v45[a795.Character]
+                local v798 = a796 and a796.Character and v45[a796.Character]
 
-                if a794 == "state" and v797 then
-                    local v798 = {}
+                if a795 == "state" and v798 then
+                    local v799 = {}
 
-                    for _, v800 in v29 do
-                        v798[v800] = v797.root:GetAttribute(v800)
+                    for _, v801 in v29 do
+                        v799[v801] = v798.root:GetAttribute(v801)
                     end
 
-                    v798.walkSpeed = v797.humanoid.WalkSpeed
-                    v798.jumpHeight = v797.humanoid.JumpHeight
+                    v799.walkSpeed = v798.humanoid.WalkSpeed
+                    v799.jumpHeight = v798.humanoid.JumpHeight
 
-                    return v798
+                    return v799
                 end
 
-                if a794 == "knockback" and v797 then
-                    return v9.Knockback(v797.character, a796)
+                if a795 == "knockback" and v798 then
+                    return v9.Knockback(v798.character, a797)
                 end
-                if a794 == "teleport" and v797 then
-                    return v9.Teleport(v797.character, a796)
+
+                if a795 == "teleport" and v798 then
+                    return v9.Teleport(v798.character, a797)
                 end
-                if a794 == "count" then
+
+                if a795 == "count" then
                     return #v46
                 end
-                if a794 == "perf" then
+
+                if a795 == "perf" then
                     return v9.DebugStats()
                 end
 
@@ -4395,6 +4408,92 @@ function v9.Initialize()
             end
         )
 
+        local v807 = {}
+
+        for _, action in Inputs.ACTIONS do
+            if #action.keys == 0 then
+                if action.kind == Enum.InputActionType.Bool or action.kind == Enum.InputActionType.Direction1D then
+                    v807[action.name] = true
+                end
+            end
+        end
+
+        local v810 = {}
+
+        local function resync(a812: boolean)
+            --[[
+              name: resync
+              line: 2519
+              upvalues:
+                v807 (copy, index: 1)
+                v625 (copy, index: 2)
+                v87 (copy, index: 3)
+                v810 (copy, index: 4)
+                v627 (copy, index: 5)
+                v626 (copy, index: 6)
+                fire (copy, index: 7)
+            ]]
+            for v813 in v807 do
+                local v814 = v625[v813]
+                local v815 = v87[v813]
+                local parent = v814 and v814.Parent
+                local success = false
+                local state = nil
+
+                if parent and v815 ~= nil then
+                    success, state = pcall(
+                        function()
+                            --[[
+                              line: 2525
+                              upvalues:
+                                parent (copy, index: 1)
+                            ]]
+                            return parent:GetState()
+                        end
+                    )
+                end
+
+                if not success or state == v815 then
+                    v810[v813] = nil
+                elseif a812 or v810[v813] == v627[v813] then
+                    v810[v813] = nil
+                    v626[v813] = nil
+                    fire(v813)
+                else
+                    v810[v813] = v627[v813]
+                end
+            end
+        end
+
+        local v819 = 0
+
+        runService.Heartbeat:Connect(
+            function(deltaTime: number)
+                --[[
+                  line: 2541
+                  upvalues:
+                    v819 (ref,  index: 1)
+                    resync (copy, index: 2)
+                ]]
+                v819 += deltaTime
+
+                if 0.25 <= v819 then
+                    v819 = 0
+                    resync(false)
+                end
+            end
+        )
+
+        game:GetService("UserInputService").WindowFocused:Connect(
+            function()
+                --[[
+                  line: 2548
+                  upvalues:
+                    resync (copy, index: 1)
+                ]]
+                task.defer(resync, true)
+            end
+        )
         onPlayer(localPlayer)
         startPredictionPolicy(localPlayer)
         watchHold(localPlayer)
@@ -4402,7 +4501,7 @@ function v9.Initialize()
         if clientAuthority then
             startArrivalGuard(localPlayer)
             local gravity = workspace2.Gravity
-            local v807 = math.sqrt((2 * gravity) * jumpProp(jumpHeight, gravity)) + 3
+            local v822 = math.sqrt((2 * gravity) * jumpProp(jumpHeight, gravity)) + 3
 
             runService.PostSimulation:Connect(
                 function()
@@ -4411,26 +4510,26 @@ function v9.Initialize()
                       upvalues:
                         localPlayer (copy, index: 1)
                         v45 (copy, index: 2)
-                        v807 (copy, index: 3)
+                        v822 (copy, index: 3)
                     ]]
-                    local v808 = localPlayer.Character
-                    v808 = v808 and v45[v808]
+                    local v823 = localPlayer.Character
+                    v823 = v823 and v45[v823]
 
-                    if not v808 then
+                    if not v823 then
                         return
                     end
 
-                    local root = v808.root
+                    local root = v823.root
                     local y = root.AssemblyLinearVelocity.Y
 
-                    if y <= 55 and y <= v807 then
+                    if y <= 55 and y <= v822 then
                         return
                     end
 
                     local y2 = 55
 
                     if root:GetAttribute("SFloat") ~= nil and root:GetAttribute("SKb") == nil then
-                        y2 = math.min(y2, v807)
+                        y2 = math.min(y2, v822)
                     end
 
                     if y2 < y then

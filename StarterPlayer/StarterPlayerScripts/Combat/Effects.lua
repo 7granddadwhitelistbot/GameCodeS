@@ -1601,6 +1601,7 @@ local function paramsFor(a376)
 
     p.FilterDescendantsInstances = filterDescendantsInstances
     p.IgnoreWater = true
+    require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("ShotPass")).Apply(p)
     v373[v377] = {p = p, t = timestamp}
 
     return p
@@ -1609,7 +1610,7 @@ end
 task.spawn(
     function()
         --[[
-          line: 904
+          line: 908
           upvalues:
             v373 (copy, index: 1)
         ]]
@@ -1631,7 +1632,7 @@ local v396 = 0
 local function fallbackModel(kind)
     --[[
       name: fallbackModel
-      line: 918
+      line: 922
       upvalues:
         prep (copy, index: 1)
     ]]
@@ -1658,7 +1659,7 @@ local count = 0
 local function dropLine(key, a405: number)
     --[[
       name: dropLine
-      line: 934
+      line: 938
       upvalues:
         v401 (copy, index: 1)
         tweenService (copy, index: 2)
@@ -1675,7 +1676,7 @@ local function dropLine(key, a405: number)
         a405,
         function()
             --[[
-              line: 940
+              line: 944
               upvalues:
                 v401 (copy, index: 1)
                 key (copy, index: 2)
@@ -1708,7 +1709,7 @@ local renderSteppedConnection = nil
 local function viewLineHand()
     --[[
       name: viewLineHand
-      line: 959
+      line: 963
       upvalues:
         part (ref,  index: 1)
         renderSteppedConnection (ref,  index: 2)
@@ -1739,7 +1740,7 @@ local function viewLineHand()
         or runService.RenderStepped:Connect(
             function()
                 --[[
-                  line: 980
+                  line: 984
                   upvalues:
                     part (ref, index: 1)
                 ]]
@@ -1758,7 +1759,7 @@ end
 local function addLine(key, model, a420)
     --[[
       name: addLine
-      line: 991
+      line: 995
       upvalues:
         Util (copy, index: 1)
         localPlayer (copy, index: 2)
@@ -1829,7 +1830,7 @@ local function addLine(key, model, a420)
             3,
             function()
                 --[[
-                  line: 940
+                  line: 944
                   upvalues:
                     v401 (copy, index: 1)
                     key (copy, index: 2)
@@ -1864,7 +1865,7 @@ v15.ParamsOverride = nil
 function v15.Projectile(key, kind, origin: Vector3, a437, a438, a439, predict)
     --[[
       name: Projectile
-      line: 1044
+      line: 1048
       upvalues:
         localPlayer (copy, index: 1)
         v15 (copy, index: 2)
@@ -2011,7 +2012,7 @@ end
 function v15.Pellets(a462, a463, a464, a465, a466, a467, a468, a469, a470, a471, a472)
     --[[
       name: Pellets
-      line: 1112
+      line: 1116
       upvalues:
         Combat (copy, index: 1)
         v15 (copy, index: 2)
@@ -2029,7 +2030,7 @@ local v477 = {}
 local function hitSound(kind, a480: boolean, position)
     --[[
       name: hitSound
-      line: 1124
+      line: 1128
       upvalues:
         v342 (copy, index: 1)
         v477 (copy, index: 2)
@@ -2057,7 +2058,7 @@ end
 local function landCosmetic(a489, position, normal, a492, a493: boolean, a494, a495)
     --[[
       name: landCosmetic
-      line: 1139
+      line: 1143
       upvalues:
         v396 (ref,  index: 1)
         v401 (copy, index: 2)
@@ -2095,7 +2096,7 @@ local function landCosmetic(a489, position, normal, a492, a493: boolean, a494, a
                 v497,
                 function()
                     --[[
-                      line: 940
+                      line: 944
                       upvalues:
                         v401 (copy, index: 1)
                         key (copy, index: 2)
@@ -2201,7 +2202,7 @@ local cframeList = {}
 runService.Heartbeat:Connect(
     function(deltaTime: number)
         --[[
-          line: 1198
+          line: 1202
           upvalues:
             v517 (ref,  index: 1)
             partList (copy, index: 2)
@@ -2387,7 +2388,7 @@ runService.Heartbeat:Connect(
 function v15.ResolveProjectile(a560)
     --[[
       name: ResolveProjectile
-      line: 1326
+      line: 1330
       upvalues:
         v345 (copy, index: 1)
         release (copy, index: 2)
@@ -2514,7 +2515,7 @@ end
 function v15.Explosion(vector3: Vector3, a582, a583, a584)
     --[[
       name: Explosion
-      line: 1397
+      line: 1401
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -2668,7 +2669,7 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
                 v595,
                 function()
                     --[[
-                      line: 1471
+                      line: 1475
                       upvalues:
                         particleEmitter (copy, index: 1)
                     ]]
@@ -2719,7 +2720,7 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
             v595,
             function()
                 --[[
-                  line: 1491
+                  line: 1495
                   upvalues:
                     particleEmitter (copy, index: 1)
                 ]]
@@ -2743,7 +2744,7 @@ end
 function v15.SmokeCloud(vector3: Vector3, a638, a639)
     --[[
       name: SmokeCloud
-      line: 1507
+      line: 1511
       upvalues:
         Combat (copy, index: 1)
         fx2 (ref,  index: 2)
@@ -2778,7 +2779,7 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
     local function emitter(name: string, a649, a650, a651: number, rate: number)
         --[[
           name: emitter
-          line: 1511
+          line: 1515
           upvalues:
             color3 (copy, index: 1)
             puffFx (copy, index: 2)
@@ -2816,7 +2817,7 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
         math.max(0.5, a639 - 2.6),
         function()
             --[[
-              line: 1545
+              line: 1549
               upvalues:
                 particleEmitter (copy, index: 1)
                 particleEmitter2 (copy, index: 2)
@@ -2830,7 +2831,7 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
         a639 + 1.5,
         function()
             --[[
-              line: 1549
+              line: 1553
               upvalues:
                 puffFx (copy, index: 1)
             ]]
@@ -2842,7 +2843,7 @@ end
 function v15.TrapSnap(vector3: Vector3)
     --[[
       name: TrapSnap
-      line: 1555
+      line: 1559
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -2855,7 +2856,7 @@ end
 function v15.ChargeGlow(a657, a658, a659)
     --[[
       name: ChargeGlow
-      line: 1565
+      line: 1569
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
@@ -2921,7 +2922,7 @@ end
 function v15.ChargePing(a670, a671)
     --[[
       name: ChargePing
-      line: 1618
+      line: 1622
       upvalues:
         Util (copy, index: 1)
         fx2 (ref,  index: 2)
@@ -2967,7 +2968,7 @@ end
 local function torso(a681)
     --[[
       name: torso
-      line: 1633
+      line: 1637
     ]]
     local v682 = a681:FindFirstChild("UpperTorso")
         or a681:FindFirstChild("Torso")
@@ -2983,7 +2984,7 @@ end
 function v15.Heal(a683, a684: number)
     --[[
       name: Heal
-      line: 1639
+      line: 1643
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
@@ -3028,7 +3029,7 @@ function v15.Heal(a683, a684: number)
         a684,
         function()
             --[[
-              line: 1667
+              line: 1671
               upvalues:
                 particleEmitter (copy, index: 1)
             ]]
@@ -3043,7 +3044,7 @@ local v691 = {}
 function v15.Status(key, key2, a694: number)
     --[[
       name: Status
-      line: 1675
+      line: 1679
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
@@ -3085,7 +3086,7 @@ function v15.Status(key, key2, a694: number)
         key.Destroying:Once(
             function()
                 --[[
-                  line: 1695
+                  line: 1699
                   upvalues:
                     v691 (copy, index: 1)
                     key (copy, index: 2)
@@ -3133,7 +3134,7 @@ function v15.Status(key, key2, a694: number)
         a694,
         function()
             --[[
-              line: 1718
+              line: 1722
               upvalues:
                 v708 (copy, index: 1)
                 token (copy, index: 2)
@@ -3165,7 +3166,7 @@ local v712 = {}
 function v15.Snare(parent: Instance?, a714: number)
     --[[
       name: Snare
-      line: 1736
+      line: 1740
       upvalues:
         v712 (copy, index: 1)
         Util (copy, index: 2)
@@ -3192,7 +3193,7 @@ function v15.Snare(parent: Instance?, a714: number)
     local function piece(name: string, size: Vector3, cframe: CFrame, color: Color3, a727: boolean)
         --[[
           name: piece
-          line: 1752
+          line: 1756
           upvalues:
             instance (copy, index: 1)
             combatSnareFx (copy, index: 2)
@@ -3268,7 +3269,7 @@ function v15.Snare(parent: Instance?, a714: number)
         a714,
         function()
             --[[
-              line: 1786
+              line: 1790
               upvalues:
                 v712 (copy, index: 1)
                 parent (copy, index: 2)
@@ -3285,7 +3286,7 @@ function v15.Snare(parent: Instance?, a714: number)
     parent.Destroying:Once(
         function()
             --[[
-              line: 1792
+              line: 1796
               upvalues:
                 v712 (copy, index: 1)
                 parent (copy, index: 2)
@@ -3300,7 +3301,7 @@ local v745 = {}
 function v15.Reveal(adornee: Instance?, a747: number)
     --[[
       name: Reveal
-      line: 1801
+      line: 1805
       upvalues:
         v745 (copy, index: 1)
         Quality (copy, index: 2)
@@ -3361,7 +3362,7 @@ function v15.Reveal(adornee: Instance?, a747: number)
         a747,
         function()
             --[[
-              line: 1842
+              line: 1846
               upvalues:
                 combatReveal (copy, index: 1)
                 v745 (copy, index: 2)
@@ -3379,7 +3380,7 @@ function v15.Reveal(adornee: Instance?, a747: number)
     adornee.Destroying:Once(
         function()
             --[[
-              line: 1848
+              line: 1852
               upvalues:
                 combatReveal (copy, index: 1)
             ]]
@@ -3391,7 +3392,7 @@ end
 function v15.HornBlast(a757)
     --[[
       name: HornBlast
-      line: 1854
+      line: 1858
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -3450,7 +3451,7 @@ local heartbeatConnection = nil
 local function endRing(key, a776, vector3: Vector3)
     --[[
       name: endRing
-      line: 1890
+      line: 1894
       upvalues:
         v772 (copy, index: 1)
         Util (copy, index: 2)
@@ -3494,7 +3495,7 @@ end
 local function stepRings(deltaTime: number)
     --[[
       name: stepRings
-      line: 1913
+      line: 1917
       upvalues:
         v772 (copy, index: 1)
         Util (copy, index: 2)
@@ -3753,7 +3754,7 @@ end
 function v15.Chakram(key, pos: Vector3, a836, speed, range, catch, shooter)
     --[[
       name: Chakram
-      line: 1998
+      line: 2002
       upvalues:
         localPlayer (copy, index: 1)
         v15 (copy, index: 2)
@@ -3828,7 +3829,7 @@ end
 function v15.ChakramTurn(key, pos)
     --[[
       name: ChakramTurn
-      line: 2034
+      line: 2038
       upvalues:
         v772 (copy, index: 1)
     ]]
@@ -3844,7 +3845,7 @@ end
 function v15.ChakramEnd(key, a858, vector3: Vector3)
     --[[
       name: ChakramEnd
-      line: 2045
+      line: 2049
       upvalues:
         endRing (copy, index: 1)
     ]]
@@ -3854,7 +3855,7 @@ end
 function v15.FirePatch(a860, a861, a862: number)
     --[[
       name: FirePatch
-      line: 2051
+      line: 2055
       upvalues:
         v15 (copy, index: 1)
         Quality (copy, index: 2)
@@ -3914,7 +3915,7 @@ function v15.FirePatch(a860, a861, a862: number)
             a862,
             function()
                 --[[
-                  line: 2075
+                  line: 2079
                   upvalues:
                     particleEmitter (copy, index: 1)
                 ]]
@@ -3930,7 +3931,7 @@ end
 function v15.Wall(a876, a877, a878, a879)
     --[[
       name: Wall
-      line: 2084
+      line: 2088
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -3975,7 +3976,7 @@ end
 function v15.HealPool(a886, a887, a888: number)
     --[[
       name: HealPool
-      line: 2113
+      line: 2117
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -4005,7 +4006,7 @@ function v15.HealPool(a886, a887, a888: number)
     local function disc(name: string, a901, color: Color3, a903: number, x: number)
         --[[
           name: disc
-          line: 2122
+          line: 2126
           upvalues:
             cframe (copy, index: 1)
             fx2 (ref,  index: 2)
@@ -4090,7 +4091,7 @@ function v15.HealPool(a886, a887, a888: number)
         a888,
         function()
             --[[
-              line: 2149
+              line: 2153
               upvalues:
                 particleEmitter (copy, index: 1)
             ]]
@@ -4108,7 +4109,7 @@ local color3 = Color3.fromRGB(122, 104, 84)
 local function caltropModel()
     --[[
       name: caltropModel
-      line: 2167
+      line: 2171
       upvalues:
         template (copy, index: 1)
         prep (copy, index: 2)
@@ -4178,7 +4179,7 @@ end
 local function stepCaltrops()
     --[[
       name: stepCaltrops
-      line: 2186
+      line: 2190
       upvalues:
         v920 (copy, index: 1)
         runServiceHeartbeatConnection (ref,  index: 2)
@@ -4213,7 +4214,7 @@ end
 local function caltropsGone(a950, a951: number)
     --[[
       name: caltropsGone
-      line: 2210
+      line: 2214
       upvalues:
         v919 (copy, index: 1)
         tweenService (copy, index: 2)
@@ -4246,7 +4247,7 @@ end
 function v15.Caltrops(a958)
     --[[
       name: Caltrops
-      line: 2235
+      line: 2239
       upvalues:
         v15 (copy, index: 1)
         v919 (copy, index: 2)
@@ -4311,7 +4312,7 @@ function v15.Caltrops(a958)
     local function disc(name: string, a982, color: Color3, transparency: number, x: number)
         --[[
           name: disc
-          line: 2260
+          line: 2264
           upvalues:
             cframe (copy, index: 1)
             fx2 (ref,  index: 2)
@@ -4408,7 +4409,7 @@ function v15.Caltrops(a958)
             0.22,
             function()
                 --[[
-                  line: 2313
+                  line: 2317
                   upvalues:
                     v919 (copy, index: 1)
                     number (copy, index: 2)
@@ -4428,7 +4429,7 @@ function v15.Caltrops(a958)
         number3,
         function()
             --[[
-              line: 2319
+              line: 2323
               upvalues:
                 v919 (copy, index: 1)
                 number (copy, index: 2)
@@ -4447,7 +4448,7 @@ end
 function v15.CaltropsEnd(a1013)
     --[[
       name: CaltropsEnd
-      line: 2327
+      line: 2331
       upvalues:
         caltropsGone (copy, index: 1)
     ]]
@@ -4457,7 +4458,7 @@ end
 function v15.CaltropStep(a1014)
     --[[
       name: CaltropStep
-      line: 2332
+      line: 2336
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
@@ -4482,7 +4483,7 @@ end
 function v15.Death(vector3: Vector3, a1022, a1023, a1024)
     --[[
       name: Death
-      line: 2345
+      line: 2349
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -4499,7 +4500,7 @@ end
 local function fling(vector3: Vector3, a1027, a1028: number, a1029: number, a1030: number, a1031: boolean)
     --[[
       name: fling
-      line: 2359
+      line: 2363
       upvalues:
         fx2 (ref,  index: 1)
         runService (copy, index: 2)
@@ -4532,7 +4533,7 @@ local function fling(vector3: Vector3, a1027, a1028: number, a1029: number, a103
     renderSteppedConnection = runService.RenderStepped:Connect(
         function()
             --[[
-              line: 2370
+              line: 2374
               upvalues:
                 timestamp (copy, index: 1)
                 a1030 (copy, index: 2)
@@ -4578,7 +4579,7 @@ local v1048 = {Bow = "feathers", Crossbow = "feathers", Javelin = "feathers", Kn
 function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
     --[[
       name: KillFlourish
-      line: 2397
+      line: 2401
       upvalues:
         v15 (copy, index: 1)
         v1048 (copy, index: 2)
@@ -4673,7 +4674,7 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
         renderSteppedConnection = runService.RenderStepped:Connect(
             function()
                 --[[
-                  line: 2427
+                  line: 2431
                   upvalues:
                     timestamp (copy, index: 1)
                     renderSteppedConnection (ref,  index: 2)
@@ -4780,7 +4781,7 @@ local attachment2 = nil
 local function beamProjectile(vector3: Vector3, a1106, a1107, a1108: number)
     --[[
       name: beamProjectile
-      line: 2473
+      line: 2477
     ]]
     local v1109 = ((vector3 * 0.5) * a1108) * a1108 + (a1106 * a1108) + a1107
     local v1110 = v1109 - ((vector3 * a1108) * a1108 + (a1106 * a1108)) / 3
@@ -4802,7 +4803,7 @@ end
 function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
     --[[
       name: Trajectory
-      line: 2491
+      line: 2495
       upvalues:
         beam (ref,  index: 1)
         part2 (ref,  index: 2)

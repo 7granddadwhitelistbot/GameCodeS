@@ -30,7 +30,7 @@ local v10 = table.freeze({})
 function v3.AltAmmo(key)
     --[[
       name: AltAmmo
-      line: 131
+      line: 136
       upvalues:
         v6 (copy, index: 1)
         v10 (copy, index: 2)
@@ -51,7 +51,7 @@ table.freeze(v12)
 function v3.UnlockAmmo()
     --[[
       name: UnlockAmmo
-      line: 144
+      line: 149
       upvalues:
         v12 (copy, index: 1)
     ]]
@@ -122,7 +122,7 @@ local v15 = {
         slot = "primary",
         kind = "Musket",
         role = "Heavy",
-        description = "One fast, heavy shot that crosses the map. Aim to steady it. Slow reload. Uses shot.",
+        description = "One fast, heavy shot that crosses the map. Aim to steady it. Slow reload. Uses bullets.",
         unlock = false,
         stats = {damage = 9.2, rate = 1.5, range = 9.5},
         details = {{"Damage", "82 (131 head)"}, {"Reload", "2.4 s"}, {"Ammo", "shot"}},
@@ -137,7 +137,7 @@ local v15 = {
         slot = "primary",
         kind = "Blunderbuss",
         role = "Brawler",
-        description = "A wide cone of pellets: lethal point-blank, weak at range. Uses shot.",
+        description = "A wide cone of pellets: lethal point-blank, weak at range. Uses bullets.",
         unlock = false,
         stats = {damage = 8.5, rate = 3, range = 2.5},
         details = {{"Damage", "8 × 12"}, {"Reload", "1.5 s"}, {"Ammo", "shot"}},
@@ -167,7 +167,7 @@ local v15 = {
         slot = "secondary",
         kind = "Pistol",
         role = "Duelist",
-        description = "A single-shot pistol. Hits hard and fast; reloads after every shot. Uses shot.",
+        description = "A single-shot pistol. Hits hard and fast; reloads after every shot. Uses bullets.",
         unlock = false,
         stats = {damage = 5.5, rate = 4.5, range = 6.5},
         details = {{"Damage", "38 (68 head)"}, {"Reload", "1.4 s"}, {"Ammo", "shot"}},
@@ -337,6 +337,22 @@ local v15 = {
         stats = {damage = 5.5, rate = 10, range = 2},
         details = {{"Damage", "20 / 20 / 20 / 32"}, {"4th punch", "staggers 0.3 s"}, {"Dash punch", "26, every 2.5 s"}},
         tuning = {damage = 20, cooldown = 0.22, comboWindow = 0.6, range = 7.5, arc = 55, maxTargets = 1, knockback = 6, speedMult = 1.08, combo = {1, 1, 1, 1.6}, finisher = {knockback = 24, stagger = {duration = 0.3, speedMult = 0.5}}, lunge = {damage = 26, charge = 0, cooldown = 2.5, speed = 60, distance = 9, range = 7, knockback = 20, speedMult = 1}}
+    },
+    {
+        id = "bare_fists",
+        name = "Fists",
+        category = "melee",
+        points = 1,
+        hotbar = true,
+        slot = "melee",
+        kind = "Gauntlets",
+        role = "Brawler",
+        description = "Bare fists: a four-punch combo whose last punch staggers. Aim to dash forward with a punch.",
+        unlock = false,
+        gungameOnly = true,
+        stats = {damage = 3.5, rate = 9, range = 1.8},
+        details = {{"Damage", "14 / 14 / 14 / 21"}, {"4th punch", "staggers 0.25 s"}, {"Dash punch", "17, every 3.25 s"}},
+        tuning = {damage = 14, cooldown = 0.24, comboWindow = 0.65, range = 6.75, arc = 55, maxTargets = 1, knockback = 5, speedMult = 1.08, combo = {1, 1, 1, 1.5}, finisher = {knockback = 18, stagger = {duration = 0.25, speedMult = 0.55}}, lunge = {damage = 17, charge = 0, cooldown = 3.25, speed = 56, distance = 8, range = 6.5, knockback = 16, speedMult = 1}}
     },
     {
         id = "scythe",
@@ -569,10 +585,13 @@ local v15 = {
     }
 }
 local v16 = {}
+local v17 = {}
 
 for index = #v15, 1, -1 do
     if v15[index].hidden then
         table.remove(v15, index)
+    elseif v15[index].gungameOnly then
+        table.insert(v17, 1, (table.remove(v15, index)))
     elseif v15[index].staging then
         v16[v15[index].id] = true
 
@@ -582,78 +601,89 @@ for index = #v15, 1, -1 do
     end
 end
 
-local v18 = {}
 local v19 = {}
 local v20 = {}
+local v21 = {}
 
-for v21, category in v3.CATEGORIES do
-    v19[category] = {}
-    v20[category] = v21
+for v22, category in v3.CATEGORIES do
+    v20[category] = {}
+    v21[category] = v22
 end
 
-local v23 = {primary = {}, secondary = {}, melee = {}, utility = {}}
-local v24 = {}
+local v24 = {primary = {}, secondary = {}, melee = {}, utility = {}}
+local v25 = {}
 
-for v25, v26 in v15 do
-    v24[v26] = v25
+for v26, v27 in v15 do
+    v25[v27] = v26
 end
 
 table.sort(
     v15,
     function(left, right)
         --[[
-          line: 1338
+          line: 1385
           upvalues:
-            v20 (copy, index: 1)
-            v24 (copy, index: 2)
+            v21 (copy, index: 1)
+            v25 (copy, index: 2)
         ]]
-        local v29 = v20[left.category] or 99
-        local v30 = v20[right.category] or 99
+        local v30 = v21[left.category] or 99
+        local v31 = v21[right.category] or 99
 
-        if v29 ~= v30 then
-            return v29 < v30
+        if v30 ~= v31 then
+            return v30 < v31
         end
 
-        return v24[left] < v24[right]
+        return v25[left] < v25[right]
     end
 )
 
-for _, v32 in v15 do
-    assert(v19[v32.category], "unknown category " .. tostring(v32.category) .. " for " .. v32.id)
-    local v33 = type(v32.points) == "number" and 0 <= v32.points
-    assert(v33, "points for " .. v32.id)
-    v32.slotIndex = v3.SLOT_INDEX[v32.slot]
-    v18[v32.id] = v32
-    table.insert(v19[v32.category], v32)
+for _, v33 in v15 do
+    assert(v20[v33.category], "unknown category " .. tostring(v33.category) .. " for " .. v33.id)
+    local v34 = type(v33.points) == "number" and 0 <= v33.points
+    assert(v34, "points for " .. v33.id)
+    v33.slotIndex = v3.SLOT_INDEX[v33.slot]
+    v19[v33.id] = v33
+    table.insert(v20[v33.category], v33)
 
-    if v23[v32.slot] then
-        table.insert(v23[v32.slot], v32)
+    if v24[v33.slot] then
+        table.insert(v24[v33.slot], v33)
     end
 
-    table.freeze(v32.stats)
-    table.freeze(v32.tuning)
-    table.freeze(v32)
+    table.freeze(v33.stats)
+    table.freeze(v33.tuning)
+    table.freeze(v33)
+end
+
+for _, v36 in v17 do
+    assert(v20[v36.category], "unknown category " .. tostring(v36.category) .. " for " .. v36.id)
+    assert(v36.hotbar, "a gun-game-only item is a hotbar item: " .. v36.id)
+    v36.slotIndex = v3.SLOT_INDEX[v36.slot]
+    v19[v36.id] = v36
+    table.freeze(v36.stats)
+    table.freeze(v36.tuning)
+    table.freeze(v36)
 end
 
 table.freeze(v15)
+table.freeze(v17)
 
-for _, v35 in v19 do
-    table.freeze(v35)
+for _, v38 in v20 do
+    table.freeze(v38)
 end
 
-for _, v37 in v23 do
-    table.freeze(v37)
+for _, v40 in v24 do
+    table.freeze(v40)
 end
 
 function v3.Get(key)
     --[[
       name: Get
-      line: 1368
+      line: 1425
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
     if type(key) == "string" then
-        return v18[key]
+        return v19[key]
     end
 
     return nil
@@ -662,17 +692,38 @@ end
 function v3.All()
     --[[
       name: All
-      line: 1375
+      line: 1432
       upvalues:
         v15 (copy, index: 1)
     ]]
     return v15
 end
 
+function v3.IsGunGameOnly(key)
+    --[[
+      name: IsGunGameOnly
+      line: 1437
+      upvalues:
+        v19 (copy, index: 1)
+    ]]
+    local v43 = type(key) == "string" and v19[key] or nil
+    return v43 ~= nil and v43.gungameOnly == true
+end
+
+function v3.GunGameOnly()
+    --[[
+      name: GunGameOnly
+      line: 1444
+      upvalues:
+        v17 (copy, index: 1)
+    ]]
+    return v17
+end
+
 function v3.IsStagingOnly(key)
     --[[
       name: IsStagingOnly
-      line: 1381
+      line: 1450
       upvalues:
         v16 (copy, index: 1)
     ]]
@@ -682,101 +733,102 @@ end
 function v3.ByCategory(key)
     --[[
       name: ByCategory
-      line: 1385
+      line: 1454
       upvalues:
-        v19 (copy, index: 1)
+        v20 (copy, index: 1)
     ]]
-    return v19[key] or {}
+    return v20[key] or {}
 end
 
 function v3.IsValid(key)
     --[[
       name: IsValid
-      line: 1389
+      line: 1458
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
-    return type(key) == "string" and v18[key] ~= nil
+    return type(key) == "string" and v19[key] ~= nil
 end
 
 function v3.IsHotbar(key)
     --[[
       name: IsHotbar
-      line: 1394
+      line: 1463
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
-    local v43 = type(key) == "string" and v18[key] or nil
-    return v43 ~= nil and v43.hotbar
+    local v48 = type(key) == "string" and v19[key] or nil
+    return v48 ~= nil and v48.hotbar
 end
 
 function v3.IsArmor(key)
     --[[
       name: IsArmor
-      line: 1399
+      line: 1468
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
-    local v45 = type(key) == "string" and v18[key] or nil
-    return v45 ~= nil and v45.category == "armor"
+    local v50 = type(key) == "string" and v19[key] or nil
+    return v50 ~= nil and v50.category == "armor"
 end
 
-function v3.Cost(a46)
+function v3.Cost(a51)
     --[[
       name: Cost
-      line: 1405
+      line: 1474
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
         v3 (copy, index: 2)
     ]]
-    if type(a46) ~= "table" then
+    if type(a51) ~= "table" then
         return 0
     end
 
-    local v47 = 0
+    local v52 = 0
 
-    if type(a46.items) == "table" then
-        for _, item in a46.items do
-            if const v50 = type(item) == "string" and v18[item] or nil then
-                v47 += v50.points
+    if type(a51.items) == "table" then
+        for _, item in a51.items do
+            if const v55 = type(item) == "string" and v19[item] or nil then
+                v52 += v55.points
             end
         end
     end
 
-    local v51 = type(a46.armor) == "string" and v18[a46.armor] or nil
+    local v56 = type(a51.armor) == "string" and v19[a51.armor] or nil
 
-    if v51 and v51.category == "armor" then
-        v47 += v51.points
+    if v56 and v56.category == "armor" then
+        v52 += v56.points
     end
 
-    if type(a46.ammo) == "table" then
-        for v52, v53 in a46.ammo do
-            if const v54 = type(v52) == "string" and v3.AMMO[v52] or nil then
-                if type(v53) ~= "number" then
-                    continue
-                end
-                if not (0 < v53) then
+    if type(a51.ammo) == "table" then
+        for v57, v58 in a51.ammo do
+            if const v59 = type(v57) == "string" and v3.AMMO[v57] or nil then
+                if type(v58) ~= "number" then
                     continue
                 end
 
-                v47 += v54.points * math.floor(v53)
+                if not (0 < v58) then
+                    continue
+                end
+
+                v52 += v59.points * math.floor(v58)
             end
         end
     end
 
-    return v47
+    return v52
 end
 
 function v3.AmmoOf(key)
     --[[
       name: AmmoOf
-      line: 1434
+      line: 1503
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
         v3 (copy, index: 2)
     ]]
-    local v56 = type(key) == "string" and v18[key] or nil
-    local ammo = v56 and v56.tuning.ammo
+    local v61 = type(key) == "string" and v19[key] or nil
+    local ammo = v61 and v61.tuning.ammo
 
     if type(ammo) == "string" and v3.AMMO[ammo] then
         return ammo
@@ -785,91 +837,91 @@ function v3.AmmoOf(key)
     return nil
 end
 
-function v3.AmmoNeeded(a58)
+function v3.AmmoNeeded(a63)
     --[[
       name: AmmoNeeded
-      line: 1442
+      line: 1511
       upvalues:
         v3 (copy, index: 1)
     ]]
-    local v59 = {}
+    local v64 = {}
 
-    if type(a58) == "table" and type(a58.items) == "table" then
-        for _, item in a58.items do
-            if const v62 = v3.AmmoOf(item) then
-                v59[v62] = true
+    if type(a63) == "table" and type(a63.items) == "table" then
+        for _, item in a63.items do
+            if const v67 = v3.AmmoOf(item) then
+                v64[v67] = true
 
-                for _, v64 in v3.AltAmmo(v62) do
-                    v59[v64] = true
+                for _, v69 in v3.AltAmmo(v67) do
+                    v64[v69] = true
                 end
             end
         end
     end
 
-    return v59
+    return v64
 end
 
-function v3.MissingAmmo(a65)
+function v3.MissingAmmo(a70)
     --[[
       name: MissingAmmo
-      line: 1459
+      line: 1528
       upvalues:
         v3 (copy, index: 1)
     ]]
-    local v66 = {}
-    local v67 = type(a65) == "table" and type(a65.ammo) == "table" and a65.ammo or {}
+    local v71 = {}
+    local v72 = type(a70) == "table" and type(a70.ammo) == "table" and a70.ammo or {}
 
     local function has(key)
         --[[
           name: has
-          line: 1462
+          line: 1531
           upvalues:
-            v67 (copy, index: 1)
+            v72 (copy, index: 1)
         ]]
-        return type(v67[key]) == "number" and 1 <= v67[key]
+        return type(v72[key]) == "number" and 1 <= v72[key]
     end
 
     for _, ammoType in v3.AMMO_TYPES do
         if v3.AMMO[ammoType].as == nil then
-            if not v3.AmmoNeeded(a65)[ammoType] then
+            if not v3.AmmoNeeded(a70)[ammoType] then
                 continue
             end
 
-            local v72 = type(v67[ammoType]) == "number" and 1 <= v67[ammoType]
-            if v72 then
+            local v77 = type(v72[ammoType]) == "number" and 1 <= v72[ammoType]
+            if v77 then
                 continue
             end
 
-            local v73 = false
+            local v78 = false
 
-            for _, v75 in v3.AltAmmo(ammoType) do
-                local v76 = v73 or type(v67[v75]) == "number" and 1 <= v67[v75]
-                v73 = v76
+            for _, v80 in v3.AltAmmo(ammoType) do
+                local v81 = v78 or type(v72[v80]) == "number" and 1 <= v72[v80]
+                v78 = v81
             end
 
-            if v73 then
+            if v78 then
                 continue
             end
 
-            table.insert(v66, ammoType)
+            table.insert(v71, ammoType)
         end
     end
 
-    return v66
+    return v71
 end
 
-function v3.AmmoRounds(a77, key)
+function v3.AmmoRounds(a82, key)
     --[[
       name: AmmoRounds
-      line: 1481
+      line: 1550
       upvalues:
         v3 (copy, index: 1)
     ]]
-    local v79 = v3.AMMO[key]
-    local v80 = type(a77) == "table" and type(a77.ammo) == "table" and a77.ammo[key] or 0
+    local v84 = v3.AMMO[key]
+    local v85 = type(a82) == "table" and type(a82.ammo) == "table" and a82.ammo[key] or 0
 
-    if v79 and type(v80) == "number" then
-        return math.max(0, (math.floor(v80))) * v79.perBundle
+    if v84 and type(v85) == "number" then
+        return math.max(0, (math.floor(v85))) * v84.perBundle
     end
 
     return 0
@@ -878,10 +930,10 @@ end
 function v3.FromSlots(targets)
     --[[
       name: FromSlots
-      line: 1489
+      line: 1558
       upvalues:
         v3 (copy, index: 1)
-        v18 (copy, index: 2)
+        v19 (copy, index: 2)
     ]]
     local items = {}
 
@@ -890,11 +942,11 @@ function v3.FromSlots(targets)
             local target = targets[slot]
 
             if type(target) == "string" then
-                if not v18[target] then
+                if not v19[target] then
                     continue
                 end
 
-                if v18[target].hotbar and not table.find(items, target) then
+                if v19[target].hotbar and not table.find(items, target) then
                     table.insert(items, target)
                 end
             end
@@ -907,245 +959,247 @@ end
 local function defaultCopy()
     --[[
       name: defaultCopy
-      line: 1503
+      line: 1572
       upvalues:
         v3 (copy, index: 1)
     ]]
     return {items = table.clone(v3.DEFAULT_LOADOUT.items), armor = v3.DEFAULT_LOADOUT.armor, ammo = table.clone(v3.DEFAULT_LOADOUT.ammo)}
 end
 
-function v3.Validate(a87)
+function v3.Validate(a92)
     --[[
       name: Validate
-      line: 1526
+      line: 1595
       upvalues:
         defaultCopy (copy, index: 1)
         v3 (copy, index: 2)
-        v18 (copy, index: 3)
+        v19 (copy, index: 3)
     ]]
-    if type(a87) ~= "table" then
+    if type(a92) ~= "table" then
         return false, "BadShape", (defaultCopy())
     end
 
-    local v88
-    local v89 = nil
+    local v93
+    local v94 = nil
 
-    local function fail(a91)
+    local function fail(a96)
         --[[
           name: fail
-          line: 1531
+          line: 1600
           upvalues:
-            v89 (ref, index: 1)
+            v94 (ref, index: 1)
         ]]
-        v89 = v89 or a91
+        v94 = v94 or a96
     end
 
-    if type(a87.items) == "table" then
-        v88 = a87
+    if type(a92.items) == "table" then
+        v93 = a92
     else
-        v89 = v89 or "BadShape"
-        v88 = a87.primary == nil
-            and a87.secondary == nil
-            and a87.melee == nil
-            and a87.utility == nil
-            and {items = {}, armor = a87.armor, ammo = a87.ammo}
-            or v3.FromSlots(a87)
+        v94 = v94 or "BadShape"
+        v93 = a92.primary == nil
+            and a92.secondary == nil
+            and a92.melee == nil
+            and a92.utility == nil
+            and {items = {}, armor = a92.armor, ammo = a92.ammo}
+            or v3.FromSlots(a92)
     end
 
     local items = {}
-    local v93 = false
-    local armor = v88.armor
+    local v98 = false
+    local armor = v93.armor
 
     if armor ~= nil and armor ~= false then
         if v3.IsArmor(armor) then
-            v93 = armor
+            v98 = armor
         else
-            v89 = v89 or "BadArmor"
+            v94 = v94 or "BadArmor"
         end
     end
 
-    for _, item in v88.items do
-        if const v97 = type(item) == "string" and v18[item] or nil then
-            if v97.hotbar then
-                if table.find(items, v97.id) then
-                    v89 = v89 or "Duplicate"
+    for _, item in v93.items do
+        if const v102 = type(item) == "string" and v19[item] or nil then
+            if v102.hotbar then
+                if table.find(items, v102.id) then
+                    v94 = v94 or "Duplicate"
                 else
                     local itemCount = #items
 
                     if v3.MAX_ITEMS <= itemCount then
-                        v89 = v89 or "TooManyItems"
+                        v94 = v94 or "TooManyItems"
                     else
-                        table.insert(items, v97.id)
+                        table.insert(items, v102.id)
                     end
                 end
             else
-                v89 = v89 or "NotHotbar"
+                v94 = v94 or "NotHotbar"
 
-                if v97.category == "armor" then
-                    if v93 ~= false then
+                if v102.category == "armor" then
+                    if v98 ~= false then
                         continue
                     end
 
-                    v93 = v97.id
+                    v98 = v102.id
                 end
             end
         else
-            v89 = v89 or "UnknownItem"
+            v94 = v94 or "UnknownItem"
         end
     end
 
     if #items == 0 then
-        v89 = v89 or "Empty"
-        local v99 = v89
-        local v100 = defaultCopy()
+        v94 = v94 or "Empty"
+        local v104 = v94
+        local v105 = defaultCopy()
 
-        return false, v99, v100
+        return false, v104, v105
     end
 
     local ammo = {}
 
-    if type(v88.ammo) ~= "table" then
-        if v88.ammo ~= nil then
-            v89 = v89 or "BadAmmo"
+    if type(v93.ammo) ~= "table" then
+        if v93.ammo ~= nil then
+            v94 = v94 or "BadAmmo"
         else
-            local v102 = v3.AmmoNeeded({items = items})
+            local v107 = v3.AmmoNeeded({items = items})
 
-            if next(v102) then
-                v89 = v89 or "MissingAmmo"
+            if next(v107) then
+                v94 = v94 or "MissingAmmo"
 
                 for _, ammoType in v3.AMMO_TYPES do
-                    if v102[ammoType] and v3.AMMO[ammoType].as == nil then
+                    if v107[ammoType] and v3.AMMO[ammoType].as == nil then
                         ammo[ammoType] = v3.DEFAULT_AMMO_BUNDLES
                     end
                 end
             end
         end
     else
-        for v105, v106 in v88.ammo do
-            if type(v105) ~= "string" or not v3.AMMO[v105] then
-                v89 = v89 or "UnknownAmmo"
-            elseif type(v106) ~= "number" or v106 ~= v106 then
-                v89 = v89 or "BadAmmo"
+        for v110, v111 in v93.ammo do
+            if type(v110) ~= "string" or not v3.AMMO[v110] then
+                v94 = v94 or "UnknownAmmo"
+            elseif type(v111) ~= "number" or v111 ~= v111 then
+                v94 = v94 or "BadAmmo"
             else
-                local clampedValue = math.clamp(math.floor(v106), 0, v3.MAX_AMMO_BUNDLES)
+                local clampedValue = math.clamp(math.floor(v111), 0, v3.MAX_AMMO_BUNDLES)
 
-                if clampedValue ~= v106 and not v89 then
-                    v89 = "BadAmmo"
+                if clampedValue ~= v111 and not v94 then
+                    v94 = "BadAmmo"
                 end
 
                 if 0 < clampedValue then
-                    ammo[v105] = clampedValue
+                    ammo[v110] = clampedValue
                 end
             end
         end
     end
 
-    local v108 = {items = items, armor = v93, ammo = ammo}
-    local v109 = v3.Cost(v108)
+    local v113 = {items = items, armor = v98, ammo = ammo}
+    local v114 = v3.Cost(v113)
 
-    if v3.BUDGET < v109 then
-        v89 = v89 or "OverBudget"
+    if v3.BUDGET < v114 then
+        v94 = v94 or "OverBudget"
 
         local function over()
             --[[
               name: over
-              line: 1610
+              line: 1679
               upvalues:
                 v3 (copy, index: 1)
-                v108 (copy, index: 2)
+                v113 (copy, index: 2)
             ]]
-            local v111 = v3.Cost(v108)
-            return v3.BUDGET < v111
+            local v116 = v3.Cost(v113)
+            return v3.BUDGET < v116
         end
 
         local function dropUnusedAmmo()
             --[[
               name: dropUnusedAmmo
-              line: 1613
+              line: 1682
               upvalues:
                 v3 (copy, index: 1)
-                v108 (copy, index: 2)
+                v113 (copy, index: 2)
                 ammo (copy, index: 3)
             ]]
-            local v113 = v3.AmmoNeeded(v108)
+            local v118 = v3.AmmoNeeded(v113)
 
-            for v114 in ammo do
-                if not v113[v114] then
-                    ammo[v114] = nil
+            for v119 in ammo do
+                if not v118[v119] then
+                    ammo[v119] = nil
                 end
             end
         end
 
-        local v115 = v3.AmmoNeeded(v108)
+        local v120 = v3.AmmoNeeded(v113)
 
-        for v116 in ammo do
-            if not v115[v116] then
-                ammo[v116] = nil
+        for v121 in ammo do
+            if not v120[v121] then
+                ammo[v121] = nil
             end
         end
 
         while true do
-            local v117 = v3.Cost(v108)
-            local v118
-
-            if not (v3.BUDGET < v117) then
-                break
-            end
-
-            local maxValue = 1
-            v118 = nil
-
-            for v120, v121 in ammo do
-                if maxValue < v121 then
-                    maxValue, v118 = v121, v120
-                end
-            end
-
-            if not v118 then
-                break
-            end
-
-            ammo[v118] = maxValue - 1
-        end
-
-        while true do
-            local v122 = v3.Cost(v108)
+            local v122 = v3.Cost(v113)
+            local v123
 
             if not (v3.BUDGET < v122) then
                 break
             end
+
+            local maxValue = 1
+            v123 = nil
+
+            for v125, v126 in ammo do
+                if maxValue < v126 then
+                    maxValue, v123 = v126, v125
+                end
+            end
+
+            if not v123 then
+                break
+            end
+
+            ammo[v123] = maxValue - 1
+        end
+
+        while true do
+            local v127 = v3.Cost(v113)
+
+            if not (v3.BUDGET < v127) then
+                break
+            end
+
             if not (1 < #items) then
                 break
             end
 
             table.remove(items)
-            local v123 = v3.AmmoNeeded(v108)
+            local v128 = v3.AmmoNeeded(v113)
 
-            for v124 in ammo do
-                if not v123[v124] then
-                    ammo[v124] = nil
+            for v129 in ammo do
+                if not v128[v129] then
+                    ammo[v129] = nil
                 end
             end
         end
 
-        local v125 = v3.Cost(v108)
-        local v126 = v3.BUDGET < v125
-        if v126 then
-            v108.armor = false
+        local v130 = v3.Cost(v113)
+        local v131 = v3.BUDGET < v130
+        if v131 then
+            v113.armor = false
         end
 
-        local v127 = v3.Cost(v108)
+        local v132 = v3.Cost(v113)
 
-        if v3.BUDGET < v127 then
+        if v3.BUDGET < v132 then
             table.clear(ammo)
         end
 
         while true do
-            local v128 = v3.Cost(v108)
+            local v133 = v3.Cost(v113)
 
-            if not (v3.BUDGET < v128) then
+            if not (v3.BUDGET < v133) then
                 break
             end
+
             if not (1 < #items) then
                 break
             end
@@ -1154,60 +1208,60 @@ function v3.Validate(a87)
         end
     end
 
-    local v129 = v89 == nil
-    local v130 = v89
+    local v134 = v94 == nil
+    local v135 = v94
 
-    return v129, v130, v108
+    return v134, v135, v113
 end
 
 function v3.BySlot(key)
     --[[
       name: BySlot
-      line: 1653
+      line: 1722
       upvalues:
-        v23 (copy, index: 1)
+        v24 (copy, index: 1)
     ]]
-    return v23[key] or {}
+    return v24[key] or {}
 end
 
 function v3.SlotOf(key)
     --[[
       name: SlotOf
-      line: 1657
+      line: 1726
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
-    local v133 = v18[key]
-    return v133 and v133.slot or nil
+    local v138 = v19[key]
+    return v138 and v138.slot or nil
 end
 
 function v3.IsStarter(key)
     --[[
       name: IsStarter
-      line: 1663
+      line: 1732
       upvalues:
-        v18 (copy, index: 1)
+        v19 (copy, index: 1)
     ]]
-    return v18[key] ~= nil
+    return v19[key] ~= nil
 end
 
-function v3.SanitizeLoadout(a135)
+function v3.SanitizeLoadout(a140)
     --[[
       name: SanitizeLoadout
-      line: 1668
+      line: 1737
       upvalues:
         v3 (copy, index: 1)
-        v18 (copy, index: 2)
+        v19 (copy, index: 2)
     ]]
     local values = table.clone(v3.STARTER_LOADOUT)
 
-    if type(a135) == "table" then
+    if type(a140) == "table" then
         for _, valueKey in v3.SLOTS do
-            local v139 = a135[valueKey]
-            local v140 = type(v139) == "string" and v18[v139] or nil
+            local v144 = a140[valueKey]
+            local v145 = type(v144) == "string" and v19[v144] or nil
 
-            if v140 and v140.slot == valueKey then
-                values[valueKey] = v139
+            if v145 and v145.slot == valueKey then
+                values[valueKey] = v144
             end
         end
     end

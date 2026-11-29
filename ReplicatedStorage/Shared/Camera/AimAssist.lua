@@ -82,11 +82,12 @@ local v35 = {frames = 0, slowed = 0, trackDeg = 0, pullDeg = 0, searches = 0, ra
 local raycastParams = RaycastParams.new()
 raycastParams.FilterType = Enum.RaycastFilterType.Exclude
 raycastParams.IgnoreWater = true
+require(script.Parent.Parent:WaitForChild("ShotPass")).Apply(raycastParams)
 
 local function wrap(a38)
     --[[
       name: wrap
-      line: 117
+      line: 119
     ]]
     return ((a38 + math.pi) % math.tau) - math.pi
 end
@@ -94,7 +95,7 @@ end
 local function yawOf(a40)
     --[[
       name: yawOf
-      line: 121
+      line: 123
     ]]
     return (math.atan2(-a40.X, -a40.Z))
 end
@@ -102,7 +103,7 @@ end
 local function inputKind()
     --[[
       name: inputKind
-      line: 125
+      line: 127
       upvalues:
         v13 (ref,  index: 1)
         userInputService (copy, index: 2)
@@ -120,6 +121,7 @@ local function inputKind()
     if preferredInput == Enum.PreferredInput.Touch then
         return "touch"
     end
+
     if preferredInput == Enum.PreferredInput.Gamepad then
         return "gamepad"
     end
@@ -130,7 +132,7 @@ end
 local function isEnemy(a44, character: Model?)
     --[[
       name: isEnemy
-      line: 138
+      line: 140
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -152,7 +154,7 @@ end
 local function part(a49, a50)
     --[[
       name: part
-      line: 150
+      line: 152
     ]]
     local v51 = a49:FindFirstChild(a50)
 
@@ -166,7 +168,7 @@ end
 local function classify(character: Model?, a54, a55, a56)
     --[[
       name: classify
-      line: 156
+      line: 158
       upvalues:
         combat (copy, index: 1)
         v8 (copy, index: 2)
@@ -190,6 +192,7 @@ local function classify(character: Model?, a54, a55, a56)
     if v8[v57] then
         return "melee"
     end
+
     if not v9[v57] then
         return nil
     end
@@ -212,7 +215,7 @@ end
 local function closestOnSegment(position: Vector3, lookVector, a64, a65)
     --[[
       name: closestOnSegment
-      line: 177
+      line: 179
     ]]
     local v66 = a65 - a64
     local v67 = a64 - position
@@ -231,7 +234,7 @@ end
 local function body(a73)
     --[[
       name: body
-      line: 191
+      line: 193
     ]]
     local humanoidRootPart = a73:FindFirstChild("HumanoidRootPart")
     local v75 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
@@ -262,7 +265,7 @@ local v86 = {deg = 0, cone = 0, point = Vector3.new(0, 0, 0), capsule = Vector3.
 local function evaluate(a88, position: Vector3, lookVector, a91, position2)
     --[[
       name: evaluate
-      line: 211
+      line: 213
       upvalues:
         workspace (copy, index: 1)
         body (copy, index: 2)
@@ -302,7 +305,7 @@ end
 local function sees(origin: Vector3, a104, m)
     --[[
       name: sees
-      line: 236
+      line: 238
       upvalues:
         v35 (copy, index: 1)
         workspace (copy, index: 2)
@@ -330,7 +333,7 @@ local v108 = {{m = nil, s = 0}, {m = nil, s = 0}, {m = nil, s = 0}}
 local function search(position: Vector3, lookVector, a112, filterDescendantsInstances, character: Model?, position2)
     --[[
       name: search
-      line: 252
+      line: 254
       upvalues:
         v35 (copy, index: 1)
         isEnemy (copy, index: 2)
@@ -350,7 +353,7 @@ local function search(position: Vector3, lookVector, a112, filterDescendantsInst
     local function consider(m)
         --[[
           name: consider
-          line: 255
+          line: 257
           upvalues:
             isEnemy (copy, index: 1)
             character (copy, index: 2)
@@ -449,7 +452,7 @@ end
 local function drop()
     --[[
       name: drop
-      line: 305
+      line: 307
       upvalues:
         v20 (ref,  index: 1)
         unit (ref,  index: 2)
@@ -466,7 +469,7 @@ end
 local function tuneFor(a136, key)
     --[[
       name: tuneFor
-      line: 312
+      line: 314
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -482,7 +485,7 @@ end
 local function weight(a140, a141, a142, a143)
     --[[
       name: weight
-      line: 321
+      line: 323
     ]]
     local clampedValue = math.clamp(((a140 / a141) - a142) / (a143 - a142), 0, 1)
     return 1 - (clampedValue * clampedValue * (3 - (clampedValue * 2)))
@@ -491,7 +494,7 @@ end
 function v7.Apply(a145, a146, a147, a148, a149, a150, filterDescendantsInstances, a152, a153, a154)
     --[[
       name: Apply
-      line: 329
+      line: 331
       upvalues:
         v31 (ref,  index: 1)
         v32 (ref,  index: 2)
@@ -726,7 +729,7 @@ end
 function v7.Shot(filterDescendantsInstances, a209, a210, a211, a212, a213)
     --[[
       name: Shot
-      line: 456
+      line: 458
       upvalues:
         v13 (ref,  index: 1)
         userInputService (copy, index: 2)
@@ -801,7 +804,7 @@ end
 function v7.Nudge(a233, a234: number)
     --[[
       name: Nudge
-      line: 492
+      line: 494
       upvalues:
         v31 (ref, index: 1)
         v32 (ref, index: 2)
@@ -813,7 +816,7 @@ end
 function v7.IsAssistedInput()
     --[[
       name: IsAssistedInput
-      line: 497
+      line: 499
       upvalues:
         v13 (ref,  index: 1)
         userInputService (copy, index: 2)
@@ -835,7 +838,7 @@ end
 function v7.InputKind()
     --[[
       name: InputKind
-      line: 501
+      line: 503
       upvalues:
         v13 (ref,  index: 1)
         userInputService (copy, index: 2)
@@ -853,6 +856,7 @@ function v7.InputKind()
     if preferredInput == Enum.PreferredInput.Touch then
         return "touch"
     end
+
     if preferredInput == Enum.PreferredInput.Gamepad then
         return "gamepad"
     end
@@ -863,7 +867,7 @@ end
 function v7.SetEnabled(enabled)
     --[[
       name: SetEnabled
-      line: 505
+      line: 507
       upvalues:
         enabled2 (ref,  index: 1)
         v20 (ref,  index: 2)
@@ -887,7 +891,7 @@ end
 function v7.IsEnabled()
     --[[
       name: IsEnabled
-      line: 513
+      line: 515
       upvalues:
         enabled2 (ref, index: 1)
     ]]
@@ -897,7 +901,7 @@ end
 function v7.TakeInjected()
     --[[
       name: TakeInjected
-      line: 518
+      line: 520
       upvalues:
         injectLeft (ref, index: 1)
         vector2 (ref, index: 2)
@@ -914,7 +918,7 @@ end
 function v7.Stats()
     --[[
       name: Stats
-      line: 526
+      line: 528
       upvalues:
         v20 (ref,  index: 1)
         v35 (copy, index: 2)
@@ -938,7 +942,7 @@ end
 function v7.Debug(a240, a241, a242, a243)
     --[[
       name: Debug
-      line: 546
+      line: 548
       upvalues:
         v7 (copy, index: 1)
         enabled2 (ref,  index: 2)

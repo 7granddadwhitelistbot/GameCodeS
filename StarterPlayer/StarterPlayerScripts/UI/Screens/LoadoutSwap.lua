@@ -430,17 +430,22 @@ return {
             ]]
             local v108 = state.InMatch()
             if v108 then
-                v108 = state.IsAlive()
+                v108 = not state.IsFfa()
 
                 if v108 then
-                    v108 = state.Get("CombatMode") ~= false
-                        and not a6.HudHidden
-                        and not a6.MenuManager.IsOpen()
-                        and localPlayer:GetAttribute("ReplayPlaying") ~= true
+                    v108 = state.IsAlive()
 
                     if v108 then
-                        local v109 = not state.HasLoadoutSlots() and 0 or math.min(state.LoadoutSlotCount(), 5)
-                        v108 = 2 <= v109
+                        v108 = state.Get("CombatMode") ~= false
+                            and not a6.HudHidden
+                            and not a6.MenuManager.IsOpen()
+                            and localPlayer:GetAttribute("ReplayPlaying") ~= true
+
+                        if v108 then
+                            local v109 = not state.HasLoadoutSlots() and 0
+                                or math.min(state.LoadoutSlotCount(), 5)
+                            v108 = 2 <= v109
+                        end
                     end
                 end
             end
@@ -453,7 +458,7 @@ return {
         local function setShown(shown)
             --[[
               name: setShown
-              line: 363
+              line: 364
               upvalues:
                 shown2 (ref,  index: 1)
                 v69 (ref,  index: 2)
@@ -486,7 +491,7 @@ return {
         local function frame(deltaTime: number)
             --[[
               name: frame
-              line: 378
+              line: 379
               upvalues:
                 state (copy, index: 1)
                 setShown (copy, index: 2)
@@ -512,7 +517,7 @@ return {
         local function watch()
             --[[
               name: watch
-              line: 387
+              line: 388
               upvalues:
                 state (copy, index: 1)
                 renderSteppedConnection (ref,  index: 2)
@@ -547,7 +552,7 @@ return {
         state.ProfileChanged:Connect(
             function()
                 --[[
-                  line: 402
+                  line: 403
                   upvalues:
                     state (copy, index: 1)
                     refreshCards (copy, index: 2)
@@ -564,7 +569,7 @@ return {
         local function snapBack()
             --[[
               name: snapBack
-              line: 410
+              line: 411
               upvalues:
                 selected (ref,  index: 1)
                 state (copy, index: 2)
@@ -581,7 +586,7 @@ return {
 
         v27 = function(key, a128)
             --[[
-              line: 416
+              line: 417
               upvalues:
                 shown2 (ref,  index: 1)
                 count2 (ref,  index: 2)
@@ -632,7 +637,7 @@ return {
                 v137,
                 function()
                     --[[
-                      line: 437
+                      line: 438
                       upvalues:
                         selected (ref,  index: 1)
                         v132 (copy, index: 2)
@@ -710,7 +715,7 @@ return {
         local function step(a146)
             --[[
               name: step
-              line: 475
+              line: 476
               upvalues:
                 count2 (ref, index: 1)
                 v27 (ref, index: 2)
@@ -727,7 +732,7 @@ return {
             "Began",
             function(a147, a148)
                 --[[
-                  line: 482
+                  line: 483
                   upvalues:
                     shown2 (ref,  index: 1)
                     userInputService (copy, index: 2)
@@ -754,7 +759,7 @@ return {
 
         a6.Debug.loadoutSwap = function(a149, a150)
             --[[
-              line: 501
+              line: 502
               upvalues:
                 v27 (ref,  index: 1)
                 count2 (ref,  index: 2)
@@ -794,7 +799,7 @@ return {
             IsShown = (function()
                 --[[
                   name: IsShown
-                  line: 524
+                  line: 525
                   upvalues:
                     shown2 (ref, index: 1)
                 ]]

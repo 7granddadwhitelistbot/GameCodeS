@@ -24,7 +24,7 @@ function hotbar.Init(a8)
 
     local v11 = function()
         --[[
-          line: 411
+          line: 413
         ]]
         return {}
     end
@@ -56,7 +56,7 @@ function hotbar.Init(a8)
     local function layout()
         --[[
           name: layout
-          line: 86
+          line: 87
           upvalues:
             ui (copy, index: 1)
             ui2 (copy, index: 2)
@@ -105,7 +105,7 @@ function hotbar.Init(a8)
     function a8.HotbarTop()
         --[[
           name: HotbarTop
-          line: 101
+          line: 102
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -119,7 +119,7 @@ function hotbar.Init(a8)
     function a8.HotbarWidth()
         --[[
           name: HotbarWidth
-          line: 108
+          line: 109
           upvalues:
             ui (copy, index: 1)
             v27 (ref,  index: 2)
@@ -149,12 +149,12 @@ function hotbar.Init(a8)
         local ui6 = ui.new("Frame", {Name = "Cooldown", ClipsDescendants = true, Visible = false, ZIndex = 5, Size = UDim2.fromScale(1, 1), Parent = ui4})
         local coolFill = ui.new("Frame", {AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.45, ZIndex = 5, (ui.Corner(12)), Parent = ui6})
         local ui7 = ui.new("Frame", {Name = "Regen", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -2), Size = UDim2.new(1, -20, 0, 3), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, Visible = false, ZIndex = 4, (ui.Corner(2)), Parent = ui4})
-        local v66 = {tool = nil, weaponId = nil, holder = ui3, face = ui4, stroke = stroke, icon = icon, key = key, ammo = ammo, pips = pips, reload = ui5, reloadFill = reloadFill, cool = ui6, coolFill = coolFill, regen = ui7, regenFill = ui.new("Frame", {Size = UDim2.fromScale(0, 1), BackgroundColor3 = colors.Bone, ZIndex = 4, (ui.Corner(2)), Parent = ui7}), timers = {}}
+        local v66 = {tool = nil, weaponId = nil, skinId = nil, holder = ui3, face = ui4, stroke = stroke, icon = icon, key = key, ammo = ammo, pips = pips, reload = ui5, reloadFill = reloadFill, cool = ui6, coolFill = coolFill, regen = ui7, regenFill = ui.new("Frame", {Size = UDim2.fromScale(0, 1), BackgroundColor3 = colors.Bone, ZIndex = 4, (ui.Corner(2)), Parent = ui7}), timers = {}}
         v23[index] = v66
         ui3.Activated:Connect(
             function()
                 --[[
-                  line: 261
+                  line: 263
                   upvalues:
                     equip (ref,  index: 1)
                     index (copy, index: 2)
@@ -166,7 +166,7 @@ function hotbar.Init(a8)
         ui3.MouseEnter:Connect(
             function()
                 --[[
-                  line: 264
+                  line: 266
                   upvalues:
                     v66 (copy, index: 1)
                     v24 (ref,  index: 2)
@@ -184,7 +184,7 @@ function hotbar.Init(a8)
         ui3.MouseLeave:Connect(
             function()
                 --[[
-                  line: 269
+                  line: 271
                   upvalues:
                     v24 (ref,  index: 1)
                     index (copy, index: 2)
@@ -205,7 +205,7 @@ function hotbar.Init(a8)
     local function slotOfTool(a68)
         --[[
           name: slotOfTool
-          line: 279
+          line: 281
           upvalues:
             v7 (copy, index: 1)
         ]]
@@ -229,7 +229,7 @@ function hotbar.Init(a8)
     local function srcBackpack()
         --[[
           name: srcBackpack
-          line: 292
+          line: 294
           upvalues:
             v71 (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -244,7 +244,7 @@ function hotbar.Init(a8)
     local function srcCharacter()
         --[[
           name: srcCharacter
-          line: 295
+          line: 297
           upvalues:
             v71 (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -259,7 +259,7 @@ function hotbar.Init(a8)
     local function toolsBySlot()
         --[[
           name: toolsBySlot
-          line: 299
+          line: 301
           upvalues:
             v7 (copy, index: 1)
             v71 (ref,  index: 2)
@@ -270,7 +270,7 @@ function hotbar.Init(a8)
         local function scan(a77)
             --[[
               name: scan
-              line: 301
+              line: 303
               upvalues:
                 v7 (copy, index: 1)
                 v75 (copy, index: 2)
@@ -313,7 +313,7 @@ function hotbar.Init(a8)
     local function heldSlot()
         --[[
           name: heldSlot
-          line: 319
+          line: 321
           upvalues:
             v71 (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -346,7 +346,7 @@ function hotbar.Init(a8)
     local function setPips(pips, a92, a93)
         --[[
           name: setPips
-          line: 325
+          line: 327
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
@@ -382,7 +382,7 @@ function hotbar.Init(a8)
     local function stepTimers()
         --[[
           name: stepTimers
-          line: 352
+          line: 354
           upvalues:
             state (copy, index: 1)
             v23 (copy, index: 2)
@@ -426,7 +426,7 @@ function hotbar.Init(a8)
 
     local v111 = function(pips, timerKey, endsAt)
         --[[
-          line: 383
+          line: 385
           upvalues:
             state (copy, index: 1)
             renderSteppedConnection (ref,  index: 2)
@@ -464,7 +464,7 @@ function hotbar.Init(a8)
     local success, Weapons = pcall(
         function()
             --[[
-              line: 415
+              line: 417
             ]]
             return (require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Weapons")))
         end
@@ -485,7 +485,7 @@ function hotbar.Init(a8)
     reserveOf = function(a123)
         --[[
           name: reserveOf
-          line: 422
+          line: 424
           upvalues:
             v71 (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -502,7 +502,7 @@ function hotbar.Init(a8)
         local function pool(a127)
             --[[
               name: pool
-              line: 427
+              line: 429
               upvalues:
                 v125 (copy, index: 1)
                 localPlayer (copy, index: 2)
@@ -559,15 +559,17 @@ function hotbar.Init(a8)
     local function refreshState(key)
         --[[
           name: refreshState
-          line: 445
+          line: 447
           upvalues:
             v23 (copy, index: 1)
             v111 (ref,  index: 2)
             weaponInfo (copy, index: 3)
             reserveOf (copy, index: 4)
-            setPips (copy, index: 5)
-            colors (copy, index: 6)
-            ui (copy, index: 7)
+            v71 (ref,  index: 5)
+            localPlayer (copy, index: 6)
+            setPips (copy, index: 7)
+            colors (copy, index: 8)
+            ui (copy, index: 9)
         ]]
         local pips = v23[key]
         local tool = pips.tool
@@ -616,6 +618,16 @@ function hotbar.Init(a8)
             v139, v140 = v145, nil
         end
 
+        local v146 = if v71 then v71.model else localPlayer.Character
+
+        if v146 and v146:GetAttribute("AmmoFree") == true then
+            local v147 = weaponInfo.Get(pips.weaponId)
+
+            if not v147 or type(v147.tuning) ~= "table" or type(v147.tuning.returns) ~= "table" then
+                v139 = nil
+            end
+        end
+
         if v139 then
             if not v140 or not (v140 <= 6) or not (1 < v140) then
                 pips.pips.Visible = false
@@ -649,20 +661,20 @@ function hotbar.Init(a8)
             end
         end
 
-        local v147 = v111
-        local v148 = if reloading then tool:GetAttribute("ReloadEndsAt") else nil
-        v147(pips, "reload", v148)
+        local v149 = v111
+        local v150 = if reloading then tool:GetAttribute("ReloadEndsAt") else nil
+        v149(pips, "reload", v150)
         v111(pips, "cooldown", tool:GetAttribute("Cooldown"))
-        local v149 = type(charges) == "number" and type(maxCharges) == "number" and maxCharges <= charges
-        local v150 = v111
-        local v151 = if v149 then nil else tool:GetAttribute("NextCharge")
-        v150(pips, "regen", v151)
+        local v151 = type(charges) == "number" and type(maxCharges) == "number" and maxCharges <= charges
+        local v152 = v111
+        local v153 = if v151 then nil else tool:GetAttribute("NextCharge")
+        v152(pips, "regen", v153)
     end
 
-    local function paintSelection(a153: boolean)
+    local function paintSelection(a155: boolean)
         --[[
           name: paintSelection
-          line: 503
+          line: 514
           upvalues:
             v23 (copy, index: 1)
             v24 (ref,  index: 2)
@@ -671,32 +683,32 @@ function hotbar.Init(a8)
             colors (copy, index: 5)
             weaponIcon (copy, index: 6)
         ]]
-        for v154, v155 in v23 do
-            local v156 = v154 == v24
-            local v157 = v155.tool ~= nil
-            local v158 = UDim2.fromOffset
-            local offset = v155.holder.Position.X.Offset
-            local v160 = v156 and 0 or 12
-            v158 = v158(offset, v160)
+        for v156, v157 in v23 do
+            local v158 = v156 == v24
+            local v159 = v157.tool ~= nil
+            local v160 = UDim2.fromOffset
+            local offset = v157.holder.Position.X.Offset
+            local v162 = v158 and 0 or 12
+            v160 = v160(offset, v162)
 
-            if a153 then
-                ui.Tween(v155.holder, theme.Tween.PopSmall, {Position = v158})
+            if a155 then
+                ui.Tween(v157.holder, theme.Tween.PopSmall, {Position = v160})
             else
-                v155.holder.Position = v158
+                v157.holder.Position = v160
             end
 
-            v155.stroke.Color = if v156 then colors.Accent else colors.Stroke
-            v155.stroke.Thickness = v156 and 3 or 2
-            v155.stroke.Transparency = v156 and 0 or 0.7
-            v155.face.BackgroundTransparency = v156 and 0.05 or v157 and 0.2 or 0.5
-            weaponIcon.SetDim(v155.icon, not v157)
+            v157.stroke.Color = if v158 then colors.Accent else colors.Stroke
+            v157.stroke.Thickness = v158 and 3 or 2
+            v157.stroke.Transparency = v158 and 0 or 0.7
+            v157.face.BackgroundTransparency = v158 and 0.05 or v159 and 0.2 or 0.5
+            weaponIcon.SetDim(v157.icon, not v159)
         end
     end
 
     local function rebuild()
         --[[
           name: rebuild
-          line: 521
+          line: 532
           upvalues:
             toolsBySlot (copy, index: 1)
             v23 (copy, index: 2)
@@ -720,28 +732,28 @@ function hotbar.Init(a8)
             v27 (ref,  index: 20)
             layout (copy, index: 21)
         ]]
-        local v162
-        local v163 = toolsBySlot()
+        local v164
+        local v165 = toolsBySlot()
         local hasTools = false
 
-        for key, v166 in v23 do
-            local tool = v163[key]
+        for key, v168 in v23 do
+            local tool = v165[key]
 
-            if tool ~= v166.tool then
-                if v166.conn then
-                    v166.conn:Disconnect()
-                    v166.conn = nil
+            if tool ~= v168.tool then
+                if v168.conn then
+                    v168.conn:Disconnect()
+                    v168.conn = nil
                 end
 
-                v166.reload.Visible = false
-                v166.lastAmmo = nil
-                v166.tool = tool
+                v168.reload.Visible = false
+                v168.lastAmmo = nil
+                v168.tool = tool
 
                 if tool then
-                    v166.conn = tool.AttributeChanged:Connect(
+                    v168.conn = tool.AttributeChanged:Connect(
                         function()
                             --[[
-                              line: 535
+                              line: 546
                               upvalues:
                                 refreshState (copy, index: 1)
                                 key (copy, index: 2)
@@ -758,15 +770,22 @@ function hotbar.Init(a8)
                 end
             end
 
-            local v168 = tool and tool:GetAttribute("WeaponId")
+            local v170 = tool and tool:GetAttribute("WeaponId")
 
-            if type(v168) ~= "string" then
-                v168 = if tool then tool.Name else nil
+            if type(v170) ~= "string" then
+                v170 = if tool then tool.Name else nil
             end
 
-            if v168 ~= v166.weaponId then
-                v166.weaponId = v168
-                weaponIcon.Set(v166.icon, v168)
+            local skinId = tool and tool:GetAttribute("SkinId")
+
+            if type(skinId) ~= "string" then
+                skinId = nil
+            end
+
+            if v170 ~= v168.weaponId or skinId ~= v168.skinId then
+                v168.weaponId = v170
+                v168.skinId = skinId
+                weaponIcon.Set(v168.icon, v170, {skin = skinId})
             end
 
             refreshState(key)
@@ -779,47 +798,45 @@ function hotbar.Init(a8)
         local character = if v71 then v71.character else localPlayer.Character
 
         if const tool = character and character:FindFirstChildOfClass("Tool") then
-            local v171
+            local v174
             local slotIndex = tool:GetAttribute("SlotIndex")
 
             if type(slotIndex) == "number" and 1 <= slotIndex and slotIndex <= 6 then
-                v171 = slotIndex
+                v174 = slotIndex
             else
                 local slot = tool:GetAttribute("Slot")
 
                 if type(slot) ~= "string" then
-                    v171 = nil
+                    v174 = nil
                 else
-                    v171 = v7[slot]
+                    v174 = v7[slot]
                 end
             end
 
-            v162 = v171 or 0
+            v164 = v174 or 0
         else
-            v162 = 0
+            v164 = 0
         end
 
-        local v174 = if v162 ~= 0 then v23[v162].weaponId else nil
+        local v177 = if v164 ~= 0 then v23[v164].weaponId else nil
 
-        if v162 == v24 and v174 == v25 then
+        if v164 == v24 and v177 == v25 then
             paintSelection(false)
         else
-            if v24 ~= 0 and v162 ~= v24 then
+            if v24 ~= 0 and v164 ~= v24 then
                 v26 = v24
             end
 
-            v24 = v162
-            v25 = v174
+            v24 = v164
+            v25 = v177
             paintSelection(true)
-            a8.HeldWeaponChanged:Fire(v174)
+            a8.HeldWeaponChanged:Fire(v177)
 
-            if v162 ~= 0 and v23[v162].tool then
-                local v175 = v23[v162]
-                ui.Pop(v175.icon, 0.8)
-                local newUDim2 = UDim2.new
-                local v177 = state.InMatch() and -70 or -4
-                v21.Position = newUDim2(0.5, 0, 0, v177)
-                v21.Text = string.upper(weaponInfo.Name(v175.weaponId))
+            if v164 ~= 0 and v23[v164].tool then
+                local v178 = v23[v164]
+                ui.Pop(v178.icon, 0.8)
+                v21.Position = UDim2.new(0.5, 0, 0, ((state.InMatch() and (state.IsFfa() and -110 or -70)) or -4))
+                v21.Text = string.upper(weaponInfo.Name(v178.weaponId))
                 v21.TextTransparency = 0
                 uiStroke.Transparency = 0.1
 
@@ -827,16 +844,16 @@ function hotbar.Init(a8)
                     1.1,
                     function()
                         --[[
-                          line: 573
+                          line: 587
                           upvalues:
                             v24 (ref,  index: 1)
-                            v162 (copy, index: 2)
+                            v164 (copy, index: 2)
                             ui (copy, index: 3)
                             v21 (copy, index: 4)
                             theme (copy, index: 5)
                             uiStroke (copy, index: 6)
                         ]]
-                        if v24 == v162 then
+                        if v24 == v164 then
                             ui.Tween(v21, theme.Tween.Slow, {TextTransparency = 1})
                             ui.Tween(uiStroke, theme.Tween.Slow, {Transparency = 1})
                         end
@@ -846,18 +863,18 @@ function hotbar.Init(a8)
         end
 
         hotbar.HasTools = hasTools
-        local v178 = 0
+        local v179 = 0
 
-        for v179, v180 in v23 do
-            if v180.tool then
-                v178 = v179
+        for v180, v181 in v23 do
+            if v181.tool then
+                v179 = v180
             end
         end
 
-        local v181 = math.max(v178, 1)
+        local v182 = math.max(v179, 1)
 
-        if v181 ~= v27 then
-            v27 = v181
+        if v182 ~= v27 then
+            v27 = v182
             layout()
             a8.HotbarChanged:Fire()
         end
@@ -870,7 +887,7 @@ function hotbar.Init(a8)
     local function queueRebuild()
         --[[
           name: queueRebuild
-          line: 600
+          line: 614
           upvalues:
             isBusy (ref,  index: 1)
             rebuild (copy, index: 2)
@@ -884,7 +901,7 @@ function hotbar.Init(a8)
         task.defer(
             function()
                 --[[
-                  line: 605
+                  line: 619
                   upvalues:
                     isBusy (ref,  index: 1)
                     rebuild (copy, index: 2)
@@ -895,30 +912,30 @@ function hotbar.Init(a8)
         )
     end
 
-    local v184 = {}
+    local v185 = {}
 
-    local function watch(a186)
+    local function watch(a187)
         --[[
           name: watch
-          line: 612
+          line: 626
           upvalues:
-            v184 (copy, index: 1)
+            v185 (copy, index: 1)
             queueRebuild (copy, index: 2)
         ]]
-        if not a186 then
+        if not a187 then
             return
         end
 
-        table.insert(v184, a186.ChildAdded:Connect(queueRebuild))
-        table.insert(v184, a186.ChildRemoved:Connect(queueRebuild))
+        table.insert(v185, a187.ChildAdded:Connect(queueRebuild))
+        table.insert(v185, a187.ChildRemoved:Connect(queueRebuild))
     end
 
     local function rewatch()
         --[[
           name: rewatch
-          line: 619
+          line: 633
           upvalues:
-            v184 (copy, index: 1)
+            v185 (copy, index: 1)
             v71 (ref,  index: 2)
             localPlayer (copy, index: 3)
             queueRebuild (copy, index: 4)
@@ -927,15 +944,15 @@ function hotbar.Init(a8)
         ]]
         local character
 
-        for _, v190 in v184 do
-            v190:Disconnect()
+        for _, v191 in v185 do
+            v191:Disconnect()
         end
 
-        table.clear(v184)
+        table.clear(v185)
 
         if const backpack = if v71 then v71.backpack else localPlayer:FindFirstChildOfClass("Backpack") then
-            table.insert(v184, backpack.ChildAdded:Connect(queueRebuild))
-            table.insert(v184, backpack.ChildRemoved:Connect(queueRebuild))
+            table.insert(v185, backpack.ChildAdded:Connect(queueRebuild))
+            table.insert(v185, backpack.ChildRemoved:Connect(queueRebuild))
         end
 
         if v71 then
@@ -945,8 +962,8 @@ function hotbar.Init(a8)
         end
 
         if character then
-            table.insert(v184, character.ChildAdded:Connect(queueRebuild))
-            table.insert(v184, character.ChildRemoved:Connect(queueRebuild))
+            table.insert(v185, character.ChildAdded:Connect(queueRebuild))
+            table.insert(v185, character.ChildRemoved:Connect(queueRebuild))
         end
 
         if isBusy then
@@ -958,7 +975,7 @@ function hotbar.Init(a8)
         task.defer(
             function()
                 --[[
-                  line: 605
+                  line: 619
                   upvalues:
                     isBusy (ref,  index: 1)
                     rebuild (copy, index: 2)
@@ -972,7 +989,7 @@ function hotbar.Init(a8)
     localPlayer.ChildAdded:Connect(
         function(child: Instance)
             --[[
-              line: 628
+              line: 642
               upvalues:
                 rewatch (copy, index: 1)
             ]]
@@ -983,14 +1000,14 @@ function hotbar.Init(a8)
     )
 
     local parent = ui.new("Frame", {Name = "CrosshairAmmo", Visible = false, AnchorPoint = Vector2.new(0, 0), Position = UDim2.new(0.5, 34, 0.5, 26), Size = UDim2.fromOffset(240, 26), Parent = a8.Canvas.HUD})
-    local v194 = ui.DisplayText({Name = "Count", Text = "12", TextSize = 22, StrokeThickness = 1.5, Size = UDim2.fromOffset(60, 26), TextXAlignment = Enum.TextXAlignment.Left, Parent = parent})
-    local v195 = ui.DisplayText({Name = "Out", Text = "OUT OF ARROWS", TextSize = 18, StrokeThickness = 1.5, Visible = false, Size = UDim2.fromOffset(240, 26), TextColor3 = colors.Danger, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent})
-    local v196 = -1
+    local v195 = ui.DisplayText({Name = "Count", Text = "12", TextSize = 22, StrokeThickness = 1.5, Size = UDim2.fromOffset(60, 26), TextXAlignment = Enum.TextXAlignment.Left, Parent = parent})
+    local v196 = ui.DisplayText({Name = "Out", Text = "OUT OF ARROWS", TextSize = 18, StrokeThickness = 1.5, Visible = false, Size = UDim2.fromOffset(240, 26), TextColor3 = colors.Danger, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent})
+    local v197 = -1
 
     local function refreshCrosshairAmmo()
         --[[
           name: refreshCrosshairAmmo
-          line: 665
+          line: 679
           upvalues:
             v24 (ref,  index: 1)
             v23 (copy, index: 2)
@@ -999,94 +1016,94 @@ function hotbar.Init(a8)
             a8 (copy, index: 5)
             ui2 (copy, index: 6)
             parent (copy, index: 7)
-            v196 (ref,  index: 8)
-            v195 (copy, index: 9)
-            v194 (copy, index: 10)
+            v197 (ref,  index: 8)
+            v196 (copy, index: 9)
+            v195 (copy, index: 10)
             colors (copy, index: 11)
             ui (copy, index: 12)
         ]]
-        local v198 = if v24 ~= 0 then v23[v24] else nil
-        local v199 = v198 and weaponInfo.AmmoOf(v198.weaponId)
-        local v200 = reserveOf(v199)
-        local v201 = a8.PlayerGui:FindFirstChild("CombatHUD") ~= nil
-        local visible = ui2.Visible and v200 ~= nil and not v201
+        local v199 = if v24 ~= 0 then v23[v24] else nil
+        local v200 = v199 and weaponInfo.AmmoOf(v199.weaponId)
+        local v201 = reserveOf(v200)
+        local v202 = a8.PlayerGui:FindFirstChild("CombatHUD") ~= nil
+        local visible = ui2.Visible and v201 ~= nil and not v202
         parent.Visible = visible
 
-        if not visible or not v198 then
-            v196 = -1
+        if not visible or not v199 then
+            v197 = -1
             return
         end
 
-        local v203
         local v204
-        local v205 = v198.tool
-        v205 = v205 and v205:GetAttribute("Ammo")
+        local v205
+        local v206 = v199.tool
+        v206 = v206 and v206:GetAttribute("Ammo")
 
-        if type(v205) ~= "number" then
-            v203 = 0
+        if type(v206) ~= "number" then
+            v204 = 0
         else
-            v203 = v205
+            v204 = v206
         end
 
-        local v206 = v200 + v203
-        local v207 = weaponInfo.AmmoDef(v199)
+        local v207 = v201 + v204
+        local v208 = weaponInfo.AmmoDef(v200)
         local stringUpper = string.upper
-        local name = v207 and v207.name or "AMMO"
-        v195.Text = "OUT OF " .. stringUpper(name)
-        v195.Visible = v206 <= 0
-        v194.Visible = 0 < v206
-        v194.Text = tostring(v206)
+        local name = v208 and v208.name or "AMMO"
+        v196.Text = "OUT OF " .. stringUpper(name)
+        v196.Visible = v207 <= 0
+        v195.Visible = 0 < v207
+        v195.Text = tostring(v207)
 
-        if not (v206 <= 3) then
-            v204 = colors.Text
+        if not (v207 <= 3) then
+            v205 = colors.Text
         else
-            v204 = colors.Warning
+            v205 = colors.Warning
         end
 
-        v194.TextColor3 = v204
+        v195.TextColor3 = v205
 
-        if v206 ~= v196 then
-            if v206 < v196 and 0 < v206 then
-                ui.Bump(v194, 0.15)
-            elseif v206 <= 0 and 0 < v196 then
-                ui.Pop(v195, 1.3)
+        if v207 ~= v197 then
+            if v207 < v197 and 0 < v207 then
+                ui.Bump(v195, 0.15)
+            elseif v207 <= 0 and 0 < v197 then
+                ui.Pop(v196, 1.3)
             end
 
-            v196 = v206
+            v197 = v207
         end
     end
 
     hotbar.RefreshCrosshairAmmo = refreshCrosshairAmmo
     a8.HeldWeaponChanged:Connect(refreshCrosshairAmmo)
-    local v210 = {}
+    local v211 = {}
 
-    local function hookAmmoAttrs(a212)
+    local function hookAmmoAttrs(a213)
         --[[
           name: hookAmmoAttrs
-          line: 698
+          line: 712
           upvalues:
-            v210 (copy, index: 1)
+            v211 (copy, index: 1)
             v23 (copy, index: 2)
             refreshState (copy, index: 3)
             refreshCrosshairAmmo (copy, index: 4)
             localPlayer (copy, index: 5)
         ]]
-        for _, v214 in v210 do
-            v214:Disconnect()
+        for _, v215 in v211 do
+            v215:Disconnect()
         end
 
-        table.clear(v210)
+        table.clear(v211)
 
         local function onAttr(text: string)
             --[[
               name: onAttr
-              line: 703
+              line: 717
               upvalues:
                 v23 (copy, index: 1)
                 refreshState (copy, index: 2)
                 refreshCrosshairAmmo (copy, index: 3)
             ]]
-            if string.sub(text, 1, 5) == "Ammo_" then
+            if string.sub(text, 1, 5) == "Ammo_" or text == "AmmoFree" then
                 for key in v23 do
                     refreshState(key)
                 end
@@ -1095,11 +1112,11 @@ function hotbar.Init(a8)
             end
         end
 
-        if a212 then
-            table.insert(v210, a212.AttributeChanged:Connect(onAttr))
+        if a213 then
+            table.insert(v211, a213.AttributeChanged:Connect(onAttr))
         end
 
-        table.insert(v210, localPlayer.AttributeChanged:Connect(onAttr))
+        table.insert(v211, localPlayer.AttributeChanged:Connect(onAttr))
     end
 
     hookAmmoAttrs(localPlayer.Character)
@@ -1107,7 +1124,7 @@ function hotbar.Init(a8)
     localPlayer.CharacterAdded:Connect(
         function(character: Model)
             --[[
-              line: 718
+              line: 732
               upvalues:
                 rewatch (copy, index: 1)
                 hookAmmoAttrs (copy, index: 2)
@@ -1121,7 +1138,7 @@ function hotbar.Init(a8)
                 humanoid.Died:Connect(
                     function()
                         --[[
-                          line: 723
+                          line: 737
                           upvalues:
                             hotbar (copy, index: 1)
                         ]]
@@ -1137,7 +1154,7 @@ function hotbar.Init(a8)
     local function humanoid()
         --[[
           name: humanoid
-          line: 731
+          line: 745
           upvalues:
             localPlayer (copy, index: 1)
         ]]
@@ -1150,7 +1167,7 @@ function hotbar.Init(a8)
     local function combat()
         --[[
           name: combat
-          line: 739
+          line: 753
           upvalues:
             result (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -1176,7 +1193,7 @@ function hotbar.Init(a8)
 
     equip = function(key)
         --[[
-          line: 752
+          line: 766
           upvalues:
             v23 (copy, index: 1)
             ui (copy, index: 2)
@@ -1186,9 +1203,9 @@ function hotbar.Init(a8)
             isBusy (ref,  index: 6)
             rebuild (copy, index: 7)
         ]]
-        local v229 = v23[key]
+        local v230 = v23[key]
 
-        if v229 and v229.tool then
+        if v230 and v230.tool then
             local character = localPlayer.Character
             local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 
@@ -1196,22 +1213,22 @@ function hotbar.Init(a8)
                 return
             end
 
-            local v232 = combat()
-            local v233 = v229.tool.Parent == localPlayer.Character
+            local v233 = combat()
+            local v234 = v230.tool.Parent == localPlayer.Character
 
-            if v232 and type(v232.Wanted) == "function" then
-                v233 = v233 and v232.Wanted() == v229.tool
+            if v233 and type(v233.Wanted) == "function" then
+                v234 = v234 and v233.Wanted() == v230.tool
             end
 
-            if v233 then
-                ui.Bump(v229.icon, 0.1)
+            if v234 then
+                ui.Bump(v230.icon, 0.1)
                 return
             end
 
-            if v232 then
-                v232.Equip(v229.tool)
+            if v233 then
+                v233.Equip(v230.tool)
             else
-                humanoid:EquipTool(v229.tool)
+                humanoid:EquipTool(v230.tool)
             end
 
             if isBusy then
@@ -1223,7 +1240,7 @@ function hotbar.Init(a8)
             task.defer(
                 function()
                     --[[
-                      line: 605
+                      line: 619
                       upvalues:
                         isBusy (ref,  index: 1)
                         rebuild (copy, index: 2)
@@ -1236,24 +1253,24 @@ function hotbar.Init(a8)
             return
         end
 
-        if v229 then
-            ui.Shake(v229.holder, 4)
+        if v230 then
+            ui.Shake(v230.holder, 4)
         end
     end
 
     hotbar.Equip = equip
 
-    a8.Debug.equip = function(a234)
+    a8.Debug.equip = function(a235)
         --[[
-          line: 781
+          line: 795
           upvalues:
             equip (ref,  index: 1)
             v71 (ref,  index: 2)
             localPlayer (copy, index: 3)
             v7 (copy, index: 4)
         ]]
-        local v235
-        equip(a234)
+        local v236
+        equip(a235)
         local character = if v71 then v71.character else localPlayer.Character
         local tool = character and character:FindFirstChildOfClass("Tool")
         if not tool then
@@ -1263,61 +1280,62 @@ function hotbar.Init(a8)
         local slotIndex = tool:GetAttribute("SlotIndex")
 
         if type(slotIndex) == "number" and 1 <= slotIndex and slotIndex <= 6 then
-            v235 = slotIndex
+            v236 = slotIndex
         else
             local slot = tool:GetAttribute("Slot")
 
             if type(slot) ~= "string" then
-                v235 = nil
+                v236 = nil
             else
-                v235 = v7[slot]
+                v236 = v7[slot]
             end
         end
 
-        return v235 or 0
+        return v236 or 0
     end
 
-    local function cycle(a241)
+    local function cycle(a242)
         --[[
           name: cycle
-          line: 786
+          line: 800
           upvalues:
             v24 (ref,  index: 1)
             v23 (copy, index: 2)
             equip (ref,  index: 3)
         ]]
-        local v242
-
-        if v24 ~= 0 then
-            v242 = v24
-        else
-            v242 = not (0 < a241) and 7 or 0
-        end
-
         local v243
 
-        for index = 1, 6 do
-            v243 = (v242 - 1 + (a241 * index)) % 6 + 1
+        if v24 ~= 0 then
+            v243 = v24
+        else
+            v243 = not (0 < a242) and 7 or 0
+        end
 
-            if v23[v243].tool then
-                equip(v243)
+        local v244
+
+        for index = 1, 6 do
+            v244 = (v243 - 1 + (a242 * index)) % 6 + 1
+
+            if v23[v244].tool then
+                equip(v244)
                 return
             end
         end
     end
 
-    local function inputBlocked(a246)
+    local function inputBlocked(a247)
         --[[
           name: inputBlocked
-          line: 797
+          line: 811
           upvalues:
             userInputService (copy, index: 1)
             a8 (copy, index: 2)
             ui2 (copy, index: 3)
         ]]
-        if a246 or userInputService:GetFocusedTextBox() then
+        if a247 or userInputService:GetFocusedTextBox() then
             return true
         end
+
         if not a8.MenuManager.RecentlyOpen(0.2) and not a8.HudHidden then
             return not ui2.Visible
         end
@@ -1328,7 +1346,7 @@ function hotbar.Init(a8)
     local function equipLast()
         --[[
           name: equipLast
-          line: 807
+          line: 821
           upvalues:
             v26 (ref,  index: 1)
             v24 (ref,  index: 2)
@@ -1342,9 +1360,9 @@ function hotbar.Init(a8)
 
     Keybinds.OnInput(
         "Began",
-        function(a248, a249)
+        function(a249, a250)
             --[[
-              line: 812
+              line: 826
               upvalues:
                 Keybinds (copy, index: 1)
                 userInputService (copy, index: 2)
@@ -1357,39 +1375,39 @@ function hotbar.Init(a8)
                 cycle (copy, index: 9)
                 v6 (copy, index: 10)
             ]]
-            local isPad = Keybinds.IsPad(a248, "PrevItem")
-            local isPad2 = Keybinds.IsPad(a248, "NextItem")
-            local isPad3 = Keybinds.IsPad(a248, "LastItem")
+            local isPad = Keybinds.IsPad(a249, "PrevItem")
+            local isPad2 = Keybinds.IsPad(a249, "NextItem")
+            local isPad3 = Keybinds.IsPad(a249, "LastItem")
 
             if not isPad and not isPad2 and not isPad3 then
-                local v253 = Keybinds.ActionOf(a248)
+                local v254 = Keybinds.ActionOf(a249)
 
-                if not v253
-                    or a249
+                if not v254
+                    or a250
                     or userInputService:GetFocusedTextBox()
                     or a8.MenuManager.RecentlyOpen(0.2)
                     or a8.HudHidden
                     or not ui2.Visible
                 then
                     return
-                elseif const v254 = v6[v253] then
-                    equip(v254)
+                elseif const v255 = v6[v254] then
+                    equip(v255)
                     return
                 end
 
-                if v253 == "LastItem" and v26 ~= 0 and v26 ~= v24 and v23[v26].tool then
+                if v254 == "LastItem" and v26 ~= 0 and v26 ~= v24 and v23[v26].tool then
                     equip(v26)
                 end
 
                 return
             end
 
-            local v255 = not not (userInputService:GetFocusedTextBox()
+            local v256 = not not (userInputService:GetFocusedTextBox()
                 or a8.MenuManager.RecentlyOpen(0.2)
                 or a8.HudHidden
                 or not ui2.Visible)
 
-            if v255 or a8.MenuManager.PadBlocked() then
+            if v256 or a8.MenuManager.PadBlocked() then
                 return
             end
 
@@ -1398,8 +1416,8 @@ function hotbar.Init(a8)
                     equip(v26)
                 end
             else
-                local v256 = isPad and -1 or 1
-                cycle(v256)
+                local v257 = isPad and -1 or 1
+                cycle(v257)
             end
         end
     )
@@ -1407,7 +1425,7 @@ function hotbar.Init(a8)
     userInputService.InputChanged:Connect(
         function(input: InputObject, gameProcessedEvent: boolean)
             --[[
-              line: 839
+              line: 853
               upvalues:
                 userInputService (copy, index: 1)
                 a8 (copy, index: 2)
@@ -1421,8 +1439,8 @@ function hotbar.Init(a8)
                 and not a8.HudHidden
                 and ui2.Visible
             then
-                local v259 = not (0 < input.Position.Z) and 1 or -1
-                cycle(v259)
+                local v260 = not (0 < input.Position.Z) and 1 or -1
+                cycle(v260)
             end
         end
     )
@@ -1430,7 +1448,7 @@ function hotbar.Init(a8)
     function hotbar.RefreshVisible()
         --[[
           name: RefreshVisible
-          line: 846
+          line: 860
           upvalues:
             hotbar (copy, index: 1)
             a8 (copy, index: 2)
@@ -1440,24 +1458,24 @@ function hotbar.Init(a8)
             ui (copy, index: 6)
             theme (copy, index: 7)
         ]]
-        local v260 = hotbar.HasTools == true
+        local v261 = hotbar.HasTools == true
             and not a8.HudHidden
             and state.IsAlive()
             and state.Get("CombatMode") ~= false
             and not state.Watching()
 
         if v71 then
-            v260 = hotbar.HasTools == true
+            v261 = hotbar.HasTools == true
         end
 
         if hotbar.RefreshCrosshairAmmo then
             task.defer(hotbar.RefreshCrosshairAmmo)
         end
 
-        if v260 ~= ui2.Visible then
-            ui2.Visible = v260
+        if v261 ~= ui2.Visible then
+            ui2.Visible = v261
 
-            if v260 then
+            if v261 then
                 ui.SlideIn(ui2, Vector2.new(0, 30), theme.Tween.PopSmall)
             end
         end
@@ -1466,13 +1484,13 @@ function hotbar.Init(a8)
     a8.HudHiddenChanged:Connect(hotbar.RefreshVisible)
 
     state.AttrChanged:Connect(
-        function(a261)
+        function(a262)
             --[[
-              line: 864
+              line: 878
               upvalues:
                 hotbar (copy, index: 1)
             ]]
-            if a261 == "Alive" or a261 == "State" or a261 == "CombatMode" or a261 == "Spectating" then
+            if a262 == "Alive" or a262 == "State" or a262 == "CombatMode" or a262 == "Spectating" then
                 hotbar.RefreshVisible()
             end
         end
@@ -1481,7 +1499,7 @@ function hotbar.Init(a8)
     function hotbar.SetReplaySource(replaySource)
         --[[
           name: SetReplaySource
-          line: 870
+          line: 884
           upvalues:
             v71 (ref,  index: 1)
             rewatch (copy, index: 2)
@@ -1491,8 +1509,8 @@ function hotbar.Init(a8)
         ]]
         v71 = replaySource
         rewatch()
-        local v263 = if replaySource then replaySource.model else localPlayer.Character
-        hookAmmoAttrs(v263)
+        local v264 = if replaySource then replaySource.model else localPlayer.Character
+        hookAmmoAttrs(v264)
         hotbar.RefreshVisible()
     end
 

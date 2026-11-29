@@ -969,12 +969,15 @@ local function aimSegments(result, focus)
             if fighter ~= focus then
                 continue
             end
+
             if typeof(data.origin) ~= "Vector3" then
                 continue
             end
+
             if typeof(data.velocity) ~= "Vector3" then
                 continue
             end
+
             if not (0.1 < data.velocity.Magnitude) then
                 continue
             end
@@ -1294,9 +1297,11 @@ local function step(a286)
                 if not puppet.hold then
                     continue
                 end
+
                 if not puppet.alive then
                     continue
                 end
+
                 if not puppet.visible then
                     continue
                 end
@@ -1349,9 +1354,11 @@ local function step(a286)
                     if not puppet2.visible then
                         continue
                     end
+
                     if not puppet2.alive then
                         continue
                     end
+
                     if not state2.present then
                         continue
                     end
@@ -1363,9 +1370,11 @@ local function step(a286)
                     if not (0.5 < magnitude) then
                         continue
                     end
+
                     if not (magnitude < 16) then
                         continue
                     end
+
                     if not (0.2 < vector32.Unit:Dot(unit)) then
                         continue
                     end
@@ -1507,9 +1516,11 @@ local function cleanup(a352)
                 if descendant.Name ~= "StickWeld" then
                     continue
                 end
+
                 if not descendant.Part0 then
                     continue
                 end
+
                 if not descendant.Part0:IsDescendantOf(a352.folder) then
                     continue
                 end
@@ -1756,6 +1767,7 @@ function v21.Play(payload)
         end
 
         params.FilterDescendantsInstances = filterDescendantsInstances
+        require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("ShotPass")).Apply(params)
         local setWorld = Director.SetWorld
         local v398 = map and {map} or {}
         setWorld(v398)
@@ -1804,7 +1816,7 @@ function v21.Play(payload)
         if const effects = v24.Effects then
             effects.ParamsOverride = function(a405)
                 --[[
-                  line: 943
+                  line: 945
                   upvalues:
                     v41 (ref,  index: 1)
                     v401 (copy, index: 2)
@@ -1823,7 +1835,7 @@ function v21.Play(payload)
         local function makePuppet(a409, a410: boolean?)
             --[[
               name: makePuppet
-              line: 952
+              line: 954
               upvalues:
                 result (copy, index: 1)
                 v401 (copy, index: 2)
@@ -1940,7 +1952,7 @@ function v21.Play(payload)
                         v412.model,
                         function()
                             --[[
-                              line: 1033
+                              line: 1035
                               upvalues:
                                 v401 (copy, index: 1)
                                 a409 (copy, index: 2)
@@ -2004,7 +2016,7 @@ function v21.Play(payload)
         task.spawn(
             function()
                 --[[
-                  line: 1062
+                  line: 1064
                   upvalues:
                     result (copy, index: 1)
                     v41 (ref,  index: 2)
@@ -2044,7 +2056,7 @@ function v21.Play(payload)
             child.INTRO_TIME,
             function()
                 --[[
-                  line: 1086
+                  line: 1088
                   upvalues:
                     v41 (ref,  index: 1)
                     v401 (copy, index: 2)
@@ -2080,7 +2092,7 @@ end
 function v21.DebugFreeze(a453)
     --[[
       name: DebugFreeze
-      line: 1102
+      line: 1104
       upvalues:
         v271 (ref, index: 1)
         v272 (ref, index: 2)
@@ -2092,7 +2104,7 @@ end
 function v21.DebugRate(a454: number)
     --[[
       name: DebugRate
-      line: 1108
+      line: 1110
       upvalues:
         clampedValue (ref, index: 1)
     ]]
@@ -2106,7 +2118,7 @@ end
 function v21.DebugCamLog(a455)
     --[[
       name: DebugCamLog
-      line: 1114
+      line: 1116
       upvalues:
         v79 (ref,  index: 1)
         Clip (copy, index: 2)
@@ -2132,7 +2144,7 @@ end
 function v21.DebugPuppet(a457)
     --[[
       name: DebugPuppet
-      line: 1129
+      line: 1131
       upvalues:
         v41 (ref, index: 1)
     ]]
@@ -2153,7 +2165,7 @@ end
 function v21.DebugAnim()
     --[[
       name: DebugAnim
-      line: 1143
+      line: 1145
       upvalues:
         v41 (ref, index: 1)
     ]]
@@ -2200,7 +2212,7 @@ end
 function v21.DebugState()
     --[[
       name: DebugState
-      line: 1171
+      line: 1173
       upvalues:
         v41 (ref,  index: 1)
         clipTime (copy, index: 2)

@@ -2,7 +2,9 @@ local v1 = {
     GAME_NAME = "Tribes",
     TEAM_SIZE = 3,
     DEFAULT_MODE = "3v3",
-    MODES = {["3v3"] = {teamSize = 3, matchHumans = 6}, ["1v1"] = {teamSize = 1, matchHumans = 2}},
+    MODES = {["3v3"] = {teamSize = 3, matchHumans = 6}, ["1v1"] = {teamSize = 1, matchHumans = 2}, gungame = {teamSize = 1, matchHumans = 6, ffa = true, fighters = 6}},
+    MENU_MODES = {"3v3", "gungame"},
+    FEATURED_MODE = "gungame",
     DUEL_TROPHY_MULT = 0.65,
     DUEL_UNLOCK_MATCHES = 3,
     ROUNDS_TO_WIN = 3,
@@ -82,10 +84,15 @@ local v1 = {
     ENEMY_COLOR = Color3.fromRGB(255, 72, 72)
 }
 
+if game.PlaceId == v1.STAGING_PLACE_ID then
+    v1.MENU_MODES = {"3v3", "gungame"}
+    v1.DUEL_UNLOCK_MATCHES = 0
+end
+
 function v1.Mode(modeKey)
     --[[
       name: Mode
-      line: 178
+      line: 201
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -96,15 +103,36 @@ function v1.Mode(modeKey)
     return v1.DEFAULT_MODE
 end
 
-function v1.ArenaSlotCenter(a3)
+function v1.IsFfa(modeKey)
     --[[
-      name: ArenaSlotCenter
-      line: 182
+      name: IsFfa
+      line: 206
       upvalues:
         v1 (copy, index: 1)
     ]]
-    local v4 = a3 - 1
-    return v1.ARENA_ORIGIN + Vector3.new((v4 % v1.ARENA_COLUMNS) * v1.ARENA_SPACING, 0, (v4 // v1.ARENA_COLUMNS) * v1.ARENA_SPACING)
+    local mode = type(modeKey) == "string" and v1.MODES[modeKey]
+    return mode ~= nil and mode ~= false and (mode.ffa == true)
+end
+
+function v1.InMenu(target)
+    --[[
+      name: InMenu
+      line: 212
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    return target == v1.DEFAULT_MODE or table.find(v1.MENU_MODES, target) ~= nil
+end
+
+function v1.ArenaSlotCenter(a6)
+    --[[
+      name: ArenaSlotCenter
+      line: 216
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    local v7 = a6 - 1
+    return v1.ARENA_ORIGIN + Vector3.new((v7 % v1.ARENA_COLUMNS) * v1.ARENA_SPACING, 0, (v7 // v1.ARENA_COLUMNS) * v1.ARENA_SPACING)
 end
 
 return v1

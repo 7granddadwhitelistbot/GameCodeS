@@ -11,7 +11,7 @@ return {
     Init = (function(a9)
         --[[
           name: Init
-          line: 60
+          line: 61
           upvalues:
             players (copy, index: 1)
             Tribes (copy, index: 2)
@@ -42,7 +42,7 @@ return {
         local function modelName(character: Model)
             --[[
               name: modelName
-              line: 124
+              line: 125
               upvalues:
                 players (copy, index: 1)
             ]]
@@ -54,7 +54,7 @@ return {
         local function escape(text: string)
             --[[
               name: escape
-              line: 133
+              line: 134
             ]]
             return (string.gsub(string.gsub(string.gsub(text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"))
         end
@@ -62,7 +62,7 @@ return {
         local function levelOf(character)
             --[[
               name: levelOf
-              line: 139
+              line: 140
               upvalues:
                 players (copy, index: 1)
             ]]
@@ -83,7 +83,7 @@ return {
         local function levelPrefix(character: Model)
             --[[
               name: levelPrefix
-              line: 148
+              line: 149
               upvalues:
                 levelOf (copy, index: 1)
             ]]
@@ -93,7 +93,7 @@ return {
         local function tribeOf(character)
             --[[
               name: tribeOf
-              line: 155
+              line: 156
               upvalues:
                 players (copy, index: 1)
             ]]
@@ -110,6 +110,7 @@ return {
             if type(tribeTag) ~= "string" or tribeTag == "" then
                 return nil, nil
             end
+
             if type(tribeColor1) ~= "number" then
                 return tribeTag, 1
             end
@@ -120,7 +121,7 @@ return {
         local function tribePrefix(character: Model, a45)
             --[[
               name: tribePrefix
-              line: 168
+              line: 169
               upvalues:
                 tribeOf (copy, index: 1)
                 Tribes (copy, index: 2)
@@ -129,6 +130,7 @@ return {
             if not text then
                 return ""
             end
+
             if not a45 then
                 return "[" .. text .. "] "
             end
@@ -139,7 +141,7 @@ return {
         local function isFighterTagged(instance: Instance)
             --[[
               name: isFighterTagged
-              line: 179
+              line: 180
               upvalues:
                 collectionService (copy, index: 1)
             ]]
@@ -149,7 +151,7 @@ return {
         local function roleOf(character)
             --[[
               name: roleOf
-              line: 183
+              line: 184
               upvalues:
                 state (copy, index: 1)
                 players (copy, index: 2)
@@ -182,6 +184,7 @@ return {
             if type(team) ~= "number" or team == 0 then
                 return "none"
             end
+
             if team == state.MyTeam() then
                 return "ally"
             end
@@ -192,7 +195,7 @@ return {
         local function ensureBillboard(a59)
             --[[
               name: ensureBillboard
-              line: 207
+              line: 208
               upvalues:
                 ui (copy, index: 1)
                 parent (copy, index: 2)
@@ -232,7 +235,7 @@ return {
             local function place()
                 --[[
                   name: place
-                  line: 245
+                  line: 246
                   upvalues:
                     ui3 (copy, index: 1)
                     bbRank (copy, index: 2)
@@ -253,7 +256,7 @@ return {
         local function paintRank(a73)
             --[[
               name: paintRank
-              line: 258
+              line: 259
               upvalues:
                 players (copy, index: 1)
                 RankArt (copy, index: 2)
@@ -288,7 +291,7 @@ return {
         local function playerOf(a80)
             --[[
               name: playerOf
-              line: 279
+              line: 280
               upvalues:
                 players (copy, index: 1)
             ]]
@@ -298,7 +301,7 @@ return {
         local function lobbyName(a82)
             --[[
               name: lobbyName
-              line: 283
+              line: 284
               upvalues:
                 levelOf (copy, index: 1)
                 tribeOf (copy, index: 2)
@@ -335,7 +338,7 @@ return {
         local function paintQueue(a96)
             --[[
               name: paintQueue
-              line: 292
+              line: 293
               upvalues:
                 players (copy, index: 1)
                 a9 (copy, index: 2)
@@ -400,7 +403,7 @@ return {
         local function ensureFlat(a110)
             --[[
               name: ensureFlat
-              line: 370
+              line: 371
               upvalues:
                 ui (copy, index: 1)
                 parent2 (copy, index: 2)
@@ -439,7 +442,7 @@ return {
         local function paintArmor(a127)
             --[[
               name: paintArmor
-              line: 479
+              line: 480
             ]]
             local flat = a127.flat
             if not flat then
@@ -467,12 +470,13 @@ return {
         local function healthFrac(a132)
             --[[
               name: healthFrac
-              line: 494
+              line: 495
             ]]
             local hum = a132.hum
             if not hum then
                 return 1
             end
+
             if 0 < hum.MaxHealth then
                 return (math.clamp(hum.Health / hum.MaxHealth, 0, 1))
             end
@@ -483,7 +487,7 @@ return {
         local function alive(a135)
             --[[
               name: alive
-              line: 502
+              line: 503
             ]]
             return (a135.hum == nil) or (0 < a135.hum.Health)
         end
@@ -491,7 +495,7 @@ return {
         local function setFaded(faded2, faded: boolean)
             --[[
               name: setFaded
-              line: 507
+              line: 508
             ]]
             if faded2.faded == faded then
                 return
@@ -511,7 +515,7 @@ return {
         local function setMode(mode2, mode)
             --[[
               name: setMode
-              line: 523
+              line: 524
             ]]
             if mode2.mode == mode then
                 return
@@ -522,14 +526,37 @@ return {
             mode2.chevron.Visible = mode == "far"
         end
 
-        local function setOutline(outline, a145: boolean)
+        local v143 = setmetatable({}, {__mode = "k"})
+
+        local function paintOutline(a145)
+            --[[
+              name: paintOutline
+              line: 540
+              upvalues:
+                v143 (copy, index: 1)
+                colors (copy, index: 2)
+            ]]
+            local outline = a145.outline
+            if not outline then
+                return
+            end
+
+            local gunFinal = a145.model:GetAttribute("GunFinal") == true
+            local v148 = gunFinal and os.clock() < (v143[a145.model] or 0)
+            outline.OutlineColor = if gunFinal then colors.Gold else colors.Enemy
+            outline.OutlineTransparency = gunFinal and 0.05 or 0.35
+            outline.DepthMode = if v148 then Enum.HighlightDepthMode.AlwaysOnTop else Enum.HighlightDepthMode.Occluded
+        end
+
+        local function setOutline(outline, a151: boolean)
             --[[
               name: setOutline
-              line: 533
+              line: 552
               upvalues:
                 colors (copy, index: 1)
+                paintOutline (copy, index: 2)
             ]]
-            if a145 and not outline.outline then
+            if a151 and not outline.outline then
                 local trEnemyOutline = Instance.new("Highlight")
                 trEnemyOutline.Name = "TR_EnemyOutline"
                 trEnemyOutline.Adornee = outline.model
@@ -539,17 +566,18 @@ return {
                 trEnemyOutline.OutlineColor = colors.Enemy
                 trEnemyOutline.Parent = outline.model
                 outline.outline = trEnemyOutline
+                paintOutline(outline)
 
                 return
             end
 
-            if not a145 and outline.outline then
+            if not a151 and outline.outline then
                 outline.outline:Destroy()
                 outline.outline = nil
             end
         end
 
-        local v147 = {}
+        local v153 = {}
         local values = table.create(12, 0)
         local values2 = table.create(12, 0)
         local values3 = table.create(12, 0)
@@ -558,15 +586,15 @@ return {
         local function byDistance(left, right)
             --[[
               name: byDistance
-              line: 556
+              line: 576
             ]]
             return left.dist < right.dist
         end
 
-        local function overlaps(endIndex: number, a157, a158, a159, a160)
+        local function overlaps(endIndex: number, a163, a164, a165, a166)
             --[[
               name: overlaps
-              line: 559
+              line: 579
               upvalues:
                 values (copy, index: 1)
                 values3 (copy, index: 2)
@@ -574,13 +602,13 @@ return {
                 values4 (copy, index: 4)
             ]]
             for valueKey = 1, endIndex do
-                if a157 < values[valueKey] + values3[valueKey] then
-                    local v162 = a157 + a159
+                if a163 < values[valueKey] + values3[valueKey] then
+                    local v168 = a163 + a165
 
-                    if values[valueKey] < v162 and a158 < values2[valueKey] + values4[valueKey] then
-                        local v163 = a158 + a160
+                    if values[valueKey] < v168 and a164 < values2[valueKey] + values4[valueKey] then
+                        local v169 = a164 + a166
 
-                        if values2[valueKey] < v163 then
+                        if values2[valueKey] < v169 then
                             return true
                         end
                     end
@@ -595,11 +623,11 @@ return {
         local function step()
             --[[
               name: step
-              line: 569
+              line: 589
               upvalues:
                 workspace (copy, index: 1)
                 a9 (copy, index: 2)
-                v147 (copy, index: 3)
+                v153 (copy, index: 3)
                 byDistance (copy, index: 4)
                 ui (copy, index: 5)
                 overlaps (copy, index: 6)
@@ -616,91 +644,91 @@ return {
             local position = camera.CFrame.Position
             local hudHidden = a9.HudHidden
 
-            for _, v170 in v147 do
-                local head = v170.head
-                v170.onScreen = false
+            for _, v176 in v153 do
+                local head = v176.head
+                v176.onScreen = false
 
-                if head and v170.flat then
+                if head and v176.flat then
                     local worldPoint = head.Position + Vector3.new(0, 1.899999976158142, 0)
-                    v170.dist = (worldPoint - position).Magnitude
-                    local v173, v174 = camera:WorldToViewportPoint(worldPoint)
-                    local v175 = v170.role ~= "ally" and 200 or 450
-                    v170.onScreen = v174 and 0 < v173.Z and v170.dist <= v175 and not hudHidden
-                    v170.sx, v170.sy = v173.X, v173.Y
+                    v176.dist = (worldPoint - position).Magnitude
+                    local v179, v180 = camera:WorldToViewportPoint(worldPoint)
+                    local v181 = v176.role ~= "ally" and 200 or 450
+                    v176.onScreen = v180 and 0 < v179.Z and v176.dist <= v181 and not hudHidden
+                    v176.sx, v176.sy = v179.X, v179.Y
                     continue
                 end
 
-                v170.dist = math.huge
+                v176.dist = math.huge
             end
 
-            table.sort(v147, byDistance)
-            local v176 = 0
-            local v177 = 0
-            local v178 = -1
+            table.sort(v153, byDistance)
+            local v182 = 0
+            local v183 = 0
+            local v184 = -1
             local scoreboard = a9.Scoreboard
 
             if scoreboard and scoreboard.Parent and 0 < scoreboard.AbsoluteSize.X then
                 local parent = scoreboard.Parent
 
                 if parent.Visible then
-                    v176 = scoreboard.AbsolutePosition.X - 8
-                    v177 = scoreboard.AbsolutePosition.X + scoreboard.AbsoluteSize.X + 8
-                    v178 = scoreboard.AbsolutePosition.Y + scoreboard.AbsoluteSize.Y + 6
+                    v182 = scoreboard.AbsolutePosition.X - 8
+                    v183 = scoreboard.AbsolutePosition.X + scoreboard.AbsoluteSize.X + 8
+                    v184 = scoreboard.AbsolutePosition.Y + scoreboard.AbsoluteSize.Y + 6
                 end
             end
 
             local writeIndex = 0
             local scale = ui.Scale
-            local v183 = ui.Compact and 1.3 or 1
-            local v184 = scale * v183
+            local v189 = ui.Compact and 1.3 or 1
+            local v190 = scale * v189
 
-            for _, v186 in v147 do
-                if const flat = v186.flat then
-                    if v186.onScreen then
-                        local v188, v189
-                        local bucket = v186.dist < 35 and 1 or v186.dist < 90 and 2 or 3
+            for _, v192 in v153 do
+                if const flat = v192.flat then
+                    if v192.onScreen then
+                        local v194, v195
+                        local bucket = v192.dist < 35 and 1 or v192.dist < 90 and 2 or 3
 
                         if bucket ~= flat.bucket then
                             flat.bucket = bucket
-                            flat.scale.Scale = v184 * ((bucket ~= 1 and (bucket ~= 2 and 0.72 or 0.85)) or 1)
+                            flat.scale.Scale = v190 * ((bucket ~= 1 and (bucket ~= 2 and 0.72 or 0.85)) or 1)
                         end
 
                         local scale2 = flat.scale.Scale
-                        local mode = v186.role == "ally" and 60 < v186.dist and "far" or "full"
-                        local v193 = ((mode ~= "full" and (mode ~= "far" and 14 or 26)) or 38) * scale2
+                        local mode = v192.role == "ally" and 60 < v192.dist and "far" or "full"
+                        local v199 = ((mode ~= "full" and (mode ~= "far" and 14 or 26)) or 38) * scale2
 
                         if mode == "full" then
-                            v188 = 150
-                            v189 = v186
+                            v194 = 150
+                            v195 = v192
                         else
-                            v188 = 100
-                            v189 = v186
+                            v194 = 100
+                            v195 = v192
                         end
 
-                        local v194 = v188 * scale2
-                        local v195 = v189.sx - v194 / 2
-                        local v196 = v189.sy
+                        local v200 = v194 * scale2
+                        local v201 = v195.sx - v200 / 2
+                        local v202 = v195.sy
                         local count = 0
 
-                        while count < 2 and overlaps(writeIndex, v195, v196 - v193, v194, v193) do
-                            v196 -= v193 + 2
+                        while count < 2 and overlaps(writeIndex, v201, v202 - v199, v200, v199) do
+                            v202 -= v199 + 2
                             count += 1
                         end
 
-                        if overlaps(writeIndex, v195, v196 - v193, v194, v193) then
+                        if overlaps(writeIndex, v201, v202 - v199, v200, v199) then
                             mode = "bar"
-                            v193 = 14 * scale2
+                            v199 = 14 * scale2
                         end
 
-                        if 0 < v178 and v176 < v189.sx and v189.sx < v177 and v196 - v193 < v178 then
-                            v196 = v178 + v193
+                        if 0 < v184 and v182 < v195.sx and v195.sx < v183 and v202 - v199 < v184 then
+                            v202 = v184 + v199
                         end
 
                         if writeIndex < 12 then
                             writeIndex += 1
-                            values[writeIndex], values2[writeIndex] = v195, v196 - v193
-                            values3[writeIndex] = v194
-                            values4[writeIndex] = v193
+                            values[writeIndex], values2[writeIndex] = v201, v202 - v199
+                            values3[writeIndex] = v200
+                            values4[writeIndex] = v199
                         end
 
                         if flat.mode ~= mode then
@@ -709,7 +737,7 @@ return {
                             flat.chevron.Visible = mode == "far"
                         end
 
-                        flat.frame.Position = UDim2.fromOffset(math.floor(v189.sx + 0.5), (math.floor(v196 + 0.5)))
+                        flat.frame.Position = UDim2.fromOffset(math.floor(v195.sx + 0.5), (math.floor(v202 + 0.5)))
                         flat.frame.Visible = true
                     else
                         flat.frame.Visible = false
@@ -718,42 +746,42 @@ return {
             end
         end
 
-        local function wantsPlate(a199)
+        local function wantsPlate(a205)
             --[[
               name: wantsPlate
-              line: 646
+              line: 666
             ]]
-            local v200 = false
+            local v206 = false
 
-            if a199.head ~= nil then
-                v200 = a199.hum == nil or 0 < a199.hum.Health
-                return v200 and (a199.role == "ally" or a199.role == "enemy" and a199.visibleLOS)
+            if a205.head ~= nil then
+                v206 = a205.hum == nil or 0 < a205.hum.Health
+                return v206 and (a205.role == "ally" or a205.role == "enemy" and a205.visibleLOS)
             end
 
-            return v200
+            return v206
         end
 
-        local function wantsOutline(a202)
+        local function wantsOutline(a208)
             --[[
               name: wantsOutline
-              line: 649
+              line: 669
             ]]
-            local v203 = false
+            local v209 = false
 
-            if a202.role == "enemy" then
-                v203 = a202.hum == nil or 0 < a202.hum.Health
-                return v203 and a202.head ~= nil and not a202.smoked
+            if a208.role == "enemy" then
+                v209 = a208.hum == nil or 0 < a208.hum.Health
+                return v209 and a208.head ~= nil and not a208.smoked
             end
 
-            return v203
+            return v209
         end
 
         local function refreshActive()
             --[[
               name: refreshActive
-              line: 652
+              line: 672
               upvalues:
-                v147 (copy, index: 1)
+                v153 (copy, index: 1)
                 v21 (copy, index: 2)
                 setOutline (copy, index: 3)
                 renderSteppedConnection (ref,  index: 4)
@@ -761,34 +789,34 @@ return {
                 step (copy, index: 6)
                 alive (copy, index: 7)
             ]]
-            table.clear(v147)
+            table.clear(v153)
 
             for _, outline in v21 do
-                local v207 = outline.head ~= nil
+                local v213 = outline.head ~= nil
                     and alive(outline)
                     and (outline.role == "ally" or outline.role == "enemy" and outline.visibleLOS)
-                v207 = v207 and #v147 < 12
-                outline.listed = v207
+                v213 = v213 and #v153 < 12
+                outline.listed = v213
 
-                if v207 then
-                    table.insert(v147, outline)
+                if v213 then
+                    table.insert(v153, outline)
                 elseif outline.flat then
                     outline.flat.frame.Visible = false
                 end
 
-                local v208 = outline.role == "enemy"
+                local v214 = outline.role == "enemy"
                     and alive(outline)
                     and outline.head ~= nil
                     and not outline.smoked
-                setOutline(outline, v208)
+                setOutline(outline, v214)
             end
 
-            if 0 < #v147 and not renderSteppedConnection then
+            if 0 < #v153 and not renderSteppedConnection then
                 renderSteppedConnection = runService.RenderStepped:Connect(step)
                 return
             end
 
-            if #v147 == 0 and renderSteppedConnection then
+            if #v153 == 0 and renderSteppedConnection then
                 renderSteppedConnection:Disconnect()
                 renderSteppedConnection = nil
             end
@@ -797,22 +825,22 @@ return {
         ui.ScaleChanged:Connect(
             function()
                 --[[
-                  line: 671
+                  line: 691
                   upvalues:
                     v21 (copy, index: 1)
                 ]]
-                for _, v210 in v21 do
-                    if v210.flat then
-                        v210.flat.bucket = 0
+                for _, v216 in v21 do
+                    if v216.flat then
+                        v216.flat.bucket = 0
                     end
                 end
             end
         )
 
-        local function paint(a212)
+        local function paint(a218)
             --[[
               name: paint
-              line: 679
+              line: 699
               upvalues:
                 ensureFlat (copy, index: 1)
                 backgroundColor3 (copy, index: 2)
@@ -828,82 +856,82 @@ return {
                 paintQueue (copy, index: 12)
                 refreshActive (copy, index: 13)
             ]]
-            local role = a212.role
+            local role = a218.role
 
             if role == "ally" or role == "enemy" then
-                local v214 = ensureFlat(a212)
-                local v215 = if role == "ally" then backgroundColor3 else v18
-                local v216 = levelOf(a212.model)
-                v214.level.Text = not v216 and "" or string.format("[%d]", v216)
-                local v217
-                local v218
-                v214.level.Visible = v216 ~= nil
-                local name = v214.name
-                local v221 = if const v220 = tribeOf(a212.model) then "[" .. v220 .. "] " else ""
-                local v222 = a212.model
-                local displayName = v222:GetAttribute("DisplayName")
+                local v220 = ensureFlat(a218)
+                local v221 = if role == "ally" then backgroundColor3 else v18
+                local v222 = levelOf(a218.model)
+                v220.level.Text = not v222 and "" or string.format("[%d]", v222)
+                local v223
+                local v224
+                v220.level.Visible = v222 ~= nil
+                local name = v220.name
+                local v227 = if const v226 = tribeOf(a218.model) then "[" .. v226 .. "] " else ""
+                local v228 = a218.model
+                local displayName = v228:GetAttribute("DisplayName")
 
                 if type(displayName) == "string" and displayName ~= "" then
-                    v217 = displayName
+                    v223 = displayName
                 else
-                    v217 = if const player = players:GetPlayerFromCharacter(v222) then player.DisplayName else v222.Name
+                    v223 = if const player = players:GetPlayerFromCharacter(v228) then player.DisplayName else v228.Name
                 end
 
-                name.Text = v221 .. v217
-                v214.name.TextColor3 = v215
-                v214.fill.BackgroundColor3 = v215
-                local fill = v214.fill
+                name.Text = v227 .. v223
+                v220.name.TextColor3 = v221
+                v220.fill.BackgroundColor3 = v221
+                local fill = v220.fill
                 local udim2FromScale = UDim2.fromScale
-                v218 = if const hum = a212.hum then not (0 < hum.MaxHealth) and 0
+                v224 = if const hum = a218.hum then not (0 < hum.MaxHealth) and 0
                     or math.clamp(hum.Health / hum.MaxHealth, 0, 1) else 1
-                fill.Size = udim2FromScale(v218, 1)
-                v214.chevron:FindFirstChild("Tri").BackgroundColor3 = v215
-                paintArmor(a212)
+                fill.Size = udim2FromScale(v224, 1)
+                v220.chevron:FindFirstChild("Tri").BackgroundColor3 = v221
+                paintArmor(a218)
 
-                if role == "enemy" and v214.faded ~= false then
-                    v214.faded = false
-                    v214.name.TextTransparency = 0
-                    v214.nameStroke.Transparency = 0.1
-                    v214.level.TextTransparency = 0
-                    v214.levelStroke.Transparency = 0.1
-                    v214.fill.BackgroundTransparency = 0
-                    v214.barBg.BackgroundTransparency = 0.3
-                    v214.chevron:FindFirstChild("Tri").BackgroundTransparency = 0
+                if role == "enemy" and v220.faded ~= false then
+                    v220.faded = false
+                    v220.name.TextTransparency = 0
+                    v220.nameStroke.Transparency = 0.1
+                    v220.level.TextTransparency = 0
+                    v220.levelStroke.Transparency = 0.1
+                    v220.fill.BackgroundTransparency = 0
+                    v220.barBg.BackgroundTransparency = 0.3
+                    v220.chevron:FindFirstChild("Tri").BackgroundTransparency = 0
                 end
             end
 
-            if a212.bb then
-                a212.bb.Enabled = role == "lobby" and a212.head ~= nil and not a9.HudHidden
+            if a218.bb then
+                a218.bb.Enabled = role == "lobby" and a218.head ~= nil and not a9.HudHidden
             elseif role == "lobby" then
-                ensureBillboard(a212)
-                a212.bb.Enabled = a212.head ~= nil and not a9.HudHidden
+                ensureBillboard(a218)
+                a218.bb.Enabled = a218.head ~= nil and not a9.HudHidden
             end
 
-            if a212.bb and a212.head then
-                a212.bb.Adornee = a212.head
-                a212.bbName.Text = lobbyName(a212)
-                paintRank(a212)
+            if a218.bb and a218.head then
+                a218.bb.Adornee = a218.head
+                a218.bbName.Text = lobbyName(a218)
+                paintRank(a218)
             end
 
-            paintQueue(a212)
+            paintQueue(a218)
             refreshActive()
         end
 
         local function setHealth(health)
             --[[
               name: setHealth
-              line: 712
+              line: 732
               upvalues:
                 refreshActive (copy, index: 1)
                 alive (copy, index: 2)
             ]]
             if health.flat then
-                local v230
+                local v236
                 local fill = health.flat.fill
                 local udim2FromScale = UDim2.fromScale
-                v230 = if const hum = health.hum then not (0 < hum.MaxHealth) and 0
+                v236 = if const hum = health.hum then not (0 < hum.MaxHealth) and 0
                     or math.clamp(hum.Health / hum.MaxHealth, 0, 1) else 1
-                fill.Size = udim2FromScale(v230, 1)
+                fill.Size = udim2FromScale(v236, 1)
             end
 
             local wasAlive = alive(health)
@@ -914,70 +942,70 @@ return {
             end
         end
 
-        local function detach(a236)
+        local function detach(a242)
             --[[
               name: detach
-              line: 725
+              line: 745
               upvalues:
                 v21 (copy, index: 1)
                 refreshActive (copy, index: 2)
             ]]
-            local v237 = v21[a236]
-            if not v237 then
+            local v243 = v21[a242]
+            if not v243 then
                 return
             end
 
-            v21[a236] = nil
+            v21[a242] = nil
 
-            for _, conn in v237.conns do
+            for _, conn in v243.conns do
                 conn:Disconnect()
             end
 
-            if v237.outline then
-                v237.outline:Destroy()
-                v237.outline = nil
+            if v243.outline then
+                v243.outline:Destroy()
+                v243.outline = nil
             end
 
-            if v237.bb then
-                v237.bb:Destroy()
+            if v243.bb then
+                v243.bb:Destroy()
             end
 
-            if v237.queueBB then
-                v237.queueBB:Destroy()
+            if v243.queueBB then
+                v243.queueBB:Destroy()
             end
 
-            if v237.flat then
-                v237.flat.frame:Destroy()
+            if v243.flat then
+                v243.flat.frame:Destroy()
             end
 
             refreshActive()
         end
 
-        local function hookHead(a241)
+        local function hookHead(a247)
             --[[
               name: hookHead
-              line: 747
+              line: 767
               upvalues:
                 paint (copy, index: 1)
             ]]
-            local head = a241.model:FindFirstChild("Head")
-            a241.head = if head and head:IsA("BasePart") then head else nil
-            paint(a241)
+            local head = a247.model:FindFirstChild("Head")
+            a247.head = if head and head:IsA("BasePart") then head else nil
+            paint(a247)
         end
 
-        local function hookHumanoid(a244, hum)
+        local function hookHumanoid(a250, hum)
             --[[
               name: hookHumanoid
-              line: 753
+              line: 773
               upvalues:
                 refreshActive (copy, index: 1)
                 alive (copy, index: 2)
             ]]
-            a244.hum = hum
+            a250.hum = hum
             pcall(
                 function()
                     --[[
-                      line: 755
+                      line: 775
                       upvalues:
                         hum (copy, index: 1)
                     ]]
@@ -986,203 +1014,235 @@ return {
             )
 
             table.insert(
-                a244.conns,
+                a250.conns,
                 hum.HealthChanged:Connect(
                     function()
                         --[[
-                          line: 758
+                          line: 778
                           upvalues:
-                            a244 (copy, index: 1)
+                            a250 (copy, index: 1)
                             refreshActive (copy, index: 2)
                         ]]
-                        if a244.flat then
-                            local v246
-                            local fill = a244.flat.fill
+                        if a250.flat then
+                            local v252
+                            local fill = a250.flat.fill
                             local udim2FromScale = UDim2.fromScale
-                            v246 = if const hum = a244.hum then not (0 < hum.MaxHealth) and 0
+                            v252 = if const hum = a250.hum then not (0 < hum.MaxHealth) and 0
                                 or math.clamp(hum.Health / hum.MaxHealth, 0, 1) else 1
-                            fill.Size = udim2FromScale(v246, 1)
+                            fill.Size = udim2FromScale(v252, 1)
                         end
 
-                        local wasAlive = a244.hum == nil or 0 < a244.hum.Health
+                        local wasAlive = a250.hum == nil or 0 < a250.hum.Health
 
-                        if wasAlive ~= a244.wasAlive then
-                            a244.wasAlive = wasAlive
+                        if wasAlive ~= a250.wasAlive then
+                            a250.wasAlive = wasAlive
                             refreshActive()
                         end
                     end
                 )
             )
 
-            if a244.flat then
-                local v251
-                local fill = a244.flat.fill
+            if a250.flat then
+                local v257
+                local fill = a250.flat.fill
                 local udim2FromScale = UDim2.fromScale
-                v251 = if const hum2 = a244.hum then not (0 < hum2.MaxHealth) and 0
+                v257 = if const hum2 = a250.hum then not (0 < hum2.MaxHealth) and 0
                     or math.clamp(hum2.Health / hum2.MaxHealth, 0, 1) else 1
-                fill.Size = udim2FromScale(v251, 1)
+                fill.Size = udim2FromScale(v257, 1)
             end
 
-            local wasAlive = alive(a244)
+            local wasAlive = alive(a250)
 
-            if wasAlive ~= a244.wasAlive then
-                a244.wasAlive = wasAlive
+            if wasAlive ~= a250.wasAlive then
+                a250.wasAlive = wasAlive
                 refreshActive()
             end
         end
 
-        local v256 = false
+        local v262 = false
 
         local function attach(model)
             --[[
               name: attach
-              line: 765
+              line: 785
               upvalues:
                 v21 (copy, index: 1)
                 localPlayer (copy, index: 2)
-                v256 (ref,  index: 3)
+                v262 (ref,  index: 3)
                 roleOf (copy, index: 4)
                 hookHumanoid (copy, index: 5)
                 paint (copy, index: 6)
-                paintArmor (copy, index: 7)
-                detach (copy, index: 8)
+                v143 (copy, index: 7)
+                paintOutline (copy, index: 8)
+                paintArmor (copy, index: 9)
+                detach (copy, index: 10)
             ]]
             if not v21[model] then
-                if model ~= localPlayer.Character or v256 then
+                if model ~= localPlayer.Character or v262 then
                     local head
-                    local v260 = {head = nil, bb = nil, bbName = nil, bbRank = nil, queueBB = nil, flat = nil, hum = nil, visibleLOS = false, wasAlive = true, listed = false, smoked = false, outline = nil, sx = 0, sy = 0, dist = 0, onScreen = false, model = model, conns = {}, role = roleOf(model)}
-                    v21[model] = v260
+                    local v266 = {head = nil, bb = nil, bbName = nil, bbRank = nil, queueBB = nil, flat = nil, hum = nil, visibleLOS = false, wasAlive = true, listed = false, smoked = false, outline = nil, sx = 0, sy = 0, dist = 0, onScreen = false, model = model, conns = {}, role = roleOf(model)}
+                    v21[model] = v266
 
                     if const humanoid = model:FindFirstChildOfClass("Humanoid") then
-                        hookHumanoid(v260, humanoid)
+                        hookHumanoid(v266, humanoid)
                     end
 
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model.ChildAdded:Connect(
                             function(hum)
                                 --[[
-                                  line: 795
+                                  line: 815
                                   upvalues:
-                                    v260 (copy, index: 1)
+                                    v266 (copy, index: 1)
                                     paint (copy, index: 2)
                                     hookHumanoid (copy, index: 3)
                                 ]]
                                 if hum.Name ~= "Head" then
-                                    if hum:IsA("Humanoid") and not v260.hum then
-                                        hookHumanoid(v260, hum)
+                                    if hum:IsA("Humanoid") and not v266.hum then
+                                        hookHumanoid(v266, hum)
                                     end
 
                                     return
                                 end
 
-                                local v263 = v260
-                                local head = v263.model:FindFirstChild("Head")
-                                v263.head = if head and head:IsA("BasePart") then head else nil
-                                paint(v263)
+                                local v269 = v266
+                                local head = v269.model:FindFirstChild("Head")
+                                v269.head = if head and head:IsA("BasePart") then head else nil
+                                paint(v269)
                             end
                         )
                     )
 
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model.ChildRemoved:Connect(
-                            function(a265)
+                            function(a271)
                                 --[[
-                                  line: 802
+                                  line: 822
                                   upvalues:
-                                    v260 (copy, index: 1)
+                                    v266 (copy, index: 1)
                                     paint (copy, index: 2)
                                 ]]
-                                if a265.Name == "Head" then
-                                    local v266 = v260
-                                    local head = v266.model:FindFirstChild("Head")
-                                    v266.head = if head and head:IsA("BasePart") then head else nil
-                                    paint(v266)
+                                if a271.Name == "Head" then
+                                    local v272 = v266
+                                    local head = v272.model:FindFirstChild("Head")
+                                    v272.head = if head and head:IsA("BasePart") then head else nil
+                                    paint(v272)
                                 end
                             end
                         )
                     )
 
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model.AttributeChanged:Connect(
-                            function(a268)
+                            function(a274)
                                 --[[
-                                  line: 807
+                                  line: 827
                                   upvalues:
-                                    v260 (copy, index: 1)
+                                    v266 (copy, index: 1)
                                     roleOf (copy, index: 2)
                                     model (copy, index: 3)
                                     paint (copy, index: 4)
+                                    v143 (copy, index: 5)
+                                    v21 (copy, index: 6)
+                                    paintOutline (copy, index: 7)
                                 ]]
-                                if a268 == "Team" or a268 == "MatchId" or a268 == "DisplayName" or a268 == "Level" then
-                                    v260.role = roleOf(model)
-                                    paint(v260)
+                                if a274 == "Team" or a274 == "MatchId" or a274 == "DisplayName" or a274 == "Level" then
+                                    v266.role = roleOf(model)
+                                    paint(v266)
+
+                                    return
+                                end
+
+                                if a274 == "GunFinal" then
+                                    if model:GetAttribute("GunFinal") == true then
+                                        v143[model] = os.clock() + 4
+
+                                        task.delay(
+                                            4.05,
+                                            function()
+                                                --[[
+                                                  line: 834
+                                                  upvalues:
+                                                    v21 (copy, index: 1)
+                                                    model (copy, index: 2)
+                                                    v266 (copy, index: 3)
+                                                    paintOutline (copy, index: 4)
+                                                ]]
+                                                if v21[model] == v266 then
+                                                    paintOutline(v266)
+                                                end
+                                            end
+                                        )
+                                    end
+
+                                    paintOutline(v266)
                                 end
                             end
                         )
                     )
 
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model:GetAttributeChangedSignal("Armor"):Connect(
                             function()
                                 --[[
-                                  line: 813
+                                  line: 843
                                   upvalues:
                                     paintArmor (copy, index: 1)
-                                    v260 (copy, index: 2)
+                                    v266 (copy, index: 2)
                                 ]]
-                                paintArmor(v260)
+                                paintArmor(v266)
                             end
                         )
                     )
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model:GetAttributeChangedSignal("MaxArmor"):Connect(
                             function()
                                 --[[
-                                  line: 816
+                                  line: 846
                                   upvalues:
                                     paintArmor (copy, index: 1)
-                                    v260 (copy, index: 2)
+                                    v266 (copy, index: 2)
                                 ]]
-                                paintArmor(v260)
+                                paintArmor(v266)
                             end
                         )
                     )
 
                     table.insert(
-                        v260.conns,
+                        v266.conns,
                         model.AncestryChanged:Connect(
-                            function(a269, a270)
+                            function(a275, a276)
                                 --[[
-                                  line: 819
+                                  line: 849
                                   upvalues:
                                     detach (copy, index: 1)
                                     model (copy, index: 2)
                                 ]]
-                                if not a270 then
+                                if not a276 then
                                     detach(model)
                                 end
                             end
                         )
                     )
 
-                    local head2 = v260.model:FindFirstChild("Head")
+                    local head2 = v266.model:FindFirstChild("Head")
 
                     if not head2 or not head2:IsA("BasePart") then
                         head = nil
-                        v260.head = head
-                        paint(v260)
+                        v266.head = head
+                        paint(v266)
 
                         return
                     end
 
                     head = head2
-                    v260.head = head
-                    paint(v260)
+                    v266.head = head
+                    paint(v266)
                 end
             end
         end
@@ -1190,10 +1250,10 @@ return {
         local function watchPlayer(player: Player?)
             --[[
               name: watchPlayer
-              line: 828
+              line: 858
               upvalues:
                 localPlayer (copy, index: 1)
-                v256 (ref,  index: 2)
+                v262 (ref,  index: 2)
                 detach (copy, index: 3)
                 workspace (copy, index: 4)
                 attach (copy, index: 5)
@@ -1204,21 +1264,21 @@ return {
                 lobbyName (copy, index: 10)
                 paintRank (copy, index: 11)
             ]]
-            if player == localPlayer and not v256 then
+            if player == localPlayer and not v262 then
                 return
             end
 
             local character = nil
-            local v275 = nil
+            local v281 = nil
 
             local function setChar(character2)
                 --[[
                   name: setChar
-                  line: 834
+                  line: 864
                   upvalues:
                     character (ref,  index: 1)
                     detach (copy, index: 2)
-                    v275 (ref,  index: 3)
+                    v281 (ref,  index: 3)
                     workspace (copy, index: 4)
                     attach (copy, index: 5)
                 ]]
@@ -1227,18 +1287,18 @@ return {
                         detach(character)
                     end
 
-                    if v275 then
-                        v275:Disconnect()
-                        v275 = nil
+                    if v281 then
+                        v281:Disconnect()
+                        v281 = nil
                     end
 
                     character = character2
 
                     if character2 then
-                        v275 = character2.AncestryChanged:Connect(
+                        v281 = character2.AncestryChanged:Connect(
                             function()
                                 --[[
-                                  line: 849
+                                  line: 879
                                   upvalues:
                                     character (ref,  index: 1)
                                     character2 (copy, index: 2)
@@ -1263,11 +1323,11 @@ return {
             player.CharacterRemoving:Connect(
                 function(character2: Model)
                     --[[
-                      line: 861
+                      line: 891
                       upvalues:
                         character (ref,  index: 1)
                         detach (copy, index: 2)
-                        v275 (ref,  index: 3)
+                        v281 (ref,  index: 3)
                     ]]
                     if character2 ~= character then
                         detach(character2)
@@ -1276,9 +1336,9 @@ return {
                             detach(character)
                         end
 
-                        if v275 then
-                            v275:Disconnect()
-                            v275 = nil
+                        if v281 then
+                            v281:Disconnect()
+                            v281 = nil
                         end
 
                         character = nil
@@ -1289,7 +1349,7 @@ return {
             player:GetPropertyChangedSignal("Character"):Connect(
                 function()
                     --[[
-                      line: 868
+                      line: 898
                       upvalues:
                         setChar (copy, index: 1)
                         player (copy, index: 2)
@@ -1301,7 +1361,7 @@ return {
             player:GetAttributeChangedSignal("Team"):Connect(
                 function()
                     --[[
-                      line: 871
+                      line: 901
                       upvalues:
                         player (copy, index: 1)
                         v21 (copy, index: 2)
@@ -1310,9 +1370,9 @@ return {
                     ]]
                     local character = player.Character
 
-                    if const v280 = character and v21[character] then
-                        v280.role = roleOf(character)
-                        paint(v280)
+                    if const v286 = character and v21[character] then
+                        v286.role = roleOf(character)
+                        paint(v286)
                     end
                 end
             )
@@ -1321,17 +1381,17 @@ return {
                 player:GetAttributeChangedSignal(attribute):Connect(
                     function()
                         --[[
-                          line: 880
+                          line: 910
                           upvalues:
                             player (copy, index: 1)
                             v21 (copy, index: 2)
                             paintQueue (copy, index: 3)
                         ]]
-                        local v283 = player.Character
-                        v283 = v283 and v21[v283]
+                        local v289 = player.Character
+                        v289 = v289 and v21[v289]
 
-                        if v283 then
-                            paintQueue(v283)
+                        if v289 then
+                            paintQueue(v289)
                         end
                     end
                 )
@@ -1340,17 +1400,17 @@ return {
             player:GetAttributeChangedSignal("Streak"):Connect(
                 function()
                     --[[
-                      line: 888
+                      line: 918
                       upvalues:
                         player (copy, index: 1)
                         v21 (copy, index: 2)
                         lobbyName (copy, index: 3)
                     ]]
-                    local v284 = player.Character
-                    v284 = v284 and v21[v284]
+                    local v290 = player.Character
+                    v290 = v290 and v21[v290]
 
-                    if v284 and v284.bbName then
-                        v284.bbName.Text = lobbyName(v284)
+                    if v290 and v290.bbName then
+                        v290.bbName.Text = lobbyName(v290)
                     end
                 end
             )
@@ -1358,17 +1418,17 @@ return {
             player:GetAttributeChangedSignal("Trophies"):Connect(
                 function()
                     --[[
-                      line: 895
+                      line: 925
                       upvalues:
                         player (copy, index: 1)
                         v21 (copy, index: 2)
                         paintRank (copy, index: 3)
                     ]]
-                    local v285 = player.Character
-                    v285 = v285 and v21[v285]
+                    local v291 = player.Character
+                    v291 = v291 and v21[v291]
 
-                    if v285 then
-                        paintRank(v285)
+                    if v291 then
+                        paintRank(v291)
                     end
                 end
             )
@@ -1376,17 +1436,17 @@ return {
             player:GetAttributeChangedSignal("TribeTag"):Connect(
                 function()
                     --[[
-                      line: 904
+                      line: 934
                       upvalues:
                         player (copy, index: 1)
                         v21 (copy, index: 2)
                         paint (copy, index: 3)
                     ]]
-                    local v286 = player.Character
-                    v286 = v286 and v21[v286]
+                    local v292 = player.Character
+                    v292 = v292 and v21[v292]
 
-                    if v286 then
-                        paint(v286)
+                    if v292 then
+                        paint(v292)
                     end
                 end
             )
@@ -1394,17 +1454,17 @@ return {
             player:GetAttributeChangedSignal("Level"):Connect(
                 function()
                     --[[
-                      line: 911
+                      line: 941
                       upvalues:
                         player (copy, index: 1)
                         v21 (copy, index: 2)
                         paint (copy, index: 3)
                     ]]
-                    local v287 = player.Character
-                    v287 = v287 and v21[v287]
+                    local v293 = player.Character
+                    v293 = v293 and v21[v293]
 
-                    if v287 then
-                        paint(v287)
+                    if v293 then
+                        paint(v293)
                     end
                 end
             )
@@ -1419,88 +1479,88 @@ return {
         players.PlayerAdded:Connect(watchPlayer)
         local ui2 = nil
         local ui3 = nil
-        local v292 = nil
+        local v298 = nil
 
         local function cameraModule()
             --[[
               name: cameraModule
-              line: 932
+              line: 962
               upvalues:
-                v292 (ref, index: 1)
+                v298 (ref, index: 1)
             ]]
-            if v292 == nil then
+            if v298 == nil then
                 local success, Camera = pcall(
                     function()
                         --[[
-                          line: 934
+                          line: 964
                         ]]
                         return (require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Camera")))
                     end
                 )
 
                 if not success or type(Camera) ~= "table" then
-                    v292 = false
+                    v298 = false
                 else
-                    v292 = Camera
+                    v298 = Camera
                 end
             end
 
-            return v292 or nil
+            return v298 or nil
         end
 
-        local function drawnPart(a297)
+        local function drawnPart(a303)
             --[[
               name: drawnPart
-              line: 941
+              line: 971
               upvalues:
-                v292 (ref, index: 1)
+                v298 (ref, index: 1)
             ]]
-            if v292 == nil then
+            if v298 == nil then
                 local success, Camera = pcall(
                     function()
                         --[[
-                          line: 934
+                          line: 964
                         ]]
                         return (require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Camera")))
                     end
                 )
 
                 if not success or type(Camera) ~= "table" then
-                    v292 = false
+                    v298 = false
                 else
-                    v292 = Camera
+                    v298 = Camera
                 end
             end
 
-            local v300 = v292 or nil
+            local v306 = v298 or nil
 
-            if v300 and type(v300.Drawn) == "function" then
-                local success, result = pcall(v300.Drawn, a297)
+            if v306 and type(v306.Drawn) == "function" then
+                local success, result = pcall(v306.Drawn, a303)
 
                 if success and typeof(result) == "Instance" then
                     return result
                 end
             end
 
-            return a297
+            return a303
         end
 
         local function paintSelf()
             --[[
               name: paintSelf
-              line: 951
+              line: 981
               upvalues:
                 localPlayer (copy, index: 1)
                 state (copy, index: 2)
                 a9 (copy, index: 3)
-                v256 (ref,  index: 4)
+                v262 (ref,  index: 4)
                 ui2 (ref,  index: 5)
                 ui (copy, index: 6)
                 parent (copy, index: 7)
                 fonts (copy, index: 8)
                 colors (copy, index: 9)
                 ui3 (ref,  index: 10)
-                v292 (ref,  index: 11)
+                v298 (ref,  index: 11)
             ]]
             local streak = localPlayer:GetAttribute("Streak")
             local character = localPlayer.Character
@@ -1511,7 +1571,7 @@ return {
                 or head == nil
                 or state.SeesMatch()
                 or a9.HudHidden
-                or v256
+                or v262
             then
                 if ui2 then
                     ui2.Enabled = false
@@ -1520,7 +1580,7 @@ return {
                 return
             end
 
-            local v307
+            local v313
 
             if not ui2 then
                 local parent2 = ui.new("BillboardGui", {Name = "MyStreak", StudsOffsetWorldSpace = Vector3.new(0, 1.899999976158142, 0), LightInfluence = 0, AlwaysOnTop = false, MaxDistance = 90, ResetOnSpawn = false, Active = false, Size = UDim2.new(2.2, 40, 0.6, 12), Parent = parent})
@@ -1533,38 +1593,38 @@ return {
 
             local ui4 = ui2
 
-            if v292 == nil then
+            if v298 == nil then
                 local success, Camera = pcall(
                     function()
                         --[[
-                          line: 934
+                          line: 964
                         ]]
                         return (require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Camera")))
                     end
                 )
 
                 if not success or type(Camera) ~= "table" then
-                    v292 = false
+                    v298 = false
                 else
-                    v292 = Camera
+                    v298 = Camera
                 end
             end
 
-            local v313 = v292 or nil
+            local v319 = v298 or nil
 
-            if not v313 or type(v313.Drawn) ~= "function" then
-                v307 = head
+            if not v319 or type(v319.Drawn) ~= "function" then
+                v313 = head
             else
-                local success, result = pcall(v313.Drawn, head)
+                local success, result = pcall(v319.Drawn, head)
 
                 if not success or typeof(result) ~= "Instance" then
-                    v307 = head
+                    v313 = head
                 else
-                    v307 = result
+                    v313 = result
                 end
             end
 
-            ui4.Adornee = v307
+            ui4.Adornee = v313
             ui3.Text = string.format("🔥 %d", (math.floor(streak)))
             ui4.Enabled = true
         end
@@ -1574,36 +1634,36 @@ return {
         task.spawn(
             function()
                 --[[
-                  line: 996
+                  line: 1026
                   upvalues:
-                    v292 (ref,  index: 1)
+                    v298 (ref,  index: 1)
                     paintSelf (copy, index: 2)
                 ]]
-                if v292 == nil then
+                if v298 == nil then
                     local success, Camera = pcall(
                         function()
                             --[[
-                              line: 934
+                              line: 964
                             ]]
                             return (require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Camera")))
                         end
                     )
 
                     if not success or type(Camera) ~= "table" then
-                        v292 = false
+                        v298 = false
                     else
-                        v292 = Camera
+                        v298 = Camera
                     end
                 end
 
-                local v318 = v292 or nil
-                v318 = v318 and v318.DrawnChanged
+                local v324 = v298 or nil
+                v324 = v324 and v324.DrawnChanged
 
-                if v318 then
-                    v318:Connect(
+                if v324 then
+                    v324:Connect(
                         function()
                             --[[
-                              line: 1000
+                              line: 1030
                               upvalues:
                                 paintSelf (copy, index: 1)
                             ]]
@@ -1617,7 +1677,7 @@ return {
         localPlayer.CharacterAdded:Connect(
             function(character: Model)
                 --[[
-                  line: 1005
+                  line: 1035
                   upvalues:
                     paintSelf (copy, index: 1)
                 ]]
@@ -1641,7 +1701,7 @@ return {
                 function(character)
                     --[[
                       name: addFighter
-                      line: 1014
+                      line: 1044
                       upvalues:
                         players (copy, index: 1)
                         attach (copy, index: 2)
@@ -1655,7 +1715,7 @@ return {
             collectionService:GetInstanceRemovedSignal(tag):Connect(
                 function(character)
                     --[[
-                      line: 1024
+                      line: 1054
                       upvalues:
                         collectionService (copy, index: 1)
                         players (copy, index: 2)
@@ -1676,15 +1736,15 @@ return {
         local function repaintAll()
             --[[
               name: repaintAll
-              line: 1032
+              line: 1062
               upvalues:
                 v21 (copy, index: 1)
                 roleOf (copy, index: 2)
                 paint (copy, index: 3)
             ]]
-            for character, v329 in v21 do
-                v329.role = roleOf(character)
-                paint(v329)
+            for character, v335 in v21 do
+                v335.role = roleOf(character)
+                paint(v335)
             end
         end
 
@@ -1692,13 +1752,13 @@ return {
         state.WatchChanged:Connect(repaintAll)
 
         state.AttrChanged:Connect(
-            function(a330)
+            function(a336)
                 --[[
-                  line: 1040
+                  line: 1070
                   upvalues:
                     repaintAll (copy, index: 1)
                 ]]
-                if a330 == "Team" or a330 == "MatchId" then
+                if a336 == "Team" or a336 == "MatchId" then
                     repaintAll()
                 end
             end
@@ -1707,18 +1767,18 @@ return {
         state.MatchChanged:Connect(
             function()
                 --[[
-                  line: 1045
+                  line: 1075
                   upvalues:
                     v21 (copy, index: 1)
                     roleOf (copy, index: 2)
                     paint (copy, index: 3)
                 ]]
-                for character, v332 in v21 do
+                for character, v338 in v21 do
                     local role = roleOf(character)
 
-                    if role ~= v332.role then
-                        v332.role = role
-                        paint(v332)
+                    if role ~= v338.role then
+                        v338.role = role
+                        paint(v338)
                     end
                 end
             end
@@ -1727,40 +1787,40 @@ return {
         a9.HudHiddenChanged:Connect(
             function()
                 --[[
-                  line: 1054
+                  line: 1084
                   upvalues:
                     v21 (copy, index: 1)
                     a9 (copy, index: 2)
                     paintQueue (copy, index: 3)
                 ]]
-                for _, v335 in v21 do
-                    if v335.flat and a9.HudHidden then
-                        v335.flat.frame.Visible = false
+                for _, v341 in v21 do
+                    if v341.flat and a9.HudHidden then
+                        v341.flat.frame.Visible = false
                     end
 
-                    if v335.bb then
-                        v335.bb.Enabled = v335.role == "lobby" and v335.head ~= nil and not a9.HudHidden
+                    if v341.bb then
+                        v341.bb.Enabled = v341.role == "lobby" and v341.head ~= nil and not a9.HudHidden
                     end
 
-                    paintQueue(v335)
+                    paintQueue(v341)
                 end
             end
         )
 
         local filterDescendantsInstances = {}
-        local v337 = 0
+        local v343 = 0
 
         ui.Every(
             parent,
             0.2,
             function()
                 --[[
-                  line: 1069
+                  line: 1099
                   upvalues:
-                    v337 (ref,  index: 1)
+                    v343 (ref,  index: 1)
                     players (copy, index: 2)
                     localPlayer (copy, index: 3)
-                    v256 (ref,  index: 4)
+                    v262 (ref,  index: 4)
                     v21 (copy, index: 5)
                     workspace (copy, index: 6)
                     attach (copy, index: 7)
@@ -1769,18 +1829,18 @@ return {
                     raycastParams (copy, index: 10)
                     Combat (copy, index: 11)
                     setFaded (copy, index: 12)
-                    v147 (copy, index: 13)
+                    v153 (copy, index: 13)
                     refreshActive (copy, index: 14)
                     alive (copy, index: 15)
                 ]]
                 local timestamp = os.clock()
 
-                if v337 <= timestamp then
-                    v337 = timestamp + 1
+                if v343 <= timestamp then
+                    v343 = timestamp + 1
 
                     for _, player in players:GetPlayers() do
                         if const character = player.Character then
-                            if player == localPlayer and not v256 then
+                            if player == localPlayer and not v262 then
                                 continue
                             end
 
@@ -1802,23 +1862,23 @@ return {
 
                 local position = camera.CFrame.Position
                 local head = localPlayer.Character and localPlayer.Character:FindFirstChild("Head")
-                local v345 = if head and head:IsA("BasePart") and not state.Watching() then head.Position else nil
-                local v346 = false
+                local v351 = if head and head:IsA("BasePart") and not state.Watching() then head.Position else nil
+                local v352 = false
 
-                for v347, v348 in v21 do
-                    if v348.role == "enemy" or v348.role == "ally" then
-                        local v349
+                for v353, v354 in v21 do
+                    if v354.role == "enemy" or v354.role == "ally" then
+                        local v355
                         local visibleLos = false
                         local smoked = false
-                        local head2 = v348.head
-                        local v353 = v348.role ~= "enemy" and 450 or 200
+                        local head2 = v354.head
+                        local v359 = v354.role ~= "enemy" and 450 or 200
 
-                        if head2 and alive(v348) then
+                        if head2 and alive(v354) then
                             local direction = head2.Position - position
 
-                            if direction.Magnitude <= v353 then
+                            if direction.Magnitude <= v359 then
                                 table.clear(filterDescendantsInstances)
-                                table.insert(filterDescendantsInstances, v347)
+                                table.insert(filterDescendantsInstances, v353)
 
                                 if localPlayer.Character then
                                     table.insert(filterDescendantsInstances, localPlayer.Character)
@@ -1836,71 +1896,71 @@ return {
                                 visibleLos = workspace:Raycast(position, direction, raycastParams) == nil
                             end
 
-                            if v348.role == "enemy" then
+                            if v354.role == "enemy" then
                                 smoked = Combat.SmokeBlocks(position, head2.Position)
-                                    or v345 ~= nil and Combat.SmokeBlocks(v345, head2.Position)
+                                    or v351 ~= nil and Combat.SmokeBlocks(v351, head2.Position)
                                 visibleLos = visibleLos and not smoked
                             end
                         end
 
-                        if smoked ~= v348.smoked then
-                            v348.smoked = smoked
-                            v346 = true
+                        if smoked ~= v354.smoked then
+                            v354.smoked = smoked
+                            v352 = true
                         end
 
-                        if v348.role == "ally" and v348.flat then
-                            setFaded(v348.flat, not visibleLos)
-                            v349 = v346
+                        if v354.role == "ally" and v354.flat then
+                            setFaded(v354.flat, not visibleLos)
+                            v355 = v352
                         else
-                            v349 = visibleLos ~= v348.visibleLOS or v346
+                            v355 = visibleLos ~= v354.visibleLOS or v352
                         end
 
-                        v348.visibleLOS = visibleLos
-                        v346 = v349
+                        v354.visibleLOS = visibleLos
+                        v352 = v355
                     end
 
-                    local v357 = v348.head ~= nil
-                        and alive(v348)
-                        and (v348.role == "ally" or v348.role == "enemy" and v348.visibleLOS)
+                    local v363 = v354.head ~= nil
+                        and alive(v354)
+                        and (v354.role == "ally" or v354.role == "enemy" and v354.visibleLOS)
 
-                    if v357 == v348.listed or v357 and not (#v147 < 12) then
-                        local v358 = v348.outline ~= nil
-                        local v359 = false
+                    if v363 == v354.listed or v363 and not (#v153 < 12) then
+                        local v364 = v354.outline ~= nil
+                        local v365 = false
 
-                        if v348.role == "enemy" then
-                            local v360 = alive(v348)
-                            v359 = v360 and v348.head ~= nil and not v348.smoked
+                        if v354.role == "enemy" then
+                            local v366 = alive(v354)
+                            v365 = v366 and v354.head ~= nil and not v354.smoked
                         end
 
-                        if v358 ~= v359 then
-                            v346 = true
+                        if v364 ~= v365 then
+                            v352 = true
                         end
                     else
-                        v346 = true
+                        v352 = true
                     end
                 end
 
-                if v346 then
+                if v352 then
                     refreshActive()
                 end
             end
         )
 
-        a9.Debug.plateSelf = function(a361)
+        a9.Debug.plateSelf = function(a367)
             --[[
-              line: 1148
+              line: 1178
               upvalues:
-                v256 (ref,  index: 1)
+                v262 (ref,  index: 1)
                 localPlayer (copy, index: 2)
                 watchPlayer (copy, index: 3)
                 v21 (copy, index: 4)
                 detach (copy, index: 5)
                 paintSelf (copy, index: 6)
             ]]
-            v256 = a361 == true
+            v262 = a367 == true
             local character = localPlayer.Character
 
-            if v256 then
+            if v262 then
                 watchPlayer(localPlayer)
             elseif character and v21[character] then
                 detach(character)
@@ -1913,52 +1973,52 @@ return {
 
         a9.Debug.plates = function()
             --[[
-              line: 1160
+              line: 1190
               upvalues:
-                v147 (copy, index: 1)
+                v153 (copy, index: 1)
                 v21 (copy, index: 2)
                 players (copy, index: 3)
                 renderSteppedConnection (ref,  index: 4)
                 a9 (copy, index: 5)
                 alive (copy, index: 6)
             ]]
-            local v363 = {}
+            local v369 = {}
 
-            for _, v365 in v147 do
-                v363[v365] = true
+            for _, v371 in v153 do
+                v369[v371] = true
             end
 
             local plates = {}
 
-            for character, v368 in v21 do
-                local v369 = {}
-                local v370 = character:GetAttribute("DisplayName")
+            for character, v374 in v21 do
+                local v375 = {}
+                local v376 = character:GetAttribute("DisplayName")
 
-                if type(v370) ~= "string" or v370 == "" then
-                    v370 = if const player = players:GetPlayerFromCharacter(character) then player.DisplayName else character.Name
+                if type(v376) ~= "string" or v376 == "" then
+                    v376 = if const player = players:GetPlayerFromCharacter(character) then player.DisplayName else character.Name
                 end
 
-                v369.name = v370
-                v369.role = v368.role
-                v369.head = v368.head ~= nil
-                local alive2 = alive(v368)
-                v369.alive = alive2
-                v369.hp = not v368.hum and -1 or math.floor(v368.hum.Health)
-                v369.los = v368.visibleLOS
-                v369.smoked = v368.smoked
-                v369.active = v363[v368] == true
-                v369.visible = v368.flat ~= nil and v368.flat.frame.Visible
-                v369.onScreen = v368.onScreen
-                v369.parent = not character.Parent and "nil" or character.Parent.Name
-                table.insert(plates, v369)
+                v375.name = v376
+                v375.role = v374.role
+                v375.head = v374.head ~= nil
+                local alive2 = alive(v374)
+                v375.alive = alive2
+                v375.hp = not v374.hum and -1 or math.floor(v374.hum.Health)
+                v375.los = v374.visibleLOS
+                v375.smoked = v374.smoked
+                v375.active = v369[v374] == true
+                v375.visible = v374.flat ~= nil and v374.flat.frame.Visible
+                v375.onScreen = v374.onScreen
+                v375.parent = not character.Parent and "nil" or character.Parent.Name
+                table.insert(plates, v375)
             end
 
-            local v373 = {plates = plates}
+            local v379 = {plates = plates}
             local render = renderSteppedConnection ~= nil
-            v373.render = render
-            v373.hudHidden = a9.HudHidden == true
+            v379.render = render
+            v379.hudHidden = a9.HudHidden == true
 
-            return v373
+            return v379
         end
     end)
 }

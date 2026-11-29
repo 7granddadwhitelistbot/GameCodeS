@@ -49,7 +49,7 @@ return {
               name: member
               line: 52
             ]]
-            return {alive = true, connected = true, assists = 1, id = id, name = name, userId = userId, isBot = isBot, kills = kills, deaths = deaths, damage = damage, level = level, loadout = {primary = "short_bow", secondary = "throwing_knives", melee = "bronze_sword", utility = "fire_bomb"}}
+            return {alive = true, connected = true, assists = 1, id = id, name = name, userId = userId, isBot = isBot, kills = kills, deaths = deaths, damage = damage, level = level, loadout = {armor = "iron_armor", items = {"short_bow", "throwing_knives", "bronze_sword", "fire_bomb"}}}
         end
 
         local v21 = nil
@@ -57,7 +57,7 @@ return {
         local function newSnapshot()
             --[[
               name: newSnapshot
-              line: 69
+              line: 70
               upvalues:
                 v21 (ref,  index: 1)
                 state (copy, index: 2)
@@ -85,7 +85,7 @@ return {
         local function push()
             --[[
               name: push
-              line: 104
+              line: 105
               upvalues:
                 state (copy, index: 1)
                 v21 (ref,  index: 2)
@@ -96,7 +96,7 @@ return {
         local function setPhase(phase, a26)
             --[[
               name: setPhase
-              line: 107
+              line: 108
               upvalues:
                 v21 (ref,  index: 1)
                 state (copy, index: 2)
@@ -109,7 +109,7 @@ return {
         local function find(a28)
             --[[
               name: find
-              line: 112
+              line: 113
               upvalues:
                 v21 (ref, index: 1)
             ]]
@@ -127,7 +127,7 @@ return {
         local function eliminate(a33, victimId, a35: string, a36: boolean)
             --[[
               name: eliminate
-              line: 122
+              line: 123
               upvalues:
                 find (copy, index: 1)
                 state (copy, index: 2)
@@ -165,7 +165,7 @@ return {
         local function resetAlive()
             --[[
               name: resetAlive
-              line: 150
+              line: 151
               upvalues:
                 v21 (ref,  index: 1)
                 state (copy, index: 2)
@@ -185,7 +185,7 @@ return {
         local v47 = {
             intro = (function()
                 --[[
-                  line: 161
+                  line: 162
                   upvalues:
                     newSnapshot (copy, index: 1)
                     state (copy, index: 2)
@@ -203,7 +203,7 @@ return {
 
         v47.preround = function()
             --[[
-              line: 170
+              line: 171
               upvalues:
                 v21 (ref,  index: 1)
                 v47 (copy, index: 2)
@@ -223,7 +223,7 @@ return {
 
         v47.live = function()
             --[[
-              line: 178
+              line: 179
               upvalues:
                 v21 (ref,  index: 1)
                 v47 (copy, index: 2)
@@ -240,7 +240,7 @@ return {
 
         v47.feed = function()
             --[[
-              line: 184
+              line: 185
               upvalues:
                 eliminate (copy, index: 1)
             ]]
@@ -253,7 +253,7 @@ return {
 
         v47.mykill = function(a48)
             --[[
-              line: 191
+              line: 192
               upvalues:
                 eliminate (copy, index: 1)
                 mvpId (copy, index: 2)
@@ -263,7 +263,7 @@ return {
 
         v47.death = function()
             --[[
-              line: 194
+              line: 195
               upvalues:
                 eliminate (copy, index: 1)
                 mvpId (copy, index: 2)
@@ -275,7 +275,7 @@ return {
 
         v47.follow = function()
             --[[
-              line: 198
+              line: 199
               upvalues:
                 state (copy, index: 1)
                 v11 (copy, index: 2)
@@ -287,7 +287,7 @@ return {
 
         v47.roundend = function(a49)
             --[[
-              line: 203
+              line: 204
               upvalues:
                 v21 (ref,  index: 1)
                 state (copy, index: 2)
@@ -304,7 +304,7 @@ return {
 
         v47.overtime = function()
             --[[
-              line: 209
+              line: 210
               upvalues:
                 v21 (ref,  index: 1)
                 state (copy, index: 2)
@@ -318,7 +318,7 @@ return {
 
         v47.matchend = function(a52)
             --[[
-              line: 214
+              line: 215
               upvalues:
                 v21 (ref,  index: 1)
                 v47 (copy, index: 2)
@@ -401,6 +401,8 @@ return {
             trophies.delta = won and 30 or 0
             you.trophies = trophies
             you.tribe = {tag = "SURF", renown = 3, mates = 1}
+            you.keys = {levelUp = 10, firstWin = 5}
+            you.gunReward = {wins = 3, goal = 5, skin = "crossbow_champion", won = true, counted = true, unlocked = false}
             you.lines = {{label = "Match played", xp = 40}, {label = "Victory", xp = 60}, {label = "Eliminations", xp = 120}, {label = "Assists", xp = 5}, {label = "Rounds won", xp = 45}, {label = "MVP", xp = 25}, {label = "Win streak", xp = 24}, {label = "Rookie bonus", xp = 159}}
             v63.you = you
             injectEvent("MatchEnd", v63)
@@ -410,7 +412,7 @@ return {
 
         v47.unqueue = function()
             --[[
-              line: 269
+              line: 273
               upvalues:
                 count2 (ref,  index: 1)
                 state (copy, index: 2)
@@ -423,7 +425,7 @@ return {
 
         v47.found = function()
             --[[
-              line: 275
+              line: 279
               upvalues:
                 state (copy, index: 1)
             ]]
@@ -432,7 +434,7 @@ return {
 
         v47.queue = function(a67)
             --[[
-              line: 278
+              line: 282
               upvalues:
                 count2 (ref,  index: 1)
                 state (copy, index: 2)
@@ -449,7 +451,7 @@ return {
                     a67,
                     function()
                         --[[
-                          line: 285
+                          line: 289
                           upvalues:
                             v68 (copy, index: 1)
                             count2 (ref,  index: 2)
@@ -466,7 +468,7 @@ return {
 
         v47.lowhp = function(a69)
             --[[
-              line: 292
+              line: 296
               upvalues:
                 localPlayer (copy, index: 1)
             ]]
@@ -481,7 +483,7 @@ return {
         local function stop()
             --[[
               name: stop
-              line: 300
+              line: 304
               upvalues:
                 count (ref,  index: 1)
                 state (copy, index: 2)
@@ -501,7 +503,7 @@ return {
         local function run(mock)
             --[[
               name: run
-              line: 311
+              line: 315
               upvalues:
                 state (copy, index: 1)
                 count (ref,  index: 2)
@@ -526,7 +528,7 @@ return {
                     local function board(a76: number)
                         --[[
                           name: board
-                          line: 326
+                          line: 330
                           upvalues:
                             localPlayer (copy, index: 1)
                             v11 (copy, index: 2)
@@ -561,7 +563,7 @@ return {
                     task.spawn(
                         function()
                             --[[
-                              line: 335
+                              line: 339
                               upvalues:
                                 v47 (copy, index: 1)
                                 v74 (copy, index: 2)
@@ -657,7 +659,7 @@ return {
 
         a3.Debug._mockProfileAction = function(a82, activeLoadout, a84)
             --[[
-              line: 388
+              line: 392
               upvalues:
                 state (copy, index: 1)
             ]]
@@ -715,7 +717,7 @@ return {
             task.defer(
                 function()
                     --[[
-                      line: 416
+                      line: 420
                       upvalues:
                         state (copy, index: 1)
                         profile (copy, index: 2)
@@ -729,7 +731,7 @@ return {
 
         a3.Debug._mockQueueAction = function(a90)
             --[[
-              line: 423
+              line: 427
               upvalues:
                 v47 (copy, index: 1)
                 count2 (ref,  index: 2)
@@ -748,7 +750,7 @@ return {
                     3.7,
                     function()
                         --[[
-                          line: 427
+                          line: 431
                           upvalues:
                             v91 (copy, index: 1)
                             count2 (ref,  index: 2)
@@ -771,7 +773,7 @@ return {
                             task.spawn(
                                 function()
                                     --[[
-                                      line: 335
+                                      line: 339
                                       upvalues:
                                         v47 (copy, index: 1)
                                         v92 (copy, index: 2)
@@ -853,7 +855,7 @@ return {
 
         a3.Debug.mock = function(mock)
             --[[
-              line: 441
+              line: 445
               upvalues:
                 run (copy, index: 1)
                 state (copy, index: 2)
@@ -864,7 +866,7 @@ return {
 
         a3.Debug.mockStep = function(key, ...)
             --[[
-              line: 445
+              line: 449
               upvalues:
                 v47 (copy, index: 1)
                 state (copy, index: 2)
@@ -892,7 +894,7 @@ return {
         local function fromAttr()
             --[[
               name: fromAttr
-              line: 460
+              line: 464
               upvalues:
                 workspace (copy, index: 1)
                 run (copy, index: 2)

@@ -756,6 +756,7 @@ local function propFadeable(a220)
         if firstAncestorWhichIsA:FindFirstChildOfClass("Humanoid") then
             return false
         end
+
         if firstAncestorWhichIsA:HasTag("BearTrap") then
             return false
         end
@@ -1066,6 +1067,7 @@ local function headCrowdsCrosshair(camera: Camera?, a271: boolean)
             if not inst:IsA("BasePart") then
                 continue
             end
+
             if not inst.Parent then
                 continue
             end
@@ -2403,6 +2405,7 @@ local function inThumbstickArea(position: Vector3)
             if not child:IsA("GuiObject") then
                 continue
             end
+
             if not child.Visible then
                 continue
             end
@@ -2910,9 +2913,11 @@ do
                 if v631 == "FreeCursor" then
                     break
                 end
+
                 if v631 == "Shoulder" then
                     break
                 end
+
                 if v631 == "View" then
                     break
                 end
@@ -3214,6 +3219,7 @@ do
         raycastParams.FilterType = Enum.RaycastFilterType.Exclude
         raycastParams.FilterDescendantsInstances = filterDescendantsInstances
         raycastParams.IgnoreWater = true
+        require(script.Parent:WaitForChild("ShotPass")).Apply(raycastParams)
         local v675 = (a659 or 1000) - (v664 - aimRay.Origin).Magnitude
 
         if const raycastResult = workspace:Raycast(v664, aimRay.Direction * v675, raycastParams) then
@@ -3226,7 +3232,7 @@ do
     function v21.FovKick(a677: number, a678, a679)
         --[[
           name: FovKick
-          line: 1801
+          line: 1804
           upvalues:
             v115 (copy, index: 1)
         ]]
@@ -3243,13 +3249,14 @@ do
     function v21.Shake(a680: number, a681: number)
         --[[
           name: Shake
-          line: 1813
+          line: 1816
           upvalues:
             v40 (copy, index: 1)
         ]]
         if typeof(a680) ~= "number" or typeof(a681) ~= "number" then
             return
         end
+
         if a680 <= 0 or a681 <= 0 then
             return
         end
@@ -3264,7 +3271,7 @@ do
     function v21.Recoil(a682: number, a683, a684)
         --[[
           name: Recoil
-          line: 1827
+          line: 1830
           upvalues:
             spring6 (copy, index: 1)
         ]]
@@ -3278,7 +3285,7 @@ do
     function v21.RecoilSlow(a685: number, a686, a687, a688)
         --[[
           name: RecoilSlow
-          line: 1840
+          line: 1843
           upvalues:
             v21 (copy, index: 1)
         ]]
@@ -3291,7 +3298,7 @@ do
     function v21.Dip(a691: number)
         --[[
           name: Dip
-          line: 1849
+          line: 1852
           upvalues:
             spring5 (copy, index: 1)
         ]]
@@ -3305,7 +3312,7 @@ do
     function v21.PushMouseUnlock(a692)
         --[[
           name: PushMouseUnlock
-          line: 1856
+          line: 1859
           upvalues:
             unlockReasons (copy, index: 1)
             v35 (ref,  index: 2)
@@ -3321,7 +3328,7 @@ do
     function v21.PopMouseUnlock(a693)
         --[[
           name: PopMouseUnlock
-          line: 1863
+          line: 1866
           upvalues:
             unlockReasons (copy, index: 1)
             v35 (ref,  index: 2)
@@ -3337,7 +3344,7 @@ do
     function v21.PushLookLock(a694, a695)
         --[[
           name: PushLookLock
-          line: 1876
+          line: 1879
           upvalues:
             lookLocks (copy, index: 1)
             Guards (copy, index: 2)
@@ -3350,7 +3357,7 @@ do
     function v21.PopLookLock(a697)
         --[[
           name: PopLookLock
-          line: 1882
+          line: 1885
           upvalues:
             lookLocks (copy, index: 1)
             Guards (copy, index: 2)
@@ -3363,7 +3370,7 @@ do
     function v21.IsLookLocked()
         --[[
           name: IsLookLocked
-          line: 1888
+          line: 1891
           upvalues:
             lookLocks (copy, index: 1)
         ]]
@@ -3373,7 +3380,7 @@ do
     function v21.GetLookBlockers()
         --[[
           name: GetLookBlockers
-          line: 1896
+          line: 1899
           upvalues:
             v34 (ref,  index: 1)
             v60 (ref,  index: 2)
@@ -3425,7 +3432,7 @@ do
     function v21.IsMouseUnlocked()
         --[[
           name: IsMouseUnlocked
-          line: 1925
+          line: 1928
           upvalues:
             unlockReasons (copy, index: 1)
             guiService (copy, index: 2)
@@ -3436,7 +3443,7 @@ do
     function v21.GetMode()
         --[[
           name: GetMode
-          line: 1931
+          line: 1934
           upvalues:
             v60 (ref, index: 1)
         ]]
@@ -3450,7 +3457,7 @@ do
     function v21.GetUnlockReasons()
         --[[
           name: GetUnlockReasons
-          line: 1935
+          line: 1938
           upvalues:
             unlockReasons (copy, index: 1)
         ]]
@@ -3466,7 +3473,7 @@ do
     function v21.GetShoulderSide()
         --[[
           name: GetShoulderSide
-          line: 1944
+          line: 1947
           upvalues:
             Shoulder (copy, index: 1)
         ]]
@@ -3478,7 +3485,7 @@ do
     function v21.SetFirstPerson(firstPerson)
         --[[
           name: SetFirstPerson
-          line: 1952
+          line: 1955
           upvalues:
             FirstPerson (copy, index: 1)
             bindableEvent (copy, index: 2)
@@ -3494,7 +3501,7 @@ do
     function v21.IsFirstPerson()
         --[[
           name: IsFirstPerson
-          line: 1960
+          line: 1963
           upvalues:
             FirstPerson (copy, index: 1)
         ]]
@@ -3504,7 +3511,7 @@ do
     function v21.ToggleFirstPerson()
         --[[
           name: ToggleFirstPerson
-          line: 1964
+          line: 1967
           upvalues:
             v21 (copy, index: 1)
             FirstPerson (copy, index: 2)
@@ -3515,7 +3522,7 @@ do
     function v21.InFirstPerson()
         --[[
           name: InFirstPerson
-          line: 1969
+          line: 1972
           upvalues:
             firstPerson (ref, index: 1)
         ]]
@@ -3525,7 +3532,7 @@ do
     function v21.SetViewBobbing(viewBobbing)
         --[[
           name: SetViewBobbing
-          line: 1975
+          line: 1978
           upvalues:
             FirstPerson (copy, index: 1)
         ]]
@@ -3535,7 +3542,7 @@ do
     function v21.GetViewBobbing()
         --[[
           name: GetViewBobbing
-          line: 1979
+          line: 1982
           upvalues:
             FirstPerson (copy, index: 1)
         ]]
@@ -3545,7 +3552,7 @@ do
     function v21.GetViewBob()
         --[[
           name: GetViewBob
-          line: 1985
+          line: 1988
           upvalues:
             FirstPerson (copy, index: 1)
         ]]
@@ -3555,7 +3562,7 @@ do
     function v21.SetShoulderSide(shoulderSide)
         --[[
           name: SetShoulderSide
-          line: 1991
+          line: 1994
           upvalues:
             Shoulder (copy, index: 1)
         ]]
@@ -3565,7 +3572,7 @@ do
     function v21.SetModifier(key, value)
         --[[
           name: SetModifier
-          line: 1996
+          line: 1999
           upvalues:
             v39 (copy, index: 1)
         ]]
@@ -3575,7 +3582,7 @@ do
     function v21.SuspendCharacterRotation(a710)
         --[[
           name: SuspendCharacterRotation
-          line: 2001
+          line: 2004
           upvalues:
             v38 (copy, index: 1)
         ]]
@@ -3585,7 +3592,7 @@ do
     function v21.ResumeCharacterRotation(a711)
         --[[
           name: ResumeCharacterRotation
-          line: 2005
+          line: 2008
           upvalues:
             v38 (copy, index: 1)
         ]]
@@ -3595,7 +3602,7 @@ do
     function v21.FaceCamera()
         --[[
           name: FaceCamera
-          line: 2011
+          line: 2014
           upvalues:
             localPlayer (copy, index: 1)
             v60 (ref,  index: 2)
@@ -3623,7 +3630,7 @@ do
     function v21.GetAimAssistShot()
         --[[
           name: GetAimAssistShot
-          line: 2029
+          line: 2032
           upvalues:
             AimAssist (copy, index: 1)
             localPlayer (copy, index: 2)
@@ -3655,7 +3662,7 @@ do
     function v21.GetAimAssist(a725)
         --[[
           name: GetAimAssist
-          line: 2036
+          line: 2039
           upvalues:
             v21 (copy, index: 1)
         ]]
@@ -3671,7 +3678,7 @@ do
     function v21.IsAssistedInput()
         --[[
           name: IsAssistedInput
-          line: 2044
+          line: 2047
           upvalues:
             AimAssist (copy, index: 1)
         ]]
@@ -3681,7 +3688,7 @@ do
     function v21.GetAimAssistInput()
         --[[
           name: GetAimAssistInput
-          line: 2048
+          line: 2051
           upvalues:
             AimAssist (copy, index: 1)
         ]]
@@ -3691,7 +3698,7 @@ do
     function v21.Nudge(a727, a728)
         --[[
           name: Nudge
-          line: 2052
+          line: 2055
           upvalues:
             v26 (ref,  index: 1)
             AimAssist (copy, index: 2)
@@ -3711,7 +3718,7 @@ do
     function v21.SetAimAssist(aimAssist)
         --[[
           name: SetAimAssist
-          line: 2063
+          line: 2066
           upvalues:
             AimAssist (copy, index: 1)
         ]]
@@ -3721,7 +3728,7 @@ do
     function v21.GetAimAssistEnabled()
         --[[
           name: GetAimAssistEnabled
-          line: 2067
+          line: 2070
           upvalues:
             AimAssist (copy, index: 1)
         ]]
@@ -3731,7 +3738,7 @@ do
     function v21.AimAssistDebug(a730, ...)
         --[[
           name: AimAssistDebug
-          line: 2071
+          line: 2074
           upvalues:
             AimAssist (copy, index: 1)
         ]]
@@ -3741,7 +3748,7 @@ do
     function v21.GetYaw()
         --[[
           name: GetYaw
-          line: 2075
+          line: 2078
           upvalues:
             v26 (ref, index: 1)
         ]]
@@ -3751,7 +3758,7 @@ do
     function v21.GetPitch()
         --[[
           name: GetPitch
-          line: 2079
+          line: 2082
           upvalues:
             v27 (ref, index: 1)
         ]]
@@ -3761,7 +3768,7 @@ do
     function v21.SetSensitivity(sensitivity: number)
         --[[
           name: SetSensitivity
-          line: 2085
+          line: 2088
           upvalues:
             clampedValue3 (ref, index: 1)
         ]]
@@ -3773,7 +3780,7 @@ do
     function v21.AddTouchLook(a732)
         --[[
           name: AddTouchLook
-          line: 2093
+          line: 2096
           upvalues:
             v68 (ref, index: 1)
         ]]
@@ -3783,7 +3790,7 @@ do
     function v21.GetSensitivity()
         --[[
           name: GetSensitivity
-          line: 2097
+          line: 2100
           upvalues:
             clampedValue3 (ref, index: 1)
         ]]
@@ -3793,7 +3800,7 @@ do
     function v21.SetFOV(fov: number)
         --[[
           name: SetFOV
-          line: 2102
+          line: 2105
           upvalues:
             fieldOfView2 (ref, index: 1)
         ]]
@@ -3805,7 +3812,7 @@ do
     function v21.GetFOV()
         --[[
           name: GetFOV
-          line: 2108
+          line: 2111
           upvalues:
             fieldOfView2 (ref, index: 1)
         ]]
@@ -3815,7 +3822,7 @@ do
     function v21.SetAimZoom(aimZoom: number)
         --[[
           name: SetAimZoom
-          line: 2113
+          line: 2116
           upvalues:
             v33 (copy, index: 1)
         ]]
@@ -3827,7 +3834,7 @@ do
     function v21.SetAimSensitivity(aimSensitivity: number)
         --[[
           name: SetAimSensitivity
-          line: 2120
+          line: 2123
           upvalues:
             v33 (copy, index: 1)
         ]]
@@ -3839,7 +3846,7 @@ do
     function v21.SetZoom(zoom: number)
         --[[
           name: SetZoom
-          line: 2127
+          line: 2130
           upvalues:
             clampedValue2 (ref, index: 1)
         ]]
@@ -3851,7 +3858,7 @@ do
     function v21.SpectateNext(a737)
         --[[
           name: SpectateNext
-          line: 2134
+          line: 2137
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3863,7 +3870,7 @@ do
     function v21.GetSpectateTarget()
         --[[
           name: GetSpectateTarget
-          line: 2139
+          line: 2142
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3873,7 +3880,7 @@ do
     function v21.GetSpectateMode()
         --[[
           name: GetSpectateMode
-          line: 2144
+          line: 2147
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3883,7 +3890,7 @@ do
     function v21.GetKiller()
         --[[
           name: GetKiller
-          line: 2149
+          line: 2152
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3895,7 +3902,7 @@ do
     function v21.PlayCinematic(cf, a741: number, options)
         --[[
           name: PlayCinematic
-          line: 2162
+          line: 2165
           upvalues:
             v50 (ref,  index: 1)
             v51 (copy, index: 2)
@@ -3928,7 +3935,7 @@ do
     function v21.StopCinematic(a745)
         --[[
           name: StopCinematic
-          line: 2183
+          line: 2186
           upvalues:
             v51 (copy, index: 1)
             v52 (ref,  index: 2)
@@ -3940,7 +3947,7 @@ do
     function v21.IsCinematic()
         --[[
           name: IsCinematic
-          line: 2188
+          line: 2191
           upvalues:
             v51 (copy, index: 1)
         ]]
@@ -3950,7 +3957,7 @@ do
     function v21.SetEnabled(enabled)
         --[[
           name: SetEnabled
-          line: 2193
+          line: 2196
           upvalues:
             v34 (ref,  index: 1)
             workspace (copy, index: 2)
@@ -4018,7 +4025,7 @@ do
     function v21.IsEnabled()
         --[[
           name: IsEnabled
-          line: 2216
+          line: 2219
           upvalues:
             v34 (ref, index: 1)
         ]]
@@ -4028,7 +4035,7 @@ do
     function v21.DebugOcclusion(a751)
         --[[
           name: DebugOcclusion
-          line: 2223
+          line: 2226
           upvalues:
             Occlusion (copy, index: 1)
         ]]
@@ -4040,7 +4047,7 @@ do
     function v21.DebugFrames(a752)
         --[[
           name: DebugFrames
-          line: 2231
+          line: 2234
           upvalues:
             v21 (copy, index: 1)
         ]]
@@ -4057,7 +4064,7 @@ do
     function v21.GetDrawnRoot()
         --[[
           name: GetDrawnRoot
-          line: 2244
+          line: 2247
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4067,7 +4074,7 @@ do
     function v21.Drawn(a754)
         --[[
           name: Drawn
-          line: 2248
+          line: 2251
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4077,7 +4084,7 @@ do
     function v21.GetDrawnModel()
         --[[
           name: GetDrawnModel
-          line: 2252
+          line: 2255
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4089,7 +4096,7 @@ do
     function v21.SmoothingTrace(a755)
         --[[
           name: SmoothingTrace
-          line: 2260
+          line: 2263
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4099,7 +4106,7 @@ do
     function v21.DebugStats()
         --[[
           name: DebugStats
-          line: 2265
+          line: 2268
           upvalues:
             v47 (copy, index: 1)
             Fades (copy, index: 2)
@@ -4173,7 +4180,7 @@ do
                     if type(v775) == "function" then
                         v21[v774] = function(...)
                             --[[
-                              line: 2313
+                              line: 2316
                               upvalues:
                                 tribesCameraBridge2 (copy, index: 1)
                                 v774 (copy, index: 2)
@@ -4192,7 +4199,7 @@ do
 
                         tribesCameraBridge.OnInvoke = function(valueKey, ...)
                             --[[
-                              line: 2322
+                              line: 2325
                               upvalues:
                                 values (copy, index: 1)
                             ]]

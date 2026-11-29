@@ -52,6 +52,7 @@ else
             if success and type(result) == "string" and v19[result] then
                 return result
             end
+
             if child.IsStarter(a21) then
                 return "starter"
             end
@@ -558,6 +559,7 @@ function economy.Init(a49)
         if v98 and v98.category == "armor" then
             return "armor"
         end
+
         if v98 and v98.category == "healing" then
             return "healing"
         end
@@ -1467,40 +1469,51 @@ function economy.Init(a49)
           upvalues:
             v218 (copy, index: 1)
             economy (copy, index: 2)
-            child2 (copy, index: 3)
-            isStudio (copy, index: 4)
-            storeAction (ref,  index: 5)
-            a49 (copy, index: 6)
-            marketplaceService (copy, index: 7)
-            localPlayer (copy, index: 8)
+            state (copy, index: 3)
+            child2 (copy, index: 4)
+            isStudio (copy, index: 5)
+            storeAction (ref,  index: 6)
+            a49 (copy, index: 7)
+            marketplaceService (copy, index: 8)
+            localPlayer (copy, index: 9)
         ]]
         if v218[text] then
             return false
         end
+
         if string.sub(text, 1, 5) == "drop_" and not economy.DropsAllowed() then
             return false
         end
 
-        local v227
-        local v228 = false
-        local v229 = child2.ids[text]
+        if string.sub(text, 1, 5) == "keys_" then
+            local profile = state.Profile
+            local cosmetics = type(profile) == "table" and profile.cosmetics or nil
 
-        if type(v229) ~= "number" then
-            v227 = 0
+            if type(cosmetics) ~= "table" or cosmetics.canBuyKeys ~= true then
+                return false
+            end
+        end
+
+        local v229
+        local v230 = false
+        local v231 = child2.ids[text]
+
+        if type(v231) ~= "number" then
+            v229 = 0
         else
-            v227 = v229
+            v229 = v231
         end
 
         if isStudio then
-            if v227 ~= 0 and game.GameId == child2.universe and not economy.ForceMock then
-                v228 = true
+            if v229 ~= 0 and game.GameId == child2.universe and not economy.ForceMock then
+                v230 = true
             end
         else
-            v228 = true
+            v230 = true
         end
 
-        if v228 then
-            if v227 == 0 then
+        if v230 then
+            if v229 == 0 then
                 a49.Toast("Not available yet", "warning")
                 return false
             end
@@ -1510,13 +1523,13 @@ function economy.Init(a49)
             local success, result = pcall(
                 function()
                     --[[
-                      line: 686
+                      line: 694
                       upvalues:
                         marketplaceService (copy, index: 1)
                         localPlayer (copy, index: 2)
-                        v227 (copy, index: 3)
+                        v229 (copy, index: 3)
                     ]]
-                    marketplaceService:PromptProductPurchase(localPlayer, v227)
+                    marketplaceService:PromptProductPurchase(localPlayer, v229)
                 end
             )
             if success then
@@ -1542,7 +1555,7 @@ function economy.Init(a49)
         task.spawn(
             function()
                 --[[
-                  line: 670
+                  line: 678
                   upvalues:
                     storeAction2 (copy, index: 1)
                     text (copy, index: 2)
@@ -1550,10 +1563,10 @@ function economy.Init(a49)
                     economy (copy, index: 4)
                     a49 (copy, index: 5)
                 ]]
-                local success, result, v235 = pcall(
+                local success, result, v237 = pcall(
                     function()
                         --[[
-                          line: 671
+                          line: 679
                           upvalues:
                             storeAction2 (copy, index: 1)
                             text (copy, index: 2)
@@ -1565,7 +1578,7 @@ function economy.Init(a49)
                 economy.Changed:Fire()
 
                 if not success or not result then
-                    a49.Toast("(Studio) mock purchase failed: " .. tostring((v235 or result)), "error")
+                    a49.Toast("(Studio) mock purchase failed: " .. tostring((v237 or result)), "error")
                 end
             end
         )
@@ -1576,7 +1589,7 @@ function economy.Init(a49)
     marketplaceService.PromptProductPurchaseFinished:Connect(
         function(userId: number, productId: number, isPurchased: boolean)
             --[[
-              line: 696
+              line: 704
               upvalues:
                 localPlayer (copy, index: 1)
                 v218 (copy, index: 2)
@@ -1588,35 +1601,35 @@ function economy.Init(a49)
                 return
             end
 
-            for v239 in v218 do
-                local v240 = child2.ids[v239]
+            for v241 in v218 do
+                local v242 = child2.ids[v241]
 
-                if type(v240) ~= "number" then
-                    v240 = 0
+                if type(v242) ~= "number" then
+                    v242 = 0
                 end
 
-                if v240 == productId then
+                if v242 == productId then
                     if isPurchased then
                         task.delay(
                             20,
                             function()
                                 --[[
-                                  line: 704
+                                  line: 712
                                   upvalues:
                                     v218 (copy, index: 1)
-                                    v239 (copy, index: 2)
+                                    v241 (copy, index: 2)
                                     economy (copy, index: 3)
                                     a49 (copy, index: 4)
                                 ]]
-                                if v218[v239] then
-                                    v218[v239] = nil
+                                if v218[v241] then
+                                    v218[v241] = nil
                                     economy.Changed:Fire()
                                     a49.Toast("Your purchase is still processing: it will arrive shortly", "info")
                                 end
                             end
                         )
                     else
-                        v218[v239] = nil
+                        v218[v241] = nil
                         economy.Changed:Fire()
                     end
                 end
@@ -1624,16 +1637,16 @@ function economy.Init(a49)
         end
     )
 
-    local function clearPendingFor(a242)
+    economy.ClearPending = function(a243)
         --[[
           name: clearPendingFor
-          line: 717
+          line: 725
           upvalues:
             v218 (copy, index: 1)
             economy (copy, index: 2)
         ]]
         for text in v218 do
-            if string.sub(text, 1, #a242) == a242 then
+            if string.sub(text, 1, #a243) == a243 then
                 v218[text] = nil
                 economy.Changed:Fire()
             end
@@ -1643,7 +1656,7 @@ function economy.Init(a49)
     task.spawn(
         function()
             --[[
-              line: 724
+              line: 734
               upvalues:
                 replicatedStorage (copy, index: 1)
                 v218 (copy, index: 2)
@@ -1658,42 +1671,42 @@ function economy.Init(a49)
             end
 
             economyEvent.OnClientEvent:Connect(
-                function(a246, a247)
+                function(a247, a248)
                     --[[
-                      line: 730
+                      line: 740
                       upvalues:
                         v218 (copy, index: 1)
                         economy (copy, index: 2)
                         noteDrop (copy, index: 3)
                     ]]
-                    if type(a246) ~= "string" then
+                    if type(a247) ~= "string" then
                         return
                     end
 
-                    local v248
+                    local v249
 
-                    if type(a247) ~= "table" then
-                        v248 = {}
+                    if type(a248) ~= "table" then
+                        v249 = {}
                     else
-                        v248 = a247
+                        v249 = a248
                     end
 
-                    if a246 == "Unlocked" or a246 == "Credit" then
+                    if a247 == "Unlocked" or a247 == "Credit" then
                         for text in v218 do
                             if string.sub(text, 1, 7) == "unlock_" then
                                 v218[text] = nil
                                 economy.Changed:Fire()
                             end
                         end
-                    elseif a246 ~= "Drop" then
-                        if a246 == "StreakRestored" or a246 == "StreakCredit" then
+                    elseif a247 ~= "Drop" then
+                        if a247 == "StreakRestored" or a247 == "StreakCredit" then
                             for text in v218 do
                                 if string.sub(text, 1, 7) == "streak_" then
                                     v218[text] = nil
                                     economy.Changed:Fire()
                                 end
                             end
-                        elseif a246 == "TribePass" then
+                        elseif a247 == "TribePass" then
                             for text in v218 do
                                 if string.sub(text, 1, 6) == "tribe_" then
                                     v218[text] = nil
@@ -1709,13 +1722,13 @@ function economy.Init(a49)
                             end
                         end
 
-                        noteDrop(v248)
+                        noteDrop(v249)
                     end
 
-                    economy.Event:Fire(a246, v248)
+                    economy.Event:Fire(a247, v249)
 
-                    if a246 == "Unlocked" and type(v248.item) == "string" then
-                        economy.Celebrate:Fire(v248.item)
+                    if a247 == "Unlocked" and type(v249.item) == "string" then
+                        economy.Celebrate:Fire(v249.item)
                     end
 
                     economy.Changed:Fire()
@@ -1725,115 +1738,115 @@ function economy.Init(a49)
     )
 
     state.MatchEvent:Connect(
-        function(a253, a254)
+        function(a254, a255)
             --[[
-              line: 753
+              line: 763
               upvalues:
                 noteDrop (copy, index: 1)
             ]]
-            if a253 == "MatchEnd" and type(a254) == "table" and type(a254.you) == "table" then
-                noteDrop(a254.you.drop)
+            if a254 == "MatchEnd" and type(a255) == "table" and type(a255.you) == "table" then
+                noteDrop(a255.you.drop)
             end
         end
     )
 
-    local v255 = {}
+    local v256 = {}
 
     function economy.Upgrading(key)
         --[[
           name: Upgrading
-          line: 761
+          line: 771
           upvalues:
-            v255 (copy, index: 1)
+            v256 (copy, index: 1)
         ]]
-        return v255[key] == true
+        return v256[key] == true
     end
 
-    function economy.Upgrade(key, a258, a259)
+    function economy.Upgrade(key, a259, a260)
         --[[
           name: Upgrade
-          line: 764
+          line: 774
           upvalues:
-            v255 (copy, index: 1)
+            v256 (copy, index: 1)
             economy (copy, index: 2)
             state (copy, index: 3)
             a49 (copy, index: 4)
             items (copy, index: 5)
         ]]
-        if v255[key] or not economy.CanUpgrade(key) then
+        if v256[key] or not economy.CanUpgrade(key) then
             return false, nil
         end
 
-        local v260 = economy.Level(key)
-        local v261, v262 = economy.Progress(key)
-        v255[key] = true
+        local v261 = economy.Level(key)
+        local v262, v263 = economy.Progress(key)
+        v256[key] = true
         economy.Changed:Fire()
-        local v263 = false
+        local v264 = false
         local level = nil
 
         if economy.Mock then
-            v263 = true
-            level = v260 + 1
+            v264 = true
+            level = v261 + 1
         elseif state.Mock then
-            v263 = true
-            level = v260 + 1
+            v264 = true
+            level = v261 + 1
         else
-            local v265, v266, v267, v268 = a49.Remotes.Invoke("ProfileAction", "Upgrade", key, a258, a259)
+            local v266, v267, v268, v269 = a49.Remotes.Invoke("ProfileAction", "Upgrade", key, a259, a260)
 
-            if v265 then
-                if v266 == true or type(v266) == "number" then
-                    v263 = true
+            if v266 then
+                if v267 == true or type(v267) == "number" then
+                    v264 = true
 
-                    if type(v266) ~= "number" then
-                        if type(v267) ~= "number" then
-                            if type(v268) ~= "number" then
-                                level = v260 + 1
+                    if type(v267) ~= "number" then
+                        if type(v268) ~= "number" then
+                            if type(v269) ~= "number" then
+                                level = v261 + 1
                             else
-                                level = v268
+                                level = v269
                             end
                         else
-                            level = v267
+                            level = v268
                         end
                     else
-                        level = v266
+                        level = v267
                     end
                 else
-                    a49.Toast(tostring((v267 or "Couldn't upgrade that")), "error")
+                    a49.Toast(tostring((v268 or "Couldn't upgrade that")), "error")
                 end
             else
-                a49.Toast(tostring((v266 or "Server unavailable")), "error")
+                a49.Toast(tostring((v267 or "Server unavailable")), "error")
             end
 
-            if v263 then
+            if v264 then
                 task.delay(0.6, state.Refresh)
             end
         end
 
-        v255[key] = nil
+        v256[key] = nil
 
-        if v263 then
-            local v269 = items()
-            local v270 = v269[key]
+        if v264 then
+            local v270 = items()
+            local v271 = v270[key]
 
-            if type(v270) ~= "table" then
-                v270 = {}
-                v269[key] = v270
+            if type(v271) ~= "table" then
+                v271 = {}
+                v270[key] = v271
             end
 
-            v270.shards = math.max(0, v261 - v262)
-            v270.level = level
-            economy.Upgraded:Fire(key, v260, level)
+            v271.shards = math.max(0, v262 - v263)
+            v271.level = level
+            economy.Upgraded:Fire(key, v261, level)
         end
 
         economy.Changed:Fire()
 
-        return v263, level
+        return v264, level
     end
 
     function economy.StreakOffer()
         --[[
           name: StreakOffer
-          line: 810
+          line: 820
           upvalues:
             state (copy, index: 1)
             child (copy, index: 2)
@@ -1859,18 +1872,18 @@ function economy.Init(a49)
         return streakRestore
     end
 
-    local v273 = false
+    local v274 = false
 
     function economy.SetRevealShowing(revealShowing)
         --[[
           name: SetRevealShowing
-          line: 822
+          line: 832
           upvalues:
-            v273 (ref,  index: 1)
+            v274 (ref,  index: 1)
             economy (copy, index: 2)
         ]]
-        if v273 ~= revealShowing then
-            v273 = revealShowing
+        if v274 ~= revealShowing then
+            v274 = revealShowing
             economy.RevealChanged:Fire(revealShowing)
         end
     end
@@ -1878,35 +1891,35 @@ function economy.Init(a49)
     function economy.RevealShowing()
         --[[
           name: RevealShowing
-          line: 828
+          line: 838
           upvalues:
-            v273 (ref, index: 1)
+            v274 (ref, index: 1)
         ]]
-        return v273
+        return v274
     end
 
     state.ProfileChanged:Connect(
         function()
             --[[
-              line: 832
+              line: 842
               upvalues:
                 economy (copy, index: 1)
             ]]
             economy.Changed:Fire()
         end
     )
-    local v275 = {
+    local v276 = {
         new = (function()
             --[[
               name: new
-              line: 838
+              line: 848
             ]]
             return {restricted = false, items = {crossbow = {shards = 6, level = 0}}}
         end),
         mid = (function()
             --[[
               name: mid
-              line: 841
+              line: 851
             ]]
             return {
                 restricted = false,
@@ -1916,55 +1929,55 @@ function economy.Init(a49)
         maxed = (function()
             --[[
               name: maxed
-              line: 860
+              line: 870
               upvalues:
                 weaponInfo (copy, index: 1)
                 economy (copy, index: 2)
             ]]
             local items = {}
 
-            for _, v278 in weaponInfo.AllItems() do
-                items[v278.id] = {shards = 0, level = economy.MAX_LEVEL}
+            for _, v279 in weaponInfo.AllItems() do
+                items[v279.id] = {shards = 0, level = economy.MAX_LEVEL}
             end
 
             return {restricted = false, items = items}
         end)
     }
 
-    v275.restricted = function()
+    v276.restricted = function()
         --[[
-          line: 868
+          line: 878
           upvalues:
-            v275 (copy, index: 1)
+            v276 (copy, index: 1)
         ]]
-        local v279 = v275.mid()
-        v279.restricted = true
-        return v279
+        local v280 = v276.mid()
+        v280.restricted = true
+        return v280
     end
 
     function economy.SetMock(mock)
         --[[
           name: SetMock
-          line: 873
+          line: 883
           upvalues:
-            v275 (copy, index: 1)
+            v276 (copy, index: 1)
             economy (copy, index: 2)
         ]]
-        if type(mock) == "string" and v275[mock] then
-            economy.Mock = v275[mock]()
+        if type(mock) == "string" and v276[mock] then
+            economy.Mock = v276[mock]()
         elseif type(mock) ~= "table" then
             economy.Mock = nil
         else
-            local v281
+            local v282
             local mock2 = {}
 
             if type(mock.items) ~= "table" then
-                v281 = {}
+                v282 = {}
             else
-                v281 = mock.items
+                v282 = mock.items
             end
 
-            mock2.items = v281
+            mock2.items = v282
             mock2.restricted = mock.restricted
             economy.Mock = mock2
         end
@@ -1972,9 +1985,9 @@ function economy.Init(a49)
         economy.Changed:Fire()
     end
 
-    a49.Debug.store = function(a283, a284)
+    a49.Debug.store = function(a284, a285)
         --[[
-          line: 884
+          line: 894
           upvalues:
             economy (copy, index: 1)
             v218 (copy, index: 2)
@@ -1984,23 +1997,23 @@ function economy.Init(a49)
         ]]
         local arePaidRandomItemsRestricted2
         local canBuyDrops
-        local v287
+        local v288
 
-        if a283 == "mock" then
-            economy.ForceMock = a284 == true
-        elseif a283 == "buy" then
-            economy.Buy(a284)
-        elseif a283 == "celebrate" then
-            economy.Celebrate:Fire(a284)
+        if a284 == "mock" then
+            economy.ForceMock = a285 == true
+        elseif a284 == "buy" then
+            economy.Buy(a285)
+        elseif a284 == "celebrate" then
+            economy.Celebrate:Fire(a285)
         end
 
         local pending = {}
 
-        for v289 in v218 do
-            table.insert(pending, v289)
+        for v290 in v218 do
+            table.insert(pending, v290)
         end
 
-        local v290 = {mock = economy.ForceMock, pending = pending, offer = economy.StreakOffer(), dropsAllowed = economy.DropsAllowed()}
+        local v291 = {mock = economy.ForceMock, pending = pending, offer = economy.StreakOffer(), dropsAllowed = economy.DropsAllowed()}
 
         if arePaidRandomItemsRestricted ~= nil then
             arePaidRandomItemsRestricted2 = arePaidRandomItemsRestricted
@@ -2008,7 +2021,7 @@ function economy.Init(a49)
             arePaidRandomItemsRestricted2 = "?"
         end
 
-        v290.policy = arePaidRandomItemsRestricted2
+        v291.policy = arePaidRandomItemsRestricted2
         local canBuyDrops2 = state.Profile.canBuyDrops
 
         if type(canBuyDrops2) ~= "boolean" then
@@ -2021,18 +2034,18 @@ function economy.Init(a49)
             local canBuyDrops3 = state.Profile.canBuyDrops
 
             if type(canBuyDrops3) ~= "boolean" then
-                v287 = nil
+                v288 = nil
             else
-                v287 = canBuyDrops3
+                v288 = canBuyDrops3
             end
         else
-            v287 = "none"
+            v288 = "none"
         end
 
-        v290.canBuyDrops = v287
-        v290.shards = v10.FALLBACK and "fallback" or "Shared.Shards"
+        v291.canBuyDrops = v288
+        v291.shards = v10.FALLBACK and "fallback" or "Shared.Shards"
 
-        return v290
+        return v291
     end
 end
 

@@ -56,10 +56,17 @@ function Class.SyncPool(self)
       name: SyncPool
       line: 53
       upvalues:
-        Hud (copy, index: 1)
-        Util (copy, index: 2)
+        Util (copy, index: 1)
+        Hud (copy, index: 2)
     ]]
-    if const ammo = self.tuning.ammo then
+    local ammo = self.tuning.ammo
+
+    if ammo and Util.AmmoFree(self.ctx.char) then
+        Hud.SetAmmoCount(nil)
+        return
+    end
+
+    if ammo then
         Hud.SetAmmoCount(Util.AmmoShown(self.ctx.char, ammo))
     end
 end
@@ -67,7 +74,7 @@ end
 function Class.OutOfAmmo(self)
     --[[
       name: OutOfAmmo
-      line: 61
+      line: 63
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -92,7 +99,7 @@ end
 function Class.Equip(self)
     --[[
       name: Equip
-      line: 75
+      line: 77
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -109,7 +116,7 @@ function Class.Equip(self)
             ammo,
             function()
                 --[[
-                  line: 82
+                  line: 84
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -132,7 +139,7 @@ function Class.Equip(self)
         tool:GetAttributeChangedSignal("Ammo"):Connect(
             function()
                 --[[
-                  line: 93
+                  line: 95
                   upvalues:
                     self (copy, index: 1)
                     Util (copy, index: 2)
@@ -157,7 +164,7 @@ function Class.Equip(self)
         tool:GetAttributeChangedSignal("Reloading"):Connect(
             function()
                 --[[
-                  line: 103
+                  line: 105
                   upvalues:
                     tool (copy, index: 1)
                     self (copy, index: 2)
@@ -177,7 +184,7 @@ end
 function Class.Unequip(self)
     --[[
       name: Unequip
-      line: 113
+      line: 115
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -219,7 +226,7 @@ end
 function Class.Aimed(self)
     --[[
       name: Aimed
-      line: 141
+      line: 143
     ]]
     return self.aiming and 0.12 <= os.clock() - self.aimStart
 end
@@ -227,7 +234,7 @@ end
 function Class.TargetSpread(self)
     --[[
       name: TargetSpread
-      line: 145
+      line: 147
     ]]
     local tuning = self.tuning
 
@@ -235,6 +242,7 @@ function Class.TargetSpread(self)
         if self.kind == "Crossbow" then
             return 0.4
         end
+
         if self:Aimed() then
             return tuning.spreadAim or 0
         end
@@ -264,7 +272,7 @@ end
 function Class.FinishReload(self)
     --[[
       name: FinishReload
-      line: 155
+      line: 157
       upvalues:
         Hud (copy, index: 1)
     ]]
@@ -277,7 +285,7 @@ end
 function Class.LocalReload(self)
     --[[
       name: LocalReload
-      line: 162
+      line: 164
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -321,7 +329,7 @@ function Class.LocalReload(self)
     local function crank()
         --[[
           name: crank
-          line: 184
+          line: 186
           upvalues:
             self (copy, index: 1)
             reloadToken (copy, index: 2)
@@ -358,7 +366,7 @@ function Class.LocalReload(self)
         v35 + 0.4,
         function()
             --[[
-              line: 206
+              line: 208
               upvalues:
                 self (copy, index: 1)
                 reloadToken (copy, index: 2)
@@ -374,7 +382,7 @@ end
 function Class.RequestReload(self)
     --[[
       name: RequestReload
-      line: 215
+      line: 217
     ]]
     if not self.reloading then
         local ammo = self.ammo
@@ -389,7 +397,7 @@ end
 function Class.Fire(self)
     --[[
       name: Fire
-      line: 227
+      line: 229
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -405,9 +413,11 @@ function Class.Fire(self)
     if self.reloading then
         return "reloading"
     end
+
     if timestamp - self.lastShot < (tuning.fireInterval or 0.3) or 0 < Util.GuardRecovery(self.ctx.tool) then
         return "cooldown"
     end
+
     if not Util.CanAct() then
         return "frozen"
     end
@@ -502,7 +512,7 @@ function Class.Fire(self)
             0.25,
             function()
                 --[[
-                  line: 307
+                  line: 309
                   upvalues:
                     ctx (copy, index: 1)
                     self (copy, index: 2)
@@ -520,7 +530,7 @@ end
 function Class.Seed(self, a76)
     --[[
       name: Seed
-      line: 317
+      line: 319
       upvalues:
         Combat (copy, index: 1)
     ]]
@@ -540,7 +550,7 @@ end
 function Class.SetAim(self, aim)
     --[[
       name: SetAim
-      line: 322
+      line: 324
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -570,7 +580,7 @@ end
 function Class.Input(self, a86, holding)
     --[[
       name: Input
-      line: 341
+      line: 343
     ]]
     if a86 ~= "Primary" then
         if a86 == "Secondary" then
@@ -593,7 +603,7 @@ end
 function Class.Update(self, a89)
     --[[
       name: Update
-      line: 354
+      line: 356
       upvalues:
         Hud (copy, index: 1)
     ]]
@@ -620,14 +630,14 @@ end
 function Class.Interrupt(a91)
     --[[
       name: Interrupt
-      line: 372
+      line: 374
     ]]
 end
 
 function Class.OnDenied(self, a93)
     --[[
       name: OnDenied
-      line: 375
+      line: 377
     ]]
     if a93 == "NoAmmo" then
         self.lastDry = 0

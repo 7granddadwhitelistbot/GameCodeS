@@ -28,6 +28,7 @@ local v4 = {
 }
 local v5 = {
     longbow = {drawSound = "Longbow_Draw", fireSound = "Longbow_Fire", hold = "Headhunter_Aim", fire = "Headhunter_Shoot", fireAnimSpeed = 1, draw = false, aim = false},
+    bare_fists = {swingSound = "Fist_Swing", hitSound = "Fist_Hit", lungeSound = "Fist_Dash", equip = "Fist_Equip", shake = 0.1},
     smoke_bomb = {throwSound = "Throw", fuseLoop = "FireBomb_Fuse"},
     bandage = {useSound = "Bandage_Wrap", healSound = "Herbs_Heal", label = "BANDAGING", color = Color3.fromRGB(230, 214, 180)},
     palisade = {useSound = "Equip_Heavy", label = "BUILDING", color = Color3.fromRGB(214, 180, 130)},
@@ -42,7 +43,7 @@ return {
     For = (function(key, a8)
         --[[
           name: For
-          line: 392
+          line: 394
           upvalues:
             v4 (copy, index: 1)
             v5 (copy, index: 2)
@@ -77,7 +78,7 @@ return {
     Kind = (function(a16)
         --[[
           name: Kind
-          line: 415
+          line: 417
           upvalues:
             v4 (copy, index: 1)
         ]]

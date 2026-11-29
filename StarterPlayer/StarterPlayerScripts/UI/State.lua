@@ -121,12 +121,12 @@ function v7.Now()
 end
 
 local v23 = {}
-local attributeNames = {"State", "MatchId", "Team", "Alive", "Frozen", "Level", "XP", "Streak", "CombatMode", "Trophies", "RankBest", "Queued", "QueuedAt", "QueueFound", "QueueFilled", "Duel", "QueueMode", "Spectating"}
+local attributeNames = {"State", "MatchId", "Team", "Alive", "Frozen", "Level", "XP", "Streak", "CombatMode", "Trophies", "RankBest", "Keys", "Queued", "QueuedAt", "QueueFound", "QueueFilled", "Duel", "QueueMode", "Spectating"}
 
 function v7.Get(attributeName: string)
     --[[
       name: Get
-      line: 114
+      line: 117
       upvalues:
         v23 (copy, index: 1)
         localPlayer (copy, index: 2)
@@ -142,7 +142,7 @@ end
 function v7.SetMockAttr(key, value)
     --[[
       name: SetMockAttr
-      line: 122
+      line: 125
       upvalues:
         v23 (copy, index: 1)
         v7 (copy, index: 2)
@@ -162,7 +162,7 @@ end
 function v7.ClearMockAttrs()
     --[[
       name: ClearMockAttrs
-      line: 133
+      line: 136
       upvalues:
         v23 (copy, index: 1)
         v7 (copy, index: 2)
@@ -188,7 +188,7 @@ for _, attributeName in attributeNames do
     localPlayer:GetAttributeChangedSignal(attributeName2):Connect(
         function()
             --[[
-              line: 146
+              line: 149
               upvalues:
                 v23 (copy, index: 1)
                 attributeName (copy, index: 2)
@@ -215,7 +215,7 @@ end
 function v7.GetPlayerState()
     --[[
       name: GetPlayerState
-      line: 160
+      line: 163
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -231,7 +231,7 @@ end
 function v7.InMatch()
     --[[
       name: InMatch
-      line: 165
+      line: 168
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -241,7 +241,7 @@ end
 function v7.Watching()
     --[[
       name: Watching
-      line: 171
+      line: 174
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -252,7 +252,7 @@ end
 function v7.SeesMatch()
     --[[
       name: SeesMatch
-      line: 177
+      line: 180
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -262,7 +262,7 @@ end
 function v7.SeenMatchId()
     --[[
       name: SeenMatchId
-      line: 182
+      line: 185
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -278,7 +278,7 @@ end
 function v7.MyId()
     --[[
       name: MyId
-      line: 187
+      line: 190
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -288,18 +288,14 @@ end
 function v7.MyTeam()
     --[[
       name: MyTeam
-      line: 192
+      line: 196
       upvalues:
         v7 (copy, index: 1)
     ]]
     local v39 = v7.Get("Team")
 
-    if type(v39) == "number" then
-        if v39 == 1 then
-            return v39
-        elseif v39 == 2 then
-            return v39
-        end
+    if type(v39) == "number" and 1 <= v39 and v39 <= 8 and v39 % 1 == 0 then
+        return v39
     end
 
     local match = v7.Match
@@ -307,7 +303,7 @@ function v7.MyTeam()
     if match and match.teams then
         local v41 = v7.MyId()
 
-        for teamKey = 1, 2 do
+        for teamKey = 1, #match.teams do
             local team = match.teams[teamKey]
             local v44 = team and team.members or {}
 
@@ -325,7 +321,7 @@ end
 function v7.IsAlive()
     --[[
       name: IsAlive
-      line: 212
+      line: 216
       upvalues:
         v7 (copy, index: 1)
         localPlayer (copy, index: 2)
@@ -346,7 +342,7 @@ end
 local function num(a51, a52)
     --[[
       name: num
-      line: 226
+      line: 230
     ]]
     if type(a51) ~= "number" then
         return a52
@@ -358,7 +354,7 @@ end
 function v7.Level()
     --[[
       name: Level
-      line: 231
+      line: 235
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -382,7 +378,7 @@ end
 function v7.Xp()
     --[[
       name: Xp
-      line: 234
+      line: 238
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -408,7 +404,7 @@ local result = false
 function v7.XpToNext(a60)
     --[[
       name: XpToNext
-      line: 241
+      line: 245
       upvalues:
         v7 (copy, index: 1)
         result (ref,  index: 2)
@@ -458,7 +454,7 @@ end
 function v7.Owns(key)
     --[[
       name: Owns
-      line: 270
+      line: 274
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -469,7 +465,7 @@ end
 function v7.LoadoutSlotCount()
     --[[
       name: LoadoutSlotCount
-      line: 278
+      line: 282
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -485,7 +481,7 @@ end
 function v7.ActiveLoadout()
     --[[
       name: ActiveLoadout
-      line: 282
+      line: 286
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -502,7 +498,7 @@ end
 function v7.HasLoadoutSlots()
     --[[
       name: HasLoadoutSlots
-      line: 287
+      line: 291
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -512,7 +508,7 @@ end
 function v7.LoadoutName(loadoutNameKey)
     --[[
       name: LoadoutName
-      line: 290
+      line: 294
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -529,7 +525,7 @@ end
 function v7.LoadoutCustomName(loadoutNameKey)
     --[[
       name: LoadoutCustomName
-      line: 295
+      line: 299
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -546,7 +542,7 @@ end
 function v7.LoadoutSlot(loadoutKey)
     --[[
       name: LoadoutSlot
-      line: 300
+      line: 304
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -562,7 +558,7 @@ end
 function v7.Loadout()
     --[[
       name: Loadout
-      line: 309
+      line: 313
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -572,7 +568,7 @@ end
 function v7.NormalizeLoadout(a83)
     --[[
       name: NormalizeLoadout
-      line: 312
+      line: 316
       upvalues:
         starterLoadout (copy, index: 1)
     ]]
@@ -618,7 +614,7 @@ end
 function v7.SetProfile(a90, a91)
     --[[
       name: SetProfile
-      line: 333
+      line: 337
       upvalues:
         v7 (copy, index: 1)
         defaultProfile (copy, index: 2)
@@ -655,7 +651,7 @@ end
 function v7.Refresh()
     --[[
       name: Refresh
-      line: 355
+      line: 359
       upvalues:
         Remotes (copy, index: 1)
         v7 (copy, index: 2)
@@ -663,7 +659,7 @@ function v7.Refresh()
     task.spawn(
         function()
             --[[
-              line: 356
+              line: 360
               upvalues:
                 Remotes (copy, index: 1)
                 v7 (copy, index: 2)
@@ -681,7 +677,7 @@ Remotes.On(
     "ProfileChanged",
     function(a98)
         --[[
-          line: 364
+          line: 368
           upvalues:
             v7 (copy, index: 1)
         ]]
@@ -694,7 +690,7 @@ Remotes.On(
 local function normalizeSnapshot(a100)
     --[[
       name: normalizeSnapshot
-      line: 371
+      line: 375
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -715,7 +711,7 @@ local function normalizeSnapshot(a100)
 
     a100.teams = v101
 
-    for teamKey = 1, 2 do
+    for teamKey = 1, math.max(2, #a100.teams) do
         local v106
         local v107
         local score
@@ -800,7 +796,7 @@ end
 function v7.InjectSnapshot(a117)
     --[[
       name: InjectSnapshot
-      line: 392
+      line: 397
       upvalues:
         v7 (copy, index: 1)
         normalizeSnapshot (copy, index: 2)
@@ -812,7 +808,7 @@ end
 function v7.FindMember(a118)
     --[[
       name: FindMember
-      line: 398
+      line: 403
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -822,7 +818,7 @@ function v7.FindMember(a118)
         return nil, nil
     end
 
-    for teamKey = 1, 2 do
+    for teamKey = 1, #match.teams do
         for _, member in match.teams[teamKey].members do
             if member.id == a118 then
                 return member, teamKey
@@ -833,77 +829,127 @@ function v7.FindMember(a118)
     return nil, nil
 end
 
-function v7.IsAllyTeam(a123)
+function v7.IsFfa(a123)
     --[[
-      name: IsAllyTeam
-      line: 414
+      name: IsFfa
+      line: 419
       upvalues:
         v7 (copy, index: 1)
     ]]
-    return a123 == v7.MyTeam()
+    local v124 = a123 or v7.Match
+
+    if type(v124) == "table" then
+        if v124.ffa == true then
+            return true
+        end
+    end
+
+    return v7.MatchMode() == "gungame"
+end
+
+function v7.AllMembers(a125)
+    --[[
+      name: AllMembers
+      line: 428
+      upvalues:
+        v7 (copy, index: 1)
+    ]]
+    local v126 = a125 or v7.Match
+    local v127 = {}
+
+    if type(v126) == "table" and type(v126.teams) == "table" then
+        for _, team in v126.teams do
+            if type(team) == "table" and type(team.members) == "table" then
+                for _, member in team.members do
+                    table.insert(v127, member)
+                end
+            end
+        end
+    end
+
+    return v127
+end
+
+function v7.IsAllyTeam(a132)
+    --[[
+      name: IsAllyTeam
+      line: 444
+      upvalues:
+        v7 (copy, index: 1)
+    ]]
+    return a132 == v7.MyTeam()
 end
 
 local mode = nil
 
-function v7.InjectEvent(a125, a126)
+function v7.InjectEvent(a134, a135)
     --[[
       name: InjectEvent
-      line: 419
+      line: 449
       upvalues:
         v7 (copy, index: 1)
         mode (ref,  index: 2)
     ]]
-    if type(a125) ~= "string" then
+    if type(a134) ~= "string" then
         return
     end
 
-    local v127
+    local v136
 
-    if type(a126) ~= "table" then
-        v127 = {}
+    if type(a135) ~= "table" then
+        v136 = {}
     else
-        v127 = a126
+        v136 = a135
     end
 
     local match = v7.Match
 
-    if a125 == "Elimination" and match then
-        local member = v7.FindMember(v127.victimId)
+    if a134 == "Elimination" and match then
+        local member = v7.FindMember(v136.victimId)
 
         if member and member.alive ~= false then
             member.alive = false
             v7.MatchChanged:Fire(match)
         end
-    elseif a125 == "RoundStart" and match then
-        for _, member in match.teams[1].members do
-            member.alive = true
-        end
-
-        for _, member in match.teams[2].members do
-            member.alive = true
+    elseif a134 == "RoundStart" and match then
+        for teamKey = 1, #match.teams do
+            for _, member in match.teams[teamKey].members do
+                member.alive = true
+            end
         end
 
         v7.MatchChanged:Fire(match)
+    elseif a134 == "GunStep" and match then
+        local member = v7.FindMember(v136.id)
+
+        if member and type(v136.step) == "number" then
+            local step = v136.step
+
+            if (member.step or 1) < step then
+                member.step = v136.step
+                v7.MatchChanged:Fire(match)
+            end
+        end
     end
 
-    if a125 == "MatchStart" then
-        if type(v127.mode) ~= "string" then
+    if a134 == "MatchStart" then
+        if type(v136.mode) ~= "string" then
             mode = nil
         else
-            mode = v127.mode
+            mode = v136.mode
         end
-    elseif a125 == "MatchEnd" and type(v127.mode) == "string" then
-        mode = v127.mode
+    elseif a134 == "MatchEnd" and type(v136.mode) == "string" then
+        mode = v136.mode
     end
 
-    v7.MatchEvent:Fire(a125, v127)
+    v7.MatchEvent:Fire(a134, v136)
 end
 
 Remotes.On(
     "MatchState",
-    function(a134)
+    function(a144)
         --[[
-          line: 450
+          line: 487
           upvalues:
             v7 (copy, index: 1)
         ]]
@@ -911,15 +957,15 @@ Remotes.On(
             return
         end
 
-        v7.InjectSnapshot(a134)
+        v7.InjectSnapshot(a144)
     end
 )
 
 Remotes.On(
     "MatchEvent",
-    function(a135, a136)
+    function(a145, a146)
         --[[
-          line: 456
+          line: 493
           upvalues:
             v7 (copy, index: 1)
         ]]
@@ -927,14 +973,14 @@ Remotes.On(
             return
         end
 
-        v7.InjectEvent(a135, a136)
+        v7.InjectEvent(a145, a146)
     end
 )
 
 function v7.FetchMatch()
     --[[
       name: FetchMatch
-      line: 463
+      line: 500
       upvalues:
         Remotes (copy, index: 1)
         v7 (copy, index: 2)
@@ -942,15 +988,15 @@ function v7.FetchMatch()
     task.spawn(
         function()
             --[[
-              line: 464
+              line: 501
               upvalues:
                 Remotes (copy, index: 1)
                 v7 (copy, index: 2)
             ]]
-            local v137, v138 = Remotes.Invoke("GetMatchState")
+            local v147, v148 = Remotes.Invoke("GetMatchState")
 
-            if v137 and type(v138) == "table" and not v7.Mock then
-                v7.InjectSnapshot(v138)
+            if v147 and type(v148) == "table" and not v7.Mock then
+                v7.InjectSnapshot(v148)
             end
         end
     )
@@ -959,7 +1005,7 @@ end
 function v7.PhaseTimeLeft()
     --[[
       name: PhaseTimeLeft
-      line: 473
+      line: 510
       upvalues:
         v7 (copy, index: 1)
         workspace (copy, index: 2)
@@ -985,7 +1031,7 @@ end
 function v7.Phase()
     --[[
       name: Phase
-      line: 485
+      line: 522
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -994,15 +1040,15 @@ function v7.Phase()
 end
 
 local child = nil
-local v146 = nil
+local v156 = nil
 
 function v7.PhaseClock()
     --[[
       name: PhaseClock
-      line: 496
+      line: 533
       upvalues:
         v7 (copy, index: 1)
-        v146 (ref,  index: 2)
+        v156 (ref,  index: 2)
         child (ref,  index: 3)
         workspace (copy, index: 4)
     ]]
@@ -1012,10 +1058,10 @@ function v7.PhaseClock()
         local childName = v7.Get("MatchId")
 
         if type(childName) == "string" and childName ~= "" then
-            if v146 ~= childName or not child or child.Parent == nil then
+            if v156 ~= childName or not child or child.Parent == nil then
                 local arenas = workspace:FindFirstChild("Arenas")
                 child = arenas and arenas:FindFirstChild(childName)
-                v146 = if child then childName else nil
+                v156 = if child then childName else nil
             end
 
             if const child2 = child then
@@ -1054,66 +1100,63 @@ end
 function v7.MatchMode()
     --[[
       name: MatchMode
-      line: 526
+      line: 564
       upvalues:
         v7 (copy, index: 1)
         workspace (copy, index: 2)
         mode (ref,  index: 3)
     ]]
-    local childName = v7.Get("MatchId")
+    local childName = v7.SeenMatchId()
 
     if not v7.Mock and type(childName) == "string" and childName ~= "" then
         local arenas = workspace:FindFirstChild("Arenas")
         local child = arenas and arenas:FindFirstChild(childName)
         local mode2 = child and child:GetAttribute("Mode")
 
-        if mode2 == "1v1" then
-            return mode2
-        end
-        if mode2 == "3v3" then
+        if mode2 == "1v1" or mode2 == "3v3" or mode2 == "gungame" then
             return mode2
         end
     end
 
-    if mode == "1v1" then
-        return "1v1"
+    if mode ~= "1v1" and mode ~= "gungame" then
+        return "3v3"
     end
 
-    return "3v3"
+    return mode
 end
 
 function v7.IsDuel()
     --[[
       name: IsDuel
-      line: 538
+      line: 576
       upvalues:
         v7 (copy, index: 1)
     ]]
     return v7.MatchMode() == "1v1"
 end
 
-function v7.TeamSize(a160)
+function v7.TeamSize(a170)
     --[[
       name: TeamSize
-      line: 542
+      line: 580
       upvalues:
         v7 (copy, index: 1)
     ]]
-    local v161 = a160 or v7.Match and v7.Match.teams
-    local v162 = 0
+    local v171 = a170 or v7.Match and v7.Match.teams
+    local v172 = 0
 
-    if type(v161) == "table" then
+    if type(v171) == "table" then
         for index = 1, 2 do
-            local v164 = v161[index]
+            local v174 = v171[index]
 
-            if type(v164) == "table" and type(v164.members) == "table" then
-                v162 = math.max(v162, #v164.members)
+            if type(v174) == "table" and type(v174.members) == "table" then
+                v172 = math.max(v172, #v174.members)
             end
         end
     end
 
-    if 0 < v162 then
-        return v162
+    if 0 < v172 then
+        return v172
     end
 
     return 3
@@ -1123,7 +1166,7 @@ Remotes.On(
     "Leaderboards",
     function(leaderboards)
         --[[
-          line: 557
+          line: 595
           upvalues:
             v7 (copy, index: 1)
         ]]
@@ -1137,7 +1180,7 @@ Remotes.On(
 function v7.InjectLeaderboards(leaderboards)
     --[[
       name: InjectLeaderboards
-      line: 564
+      line: 602
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -1147,20 +1190,20 @@ end
 
 Remotes.On(
     "Notify",
-    function(a167, a168)
+    function(a177, a178)
         --[[
-          line: 569
+          line: 607
           upvalues:
             v7 (copy, index: 1)
         ]]
-        v7.Notify:Fire(a167, a168)
+        v7.Notify:Fire(a177, a178)
     end
 )
 
 function v7.Start()
     --[[
       name: Start
-      line: 574
+      line: 612
       upvalues:
         v7 (copy, index: 1)
     ]]
@@ -1169,7 +1212,7 @@ function v7.Start()
     task.spawn(
         function()
             --[[
-              line: 577
+              line: 615
               upvalues:
                 v7 (copy, index: 1)
             ]]
@@ -1190,18 +1233,18 @@ function v7.Start()
     end
 
     v7.PlayerStateChanged:Connect(
-        function(a170)
+        function(a180)
             --[[
-              line: 589
+              line: 627
               upvalues:
                 v7 (copy, index: 1)
             ]]
-            if a170 == "Match" then
+            if a180 == "Match" then
                 v7.FetchMatch()
                 return
             end
 
-            if a170 == "Lobby" and not v7.Mock and not v7.Watching() then
+            if a180 == "Lobby" and not v7.Mock and not v7.Watching() then
                 v7.Match = nil
                 v7.MatchChanged:Fire(nil)
                 v7.Refresh()
@@ -1210,13 +1253,13 @@ function v7.Start()
     )
 
     v7.WatchChanged:Connect(
-        function(a171)
+        function(a181)
             --[[
-              line: 598
+              line: 636
               upvalues:
                 v7 (copy, index: 1)
             ]]
-            if a171 then
+            if a181 then
                 v7.FetchMatch()
                 return
             end

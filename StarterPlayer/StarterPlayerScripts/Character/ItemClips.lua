@@ -1297,7 +1297,21 @@ do
                 Katana = katana,
                 Hatchets = hatchets
             }
-            v1.ITEMS = {longbow = longbow, bolas = bolas, chakram = chakram, bandage = bandage, harpoon = harpoon, palisade = palisade, beehive = beehive}
+            local items = {longbow = longbow, bolas = bolas, chakram = chakram, bandage = bandage, harpoon = harpoon, palisade = palisade, beehive = beehive}
+
+            do
+                local bareFists = {}
+
+                do
+                    local draw3 = table.clone(gauntlets.draw)
+                    draw3.fx = {{0.1, "knock", "Fist_Equip"}}
+                    bareFists.draw = draw3
+                end
+
+                items.bare_fists = bareFists
+            end
+
+            v1.ITEMS = items
         end
 
         v1.DRAW = {
@@ -1323,44 +1337,45 @@ do
             Hatchets = {rest = Vector3.new(0.05999999865889549, -0.5199999809265137, 0.05999999865889549), rot = Vector3.new(-30, 0, -40)}
         }
         v1.HIDE = {Knives = 0.03, Javelin = 0.42, Bomb = 0.38, Trap = 0.25}
-        local v288 = {bolas = "Knives", chakram = "Knives", bandage = "Herbs", longbow = "Bow", harpoon = "Javelin", palisade = "Trap", beehive = "Bomb"}
-        local v289 = {}
+        local v291 = {bolas = "Knives", chakram = "Knives", bandage = "Herbs", longbow = "Bow", harpoon = "Javelin", palisade = "Trap", beehive = "Bomb", bare_fists = "Gauntlets"}
+        local v292 = {}
 
-        for v290, v291 in {v1.SETS, v1.ITEMS} do
-            for v292, v293 in v291 do
+        for v293, v294 in {v1.SETS, v1.ITEMS} do
+            for v295, v296 in v294 do
                 do
-                    local v294 = if v290 == 1 then v292 else v288[v292]
+                    local v297 = if v293 == 1 then v295 else v291[v295]
 
-                    for v295, v296 in v293 do
-                        if type(v296) == "table" then
-                            if not v296.keys then
+                    for v298, v299 in v296 do
+                        if type(v299) == "table" then
+                            if not v299.keys then
                                 continue
                             end
-                            if v289[v296] then
+
+                            if v292[v299] then
                                 continue
                             end
 
                             do
-                                local v297
-                                v289[v296] = true
+                                local v300
+                                v292[v299] = true
 
-                                if v295 ~= "draw" and v295 ~= "redraw" or not v294 then
-                                    v297 = nil
+                                if v298 ~= "draw" and v298 ~= "redraw" or not v297 then
+                                    v300 = nil
                                 else
-                                    v297 = v293.drawFrom or v1.DRAW[v294]
+                                    v300 = v296.drawFrom or v1.DRAW[v297]
                                 end
 
-                                if type(v297) ~= "table" then
-                                    v297 = nil
+                                if type(v300) ~= "table" then
+                                    v300 = nil
                                 end
 
-                                BladeClips.Subdivide(v296, 60, v297)
+                                BladeClips.Subdivide(v299, 60, v300)
 
-                                if not v296.left then
+                                if not v299.left then
                                     continue
                                 end
 
-                                v296.left = BladeClips.Subdivide({keys = v296.left}, 60, v297).keys
+                                v299.left = BladeClips.Subdivide({keys = v299.left}, 60, v300).keys
                             end
                         end
                     end
@@ -1370,62 +1385,66 @@ do
     end
 end
 
-function v1.Pick(a298, a299, a300, a301)
+function v1.Pick(a301, a302, a303, a304)
     --[[
       name: Pick
-      line: 1335
+      line: 1341
     ]]
-    local v302 = a299 % 2 == 0
+    local v305 = a302 % 2 == 0
 
-    if a298 == "Katana" then
-        return ({"slash_r", "slash_l", "rise", "finisher"})[((a299 - 1) % 4) + 1]
+    if a301 == "Katana" then
+        return ({"slash_r", "slash_l", "rise", "finisher"})[((a302 - 1) % 4) + 1]
     end
 
-    if a298 == "Hatchets" then
-        if not a301 then
-            return ({"chop_r", "chop_l", "chop_r", "double"})[((a299 - 1) % 4) + 1]
+    if a301 == "Hatchets" then
+        if not a304 then
+            return ({"chop_r", "chop_l", "chop_r", "double"})[((a302 - 1) % 4) + 1]
         end
-        if v302 then
+
+        if v305 then
             return "one_b"
         end
 
         return "one_r"
     end
 
-    if a298 == "Axe" then
-        if v302 then
+    if a301 == "Axe" then
+        if v305 then
             return "chop_l"
         end
 
         return "chop_r"
     end
 
-    if a298 == "Club" then
-        if v302 then
+    if a301 == "Club" then
+        if v305 then
             return "swing"
         end
 
         return "smash"
     end
 
-    if a298 == "Spear" then
-        if v302 then
+    if a301 == "Spear" then
+        if v305 then
             return "thrust2"
         end
 
         return "thrust"
     end
 
-    if a298 == "Shield" then
+    if a301 == "Shield" then
         return "bash"
     end
-    if a298 == "Gauntlets" then
-        return ({"jab", "cross", "hook", "upper"})[((a299 - 1) % 4) + 1]
+
+    if a301 == "Gauntlets" then
+        return ({"jab", "cross", "hook", "upper"})[((a302 - 1) % 4) + 1]
     end
-    if a298 ~= "Scythe" then
+
+    if a301 ~= "Scythe" then
         return nil
     end
-    if v302 then
+
+    if v305 then
         return "sweep_l"
     end
 
@@ -1435,23 +1454,24 @@ end
 function v1.For(itemKey, setKey)
     --[[
       name: For
-      line: 1362
+      line: 1368
       upvalues:
         v1 (copy, index: 1)
     ]]
     local set = v1.SETS[setKey]
-    local v306 = if itemKey then v1.ITEMS[itemKey] else nil
-    if not v306 then
+    local v309 = if itemKey then v1.ITEMS[itemKey] else nil
+    if not v309 then
         return set
     end
+
     if not set then
-        return v306
+        return v309
     end
 
     local values = table.clone(set)
 
-    for valueKey, v309 in v306 do
-        values[valueKey] = v309
+    for valueKey, v312 in v309 do
+        values[valueKey] = v312
     end
 
     return values

@@ -345,23 +345,35 @@ local function updateAmbience()
 end
 
 local v86 = 0
+local timestamp2 = 0
 local count = 0
 
-local function duckForBanner(a89)
+local function inGunGame()
+    --[[
+      name: inGunGame
+      line: 272
+      upvalues:
+        v13 (copy, index: 1)
+    ]]
+    local arena = v13.arena
+    return arena ~= nil and arena:GetAttribute("Mode") == "gungame"
+end
+
+local function duckForBanner(a92)
     --[[
       name: duckForBanner
-      line: 270
+      line: 277
       upvalues:
         v12 (ref, index: 1)
     ]]
-    v12.Duck("Music", 0.35, a89)
-    v12.Duck("Ambient", 0.6, a89)
+    v12.Duck("Music", 0.35, a92)
+    v12.Duck("Ambient", 0.6, a92)
 end
 
 local function onPhase(phase, phase2)
     --[[
       name: onPhase
-      line: 275
+      line: 282
       upvalues:
         count (ref,  index: 1)
         v13 (copy, index: 2)
@@ -370,7 +382,7 @@ local function onPhase(phase, phase2)
         workspace (copy, index: 5)
     ]]
     count += 1
-    local v93 = count
+    local v96 = count
     local arena = v13.arena
 
     if phase == "Intro" then
@@ -404,21 +416,21 @@ local function onPhase(phase, phase2)
             local serverTimeNow = workspace:GetServerTimeNow()
 
             for index = 3, 1, -1 do
-                local v98 = phaseEndsAt - index
+                local v101 = phaseEndsAt - index
 
-                if serverTimeNow - 0.1 < v98 then
+                if serverTimeNow - 0.1 < v101 then
                     task.delay(
-                        math.max(0, v98 - serverTimeNow),
+                        math.max(0, v101 - serverTimeNow),
                         function()
                             --[[
-                              line: 291
+                              line: 298
                               upvalues:
                                 count (ref,  index: 1)
-                                v93 (copy, index: 2)
+                                v96 (copy, index: 2)
                                 v12 (ref,  index: 3)
                                 index (copy, index: 4)
                             ]]
-                            if count == v93 then
+                            if count == v96 then
                                 v12.Play("Match/Countdown_" .. index)
                             end
                         end
@@ -429,28 +441,30 @@ local function onPhase(phase, phase2)
     end
 end
 
-local function onMatchEvent(a100, a101)
+local function onMatchEvent(a103, a104)
     --[[
       name: onMatchEvent
-      line: 308
+      line: 315
       upvalues:
         localPlayer (copy, index: 1)
         v12 (ref,  index: 2)
-        v86 (ref,  index: 3)
+        v13 (copy, index: 3)
+        timestamp2 (ref,  index: 4)
+        v86 (ref,  index: 5)
     ]]
-    if type(a101) ~= "table" then
+    if type(a104) ~= "table" then
         return
     end
 
-    if a100 ~= "Elimination" then
+    if a103 ~= "Elimination" then
         local play, winnerTeam, team, winnerTeam2, team2
         local team3
-        local v108
+        local v111
         local team4
-        local v110, v111, v112, v113 = false, false, false, false
+        local v113, v114, v115, v116 = false, false, false, false
 
-        if a100 == "RoundEnd" then
-            winnerTeam2 = a101.winnerTeam
+        if a103 == "RoundEnd" then
+            winnerTeam2 = a104.winnerTeam
             team2 = localPlayer:GetAttribute("Team")
 
             if type(team2) ~= "number" then
@@ -459,22 +473,22 @@ local function onMatchEvent(a100, a101)
                 team4 = team2
             end
 
-            v110 = true
-        elseif a100 == "MatchEnd" then
-            if type(a101.you) ~= "table" then
-                v111 = true
+            v113 = true
+        elseif a103 == "MatchEnd" then
+            if type(a104.you) ~= "table" then
+                v114 = true
             else
-                v108 = true
+                v111 = true
 
-                if a101.you.won == true then
-                    v113 = true
+                if a104.you.won == true then
+                    v116 = true
                 else
-                    v111 = true
+                    v114 = true
                 end
             end
         end
 
-        if v110 then
+        if v113 then
             if winnerTeam2 ~= 0 then
                 if winnerTeam2 ~= team4 then
                     v12.Play("Match/Round_Lose")
@@ -491,13 +505,13 @@ local function onMatchEvent(a100, a101)
             return
         end
 
-        if v111 then
-            v108 = false
+        if v114 then
+            v111 = false
 
-            if a101.winnerTeam == nil then
-                v113 = true
+            if a104.winnerTeam == nil then
+                v116 = true
             else
-                winnerTeam = a101.winnerTeam
+                winnerTeam = a104.winnerTeam
                 team = localPlayer:GetAttribute("Team")
 
                 if type(team) ~= "number" then
@@ -506,31 +520,31 @@ local function onMatchEvent(a100, a101)
                     team3 = team
                 end
 
-                v112 = true
+                v115 = true
             end
         end
 
-        if v112 then
-            v108 = winnerTeam == team3
-            v113 = true
+        if v115 then
+            v111 = winnerTeam == team3
+            v116 = true
         end
 
-        if v113 then
-            local v114
+        if v116 then
+            local v117
             play = v12.Play
 
-            if v108 then
-                v114 = "Match/Victory"
+            if v111 then
+                v117 = "Match/Victory"
             else
-                v114 = "Match/Defeat"
+                v117 = "Match/Defeat"
             end
 
-            play(v114)
+            play(v117)
             v12.Duck("Ambient", 0.5, 6)
         end
     else
         local team
-        local v116 = "p" .. localPlayer.UserId
+        local v119 = "p" .. localPlayer.UserId
         local team5 = localPlayer:GetAttribute("Team")
 
         if type(team5) ~= "number" then
@@ -539,7 +553,7 @@ local function onMatchEvent(a100, a101)
             team = team5
         end
 
-        if a101.victimId == v116 then
+        if a104.victimId == v119 then
             v12.Play("Death")
             v12.Duck("Music", 0.35, 3)
             v12.Duck("Ambient", 0.6, 3)
@@ -547,16 +561,24 @@ local function onMatchEvent(a100, a101)
             return
         end
 
-        if a101.killerId ~= v116 then
-            if team ~= 0 and a101.victimTeam == team then
+        if a104.killerId ~= v119 then
+            if team ~= 0 and a104.victimTeam == team then
                 v12.Play("Teammate_Down")
                 return
             end
 
-            if team ~= 0 and a101.killerTeam == team then
+            if team ~= 0 and a104.killerTeam == team then
                 v12.Play("Kill_Ally")
             end
         else
+            local arena = v13.arena
+            local v122 = arena ~= nil and arena:GetAttribute("Mode") == "gungame"
+
+            if v122 and 4 < os.clock() - timestamp2 then
+                v86 = 0
+            end
+
+            timestamp2 = os.clock()
             v86 += 1
             v12.Play("Match/Elimination")
 
@@ -572,41 +594,41 @@ local function onMatchEvent(a100, a101)
     end
 end
 
-local v118 = nil
-local v119 = nil
+local v123 = nil
+local v124 = nil
 
-local function setHeart(a121, maxHealth)
+local function setHeart(a126, maxHealth)
     --[[
       name: setHeart
-      line: 355
+      line: 366
       upvalues:
-        v118 (ref, index: 1)
-        v119 (ref, index: 2)
+        v123 (ref, index: 1)
+        v124 (ref, index: 2)
         v12 (ref, index: 3)
     ]]
-    if 0 < a121 and a121 < 35 and (0 < maxHealth) then
-        if not v118 then
-            v118, v119 = v12.Loop("LowHealth_Heartbeat", nil, {fadeIn = 0.4})
+    if 0 < a126 and a126 < 35 and (0 < maxHealth) then
+        if not v123 then
+            v123, v124 = v12.Loop("LowHealth_Heartbeat", nil, {fadeIn = 0.4})
         end
 
-        if v119 then
-            v119.PlaybackSpeed = ((1 - a121 / 35) * 0.25) + 1
+        if v124 then
+            v124.PlaybackSpeed = ((1 - a126 / 35) * 0.25) + 1
         end
-    elseif v118 then
-        v118(0.6)
-        v118 = nil
-        v119 = nil
+    elseif v123 then
+        v123(0.6)
+        v123 = nil
+        v124 = nil
     end
 end
 
 local function watchCharacter(character: Model?)
     --[[
       name: watchCharacter
-      line: 371
+      line: 382
       upvalues:
         setHeart (copy, index: 1)
-        v118 (ref,  index: 2)
-        v119 (ref,  index: 3)
+        v123 (ref,  index: 2)
+        v124 (ref,  index: 3)
     ]]
     local humanoid = character:WaitForChild("Humanoid", 10)
 
@@ -618,7 +640,7 @@ local function watchCharacter(character: Model?)
     humanoid.HealthChanged:Connect(
         function(health: number)
             --[[
-              line: 378
+              line: 389
               upvalues:
                 setHeart (copy, index: 1)
                 humanoid (copy, index: 2)
@@ -630,15 +652,15 @@ local function watchCharacter(character: Model?)
     humanoid.Died:Connect(
         function()
             --[[
-              line: 381
+              line: 392
               upvalues:
-                v118 (ref, index: 1)
-                v119 (ref, index: 2)
+                v123 (ref, index: 1)
+                v124 (ref, index: 2)
             ]]
-            if v118 then
-                v118(0.6)
-                v118 = nil
-                v119 = nil
+            if v123 then
+                v123(0.6)
+                v123 = nil
+                v124 = nil
             end
         end
     )
@@ -651,7 +673,7 @@ local count2 = 0
 local function refreshContext()
     --[[
       name: refreshContext
-      line: 393
+      line: 404
       upvalues:
         localPlayer (copy, index: 1)
         workspace (copy, index: 2)
@@ -669,13 +691,13 @@ local function refreshContext()
     if localPlayer:GetAttribute("State") ~= "Match" then
         instance = nil
     else
-        local v132 = localPlayer:GetAttribute("MatchId")
+        local v137 = localPlayer:GetAttribute("MatchId")
 
-        if type(v132) ~= "string" or v132 == "" then
+        if type(v137) ~= "string" or v137 == "" then
             instance = nil
         else
             local arenas = workspace:FindFirstChild("Arenas")
-            instance = arenas and arenas:FindFirstChild(v132)
+            instance = arenas and arenas:FindFirstChild(v137)
         end
     end
 
@@ -748,22 +770,22 @@ end
 function v10.State()
     --[[
       name: State
-      line: 435
+      line: 446
       upvalues:
         v13 (copy, index: 1)
         Emitters (copy, index: 2)
         count2 (ref,  index: 3)
-        v118 (ref,  index: 4)
+        v123 (ref,  index: 4)
         Layers (copy, index: 5)
     ]]
     local parts = {}
     local formattedText = string.format("inMatch=%s phase=%s theme=%s music=%s final=%s", tostring(v13.inMatch), v13.phase, v13.theme, tostring(v13.music), (tostring(v13.final)))
-    local v145 = "emitters=" .. Emitters.Count() .. " ticks=" .. count2
-    local v146 = v118 ~= nil
-    parts[1], parts[2], parts[3] = formattedText, v145, "heart=" .. tostring(v146)
+    local v150 = "emitters=" .. Emitters.Count() .. " ticks=" .. count2
+    local v151 = v123 ~= nil
+    parts[1], parts[2], parts[3] = formattedText, v150, "heart=" .. tostring(v151)
 
-    for _, v148 in Layers.Debug() do
-        table.insert(parts, v148)
+    for _, v153 in Layers.Debug() do
+        table.insert(parts, v153)
     end
 
     return table.concat(parts, "\n")
@@ -772,30 +794,30 @@ end
 function v10.NowPlaying()
     --[[
       name: NowPlaying
-      line: 449
+      line: 460
       upvalues:
         Layers (copy, index: 1)
         child (copy, index: 2)
     ]]
-    local v149 = {}
+    local v154 = {}
 
-    for _, v151 in Layers.Audible("Music/") do
-        local v152 = child.Get(v151.name)
-        local v153 = {name = v151.name, src = v152 and v152.src}
-        local number = v152 and tonumber(v152.id)
-        v153.id = number
-        v153.at = v151.sound.TimePosition
-        v153.length = v151.sound.TimeLength
-        table.insert(v149, v153)
+    for _, v156 in Layers.Audible("Music/") do
+        local v157 = child.Get(v156.name)
+        local v158 = {name = v156.name, src = v157 and v157.src}
+        local number = v157 and tonumber(v157.id)
+        v158.id = number
+        v158.at = v156.sound.TimePosition
+        v158.length = v156.sound.TimeLength
+        table.insert(v154, v158)
     end
 
-    return v149
+    return v154
 end
 
-function v10.Start(a155)
+function v10.Start(a160)
     --[[
       name: Start
-      line: 458
+      line: 469
       upvalues:
         v12 (ref,  index: 1)
         Layers (copy, index: 2)
@@ -804,8 +826,8 @@ function v10.Start(a155)
         replicatedStorage (copy, index: 5)
         onMatchEvent (copy, index: 6)
         localPlayer (copy, index: 7)
-        v118 (ref,  index: 8)
-        v119 (ref,  index: 9)
+        v123 (ref,  index: 8)
+        v124 (ref,  index: 9)
         watchCharacter (copy, index: 10)
         runService (copy, index: 11)
         v13 (copy, index: 12)
@@ -815,15 +837,15 @@ function v10.Start(a155)
         updateMusic (copy, index: 16)
         updateAmbience (copy, index: 17)
     ]]
-    v12 = a155
-    Layers.Init(a155)
-    Emitters.Init(a155)
+    v12 = a160
+    Layers.Init(a160)
+    Emitters.Init(a160)
 
     workspace.ChildAdded:Connect(
         function(child: Instance)
             --[[
               name: maybeLobby
-              line: 464
+              line: 475
               upvalues:
                 Emitters (copy, index: 1)
             ]]
@@ -842,7 +864,7 @@ function v10.Start(a155)
     task.spawn(
         function()
             --[[
-              line: 476
+              line: 487
               upvalues:
                 replicatedStorage (copy, index: 1)
                 onMatchEvent (copy, index: 2)
@@ -852,13 +874,13 @@ function v10.Start(a155)
 
             if matchEvent and matchEvent:IsA("RemoteEvent") then
                 matchEvent.OnClientEvent:Connect(
-                    function(a160, a161)
+                    function(a165, a166)
                         --[[
-                          line: 480
+                          line: 491
                           upvalues:
                             onMatchEvent (copy, index: 1)
                         ]]
-                        local success, result = pcall(onMatchEvent, a160, a161)
+                        local success, result = pcall(onMatchEvent, a165, a166)
                         if not success then
                             warn("[Audio] MatchEvent cue failed:", result)
                         end
@@ -871,16 +893,16 @@ function v10.Start(a155)
     localPlayer.CharacterAdded:Connect(
         function(character: Model)
             --[[
-              line: 490
+              line: 501
               upvalues:
-                v118 (ref,  index: 1)
-                v119 (ref,  index: 2)
+                v123 (ref,  index: 1)
+                v124 (ref,  index: 2)
                 watchCharacter (copy, index: 3)
             ]]
-            if v118 then
-                v118(0.6)
-                v118 = nil
-                v119 = nil
+            if v123 then
+                v123(0.6)
+                v123 = nil
+                v124 = nil
             end
 
             task.spawn(watchCharacter, character)
@@ -894,7 +916,7 @@ function v10.Start(a155)
     runService.Heartbeat:Connect(
         function()
             --[[
-              line: 499
+              line: 510
               upvalues:
                 v13 (copy, index: 1)
                 phase (ref,  index: 2)
@@ -913,7 +935,7 @@ function v10.Start(a155)
     task.spawn(
         function()
             --[[
-              line: 508
+              line: 519
               upvalues:
                 count2 (ref,  index: 1)
                 refreshContext (copy, index: 2)
@@ -927,7 +949,7 @@ function v10.Start(a155)
                 local success, result = pcall(
                     function()
                         --[[
-                          line: 511
+                          line: 522
                           upvalues:
                             refreshContext (copy, index: 1)
                             updateMusic (copy, index: 2)

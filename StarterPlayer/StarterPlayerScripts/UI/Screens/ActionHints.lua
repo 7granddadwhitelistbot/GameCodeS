@@ -5,7 +5,7 @@ local v3 = {}
 local function M1(label)
     --[[
       name: M1
-      line: 36
+      line: 43
     ]]
     return {key = "M1", action = "Attack", pad = Enum.KeyCode.ButtonR2, label = label}
 end
@@ -13,7 +13,7 @@ end
 local function M2(label)
     --[[
       name: M2
-      line: 39
+      line: 46
     ]]
     return {key = "M2", action = "Aim", pad = Enum.KeyCode.ButtonL2, label = label}
 end
@@ -51,7 +51,7 @@ local v9 = {
 function v3.Init(a10)
     --[[
       name: Init
-      line: 79
+      line: 86
       upvalues:
         players (copy, index: 1)
         replicatedStorage (copy, index: 2)
@@ -73,7 +73,7 @@ function v3.Init(a10)
     local function loadFromProfile()
         --[[
           name: loadFromProfile
-          line: 88
+          line: 95
           upvalues:
             state (copy, index: 1)
             loaded (ref,  index: 2)
@@ -116,7 +116,7 @@ function v3.Init(a10)
     local function save(a29, a30)
         --[[
           name: save
-          line: 102
+          line: 109
           upvalues:
             state (copy, index: 1)
             a10 (copy, index: 2)
@@ -128,7 +128,7 @@ function v3.Init(a10)
         task.spawn(
             function()
                 --[[
-                  line: 106
+                  line: 113
                   upvalues:
                     a10 (copy, index: 1)
                     a29 (copy, index: 2)
@@ -144,7 +144,7 @@ function v3.Init(a10)
     state.MatchEvent:Connect(
         function(a32)
             --[[
-              line: 111
+              line: 118
               upvalues:
                 loaded (ref,  index: 1)
                 v31 (ref,  index: 2)
@@ -164,7 +164,7 @@ function v3.Init(a10)
                         task.spawn(
                             function()
                                 --[[
-                                  line: 106
+                                  line: 113
                                   upvalues:
                                     a10 (copy, index: 1)
                                     v34 (copy, index: 2)
@@ -182,7 +182,7 @@ function v3.Init(a10)
     local function newRow(parent, act, layoutOrder, a39: boolean)
         --[[
           name: newRow
-          line: 124
+          line: 131
           upvalues:
             ui (copy, index: 1)
             fonts (copy, index: 2)
@@ -239,7 +239,7 @@ function v3.Init(a10)
     local success, result2 = pcall(
         function()
             --[[
-              line: 191
+              line: 198
               upvalues:
                 camera (copy, index: 1)
             ]]
@@ -260,7 +260,7 @@ function v3.Init(a10)
     local function paintView()
         --[[
           name: paintView
-          line: 196
+          line: 203
           upvalues:
             result (ref,  index: 1)
             v55 (copy, index: 2)
@@ -287,7 +287,7 @@ function v3.Init(a10)
     local function layout()
         --[[
           name: layout
-          line: 205
+          line: 212
           upvalues:
             a10 (copy, index: 1)
             ui (copy, index: 2)
@@ -306,7 +306,7 @@ function v3.Init(a10)
     local function kindOf(a67)
         --[[
           name: kindOf
-          line: 215
+          line: 222
           upvalues:
             weaponInfo (copy, index: 1)
             v9 (copy, index: 2)
@@ -314,9 +314,11 @@ function v3.Init(a10)
         if a67 == "bandage" then
             return "Bandage"
         end
+
         if a67 == "healing_tonic" then
             return "Tonic"
         end
+
         if a67 == "palisade" then
             return "Wall"
         end
@@ -334,7 +336,7 @@ function v3.Init(a10)
     local function heldTool()
         --[[
           name: heldTool
-          line: 231
+          line: 238
           upvalues:
             localPlayer (copy, index: 1)
         ]]
@@ -356,7 +358,7 @@ function v3.Init(a10)
     local function rebuild(a77)
         --[[
           name: rebuild
-          line: 242
+          line: 249
           upvalues:
             v72 (copy, index: 1)
             v73 (ref,  index: 2)
@@ -385,7 +387,7 @@ function v3.Init(a10)
     local function emphasize(key)
         --[[
           name: emphasize
-          line: 259
+          line: 266
           upvalues:
             v74 (ref,  index: 1)
             v72 (copy, index: 2)
@@ -412,7 +414,7 @@ function v3.Init(a10)
             task.spawn(
                 function()
                     --[[
-                      line: 106
+                      line: 113
                       upvalues:
                         a10 (copy, index: 1)
                         v89 (copy, index: 2)
@@ -427,7 +429,7 @@ function v3.Init(a10)
     a10.HeldWeaponChanged:Connect(
         function(a90)
             --[[
-              line: 270
+              line: 277
               upvalues:
                 weaponInfo (copy, index: 1)
                 v9 (copy, index: 2)
@@ -475,7 +477,7 @@ function v3.Init(a10)
     a10.HudHiddenChanged:Connect(
         function(a94)
             --[[
-              line: 284
+              line: 291
               upvalues:
                 kind (ref,  index: 1)
                 v73 (ref,  index: 2)
@@ -492,7 +494,7 @@ function v3.Init(a10)
     local function inCombat()
         --[[
           name: inCombat
-          line: 293
+          line: 299
           upvalues:
             state (copy, index: 1)
             a10 (copy, index: 2)
@@ -503,22 +505,282 @@ function v3.Init(a10)
             and not state.Watching()
     end
 
-    local v97 = false
+    local function drawsDone()
+        --[[
+          name: drawsDone
+          line: 305
+          upvalues:
+            kindsMask (ref, index: 1)
+        ]]
+        return (bit32.extract(kindsMask, 26, 2))
+    end
+
+    local function learningDraw()
+        --[[
+          name: learningDraw
+          line: 308
+          upvalues:
+            loaded (ref, index: 1)
+            kindsMask (ref, index: 2)
+        ]]
+        return loaded and bit32.extract(kindsMask, 26, 2) < 3
+    end
+
+    local parent2 = ui.new(
+        "TextLabel",
+        {Name = "DrawHint", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0.5, 92), Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = colors.Void, BackgroundTransparency = 0.35, Text = "HOLD TO DRAW  ·  RELEASE AT FULL POWER", FontFace = fonts.Heavy, TextSize = 17, TextColor3 = colors.Text, Visible = false, ui.Corner(theme.Radius.Pill), (ui.Padding(0, 14, 0, 14)), Parent = a10.Canvas.HUD}
+    )
+    ui.TextStroke(colors.Void, 1.5, 0.4).Parent = parent2
+    local v100 = false
+    local on = false
+    local timestamp = 0
+    local time = 1
+    local v104 = 0
+    local v105 = 0
+    local v106 = nil
+
+    local function hintWanted()
+        --[[
+          name: hintWanted
+          line: 334
+          upvalues:
+            v100 (ref,  index: 1)
+            loaded (ref,  index: 2)
+            kindsMask (ref,  index: 3)
+            state (copy, index: 4)
+            a10 (copy, index: 5)
+        ]]
+        local v108 = v100
+        if v108 then
+            local v109 = loaded and bit32.extract(kindsMask, 26, 2) < 3
+            return v109
+                and state.Get("CombatMode") ~= false
+                and state.IsAlive()
+                and not a10.HudHidden
+                and not state.Watching()
+        end
+
+        return v108
+    end
+
+    local function paintDrawHint()
+        --[[
+          name: paintDrawHint
+          line: 337
+          upvalues:
+            v100 (ref,  index: 1)
+            loaded (ref,  index: 2)
+            kindsMask (ref,  index: 3)
+            state (copy, index: 4)
+            a10 (copy, index: 5)
+            on (ref,  index: 6)
+            v104 (ref,  index: 7)
+            v105 (ref,  index: 8)
+            colors (copy, index: 9)
+            timestamp (ref,  index: 10)
+            time (ref,  index: 11)
+            v106 (ref,  index: 12)
+            parent2 (copy, index: 13)
+            ui (copy, index: 14)
+        ]]
+        local timestamp2 = os.clock()
+        local v112 = v100
+        if v112 then
+            local v113 = loaded and bit32.extract(kindsMask, 26, 2) < 3
+            v112 = v113
+                and state.Get("CombatMode") ~= false
+                and state.IsAlive()
+                and not a10.HudHidden
+                and not state.Watching()
+        end
+
+        v112 = v112 and (on or timestamp2 < v104 or timestamp2 < v105)
+        local text = "HOLD TO DRAW  ·  RELEASE AT FULL POWER"
+        local v115 = colors.Text
+
+        if on and time <= timestamp2 - timestamp then
+            text = "RELEASE NOW"
+            v115 = colors.Gold
+        elseif timestamp2 < v105 and v106 then
+            text = v106
+            v115 = colors.Warning
+        end
+
+        if parent2.Text ~= text then
+            parent2.Text = text
+
+            if v112 then
+                ui.Pop(parent2, 1.12)
+            end
+        end
+
+        parent2.TextColor3 = v115
+
+        if v112 and not parent2.Visible then
+            parent2.Visible = true
+            ui.Pop(parent2, 1.1)
+        elseif not v112 then
+            parent2.Visible = false
+        end
+
+        local newUDim2 = UDim2.new
+        local v117 = ui.Compact and 70 or 92
+        parent2.Position = newUDim2(0.5, 0, 0.5, v117)
+    end
+
+    local function onView(a119, a120)
+        --[[
+          name: onView
+          line: 361
+          upvalues:
+            v100 (ref,  index: 1)
+            on (ref,  index: 2)
+            timestamp (ref,  index: 3)
+            time (ref,  index: 4)
+            loaded (ref,  index: 5)
+            kindsMask (ref,  index: 6)
+            state (copy, index: 7)
+            a10 (copy, index: 8)
+            v104 (ref,  index: 9)
+            v105 (ref,  index: 10)
+            v106 (ref,  index: 11)
+            paintDrawHint (copy, index: 12)
+        ]]
+        if not v100 then
+            on = false
+            return
+        end
+
+        if a119 == "Draw" then
+            on = a120 ~= nil and a120.on == true
+
+            if on then
+                timestamp = os.clock()
+
+                if not a120 or type(a120.time) ~= "number" then
+                    time = 1.1
+                else
+                    time = a120.time
+                end
+            end
+        elseif a119 == "Release" then
+            local charge
+            on = false
+
+            if a120 then
+                if type(a120.charge) ~= "number" then
+                    charge = 0
+                else
+                    charge = a120.charge
+                end
+            else
+                charge = 0
+            end
+
+            local v122 = loaded and bit32.extract(kindsMask, 26, 2) < 3
+            if not v122 then
+                return
+            end
+
+            if not (0.999 <= charge) then
+                v106 = "TOO EARLY  ·  HOLD UNTIL FULLY DRAWN"
+                v105 = os.clock() + 2.5
+                v104 = os.clock() + 2.5
+            else
+                kindsMask = bit32.replace(kindsMask, bit32.extract(kindsMask, 26, 2) + 1, 26, 2)
+                local v123 = kindsMask
+
+                if not state.Mock then
+                    local v124 = "tutKinds"
+                    task.spawn(
+                        function()
+                            --[[
+                              line: 113
+                              upvalues:
+                                a10 (copy, index: 1)
+                                v124 (copy, index: 2)
+                                v123 (copy, index: 3)
+                            ]]
+                            a10.Remotes.Invoke("ProfileAction", "SetSetting", v124, v123)
+                        end
+                    )
+                end
+
+                v104 = 0
+                v105 = 0
+            end
+        end
+
+        paintDrawHint()
+    end
+
+    task.spawn(
+        function()
+            --[[
+              line: 390
+              upvalues:
+                localPlayer (copy, index: 1)
+                onView (copy, index: 2)
+            ]]
+            local instance = localPlayer:WaitForChild("PlayerScripts", 30)
+            instance = instance and instance:WaitForChild("Combat", 30)
+            local controller = instance and instance:WaitForChild("Controller", 30)
+
+            if controller and controller:IsA("ModuleScript") then
+                local success, result = pcall(require, controller)
+
+                if success and type(result) == "table" and type(result.OnViewEvent) == "function" then
+                    result.OnViewEvent(onView)
+                end
+            end
+        end
+    )
+
+    a10.HeldWeaponChanged:Connect(
+        function(a129)
+            --[[
+              line: 402
+              upvalues:
+                v100 (ref,  index: 1)
+                on (ref,  index: 2)
+                loaded (ref,  index: 3)
+                kindsMask (ref,  index: 4)
+                v104 (ref,  index: 5)
+                v105 (ref,  index: 6)
+                paintDrawHint (copy, index: 7)
+            ]]
+            local v130 = v100
+            v100 = a129 == "longbow"
+            on = false
+
+            if v100 and not v130 then
+                local v131 = loaded and bit32.extract(kindsMask, 26, 2) < 3
+                if v131 then
+                    v104 = os.clock() + 8
+                    v105 = 0
+                end
+            end
+
+            paintDrawHint()
+        end
+    )
+
+    local v132 = false
     local position = nil
-    local timestamp = os.clock()
+    local timestamp2 = os.clock()
 
     local function planarSpeed()
         --[[
           name: planarSpeed
-          line: 301
+          line: 419
           upvalues:
             localPlayer (copy, index: 1)
             position (ref,  index: 2)
-            timestamp (ref,  index: 3)
+            timestamp2 (ref,  index: 3)
         ]]
         local instance = localPlayer.Character
         instance = instance and instance:FindFirstChild("HumanoidRootPart")
-        local timestamp2 = os.clock()
+        local timestamp = os.clock()
 
         if not instance or not instance:IsA("BasePart") then
             position = nil
@@ -526,46 +788,46 @@ function v3.Init(a10)
         end
 
         local position2 = instance.Position
-        local v104 = 0
+        local v139 = 0
 
-        if position and timestamp < timestamp2 then
-            v104 = ((position2 - position) * Vector3.new(1, 0, 1)).Magnitude / (timestamp2 - timestamp)
+        if position and timestamp2 < timestamp then
+            v139 = ((position2 - position) * Vector3.new(1, 0, 1)).Magnitude / (timestamp - timestamp2)
 
-            if 120 < v104 then
-                v104 = 0
+            if 120 < v139 then
+                v139 = 0
             end
         end
 
         position = position2
-        timestamp = timestamp2
+        timestamp2 = timestamp
 
-        return v104
+        return v139
     end
 
-    local v105 = 0
-    local timestamp2 = -math.huge
+    local v140 = 0
+    local timestamp3 = -math.huge
 
     local function threwHatchet()
         --[[
           name: threwHatchet
-          line: 324
+          line: 442
           upvalues:
             kindsMask (ref, index: 1)
         ]]
         return (bit32.btest(kindsMask, 33554432))
     end
 
-    local v108 = nil
+    local v143 = nil
 
     local function setTouchNudge(nudge)
         --[[
           name: setTouchNudge
-          line: 328
+          line: 446
           upvalues:
-            v108 (ref,  index: 1)
+            v143 (ref,  index: 1)
             localPlayer (copy, index: 2)
         ]]
-        if nudge == v108 then
+        if nudge == v143 then
             return
         end
 
@@ -573,7 +835,7 @@ function v3.Init(a10)
         instance = instance and instance:FindFirstChild("CombatTouch")
 
         if instance then
-            v108 = nudge
+            v143 = nudge
             instance:SetAttribute("Nudge", nudge)
         end
     end
@@ -583,7 +845,7 @@ function v3.Init(a10)
         0.1,
         function()
             --[[
-              line: 339
+              line: 457
               upvalues:
                 localPlayer (copy, index: 1)
                 v73 (ref,  index: 2)
@@ -591,83 +853,90 @@ function v3.Init(a10)
                 kindsMask (ref,  index: 4)
                 state (copy, index: 5)
                 a10 (copy, index: 6)
-                ui (copy, index: 7)
-                v108 (ref,  index: 8)
-                v72 (copy, index: 9)
-                parent (copy, index: 10)
-                layout (copy, index: 11)
-                v74 (ref,  index: 12)
-                colors (copy, index: 13)
-                theme (copy, index: 14)
-                v31 (ref,  index: 15)
-                matchesSeen (ref,  index: 16)
-                planarSpeed (copy, index: 17)
-                v105 (ref,  index: 18)
-                timestamp2 (ref,  index: 19)
-                ui2 (copy, index: 20)
-                v97 (ref,  index: 21)
-                v54 (copy, index: 22)
+                paintDrawHint (copy, index: 7)
+                ui (copy, index: 8)
+                parent2 (copy, index: 9)
+                on (ref,  index: 10)
+                v143 (ref,  index: 11)
+                v72 (copy, index: 12)
+                parent (copy, index: 13)
+                layout (copy, index: 14)
+                v74 (ref,  index: 15)
+                v100 (ref,  index: 16)
+                colors (copy, index: 17)
+                theme (copy, index: 18)
+                v31 (ref,  index: 19)
+                matchesSeen (ref,  index: 20)
+                planarSpeed (copy, index: 21)
+                v140 (ref,  index: 22)
+                timestamp3 (ref,  index: 23)
+                ui2 (copy, index: 24)
+                v132 (ref,  index: 25)
+                v54 (copy, index: 26)
             ]]
             local nudge
             local model = localPlayer.Character
             model = model and model:FindFirstChildOfClass("Tool")
             local model2 = if model and model:IsA("Tool") then model else nil
-            local v115 = v73 == "Hatchets" and model2 ~= nil
-            local thrown = v115 and model2:GetAttribute("Thrown") == true
+            local v150 = v73 == "Hatchets" and model2 ~= nil
+            local thrown = v150 and model2:GetAttribute("Thrown") == true
             local landed = thrown and model2:GetAttribute("Landed") == true
 
             if thrown and loaded and not bit32.btest(kindsMask, 33554432) then
                 kindsMask = bit32.bor(kindsMask, 33554432)
-                local v118 = kindsMask
+                local v153 = kindsMask
 
                 if not state.Mock then
-                    local v119 = "tutKinds"
+                    local v154 = "tutKinds"
                     task.spawn(
                         function()
                             --[[
-                              line: 106
+                              line: 113
                               upvalues:
                                 a10 (copy, index: 1)
-                                v119 (copy, index: 2)
-                                v118 (copy, index: 3)
+                                v154 (copy, index: 2)
+                                v153 (copy, index: 3)
                             ]]
-                            a10.Remotes.Invoke("ProfileAction", "SetSetting", v119, v118)
+                            a10.Remotes.Invoke("ProfileAction", "SetSetting", v154, v153)
                         end
                     )
                 end
             end
 
-            if not ui.Touch or not v115 or thrown or not loaded or bit32.btest(kindsMask, 33554432) then
-                nudge = nil
+            paintDrawHint()
+            local v155 = ui.Touch and parent2.Visible and not on
+
+            if not ui.Touch or not v150 or thrown or not loaded or bit32.btest(kindsMask, 33554432) then
+                nudge = v155 and "Attack" or nil
             else
-                local v120 = state.Get("CombatMode") ~= false
+                local v156 = state.Get("CombatMode") ~= false
                     and state.IsAlive()
                     and not a10.HudHidden
                     and not state.Watching()
 
-                if v120 then
+                if v156 then
                     nudge = "Secondary"
                 else
-                    nudge = nil
+                    nudge = v155 and "Attack" or nil
                 end
             end
 
-            if nudge ~= v108 then
+            if nudge ~= v143 then
                 local playerGui = localPlayer:FindFirstChildOfClass("PlayerGui")
 
                 if const combatTouch = playerGui and playerGui:FindFirstChild("CombatTouch") then
-                    v108 = nudge
+                    v143 = nudge
                     combatTouch:SetAttribute("Nudge", nudge)
                 end
             end
 
             local visible = not ui.Touch
             if visible then
-                local v124 = state.Get("CombatMode") ~= false
+                local v160 = state.Get("CombatMode") ~= false
                     and state.IsAlive()
                     and not a10.HudHidden
                     and not state.Watching()
-                visible = v124 and 0 < #v72 and model2 ~= nil
+                visible = v160 and 0 < #v72 and model2 ~= nil
             end
 
             parent.Visible = visible
@@ -677,35 +946,44 @@ function v3.Init(a10)
                 local ammo = model2:GetAttribute("Ammo")
                 local maxAmmo = model2:GetAttribute("MaxAmmo")
                 local reloading = model2:GetAttribute("Reloading") == true
-                local v128 = type(ammo) == "number" and type(maxAmmo) == "number" and 0 < maxAmmo and ammo <= 0
-                local v129 = os.clock() < v74
-                local v130, reloading2
+                local v164 = type(ammo) == "number" and type(maxAmmo) == "number" and 0 < maxAmmo and ammo <= 0
+                local v165 = os.clock() < v74
+                local v166, reloading2
 
-                for _, v133 in v72 do
-                    local v134
+                for _, v169 in v72 do
+                    local v170
 
-                    if v133.act.reload == true then
-                        v130 = v128
+                    if v169.act.reload == true then
+                        v166 = v164
 
-                        if v130 then
-                            v134 = v130
+                        if v166 then
+                            v170 = v166
                         else
                             reloading2 = reloading
 
                             if reloading2 then
-                                v134 = reloading2
+                                v170 = reloading2
                             else
-                                v134 = v133.act.hatchet == true and landed
+                                v170 = v169.act.hatchet == true and landed
                             end
                         end
                     else
-                        v134 = v133.act.hatchet == true and landed
+                        v170 = v169.act.hatchet == true and landed
                     end
 
-                    local groupTransparency = not v129 and not v134 and 0.45 or 0
+                    local groupTransparency = not v165 and not v170 and 0.45 or 0
                     local capFade = 0
 
-                    if v133.act.hatchet then
+                    if v169.act.key == "M1" and v73 == "Bow" then
+                        local v173 = v100 and loaded and bit32.extract(kindsMask, 26, 2) < 3
+                        v169.label.Text = v173 and "hold to draw" or v169.act.label
+
+                        if v173 then
+                            groupTransparency = 0
+                        end
+                    end
+
+                    if v169.act.hatchet then
                         if thrown and not landed then
                             groupTransparency = 0.7
                             capFade = 0.75
@@ -715,49 +993,49 @@ function v3.Init(a10)
                             groupTransparency = 0
                         end
 
-                        v133.label.Text = landed and "pick up" or "throw"
-                        v133.label.TextColor3 = if landed then colors.Warning else colors.Text
+                        v169.label.Text = landed and "pick up" or "throw"
+                        v169.label.TextColor3 = if landed then colors.Warning else colors.Text
                     end
 
-                    if 0.01 < math.abs(v133.group.GroupTransparency - groupTransparency) then
-                        ui.Tween(v133.group, theme.Tween.Smooth, {GroupTransparency = groupTransparency})
+                    if 0.01 < math.abs(v169.group.GroupTransparency - groupTransparency) then
+                        ui.Tween(v169.group, theme.Tween.Smooth, {GroupTransparency = groupTransparency})
                     end
 
-                    if capFade ~= v133.capFade then
-                        v133.capFade = capFade
-                        ui.SetCapFade(v133.cap, capFade)
+                    if capFade ~= v169.capFade then
+                        v169.capFade = capFade
+                        ui.SetCapFade(v169.cap, capFade)
                     end
 
-                    if v133.act.reload then
-                        v133.label.Text = reloading and "reloading" or "reload"
-                        v133.label.TextColor3 = if v134 then colors.Warning else colors.Text
+                    if v169.act.reload then
+                        v169.label.Text = reloading and "reloading" or "reload"
+                        v169.label.TextColor3 = if v170 then colors.Warning else colors.Text
                     end
                 end
             end
 
-            local v137 = loaded and (if state.InMatch() then v31 else matchesSeen < 3)
-            local v138 = planarSpeed()
-            local v139 = false
+            local v174 = loaded and (if state.InMatch() then v31 else matchesSeen < 3)
+            local v175 = planarSpeed()
+            local v176 = false
 
-            if not v137 or ui.Touch then
-                v105 = 0
+            if not v174 or ui.Touch then
+                v140 = 0
             else
-                local v140 = state.Get("CombatMode") ~= false
+                local v177 = state.Get("CombatMode") ~= false
                     and state.IsAlive()
                     and not a10.HudHidden
                     and not state.Watching()
 
-                if v140 then
+                if v177 then
                     local character = localPlayer.Character
-                    v105 = if 12 < v138 and character and character:GetAttribute("Sliding") ~= true then v105 + 1 else 0
+                    v140 = if 12 < v175 and character and character:GetAttribute("Sliding") ~= true then v140 + 1 else 0
 
-                    if 3 <= v105 then
-                        timestamp2 = os.clock()
+                    if 3 <= v140 then
+                        timestamp3 = os.clock()
                     end
 
-                    v139 = os.clock() - timestamp2 < 1.5
+                    v176 = os.clock() - timestamp3 < 1.5
                 else
-                    v105 = 0
+                    v140 = 0
                 end
             end
 
@@ -767,29 +1045,29 @@ function v3.Init(a10)
                 and not a10.HudHidden
                 and not state.Watching()
 
-            if v139 ~= v97 then
+            if v176 ~= v132 then
                 local groupTransparency
-                v97 = v139
+                v132 = v176
                 local tween = ui.Tween
                 local group = v54.group
                 local smooth = theme.Tween.Smooth
-                local v146 = {}
+                local v183 = {}
 
-                if v139 then
+                if v176 then
                     groupTransparency = 0.35
                 else
                     groupTransparency = 1
                 end
 
-                v146.GroupTransparency = groupTransparency
-                tween(group, smooth, v146)
+                v183.GroupTransparency = groupTransparency
+                tween(group, smooth, v183)
             end
         end
     )
 
-    a10.Debug.tutorial = function(a147)
+    a10.Debug.tutorial = function(a184)
         --[[
-          line: 411
+          line: 541
           upvalues:
             kindsMask (ref,  index: 1)
             matchesSeen (ref,  index: 2)
@@ -798,54 +1076,91 @@ function v3.Init(a10)
             loaded (ref,  index: 5)
             v73 (ref,  index: 6)
             v72 (copy, index: 7)
+            parent2 (copy, index: 8)
+            on (ref,  index: 9)
         ]]
-        if a147 ~= "reset" then
-            return {kindsMask = kindsMask, matchesSeen = matchesSeen, loaded = loaded, kind = v73, rows = #v72}
+        if a184 == "reset" then
+            kindsMask = 0
+            matchesSeen = 0
+
+            if not state.Mock then
+                local v185 = "tutKinds"
+                local v186 = 0
+                task.spawn(
+                    function()
+                        --[[
+                          line: 113
+                          upvalues:
+                            a10 (copy, index: 1)
+                            v185 (copy, index: 2)
+                            v186 (copy, index: 3)
+                        ]]
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v185, v186)
+                    end
+                )
+            end
+
+            if not state.Mock then
+                local v187 = "tutMatches"
+                local v188 = 0
+                task.spawn(
+                    function()
+                        --[[
+                          line: 113
+                          upvalues:
+                            a10 (copy, index: 1)
+                            v187 (copy, index: 2)
+                            v188 (copy, index: 3)
+                        ]]
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v187, v188)
+                    end
+                )
+            end
+
+            return true
         end
 
-        kindsMask = 0
-        matchesSeen = 0
+        local text
 
-        if not state.Mock then
-            local v148 = "tutKinds"
-            local v149 = 0
-            task.spawn(
-                function()
-                    --[[
-                      line: 106
-                      upvalues:
-                        a10 (copy, index: 1)
-                        v148 (copy, index: 2)
-                        v149 (copy, index: 3)
-                    ]]
-                    a10.Remotes.Invoke("ProfileAction", "SetSetting", v148, v149)
-                end
-            )
+        if a184 == "draws" then
+            kindsMask = bit32.replace(kindsMask, 0, 26, 2)
+            local v190 = kindsMask
+
+            if not state.Mock then
+                local v191 = "tutKinds"
+                task.spawn(
+                    function()
+                        --[[
+                          line: 113
+                          upvalues:
+                            a10 (copy, index: 1)
+                            v191 (copy, index: 2)
+                            v190 (copy, index: 3)
+                        ]]
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v191, v190)
+                    end
+                )
+            end
         end
 
-        if not state.Mock then
-            local v150 = "tutMatches"
-            local v151 = 0
-            task.spawn(
-                function()
-                    --[[
-                      line: 106
-                      upvalues:
-                        a10 (copy, index: 1)
-                        v150 (copy, index: 2)
-                        v151 (copy, index: 3)
-                    ]]
-                    a10.Remotes.Invoke("ProfileAction", "SetSetting", v150, v151)
-                end
-            )
+        local v192 = {kindsMask = kindsMask, matchesSeen = matchesSeen, loaded = loaded, kind = v73, rows = #v72, draws = bit32.extract(kindsMask, 26, 2)}
+
+        if parent2.Visible then
+            text = parent2.Text
+            text = text or false
+        else
+            text = false
         end
 
-        return true
+        v192.drawHint = text
+        v192.drawing = on
+
+        return v192
     end
 
     a10.Debug.hints = function(key)
         --[[
-          line: 421
+          line: 556
           upvalues:
             v9 (copy, index: 1)
             rebuild (copy, index: 2)
@@ -855,7 +1170,7 @@ function v3.Init(a10)
             parent (copy, index: 6)
             ui2 (copy, index: 7)
             kindsMask (ref,  index: 8)
-            v108 (ref,  index: 9)
+            v143 (ref,  index: 9)
         ]]
         if type(key) == "string" and v9[key] then
             rebuild(key)
@@ -866,11 +1181,11 @@ function v3.Init(a10)
 
         local texts = {}
 
-        for _, v155 in v72 do
-            table.insert(texts, {key = v155.act.key, label = v155.label.Text, transparency = v155.group.GroupTransparency, capFade = v155.capFade})
+        for _, v196 in v72 do
+            table.insert(texts, {key = v196.act.key, label = v196.label.Text, transparency = v196.group.GroupTransparency, capFade = v196.capFade})
         end
 
-        return {kind = v73, rows = #v72, visible = parent.Visible, slide = ui2.Visible, texts = texts, threwHatchet = bit32.btest(kindsMask, 33554432), nudge = v108
+        return {kind = v73, rows = #v72, visible = parent.Visible, slide = ui2.Visible, texts = texts, threwHatchet = bit32.btest(kindsMask, 33554432), nudge = v143
             or false}
     end
 end

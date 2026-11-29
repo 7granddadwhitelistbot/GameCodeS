@@ -130,12 +130,15 @@ function v8.Snapshot(a40)
     if not a40.Parent then
         return nil, "gone"
     end
+
     if not a40:FindFirstChildOfClass("Humanoid") then
         return nil, "nohum"
     end
+
     if not a40:FindFirstChild("HumanoidRootPart") then
         return nil, "noroot"
     end
+
     if not hasBody(a40) then
         return nil, "nobody"
     end
@@ -484,6 +487,19 @@ local function makeTool(a87: string)
     end
 
     for _, descendant in parent:GetDescendants() do
+        if descendant:IsA("WeldConstraint") then
+            if descendant.Part0 and descendant.Part1 then
+                local weld = Instance.new("Weld")
+                weld.Name = descendant.Name
+                weld.Part0, weld.Part1 = descendant.Part0, descendant.Part1
+                weld.C0 = descendant.Part0.CFrame:ToObjectSpace(descendant.Part1.CFrame)
+                weld.Parent = descendant.Parent
+                descendant:Destroy()
+            end
+        end
+    end
+
+    for _, descendant in parent:GetDescendants() do
         if descendant:IsA("BasePart") then
             descendant.Anchored = false
             descendant.CanCollide = false
@@ -501,7 +517,7 @@ end
 local function attach(item, tool)
     --[[
       name: attach
-      line: 355
+      line: 368
     ]]
     local rightHand = item.rightHand
     local handle = tool:FindFirstChild("Handle")
@@ -527,7 +543,7 @@ end
 function v8.SetItem(item, itemId: string)
     --[[
       name: SetItem
-      line: 376
+      line: 389
       upvalues:
         makeTool (copy, index: 1)
         attach (copy, index: 2)
@@ -555,66 +571,66 @@ function v8.SetItem(item, itemId: string)
     return true
 end
 
-local function findPart(a111, a112)
+local function findPart(a114, a115)
     --[[
       name: findPart
-      line: 400
+      line: 413
     ]]
-    local v113 = a111:FindFirstChild(a112)
+    local v116 = a114:FindFirstChild(a115)
 
-    if v113 and v113:IsA("BasePart") then
-        return v113
+    if v116 and v116:IsA("BasePart") then
+        return v116
     end
 
-    local v114 = a111:FindFirstChild(a112, true)
+    local v117 = a114:FindFirstChild(a115, true)
 
-    if v114 and v114:IsA("BasePart") then
-        return v114
+    if v117 and v117:IsA("BasePart") then
+        return v117
     end
 
     return nil
 end
 
-local function greyCopy(a116, a117: boolean)
+local function greyCopy(a119, a120: boolean)
     --[[
       name: greyCopy
-      line: 412
+      line: 425
       upvalues:
         v8 (copy, index: 1)
     ]]
-    local v118
+    local v121
 
-    if not a116 then
+    if not a119 then
         return nil
     end
 
-    if a116.Parent and not a117 then
-        v118 = v8.Snapshot(a116)
+    if a119.Parent and not a120 then
+        v121 = v8.Snapshot(a119)
     else
         local success, result = pcall(
             function()
                 --[[
-                  line: 420
+                  line: 433
                   upvalues:
-                    a116 (copy, index: 1)
+                    a119 (copy, index: 1)
                 ]]
-                local archivable = a116.Archivable
-                a116.Archivable = true
-                local v122 = a116:Clone()
-                a116.Archivable = archivable
+                local archivable = a119.Archivable
+                a119.Archivable = true
+                local v125 = a119:Clone()
+                a119.Archivable = archivable
 
-                return v122
+                return v125
             end
         )
 
         if success then
-            v118 = result
+            v121 = result
         else
-            v118 = nil
+            v121 = nil
         end
 
-        if v118 and a117 then
-            for _, descendant in v118:GetDescendants() do
+        if v121 and a120 then
+            for _, descendant in v121:GetDescendants() do
                 if descendant:IsA("Tool") or descendant:IsA("Highlight") then
                     descendant:Destroy()
                 end
@@ -622,11 +638,11 @@ local function greyCopy(a116, a117: boolean)
         end
     end
 
-    if not v118 then
+    if not v121 then
         return nil
     end
 
-    for _, descendant in v118:GetDescendants() do
+    for _, descendant in v121:GetDescendants() do
         if descendant:IsA("Accessory")
             or descendant:IsA("Clothing")
             or descendant:IsA("ShirtGraphic")
@@ -644,13 +660,13 @@ local function greyCopy(a116, a117: boolean)
         end
     end
 
-    return v118
+    return v121
 end
 
 local function standIn()
     --[[
       name: standIn
-      line: 451
+      line: 464
       upvalues:
         localPlayer (copy, index: 1)
         greyCopy (copy, index: 2)
@@ -658,14 +674,14 @@ local function standIn()
     ]]
     local character = localPlayer.Character
 
-    if const v130 = if character and character.Parent then greyCopy(character, false) else nil then
-        return v130
+    if const v133 = if character and character.Parent then greyCopy(character, false) else nil then
+        return v133
     end
 
-    local v131
+    local v134
 
-    for _, v131 in v53 do
-        return (greyCopy(v131, true))
+    for _, v134 in v53 do
+        return (greyCopy(v134, true))
     end
 
     return nil
@@ -674,7 +690,7 @@ end
 local function assemble(model, index, id: string, name, team, folder)
     --[[
       name: assemble
-      line: 464
+      line: 477
     ]]
     local humanoidRootPart = model:FindFirstChild("HumanoidRootPart")
     local humanoid = model:FindFirstChildOfClass("Humanoid")
@@ -683,7 +699,7 @@ local function assemble(model, index, id: string, name, team, folder)
         pcall(
             function()
                 --[[
-                  line: 472
+                  line: 485
                   upvalues:
                     humanoid (copy, index: 1)
                 ]]
@@ -719,56 +735,56 @@ local function assemble(model, index, id: string, name, team, folder)
             end
         end
 
-        local v146 = parts.RightHand or parts["Right Arm"]
+        local v149 = parts.RightHand or parts["Right Arm"]
 
-        return {itemId = nil, hold = nil, visible = false, alive = true, blocking = false, loco = nil, standIn = false, src = "", liveParts = -1, index = index, id = id, name = name, team = team, model = model, root = humanoidRootPart, hum = humanoid, animator = animator, rightHand = v146, parts = parts, tools = {}, folder = folder}, nil
+        return {itemId = nil, hold = nil, visible = false, alive = true, blocking = false, loco = nil, standIn = false, src = "", liveParts = -1, index = index, id = id, name = name, team = team, model = model, root = humanoidRootPart, hum = humanoid, animator = animator, rightHand = v149, parts = parts, tools = {}, folder = folder}, nil
     end
 
     model:Destroy()
-    local v147 = nil
+    local v150 = nil
 
     if humanoid then
-        return v147, "noroot"
+        return v150, "noroot"
     end
 
-    return v147, "nohum"
+    return v150, "nohum"
 end
 
-local function isBody(a149, a150)
+local function isBody(a152, a153)
     --[[
       name: isBody
-      line: 527
+      line: 540
     ]]
-    if not a149:IsA("BasePart") or a149.Name == "HumanoidRootPart" or a149.Name == "TribesHull" then
+    if not a152:IsA("BasePart") or a152.Name == "HumanoidRootPart" or a152.Name == "TribesHull" then
         return false
     end
 
-    local firstAncestorOfClass = a149:FindFirstAncestorOfClass("Tool")
+    local firstAncestorOfClass = a152:FindFirstAncestorOfClass("Tool")
 
-    return firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a150)
+    return firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a153)
 end
 
 local function bodyCount(live)
     --[[
       name: bodyCount
-      line: 535
+      line: 548
     ]]
     local count = 0
 
     for _, descendant in live:GetDescendants() do
-        local v157
+        local v160
 
         if not descendant:IsA("BasePart")
             or descendant.Name == "HumanoidRootPart"
             or descendant.Name == "TribesHull"
         then
-            v157 = false
+            v160 = false
         else
             local firstAncestorOfClass = descendant:FindFirstAncestorOfClass("Tool")
-            v157 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(live)
+            v160 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(live)
         end
 
-        if v157 then
+        if v160 then
             count += 1
         end
     end
@@ -778,10 +794,10 @@ end
 
 local isStudio = runService:IsStudio()
 
-local function debugBreak(a161, text: string)
+local function debugBreak(a164, text: string)
     --[[
       name: debugBreak
-      line: 549
+      line: 562
       upvalues:
         isStudio (copy, index: 1)
     ]]
@@ -801,7 +817,7 @@ local function debugBreak(a161, text: string)
                 return replayDiagBreak
             end
 
-            for _, descendant in a161:GetDescendants() do
+            for _, descendant in a164:GetDescendants() do
                 if descendant:IsA("JointInstance") and descendant.Name == "Root"
                     or descendant:IsA("Attachment") and descendant.Name == "RootRigAttachment"
                 then
@@ -810,20 +826,20 @@ local function debugBreak(a161, text: string)
             end
 
             if replayDiagBreak == "far" then
-                for _, descendant in a161:GetDescendants() do
-                    local v168
+                for _, descendant in a164:GetDescendants() do
+                    local v171
 
                     if not descendant:IsA("BasePart")
                         or descendant.Name == "HumanoidRootPart"
                         or descendant.Name == "TribesHull"
                     then
-                        v168 = false
+                        v171 = false
                     else
                         local firstAncestorOfClass = descendant:FindFirstAncestorOfClass("Tool")
-                        v168 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a161)
+                        v171 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a164)
                     end
 
-                    if v168 then
+                    if v171 then
                         descendant.Anchored = true
                         descendant.CFrame += Vector3.new(0, 60, 0)
                     end
@@ -833,20 +849,20 @@ local function debugBreak(a161, text: string)
             return replayDiagBreak
         end
 
-        for _, descendant in a161:GetDescendants() do
-            local v172
+        for _, descendant in a164:GetDescendants() do
+            local v175
 
             if not descendant:IsA("BasePart")
                 or descendant.Name == "HumanoidRootPart"
                 or descendant.Name == "TribesHull"
             then
-                v172 = false
+                v175 = false
             else
                 local firstAncestorOfClass = descendant:FindFirstAncestorOfClass("Tool")
-                v172 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a161)
+                v175 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(a164)
             end
 
-            if v172 then
+            if v175 then
                 if replayDiagBreak == "tr" then
                     descendant.Transparency = 1
                 else
@@ -856,7 +872,7 @@ local function debugBreak(a161, text: string)
         end
 
         return replayDiagBreak
-    elseif const humanoidRootPart = a161:FindFirstChild("HumanoidRootPart") then
+    elseif const humanoidRootPart = a164:FindFirstChild("HumanoidRootPart") then
         humanoidRootPart:Destroy()
         return replayDiagBreak
     end
@@ -864,27 +880,27 @@ local function debugBreak(a161, text: string)
     return replayDiagBreak
 end
 
-local v175 = {"live", "cache", "standin", "donor"}
-local v176 = {"cache", "live", "standin", "donor"}
+local v178 = {"live", "cache", "standin", "donor"}
+local v179 = {"cache", "live", "standin", "donor"}
 
-function v8.Build(index, key: string, name, team, folder, a182, a183)
+function v8.Build(index, key: string, name, team, folder, a185, a186)
     --[[
       name: Build
-      line: 600
+      line: 613
       upvalues:
         v8 (copy, index: 1)
         bodyCount (copy, index: 2)
         v53 (copy, index: 3)
         hasBody (copy, index: 4)
-        v176 (copy, index: 5)
-        v175 (copy, index: 6)
+        v179 (copy, index: 5)
+        v178 (copy, index: 6)
         standIn (copy, index: 7)
         greyCopy (copy, index: 8)
         debugBreak (copy, index: 9)
         assemble (copy, index: 10)
     ]]
-    local v184
-    local src, v186, skipped, v188
+    local v187
+    local src, v189, skipped, v191
     local live = v8.FindLive(key)
     local liveParts = not live and -1 or bodyCount(live)
 
@@ -896,152 +912,152 @@ function v8.Build(index, key: string, name, team, folder, a182, a183)
             and live:FindFirstChild("HumanoidRootPart") ~= nil
             and hasBody(live)
         then
-            v184 = v175
+            v187 = v178
         else
-            v184 = v176
+            v187 = v179
         end
     else
-        v184 = v175
+        v187 = v178
     end
 
-    local v192 = 1
+    local v195 = 1
 
-    if a182 then
-        for v193, v194 in v184 do
-            if v194 == a182 then
-                v192 = v193 + 1
+    if a185 then
+        for v196, v197 in v187 do
+            if v197 == a185 then
+                v195 = v196 + 1
             end
         end
     end
 
     skipped = nil
 
-    for index2 = v192, #v184 do
-        local v196
-        src = v184[index2]
-        local v197 = nil
-        local v198 = nil
+    for index2 = v195, #v187 do
+        local v199
+        src = v187[index2]
+        local v200 = nil
+        local v201 = nil
 
         if src == "live" then
             if live then
-                local v199
-                v199, v198 = v8.Snapshot(live)
-                v197 = v199
+                local v202
+                v202, v201 = v8.Snapshot(live)
+                v200 = v202
             end
         elseif src == "cache" then
-            v197 = if const v200 = v53[key] then v200:Clone() else nil
+            v200 = if const v203 = v53[key] then v203:Clone() else nil
         elseif src ~= "standin" then
-            if a183 then
-                v197 = greyCopy(a183, true)
+            if a186 then
+                v200 = greyCopy(a186, true)
             end
         else
-            v197 = standIn()
+            v200 = standIn()
         end
 
-        local v201 = nil
+        local v204 = nil
 
-        if v197 then
-            v188 = if src == "live" then debugBreak(v197, key) else v201
+        if v200 then
+            v191 = if src == "live" then debugBreak(v200, key) else v204
         else
-            v188 = v201
+            v191 = v204
         end
 
-        v186 = nil
+        v189 = nil
 
-        if v197 then
-            local v202
-            v186, v202 = assemble(v197, index, key, name, team, folder)
-            v196 = v202
+        if v200 then
+            local v205
+            v189, v205 = assemble(v200, index, key, name, team, folder)
+            v199 = v205
         else
-            v196 = v198
+            v199 = v201
         end
 
-        if v196 then
-            skipped = skipped or v196 .. ":" .. src
+        if v199 then
+            skipped = skipped or v199 .. ":" .. src
         end
 
-        if v186 then
-            v186.skipped = skipped
-            v186.src = src
-            v186.standIn = src == "standin" or src == "donor"
-            v186.liveParts = liveParts
+        if v189 then
+            v189.skipped = skipped
+            v189.src = src
+            v189.standIn = src == "standin" or src == "donor"
+            v189.liveParts = liveParts
 
-            if v188 == "unparent" then
-                v186.debugUnparent = true
+            if v191 == "unparent" then
+                v189.debugUnparent = true
             end
 
-            return v186, skipped, liveParts
+            return v189, skipped, liveParts
         end
     end
 
     return nil, skipped, liveParts
 end
 
-function v8.Inspect(a203, a204)
+function v8.Inspect(a206, a207)
     --[[
       name: Inspect
-      line: 656
+      line: 669
     ]]
-    local model = a203.model
-    local position = a203.root.Position
+    local model = a206.model
+    local position = a206.root.Position
     local parented = model:IsDescendantOf(workspace)
-    local v208 = {parts = 0, vis = 0, tr = 0, ltm = 0, far = 0, loose = 0, wrap = 0, parented = parented}
+    local v211 = {parts = 0, vis = 0, tr = 0, ltm = 0, far = 0, loose = 0, wrap = 0, parented = parented}
 
     for _, descendant in model:GetDescendants() do
         if descendant:IsA("WrapLayer") then
-            v208.wrap += 1
+            v211.wrap += 1
         else
-            local v211
+            local v214
 
             if not descendant:IsA("BasePart")
                 or descendant.Name == "HumanoidRootPart"
                 or descendant.Name == "TribesHull"
             then
-                v211 = false
+                v214 = false
             else
                 local firstAncestorOfClass = descendant:FindFirstAncestorOfClass("Tool")
-                v211 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(model)
+                v214 = firstAncestorOfClass == nil or not firstAncestorOfClass:IsDescendantOf(model)
             end
 
-            if v211 then
-                local v213
-                v208.parts += 1
-                local v214 = false
+            if v214 then
+                local v216
+                v211.parts += 1
+                local v217 = false
 
                 if 0.95 <= descendant.Transparency then
-                    v208.tr += 1
-                    v214 = true
+                    v211.tr += 1
+                    v217 = true
                 end
 
                 if not (0.95 <= descendant.LocalTransparencyModifier) then
-                    v213 = v214
+                    v216 = v217
                 else
-                    v208.ltm += 1
-                    v213 = true
+                    v211.ltm += 1
+                    v216 = true
                 end
 
-                if not v213 then
-                    v208.vis += 1
+                if not v216 then
+                    v211.vis += 1
                 end
 
-                if a204 < (descendant.Position - position).Magnitude then
-                    v208.far += 1
+                if a207 < (descendant.Position - position).Magnitude then
+                    v211.far += 1
                 end
 
                 if parented and not descendant:IsGrounded() then
-                    v208.loose += 1
+                    v211.loose += 1
                 end
             end
         end
     end
 
-    return v208
+    return v211
 end
 
 function v8.SetVisible(visible2, visible)
     --[[
       name: SetVisible
-      line: 690
+      line: 703
     ]]
     if visible2.visible == visible then
         return
@@ -1051,45 +1067,45 @@ function v8.SetVisible(visible2, visible)
     visible2.model.Parent = if visible then visible2.folder else nil
 end
 
-function v8.Part(a217, partKey)
+function v8.Part(a220, partKey)
     --[[
       name: Part
-      line: 699
+      line: 712
     ]]
     if partKey == "Handle" then
-        return a217.parts.Head or a217.root
+        return a220.parts.Head or a220.root
     end
 
-    local v219 = a217.parts[partKey]
-    if not v219 then
-        local model = a217.model
-        local v221 = model:FindFirstChild(partKey)
+    local v222 = a220.parts[partKey]
+    if not v222 then
+        local model = a220.model
+        local v224 = model:FindFirstChild(partKey)
 
-        if v221 and v221:IsA("BasePart") then
-            v219 = v221
+        if v224 and v224:IsA("BasePart") then
+            v222 = v224
         else
-            local v222 = model:FindFirstChild(partKey, true)
-            v219 = if v222 and v222:IsA("BasePart") then v222 else nil
+            local v225 = model:FindFirstChild(partKey, true)
+            v222 = if v225 and v225:IsA("BasePart") then v225 else nil
         end
 
-        return v219 or a217.parts.UpperTorso or a217.root
+        return v222 or a220.parts.UpperTorso or a220.root
     end
 
-    return v219
+    return v222
 end
 
-function v8.Destroy(a223)
+function v8.Destroy(a226)
     --[[
       name: Destroy
-      line: 706
+      line: 719
     ]]
-    for _, tool in a223.tools do
+    for _, tool in a226.tools do
         if tool then
             tool:Destroy()
         end
     end
 
-    a223.model:Destroy()
+    a226.model:Destroy()
 end
 
 return v8

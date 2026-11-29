@@ -272,6 +272,7 @@ function v15.Init(a18)
                 if not v67[v70.id] then
                     continue
                 end
+
                 if not ((a66.ammo[v70.id] or 0) < 1) then
                     continue
                 end
@@ -377,6 +378,7 @@ function v15.Init(a18)
         if table.find(v45.items, target) ~= nil or v45.armor == target then
             return false, "in", 0
         end
+
         if economy.IsLocked(target) then
             return false, "locked", 0
         end
@@ -1213,8 +1215,8 @@ function v15.Init(a18)
         v256.Size = udim2FromOffset(160, colors2)
         v256.Parent = parent12
         local ui2 = newUi("TextButton", v256)
-        local scale = ui.GetScaleObj(ui2, "HoverScale")
-        local ui3 = ui.new("Frame", {Name = "Inner", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.08, ClipsDescendants = true, (ui.Corner(14)), Parent = ui2})
+        local ui3 = ui.new("Frame", {Name = "Inner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.08, ClipsDescendants = true, (ui.Corner(14)), Parent = ui2})
+        local scale = ui.GetScaleObj(ui3, "HoverScale")
         local grad = ui.Gradient(v254:Lerp(colors2.Panel, 0.8), colors2.PanelHi:Lerp(colors2.Panel, 0.6), 115)
         grad.Parent = ui3
 
@@ -1242,7 +1244,7 @@ function v15.Init(a18)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1209
+                  line: 1213
                   upvalues:
                     ui (copy, index: 1)
                     v277 (copy, index: 2)
@@ -1272,7 +1274,7 @@ function v15.Init(a18)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 1222
+                  line: 1226
                   upvalues:
                     v277 (copy, index: 1)
                     v47 (ref,  index: 2)
@@ -1297,7 +1299,7 @@ function v15.Init(a18)
         ui2.MouseButton1Down:Connect(
             function()
                 --[[
-                  line: 1231
+                  line: 1235
                   upvalues:
                     ui (copy, index: 1)
                     scale (copy, index: 2)
@@ -1310,7 +1312,7 @@ function v15.Init(a18)
         ui2.MouseButton1Up:Connect(
             function()
                 --[[
-                  line: 1234
+                  line: 1238
                   upvalues:
                     ui (copy, index: 1)
                     scale (copy, index: 2)
@@ -1336,7 +1338,7 @@ function v15.Init(a18)
         ui2.SelectionGained:Connect(
             function()
                 --[[
-                  line: 1238
+                  line: 1242
                   upvalues:
                     v277 (copy, index: 1)
                     v47 (ref,  index: 2)
@@ -1356,7 +1358,7 @@ function v15.Init(a18)
         ui2.SelectionLost:Connect(
             function()
                 --[[
-                  line: 1246
+                  line: 1250
                   upvalues:
                     v277 (copy, index: 1)
                     v47 (ref,  index: 2)
@@ -1377,7 +1379,7 @@ function v15.Init(a18)
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 1254
+                  line: 1258
                   upvalues:
                     v46 (ref,  index: 1)
                     a252 (copy, index: 2)
@@ -1425,7 +1427,7 @@ function v15.Init(a18)
     local function layoutWindow()
         --[[
           name: layoutWindow
-          line: 1382
+          line: 1386
           upvalues:
             ui (copy, index: 1)
             v43 (copy, index: 2)
@@ -1582,7 +1584,7 @@ function v15.Init(a18)
     local function layoutRows()
         --[[
           name: layoutRows
-          line: 1442
+          line: 1446
           upvalues:
             parent8 (copy, index: 1)
             weaponInfo (copy, index: 2)
@@ -1627,7 +1629,7 @@ function v15.Init(a18)
         local function fitRow(a347, a348)
             --[[
               name: fitRow
-              line: 1459
+              line: 1463
               upvalues:
                 clampedValue (ref,  index: 1)
                 v345 (copy, index: 2)
@@ -1701,7 +1703,7 @@ function v15.Init(a18)
     local function layoutGrid(a364: boolean?)
         --[[
           name: layoutGrid
-          line: 1507
+          line: 1511
           upvalues:
             v43 (copy, index: 1)
             ui (copy, index: 2)
@@ -1747,7 +1749,7 @@ function v15.Init(a18)
         place = function(a381)
             --[[
               name: place
-              line: 1529
+              line: 1533
               upvalues:
                 clampedValue (copy, index: 1)
                 v380 (ref,  index: 2)
@@ -1790,7 +1792,7 @@ function v15.Init(a18)
     local function staggerCards()
         --[[
           name: staggerCards
-          line: 1554
+          line: 1558
           upvalues:
             targets (copy, index: 1)
             ui (copy, index: 2)
@@ -1800,9 +1802,9 @@ function v15.Init(a18)
         for _, v393 in targets do
             if v393.visible then
                 local v394 = math.min(count * 0.018, 0.22)
-                v393.inner.Position = UDim2.fromOffset(0, 14)
+                v393.inner.Position = UDim2.new(0.5, 0, 0.5, 14)
                 v393.scale.Scale = 0.94
-                ui.Tween(v393.inner, TweenInfo.new(0.32, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, v394), {Position = UDim2.new()})
+                ui.Tween(v393.inner, TweenInfo.new(0.32, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, v394), {Position = UDim2.fromScale(0.5, 0.5)})
                 local v395 = {Scale = 1}
                 ui.Tween(v393.scale, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v394), v395)
                 count += 1
@@ -1815,7 +1817,7 @@ function v15.Init(a18)
     local function queueVisible()
         --[[
           name: queueVisible
-          line: 1570
+          line: 1575
           upvalues:
             parent12 (copy, index: 1)
             v43 (copy, index: 2)
@@ -1889,7 +1891,7 @@ function v15.Init(a18)
     runService.Heartbeat:Connect(
         function()
             --[[
-              line: 1590
+              line: 1595
               upvalues:
                 v396 (copy, index: 1)
                 v43 (copy, index: 2)
@@ -1935,7 +1937,7 @@ function v15.Init(a18)
         function v15._paintPoints()
             --[[
               name: _paintPoints
-              line: 1608
+              line: 1613
               upvalues:
                 weaponInfo (copy, index: 1)
                 v45 (ref,  index: 2)
@@ -2053,7 +2055,7 @@ function v15.Init(a18)
     local function paintRow(a449, id)
         --[[
           name: paintRow
-          line: 1651
+          line: 1656
           upvalues:
             weaponInfo (copy, index: 1)
             v17 (copy, index: 2)
@@ -2120,7 +2122,7 @@ function v15.Init(a18)
     local function paintAmmo()
         --[[
           name: paintAmmo
-          line: 1688
+          line: 1693
           upvalues:
             weaponInfo (copy, index: 1)
             v45 (ref,  index: 2)
@@ -2162,7 +2164,7 @@ function v15.Init(a18)
     function v15._paintCard(a471)
         --[[
           name: _paintCard
-          line: 1712
+          line: 1717
           upvalues:
             canAdd (copy, index: 1)
             v45 (ref,  index: 2)
@@ -2303,7 +2305,7 @@ function v15.Init(a18)
     local function statValue(a505, a506)
         --[[
           name: statValue
-          line: 1780
+          line: 1785
           upvalues:
             weaponInfo (copy, index: 1)
         ]]
@@ -2333,7 +2335,7 @@ function v15.Init(a18)
     function v15._paintDetail()
         --[[
           name: _paintDetail
-          line: 1799
+          line: 1804
           upvalues:
             weaponInfo (copy, index: 1)
             v46 (ref,  index: 2)
@@ -2511,7 +2513,7 @@ function v15.Init(a18)
     local function paintAll()
         --[[
           name: paintAll
-          line: 1898
+          line: 1903
           upvalues:
             v184 (copy, index: 1)
             paintRow (copy, index: 2)
@@ -2549,7 +2551,7 @@ function v15.Init(a18)
     local function save(a553, loadoutKey)
         --[[
           name: save
-          line: 1916
+          line: 1921
           upvalues:
             count (ref,  index: 1)
             v49 (ref,  index: 2)
@@ -2613,7 +2615,7 @@ function v15.Init(a18)
         local function markDirty()
             --[[
               name: markDirty
-              line: 1955
+              line: 1960
               upvalues:
                 v49 (ref,  index: 1)
                 v52 (ref,  index: 2)
@@ -2632,7 +2634,7 @@ function v15.Init(a18)
                 1.2,
                 function()
                     --[[
-                      line: 1961
+                      line: 1966
                       upvalues:
                         v561 (copy, index: 1)
                         count (ref,  index: 2)
@@ -2649,7 +2651,7 @@ function v15.Init(a18)
     local function topUpAmmo()
         --[[
           name: topUpAmmo
-          line: 1970
+          line: 1975
           upvalues:
             missingAmmo (copy, index: 1)
             v45 (ref,  index: 2)
@@ -2680,7 +2682,7 @@ function v15.Init(a18)
         local function line(a569)
             --[[
               name: line
-              line: 1981
+              line: 1986
               upvalues:
                 ammoUser (copy, index: 1)
                 weaponInfo (copy, index: 2)
@@ -2704,7 +2706,7 @@ function v15.Init(a18)
                 1.2,
                 function()
                     --[[
-                      line: 1961
+                      line: 1966
                       upvalues:
                         v574 (copy, index: 1)
                         count (ref,  index: 2)
@@ -2730,7 +2732,7 @@ function v15.Init(a18)
         local function flushSave()
             --[[
               name: flushSave
-              line: 1994
+              line: 1999
               upvalues:
                 v49 (ref,  index: 1)
                 copyDraft (copy, index: 2)
@@ -2757,7 +2759,7 @@ function v15.Init(a18)
         local function openCollection(focus)
             --[[
               name: openCollection
-              line: 2008
+              line: 2013
               upvalues:
                 v578 (ref,  index: 1)
                 a18 (copy, index: 2)
@@ -2771,7 +2773,7 @@ function v15.Init(a18)
         a18.MenuManager.Changed:Connect(
             function(a583)
                 --[[
-                  line: 2012
+                  line: 2017
                   upvalues:
                     v578 (ref,  index: 1)
                     a18 (copy, index: 2)
@@ -2783,7 +2785,7 @@ function v15.Init(a18)
                     task.defer(
                         function()
                             --[[
-                              line: 2015
+                              line: 2020
                               upvalues:
                                 a18 (copy, index: 1)
                                 state (copy, index: 2)
@@ -2808,7 +2810,7 @@ function v15.Init(a18)
 
     v56 = function(activeLoadout)
         --[[
-          line: 2027
+          line: 2032
           upvalues:
             slot (ref,  index: 1)
             state (copy, index: 2)
@@ -2859,7 +2861,7 @@ function v15.Init(a18)
                     itemKey * 0.03,
                     function()
                         --[[
-                          line: 2045
+                          line: 2050
                           upvalues:
                             ui (copy, index: 1)
                             v591 (copy, index: 2)
@@ -2873,7 +2875,7 @@ function v15.Init(a18)
         task.spawn(
             function()
                 --[[
-                  line: 2050
+                  line: 2055
                   upvalues:
                     a18 (copy, index: 1)
                     activeLoadout (copy, index: 2)
@@ -2902,7 +2904,7 @@ function v15.Init(a18)
         local function dropUnusedAmmo()
             --[[
               name: dropUnusedAmmo
-              line: 2067
+              line: 2072
               upvalues:
                 weaponInfo (copy, index: 1)
                 v45 (ref,  index: 2)
@@ -2919,7 +2921,7 @@ function v15.Init(a18)
 
     v187 = function(target)
         --[[
-          line: 2076
+          line: 2081
           upvalues:
             v45 (ref,  index: 1)
             weaponInfo (copy, index: 2)
@@ -2960,7 +2962,7 @@ function v15.Init(a18)
             1.2,
             function()
                 --[[
-                  line: 1961
+                  line: 1966
                   upvalues:
                     v600 (copy, index: 1)
                     count (ref,  index: 2)
@@ -2977,7 +2979,7 @@ function v15.Init(a18)
 
     v212 = function(key, a602)
         --[[
-          line: 2091
+          line: 2096
           upvalues:
             weaponInfo (copy, index: 1)
             v45 (ref,  index: 2)
@@ -3070,7 +3072,7 @@ function v15.Init(a18)
             1.2,
             function()
                 --[[
-                  line: 1961
+                  line: 1966
                   upvalues:
                     v614 (copy, index: 1)
                     count (ref,  index: 2)
@@ -3093,7 +3095,7 @@ function v15.Init(a18)
     local function denied(a617, a618, a619)
         --[[
           name: denied
-          line: 2135
+          line: 2140
           upvalues:
             a18 (copy, index: 1)
             ui (copy, index: 2)
@@ -3143,7 +3145,7 @@ function v15.Init(a18)
     local function flashCard(a631)
         --[[
           name: flashCard
-          line: 2155
+          line: 2160
           upvalues:
             ui (copy, index: 1)
             theme (copy, index: 2)
@@ -3160,7 +3162,7 @@ function v15.Init(a18)
 
     v250 = function(target, a634)
         --[[
-          line: 2164
+          line: 2169
           upvalues:
             v45 (ref,  index: 1)
             v187 (ref,  index: 2)
@@ -3245,7 +3247,7 @@ function v15.Init(a18)
             1.2,
             function()
                 --[[
-                  line: 1961
+                  line: 1966
                   upvalues:
                     v643 (copy, index: 1)
                     count (ref,  index: 2)
@@ -3266,7 +3268,7 @@ function v15.Init(a18)
     v297.Activated:Connect(
         function()
             --[[
-              line: 2203
+              line: 2208
               upvalues:
                 v46 (ref,  index: 1)
                 economy (copy, index: 2)
@@ -3297,7 +3299,7 @@ function v15.Init(a18)
     local function paintTabs(a650: boolean?)
         --[[
           name: paintTabs
-          line: 2225
+          line: 2230
           upvalues:
             v241 (copy, index: 1)
             v48 (ref,  index: 2)
@@ -3317,7 +3319,7 @@ function v15.Init(a18)
                 task.defer(
                     function()
                         --[[
-                          line: 2231
+                          line: 2236
                           upvalues:
                             v652 (copy, index: 1)
                             parent10 (copy, index: 2)
@@ -3356,7 +3358,7 @@ function v15.Init(a18)
             ui19.MouseEnter:Connect(
                 function()
                     --[[
-                      line: 2269
+                      line: 2274
                       upvalues:
                         v48 (ref,  index: 1)
                         filter (copy, index: 2)
@@ -3371,7 +3373,7 @@ function v15.Init(a18)
             ui19.MouseLeave:Connect(
                 function()
                     --[[
-                      line: 2274
+                      line: 2279
                       upvalues:
                         ui19 (copy, index: 1)
                         v48 (ref,  index: 2)
@@ -3384,7 +3386,7 @@ function v15.Init(a18)
             ui19.Activated:Connect(
                 function()
                     --[[
-                      line: 2277
+                      line: 2282
                       upvalues:
                         v48 (ref,  index: 1)
                         filter (copy, index: 2)
@@ -3417,7 +3419,7 @@ function v15.Init(a18)
         local function rowIndexAt(a666)
             --[[
               name: rowIndexAt
-              line: 2312
+              line: 2317
               upvalues:
                 parent8 (copy, index: 1)
                 clampedValue (ref,  index: 2)
@@ -3432,7 +3434,7 @@ function v15.Init(a18)
     local function sweepGhosts()
         --[[
           name: sweepGhosts
-          line: 2317
+          line: 2322
           upvalues:
             ui20 (ref,  index: 1)
             a18 (copy, index: 2)
@@ -3456,7 +3458,7 @@ function v15.Init(a18)
         local function pointOf(a672)
             --[[
               name: pointOf
-              line: 2329
+              line: 2334
               upvalues:
                 ui (copy, index: 1)
             ]]
@@ -3473,7 +3475,7 @@ function v15.Init(a18)
     local function endPress(commit: boolean)
         --[[
           name: endPress
-          line: 2337
+          line: 2342
           upvalues:
             v662 (ref,  index: 1)
             sweepGhosts (copy, index: 2)
@@ -3535,7 +3537,7 @@ function v15.Init(a18)
                 1.2,
                 function()
                     --[[
-                      line: 1961
+                      line: 1966
                       upvalues:
                         v687 (copy, index: 1)
                         count (ref,  index: 2)
@@ -3573,7 +3575,7 @@ function v15.Init(a18)
         local function insideGui(remove, start)
             --[[
               name: insideGui
-              line: 2369
+              line: 2374
             ]]
             local absolutePosition = remove.AbsolutePosition
             local absoluteSize = remove.AbsoluteSize
@@ -3601,7 +3603,7 @@ function v15.Init(a18)
         local function liftGhost(a698)
             --[[
               name: liftGhost
-              line: 2373
+              line: 2378
               upvalues:
                 sweepGhosts (copy, index: 1)
                 v45 (ref,  index: 2)
@@ -3657,7 +3659,7 @@ function v15.Init(a18)
         local function moveGhost(a709, a710)
             --[[
               name: moveGhost
-              line: 2412
+              line: 2417
               upvalues:
                 ui20 (ref,  index: 1)
                 a18 (copy, index: 2)
@@ -3688,7 +3690,7 @@ function v15.Init(a18)
             v719.frame.InputBegan:Connect(
                 function(input)
                     --[[
-                      line: 2428
+                      line: 2433
                       upvalues:
                         v662 (ref,  index: 1)
                         v45 (ref,  index: 2)
@@ -3761,7 +3763,7 @@ function v15.Init(a18)
         userInputService.InputChanged:Connect(
             function(input3: InputObject)
                 --[[
-                  line: 2459
+                  line: 2464
                   upvalues:
                     v662 (ref,  index: 1)
                     ui (copy, index: 2)
@@ -3848,7 +3850,7 @@ function v15.Init(a18)
             local function onEnded(inputObject: InputObject)
                 --[[
                   name: onEnded
-                  line: 2493
+                  line: 2498
                   upvalues:
                     v662 (ref,  index: 1)
                     endPress (copy, index: 2)
@@ -3876,7 +3878,7 @@ function v15.Init(a18)
         userInputService.WindowFocusReleased:Connect(
             function()
                 --[[
-                  line: 2509
+                  line: 2514
                   upvalues:
                     v662 (ref,  index: 1)
                     sweepGhosts (copy, index: 2)
@@ -3922,7 +3924,7 @@ function v15.Init(a18)
             0.1,
             function()
                 --[[
-                  line: 2513
+                  line: 2518
                   upvalues:
                     v662 (ref,  index: 1)
                     ui20 (ref,  index: 2)
@@ -4007,7 +4009,7 @@ function v15.Init(a18)
 
         a18.Debug.drag = function(a771, a772)
             --[[
-              line: 2541
+              line: 2546
               upvalues:
                 v661 (ref,  index: 1)
                 a18 (copy, index: 2)
@@ -4039,7 +4041,7 @@ function v15.Init(a18)
 
         a18.Debug.gear = function(a778, key, a780)
             --[[
-              line: 2557
+              line: 2562
               upvalues:
                 v46 (ref,  index: 1)
                 v250 (ref,  index: 2)
@@ -4081,7 +4083,7 @@ function v15.Init(a18)
                     1.2,
                     function()
                         --[[
-                          line: 1961
+                          line: 1966
                           upvalues:
                             v784 (copy, index: 1)
                             count (ref,  index: 2)
@@ -4119,7 +4121,7 @@ function v15.Init(a18)
             state.ProfileChanged:Connect(
                 function()
                     --[[
-                      line: 2588
+                      line: 2593
                       upvalues:
                         v43 (copy, index: 1)
                         v54 (copy, index: 2)
@@ -4159,7 +4161,7 @@ function v15.Init(a18)
                     open = (function(a788)
                         --[[
                           name: open
-                          line: 2607
+                          line: 2612
                           upvalues:
                             layoutWindow (copy, index: 1)
                             v785 (ref,  index: 2)
@@ -4270,7 +4272,7 @@ function v15.Init(a18)
                         task.defer(
                             function()
                                 --[[
-                                  line: 2639
+                                  line: 2644
                                   upvalues:
                                     layoutGrid (copy, index: 1)
                                     paintAll (copy, index: 2)
@@ -4299,7 +4301,7 @@ function v15.Init(a18)
                                         0.3,
                                         function()
                                             --[[
-                                              line: 2653
+                                              line: 2658
                                               upvalues:
                                                 flashCard (copy, index: 1)
                                                 v800 (copy, index: 2)
@@ -4314,7 +4316,7 @@ function v15.Init(a18)
                     close = (function(a804)
                         --[[
                           name: close
-                          line: 2659
+                          line: 2664
                           upvalues:
                             v6 (ref,  index: 1)
                             textChatService (copy, index: 2)
@@ -4407,7 +4409,7 @@ function v15.Init(a18)
                     select = (function()
                         --[[
                           name: select
-                          line: 2670
+                          line: 2675
                           upvalues:
                             v46 (ref,  index: 1)
                             v249 (copy, index: 2)
@@ -4433,7 +4435,7 @@ function v15.Init(a18)
             state.PlayerStateChanged:Connect(
                 function(a822)
                     --[[
-                      line: 2685
+                      line: 2690
                       upvalues:
                         a18 (copy, index: 1)
                     ]]
@@ -4448,7 +4450,7 @@ function v15.Init(a18)
             economy.Changed:Connect(
                 function()
                     --[[
-                      line: 2692
+                      line: 2697
                       upvalues:
                         v43 (copy, index: 1)
                         v785 (ref,  index: 2)
@@ -4474,7 +4476,7 @@ function v15.Init(a18)
         economy.Event:Connect(
             function(a825, a826)
                 --[[
-                  line: 2702
+                  line: 2707
                   upvalues:
                     v43 (copy, index: 1)
                     paintAll (copy, index: 2)
@@ -4484,7 +4486,7 @@ function v15.Init(a18)
                         0.2,
                         function()
                             --[[
-                              line: 2704
+                              line: 2709
                               upvalues:
                                 paintAll (copy, index: 1)
                             ]]
@@ -4501,7 +4503,7 @@ function v15.Init(a18)
             economy.CelebrationChanged:Connect(
                 function(a828)
                     --[[
-                      line: 2713
+                      line: 2718
                       upvalues:
                         v43 (copy, index: 1)
                         v827 (ref,  index: 2)
@@ -4535,7 +4537,7 @@ function v15.Init(a18)
             local function relayout()
                 --[[
                   name: relayout
-                  line: 2726
+                  line: 2731
                   upvalues:
                     v43 (copy, index: 1)
                     layoutWindow (copy, index: 2)
@@ -4551,7 +4553,7 @@ function v15.Init(a18)
                     task.defer(
                         function()
                             --[[
-                              line: 2730
+                              line: 2735
                               upvalues:
                                 layoutGrid (copy, index: 1)
                                 paintAll (copy, index: 2)

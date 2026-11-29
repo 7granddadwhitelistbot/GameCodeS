@@ -14,28 +14,37 @@ local v1 = {
         "Stick with your team: two on one wins fights.",
         "Fireballs leave burning ground. Don't stand in it.",
         "Crossbows and muskets reload after every shot. Make it count."
-    }
+    },
+    GUN_GAME = {"Every kill hands you the next weapon. A kill with the last one wins.", "Your ammo never runs out in Gun Game: keep shooting.", "A kill heals you to full: chain your fights.", "You respawn out of sight near the fight, protected until you attack.", "The last weapon is your bare Fists: get in close, dash in with a punch."}
 }
 local v2 = 0
+local v3 = 0
 
-function v1.Next()
+function v1.Next(a4)
     --[[
       name: Next
-      line: 25
+      line: 35
       upvalues:
         v1 (copy, index: 1)
-        v2 (ref,  index: 2)
+        v3 (ref,  index: 2)
+        v2 (ref,  index: 3)
     ]]
-    local listLength = #v1.LIST
-    local v4 = math.random(1, listLength)
+    local v5 = if a4 == "gungame" then v1.GUN_GAME else v1.LIST
+    local length = #v5
+    local v7 = math.random(1, length)
+    local v8 = if a4 == "gungame" then v3 else v2
 
-    if v4 == v2 then
-        v4 = v4 % listLength + 1
+    if v7 == v8 then
+        v7 = v7 % length + 1
     end
 
-    v2 = v4
+    if a4 ~= "gungame" then
+        v2 = v7
+    else
+        v3 = v7
+    end
 
-    return v1.LIST[v4]
+    return v5[v7]
 end
 
 return v1

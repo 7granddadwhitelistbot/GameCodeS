@@ -1,0 +1,21 @@
+return {
+    blunderbuss_dragon_jade = "rbxassetid://123204198562021",
+    bronze_sword_sovereign = "rbxassetid://71177905854400",
+    short_bow_huntsman = "rbxassetid://84989310596680",
+    crossbow_champion = "rbxassetid://90164523635406",
+    blunderbuss_molten = "rbxassetid://79904904356923",
+    blunderbuss_rustbucket = "rbxassetid://109511226572578",
+    flintlock_gunslinger = "rbxassetid://74270699134857",
+    flintlock_ivory = "rbxassetid://118621215272338",
+    gauntlets_crimson = "rbxassetid://122886924149331",
+    gauntlets_jade_fist = "rbxassetid://102187886775009",
+    katana_moonlight = "rbxassetid://113188244100860",
+    katana_oni = "rbxassetid://80409223915627",
+    musket_frostbite = "rbxassetid://138433940065420",
+    musket_royal_guard = "rbxassetid://126605400110503",
+    musket_woodland = "rbxassetid://95075898840331",
+    scythe_harvest = "rbxassetid://110934254549259",
+    scythe_reaper = "rbxassetid://76272182662497",
+    twin_hatchets_northman = "rbxassetid://103148162330253",
+    twin_hatchets_tiger = "rbxassetid://138297273034374"
+}

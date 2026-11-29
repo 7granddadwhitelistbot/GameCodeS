@@ -1,22 +1,24 @@
 local contentProvider = game:GetService("ContentProvider")
 local replicatedStorage = game:GetService("ReplicatedStorage")
 local runService = game:GetService("RunService")
-local v4 = {}
-local v5 = nil
+local Skins = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Skins"))
+local v5 = {}
 local v6 = nil
+local v7 = nil
 local instance = nil
 local color3 = Color3.fromRGB(128, 132, 142)
-local v9 = setmetatable({}, {__mode = "k"})
-local v10 = {}
+local v10 = setmetatable({}, {__mode = "k"})
+local v11 = {}
 local childNames = {ammo_arrows = "Arrow", ammo_shot = "Ball", ammo_fire_arrows = "FireArrow", fire_arrows = "FireArrow"}
-local v12 = {shield = true, palisade = true, harpoon = true, scythe = true}
-local v13 = {war_horn = true}
-local v14 = {bow = "CrossedArrows", gun = "CrossedArrows", melee = "Sword", throwable = "Sword", utility = "Fire", healing = "Star", armor = "Shield"}
+local v13 = {shield = true, palisade = true, harpoon = true, scythe = true}
+local v14 = {war_horn = true}
+local v15 = {crossbow = true}
+local v16 = {bow = "CrossedArrows", gun = "CrossedArrows", melee = "Sword", throwable = "Sword", utility = "Fire", healing = "Star", armor = "Shield"}
 
 local function findWeaponsFolder()
     --[[
       name: findWeaponsFolder
-      line: 37
+      line: 46
       upvalues:
         instance (ref,  index: 1)
         replicatedStorage (copy, index: 2)
@@ -38,7 +40,7 @@ end
 local function modelSource(childName)
     --[[
       name: modelSource
-      line: 49
+      line: 58
       upvalues:
         instance (ref,  index: 1)
         replicatedStorage (copy, index: 2)
@@ -73,6 +75,16 @@ local function modelSource(childName)
         end
     end
 
+    if child and child:GetAttribute("BareHands") == true then
+        local assets = replicatedStorage:FindFirstChild("Assets")
+        local viewModels = assets and assets:FindFirstChild("ViewModels")
+
+        if const child2 = viewModels
+            and (viewModels:FindFirstChild(childName .. "_icon") or viewModels:FindFirstChild(childName)) then
+            child = child2
+        end
+    end
+
     if child and (child:IsA("Model") or child:IsA("Tool") or child:IsA("BasePart") or child:IsA("Folder")) then
         return child
     end
@@ -80,47 +92,47 @@ local function modelSource(childName)
     return nil
 end
 
-local function isArmorSource(instance: Instance?)
+local function isArmorSource(a32)
     --[[
       name: isArmorSource
-      line: 75
+      line: 95
     ]]
-    return instance:GetAttribute("Armor") == true
+    return a32:GetAttribute("Armor") == true
 end
 
-local function armorIconPart(a29)
+local function armorIconPart(a34)
     --[[
       name: armorIconPart
-      line: 78
+      line: 98
     ]]
-    return string.find(string.lower(a29.Name), "boots", 1, true) == nil
+    return string.find(string.lower(a34.Name), "boots", 1, true) == nil
 end
 
-local function cloneVisual(instance: Instance?)
+local function cloneVisual(a36)
     --[[
       name: cloneVisual
-      line: 83
+      line: 103
     ]]
-    local armor = instance:GetAttribute("Armor") == true
+    local armor = a36:GetAttribute("Armor") == true
     local parent = Instance.new("Model")
-    local v34 = false
+    local v39 = false
 
-    local function copyPart(instance: Instance?)
+    local function copyPart(a41)
         --[[
           name: copyPart
-          line: 87
+          line: 107
           upvalues:
             parent (copy, index: 1)
-            v34 (ref,  index: 2)
+            v39 (ref,  index: 2)
         ]]
         local success, result = pcall(
             function()
                 --[[
-                  line: 88
+                  line: 108
                   upvalues:
-                    instance (copy, index: 1)
+                    a41 (copy, index: 1)
                 ]]
-                return instance:Clone()
+                return a41:Clone()
             end
         )
 
@@ -146,29 +158,35 @@ local function cloneVisual(instance: Instance?)
             result.CanQuery = false
             result.CanTouch = false
             result.Parent = parent
-            v34 = true
+            v39 = true
         end
     end
 
-    if instance:IsA("BasePart") then
-        copyPart(instance)
+    if a36:IsA("BasePart") then
+        copyPart(a36)
     end
 
-    for _, descendant in instance:GetDescendants() do
+    for _, descendant in a36:GetDescendants() do
         if descendant:IsA("BasePart") then
             if not (descendant.Transparency < 1) then
                 continue
             end
 
             if not armor or string.find(string.lower(descendant.Name), "boots", 1, true) == nil then
-                copyPart(descendant)
+                if descendant:GetAttribute("NoIcon") ~= true then
+                    copyPart(descendant)
+                end
             end
         end
     end
 
-    if not v34 then
+    if not v39 then
         parent:Destroy()
         return nil
+    end
+
+    if a36:GetAttribute("IconFront") == true and (a36:IsA("Model") or a36:IsA("Tool")) then
+        parent.WorldPivot = a36:GetPivot()
     end
 
     if armor then
@@ -187,143 +205,184 @@ local function cloneVisual(instance: Instance?)
     return parent
 end
 
-local function computeArmorFraming(id, model: Model?)
+local function computeArmorFraming(id, model: Model?, a54, a55, a56)
     --[[
       name: computeArmorFraming
-      line: 133
+      line: 160
       upvalues:
-        v10 (copy, index: 1)
+        v11 (copy, index: 1)
     ]]
     local boundingBox, vector3 = model:GetBoundingBox()
     local position = boundingBox.Position
+    local v60 = not a56 and Vector3.new(0, 0, 0) or model:GetPivot():VectorToWorldSpace(a56)
+    local v61 = position + v60
+    local v62 = math.rad((a54 or 24))
+    local v63 = math.rad((a55 or 10))
+    local vector32 = Vector3.new(math.sin(v62) * math.cos(v63), math.sin(v63), -math.cos(v62) * math.cos(v63))
     local dist = ((math.max(vector3.X * 0.92, vector3.Y * 1.05) * 0.5) * 1.04) / 0.2679491924311227 + vector3.Z
-    local vector32 = position + Vector3.new(0.40055739879608154, 0.1736481785774231, -0.8996666669845581) * dist
+    local v66 = v61 + vector32 * dist
     local pivotInv = model:GetPivot():Inverse()
-    v10[id] = {axis = Vector3.new(0, 1, 0), cf = pivotInv * CFrame.lookAt(vector32, position, Vector3.new(0, 1, 0)), dist = dist, center = pivotInv * position, pivotInv = pivotInv}
+    v11[id] = {axis = Vector3.new(0, 1, 0), cf = pivotInv * CFrame.lookAt(v66, v61, Vector3.new(0, 1, 0)), dist = dist, center = pivotInv * v61, pivotInv = pivotInv}
 end
 
-local function computeFraming(id, model: Model?, instance: Instance?)
+local function computeFraming(id, model: Model?, a71, a72)
     --[[
       name: computeFraming
-      line: 155
+      line: 183
       upvalues:
         computeArmorFraming (copy, index: 1)
-        v12 (copy, index: 2)
-        v13 (copy, index: 3)
-        v10 (copy, index: 4)
-        isArmorSource (copy, index: 5)
+        v13 (copy, index: 2)
+        v15 (copy, index: 3)
+        v14 (copy, index: 4)
+        v11 (copy, index: 5)
+        isArmorSource (copy, index: 6)
     ]]
-    if isArmorSource(instance) then
+    if isArmorSource(a71) then
         computeArmorFraming(id, model)
         return
     end
 
-    local boundingBox, vector3 = model:GetBoundingBox()
-    local v61 = {boundingBox.RightVector, boundingBox.UpVector, boundingBox.LookVector}
-    local v62 = {vector3.X, vector3.Y, vector3.Z}
-    local v63 = {1, 2, 3}
+    if a71:GetAttribute("IconFront") == true then
+        local iconYaw
+        local iconPitch
+        local iconOffset
+        local iconYaw2 = a71:GetAttribute("IconYaw")
+        local iconPitch2 = a71:GetAttribute("IconPitch")
+        local iconOffset2 = a71:GetAttribute("IconOffset")
 
-    table.sort(
-        v63,
-        function(left: number, right: number)
-            --[[
-              line: 164
-              upvalues:
-                v62 (copy, index: 1)
-            ]]
-            local v66 = v62[left]
-            return v62[right] < v66
-        end
-    )
-
-    local v67 = v61[v63[1]]
-    local v68 = v61[v63[2]]
-    local handle = instance:FindFirstChild("Handle", true)
-    local instance2 = if v12[id] and handle then handle:FindFirstChild("Tip") else nil
-
-    if instance2 and instance2:IsA("Attachment") then
-        if (instance2.WorldPosition - boundingBox.Position):Dot(v67) < 0 then
-            v67 = -v67
+        if type(iconYaw2) ~= "number" then
+            iconYaw = 18
+        else
+            iconYaw = iconYaw2
         end
 
-        local v71 = -handle.CFrame.LookVector
-
-        if 0 < (v67 - v68):Cross(v67 + v68):Dot(v71) then
-            v68 = -v68
+        if type(iconPitch2) ~= "number" then
+            iconPitch = 32
+        else
+            iconPitch = iconPitch2
         end
-    elseif handle and handle:IsA("BasePart") and 0 < (handle.Position - boundingBox.Position):Dot(v67) then
-        v67 = -v67
-    end
 
-    local v72 = (v67 - v68).Unit
-    local unit = (v67 + v68).Unit
-
-    if v13[id] then
-        v72 = -v72
-    end
-
-    local unit2 = v72:Cross(unit).Unit
-    local dist = ((((v62[v63[1]] + v62[v63[2]]) / math.sqrt2) * 0.5) / 0.2679491924311227) * 1 + v62[v63[3]]
-    local pivotInv = model:GetPivot():Inverse()
-    v10[id] = {cf = pivotInv * CFrame.fromMatrix(boundingBox.Position + (unit2 * dist), v72, unit, unit2), dist = dist, center = pivotInv * boundingBox.Position, pivotInv = pivotInv}
-end
-
-local function clearHolder(parent, a79)
-    --[[
-      name: clearHolder
-      line: 203
-    ]]
-    if a79.spinConn then
-        a79.spinConn:Disconnect()
-        a79.spinConn = nil
-    end
-
-    for _, v81 in {"WeaponIcon", "WeaponOutline", "WeaponGlow"} do
-        if const v82 = parent:FindFirstChild(v81) then
-            v82:Destroy()
+        if typeof(iconOffset2) ~= "Vector3" then
+            iconOffset = nil
+        else
+            iconOffset = iconOffset2
         end
-    end
 
-    a79.vpf = nil
-    a79.model = nil
-    a79.kind = nil
-    a79.outlineCam = nil
-end
+        computeArmorFraming(id, model, iconYaw, iconPitch, iconOffset)
 
-local function addGlow(parent, a85)
-    --[[
-      name: addGlow
-      line: 221
-      upvalues:
-        v5 (ref, index: 1)
-    ]]
-    if a85.opts.glow == false or not v5.Assets.Icons.Glow then
         return
     end
 
-    local new = v5.new
-    local v87 = {Name = "WeaponGlow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.25, 1.25), Image = v5.Assets.Icons.Glow}
-    local v88 = a85.opts.glowColor or Color3.fromRGB(96, 108, 132)
-    v87.ImageColor3 = v88
-    v87.ImageTransparency = a85.opts.glowTransparency or 0.25
-    v87.ZIndex = parent.ZIndex
-    v87.Parent = parent
-    new("ImageLabel", v87)
+    local boundingBox, vector3 = model:GetBoundingBox()
+    local v81 = {boundingBox.RightVector, boundingBox.UpVector, boundingBox.LookVector}
+    local v82 = {vector3.X, vector3.Y, vector3.Z}
+    local v83 = {1, 2, 3}
+
+    table.sort(
+        v83,
+        function(left: number, right: number)
+            --[[
+              line: 205
+              upvalues:
+                v82 (copy, index: 1)
+            ]]
+            local v86 = v82[left]
+            return v82[right] < v86
+        end
+    )
+
+    local v87 = v81[v83[1]]
+    local v88 = v81[v83[2]]
+    local handle = a71:FindFirstChild("Handle", true)
+    local v90 = if v13[id] and handle then handle:FindFirstChild("Tip") else nil
+
+    if v90 and v90:IsA("Attachment") then
+        if (v90.WorldPosition - boundingBox.Position):Dot(v87) < 0 then
+            v87 = -v87
+        end
+
+        local v91 = -handle.CFrame.LookVector
+
+        if 0 < (v87 - v88):Cross(v87 + v88):Dot(v91) then
+            v88 = -v88
+        end
+    elseif handle and handle:IsA("BasePart") and 0 < (handle.Position - boundingBox.Position):Dot(v87) then
+        v87 = -v87
+    end
+
+    if v15[id] and handle and handle:IsA("BasePart") and v87:Cross(v88):Dot(handle.CFrame.UpVector) < 0 then
+        v88 = -v88
+    end
+
+    local v92 = (v87 - v88).Unit
+    local unit = (v87 + v88).Unit
+
+    if v14[id] then
+        v92 = -v92
+    end
+
+    local unit2 = v92:Cross(unit).Unit
+    local dist = ((((v82[v83[1]] + v82[v83[2]]) / math.sqrt2) * 0.5) / 0.2679491924311227) * 1 + v82[v83[3]]
+    local pivotInv = model:GetPivot():Inverse()
+    v11[a72 or id] = {cf = pivotInv * CFrame.fromMatrix(boundingBox.Position + (unit2 * dist), v92, unit, unit2), dist = dist, center = pivotInv * boundingBox.Position, pivotInv = pivotInv}
+end
+
+local function clearHolder(parent, a99)
+    --[[
+      name: clearHolder
+      line: 250
+    ]]
+    if a99.spinConn then
+        a99.spinConn:Disconnect()
+        a99.spinConn = nil
+    end
+
+    for _, v101 in {"WeaponIcon", "WeaponOutline", "WeaponGlow"} do
+        if const v102 = parent:FindFirstChild(v101) then
+            v102:Destroy()
+        end
+    end
+
+    a99.vpf = nil
+    a99.model = nil
+    a99.kind = nil
+    a99.outlineCam = nil
+end
+
+local function addGlow(parent, a105)
+    --[[
+      name: addGlow
+      line: 268
+      upvalues:
+        v6 (ref, index: 1)
+    ]]
+    if a105.opts.glow == false or not v6.Assets.Icons.Glow then
+        return
+    end
+
+    local new = v6.new
+    local v107 = {Name = "WeaponGlow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.25, 1.25), Image = v6.Assets.Icons.Glow}
+    local v108 = a105.opts.glowColor or Color3.fromRGB(96, 108, 132)
+    v107.ImageColor3 = v108
+    v107.ImageTransparency = a105.opts.glowTransparency or 0.25
+    v107.ZIndex = parent.ZIndex
+    v107.Parent = parent
+    new("ImageLabel", v107)
 end
 
 local color32 = Color3.fromRGB(226, 232, 242)
 
-local function addOutline(parent, a92, model: Model?, cFrame)
+local function addOutline(parent, a112, model: Model?, cFrame)
     --[[
       name: addOutline
-      line: 241
+      line: 288
       upvalues:
-        v5 (ref,  index: 1)
+        v6 (ref,  index: 1)
         color32 (copy, index: 2)
     ]]
-    local v95
+    local v115
 
-    if a92.opts.outline == false then
+    if a112.opts.outline == false then
         return
     end
 
@@ -338,7 +397,7 @@ local function addOutline(parent, a92, model: Model?, cFrame)
                 pcall(
                     function()
                         --[[
-                          line: 251
+                          line: 298
                           upvalues:
                             descendant (copy, index: 1)
                         ]]
@@ -353,71 +412,71 @@ local function addOutline(parent, a92, model: Model?, cFrame)
         end
     end
 
-    local new = v5.new
-    local v100 = {Name = "WeaponOutline", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale((a92.opts.outlineScale
-        or 1.06), (a92.opts.outlineScale or 1.06)), Ambient = Color3.new(1, 1, 1), LightColor = Color3.new(0, 0, 0)}
+    local new = v6.new
+    local v120 = {Name = "WeaponOutline", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale((a112.opts.outlineScale
+        or 1.06), (a112.opts.outlineScale or 1.06)), Ambient = Color3.new(1, 1, 1), LightColor = Color3.new(0, 0, 0)}
 
-    if a92.dim then
-        local v101 = a92.opts.outlineColor or color32
-        v95 = v101:Lerp(Color3.new(0, 0, 0), 0.4)
+    if a112.dim then
+        local v121 = a112.opts.outlineColor or color32
+        v115 = v121:Lerp(Color3.new(0, 0, 0), 0.4)
     else
-        v95 = a92.opts.outlineColor or color32
+        v115 = a112.opts.outlineColor or color32
     end
 
-    v100.ImageColor3 = v95
-    v100.ImageTransparency = a92.opts.outlineTransparency or 0.15
-    v100.ZIndex = parent.ZIndex
-    v100.Parent = parent
-    local parent2 = new("ViewportFrame", v100)
+    v120.ImageColor3 = v115
+    v120.ImageTransparency = a112.opts.outlineTransparency or 0.15
+    v120.ZIndex = parent.ZIndex
+    v120.Parent = parent
+    local parent2 = new("ViewportFrame", v120)
     local camera = Instance.new("Camera")
     camera.FieldOfView = 30
     camera.CFrame = cFrame
     camera.Parent = parent2
     parent2.CurrentCamera = camera
     model2.Parent = parent2
-    a92.outlineCam = camera
+    a112.outlineCam = camera
 end
 
-local v104 = {0.05, 0.2, 0.45, 0.8, 1.3, 2, 3, 4.5, 6.5}
+local v124 = {0.05, 0.2, 0.45, 0.8, 1.3, 2, 3, 4.5, 6.5}
 
-local function keepRedrawing(a106, a107, model: Model?)
+local function keepRedrawing(a126, a127, model: Model?)
     --[[
       name: keepRedrawing
-      line: 289
+      line: 336
       upvalues:
-        v104 (copy, index: 1)
+        v124 (copy, index: 1)
         contentProvider (copy, index: 2)
     ]]
-    local function nudge(a110)
+    local function nudge(a130)
         --[[
           name: nudge
-          line: 290
+          line: 337
           upvalues:
-            a106 (copy, index: 1)
-            a107 (copy, index: 2)
+            a126 (copy, index: 1)
+            a127 (copy, index: 2)
         ]]
-        if not a106.Parent then
+        if not a126.Parent then
             return
         end
 
-        for _, v112 in a107 do
-            if v112.Parent then
-                v112.CFrame *= CFrame.new(0, 0, a110 * 4e-04)
+        for _, v132 in a127 do
+            if v132.Parent then
+                v132.CFrame *= CFrame.new(0, 0, a130 * 4e-04)
             end
         end
     end
 
-    for v113, v114 in v104 do
+    for v133, v134 in v124 do
         local taskDelay = task.delay
-        local v116 = v113 % 2 ~= 0 and 1 or -1
-        taskDelay(v114, nudge, v116)
+        local v136 = v133 % 2 ~= 0 and 1 or -1
+        taskDelay(v134, nudge, v136)
     end
 
     if model then
         task.spawn(
             function()
                 --[[
-                  line: 304
+                  line: 351
                   upvalues:
                     contentProvider (copy, index: 1)
                     model (copy, index: 2)
@@ -432,83 +491,89 @@ local function keepRedrawing(a106, a107, model: Model?)
     end
 end
 
-local function renderModel(parent, a119, id, instance: Instance?)
+local function renderModel(parent, a139, id, a141, a142)
     --[[
       name: renderModel
-      line: 313
+      line: 360
       upvalues:
         cloneVisual (copy, index: 1)
-        v10 (copy, index: 2)
-        computeFraming (copy, index: 3)
-        addGlow (copy, index: 4)
-        addOutline (copy, index: 5)
-        v5 (ref,  index: 6)
-        color3 (copy, index: 7)
-        keepRedrawing (copy, index: 8)
-        runService (copy, index: 9)
+        Skins (copy, index: 2)
+        v11 (copy, index: 3)
+        computeFraming (copy, index: 4)
+        addGlow (copy, index: 5)
+        addOutline (copy, index: 6)
+        v6 (ref,  index: 7)
+        color3 (copy, index: 8)
+        keepRedrawing (copy, index: 9)
+        runService (copy, index: 10)
     ]]
-    local model = cloneVisual(instance)
+    local model = cloneVisual(a141)
     if not model then
         return false
     end
 
-    model:PivotTo(CFrame.new())
-
-    if not v10[id] then
-        computeFraming(id, model, instance)
+    if a139.skin then
+        Skins.Apply(model, a139.skin, false)
     end
 
-    local v123 = v10[id]
-    addGlow(parent, a119)
-    addOutline(parent, a119, model, v123.cf)
-    local unit = (v123.cf.LookVector - (v123.cf.UpVector * 0.8) + (v123.cf.RightVector * 0.5)).Unit
-    local v125 = v123.axis ~= nil
-    local new = v5.new
-    local v127 = {Name = "WeaponIcon", Size = UDim2.fromScale(1, 1), Ambient = if v125 then Color3.fromRGB(112, 116, 128) else Color3.fromRGB(176, 180, 192), LightColor = if v125 then Color3.fromRGB(255, 248, 238) else Color3.fromRGB(255, 250, 242)}
-    v127.LightDirection = unit
-    v127.ImageTransparency = a119.opts.transparency or 0
-    v127.ImageColor3 = a119.dim and color3 or Color3.new(1, 1, 1)
-    v127.ZIndex = parent.ZIndex
-    v127.Parent = parent
-    local v128 = new("ViewportFrame", v127)
+    model:PivotTo(CFrame.new())
+    local v144 = a142 or id
+
+    if not v11[v144] then
+        computeFraming(id, model, a141, v144)
+    end
+
+    local v145 = v11[v144]
+    addGlow(parent, a139)
+    addOutline(parent, a139, model, v145.cf)
+    local unit = (v145.cf.LookVector - (v145.cf.UpVector * 0.8) + (v145.cf.RightVector * 0.5)).Unit
+    local v147 = v145.axis ~= nil
+    local new = v6.new
+    local v149 = {Name = "WeaponIcon", Size = UDim2.fromScale(1, 1), Ambient = if v147 then Color3.fromRGB(112, 116, 128) else Color3.fromRGB(176, 180, 192), LightColor = if v147 then Color3.fromRGB(255, 248, 238) else Color3.fromRGB(255, 250, 242)}
+    v149.LightDirection = unit
+    v149.ImageTransparency = a139.opts.transparency or 0
+    v149.ImageColor3 = a139.dim and color3 or Color3.new(1, 1, 1)
+    v149.ZIndex = parent.ZIndex
+    v149.Parent = parent
+    local v150 = new("ViewportFrame", v149)
     local currentCamera = Instance.new("Camera")
     currentCamera.FieldOfView = 30
-    currentCamera.CFrame = v123.cf
-    currentCamera.Parent = v128
-    v128.CurrentCamera = currentCamera
-    model.Parent = v128
-    a119.vpf = v128
-    a119.model = model
-    a119.kind = "model"
+    currentCamera.CFrame = v145.cf
+    currentCamera.Parent = v150
+    v150.CurrentCamera = currentCamera
+    model.Parent = v150
+    a139.vpf = v150
+    a139.model = model
+    a139.kind = "model"
 
-    if not a119.opts.spin then
-        local v130 = {currentCamera}
+    if not a139.opts.spin then
+        local v152 = {currentCamera}
 
-        if a119.outlineCam then
-            table.insert(v130, a119.outlineCam)
+        if a139.outlineCam then
+            table.insert(v152, a139.outlineCam)
         end
 
-        keepRedrawing(v128, v130, model)
+        keepRedrawing(v150, v152, model)
     end
 
-    if a119.opts.spin then
-        local cframe = CFrame.new(v123.center)
+    if a139.opts.spin then
+        local cframe = CFrame.new(v145.center)
         local elapsedTime = 0
 
-        a119.spinConn = runService.RenderStepped:Connect(
+        a139.spinConn = runService.RenderStepped:Connect(
             function(deltaTime: number)
                 --[[
-                  line: 361
+                  line: 412
                   upvalues:
-                    v128 (copy, index: 1)
+                    v150 (copy, index: 1)
                     parent (copy, index: 2)
                     elapsedTime (ref,  index: 3)
                     cframe (copy, index: 4)
-                    v123 (copy, index: 5)
+                    v145 (copy, index: 5)
                     currentCamera (copy, index: 6)
-                    a119 (copy, index: 7)
+                    a139 (copy, index: 7)
                 ]]
-                if not v128.Parent then
+                if not v150.Parent then
                     return
                 end
 
@@ -516,24 +581,24 @@ local function renderModel(parent, a119, id, instance: Instance?)
                     return
                 end
 
-                local v134
+                local v156
                 elapsedTime += deltaTime
-                local v135 = cframe:Inverse() * v123.cf
+                local v157 = cframe:Inverse() * v145.cf
                 local cframeFromAxisAngle = CFrame.fromAxisAngle
-                local v137 = v123.axis or v123.cf.UpVector
-                local v138 = math.sin(elapsedTime * 0.9)
+                local v159 = v145.axis or v145.cf.UpVector
+                local v160 = math.sin(elapsedTime * 0.9)
 
-                if v123.axis then
-                    v134 = 0.6
-                    v134 = a119
+                if v145.axis then
+                    v156 = 0.6
+                    v156 = a139
                 else
-                    v134 = 0.87
-                    v134 = a119
+                    v156 = 0.87
+                    v156 = a139
                 end
 
-                currentCamera.CFrame = (cframe * cframeFromAxisAngle(v137, v138 * v134)) * v135
+                currentCamera.CFrame = (cframe * cframeFromAxisAngle(v159, v160 * v156)) * v157
 
-                if const outlineCam = v134.outlineCam then
+                if const outlineCam = v156.outlineCam then
                     outlineCam.CFrame = currentCamera.CFrame
                 end
             end
@@ -543,144 +608,340 @@ local function renderModel(parent, a119, id, instance: Instance?)
     return true
 end
 
-local function renderImage(parent, a142, image, a144, a145: number?)
+local function renderImage(parent, a164, image, a166, a167: number?)
     --[[
       name: renderImage
-      line: 381
+      line: 432
       upvalues:
-        v5 (ref, index: 1)
+        v6 (ref, index: 1)
     ]]
-    local v146
-    local v147 = a145 or 0
-    local new = v5.new
-    local v149 = {Name = "WeaponIcon", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1 - v147, 0, 1 - v147, 0), Image = image}
+    local v168
+    local v169 = a167 or 0
+    local new = v6.new
+    local v171 = {Name = "WeaponIcon", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1 - v169, 0, 1 - v169, 0), Image = image}
 
-    if a142.dim then
-        local startValue = a144 or Color3.new(1, 1, 1)
-        v146 = startValue:Lerp(Color3.new(0, 0, 0), 0.45)
+    if a164.dim then
+        local startValue = a166 or Color3.new(1, 1, 1)
+        v168 = startValue:Lerp(Color3.new(0, 0, 0), 0.45)
     else
-        v146 = a144 or Color3.new(1, 1, 1)
+        v168 = a166 or Color3.new(1, 1, 1)
     end
 
-    v149.ImageColor3 = v146
-    v149.ImageTransparency = a142.opts.transparency or 0
-    v149.ScaleType = Enum.ScaleType.Fit
-    v149.ZIndex = parent.ZIndex
-    v149.Parent = parent
-    new("ImageLabel", v149)
+    v171.ImageColor3 = v168
+    v171.ImageTransparency = a164.opts.transparency or 0
+    v171.ScaleType = Enum.ScaleType.Fit
+    v171.ZIndex = parent.ZIndex
+    v171.Parent = parent
+    new("ImageLabel", v171)
 end
 
-local function render(parent, a153)
+local function sourceFor(childName: string, a175)
+    --[[
+      name: sourceFor
+      line: 449
+      upvalues:
+        modelSource (copy, index: 1)
+        Skins (copy, index: 2)
+    ]]
+    local instance = modelSource(childName)
+
+    if instance and a175 then
+        local v177 = Skins.Source(childName, a175, false)
+
+        if v177 and v177 ~= instance then
+            return v177, childName .. "@" .. a175
+        end
+    end
+
+    return instance, nil
+end
+
+local function render(parent, a180)
     --[[
       name: render
-      line: 397
+      line: 460
       upvalues:
         clearHolder (copy, index: 1)
         modelSource (copy, index: 2)
-        renderModel (copy, index: 3)
-        v6 (ref,  index: 4)
-        renderImage (copy, index: 5)
-        v5 (ref,  index: 6)
-        v14 (copy, index: 7)
+        Skins (copy, index: 3)
+        renderModel (copy, index: 4)
+        v7 (ref,  index: 5)
+        renderImage (copy, index: 6)
+        v6 (ref,  index: 7)
+        v16 (copy, index: 8)
     ]]
-    clearHolder(parent, a153)
-    local id = a153.id
+    local v181, v182
+    clearHolder(parent, a180)
+    local id = a180.id
     if not id then
         return
     end
 
+    local skin = a180.skin
     local instance = modelSource(id)
 
-    if instance and not a153.opts.noModel and renderModel(parent, a153, id, instance) then
+    if instance then
+        if skin then
+            local v186 = Skins.Source(id, skin, false)
+
+            if v186 and v186 ~= instance then
+                v182 = id .. "@" .. skin
+                v181 = v186
+            else
+                v181, v182 = instance, nil
+            end
+        else
+            v181, v182 = instance, nil
+        end
+    else
+        v181, v182 = instance, nil
+    end
+
+    if v181 and not a180.opts.noModel and renderModel(parent, a180, id, v181, v182) then
         return
     end
 
-    local v156 = v6.Get(id)
-    local icon = v156 and v156.icon
+    local v187 = v7.Get(id)
+    local icon = v187 and v187.icon
 
     if type(icon) == "string" and icon ~= "" then
-        renderImage(parent, a153, icon)
-        a153.kind = "icon"
+        renderImage(parent, a180, icon)
+        a180.kind = "icon"
 
         return
-    elseif const image = v5.Assets.WeaponArt and v5.Assets.WeaponArt[id] then
-        renderImage(parent, a153, image, nil, 0.06)
-        a153.kind = "art"
+    elseif const image = v6.Assets.WeaponArt and v6.Assets.WeaponArt[id] then
+        renderImage(parent, a180, image, nil, 0.06)
+        a180.kind = "art"
 
         return
     end
 
-    local icons = v5.Assets.Icons
-    local category = v156 and v156.category or "melee"
+    local icons = v6.Assets.Icons
+    local category = v187 and v187.category or "melee"
 
-    if const icon2 = icons[v14[category] or "Sword"] then
-        renderImage(parent, a153, icon2, v5.Theme.Colors.TextMuted, 0.4)
+    if const icon2 = icons[v16[category] or "Sword"] then
+        renderImage(parent, a180, icon2, v6.Theme.Colors.TextMuted, 0.4)
     end
 
-    a153.kind = "glyph"
+    a180.kind = "glyph"
 end
 
-function v4.Set(key, id, a164)
-    --[[
-      name: Set
-      line: 428
-      upvalues:
-        v9 (copy, index: 1)
-        render (copy, index: 2)
-    ]]
-    local v165 = v9[key]
+local v193 = {}
+local v194 = {}
 
-    if v165 and v165.id == id and v165.kind ~= nil and v165.kind ~= "glyph" and v165.kind ~= "art" then
-        return
+local function fetchKey(a196, a197)
+    --[[
+      name: fetchKey
+      line: 494
+    ]]
+    if a197 then
+        return a196 .. "@" .. a197
     end
 
-    if not v165 then
-        v165 = {id = id, opts = a164 or {}}
-        v9[key] = v165
+    return a196
+end
 
-        key.Destroying:Connect(
+function v5.Preload(childName: string, a199, a200)
+    --[[
+      name: Preload
+      line: 497
+      upvalues:
+        v193 (copy, index: 1)
+        v194 (copy, index: 2)
+        modelSource (copy, index: 3)
+        Skins (copy, index: 4)
+        cloneVisual (copy, index: 5)
+        contentProvider (copy, index: 6)
+    ]]
+    local v201 = if a199 then childName .. "@" .. a199 else childName
+
+    if v193[v201] then
+        return true
+    end
+
+    if not v194[v201] then
+        local v202
+        local instance = modelSource(childName)
+
+        if instance then
+            if a199 then
+                local v204 = Skins.Source(childName, a199, false)
+
+                if v204 and v204 ~= instance then
+                    local _ = childName .. "@" .. a199
+                    v202 = v204
+                else
+                    v202 = instance
+                end
+            else
+                v202 = instance
+            end
+        else
+            v202 = instance
+        end
+
+        local v206 = v202 and cloneVisual(v202)
+        if not v206 then
+            return false
+        end
+
+        if a199 then
+            Skins.Apply(v206, a199, false)
+        end
+
+        v194[v201] = true
+
+        task.spawn(
             function()
                 --[[
-                  line: 436
+                  line: 512
                   upvalues:
-                    v9 (copy, index: 1)
-                    key (copy, index: 2)
+                    contentProvider (copy, index: 1)
+                    v206 (copy, index: 2)
+                    v193 (copy, index: 3)
+                    v201 (copy, index: 4)
+                    v194 (copy, index: 5)
                 ]]
-                local v166 = v9[key]
-
-                if v166 and v166.spinConn then
-                    v166.spinConn:Disconnect()
-                end
-
-                v9[key] = nil
+                pcall(contentProvider.PreloadAsync, contentProvider, {v206})
+                v206:Destroy()
+                v193[v201] = true
+                v194[v201] = nil
             end
         )
     end
 
-    v165.id = id
-    v165.opts = a164 or v165.opts or {}
-    render(key, v165)
+    local timestamp = os.clock()
+
+    while not v193[v201] and os.clock() - timestamp < (a200 or 3) do
+        task.wait()
+    end
+
+    local v208 = v193[v201] == true
+    return v208
 end
 
-function v4.SetDim(key, dim)
+function v5.PreloadSkins(a209)
+    --[[
+      name: PreloadSkins
+      line: 528
+      upvalues:
+        Skins (copy, index: 1)
+        v5 (copy, index: 2)
+    ]]
+    for _, v211 in a209 do
+        if const v212 = Skins.Get(v211) then
+            v5.Preload(v212.weapon, v212.id, 0)
+        end
+    end
+end
+
+function v5.Set(key, id, a215)
+    --[[
+      name: Set
+      line: 538
+      upvalues:
+        v10 (copy, index: 1)
+        v193 (copy, index: 2)
+        v5 (copy, index: 3)
+        render (copy, index: 4)
+    ]]
+    local skin
+    local v217 = v10[key]
+
+    if a215 and type(a215.skin) == "string" then
+        skin = a215.skin
+    else
+        skin = nil
+    end
+
+    if v217
+        and v217.id == id
+        and v217.skin == skin
+        and v217.kind ~= nil
+        and v217.kind ~= "glyph"
+        and v217.kind ~= "art"
+    then
+        return
+    end
+
+    if not v217 then
+        v217 = {id = id, opts = a215 or {}}
+        v10[key] = v217
+
+        key.Destroying:Connect(
+            function()
+                --[[
+                  line: 547
+                  upvalues:
+                    v10 (copy, index: 1)
+                    key (copy, index: 2)
+                ]]
+                local v218 = v10[key]
+
+                if v218 and v218.spinConn then
+                    v218.spinConn:Disconnect()
+                end
+
+                v10[key] = nil
+            end
+        )
+    end
+
+    v217.id = id
+    v217.skin = skin
+    v217.opts = a215 or v217.opts or {}
+
+    if id and skin and not v217.opts.noModel then
+        local v219 = if skin then id .. "@" .. skin else id
+
+        if not v193[v219] then
+            task.spawn(
+                function()
+                    --[[
+                      line: 561
+                      upvalues:
+                        v5 (copy, index: 1)
+                        id (copy, index: 2)
+                        skin (copy, index: 3)
+                        v10 (copy, index: 4)
+                        key (copy, index: 5)
+                        v217 (copy, index: 6)
+                        render (copy, index: 7)
+                    ]]
+                    v5.Preload(id, skin, 6)
+
+                    if v10[key] == v217 and v217.id == id and v217.skin == skin and key.Parent then
+                        render(key, v217)
+                    end
+                end
+            )
+
+            return
+        end
+    end
+
+    render(key, v217)
+end
+
+function v5.SetDim(key, dim)
     --[[
       name: SetDim
-      line: 450
+      line: 573
       upvalues:
-        v9 (copy, index: 1)
+        v10 (copy, index: 1)
         color32 (copy, index: 2)
         color3 (copy, index: 3)
     ]]
-    local v169 = v9[key]
-    if v169 then
-        v169.dim = dim
+    local v222 = v10[key]
+    if v222 then
+        v222.dim = dim
     end
 
     local weaponOutline = key:FindFirstChild("WeaponOutline")
 
     if weaponOutline and weaponOutline:IsA("ViewportFrame") then
-        local v171 = v169 and v169.opts and v169.opts.outlineColor or color32
-        weaponOutline.ImageColor3 = if dim then v171:Lerp(Color3.new(0, 0, 0), 0.4) else v171
+        local v224 = v222 and v222.opts and v222.opts.outlineColor or color32
+        weaponOutline.ImageColor3 = if dim then v224:Lerp(Color3.new(0, 0, 0), 0.4) else v224
     end
 
     local weaponIcon = key:FindFirstChild("WeaponIcon")
@@ -691,38 +952,38 @@ function v4.SetDim(key, dim)
     end
 
     if weaponIcon and weaponIcon:IsA("ImageLabel") then
-        local v173 = weaponIcon:GetAttribute("BaseColor")
+        local v226 = weaponIcon:GetAttribute("BaseColor")
 
-        if typeof(v173) ~= "Color3" then
-            v173 = weaponIcon.ImageColor3
-            weaponIcon:SetAttribute("BaseColor", v173)
+        if typeof(v226) ~= "Color3" then
+            v226 = weaponIcon.ImageColor3
+            weaponIcon:SetAttribute("BaseColor", v226)
         end
 
-        weaponIcon.ImageColor3 = if dim then v173:Lerp(Color3.new(0, 0, 0), 0.45) else v173
+        weaponIcon.ImageColor3 = if dim then v226:Lerp(Color3.new(0, 0, 0), 0.45) else v226
     end
 end
 
-function v4.SetTransparency(a174, imageTransparency)
+function v5.SetTransparency(a227, imageTransparency)
     --[[
       name: SetTransparency
-      line: 473
+      line: 596
     ]]
-    local weaponIcon = a174:FindFirstChild("WeaponIcon")
+    local weaponIcon = a227:FindFirstChild("WeaponIcon")
 
     if weaponIcon and (weaponIcon:IsA("ViewportFrame") or weaponIcon:IsA("ImageLabel")) then
         weaponIcon.ImageTransparency = imageTransparency
     end
 end
 
-function v4.Init(a177, a178)
+function v5.Init(a230, a231)
     --[[
       name: Init
-      line: 480
+      line: 603
       upvalues:
-        v5 (ref,  index: 1)
-        v6 (ref,  index: 2)
-        v10 (copy, index: 3)
-        v9 (copy, index: 4)
+        v6 (ref,  index: 1)
+        v7 (ref,  index: 2)
+        v11 (copy, index: 3)
+        v10 (copy, index: 4)
         render (copy, index: 5)
         instance (ref,  index: 6)
         replicatedStorage (copy, index: 7)
@@ -730,32 +991,32 @@ function v4.Init(a177, a178)
         modelSource (copy, index: 9)
     ]]
     local instance2
-    v5 = a177
-    v6 = a178
+    v6 = a230
+    v7 = a231
 
-    local function hook(a181)
+    local function hook(a234)
         --[[
           name: hook
-          line: 484
+          line: 607
           upvalues:
-            v10 (copy, index: 1)
-            v9 (copy, index: 2)
+            v11 (copy, index: 1)
+            v10 (copy, index: 2)
             render (copy, index: 3)
         ]]
-        a181.ChildAdded:Connect(
-            function(a182)
+        a234.ChildAdded:Connect(
+            function(a235)
                 --[[
-                  line: 485
+                  line: 608
                   upvalues:
-                    v10 (copy, index: 1)
-                    v9 (copy, index: 2)
+                    v11 (copy, index: 1)
+                    v10 (copy, index: 2)
                     render (copy, index: 3)
                 ]]
-                v10[a182.Name] = nil
+                v11[a235.Name] = nil
 
-                for parent, v184 in v9 do
-                    if v184.id == a182.Name and v184.kind ~= "model" then
-                        task.defer(render, parent, v184)
+                for parent, v237 in v10 do
+                    if v237.id == a235.Name and v237.kind ~= "model" then
+                        task.defer(render, parent, v237)
                     end
                 end
             end
@@ -766,7 +1027,7 @@ function v4.Init(a177, a178)
         3,
         function()
             --[[
-              line: 496
+              line: 619
               upvalues:
                 instance (ref,  index: 1)
                 replicatedStorage (copy, index: 2)
@@ -791,16 +1052,16 @@ function v4.Init(a177, a178)
                 return
             end
 
-            local v187 = {}
+            local v240 = {}
 
             for _, child in instance2:GetChildren() do
                 if child:FindFirstChildWhichIsA("SurfaceAppearance", true) then
-                    table.insert(v187, child)
+                    table.insert(v240, child)
                 end
             end
 
-            if 0 < #v187 then
-                pcall(contentProvider.PreloadAsync, contentProvider, v187)
+            if 0 < #v240 then
+                pcall(contentProvider.PreloadAsync, contentProvider, v240)
             end
         end
     )
@@ -821,17 +1082,17 @@ function v4.Init(a177, a178)
         instance2.ChildAdded:Connect(
             function(child)
                 --[[
-                  line: 485
+                  line: 608
                   upvalues:
-                    v10 (copy, index: 1)
-                    v9 (copy, index: 2)
+                    v11 (copy, index: 1)
+                    v10 (copy, index: 2)
                     render (copy, index: 3)
                 ]]
-                v10[child.Name] = nil
+                v11[child.Name] = nil
 
-                for parent, v194 in v9 do
-                    if v194.id == child.Name and v194.kind ~= "model" then
-                        task.defer(render, parent, v194)
+                for parent, v247 in v10 do
+                    if v247.id == child.Name and v247.kind ~= "model" then
+                        task.defer(render, parent, v247)
                     end
                 end
             end
@@ -843,12 +1104,12 @@ function v4.Init(a177, a178)
     task.spawn(
         function()
             --[[
-              line: 515
+              line: 638
               upvalues:
                 replicatedStorage (copy, index: 1)
                 instance (ref,  index: 2)
-                v10 (copy, index: 3)
-                v9 (copy, index: 4)
+                v11 (copy, index: 3)
+                v10 (copy, index: 4)
                 render (copy, index: 5)
                 modelSource (copy, index: 6)
             ]]
@@ -861,25 +1122,25 @@ function v4.Init(a177, a178)
                 weapons.ChildAdded:Connect(
                     function(child: Instance)
                         --[[
-                          line: 485
+                          line: 608
                           upvalues:
-                            v10 (copy, index: 1)
-                            v9 (copy, index: 2)
+                            v11 (copy, index: 1)
+                            v10 (copy, index: 2)
                             render (copy, index: 3)
                         ]]
-                        v10[child.Name] = nil
+                        v11[child.Name] = nil
 
-                        for parent, v199 in v9 do
-                            if v199.id == child.Name and v199.kind ~= "model" then
-                                task.defer(render, parent, v199)
+                        for parent, v252 in v10 do
+                            if v252.id == child.Name and v252.kind ~= "model" then
+                                task.defer(render, parent, v252)
                             end
                         end
                     end
                 )
 
-                for parent, v201 in v9 do
-                    if v201.kind ~= "model" and modelSource((v201.id or "")) then
-                        task.defer(render, parent, v201)
+                for parent, v254 in v10 do
+                    if v254.kind ~= "model" and modelSource((v254.id or "")) then
+                        task.defer(render, parent, v254)
                     end
                 end
             end
@@ -887,4 +1148,4 @@ function v4.Init(a177, a178)
     )
 end
 
-return v4
+return v5

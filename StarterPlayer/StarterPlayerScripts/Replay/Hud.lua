@@ -1,4 +1,4 @@
-local _ = game:GetService("Players")
+local players = game:GetService("Players")
 local replicatedStorage = game:GetService("ReplicatedStorage")
 local workspace = game:GetService("Workspace")
 local shared = replicatedStorage:WaitForChild("Shared")
@@ -210,6 +210,11 @@ local function refreshPips()
 
     local v58 = mod("Util")
 
+    if model:GetAttribute("AmmoFree") == true then
+        v35.SetAmmoCount(nil)
+        return
+    end
+
     if type(text) == "string" and v58 and v58.AmmoShown and 0 < v58.AmmoLeft(model, text) then
         v35.SetAmmoCount(v58.AmmoShown(model, text))
         return
@@ -228,7 +233,7 @@ end
 local function refreshArc()
     --[[
       name: refreshArc
-      line: 155
+      line: 158
       upvalues:
         mod (copy, index: 1)
         v20 (copy, index: 2)
@@ -304,7 +309,7 @@ end
 local function setHeld(held)
     --[[
       name: setHeld
-      line: 176
+      line: 179
       upvalues:
         v20 (copy, index: 1)
         mod (copy, index: 2)
@@ -343,7 +348,7 @@ end
 local function applyInv(a91)
     --[[
       name: applyInv
-      line: 202
+      line: 205
       upvalues:
         v20 (copy, index: 1)
         workspace (copy, index: 2)
@@ -401,7 +406,7 @@ local function applyInv(a91)
                 local function set(a114, a115)
                     --[[
                       name: set
-                      line: 240
+                      line: 243
                       upvalues:
                         tool (copy, index: 1)
                     ]]
@@ -473,13 +478,16 @@ end
 function v9.Begin(items)
     --[[
       name: Begin
-      line: 276
+      line: 279
       upvalues:
         v9 (copy, index: 1)
         v20 (copy, index: 2)
-        mod (copy, index: 3)
-        HudBridge (copy, index: 4)
+        players (copy, index: 3)
+        workspace (copy, index: 4)
+        mod (copy, index: 5)
+        HudBridge (copy, index: 6)
     ]]
+    local child
     v9.End()
     v20.active = true
     v20.items = items
@@ -500,6 +508,19 @@ function v9.Begin(items)
     hum.Parent = replayHudSource
     replayHudSource:SetAttribute("Armor", 0)
     replayHudSource:SetAttribute("MaxArmor", 0)
+    local v132 = players.LocalPlayer:GetAttribute("MatchId")
+    local arenas = workspace:FindFirstChild("Arenas")
+
+    if type(v132) ~= "string" or v132 == "" or not arenas then
+        child = nil
+    else
+        child = arenas:FindFirstChild(v132)
+    end
+
+    if child and child:GetAttribute("Mode") == "gungame" then
+        replayHudSource:SetAttribute("AmmoFree", true)
+    end
+
     local backpack = Instance.new("Folder")
     backpack.Name = "Backpack"
     backpack.Parent = replayHudSource
@@ -509,19 +530,19 @@ function v9.Begin(items)
     character.Parent = replayHudSource
     v20.src = {backpack = backpack, character = character, model = replayHudSource}
     v20.hum = hum
-    local v133 = mod("Controller")
+    local v136 = mod("Controller")
 
-    if v133 and type(v133.SetReplayHud) == "function" then
-        pcall(v133.SetReplayHud, true)
+    if v136 and type(v136.SetReplayHud) == "function" then
+        pcall(v136.SetReplayHud, true)
     end
 
-    if const v134 = mod("Hud") then
-        v134.SetVisible(true)
-        v134.SetStyle("Dot")
-        v134.SetPips(0, 0)
-        v134.SetArc(nil)
-        v134.SetAmmoCount(nil)
-        v134.SetFrozen(false)
+    if const v137 = mod("Hud") then
+        v137.SetVisible(true)
+        v137.SetStyle("Dot")
+        v137.SetPips(0, 0)
+        v137.SetArc(nil)
+        v137.SetAmmoCount(nil)
+        v137.SetFrozen(false)
     end
 
     v20.ui = false
@@ -534,7 +555,7 @@ end
 function v9.Active()
     --[[
       name: Active
-      line: 324
+      line: 335
       upvalues:
         v20 (copy, index: 1)
     ]]
@@ -544,7 +565,7 @@ end
 function v9.UiShown()
     --[[
       name: UiShown
-      line: 328
+      line: 339
       upvalues:
         v20 (copy, index: 1)
     ]]
@@ -554,7 +575,7 @@ end
 function v9.End()
     --[[
       name: End
-      line: 332
+      line: 343
       upvalues:
         v20 (copy, index: 1)
         mod (copy, index: 2)
@@ -566,12 +587,12 @@ function v9.End()
 
     v20.active = false
 
-    if const v136 = mod("Hud") then
-        pcall(v136.StopChannel)
-        pcall(v136.SetCharge, 0)
-        pcall(v136.SetArc, nil)
-        pcall(v136.SetAmmoCount, nil)
-        pcall(v136.SetVisible, false)
+    if const v139 = mod("Hud") then
+        pcall(v139.StopChannel)
+        pcall(v139.SetCharge, 0)
+        pcall(v139.SetArc, nil)
+        pcall(v139.SetAmmoCount, nil)
+        pcall(v139.SetVisible, false)
     end
 
     local ui = HudBridge.ui
@@ -581,10 +602,10 @@ function v9.End()
     end
 
     v20.ui = false
-    local v138 = mod("Controller")
+    local v141 = mod("Controller")
 
-    if v138 and type(v138.SetReplayHud) == "function" then
-        pcall(v138.SetReplayHud, false)
+    if v141 and type(v141.SetReplayHud) == "function" then
+        pcall(v141.SetReplayHud, false)
     end
 
     if v20.src then
@@ -596,10 +617,10 @@ function v9.End()
     v20.slots = {}
 end
 
-function v9.Update(a139, held, hp: number, armor, a143: number)
+function v9.Update(a142, held, hp: number, armor, a146: number)
     --[[
       name: Update
-      line: 365
+      line: 376
       upvalues:
         v20 (copy, index: 1)
         mod (copy, index: 2)
@@ -611,7 +632,7 @@ function v9.Update(a139, held, hp: number, armor, a143: number)
         return
     end
 
-    local v144 = mod("Hud")
+    local v147 = mod("Hud")
     local hum = v20.hum
 
     if hum and 0.5 <= math.abs(hp - v20.hp) then
@@ -628,77 +649,77 @@ function v9.Update(a139, held, hp: number, armor, a143: number)
         setHeld(held)
     end
 
-    if not v144 then
+    if not v147 then
         return
     end
 
-    local alive = bit32.btest(a143, ReplayCodec.F_ALIVE)
+    local alive = bit32.btest(a146, ReplayCodec.F_ALIVE)
 
     if alive ~= v20.alive then
         v20.alive = alive
-        v144.SetVisible(alive)
+        v147.SetVisible(alive)
 
         if not alive then
-            v144.StopChannel()
-            v144.SetCharge(0)
+            v147.StopChannel()
+            v147.SetCharge(0)
             v20.charge = nil
         end
     end
 
-    local blocking = bit32.btest(a143, ReplayCodec.F_BLOCKING)
+    local blocking = bit32.btest(a146, ReplayCodec.F_BLOCKING)
 
     if blocking ~= v20.blocking then
         v20.blocking = blocking
-        v144.SetBlocking(blocking)
+        v147.SetBlocking(blocking)
     end
 
-    v20.aiming = bit32.btest(a143, ReplayCodec.F_AIMING)
+    v20.aiming = bit32.btest(a146, ReplayCodec.F_AIMING)
 
     if const charge = v20.charge then
-        v144.SetCharge((math.clamp((a139 - charge.start) / math.max(0.05, charge.time), 0, 1)))
+        v147.SetCharge((math.clamp((a142 - charge.start) / math.max(0.05, charge.time), 0, 1)))
     end
 
     if v20.style == "Gun" or v20.style == "Spread" then
-        local v149
-        local v150
-        local v151 = v20.heldId
-        local success, result = pcall(Combat.Tuning, v151)
+        local v152
+        local v153
+        local v154 = v20.heldId
+        local success, result = pcall(Combat.Tuning, v154)
 
         if not success or type(result) ~= "table" then
-            v149 = {}
+            v152 = {}
         else
-            v149 = result
+            v152 = result
         end
 
-        v151 = Combat.Kind(v20.heldId)
+        v154 = Combat.Kind(v20.heldId)
 
-        if v151 ~= "Blunderbuss" then
-            v150 = v151 == "Crossbow" and 0.4
-                or (if v20.aiming then v149.spreadAim or 0 else v149.spreadHip or 0)
+        if v154 ~= "Blunderbuss" then
+            v153 = v154 == "Crossbow" and 0.4
+                or (if v20.aiming then v152.spreadAim or 0 else v152.spreadHip or 0)
         elseif v20.aiming then
-            v150 = v149.spreadAim or v149.spread or 6
+            v153 = v152.spreadAim or v152.spread or 6
         else
-            v150 = v149.spread or 6
+            v153 = v152.spread or 6
         end
 
-        v144.SetSpread(v150)
+        v147.SetSpread(v153)
     end
 end
 
-function v9.ChargeAt(a154)
+function v9.ChargeAt(a157)
     --[[
       name: ChargeAt
-      line: 418
+      line: 429
       upvalues:
         v20 (copy, index: 1)
     ]]
-    return if const charge = v20.charge then (math.clamp((a154 - charge.start) / math.max(0.05, charge.time), 0, 1)) else 1
+    return if const charge = v20.charge then (math.clamp((a157 - charge.start) / math.max(0.05, charge.time), 0, 1)) else 1
 end
 
 function v9.HeldCharges()
     --[[
       name: HeldCharges
-      line: 427
+      line: 438
       upvalues:
         v20 (copy, index: 1)
     ]]
@@ -725,10 +746,10 @@ function v9.HeldCharges()
     return nil
 end
 
-function v9.OnFighterEvent(a161, a162, start)
+function v9.OnFighterEvent(a164, a165, start)
     --[[
       name: OnFighterEvent
-      line: 440
+      line: 451
       upvalues:
         v20 (copy, index: 1)
         mod (copy, index: 2)
@@ -741,266 +762,266 @@ function v9.OnFighterEvent(a161, a162, start)
         return
     end
 
-    local v164 = mod("Hud")
+    local v167 = mod("Hud")
 
-    if a161 == "Inv" then
-        applyInv(a162)
+    if a164 == "Inv" then
+        applyInv(a165)
         return
     end
 
-    if not v164 then
+    if not v167 then
         return
     end
 
-    if a161 == "Charge" then
-        local v165
-        local v166
-        local v167
+    if a164 == "Charge" then
+        local v168
+        local v169
+        local v170
 
-        if a162.on ~= true then
+        if a165.on ~= true then
             v20.charge = nil
-            v164.SetCharge(0)
+            v167.SetCharge(0)
 
             return
         end
 
-        if type(a162.weaponId) ~= "string" then
-            v165 = v20.heldId
+        if type(a165.weaponId) ~= "string" then
+            v168 = v20.heldId
         else
-            v165 = a162.weaponId
+            v168 = a165.weaponId
         end
 
-        local success, result = pcall(Combat.Tuning, v165)
+        local success, result = pcall(Combat.Tuning, v168)
 
         if not success or type(result) ~= "table" then
-            v166 = {}
+            v169 = {}
         else
-            v166 = result
+            v169 = result
         end
 
-        local text = tostring(a162.kind)
+        local text = tostring(a165.kind)
 
         if text == "Heavy" then
-            v167 = v166.heavy and v166.heavy.charge or 0.6
+            v170 = v169.heavy and v169.heavy.charge or 0.6
         elseif text == "Lunge" then
-            v167 = v166.lunge and v166.lunge.charge or 0.6
+            v170 = v169.lunge and v169.lunge.charge or 0.6
         else
-            v167 = if text == "Throw" then v166.drawTime or 0.5 else v166.drawTime or 1
+            v170 = if text == "Throw" then v169.drawTime or 0.5 else v169.drawTime or 1
         end
 
-        v20.charge = {kind = text, start = start, time = v167}
+        v20.charge = {kind = text, start = start, time = v170}
 
         return
     end
 
-    if a161 == "Projectile" then
-        local v171 = Combat.Kind(a162.weaponId)
-        local v173 = if const charge = v20.charge then math.clamp((start - charge.start) / math.max(0.05, charge.time), 0, 1) else 1
+    if a164 == "Projectile" then
+        local v174 = Combat.Kind(a165.weaponId)
+        local v176 = if const charge = v20.charge then math.clamp((start - charge.start) / math.max(0.05, charge.time), 0, 1) else 1
 
-        if v171 ~= "Bow" then
-            if Combat.UsesAmmo(v171) then
-                local v174
-                local v175 = presetOf(a162.weaponId)
-                local kick = v164.Kick
-                local weaponId = a162.weaponId
+        if v174 ~= "Bow" then
+            if Combat.UsesAmmo(v174) then
+                local v177
+                local v178 = presetOf(a165.weaponId)
+                local kick = v167.Kick
+                local weaponId = a165.weaponId
                 local success, result = pcall(Combat.Tuning, weaponId)
 
                 if not success or type(result) ~= "table" then
-                    v174 = {}
+                    v177 = {}
                 else
-                    v174 = result
+                    v177 = result
                 end
 
-                local kick2 = v174.kick or v175.kick or 2
+                local kick2 = v177.kick or v178.kick or 2
                 kick(kick2 * 3)
             else
-                local v181
-                v164.Kick(4)
-                local weaponId = a162.weaponId
+                local v184
+                v167.Kick(4)
+                local weaponId = a165.weaponId
                 local success, result = pcall(Combat.Tuning, weaponId)
 
                 if not success or type(result) ~= "table" then
-                    v181 = {}
+                    v184 = {}
                 else
-                    v181 = result
+                    v184 = result
                 end
 
-                local cooldown = v181.cooldown
+                local cooldown = v184.cooldown
 
                 if type(cooldown) == "number" and 0.3 <= cooldown then
-                    v164.SetArc(cooldown, color3)
+                    v167.SetArc(cooldown, color3)
                 end
             end
         else
-            v164.Kick(v173 * 6)
+            v167.Kick(v176 * 6)
         end
 
         v20.charge = nil
-        v164.SetCharge(0)
+        v167.SetCharge(0)
 
         return
     end
 
-    local v186
+    local v189
 
-    if a161 == "Swing" then
-        if a162.heavy == true or a162.lunge == true then
-            local v187
-            local weaponId = a162.weaponId
+    if a164 == "Swing" then
+        if a165.heavy == true or a165.lunge == true then
+            local v190
+            local weaponId = a165.weaponId
             local result
-            v186, result = pcall(Combat.Tuning, weaponId)
+            v189, result = pcall(Combat.Tuning, weaponId)
 
-            if not v186 or type(result) ~= "table" then
-                v187 = {}
+            if not v189 or type(result) ~= "table" then
+                v190 = {}
             else
-                v187 = result
+                v190 = result
             end
 
-            local v190 = if a162.heavy == true then v187.heavy else v187.lunge
-            v186 = v164.SetArc
-            local cooldown = type(v190) == "table" and v190.cooldown or 1
-            v186(cooldown, color3)
+            local v193 = if a165.heavy == true then v190.heavy else v190.lunge
+            v189 = v167.SetArc
+            local cooldown = type(v193) == "table" and v193.cooldown or 1
+            v189(cooldown, color3)
         end
 
         v20.charge = nil
-        v164.SetCharge(0)
+        v167.SetCharge(0)
 
         return
     end
 
-    if a161 == "Reload" then
-        local v192 = tonumber(a162.duration)
-        if not v192 then
-            local v193
-            local weaponId = a162.weaponId
+    if a164 == "Reload" then
+        local v195 = tonumber(a165.duration)
+        if not v195 then
+            local v196
+            local weaponId = a165.weaponId
             local success, result = pcall(Combat.Tuning, weaponId)
 
             if not success or type(result) ~= "table" then
-                v193 = {}
+                v196 = {}
             else
-                v193 = result
+                v196 = result
             end
 
-            v192 = v193.reloadTime or 1
+            v195 = v196.reloadTime or 1
         end
 
-        v164.SetArc(v192, color3)
+        v167.SetArc(v195, color3)
 
         return
     end
 
-    if a161 == "Use" and a162.position == nil then
-        local v197 = presetOf(a162.weaponId)
-        local number = tonumber(a162.duration)
+    if a164 == "Use" and a165.position == nil then
+        local v200 = presetOf(a165.weaponId)
+        local number = tonumber(a165.duration)
 
         if not number or not (0 < number) then
             return
         end
 
-        v164.StartChannel((v197.label or "USING"), number, v197.color)
+        v167.StartChannel((v200.label or "USING"), number, v200.color)
 
         return
     end
 
-    if a161 == "Heal" then
-        v164.StopChannel()
-        v164.Flash(Color3.fromRGB(110, 220, 110), 0.35, 0.4)
+    if a164 == "Heal" then
+        v167.StopChannel()
+        v167.Flash(Color3.fromRGB(110, 220, 110), 0.35, 0.4)
     end
 end
 
-function v9.HitConfirm(a199, a200)
+function v9.HitConfirm(a202, a203)
     --[[
       name: HitConfirm
-      line: 508
+      line: 519
       upvalues:
         mod (copy, index: 1)
         v20 (copy, index: 2)
     ]]
-    local v201 = mod("Controller")
+    local v204 = mod("Controller")
 
-    if not v20.active or not v201 or type(v201.ReplayHitConfirm) ~= "function" then
+    if not v20.active or not v204 or type(v204.ReplayHitConfirm) ~= "function" then
         return
     end
 
-    local replayHitConfirm = v201.ReplayHitConfirm
-    local v203 = {victimId = a200 or "", victim = a199.victim, amount = tonumber(a199.amount) or 0, headshot = a199.headshot == true, crit = a199.crit == true, killed = a199.killed == true, blocked = a199.blocked == true, position = a199.position, weaponId = a199.weaponId, dot = a199.dot == true, armor = tonumber(a199.armor)
-        or 0, armorBroken = a199.armorBroken == true}
-    replayHitConfirm(v203)
+    local replayHitConfirm = v204.ReplayHitConfirm
+    local v206 = {victimId = a203 or "", victim = a202.victim, amount = tonumber(a202.amount) or 0, headshot = a202.headshot == true, crit = a202.crit == true, killed = a202.killed == true, blocked = a202.blocked == true, position = a202.position, weaponId = a202.weaponId, dot = a202.dot == true, armor = tonumber(a202.armor)
+        or 0, armorBroken = a202.armorBroken == true}
+    replayHitConfirm(v206)
 end
 
-function v9.DamageTaken(a204, a205)
+function v9.DamageTaken(a207, a208)
     --[[
       name: DamageTaken
-      line: 530
+      line: 541
       upvalues:
         mod (copy, index: 1)
         v20 (copy, index: 2)
     ]]
-    local v206 = mod("Controller")
+    local v209 = mod("Controller")
 
-    if not v20.active or not v206 or type(v206.ReplayDamageTaken) ~= "function" then
+    if not v20.active or not v209 or type(v209.ReplayDamageTaken) ~= "function" then
         return
     end
 
-    local v207
+    local v210
     local weaponId
     local damageType
     local stagger
-    local attacker = a204.attacker
-    local v212 = a204.fromPosition
+    local attacker = a207.attacker
+    local v215 = a207.fromPosition
 
-    if typeof(v212) ~= "Vector3" and typeof(attacker) == "Instance" then
+    if typeof(v215) ~= "Vector3" and typeof(attacker) == "Instance" then
         local humanoidRootPart = attacker:FindFirstChild("HumanoidRootPart")
-        v212 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart.Position else nil
+        v215 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart.Position else nil
     end
 
-    local replayDamageTaken = v206.ReplayDamageTaken
-    local v215 = {knockback = false, amount = tonumber(a204.amount) or 0}
+    local replayDamageTaken = v209.ReplayDamageTaken
+    local v218 = {knockback = false, amount = tonumber(a207.amount) or 0}
 
-    if typeof(v212) ~= "Vector3" then
-        v207 = false
+    if typeof(v215) ~= "Vector3" then
+        v210 = false
     else
-        v207 = v212
+        v210 = v215
     end
 
-    v215.fromPosition = v207
-    v215.attackerId = a205 or ""
-    v215.attacker = attacker
-    v215.headshot = a204.headshot == true
-    v215.killed = a204.killed == true
-    v215.blocked = a204.blocked == true
+    v218.fromPosition = v210
+    v218.attackerId = a208 or ""
+    v218.attacker = attacker
+    v218.headshot = a207.headshot == true
+    v218.killed = a207.killed == true
+    v218.blocked = a207.blocked == true
 
-    if type(a204.weaponId) ~= "string" then
+    if type(a207.weaponId) ~= "string" then
         weaponId = false
     else
-        weaponId = a204.weaponId
+        weaponId = a207.weaponId
     end
 
-    v215.weaponId = weaponId
+    v218.weaponId = weaponId
 
-    if type(a204.damageType) ~= "string" then
+    if type(a207.damageType) ~= "string" then
         damageType = false
     else
-        damageType = a204.damageType
+        damageType = a207.damageType
     end
 
-    v215.damageType = damageType
+    v218.damageType = damageType
 
-    if type(a204.stagger) ~= "number" then
+    if type(a207.stagger) ~= "number" then
         stagger = false
     else
-        stagger = a204.stagger
+        stagger = a207.stagger
     end
 
-    v215.stagger = stagger
-    v215.armor = tonumber(a204.armor) or 0
-    v215.armorBroken = a204.armorBroken == true
-    v215.interrupted = a204.interrupted == true
-    replayDamageTaken(v215)
+    v218.stagger = stagger
+    v218.armor = tonumber(a207.armor) or 0
+    v218.armorBroken = a207.armorBroken == true
+    v218.interrupted = a207.interrupted == true
+    replayDamageTaken(v218)
 
-    if a204.interrupted == true then
-        if const v216 = mod("Hud") then
-            v216.StopChannel()
+    if a207.interrupted == true then
+        if const v219 = mod("Hud") then
+            v219.StopChannel()
         end
     end
 end

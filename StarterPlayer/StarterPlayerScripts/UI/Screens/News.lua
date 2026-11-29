@@ -5,57 +5,62 @@ local runService = game:GetService("RunService")
 local tweenService = game:GetService("TweenService")
 local shared = replicatedStorage:WaitForChild("Shared")
 local News = require(shared:WaitForChild("News"))
-local Ranks = require(shared:WaitForChild("Ranks"))
+local Skins = require(shared:WaitForChild("Skins"))
+local Weapons = require(shared:WaitForChild("Weapons"))
 local RankArt = require(script.Parent.Parent:WaitForChild("RankArt"))
-local v10 = {}
+local v11 = {}
 local color3 = Color3.fromRGB(255, 206, 92)
 local color32 = Color3.fromRGB(214, 140, 34)
-local v13 = {0, 2, 4, 5, 7, 9, 11}
-local v14 = {{key = "trophy", title = "WIN TO CLIMB", text = "Every win earns trophies.\nClimb to Immortal."}, {key = "weapons", title = "NEW WEAPONS", text = "Each rank adds new\nweapons to your drops."}, {key = "reward", title = "RANK REWARDS", text = "Every rank-up opens\na Rank Reward."}}
+local color = Skins.Rarity("exclusive").color
+local v15 = {0, 4, 7}
+local v16 = {{key = "gungame", title = "GUN GAME", text = "6-player free-for-all.\nEvery kill, a new weapon."}, {key = "maps", title = "3 NEW MAPS", text = "Kiln Quarter, Millrace\nand Cloudstep Monastery."}, {key = "challenges", title = "CHALLENGES", text = "Unlock limited skins\nfor good."}}
 
-function v10.Init(a15)
+function v11.Init(a17)
     --[[
       name: Init
-      line: 61
+      line: 53
       upvalues:
         players (copy, index: 1)
         tweenService (copy, index: 2)
         color3 (copy, index: 3)
         color32 (copy, index: 4)
-        Ranks (copy, index: 5)
-        RankArt (copy, index: 6)
-        v14 (copy, index: 7)
-        lighting (copy, index: 8)
-        v13 (copy, index: 9)
-        News (copy, index: 10)
-        runService (copy, index: 11)
+        Skins (copy, index: 5)
+        color (copy, index: 6)
+        Weapons (copy, index: 7)
+        v16 (copy, index: 8)
+        RankArt (copy, index: 9)
+        lighting (copy, index: 10)
+        v15 (copy, index: 11)
+        News (copy, index: 12)
+        runService (copy, index: 13)
     ]]
-    local ui = a15.UI
-    local theme = a15.Theme
-    local state = a15.State
+    local ui = a17.UI
+    local theme = a17.Theme
+    local state = a17.State
     local colors = theme.Colors
     local fonts = theme.Fonts
     local assets = ui.Assets
-    local menuManager = a15.MenuManager
+    local weaponIcon = a17.WeaponIcon
+    local menuManager = a17.MenuManager
     local localPlayer = players.LocalPlayer
-    local v24 = nil
+    local v27 = nil
     local count = 0
     local playing = false
-    local v27 = nil
-    local v28 = nil
+    local v30 = nil
+    local v31 = nil
     local renderSteppedConnection = nil
 
-    local function tw(instance: Instance, a32: number?, propertyTable, a34, a35)
+    local function tw(instance: Instance, a35: number?, propertyTable, a37, a38)
         --[[
           name: tw
-          line: 75
+          line: 68
           upvalues:
             tweenService (copy, index: 1)
         ]]
         local newTweenInfo = TweenInfo.new
-        local v37 = a34 or Enum.EasingStyle.Quad
-        local v38 = a35 or Enum.EasingDirection.Out
-        local tween = tweenService:Create(instance, newTweenInfo(a32, v37, v38), propertyTable)
+        local v40 = a37 or Enum.EasingStyle.Quad
+        local v41 = a38 or Enum.EasingDirection.Out
+        local tween = tweenService:Create(instance, newTweenInfo(a35, v40, v41), propertyTable)
         tween:Play()
 
         return tween
@@ -64,7 +69,7 @@ function v10.Init(a15)
     local function close()
         --[[
           name: close
-          line: 81
+          line: 74
           upvalues:
             menuManager (copy, index: 1)
         ]]
@@ -74,135 +79,180 @@ function v10.Init(a15)
     local function build()
         --[[
           name: build
-          line: 85
+          line: 78
           upvalues:
-            v24 (ref,  index: 1)
+            v27 (ref,  index: 1)
             ui (copy, index: 2)
-            a15 (copy, index: 3)
+            a17 (copy, index: 3)
             colors (copy, index: 4)
             assets (copy, index: 5)
             color3 (copy, index: 6)
             theme (copy, index: 7)
             fonts (copy, index: 8)
             color32 (copy, index: 9)
-            Ranks (copy, index: 10)
-            RankArt (copy, index: 11)
-            v14 (copy, index: 12)
-            menuManager (copy, index: 13)
-            close (copy, index: 14)
+            Skins (copy, index: 10)
+            color (copy, index: 11)
+            weaponIcon (copy, index: 12)
+            Weapons (copy, index: 13)
+            v16 (copy, index: 14)
+            RankArt (copy, index: 15)
+            menuManager (copy, index: 16)
+            close (copy, index: 17)
         ]]
-        if v24 then
+        if v27 then
             return
         end
 
-        local sg, parent = ui.Screen("TR_News", 30, a15.PlayerGui, {fullBleed = true})
-        v24 = {sg = sg}
+        local sg, parent = ui.Screen("TR_News", 30, a17.PlayerGui, {fullBleed = true})
+        v27 = {sg = sg}
         local ui2 = ui.new("Frame", {Name = "Root", Visible = false, Size = UDim2.fromScale(1, 1), Parent = parent})
-        v24.root = ui2
-        v24.dim = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = ui2})
-        v24.catcher = ui.new("TextButton", {Name = "Backdrop", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 2, Size = UDim2.fromScale(1, 1), Parent = ui2})
+        v27.root = ui2
+        v27.dim = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = ui2})
+        v27.catcher = ui.new("TextButton", {Name = "Backdrop", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 2, Size = UDim2.fromScale(1, 1), Parent = ui2})
         local ui3 = ui.new("Frame", {Name = "Stage", ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(1600, 900), Parent = ui2})
         local ui4 = ui.new("UIScale", {Scale = 1, Parent = ui3})
 
         local function fit()
             --[[
               name: fit
-              line: 98
+              line: 91
               upvalues:
                 ui (copy, index: 1)
                 ui4 (copy, index: 2)
             ]]
-            local v48 = ui.CanvasSize()
-            ui4.Scale = math.min(1, v48.X / 1600, v48.Y / 900)
+            local v51 = ui.CanvasSize()
+            ui4.Scale = math.min(1, v51.X / 1600, v51.Y / 900)
         end
 
-        local v49 = ui.CanvasSize()
-        ui4.Scale = math.min(1, v49.X / 1600, v49.Y / 900)
+        local v52 = ui.CanvasSize()
+        ui4.Scale = math.min(1, v52.X / 1600, v52.Y / 900)
         ui.ScaleChanged:Connect(fit)
         ui.LayoutChanged:Connect(fit)
-        v24.stage = ui3
-        v24.glow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 300), Size = UDim2.fromOffset(1500, 1000), ImageColor3 = color3, Parent = ui3})
-        v24.rays = ui.Image(assets.Fx.Rays, {Name = "Rays", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1250, 1250), ImageColor3 = color3, Parent = ui3})
-        v24.raysThin = ui.Image(assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1500, 1500), ImageColor3 = theme.Lighten(color3, 0.4), Parent = ui3})
-        v24.pill = ui.new("Frame", {Name = "Pill", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 74), Size = UDim2.fromOffset(232, 46), BackgroundColor3 = colors.Accent, ZIndex = 6, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-        ui.new("TextLabel", {Name = "T", Text = "NEW UPDATE", TextSize = 25, ZIndex = 7, Size = UDim2.fromScale(1, 1), FontFace = fonts.Display, TextColor3 = Color3.new(1, 1, 1), Parent = v24.pill})
-        v24.pillScale = ui.new("UIScale", {Scale = 1, Parent = v24.pill})
-        v24.title = ui.DisplayText({Name = "Title", Text = "THE RANKED UPDATE", TextSize = 116, StrokeThickness = 4, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 168), Size = UDim2.fromOffset(1500, 128), TextColor3 = Color3.new(1, 1, 1), Parent = ui3})
-        ui.Gradient(theme.Lighten(color3, 0.45), color32, 90).Parent = v24.title
-        v24.titleScale = ui.new("UIScale", {Scale = 1, Parent = v24.title})
-        v24.sub = ui.new("TextLabel", {Name = "Sub", Text = "Eight ranks. New weapons. Prove you're Immortal.", TextSize = 36, TextTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 258), Size = UDim2.fromOffset(1300, 44), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui3})
-        v24.subStroke = ui.TextStroke(colors.Void, 2, 0.35)
-        v24.subStroke.Parent = v24.sub
-        local endIndex = Ranks.Count()
-        ui.new("Frame", {Name = "RoadBack", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(190, 405), Size = UDim2.fromOffset(1220, 8), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.45, ZIndex = 4, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-        v24.road = ui.new("Frame", {Name = "Road", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(190, 405), Size = UDim2.fromOffset(0, 8), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 5, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-        ui.new("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, RankArt.Color(1)), ColorSequenceKeypoint.new(0.5, RankArt.Color(4)), ColorSequenceKeypoint.new(1, color3)}), Parent = v24.road})
-        v24.emblems = {}
+        v27.stage = ui3
+        v27.glow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 300), Size = UDim2.fromOffset(1500, 1000), ImageColor3 = color3, Parent = ui3})
+        v27.rays = ui.Image(assets.Fx.Rays, {Name = "Rays", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1250, 1250), ImageColor3 = color3, Parent = ui3})
+        v27.raysThin = ui.Image(assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1500, 1500), ImageColor3 = theme.Lighten(color3, 0.4), Parent = ui3})
+        v27.pill = ui.new("Frame", {Name = "Pill", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 62), Size = UDim2.fromOffset(232, 46), BackgroundColor3 = colors.Accent, ZIndex = 6, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
+        ui.new("TextLabel", {Name = "T", Text = "NEW UPDATE", TextSize = 25, ZIndex = 7, Size = UDim2.fromScale(1, 1), FontFace = fonts.Display, TextColor3 = Color3.new(1, 1, 1), Parent = v27.pill})
+        v27.pillScale = ui.new("UIScale", {Scale = 1, Parent = v27.pill})
+        v27.title = ui.DisplayText({Name = "Title", Text = "GUN GAME & SKINS", TextSize = 116, StrokeThickness = 4, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 150), Size = UDim2.fromOffset(1500, 128), TextColor3 = Color3.new(1, 1, 1), Parent = ui3})
+        ui.Gradient(theme.Lighten(color3, 0.45), color32, 90).Parent = v27.title
+        v27.titleScale = ui.new("UIScale", {Scale = 1, Parent = v27.title})
+        v27.sub = ui.new("TextLabel", {Name = "Sub", Text = "Every kill, a new weapon. Earn limited skins.", TextSize = 36, TextTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 238), Size = UDim2.fromOffset(1300, 44), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui3})
+        v27.subStroke = ui.TextStroke(colors.Void, 2, 0.35)
+        v27.subStroke.Parent = v27.sub
+        v27.skins = {}
+        local challenges = Skins.CHALLENGES
+        local challengeCount = #challenges
+        local v55 = 800 - ((challengeCount * 380 + ((challengeCount - 1) * 40)) / 2) + 190
 
-        for emblemKey = 1, endIndex do
-            local textSize
-            local v53 = 190 + (emblemKey - 1) * 1220 / (endIndex - 1)
-            local size = emblemKey == endIndex and 176 or (emblemKey - 1) * 7 + 100
-            local v55 = emblemKey ~= endIndex and 405 or 393
-            local ui5 = ui.new("Frame", {Visible = false, ZIndex = 8, Name = "Rank" .. emblemKey, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v53, v55), Size = UDim2.fromOffset(size, size), Parent = ui3})
-            RankArt.Emblem(emblemKey, size, {ZIndex = 8, Parent = ui5})
+        for skinKey, challenge in challenges do
+            local imageTransparency
+            local text
+            local v60 = Skins.Get(challenge.skin)
+            local special = challenge.special == true
+            local v62 = if special then color3 else color
+            local v63 = v55 + (skinKey - 1) * 420
+            local ui5 = ui.new("Frame", {Visible = false, ZIndex = 7, Name = "Skin" .. skinKey, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v63, 420), Size = UDim2.fromOffset(380, 230), Parent = ui3})
             local scale = ui.new("UIScale", {Scale = 1, Parent = ui5})
-            local textColor3 = RankArt.Color(emblemKey)
-            local ui6 = ui.new("Frame", {Name = "Ring", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v53, v55), Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, Visible = false, ZIndex = 7, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-            local ringStroke = ui.Stroke(textColor3, 4, 0)
-            ringStroke.Parent = ui6
-            local newUi = ui.new
-            local v62 = {Name = "Name", TextTransparency = 1, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(v53, 485), Size = UDim2.fromOffset(200, 34), Text = string.upper(Ranks.Get(emblemKey).name), FontFace = fonts.Display}
+            local image = ui.Image
+            local glow = assets.Icons.Glow
+            local v68 = {Name = "Glow", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(399, 241.5), ImageColor3 = v62}
 
-            if emblemKey == endIndex then
-                textSize = 31
+            if special then
+                imageTransparency = 0.25
             else
-                textSize = 24
+                imageTransparency = 0.4
             end
 
-            v62.TextSize = textSize
-            v62.TextColor3 = textColor3
-            v62.Parent = ui3
-            local ui7 = newUi("TextLabel", v62)
-            local nameStroke = ui.TextStroke(colors.Void, 2, 0.3)
-            nameStroke.Parent = ui7
-            v24.emblems[emblemKey] = {holder = ui5, scale = scale, ring = ui6, ringStroke = ringStroke, name = ui7, nameStroke = nameStroke, size = size}
-        end
+            v68.ImageTransparency = imageTransparency
+            v68.Parent = ui5
+            image(glow, v68)
+            local ui6 = ui.new("Frame", {Name = "Icon", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromOffset(349.6, 197.79999999999998), Parent = ui5})
 
-        v24.cards = {}
-
-        for cardKey, v66 in v14 do
-            local parent2 = ui.Panel({BackgroundTransparency = 0.12, StrokeTransparency = 0.55, Visible = false, ZIndex = 6, Name = "Card_" .. v66.key, Position = UDim2.fromOffset(71 + ((cardKey - 1) * 494), 548), Size = UDim2.fromOffset(470, 156), StrokeColor = color3, Parent = ui3})
-            local parent3 = ui.new("Frame", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 7, Position = UDim2.fromOffset(16, 0), Size = UDim2.fromOffset(124, 156), Parent = parent2})
-
-            if v66.key == "trophy" then
-                RankArt.Trophy(96, {ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent3})
-            elseif v66.key ~= "weapons" then
-                RankArt.Emblem(Ranks.Count() - 1, 100, {ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent3})
-            else
-                local newWeapons = assets.News.NewWeapons
-                ui.Image(newWeapons, {Name = "Shadow", ImageTransparency = 0.55, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 3, 0.5, 5), Size = UDim2.fromOffset(136, 136), ImageColor3 = Color3.new(0, 0, 0), Parent = parent3})
-                ui.Image(newWeapons, {Name = "Art", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(136, 136), Parent = parent3})
+            if v60 then
+                weaponIcon.Set(ui6, v60.weapon, {outline = false, glow = false, skin = v60.id})
             end
 
-            ui.DisplayText({Name = "Title", TextSize = 34, StrokeThickness = 2, ZIndex = 7, Position = UDim2.fromOffset(156, 26), Size = UDim2.fromOffset(294, 38), Text = v66.title, TextColor3 = color3, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent2})
-            ui.new("TextLabel", {Name = "Text", TextSize = 25, TextWrapped = true, ZIndex = 7, Position = UDim2.fromOffset(156, 70), Size = UDim2.fromOffset(294, 70), Text = v66.text, FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = parent2})
-            v24.cards[cardKey] = parent2
+            local v70 = v60 and Weapons.Get(v60.weapon)
+            local displayText = ui.DisplayText
+            local v72 = {Name = "Name", TextSize = 30, StrokeThickness = 2, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, -50), Size = UDim2.fromOffset(380, 34)}
+
+            if v60 then
+                local stringUpper = string.upper
+                local name = v60.name
+                local v75 = not v70 and "" or v70.name
+                text = stringUpper(name .. " " .. v75)
+            else
+                text = ""
+            end
+
+            v72.Text = text
+            v72.TextColor3 = v62:Lerp(Color3.new(1, 1, 1), 0.25)
+            v72.Parent = ui5
+            displayText(v72).AutoLocalize = false
+            local parent2 = ui.new("TextLabel", {Name = "How", TextSize = 25, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, -14), Size = UDim2.fromOffset(410, 30), Text = string.format(challenge.title, challenge.goal), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui5})
+            ui.TextStroke(colors.Void, 2, 0.3).Parent = parent2
+            local ui7 = ui.new("Frame", {Name = "Ring", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v63, 400), Size = UDim2.fromOffset(160, 160), BackgroundTransparency = 1, Visible = false, ZIndex = 6, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
+            local ringStroke = ui.Stroke(v62, 4, 0)
+            ringStroke.Parent = ui7
+            v27.skins[skinKey] = {holder = ui5, scale = scale, ring = ui7, ringStroke = ringStroke, special = special}
         end
 
-        v24.rankBtn = ui.Button({Name = "SeeRank", Text = "SEE YOUR RANK", TextSize = 30, Style = "Primary", Radius = 16, Visible = false, Size = UDim2.fromOffset(360, 80), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(604, 790), Parent = ui3})
-        v24.goBtn = ui.Button({Name = "Go", Text = "LET'S GO", TextSize = 30, Style = "Dark", Radius = 16, Visible = false, Size = UDim2.fromOffset(360, 80), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(996, 790), Parent = ui3})
-        v24.rankBtn.Activated:Connect(
+        v27.cards = {}
+
+        for cardKey, v80 in v16 do
+            local parent3 = ui.Panel({BackgroundTransparency = 0.12, StrokeTransparency = 0.55, Visible = false, ZIndex = 6, Name = "Card_" .. v80.key, Position = UDim2.fromOffset(71 + ((cardKey - 1) * 494), 594), Size = UDim2.fromOffset(470, 136), StrokeColor = color3, Parent = ui3})
+            local parent4 = ui.new("Frame", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 7, Position = UDim2.fromOffset(16, 0), Size = UDim2.fromOffset(124, 136), Parent = parent3})
+
+            if v80.key == "gungame" then
+                weaponIcon.Set(parent4, "musket", {outline = false, glow = false})
+            elseif v80.key ~= "maps" then
+                RankArt.Trophy(96, {ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent4})
+            else
+                ui.Image(assets.Icons.CrossedArrows, {Name = "Art", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(86, 80), ImageColor3 = color3, Parent = parent4})
+            end
+
+            ui.DisplayText({Name = "Title", TextSize = 34, StrokeThickness = 2, ZIndex = 7, Position = UDim2.fromOffset(156, 20), Size = UDim2.fromOffset(294, 38), Text = v80.title, TextColor3 = color3, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent3})
+            ui.new("TextLabel", {Name = "Text", TextSize = 25, TextWrapped = true, ZIndex = 7, Position = UDim2.fromOffset(156, 62), Size = UDim2.fromOffset(294, 62), Text = v80.text, FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = parent3})
+            v27.cards[cardKey] = parent3
+        end
+
+        local function button(name: string, text: string, style: string, a87: number)
+            --[[
+              name: button
+              line: 253
+              upvalues:
+                ui (copy, index: 1)
+                ui3 (copy, index: 2)
+            ]]
+            return ui.Button({TextSize = 28, Radius = 16, Visible = false, Name = name, Text = text, Style = style, Size = UDim2.fromOffset(330, 80), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(a87, 800), Parent = ui3})
+        end
+
+        v27.playBtn = button("PlayGunGame", "PLAY GUN GAME", "Primary", 440)
+        v27.chBtn = button("Challenges", "CHALLENGES", "Dark", 800)
+        v27.goBtn = button("Go", "LET'S GO", "Dark", 1160)
+        v27.playBtn.Activated:Connect(
             function()
                 --[[
-                  line: 299
+                  line: 270
                   upvalues:
                     menuManager (copy, index: 1)
                 ]]
-                menuManager.Open("Ranks")
+                menuManager.Open("Mode")
             end
         )
-        v24.goBtn.Activated:Connect(close)
+        v27.chBtn.Activated:Connect(
+            function()
+                --[[
+                  line: 273
+                  upvalues:
+                    menuManager (copy, index: 1)
+                ]]
+                menuManager.Open("Challenges")
+            end
+        )
+        v27.goBtn.Activated:Connect(close)
     end
 
     local ui2 = nil
@@ -210,7 +260,7 @@ function v10.Init(a15)
     local function setBlur(blur)
         --[[
           name: setBlur
-          line: 307
+          line: 281
           upvalues:
             ui2 (ref,  index: 1)
             ui (copy, index: 2)
@@ -237,7 +287,7 @@ function v10.Init(a15)
             tween.Completed:Connect(
                 function()
                     --[[
-                      line: 316
+                      line: 290
                       upvalues:
                         instance (copy, index: 1)
                     ]]
@@ -250,104 +300,111 @@ function v10.Init(a15)
     local function markSeen()
         --[[
           name: markSeen
-          line: 322
+          line: 296
           upvalues:
-            v28 (ref,  index: 1)
-            a15 (copy, index: 2)
+            v31 (ref,  index: 1)
+            a17 (copy, index: 2)
         ]]
-        if v28 then
-            a15.Remotes.Fire("NewsAction", "Seen", v28)
-            v28 = nil
+        if v31 then
+            a17.Remotes.Fire("NewsAction", "Seen", v31)
+            v31 = nil
         end
+    end
+
+    local function buttons()
+        --[[
+          name: buttons
+          line: 303
+          upvalues:
+            v27 (ref, index: 1)
+        ]]
+        return {v27.playBtn, v27.chBtn, v27.goBtn}
     end
 
     local function showAll()
         --[[
           name: showAll
-          line: 330
+          line: 308
           upvalues:
-            v24 (ref, index: 1)
-            v27 (ref, index: 2)
+            v27 (ref, index: 1)
+            v30 (ref, index: 2)
             playing (ref, index: 3)
         ]]
-        v24.dim.BackgroundTransparency = 0.18
-        v24.glow.ImageTransparency = 0.72
-        v24.rays.ImageTransparency = 0.8
-        v24.raysThin.ImageTransparency = 0.88
-        v24.pill.Visible = true
-        v24.pillScale.Scale = 1
-        v24.title.Visible = true
-        v24.titleScale.Scale = 1
-        v24.sub.TextTransparency = 0
-        v24.subStroke.Transparency = 0.35
-        v24.road.Size = UDim2.fromOffset(1220, 8)
+        v27.dim.BackgroundTransparency = 0.18
+        v27.glow.ImageTransparency = 0.72
+        v27.rays.ImageTransparency = 0.8
+        v27.raysThin.ImageTransparency = 0.88
+        v27.pill.Visible = true
+        v27.pillScale.Scale = 1
+        v27.title.Visible = true
+        v27.titleScale.Scale = 1
+        v27.sub.TextTransparency = 0
+        v27.subStroke.Transparency = 0.35
 
-        for _, emblem in v24.emblems do
-            emblem.holder.Visible = true
-            emblem.scale.Scale = 1
-            emblem.ring.Visible = false
-            emblem.name.TextTransparency = 0
-            emblem.nameStroke.Transparency = 0.3
+        for _, skin in v27.skins do
+            skin.holder.Visible = true
+            skin.scale.Scale = 1
+            skin.ring.Visible = false
         end
 
-        for _, card in v24.cards do
+        for _, card in v27.cards do
             card.Visible = true
-            card.Position = UDim2.fromOffset(card.Position.X.Offset, 548)
+            card.Position = UDim2.fromOffset(card.Position.X.Offset, 594)
         end
 
-        v24.rankBtn.Instance.Visible = true
-        v24.goBtn.Instance.Visible = true
-        v27 = nil
+        for _, v103 in {v27.playBtn, v27.chBtn, v27.goBtn} do
+            v103.Instance.Visible = true
+        end
+
+        v30 = nil
         playing = false
     end
 
     local function play()
         --[[
           name: play
-          line: 359
+          line: 335
           upvalues:
             count (ref,  index: 1)
             playing (ref,  index: 2)
-            v24 (ref,  index: 3)
-            v27 (ref,  index: 4)
+            v27 (ref,  index: 3)
+            v30 (ref,  index: 4)
             showAll (copy, index: 5)
             tweenService (copy, index: 6)
-            a15 (copy, index: 7)
+            a17 (copy, index: 7)
             ui (copy, index: 8)
-            v13 (copy, index: 9)
+            v15 (copy, index: 9)
         ]]
         count += 1
-        local v84 = count
+        local v105 = count
         playing = true
-        v24.dim.BackgroundTransparency = 1
+        v27.dim.BackgroundTransparency = 1
 
-        for _, v86 in {v24.glow, v24.rays, v24.raysThin} do
-            v86.ImageTransparency = 1
+        for _, v107 in {v27.glow, v27.rays, v27.raysThin} do
+            v107.ImageTransparency = 1
         end
 
-        v24.pill.Visible = false
-        v24.title.Visible = false
-        v24.sub.TextTransparency = 1
-        v24.subStroke.Transparency = 1
-        v24.road.Size = UDim2.fromOffset(0, 8)
+        v27.pill.Visible = false
+        v27.title.Visible = false
+        v27.sub.TextTransparency = 1
+        v27.subStroke.Transparency = 1
 
-        for _, emblem in v24.emblems do
-            emblem.holder.Visible = false
-            emblem.ring.Visible = false
-            emblem.name.TextTransparency = 1
-            emblem.nameStroke.Transparency = 1
+        for _, skin in v27.skins do
+            skin.holder.Visible = false
+            skin.ring.Visible = false
         end
 
-        for _, card in v24.cards do
+        for _, card in v27.cards do
             card.Visible = false
         end
 
-        v24.rankBtn.Instance.Visible = false
-        v24.goBtn.Instance.Visible = false
+        for _, v113 in {v27.playBtn, v27.chBtn, v27.goBtn} do
+            v113.Instance.Visible = false
+        end
 
-        v27 = function()
+        v30 = function()
             --[[
-              line: 384
+              line: 358
               upvalues:
                 count (ref,  index: 1)
                 showAll (copy, index: 2)
@@ -356,25 +413,25 @@ function v10.Init(a15)
             showAll()
         end
 
-        local function at(a92: number, callback)
+        local function at(a115: number, callback)
             --[[
               name: at
-              line: 388
+              line: 362
               upvalues:
-                v84 (copy, index: 1)
+                v105 (copy, index: 1)
                 count (ref,  index: 2)
             ]]
             task.delay(
-                a92,
+                a115,
                 function()
                     --[[
-                      line: 389
+                      line: 363
                       upvalues:
-                        v84 (copy, index: 1)
+                        v105 (copy, index: 1)
                         count (ref,  index: 2)
                         callback (copy, index: 3)
                     ]]
-                    if v84 == count then
+                    if v105 == count then
                         callback()
                     end
                 end
@@ -382,210 +439,172 @@ function v10.Init(a15)
         end
 
         local propertyTable = {BackgroundTransparency = 0.18}
-        tweenService:Create(v24.dim, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
+        tweenService:Create(v27.dim, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
         local propertyTable2 = {ImageTransparency = 0.72}
-        tweenService:Create(v24.glow, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
+        tweenService:Create(v27.glow, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
         local propertyTable3 = {ImageTransparency = 0.8}
-        tweenService:Create(v24.rays, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
+        tweenService:Create(v27.rays, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
         local propertyTable4 = {ImageTransparency = 0.88}
-        tweenService:Create(v24.raysThin, TweenInfo.new(1.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
+        tweenService:Create(v27.raysThin, TweenInfo.new(1.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
 
-        local v98 = function()
+        local v121 = function()
             --[[
-              line: 399
+              line: 373
               upvalues:
-                v24 (ref,  index: 1)
+                v27 (ref,  index: 1)
                 tweenService (copy, index: 2)
-                a15 (copy, index: 3)
+                a17 (copy, index: 3)
             ]]
-            v24.pill.Visible = true
-            v24.pillScale.Scale = 0.4
-            local pillScale = v24.pillScale
+            v27.pill.Visible = true
+            v27.pillScale.Scale = 0.4
+            local pillScale = v27.pillScale
             local propertyTable = {Scale = 1}
             local back = Enum.EasingStyle.Back
             local newTweenInfo = TweenInfo.new
             local easingStyle = back or Enum.EasingStyle.Quad
             tweenService:Create(pillScale, newTweenInfo(0.35, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-            a15.Sounds.Play("Whoosh")
+            a17.Sounds.Play("Whoosh")
         end
 
         task.delay(
             0.15,
             function()
                 --[[
-                  line: 389
+                  line: 363
                   upvalues:
-                    v84 (copy, index: 1)
+                    v105 (copy, index: 1)
                     count (ref,  index: 2)
-                    v98 (copy, index: 3)
+                    v121 (copy, index: 3)
                 ]]
-                if v84 == count then
-                    v98()
+                if v105 == count then
+                    v121()
                 end
             end
         )
 
-        local v104 = function()
+        local v127 = function()
             --[[
-              line: 405
+              line: 379
               upvalues:
-                v24 (ref,  index: 1)
+                v27 (ref,  index: 1)
                 tweenService (copy, index: 2)
-                a15 (copy, index: 3)
+                a17 (copy, index: 3)
                 ui (copy, index: 4)
             ]]
-            v24.title.Visible = true
-            v24.titleScale.Scale = 1.9
-            local titleScale = v24.titleScale
+            v27.title.Visible = true
+            v27.titleScale.Scale = 1.9
+            local titleScale = v27.titleScale
             local propertyTable = {Scale = 1}
             local back = Enum.EasingStyle.Back
             local newTweenInfo = TweenInfo.new
             local easingStyle = back or Enum.EasingStyle.Quad
             tweenService:Create(titleScale, newTweenInfo(0.32, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-            a15.Sounds.Play("LevelUp")
-            ui.Shake(v24.stage, 6, 0.25)
+            a17.Sounds.Play("LevelUp")
+            ui.Shake(v27.stage, 6, 0.25)
         end
 
         task.delay(
             0.3,
             function()
                 --[[
-                  line: 389
+                  line: 363
                   upvalues:
-                    v84 (copy, index: 1)
+                    v105 (copy, index: 1)
                     count (ref,  index: 2)
-                    v104 (copy, index: 3)
+                    v127 (copy, index: 3)
                 ]]
-                if v84 == count then
-                    v104()
+                if v105 == count then
+                    v127()
                 end
             end
         )
 
-        local v110 = function()
+        local v133 = function()
             --[[
-              line: 412
+              line: 386
               upvalues:
-                v24 (ref,  index: 1)
+                v27 (ref,  index: 1)
                 tweenService (copy, index: 2)
             ]]
             local propertyTable = {TextTransparency = 0}
-            tweenService:Create(v24.sub, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
+            tweenService:Create(v27.sub, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
             local propertyTable2 = {Transparency = 0.35}
-            tweenService:Create(v24.subStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
+            tweenService:Create(v27.subStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
         end
 
         task.delay(
             0.6,
             function()
                 --[[
-                  line: 389
+                  line: 363
                   upvalues:
-                    v84 (copy, index: 1)
+                    v105 (copy, index: 1)
                     count (ref,  index: 2)
-                    v110 (copy, index: 3)
+                    v133 (copy, index: 3)
                 ]]
-                if v84 == count then
-                    v110()
+                if v105 == count then
+                    v133()
                 end
             end
         )
 
-        local emblemCount = #v24.emblems
+        local skinCount = #v27.skins
 
-        local v114 = function()
-            --[[
-              line: 419
-              upvalues:
-                v24 (ref,  index: 1)
-                emblemCount (copy, index: 2)
-                tweenService (copy, index: 3)
-            ]]
-            local road = v24.road
-            local v116 = (emblemCount - 1) * 0.26 + 0.1
-            local propertyTable = {Size = UDim2.fromOffset(1220, 8)}
-            local linear = Enum.EasingStyle.Linear
-            local newTweenInfo = TweenInfo.new
-            local easingStyle = linear or Enum.EasingStyle.Quad
-            tweenService:Create(road, newTweenInfo(v116, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-        end
+        for v137, skin in v27.skins do
+            local v139 = 0.8 + (v137 - 1) * 0.38
 
-        task.delay(
-            0.75,
-            function()
+            local v140 = function()
                 --[[
-                  line: 389
+                  line: 394
                   upvalues:
-                    v84 (copy, index: 1)
-                    count (ref,  index: 2)
-                    v114 (copy, index: 3)
+                    skin (copy, index: 1)
+                    tweenService (copy, index: 2)
+                    a17 (copy, index: 3)
+                    ui (copy, index: 4)
+                    v27 (ref,  index: 5)
+                    v105 (copy, index: 6)
+                    count (ref,  index: 7)
+                    v15 (copy, index: 8)
+                    v137 (copy, index: 9)
                 ]]
-                if v84 == count then
-                    v114()
-                end
-            end
-        )
-
-        for v121, emblem in v24.emblems do
-            local v123 = 0.75 + (v121 - 1) * 0.26
-
-            local v124 = function()
-                --[[
-                  line: 423
-                  upvalues:
-                    emblem (copy, index: 1)
-                    v121 (copy, index: 2)
-                    emblemCount (copy, index: 3)
-                    tweenService (copy, index: 4)
-                    a15 (copy, index: 5)
-                    ui (copy, index: 6)
-                    v24 (ref,  index: 7)
-                    v84 (copy, index: 8)
-                    count (ref,  index: 9)
-                    v13 (copy, index: 10)
-                ]]
-                emblem.holder.Visible = true
-                emblem.scale.Scale = v121 ~= emblemCount and 1.7 or 2.4
-                local scale = emblem.scale
-                local v126 = v121 ~= emblemCount and 0.34 or 0.5
+                skin.holder.Visible = true
+                skin.scale.Scale = skin.special and 1.9 or 1.5
+                local scale = skin.scale
+                local v142 = skin.special and 0.5 or 0.36
                 local propertyTable = {Scale = 1}
                 local back = Enum.EasingStyle.Back
                 local newTweenInfo = TweenInfo.new
                 local easingStyle = back or Enum.EasingStyle.Quad
-                tweenService:Create(scale, newTweenInfo(v126, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                local propertyTable2 = {TextTransparency = 0}
-                tweenService:Create(emblem.name, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
-                local propertyTable3 = {Transparency = 0.3}
-                tweenService:Create(emblem.nameStroke, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
-                emblem.ring.Visible = true
-                emblem.ring.Size = UDim2.fromOffset(emblem.size * 0.8, emblem.size * 0.8)
-                emblem.ringStroke.Transparency = 0
-                local ring = emblem.ring
-                local propertyTable4 = {Size = UDim2.fromOffset(emblem.size * 1.9, emblem.size * 1.9)}
-                tweenService:Create(ring, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
-                local propertyTable5 = {Transparency = 1}
-                tweenService:Create(emblem.ringStroke, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable5):Play()
+                tweenService:Create(scale, newTweenInfo(v142, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
+                skin.ring.Visible = true
+                skin.ring.Size = UDim2.fromOffset(120, 120)
+                skin.ringStroke.Transparency = 0
+                local ring = skin.ring
+                local propertyTable2 = {Size = UDim2.fromOffset(300, 300)}
+                tweenService:Create(ring, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
+                local propertyTable3 = {Transparency = 1}
+                tweenService:Create(skin.ringStroke, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
 
-                if v121 == emblemCount then
-                    a15.Sounds.Play("Fanfare")
-                    ui.Shake(v24.stage, 10, 0.35)
-                    local propertyTable6 = {ImageTransparency = 0.5}
-                    tweenService:Create(v24.glow, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable6):Play()
+                if skin.special then
+                    a17.Sounds.Play("Fanfare")
+                    ui.Shake(v27.stage, 10, 0.35)
+                    local propertyTable4 = {ImageTransparency = 0.5}
+                    tweenService:Create(v27.glow, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
 
                     task.delay(
                         0.3,
                         function()
                             --[[
-                              line: 439
+                              line: 407
                               upvalues:
-                                v84 (copy, index: 1)
+                                v105 (copy, index: 1)
                                 count (ref,  index: 2)
-                                v24 (ref,  index: 3)
+                                v27 (ref,  index: 3)
                                 tweenService (copy, index: 4)
                             ]]
-                            if v84 == count then
+                            if v105 == count then
                                 local propertyTable = {ImageTransparency = 0.72}
-                                local tween = tweenService:Create(v24.glow, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable)
+                                local tween = tweenService:Create(v27.glow, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable)
                                 tween:Play()
                             end
                         end
@@ -594,98 +613,99 @@ function v10.Init(a15)
                     return
                 end
 
-                a15.Sounds.Play("Rank_Pop", {pitch = 0.8 * (2 ^ (function(...) return ... end)((((v13[v121] or 12) / 12))))})
+                a17.Sounds.Play("Rank_Pop", {pitch = 0.8 * (2 ^ (function(...) return ... end)((((v15[v137] or 7) / 12))))})
             end
 
             task.delay(
-                v123,
+                v139,
                 function()
                     --[[
-                      line: 389
+                      line: 363
                       upvalues:
-                        v84 (copy, index: 1)
+                        v105 (copy, index: 1)
                         count (ref,  index: 2)
-                        v124 (copy, index: 3)
+                        v140 (copy, index: 3)
                     ]]
-                    if v84 == count then
-                        v124()
+                    if v105 == count then
+                        v140()
                     end
                 end
             )
         end
 
-        local v139 = ((emblemCount - 1) * 0.26) + 0.75 + 0.45
+        local v153 = ((skinCount - 1) * 0.38) + 0.8 + 0.5
 
-        for v140, instance in v24.cards do
-            local v142 = v139 + (v140 - 1) * 0.12
+        for v154, instance in v27.cards do
+            local v156 = v153 + (v154 - 1) * 0.12
 
-            local v143 = function()
+            local v157 = function()
                 --[[
-                  line: 453
+                  line: 419
                   upvalues:
                     instance (copy, index: 1)
                     tweenService (copy, index: 2)
-                    a15 (copy, index: 3)
+                    a17 (copy, index: 3)
                 ]]
                 instance.Visible = true
                 local offset = instance.Position.X.Offset
-                instance.Position = UDim2.fromOffset(offset, 628)
-                local propertyTable = {Position = UDim2.fromOffset(offset, 548)}
+                instance.Position = UDim2.fromOffset(offset, 674)
+                local propertyTable = {Position = UDim2.fromOffset(offset, 594)}
                 local back = Enum.EasingStyle.Back
                 local newTweenInfo = TweenInfo.new
                 local easingStyle = back or Enum.EasingStyle.Quad
                 tweenService:Create(instance, newTweenInfo(0.4, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                a15.Sounds.Play("Whoosh", {volume = 0.3})
+                a17.Sounds.Play("Whoosh", {volume = 0.3})
             end
 
             task.delay(
-                v142,
+                v156,
                 function()
                     --[[
-                      line: 389
+                      line: 363
                       upvalues:
-                        v84 (copy, index: 1)
+                        v105 (copy, index: 1)
                         count (ref,  index: 2)
-                        v143 (copy, index: 3)
+                        v157 (copy, index: 3)
                     ]]
-                    if v84 == count then
-                        v143()
+                    if v105 == count then
+                        v157()
                     end
                 end
             )
         end
 
-        local v149 = v139 + 0.55
+        local v163 = v153 + 0.55
 
-        local v150 = function()
+        local v164 = function()
             --[[
-              line: 461
+              line: 427
               upvalues:
-                v24 (ref,  index: 1)
+                v27 (ref,  index: 1)
                 ui (copy, index: 2)
-                v27 (ref,  index: 3)
+                v30 (ref,  index: 3)
                 playing (ref,  index: 4)
             ]]
-            v24.rankBtn.Instance.Visible = true
-            v24.goBtn.Instance.Visible = true
-            ui.Pop(v24.rankBtn.Instance, 0.7)
-            ui.Pop(v24.goBtn.Instance, 0.7)
-            v27 = nil
+            for _, v166 in {v27.playBtn, v27.chBtn, v27.goBtn} do
+                v166.Instance.Visible = true
+                ui.Pop(v166.Instance, 0.7)
+            end
+
+            v30 = nil
             playing = false
         end
 
         task.delay(
-            v149,
+            v163,
             function()
                 --[[
-                  line: 389
+                  line: 363
                   upvalues:
-                    v84 (copy, index: 1)
+                    v105 (copy, index: 1)
                     count (ref,  index: 2)
-                    v150 (copy, index: 3)
+                    v164 (copy, index: 3)
                 ]]
-                if v84 == count then
-                    v150()
+                if v105 == count then
+                    v164()
                 end
             end
         )
@@ -697,25 +717,25 @@ function v10.Init(a15)
             open = (function()
                 --[[
                   name: open
-                  line: 472
+                  line: 438
                   upvalues:
                     build (copy, index: 1)
-                    v28 (ref,  index: 2)
+                    v31 (ref,  index: 2)
                     localPlayer (copy, index: 3)
                     News (copy, index: 4)
-                    a15 (copy, index: 5)
+                    a17 (copy, index: 5)
                     ui2 (ref,  index: 6)
                     ui (copy, index: 7)
                     lighting (copy, index: 8)
                     tweenService (copy, index: 9)
-                    v24 (ref,  index: 10)
+                    v27 (ref,  index: 10)
                     renderSteppedConnection (ref,  index: 11)
                     runService (copy, index: 12)
                     play (copy, index: 13)
                 ]]
                 build()
-                v28 = localPlayer:GetAttribute("News") or News.CURRENT
-                a15.SetHudHidden("News", true)
+                v31 = localPlayer:GetAttribute("News") or News.CURRENT
+                a17.SetHudHidden("News", true)
 
                 if not ui2 or not ui2.Parent then
                     ui2 = ui.new("BlurEffect", {Name = "TR_NewsBlur", Size = 0, Parent = lighting})
@@ -724,11 +744,11 @@ function v10.Init(a15)
                 local propertyTable = {Size = 16}
                 tweenService:Create(ui2, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
 
-                if a15.TopbarSettings and type(a15.TopbarSettings.SetHidden) == "function" then
-                    pcall(a15.TopbarSettings.SetHidden, "News", true)
+                if a17.TopbarSettings and type(a17.TopbarSettings.SetHidden) == "function" then
+                    pcall(a17.TopbarSettings.SetHidden, "News", true)
                 end
 
-                v24.root.Visible = true
+                v27.root.Visible = true
 
                 if renderSteppedConnection then
                     renderSteppedConnection:Disconnect()
@@ -737,34 +757,34 @@ function v10.Init(a15)
                 renderSteppedConnection = runService.RenderStepped:Connect(
                     function(deltaTime: number)
                         --[[
-                          line: 485
+                          line: 451
                           upvalues:
-                            v24 (ref, index: 1)
+                            v27 (ref, index: 1)
                         ]]
-                        v24.rays.Rotation = (v24.rays.Rotation + (deltaTime * 6)) % 360
-                        v24.raysThin.Rotation = (v24.raysThin.Rotation - (deltaTime * 3.5)) % 360
+                        v27.rays.Rotation = (v27.rays.Rotation + (deltaTime * 6)) % 360
+                        v27.raysThin.Rotation = (v27.raysThin.Rotation - (deltaTime * 3.5)) % 360
                     end
                 )
 
                 play()
             end),
-            close = (function(a153)
+            close = (function(a169)
                 --[[
                   name: close
-                  line: 491
+                  line: 457
                   upvalues:
                     count (ref,  index: 1)
-                    v27 (ref,  index: 2)
+                    v30 (ref,  index: 2)
                     playing (ref,  index: 3)
                     renderSteppedConnection (ref,  index: 4)
-                    a15 (copy, index: 5)
+                    a17 (copy, index: 5)
                     ui2 (ref,  index: 6)
                     tweenService (copy, index: 7)
-                    v28 (ref,  index: 8)
-                    v24 (ref,  index: 9)
+                    v31 (ref,  index: 8)
+                    v27 (ref,  index: 9)
                 ]]
                 count += 1
-                v27 = nil
+                v30 = nil
                 playing = false
 
                 if renderSteppedConnection then
@@ -772,7 +792,7 @@ function v10.Init(a15)
                     renderSteppedConnection = nil
                 end
 
-                a15.SetHudHidden("News", false)
+                a17.SetHudHidden("News", false)
 
                 if ui2 then
                     local instance = ui2
@@ -783,7 +803,7 @@ function v10.Init(a15)
                     tween.Completed:Connect(
                         function()
                             --[[
-                              line: 316
+                              line: 290
                               upvalues:
                                 instance (copy, index: 1)
                             ]]
@@ -792,28 +812,28 @@ function v10.Init(a15)
                     )
                 end
 
-                if a15.TopbarSettings and type(a15.TopbarSettings.SetHidden) == "function" then
-                    pcall(a15.TopbarSettings.SetHidden, "News", false)
+                if a17.TopbarSettings and type(a17.TopbarSettings.SetHidden) == "function" then
+                    pcall(a17.TopbarSettings.SetHidden, "News", false)
                 end
 
-                if v28 then
-                    a15.Remotes.Fire("NewsAction", "Seen", v28)
-                    v28 = nil
+                if v31 then
+                    a17.Remotes.Fire("NewsAction", "Seen", v31)
+                    v31 = nil
                 end
 
-                if v24 then
-                    v24.root.Visible = false
+                if v27 then
+                    v27.root.Visible = false
                 end
             end),
             select = (function()
                 --[[
                   name: select
-                  line: 509
+                  line: 475
                   upvalues:
-                    v24 (ref, index: 1)
+                    v27 (ref, index: 1)
                 ]]
-                if v24 then
-                    return v24.rankBtn.Instance
+                if v27 then
+                    return v27.playBtn.Instance
                 end
 
                 return nil
@@ -821,7 +841,7 @@ function v10.Init(a15)
             back = (function()
                 --[[
                   name: back
-                  line: 513
+                  line: 479
                   upvalues:
                     playing (ref, index: 1)
                 ]]
@@ -833,25 +853,25 @@ function v10.Init(a15)
     local function lobbyQuiet()
         --[[
           name: lobbyQuiet
-          line: 520
+          line: 486
           upvalues:
             state (copy, index: 1)
             menuManager (copy, index: 2)
-            a15 (copy, index: 3)
+            a17 (copy, index: 3)
             localPlayer (copy, index: 4)
         ]]
-        local v158 = not state.InMatch()
+        local v174 = not state.InMatch()
             and not menuManager.IsOpen()
-            and not a15.IsHudHiddenFor("Reveal")
-            and not a15.IsHudHiddenFor("RankUp")
-            and not a15.IsHudHiddenFor("MatchEnd")
-            and not a15.IsHudHiddenFor("Celebrate")
-            and not a15.IsHudHiddenFor("Intro")
+            and not a17.IsHudHiddenFor("Reveal")
+            and not a17.IsHudHiddenFor("RankUp")
+            and not a17.IsHudHiddenFor("MatchEnd")
+            and not a17.IsHudHiddenFor("Celebrate")
+            and not a17.IsHudHiddenFor("Intro")
             and localPlayer:GetAttribute("WelcomeCard") ~= true
             and localPlayer:GetAttribute("Teleporting") ~= true
             and localPlayer:GetAttribute("Queued") ~= true
             and localPlayer.Character ~= nil
-        return v158
+        return v174
     end
 
     local waiting = false
@@ -859,7 +879,7 @@ function v10.Init(a15)
     local function maybeShow()
         --[[
           name: maybeShow
-          line: 534
+          line: 500
           upvalues:
             waiting (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -876,7 +896,7 @@ function v10.Init(a15)
                 task.spawn(
                     function()
                         --[[
-                          line: 539
+                          line: 505
                           upvalues:
                             localPlayer (copy, index: 1)
                             News (copy, index: 2)
@@ -933,7 +953,7 @@ function v10.Init(a15)
             task.spawn(
                 function()
                     --[[
-                      line: 539
+                      line: 505
                       upvalues:
                         localPlayer (copy, index: 1)
                         News (copy, index: 2)
@@ -978,31 +998,31 @@ function v10.Init(a15)
         end
     end
 
-    a15.ShowNews = function()
+    a17.ShowNews = function()
         --[[
-          line: 560
+          line: 526
           upvalues:
             menuManager (copy, index: 1)
         ]]
         menuManager.Open("News")
     end
 
-    a15.Debug.news = function(a171)
+    a17.Debug.news = function(a187)
         --[[
-          line: 563
+          line: 529
           upvalues:
             menuManager (copy, index: 1)
-            v27 (ref,  index: 2)
+            v30 (ref,  index: 2)
             localPlayer (copy, index: 3)
             waiting (ref,  index: 4)
             News (copy, index: 5)
             playing (ref,  index: 6)
         ]]
-        if a171 == "open" then
+        if a187 == "open" then
             menuManager.Open("News")
-        elseif a171 == "skip" and v27 then
-            v27()
-        elseif a171 == "close" then
+        elseif a187 == "skip" and v30 then
+            v30()
+        elseif a187 == "close" then
             menuManager.Close("News")
         end
 
@@ -1010,4 +1030,4 @@ function v10.Init(a15)
     end
 end
 
-return v10
+return v11

@@ -217,6 +217,7 @@ function v44.PreloadThumb(key, a56)
     if type(key) ~= "string" or key == "" then
         return
     end
+
     if v54[key] ~= nil and not a56 then
         return
     end
@@ -341,12 +342,13 @@ end
 State.Start()
 require(parent.SettingsStore).Init(v44)
 require(parent.Economy).Init(v44)
+require(parent.Skins).Init(v44)
 require(parent.Custom).Init(v44)
 require(parent.Tribes).Init(v44)
 MenuManager.Changed:Connect(
     function(a73)
         --[[
-          line: 225
+          line: 226
           upvalues:
             proximityPromptService (copy, index: 1)
         ]]
@@ -358,7 +360,7 @@ local v74 = false
 local function refreshMenuOpen()
     --[[
       name: refreshMenuOpen
-      line: 233
+      line: 234
       upvalues:
         MenuManager (copy, index: 1)
         v48 (copy, index: 2)
@@ -384,7 +386,7 @@ local function refreshMenuOpen()
         pcall(
             function()
                 --[[
-                  line: 246
+                  line: 247
                   upvalues:
                     guiService (copy, index: 1)
                     v77 (copy, index: 2)
@@ -401,7 +403,7 @@ local function refreshMenuOpen()
         pcall(
             function()
                 --[[
-                  line: 251
+                  line: 252
                   upvalues:
                     guiService (copy, index: 1)
                 ]]
@@ -415,7 +417,7 @@ MenuManager.Changed:Connect(refreshMenuOpen)
 
 v27 = function()
     --[[
-      line: 258
+      line: 259
       upvalues:
         MenuManager (copy, index: 1)
         v44 (copy, index: 2)
@@ -434,7 +436,7 @@ v44.PendingEvent = nil
 function v44.OnMatchEvent(a78)
     --[[
       name: OnMatchEvent
-      line: 272
+      line: 273
       upvalues:
         State (copy, index: 1)
         v44 (copy, index: 2)
@@ -447,9 +449,9 @@ function v44.OnMatchEvent(a78)
 end
 
 local v80 = {"Notifications", "LobbyHud", "MatchSettings", "RankedSwitch", "Hotbar", "ActionHints", "Nameplates", "TouchLayout", "Economy", "Party", "Joining", "DropReveal", "ChatTags", "CustomLobby", "Onboarding", "Moderation", "CheaterBanned"}
-local v81 = {"MatchHud", "TabList", "KillFeed", "Decider", "Banners", "Celebration", "Spectate", "LoadoutSwap", "TeamChat"}
+local v81 = {"MatchHud", "GunHud", "TabList", "KillFeed", "Decider", "Banners", "Celebration", "Spectate", "LoadoutSwap", "TeamChat"}
 local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "GoldenOffer"}
-local v83 = {Mode = "ModeSelect", Ranks = "RankRoad", Loadout = "Loadout", Settings = "Settings", Collection = "Collection", Letter = "Letter", PlayerCard = "PlayerCard", CustomMatches = "CustomMatches", CustomHost = "CustomHost", Tribe = "Tribe", News = "News", GoldenOffer = "GoldenOffer"}
+local v83 = {Mode = "ModeSelect", Ranks = "RankRoad", Loadout = "Loadout", Settings = "Settings", Collection = "Collection", Letter = "Letter", PlayerCard = "PlayerCard", CustomMatches = "CustomMatches", CustomHost = "CustomHost", Tribe = "Tribe", News = "News", GoldenOffer = "GoldenOffer", Shop = "Crates", Skins = "SkinLocker", Challenges = "Challenges"}
 local screens = parent:WaitForChild("Screens")
 local v85 = {}
 local v86 = {}
@@ -458,7 +460,7 @@ local v87 = false
 local function ensureScreen(childName)
     --[[
       name: ensureScreen
-      line: 290
+      line: 291
       upvalues:
         v86 (copy, index: 1)
         screens (copy, index: 2)
@@ -482,7 +484,7 @@ local function ensureScreen(childName)
     local success, result = xpcall(
         function()
             --[[
-              line: 301
+              line: 302
               upvalues:
                 child (copy, index: 1)
                 v44 (copy, index: 2)
@@ -509,7 +511,7 @@ v44.EnsureScreen = ensureScreen
 
 v44.IsScreenLoaded = function(key)
     --[[
-      line: 314
+      line: 315
       upvalues:
         v86 (copy, index: 1)
     ]]
@@ -519,7 +521,7 @@ end
 MenuManager.SetLoader(
     function(key)
         --[[
-          line: 318
+          line: 319
           upvalues:
             v83 (copy, index: 1)
             ensureScreen (copy, index: 2)
@@ -533,7 +535,7 @@ MenuManager.SetLoader(
 v44.BuildMatchScreens = function()
     --[[
       name: buildMatchScreens
-      line: 326
+      line: 327
       upvalues:
         v81 (copy, index: 1)
         ensureScreen (copy, index: 2)
@@ -553,7 +555,7 @@ v87 = true
 State.PlayerStateChanged:Connect(
     function(a103)
         --[[
-          line: 339
+          line: 340
           upvalues:
             applyPlayerList (copy, index: 1)
             v81 (copy, index: 2)
@@ -572,7 +574,7 @@ State.PlayerStateChanged:Connect(
 State.WatchChanged:Connect(
     function(a106)
         --[[
-          line: 346
+          line: 347
           upvalues:
             v81 (copy, index: 1)
             ensureScreen (copy, index: 2)
@@ -602,7 +604,7 @@ end
 State.MatchEvent:Connect(
     function(kind, data)
         --[[
-          line: 360
+          line: 361
           upvalues:
             v86 (copy, index: 1)
             Portraits (copy, index: 2)
@@ -648,7 +650,7 @@ Keybinds.OnInput(
     "Began",
     function(a121, a122)
         --[[
-          line: 387
+          line: 388
           upvalues:
             userInputService (copy, index: 1)
             v44 (copy, index: 2)
@@ -676,7 +678,7 @@ local v127 = {Loadout = true, Collection = true, Letter = true, CustomMatches = 
 MenuManager.Changed:Connect(
     function(key)
         --[[
-          line: 414
+          line: 415
           upvalues:
             v127 (copy, index: 1)
             timestamp3 (ref,  index: 2)
@@ -690,7 +692,7 @@ MenuManager.Changed:Connect(
 proximityPromptService.PromptTriggered:Connect(
     function(prompt: ProximityPrompt)
         --[[
-          line: 419
+          line: 420
           upvalues:
             v125 (copy, index: 1)
             loadoutKeys (copy, index: 2)
@@ -710,7 +712,7 @@ proximityPromptService.PromptTriggered:Connect(
 userInputService.InputBegan:Connect(
     function(input: InputObject)
         --[[
-          line: 428
+          line: 429
           upvalues:
             MenuManager (copy, index: 1)
             v127 (copy, index: 2)
@@ -723,9 +725,11 @@ userInputService.InputBegan:Connect(
         if not v132 or not v127[v132] or userInputService:GetFocusedTextBox() then
             return
         end
+
         if input.KeyCode ~= loadoutKeys.kb and input.KeyCode ~= loadoutKeys.pad then
             return
         end
+
         if os.clock() - timestamp3 < 0.3 then
             return
         end
@@ -737,7 +741,7 @@ userInputService.InputBegan:Connect(
 task.spawn(
     function()
         --[[
-          line: 442
+          line: 443
           upvalues:
             localPlayer (copy, index: 1)
             v82 (copy, index: 2)
@@ -760,7 +764,7 @@ if runService:IsStudio() then
 
     debug.open = function(a136, ...)
         --[[
-          line: 455
+          line: 456
           upvalues:
             MenuManager (copy, index: 1)
         ]]
@@ -770,7 +774,7 @@ if runService:IsStudio() then
 
     debug.close = function()
         --[[
-          line: 459
+          line: 460
           upvalues:
             MenuManager (copy, index: 1)
         ]]
@@ -780,7 +784,7 @@ if runService:IsStudio() then
 
     debug.notify = function(a137, a138)
         --[[
-          line: 463
+          line: 464
           upvalues:
             v44 (copy, index: 1)
         ]]
@@ -790,7 +794,7 @@ if runService:IsStudio() then
 
     debug.event = function(a139, a140)
         --[[
-          line: 467
+          line: 468
           upvalues:
             State (copy, index: 1)
         ]]
@@ -800,7 +804,7 @@ if runService:IsStudio() then
 
     debug.snapshot = function(a141)
         --[[
-          line: 471
+          line: 472
           upvalues:
             State (copy, index: 1)
         ]]
@@ -810,7 +814,7 @@ if runService:IsStudio() then
 
     debug.attr = function(a142, a143)
         --[[
-          line: 475
+          line: 476
           upvalues:
             State (copy, index: 1)
         ]]
@@ -820,7 +824,7 @@ if runService:IsStudio() then
 
     debug.profile = function(a144)
         --[[
-          line: 479
+          line: 480
           upvalues:
             State (copy, index: 1)
         ]]
@@ -830,7 +834,7 @@ if runService:IsStudio() then
 
     debug.setting = function(a145, a146)
         --[[
-          line: 484
+          line: 485
         ]]
         local SettingsStore = require(script.Parent:WaitForChild("SettingsStore"))
         SettingsStore.Set(a145, a146, true)
@@ -840,7 +844,7 @@ if runService:IsStudio() then
 
     debug.screens = function()
         --[[
-          line: 489
+          line: 490
           upvalues:
             v86 (copy, index: 1)
         ]]
@@ -857,7 +861,7 @@ if runService:IsStudio() then
 
     debug.loc = function(a150)
         --[[
-          line: 499
+          line: 500
           upvalues:
             Loc (copy, index: 1)
             playerGui (copy, index: 2)
@@ -889,7 +893,7 @@ if runService:IsStudio() then
 
     debug.instances = function()
         --[[
-          line: 514
+          line: 515
           upvalues:
             playerGui (copy, index: 1)
         ]]
@@ -904,7 +908,7 @@ if runService:IsStudio() then
 
     debug.device = function(a159, x: number, y: number)
         --[[
-          line: 522
+          line: 523
           upvalues:
             workspace (copy, index: 1)
             UI (copy, index: 2)
@@ -944,7 +948,7 @@ if runService:IsStudio() then
 
     debug.screen = function(a171, a172, a173)
         --[[
-          line: 553
+          line: 554
           upvalues:
             UI (copy, index: 1)
             workspace (copy, index: 2)
@@ -974,7 +978,7 @@ if runService:IsStudio() then
 
     debug.chat = function()
         --[[
-          line: 569
+          line: 570
           upvalues:
             UI (copy, index: 1)
             v44 (copy, index: 2)
@@ -988,7 +992,7 @@ if runService:IsStudio() then
 
     debug.gamepad = function(a182, a183)
         --[[
-          line: 579
+          line: 580
           upvalues:
             UI (copy, index: 1)
             MenuManager (copy, index: 2)
@@ -1001,6 +1005,7 @@ if runService:IsStudio() then
                 if a182 == "hud" then
                     return MenuManager.HudFocus(a183)
                 end
+
                 if a182 == "back" then
                     return MenuManager.Back()
                 end
@@ -1022,14 +1027,14 @@ if runService:IsStudio() then
 
     debug.padInput = function(stick: string, a187, a188)
         --[[
-          line: 611
+          line: 612
           upvalues:
             Keybinds (copy, index: 1)
         ]]
         local success, result = pcall(
             function()
                 --[[
-                  line: 612
+                  line: 613
                   upvalues:
                     stick (copy, index: 1)
                 ]]
@@ -1044,7 +1049,7 @@ if runService:IsStudio() then
         local function fire(a192, userInputState, position)
             --[[
               name: fire
-              line: 618
+              line: 619
               upvalues:
                 result (copy, index: 1)
                 Keybinds (copy, index: 2)
@@ -1091,7 +1096,7 @@ if runService:IsStudio() then
 
     debug.padBind = function(a208, a209, a210)
         --[[
-          line: 647
+          line: 648
           upvalues:
             Keybinds (copy, index: 1)
         ]]
@@ -1128,7 +1133,7 @@ if runService:IsStudio() then
 
     debug.padState = function()
         --[[
-          line: 669
+          line: 670
           upvalues:
             Keybinds (copy, index: 1)
             MenuManager (copy, index: 2)
@@ -1237,7 +1242,7 @@ if runService:IsStudio() then
 
     debug.padCaps = function(pattern: string)
         --[[
-          line: 727
+          line: 728
           upvalues:
             playerGui (copy, index: 1)
             UI (copy, index: 2)
@@ -1259,6 +1264,7 @@ if runService:IsStudio() then
                 if not v255 then
                     continue
                 end
+
                 if not v255.pad then
                     continue
                 end
@@ -1300,7 +1306,7 @@ if runService:IsStudio() then
 
     debug.platform = function()
         --[[
-          line: 751
+          line: 752
           upvalues:
             UI (copy, index: 1)
         ]]
@@ -1308,12 +1314,12 @@ if runService:IsStudio() then
         return {touch = UI.Touch, gamepad = UI.Gamepad, tv = UI.TenFoot, compact = UI.Compact, tablet = UI.Tablet, scale = math.floor((UI.Scale * 1000) + 0.5) / 1000, canvas = string.format("%dx%d", v264.X, v264.Y), topInset = UI.TopInset()}
     end
 
-    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard"}
+    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges"}
 
     local function onInvoke(key, ...)
         --[[
           name: onInvoke
-          line: 765
+          line: 766
           upvalues:
             v265 (copy, index: 1)
             ensureScreen (copy, index: 2)
@@ -1332,6 +1338,7 @@ if runService:IsStudio() then
         if not success then
             return "error: " .. tostring(result)
         end
+
         if result == nil then
             return true
         end
@@ -1342,7 +1349,7 @@ if runService:IsStudio() then
     local function makeHook()
         --[[
           name: makeHook
-          line: 776
+          line: 777
           upvalues:
             onInvoke (copy, index: 1)
             playerGui (copy, index: 2)
@@ -1361,7 +1368,7 @@ if runService:IsStudio() then
     playerGui.ChildRemoved:Connect(
         function(child: Instance)
             --[[
-              line: 783
+              line: 784
               upvalues:
                 playerGui (copy, index: 1)
                 onInvoke (copy, index: 2)
@@ -1370,7 +1377,7 @@ if runService:IsStudio() then
                 task.defer(
                     function()
                         --[[
-                          line: 785
+                          line: 786
                           upvalues:
                             playerGui (copy, index: 1)
                             onInvoke (copy, index: 2)
@@ -1390,7 +1397,7 @@ if runService:IsStudio() then
     local success, result = pcall(
         function()
             --[[
-              line: 793
+              line: 794
               upvalues:
                 parent (copy, index: 1)
                 v44 (copy, index: 2)
@@ -1406,7 +1413,7 @@ end
 task.spawn(
     function()
         --[[
-          line: 803
+          line: 804
           upvalues:
             parent (copy, index: 1)
             v81 (copy, index: 2)
@@ -1432,7 +1439,7 @@ task.spawn(
             Enter = (function(a283)
                 --[[
                   name: Enter
-                  line: 815
+                  line: 816
                   upvalues:
                     v81 (copy, index: 1)
                     ensureScreen (copy, index: 2)
@@ -1471,7 +1478,7 @@ task.spawn(
             Leave = (function()
                 --[[
                   name: Leave
-                  line: 832
+                  line: 833
                   upvalues:
                     v44 (copy, index: 1)
                     v282 (copy, index: 2)

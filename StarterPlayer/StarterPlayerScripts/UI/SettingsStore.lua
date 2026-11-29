@@ -4,9 +4,9 @@ local Signal = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Si
 local Keybinds = require(replicatedStorage.Shared:WaitForChild("Keybinds"))
 local v5 = {
     Changed = Signal.new(),
-    DEFAULTS = {sensitivity = 1, padSensitivity = 1, padInvertY = 0, fov = 70, aimZoom = 1, aimSensitivity = 1, music = 0.6, sfx = 1, firstPerson = 0, viewBobbing = 1, friendsOnlyInvites = 0, aimAssist = 1, attackAim = 1, mmNoBots = 0, mmAutoRegion = 1, mmRegions = 0, mmPremium = 0, mmRanked = 1, modeSel = 0},
-    MEMORY = {modeSel = true},
-    RANGES = {sensitivity = {0.05, 3}, padSensitivity = {0.2, 3}, padInvertY = {0, 1}, fov = {60, 100}, aimZoom = {0, 1}, aimSensitivity = {0.2, 3}, music = {0, 1}, sfx = {0, 1}, firstPerson = {0, 1}, viewBobbing = {0, 1}, friendsOnlyInvites = {0, 1}, aimAssist = {0, 1}, attackAim = {0, 1}, mmNoBots = {0, 1}, mmAutoRegion = {0, 1}, mmRegions = {0, 63}, mmPremium = {0, 1}, mmRanked = {0, 1}, modeSel = {0, 7}}
+    DEFAULTS = {sensitivity = 1, padSensitivity = 1, padInvertY = 0, fov = 70, aimZoom = 1, aimSensitivity = 1, music = 0.6, sfx = 1, firstPerson = 0, viewBobbing = 1, friendsOnlyInvites = 0, aimAssist = 1, attackAim = 1, mmNoBots = 0, mmAutoRegion = 1, mmRegions = 0, mmPremium = 0, mmRanked = 1, modeSel = 0, shopSeen = 0},
+    MEMORY = {modeSel = true, shopSeen = true},
+    RANGES = {sensitivity = {0.05, 3}, padSensitivity = {0.2, 3}, padInvertY = {0, 1}, fov = {60, 100}, aimZoom = {0, 1}, aimSensitivity = {0.2, 3}, music = {0, 1}, sfx = {0, 1}, firstPerson = {0, 1}, viewBobbing = {0, 1}, friendsOnlyInvites = {0, 1}, aimAssist = {0, 1}, attackAim = {0, 1}, mmNoBots = {0, 1}, mmAutoRegion = {0, 1}, mmRegions = {0, 63}, mmPremium = {0, 1}, mmRanked = {0, 1}, modeSel = {0, 15}, shopSeen = {0, 1}}
 }
 local values = table.clone(v5.DEFAULTS)
 local v7 = false
@@ -15,7 +15,7 @@ local v8 = nil
 local function shared(childName: string)
     --[[
       name: shared
-      line: 51
+      line: 53
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -37,7 +37,7 @@ local v14 = {}
 local function setGroup(childName: string, a17)
     --[[
       name: setGroup
-      line: 63
+      line: 65
       upvalues:
         soundService (copy, index: 1)
         v14 (copy, index: 2)
@@ -56,7 +56,7 @@ end
 local function apply(valueKey)
     --[[
       name: apply
-      line: 73
+      line: 75
       upvalues:
         values (copy, index: 1)
         replicatedStorage (copy, index: 2)
@@ -227,7 +227,7 @@ end
 function v5.Get(defaultKey)
     --[[
       name: Get
-      line: 118
+      line: 120
       upvalues:
         values (copy, index: 1)
         v5 (copy, index: 2)
@@ -240,7 +240,7 @@ local v48 = {}
 function v5.Set(rangeKey, a50, a51)
     --[[
       name: Set
-      line: 125
+      line: 127
       upvalues:
         v5 (copy, index: 1)
         values (copy, index: 2)
@@ -263,7 +263,7 @@ function v5.Set(rangeKey, a50, a51)
         local function send()
             --[[
               name: send
-              line: 136
+              line: 138
               upvalues:
                 v48 (copy, index: 1)
                 rangeKey (copy, index: 2)
@@ -291,7 +291,7 @@ local timestamp = -math.huge
 local function flushKeybinds()
     --[[
       name: flushKeybinds
-      line: 153
+      line: 155
       upvalues:
         v56 (ref,  index: 1)
         v8 (ref,  index: 2)
@@ -357,7 +357,7 @@ local timestamp2 = -math.huge
 local function queueKeys(a71, a72)
     --[[
       name: queueKeys
-      line: 195
+      line: 197
       upvalues:
         timestamp2 (ref,  index: 1)
         v55 (copy, index: 2)
@@ -379,7 +379,7 @@ end
 function v5.SaveKeybinds(a75)
     --[[
       name: SaveKeybinds
-      line: 205
+      line: 207
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
@@ -403,7 +403,7 @@ end
 function v5.SavePadBinds(a79)
     --[[
       name: SavePadBinds
-      line: 209
+      line: 211
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
@@ -427,7 +427,7 @@ end
 function v5.PendingKeys()
     --[[
       name: PendingKeys
-      line: 213
+      line: 215
       upvalues:
         v55 (copy, index: 1)
     ]]
@@ -445,7 +445,7 @@ end
 function v5.Init(a85)
     --[[
       name: Init
-      line: 222
+      line: 224
       upvalues:
         v8 (ref,  index: 1)
         v7 (ref,  index: 2)
@@ -464,7 +464,7 @@ function v5.Init(a85)
     local function fromProfile(a88)
         --[[
           name: fromProfile
-          line: 224
+          line: 226
           upvalues:
             v7 (ref,  index: 1)
             Keybinds (copy, index: 2)
@@ -502,7 +502,7 @@ function v5.Init(a85)
     a85.State.ProfileChanged:Connect(
         function(a92)
             --[[
-              line: 247
+              line: 249
               upvalues:
                 v7 (ref,  index: 1)
                 v55 (copy, index: 2)
@@ -540,7 +540,7 @@ function v5.Init(a85)
         result.FirstPersonChanged:Connect(
             function(a96)
                 --[[
-                  line: 257
+                  line: 259
                   upvalues:
                     v5 (copy, index: 1)
                 ]]
@@ -559,7 +559,7 @@ function v5.Init(a85)
         3,
         function()
             --[[
-              line: 264
+              line: 266
               upvalues:
                 v5 (copy, index: 1)
                 apply (copy, index: 2)

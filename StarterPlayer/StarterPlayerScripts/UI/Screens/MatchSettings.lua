@@ -68,13 +68,13 @@ function v5.Init(a7)
     local compact = ui.Compact == true
     local touch = ui.Touch == true
     local v24 = compact and 56 or 60
-    local parent = ui.IconButton({Name = "MatchSettingsCog", IconName = "gear", Size = udim2FromOffset(v24, v24), Parent = lobbyHud.Root})
+    local parent = ui.IconButton({Name = "MatchSettingsCog", IconName = "gear", Size = udim2FromOffset(v24, v24), AnchorPoint = Vector2.new(0.5, 0.5), Parent = lobbyHud.Root})
     ui.Corner(14).Parent = parent
 
     local function played()
         --[[
           name: played
-          line: 59
+          line: 62
           upvalues:
             state (copy, index: 1)
         ]]
@@ -85,7 +85,7 @@ function v5.Init(a7)
     local function placeCog()
         --[[
           name: placeCog
-          line: 63
+          line: 66
           upvalues:
             lobbyHud (copy, index: 1)
             instance (copy, index: 2)
@@ -112,7 +112,7 @@ function v5.Init(a7)
         local absolutePosition = lobbyHud.Root.AbsolutePosition
         local absolutePosition2 = instance.AbsolutePosition
         local absoluteSize = instance.AbsoluteSize
-        parent.Position = udim2FromOffset((((absolutePosition2.X - absolutePosition.X) / v29) - 10) - v24, (absolutePosition2.Y - absolutePosition.Y) / v29 + (((absoluteSize.Y / v29) - v24) / 2))
+        parent.Position = udim2FromOffset((((absolutePosition2.X - absolutePosition.X) / v29) - 10) - (v24 / 2), (absolutePosition2.Y - absolutePosition.Y) / v29 + ((absoluteSize.Y / v29) / 2))
         local v35 = instance.Visible
         if v35 then
             local stats = state.Profile and state.Profile.stats
@@ -147,7 +147,7 @@ function v5.Init(a7)
             OnCloseRequested = (function()
                 --[[
                   name: OnCloseRequested
-                  line: 114
+                  line: 117
                   upvalues:
                     a7 (copy, index: 1)
                 ]]
@@ -161,7 +161,7 @@ function v5.Init(a7)
     local function click()
         --[[
           name: click
-          line: 121
+          line: 124
           upvalues:
             a7 (copy, index: 1)
         ]]
@@ -171,7 +171,7 @@ function v5.Init(a7)
     local function switchRow(name: string, a51, text: string, text2: string, callback, callback2, a56: number?)
         --[[
           name: switchRow
-          line: 127
+          line: 130
           upvalues:
             v40 (copy, index: 1)
             ui (copy, index: 2)
@@ -227,7 +227,7 @@ function v5.Init(a7)
         local function paint(a72)
             --[[
               name: paint
-              line: 167
+              line: 170
               upvalues:
                 v70 (copy, index: 1)
                 callback (copy, index: 2)
@@ -238,7 +238,7 @@ function v5.Init(a7)
         parent.Activated:Connect(
             function()
                 --[[
-                  line: 170
+                  line: 173
                   upvalues:
                     a7 (copy, index: 1)
                     callback2 (copy, index: 2)
@@ -255,7 +255,7 @@ function v5.Init(a7)
 
         return function()
             --[[
-              line: 176
+              line: 179
               upvalues:
                 v70 (copy, index: 1)
                 callback (copy, index: 2)
@@ -270,7 +270,7 @@ function v5.Init(a7)
     local function fit()
         --[[
           name: fit
-          line: 183
+          line: 186
           upvalues:
             SettingsStore (copy, index: 1)
             parent2 (ref,  index: 2)
@@ -298,7 +298,7 @@ function v5.Init(a7)
         "Keep searching until another player joins. Can take longer.",
         function()
             --[[
-              line: 192
+              line: 195
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
@@ -306,7 +306,7 @@ function v5.Init(a7)
         end,
         function(a81: boolean)
             --[[
-              line: 194
+              line: 197
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
@@ -319,7 +319,7 @@ function v5.Init(a7)
     local function premium()
         --[[
           name: premium
-          line: 205
+          line: 208
           upvalues:
             localPlayer (copy, index: 1)
             MatchPrefs (copy, index: 2)
@@ -334,7 +334,7 @@ function v5.Init(a7)
         "Only match with players who bought something in Tribes. This helps prevent cheaters from showing in your games at the cost of slower queue times.",
         function()
             --[[
-              line: 208
+              line: 211
               upvalues:
                 localPlayer (copy, index: 1)
                 MatchPrefs (copy, index: 2)
@@ -347,7 +347,7 @@ function v5.Init(a7)
         end,
         function(a88: boolean)
             --[[
-              line: 210
+              line: 213
               upvalues:
                 localPlayer (copy, index: 1)
                 MatchPrefs (copy, index: 2)
@@ -378,7 +378,7 @@ function v5.Init(a7)
     local function paintPremiumLock()
         --[[
           name: paintPremiumLock
-          line: 242
+          line: 245
           upvalues:
             localPlayer (copy, index: 1)
             MatchPrefs (copy, index: 2)
@@ -432,7 +432,7 @@ function v5.Init(a7)
         "Pick more regions to search in. Off: only your own, for the best ping.",
         function()
             --[[
-              line: 264
+              line: 267
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
@@ -440,7 +440,7 @@ function v5.Init(a7)
         end,
         function(a101: boolean)
             --[[
-              line: 266
+              line: 269
               upvalues:
                 SettingsStore (copy, index: 1)
                 v74 (ref,  index: 2)
@@ -503,7 +503,7 @@ function v5.Init(a7)
         v113.Activated:Connect(
             function()
                 --[[
-                  line: 328
+                  line: 331
                   upvalues:
                     a7 (copy, index: 1)
                     SettingsStore (copy, index: 2)
@@ -521,7 +521,7 @@ function v5.Init(a7)
 
     v74 = function()
         --[[
-          line: 335
+          line: 338
           upvalues:
             SettingsStore (copy, index: 1)
             v107 (copy, index: 2)
@@ -542,7 +542,7 @@ function v5.Init(a7)
 
     v93 = function()
         --[[
-          line: 348
+          line: 351
           upvalues:
             parent3 (copy, index: 1)
             v124 (ref,  index: 2)
@@ -576,7 +576,7 @@ function v5.Init(a7)
             local success, textBoundsAsync = pcall(
                 function()
                     --[[
-                      line: 358
+                      line: 361
                       upvalues:
                         text (copy, index: 1)
                         desc (copy, index: 2)
@@ -635,7 +635,7 @@ function v5.Init(a7)
     local function paintAll()
         --[[
           name: paintAll
-          line: 389
+          line: 392
           upvalues:
             v79 (copy, index: 1)
             paintPremiumLock (copy, index: 2)
@@ -670,7 +670,7 @@ function v5.Init(a7)
     SettingsStore.Changed:Connect(
         function(text: string)
             --[[
-              line: 397
+              line: 400
               upvalues:
                 a7 (copy, index: 1)
                 v79 (copy, index: 2)
@@ -712,7 +712,7 @@ function v5.Init(a7)
             open = (function()
                 --[[
                   name: open
-                  line: 404
+                  line: 407
                   upvalues:
                     v79 (copy, index: 1)
                     paintPremiumLock (copy, index: 2)
@@ -754,7 +754,7 @@ function v5.Init(a7)
             close = (function(a150)
                 --[[
                   name: close
-                  line: 411
+                  line: 414
                   upvalues:
                     guiService (copy, index: 1)
                     v46 (copy, index: 2)
@@ -773,7 +773,7 @@ function v5.Init(a7)
     parent.Activated:Connect(
         function()
             --[[
-              line: 419
+              line: 422
               upvalues:
                 a7 (copy, index: 1)
             ]]
@@ -785,7 +785,7 @@ function v5.Init(a7)
     state.PlayerStateChanged:Connect(
         function()
             --[[
-              line: 424
+              line: 427
               upvalues:
                 state (copy, index: 1)
                 a7 (copy, index: 2)

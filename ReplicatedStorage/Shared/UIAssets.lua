@@ -18,6 +18,7 @@ return {
         Trophy = "rbxassetid://97528395336976"
     },
     Ranks = {bronze = "rbxassetid://90236652093643", silver = "rbxassetid://132850691635939", gold = "rbxassetid://77828372401279", platinum = "rbxassetid://132107548449858", diamond = "rbxassetid://133923950881275", master = "rbxassetid://124138478279228", grandmaster = "rbxassetid://89659320531633", immortal = "rbxassetid://113839586007970"},
+    Shop = {Key = "rbxassetid://109411189950495", TanqrWordmark = "rbxassetid://108138273288342", TanqrEmblem = "rbxassetid://140708810961943", TanqrCrate = "rbxassetid://127839650996232", TanqrBackdrop = "rbxassetid://80953006490101"},
     Fx = {
         Band = "rbxassetid://89979088288249",
         Shard = "rbxassetid://86878914555447",
