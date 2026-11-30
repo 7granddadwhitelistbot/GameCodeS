@@ -450,8 +450,8 @@ end
 
 local v80 = {"Notifications", "LobbyHud", "MatchSettings", "RankedSwitch", "Hotbar", "ActionHints", "Nameplates", "TouchLayout", "Economy", "Party", "Joining", "DropReveal", "ChatTags", "CustomLobby", "Onboarding", "Moderation", "CheaterBanned"}
 local v81 = {"MatchHud", "GunHud", "TabList", "KillFeed", "Decider", "Banners", "Celebration", "Spectate", "LoadoutSwap", "TeamChat"}
-local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "GoldenOffer"}
-local v83 = {Mode = "ModeSelect", Ranks = "RankRoad", Loadout = "Loadout", Settings = "Settings", Collection = "Collection", Letter = "Letter", PlayerCard = "PlayerCard", CustomMatches = "CustomMatches", CustomHost = "CustomHost", Tribe = "Tribe", News = "News", GoldenOffer = "GoldenOffer", Shop = "Crates", Skins = "SkinLocker", Challenges = "Challenges"}
+local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "RankSkins", "GoldenOffer"}
+local v83 = {Mode = "ModeSelect", Ranks = "RankRoad", Loadout = "Loadout", Settings = "Settings", Collection = "Collection", Letter = "Letter", PlayerCard = "PlayerCard", CustomMatches = "CustomMatches", CustomHost = "CustomHost", Tribe = "Tribe", News = "News", GoldenOffer = "GoldenOffer", Shop = "Crates", Skins = "SkinLocker", Challenges = "Challenges", RankSkins = "RankSkins"}
 local screens = parent:WaitForChild("Screens")
 local v85 = {}
 local v86 = {}
@@ -1314,7 +1314,7 @@ if runService:IsStudio() then
         return {touch = UI.Touch, gamepad = UI.Gamepad, tv = UI.TenFoot, compact = UI.Compact, tablet = UI.Tablet, scale = math.floor((UI.Scale * 1000) + 0.5) / 1000, canvas = string.format("%dx%d", v264.X, v264.Y), topInset = UI.TopInset()}
     end
 
-    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges", settingsOpen = "Settings"}
+    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges", settingsOpen = "Settings", rankSkins = "RankSkins"}
 
     local function onInvoke(key, ...)
         --[[

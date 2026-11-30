@@ -17,5 +17,12 @@ return {
     scythe_harvest = "rbxassetid://110934254549259",
     scythe_reaper = "rbxassetid://76272182662497",
     twin_hatchets_northman = "rbxassetid://103148162330253",
-    twin_hatchets_tiger = "rbxassetid://138297273034374"
+    twin_hatchets_tiger = "rbxassetid://138297273034374",
+    bronze_sword_rank_silver = "rbxassetid://129530686411209",
+    short_bow_rank_gold = "rbxassetid://85854699402179",
+    musket_rank_platinum = "rbxassetid://74117935769795",
+    blunderbuss_rank_diamond = "rbxassetid://85467753240183",
+    katana_rank_master = "rbxassetid://72724937414982",
+    flintlock_rank_grandmaster = "rbxassetid://127318025925320",
+    musket_rank_immortal = "rbxassetid://91210513739134"
 }

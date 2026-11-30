@@ -2222,6 +2222,7 @@ function v7.Init(a19)
                     ui20 (copy, index: 22)
                     v451 (copy, index: 23)
                     ui21 (copy, index: 24)
+                    RankArt (copy, index: 25)
                 ]]
                 local v472
                 local v473
@@ -2369,6 +2370,9 @@ function v7.Init(a19)
                                 if const v502 = data.ChallengeFor(v472.id) then
                                     ui21.Text = string.format(v502.title .. "  ·  %d/%d", v502.goal, skins.ChallengeValue(v502.id), v502.goal)
                                     parent14.Visible = true
+                                elseif v472.reward == "rank" and v472.rank then
+                                    ui21.Text = string.format("REACH %s RANK", string.upper(RankArt.Ranks.Get(v472.rank).name))
+                                    parent14.Visible = true
                                 elseif data.SHOP then
                                     local v503 = data.Crate(v472.crate)
                                     ui21.Text = skins.InDaily(v473) and "IN TODAY'S SHOP"
@@ -2398,7 +2402,7 @@ function v7.Init(a19)
                     v472, textSize = pcall(
                         function()
                             --[[
-                              line: 1719
+                              line: 1723
                               upvalues:
                                 ui21 (copy, index: 1)
                             ]]
@@ -2422,7 +2426,7 @@ function v7.Init(a19)
         parent14.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1726
+                  line: 1730
                   upvalues:
                     ui (copy, index: 1)
                     a19 (copy, index: 2)
@@ -2436,7 +2440,7 @@ function v7.Init(a19)
         parent14.Activated:Connect(
             function()
                 --[[
-                  line: 1731
+                  line: 1735
                   upvalues:
                     id (ref,  index: 1)
                     a19 (copy, index: 2)
@@ -2446,12 +2450,21 @@ function v7.Init(a19)
                 local tab
                 local id2 = id
                 a19.Sounds.Play("Click")
+                local v511 = type(id2) == "string" and data.Get(id2) or nil
 
-                if const v511 = type(id2) == "string" and data.Get(id2) or nil then
-                    if data.ChallengeFor(v511.id) then
-                        a19.MenuManager.Open("Mode")
-                        return
+                if v511 and data.ChallengeFor(v511.id) then
+                    a19.MenuManager.Open("Mode")
+                    return
+                end
+
+                if v511 and v511.reward == "rank" and v511.rank then
+                    if a19.RankRoad and type(a19.RankRoad.Focus) == "function" then
+                        a19.RankRoad.Focus(v511.rank)
                     end
+
+                    a19.MenuManager.Open("Ranks")
+
+                    return
                 end
 
                 local v512 = type(id2) == "string" and skins.InDaily(id2)
@@ -2472,7 +2485,7 @@ function v7.Init(a19)
         skins.Changed:Connect(
             function()
                 --[[
-                  line: 1742
+                  line: 1753
                   upvalues:
                     v53 (copy, index: 1)
                     targets (copy, index: 2)
@@ -2499,7 +2512,7 @@ function v7.Init(a19)
         local function layoutWindow()
             --[[
               name: layoutWindow
-              line: 1757
+              line: 1768
               upvalues:
                 ui (copy, index: 1)
                 v53 (copy, index: 2)
@@ -2581,7 +2594,7 @@ function v7.Init(a19)
         local function layoutGrid(a543)
             --[[
               name: layoutGrid
-              line: 1798
+              line: 1809
               upvalues:
                 v131 (ref,  index: 1)
                 ui (copy, index: 2)
@@ -2624,7 +2637,7 @@ function v7.Init(a19)
                 v550.owned,
                 function(left, right)
                     --[[
-                      line: 1813
+                      line: 1824
                       upvalues:
                         v551 (copy, index: 1)
                     ]]
@@ -2641,7 +2654,7 @@ function v7.Init(a19)
             local function frac(a558)
                 --[[
                   name: frac
-                  line: 1820
+                  line: 1831
                   upvalues:
                     economy (copy, index: 1)
                 ]]
@@ -2653,7 +2666,7 @@ function v7.Init(a19)
                 v550.locked,
                 function(left, right)
                     --[[
-                      line: 1824
+                      line: 1835
                       upvalues:
                         economy (copy, index: 1)
                         v551 (copy, index: 2)
@@ -2748,7 +2761,7 @@ function v7.Init(a19)
             local function paintSummary()
                 --[[
                   name: paintSummary
-                  line: 1879
+                  line: 1890
                   upvalues:
                     weaponInfo (copy, index: 1)
                     economy (copy, index: 2)
@@ -2790,7 +2803,7 @@ function v7.Init(a19)
 
             v250 = function(a596)
                 --[[
-                  line: 1900
+                  line: 1911
                   upvalues:
                     layoutGrid (copy, index: 1)
                     v396 (ref,  index: 2)
@@ -2809,7 +2822,7 @@ function v7.Init(a19)
         local function flashCard(a598, a599)
             --[[
               name: flashCard
-              line: 1909
+              line: 1920
               upvalues:
                 colors (copy, index: 1)
                 ui (copy, index: 2)
@@ -2822,7 +2835,7 @@ function v7.Init(a19)
 
         v251 = function(key, a602)
             --[[
-              line: 1915
+              line: 1926
               upvalues:
                 v247 (copy, index: 1)
                 v248 (ref,  index: 2)
@@ -2859,7 +2872,7 @@ function v7.Init(a19)
         local function shardBurst(a605)
             --[[
               name: shardBurst
-              line: 1935
+              line: 1946
               upvalues:
                 ui (copy, index: 1)
                 udim2FromOffset (copy, index: 2)
@@ -2883,7 +2896,7 @@ function v7.Init(a19)
                     1,
                     function()
                         --[[
-                          line: 1958
+                          line: 1969
                           upvalues:
                             v614 (copy, index: 1)
                         ]]
@@ -2896,7 +2909,7 @@ function v7.Init(a19)
         local function levelUpMoment(id, a618, a619)
             --[[
               name: levelUpMoment
-              line: 1964
+              line: 1975
               upvalues:
                 count (ref,  index: 1)
                 v391 (ref,  index: 2)
@@ -2977,7 +2990,7 @@ function v7.Init(a19)
                 0.12,
                 function()
                     --[[
-                      line: 2005
+                      line: 2016
                       upvalues:
                         token (copy, index: 1)
                         count (ref,  index: 2)
@@ -3001,7 +3014,7 @@ function v7.Init(a19)
                         0.3,
                         function()
                             --[[
-                              line: 2013
+                              line: 2024
                               upvalues:
                                 token (copy, index: 1)
                                 count (ref,  index: 2)
@@ -3035,7 +3048,7 @@ function v7.Init(a19)
                 0.25,
                 function()
                     --[[
-                      line: 2028
+                      line: 2039
                       upvalues:
                         token (copy, index: 1)
                         count (ref,  index: 2)
@@ -3074,7 +3087,7 @@ function v7.Init(a19)
                 0.35,
                 function()
                     --[[
-                      line: 2043
+                      line: 2054
                       upvalues:
                         token (copy, index: 1)
                         count (ref,  index: 2)
@@ -3111,7 +3124,7 @@ function v7.Init(a19)
                 1.15,
                 function()
                     --[[
-                      line: 2058
+                      line: 2069
                       upvalues:
                         token (copy, index: 1)
                         count (ref,  index: 2)
@@ -3130,7 +3143,7 @@ function v7.Init(a19)
                 1.5,
                 function()
                     --[[
-                      line: 2064
+                      line: 2075
                       upvalues:
                         token (copy, index: 1)
                         count (ref,  index: 2)
@@ -3153,7 +3166,7 @@ function v7.Init(a19)
 
         v252 = function(id, a640, a641)
             --[[
-              line: 2076
+              line: 2087
               upvalues:
                 v394 (ref,  index: 1)
                 economy (copy, index: 2)
@@ -3186,7 +3199,7 @@ function v7.Init(a19)
             task.spawn(
                 function()
                     --[[
-                      line: 2090
+                      line: 2101
                       upvalues:
                         economy (copy, index: 1)
                         id (copy, index: 2)
@@ -3226,7 +3239,7 @@ function v7.Init(a19)
         v100.Activated:Connect(
             function(a645)
                 --[[
-                  line: 2106
+                  line: 2117
                   upvalues:
                     v248 (ref,  index: 1)
                     stateOf (copy, index: 2)
@@ -3280,7 +3293,7 @@ function v7.Init(a19)
         runService.Heartbeat:Connect(
             function()
                 --[[
-                  line: 2135
+                  line: 2146
                   upvalues:
                     v53 (copy, index: 1)
                     targets (copy, index: 2)
@@ -3336,7 +3349,7 @@ function v7.Init(a19)
             local function stepAside(key: string, a657)
                 --[[
                   name: stepAside
-                  line: 2163
+                  line: 2174
                   upvalues:
                     v654 (copy, index: 1)
                     v53 (copy, index: 2)
@@ -3377,7 +3390,7 @@ function v7.Init(a19)
             economy.Changed:Connect(
                 function()
                     --[[
-                      line: 2184
+                      line: 2195
                       upvalues:
                         v53 (copy, index: 1)
                         v653 (ref,  index: 2)
@@ -3401,7 +3414,7 @@ function v7.Init(a19)
                 1,
                 function()
                     --[[
-                      line: 2192
+                      line: 2203
                       upvalues:
                         v53 (copy, index: 1)
                         v653 (ref,  index: 2)
@@ -3417,7 +3430,7 @@ function v7.Init(a19)
             economy.CelebrationChanged:Connect(
                 function(a661)
                     --[[
-                      line: 2199
+                      line: 2210
                       upvalues:
                         stepAside (copy, index: 1)
                     ]]
@@ -3427,7 +3440,7 @@ function v7.Init(a19)
             economy.RevealChanged:Connect(
                 function(a662)
                     --[[
-                      line: 2202
+                      line: 2213
                       upvalues:
                         stepAside (copy, index: 1)
                     ]]
@@ -3439,7 +3452,7 @@ function v7.Init(a19)
         economy.Event:Connect(
             function(a663, a664)
                 --[[
-                  line: 2205
+                  line: 2216
                   upvalues:
                     v53 (copy, index: 1)
                     v247 (copy, index: 2)
@@ -3455,7 +3468,7 @@ function v7.Init(a19)
             local function isGamepad()
                 --[[
                   name: isGamepad
-                  line: 2211
+                  line: 2222
                   upvalues:
                     ui (copy, index: 1)
                 ]]
@@ -3466,7 +3479,7 @@ function v7.Init(a19)
         local function firstTarget()
             --[[
               name: firstTarget
-              line: 2214
+              line: 2225
               upvalues:
                 targets (copy, index: 1)
             ]]
@@ -3491,7 +3504,7 @@ function v7.Init(a19)
             local function defaultSelection()
                 --[[
                   name: defaultSelection
-                  line: 2224
+                  line: 2235
                   upvalues:
                     economy (copy, index: 1)
                     v247 (copy, index: 2)
@@ -3521,7 +3534,7 @@ function v7.Init(a19)
                 open = (function(a674)
                     --[[
                       name: open
-                      line: 2238
+                      line: 2249
                       upvalues:
                         layoutWindow (copy, index: 1)
                         v653 (ref,  index: 2)
@@ -3615,7 +3628,7 @@ function v7.Init(a19)
                     task.defer(
                         function()
                             --[[
-                              line: 2257
+                              line: 2268
                               upvalues:
                                 targets (copy, index: 1)
                                 layoutGrid (copy, index: 2)
@@ -3691,7 +3704,7 @@ function v7.Init(a19)
                                     0.25,
                                     function()
                                         --[[
-                                          line: 2273
+                                          line: 2284
                                           upvalues:
                                             flashCard (copy, index: 1)
                                             v682 (copy, index: 2)
@@ -3723,7 +3736,7 @@ function v7.Init(a19)
                 close = (function(a697)
                     --[[
                       name: close
-                      line: 2293
+                      line: 2304
                       upvalues:
                         v8 (ref,  index: 1)
                         textChatService (copy, index: 2)
@@ -3774,7 +3787,7 @@ function v7.Init(a19)
                 back = (function()
                     --[[
                       name: back
-                      line: 2303
+                      line: 2314
                       upvalues:
                         ancestor (copy, index: 1)
                         guiService (copy, index: 2)
@@ -3803,7 +3816,7 @@ function v7.Init(a19)
         state.PlayerStateChanged:Connect(
             function(a703)
                 --[[
-                  line: 2312
+                  line: 2323
                   upvalues:
                     a19 (copy, index: 1)
                 ]]
@@ -3817,7 +3830,7 @@ function v7.Init(a19)
             local function relayout()
                 --[[
                   name: relayout
-                  line: 2317
+                  line: 2328
                   upvalues:
                     v53 (copy, index: 1)
                     layoutWindow (copy, index: 2)
@@ -3838,7 +3851,7 @@ function v7.Init(a19)
 
         a19.Debug.collection = function(a705, focus: number, a707, a708)
             --[[
-              line: 2332
+              line: 2343
               upvalues:
                 v248 (ref,  index: 1)
                 a19 (copy, index: 2)
