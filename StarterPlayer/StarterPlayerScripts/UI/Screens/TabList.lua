@@ -330,46 +330,56 @@ function v10.Init(a13)
             v79 (ref,  index: 8)
             showBans (copy, index: 9)
         ]]
+        local v106
         local ui2 = ui.new("Frame", {Name = "R_" .. id, Size = UDim2.new(1, 0, 0, v26.row), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.45, ZIndex = 40, (ui.Corner(10)), Parent = v45[1].list})
         local stroke = ui.Stroke(colors.Accent, 2, 0)
         stroke.Enabled = false
         stroke.Parent = ui2
         local stripe = ui.new("Frame", {Name = "Tribe", Position = UDim2.fromOffset(0, 8), Size = UDim2.new(0, 3, 1, -16), BackgroundColor3 = colors.Text, Visible = false, ZIndex = 42, (ui.Corner(2)), Parent = ui2})
         local img = ui.new("ImageLabel", {Name = "Img", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 6, 0.5, 0), Size = UDim2.fromOffset(v26.portrait, v26.portrait), BackgroundColor3 = colors.Raised, ScaleType = Enum.ScaleType.Crop, ZIndex = 41, (ui.Corner(theme.Radius.Pill)), Parent = ui2})
-        local v110 = v26.portrait + 14
-        local v111 = if 0 < v26.gear then v26.gearX else v26.k - 40
-        local nameW = v111 - v110 - 10
-        local name = ui.new("TextLabel", {Name = "Name", Text = "", AutoLocalize = false, RichText = true, ZIndex = 41, FontFace = fonts.Heavy, TextSize = v26.text, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.new(0, v110, 0.5, -v26.text + 1), Size = UDim2.fromOffset(nameW, v26.text + 2), Parent = ui2})
-        local sub = ui.new("TextLabel", {Name = "Sub", Text = "", RichText = true, TextSize = 12, ZIndex = 41, FontFace = fonts.SemiBold, TextColor3 = textColor3, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.new(0, v110, 0.5, 3), Size = UDim2.fromOffset(nameW, 14), Parent = ui2})
+        local v111 = math.max(18, (math.floor(v26.portrait * 0.5)))
+        local ui3 = ui.new("Frame", {Name = "Device", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0, (6 + v26.portrait) + 3, 0.5, (v26.portrait / 2) + 2), Size = UDim2.fromOffset(v111, v111), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.15, Visible = false, ZIndex = 43, (ui.Corner(UDim.new(0.5, 0))), Parent = ui2})
+        local deviceIcon = ui.new("ImageLabel", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 44, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.74, 0.74), ImageColor3 = colors.Text, Parent = ui3})
+        local v114 = v26.portrait + 14
+
+        if not (0 < v26.gear) then
+            v106 = v26.k - 40
+        else
+            v106 = v26.gearX
+        end
+
+        local nameW = v106 - v114 - 10
+        local name = ui.new("TextLabel", {Name = "Name", Text = "", AutoLocalize = false, RichText = true, ZIndex = 41, FontFace = fonts.Heavy, TextSize = v26.text, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.new(0, v114, 0.5, -v26.text + 1), Size = UDim2.fromOffset(nameW, v26.text + 2), Parent = ui2})
+        local sub = ui.new("TextLabel", {Name = "Sub", Text = "", RichText = true, TextSize = 12, ZIndex = 41, FontFace = fonts.SemiBold, TextColor3 = textColor3, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.new(0, v114, 0.5, 3), Size = UDim2.fromOffset(nameW, 14), Parent = ui2})
         local miniGear = v26.miniGear
         if miniGear then
-            name.Position = UDim2.new(0, v110, 0, 5)
+            name.Position = UDim2.new(0, v114, 0, 5)
             sub.Visible = false
         end
 
         local newUi = ui.new
-        local v117 = {Name = "Gear", AnchorPoint = if miniGear then Vector2.zero else Vector2.new(0, 0.5), Position = if miniGear then UDim2.new(0, v110, 0, 25) else UDim2.new(0, v26.gearX, 0.5, 0), Size = if miniGear then UDim2.fromOffset(nameW, miniGear) else UDim2.fromOffset(math.max(0, (v26.k - 40) - v26.gearX), v26.gear)}
-        v117.Visible = 0 < v26.gear or miniGear ~= nil
-        v117.ZIndex = 41
-        v117[1] = (ui.List(Enum.FillDirection.Horizontal, 4, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center))
-        v117.Parent = ui2
-        local gear = newUi("Frame", v117)
+        local v120 = {Name = "Gear", AnchorPoint = if miniGear then Vector2.zero else Vector2.new(0, 0.5), Position = if miniGear then UDim2.new(0, v114, 0, 25) else UDim2.new(0, v26.gearX, 0.5, 0), Size = if miniGear then UDim2.fromOffset(nameW, miniGear) else UDim2.fromOffset(math.max(0, (v26.k - 40) - v26.gearX), v26.gear)}
+        v120.Visible = 0 < v26.gear or miniGear ~= nil
+        v120.ZIndex = 41
+        v120[1] = (ui.List(Enum.FillDirection.Horizontal, 4, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center))
+        v120.Parent = ui2
+        local gear = newUi("Frame", v120)
         local cells = {}
 
-        for v120, v121 in {v26.k, v26.d, v26.a, v26.dmg} do
+        for v123, v124 in {v26.k, v26.d, v26.a, v26.dmg} do
             local newUi2 = ui.new
-            local v123 = {Text = "0", ZIndex = 41, FontFace = fonts.Display, TextSize = v26.text + 3, TextColor3 = colors.Text, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, v121, 0.5, 0)}
+            local v126 = {Text = "0", ZIndex = 41, FontFace = fonts.Display, TextSize = v26.text + 3, TextColor3 = colors.Text, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, v124, 0.5, 0)}
             local udim2FromOffset = UDim2.fromOffset
-            local v125 = v120 ~= 4 and 60 or 80
-            v123.Size = udim2FromOffset(v125, v26.row)
-            v123.Parent = ui2
-            cells[v120] = newUi2("TextLabel", v123)
+            local v128 = v123 ~= 4 and 60 or 80
+            v126.Size = udim2FromOffset(v128, v26.row)
+            v126.Parent = ui2
+            cells[v123] = newUi2("TextLabel", v126)
         end
 
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 272
+                  line: 288
                   upvalues:
                     v79 (ref,  index: 1)
                     id (copy, index: 2)
@@ -383,7 +393,7 @@ function v10.Init(a13)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 276
+                  line: 292
                   upvalues:
                     v79 (ref,  index: 1)
                     id (copy, index: 2)
@@ -396,109 +406,109 @@ function v10.Init(a13)
             end
         )
 
-        return {gearKey = "", ban = nil, who = "", me = false, frame = ui2, stroke = stroke, stripe = stripe, img = img, name = name, sub = sub, nameW = nameW, gear = gear, cells = cells}
+        return {gearKey = "", ban = nil, who = "", me = false, frame = ui2, stroke = stroke, stripe = stripe, img = img, device = ui3, deviceIcon = deviceIcon, name = name, sub = sub, nameW = nameW, gear = gear, cells = cells}
     end
 
     local function teamTribe(team)
         --[[
           name: teamTribe
-          line: 286
+          line: 302
         ]]
-        local v128
+        local v131
         local tribe
-        local v130 = {}
-        local v131 = 0
+        local v133 = {}
+        local v134 = 0
 
         if type(team) ~= "table" or type(team.members) ~= "table" then
-            v128 = {}
+            v131 = {}
         else
-            v128 = team.members
+            v131 = team.members
         end
 
         tribe = nil
 
-        for _, v133 in v128 do
-            local tribe2 = v133.tribe
+        for _, v136 in v131 do
+            local tribe2 = v136.tribe
 
             if type(tribe2) == "table" then
                 if type(tribe2.id) ~= "number" then
                     continue
                 end
 
-                v130[tribe2.id] = (v130[tribe2.id] or 0) + 1
+                v133[tribe2.id] = (v133[tribe2.id] or 0) + 1
 
-                if not (2 <= v130[tribe2.id]) or not (v131 < v130[tribe2.id]) then
+                if not (2 <= v133[tribe2.id]) or not (v134 < v133[tribe2.id]) then
                     continue
                 end
 
-                v131 = v130[tribe2.id]
+                v134 = v133[tribe2.id]
                 tribe = tribe2
             end
         end
 
-        return tribe, v131
+        return tribe, v134
     end
 
-    local v135 = {}
+    local v138 = {}
 
     state.MatchEvent:Connect(
-        function(a136, a137)
+        function(a139, a140)
             --[[
-              line: 303
+              line: 319
               upvalues:
                 state (copy, index: 1)
-                v135 (copy, index: 2)
+                v138 (copy, index: 2)
             ]]
-            if a136 == "MatchStart" and type(a137) == "table" then
+            if a139 == "MatchStart" and type(a140) == "table" then
                 local holder
                 local match = state.Match
-                local mapId = match and match.mapId or a137.mapId or ""
+                local mapId = match and match.mapId or a140.mapId or ""
                 local text = tostring(mapId)
 
-                if type(a137.holder) ~= "table" then
+                if type(a140.holder) ~= "table" then
                     holder = false
                 else
-                    holder = a137.holder
+                    holder = a140.holder
                 end
 
-                v135[text] = holder
+                v138[text] = holder
             end
         end
     )
 
-    local v142 = false
+    local v145 = false
 
     local function mapHolder(match)
         --[[
           name: mapHolder
-          line: 311
+          line: 327
           upvalues:
-            v135 (copy, index: 1)
+            v138 (copy, index: 1)
             a13 (copy, index: 2)
-            v142 (ref,  index: 3)
+            v145 (ref,  index: 3)
         ]]
         local text = tostring((match.mapId or ""))
-        local v146 = v135[text]
-        if v146 ~= nil then
-            return v146 or nil
+        local v149 = v138[text]
+        if v149 ~= nil then
+            return v149 or nil
         end
 
-        local v147 = a13.Tribes and a13.Tribes.CachedTerritories()
-        local map = v147 and v147.maps and v147.maps[text]
+        local v150 = a13.Tribes and a13.Tribes.CachedTerritories()
+        local map = v150 and v150.maps and v150.maps[text]
         if not map then
-            if a13.Tribes and not v142 then
-                v142 = true
+            if a13.Tribes and not v145 then
+                v145 = true
 
                 task.spawn(
                     function()
                         --[[
-                          line: 326
+                          line: 342
                           upvalues:
                             a13 (copy, index: 1)
-                            v142 (ref,  index: 2)
+                            v145 (ref,  index: 2)
                         ]]
                         a13.Tribes.Territories(false)
-                        v142 = false
+                        v145 = false
                     end
                 )
             end
@@ -509,28 +519,28 @@ function v10.Init(a13)
         local tribe
 
         if map.holder then
-            tribe = v147.tribes and v147.tribes[tostring(map.holder)]
+            tribe = v150.tribes and v150.tribes[tostring(map.holder)]
         else
             tribe = nil
         end
 
-        v135[text] = tribe or false
+        v138[text] = tribe or false
 
         return tribe
     end
 
-    local function score(a151)
+    local function score(a154)
         --[[
           name: score
-          line: 334
+          line: 350
         ]]
-        return ((tonumber(a151.kills) or 0) * 100) + (tonumber(a151.damage) or 0) + ((tonumber(a151.assists) or 0) * 40)
+        return ((tonumber(a154.kills) or 0) * 100) + (tonumber(a154.damage) or 0) + ((tonumber(a154.assists) or 0) * 40)
     end
 
-    local function paintRow(a153, a154, a155: boolean, layoutOrder, a157, a158: boolean?)
+    local function paintRow(a156, a157, a158: boolean, layoutOrder, a160, a161: boolean?)
         --[[
           name: paintRow
-          line: 338
+          line: 354
           upvalues:
             state (copy, index: 1)
             mod (ref,  index: 2)
@@ -539,161 +549,177 @@ function v10.Init(a13)
             Tribes (copy, index: 5)
             colors (copy, index: 6)
             portraits (copy, index: 7)
-            TribeEmblem (copy, index: 8)
-            GunGame (copy, index: 9)
-            a13 (copy, index: 10)
-            RankArt (copy, index: 11)
-            ui (copy, index: 12)
+            ui (copy, index: 8)
+            TribeEmblem (copy, index: 9)
+            GunGame (copy, index: 10)
+            a13 (copy, index: 11)
+            RankArt (copy, index: 12)
             weaponIcon (copy, index: 13)
         ]]
+        local image
         local formattedText2
-        local v160
-        local v161
-        local v162 = a154.id == state.MyId()
-        a153.me = v162
-        a153.who = tostring((a154.name or ""))
+        local v164
+        local v165
+        local v166 = a157.id == state.MyId()
+        a156.me = v166
+        a156.who = tostring((a157.name or ""))
 
-        if mod and not v162 and not a153.ban then
-            a153.ban = banButton(a153, a154.id)
+        if mod and not v166 and not a156.ban then
+            a156.ban = banButton(a156, a157.id)
         end
 
-        local v163 = if a153.ban and v26.gear == 0 then a153.nameW - 52 - 8 else a153.nameW
-        a153.name.Size = UDim2.fromOffset(v163, v26.text + 2)
-        a153.sub.Size = UDim2.fromOffset(v163, 14)
-        local visible = a157 ~= nil and type(a154.tribe) == "table" and a154.tribe.id == a157.id
-        a153.stripe.Visible = visible
+        local v167 = if a156.ban and v26.gear == 0 then a156.nameW - 52 - 8 else a156.nameW
+        a156.name.Size = UDim2.fromOffset(v167, v26.text + 2)
+        a156.sub.Size = UDim2.fromOffset(v167, 14)
+        local visible = a160 ~= nil and type(a157.tribe) == "table" and a157.tribe.id == a160.id
+        a156.stripe.Visible = visible
 
         if visible then
-            a153.stripe.BackgroundColor3 = Tribes.Color(a157.color1)
+            a156.stripe.BackgroundColor3 = Tribes.Color(a160.color1)
         end
 
-        local alive = a154.alive ~= false
-        local v166 = a154.connected == false
-        a153.frame.LayoutOrder = layoutOrder
-        a153.stroke.Enabled = v162
-        a153.frame.BackgroundColor3 = if v162 then colors.AccentDeep else colors.Void
-        a153.frame.BackgroundTransparency = v162 and 0.4 or 0.45
-        portraits.Apply(a153.img, a154, 60)
+        local alive = a157.alive ~= false
+        local v170 = a157.connected == false
+        a156.frame.LayoutOrder = layoutOrder
+        a156.stroke.Enabled = v166
+        a156.frame.BackgroundColor3 = if v166 then colors.AccentDeep else colors.Void
+        a156.frame.BackgroundTransparency = v166 and 0.4 or 0.45
+        portraits.Apply(a156.img, a157, 60)
+
+        if type(a157.device) ~= "string" then
+            image = nil
+        else
+            image = ui.Assets.Devices[a157.device]
+        end
+
+        a156.device.Visible = image ~= nil
+
+        if image then
+            a156.deviceIcon.Image = image
+        end
+
         local setTint = portraits.SetTint
-        local img = a153.img
+        local img = a156.img
         local color3 = if alive then Color3.new(1, 1, 1) else Color3.fromRGB(110, 110, 120)
-        local v170 = alive and 0 or 0.35
-        setTint(img, color3, v170)
+        local v174 = alive and 0 or 0.35
+        setTint(img, color3, v174)
         local formattedText3 = ""
 
-        if type(a154.tribe) == "table" and type(a154.tribe.tag) == "string" then
-            formattedText3 = string.format("<font color=\"#%s\">%s</font> ", TribeEmblem.TagColor(a154.tribe.color1):ToHex(), TribeEmblem.Tag(a154.tribe.tag))
+        if type(a157.tribe) == "table" and type(a157.tribe.tag) == "string" then
+            formattedText3 = string.format("<font color=\"#%s\">%s</font> ", TribeEmblem.TagColor(a157.tribe.color1):ToHex(), TribeEmblem.Tag(a157.tribe.tag))
         end
 
-        if not a158 or not v26.miniGear then
+        if not a161 or not v26.miniGear then
             formattedText2 = ""
         else
             local stringFormat = string.format
-            local v173 = if layoutOrder == 1 then colors.Gold else colors.TextDim
-            formattedText2 = stringFormat("<font color=\"#%s\">%s</font>  ", v173:ToHex(), GunGame.Ordinal(layoutOrder))
+            local v177 = if layoutOrder == 1 then colors.Gold else colors.TextDim
+            formattedText2 = stringFormat("<font color=\"#%s\">%s</font>  ", v177:ToHex(), GunGame.Ordinal(layoutOrder))
         end
 
-        local name = a153.name
-        local text = tostring((a154.name or "?"))
-
-        if v162 then
-            v160 = "  " .. a13.Loc.T("(you)")
-        else
-            v160 = ""
-        end
-
-        name.Text = formattedText2 .. formattedText3 .. text .. v160
-        local name2 = a153.name
+        local name = a156.name
+        local text = tostring((a157.name or "?"))
 
         if v166 then
-            v161 = colors.TextMuted
+            v164 = "  " .. a13.Loc.T("(you)")
         else
-            v161 = if alive then colors.Text else colors.TextDim
+            v164 = ""
         end
 
-        name2.TextColor3 = v161
-        local v177 = RankArt.Ranks.RankOf((tonumber(a154.trophies) or 0))
-        local formattedText4 = string.format("<font color=\"#%s\">%s</font>", RankArt.Color(v177):ToHex(), RankArt.Ranks.Get(v177).name)
+        name.Text = formattedText2 .. formattedText3 .. text .. v164
+        local name2 = a156.name
 
-        if a158 then
+        if v170 then
+            v165 = colors.TextMuted
+        else
+            v165 = if alive then colors.Text else colors.TextDim
+        end
+
+        name2.TextColor3 = v165
+        local rankOf = RankArt.Ranks.RankOf
+        local number = tonumber(a157.trophies) or 0
+        local v183 = rankOf(number)
+        local formattedText4 = string.format("<font color=\"#%s\">%s</font>", RankArt.Color(v183):ToHex(), RankArt.Ranks.Get(v183).name)
+
+        if a161 then
             local stringFormat = string.format
-            local v180 = if layoutOrder == 1 then colors.Gold else colors.Text
-            v177 = stringFormat("<font color=\"#%s\">%s</font>", v180:ToHex(), GunGame.Ordinal(layoutOrder))
+            local v186 = if layoutOrder == 1 then colors.Gold else colors.Text
+            v183 = stringFormat("<font color=\"#%s\">%s</font>", v186:ToHex(), GunGame.Ordinal(layoutOrder))
             local rich = a13.Loc.Rich
-            local sub = a153.sub
-            local formattedText = `  ·  Lv {tonumber(a154.level) or 1}`
-            rich(sub, v177 .. formattedText .. (v166 and "  ·  left the match" or alive and "" or "  ·  respawning"))
+            local sub = a156.sub
+            local formattedText = `  ·  Lv {tonumber(a157.level) or 1}`
+            rich(sub, v183 .. formattedText .. (v170 and "  ·  left the match" or alive and "" or "  ·  respawning"))
         else
             local rich = a13.Loc.Rich
-            local sub = a153.sub
-            local formattedText = `Lv {tonumber(a154.level) or 1}  ·  `
-            rich(sub, formattedText .. formattedText4 .. (v166 and "  ·  left the match"
+            local sub = a156.sub
+            local formattedText = `Lv {tonumber(a157.level) or 1}  ·  `
+            rich(sub, formattedText .. formattedText4 .. (v170 and "  ·  left the match"
                 or alive and ""
                 or "  ·  eliminated"))
         end
 
-        local v187 = {tonumber(a154.kills) or 0, tonumber(a154.deaths) or 0, tonumber(a154.assists) or 0, tonumber(a154.damage)
+        local v193 = {tonumber(a157.kills) or 0, tonumber(a157.deaths) or 0, tonumber(a157.assists) or 0, tonumber(a157.damage)
             or 0}
 
-        for v188, cell in a153.cells do
-            local v190
-            cell.Text = if v188 == 4 then ui.FormatCompact(v187[v188]) else tostring(v187[v188])
+        for v194, cell in a156.cells do
+            local v196
+            cell.Text = if v194 == 4 then ui.FormatCompact(v193[v194]) else tostring(v193[v194])
 
-            if v188 == 1 and 0 < v187[1] then
-                local v191 = if a155 then colors.Ally else colors.Enemy
-                v190 = v191:Lerp(colors.Text, 0.35)
+            if v194 == 1 and 0 < v193[1] then
+                local v197 = if a158 then colors.Ally else colors.Enemy
+                v196 = v197:Lerp(colors.Text, 0.35)
             else
-                v190 = if alive then colors.Text else colors.TextDim
+                v196 = if alive then colors.Text else colors.TextDim
             end
 
-            cell.TextColor3 = v190
+            cell.TextColor3 = v196
         end
 
-        if a158 then
-            local v192
-            local clampedValue = math.clamp((tonumber(a154.step) or 1), 1, GunGame.Steps())
-            a153.cells[3].Text = string.format("%d/%d", clampedValue, GunGame.Steps())
-            local cell = a153.cells[3]
+        if a161 then
+            local v198
+            local clampedValue = math.clamp((tonumber(a157.step) or 1), 1, GunGame.Steps())
+            a156.cells[3].Text = string.format("%d/%d", clampedValue, GunGame.Steps())
+            local cell = a156.cells[3]
 
             if GunGame.Steps() <= clampedValue then
-                v192 = colors.Gold
+                v198 = colors.Gold
             else
-                v192 = if alive then colors.Text else colors.TextDim
+                v198 = if alive then colors.Text else colors.TextDim
             end
 
-            cell.TextColor3 = v192
+            cell.TextColor3 = v198
         end
 
-        local v195 = if 0 < v26.gear then v26.gear else v26.miniGear or 0
+        local v201 = if 0 < v26.gear then v26.gear else v26.miniGear or 0
 
-        if 0 < v195 then
-            local v196
+        if 0 < v201 then
+            local v202
             local armor
 
-            if type(a154.loadout) ~= "table" or type(a154.loadout.items) ~= "table" then
-                v196 = {}
+            if type(a157.loadout) ~= "table" or type(a157.loadout.items) ~= "table" then
+                v202 = {}
             else
-                v196 = a154.loadout.items
+                v202 = a157.loadout.items
             end
 
-            if type(a154.loadout) ~= "table" or type(a154.loadout.armor) ~= "string" then
+            if type(a157.loadout) ~= "table" or type(a157.loadout.armor) ~= "string" then
                 armor = nil
             else
-                armor = a154.loadout.armor
+                armor = a157.loadout.armor
             end
 
-            local gearKey = table.concat(v196, ",") .. "|" .. tostring(armor)
+            local gearKey = table.concat(v202, ",") .. "|" .. tostring(armor)
 
-            if gearKey ~= a153.gearKey then
-                a153.gearKey = gearKey
+            if gearKey ~= a156.gearKey then
+                a156.gearKey = gearKey
 
-                for _, child in a153.gear:GetChildren() do
+                for _, child in a156.gear:GetChildren() do
                     if child:IsA("GuiObject") then
                         child:Destroy()
                     end
                 end
 
-                local values = table.clone(v196)
+                local values = table.clone(v202)
 
                 if armor then
                     table.insert(values, armor)
@@ -705,12 +731,12 @@ function v10.Init(a13)
                     end
 
                     local newUi = ui.new
-                    local v205 = {Name = "G" .. layoutOrder2, Size = UDim2.fromOffset(v195, v195), LayoutOrder = layoutOrder2, BackgroundColor3 = colors.Raised, BackgroundTransparency = 0.5, ZIndex = 41}
+                    local v211 = {Name = "G" .. layoutOrder2, Size = UDim2.fromOffset(v201, v201), LayoutOrder = layoutOrder2, BackgroundColor3 = colors.Raised, BackgroundTransparency = 0.5, ZIndex = 41}
                     local corner = ui.Corner
-                    local v207 = not (v195 < 30) and 8 or 6
-                    v205[1] = (corner(v207))
-                    v205.Parent = a153.gear
-                    local parent = newUi("Frame", v205)
+                    local v213 = not (v201 < 30) and 8 or 6
+                    v211[1] = (corner(v213))
+                    v211.Parent = a156.gear
+                    local parent = newUi("Frame", v211)
                     local ui2 = ui.new("Frame", {Name = "Icon", ZIndex = 42, Size = UDim2.fromScale(1, 1), Parent = parent})
                     weaponIcon.Set(ui2, value, {glow = false})
                 end
@@ -721,7 +747,7 @@ function v10.Init(a13)
     local function paintFfa(match)
         --[[
           name: paintFfa
-          line: 422
+          line: 443
           upvalues:
             parent2 (copy, index: 1)
             parent (copy, index: 2)
@@ -743,45 +769,45 @@ function v10.Init(a13)
         end
 
         v45[2].frame.Visible = false
-        local v213 = v45[1]
-        v213.frame.Visible = true
-        v213.bar.BackgroundColor3 = colors.Gold
-        v213.crestHolder.Visible = false
-        v213.chip.Visible = false
-        v213.title.Text = a13.Loc.T("GUN GAME  ·  FREE FOR ALL")
-        v213.title.TextColor3 = colors.Text
-        v213.scorePill.BackgroundColor3 = colors.Gold
-        v213.score.Text = string.format("%d WEAPONS", GunGame.Steps())
-        v213.caps[3].Text = "STEP"
-        local v214 = {}
-        local v215 = state.MyId()
+        local v219 = v45[1]
+        v219.frame.Visible = true
+        v219.bar.BackgroundColor3 = colors.Gold
+        v219.crestHolder.Visible = false
+        v219.chip.Visible = false
+        v219.title.Text = a13.Loc.T("GUN GAME  ·  FREE FOR ALL")
+        v219.title.TextColor3 = colors.Text
+        v219.scorePill.BackgroundColor3 = colors.Gold
+        v219.score.Text = string.format("%d WEAPONS", GunGame.Steps())
+        v219.caps[3].Text = "STEP"
+        local v220 = {}
+        local v221 = state.MyId()
 
-        for layoutOrder, v217 in GunGame.Standings(state.AllMembers(match)) do
-            if type(v217) == "table" then
-                local v218
+        for layoutOrder, v223 in GunGame.Standings(state.AllMembers(match)) do
+            if type(v223) == "table" then
+                local v224
 
-                if type(v217.id) ~= "string" then
+                if type(v223.id) ~= "string" then
                     continue
                 end
 
-                v214[v217.id] = true
+                v220[v223.id] = true
 
-                if const v219 = v46[v217.id] then
-                    v218 = v219
+                if const v225 = v46[v223.id] then
+                    v224 = v225
                 else
-                    v218 = makeRow(v217.id)
-                    v46[v217.id] = v218
+                    v224 = makeRow(v223.id)
+                    v46[v223.id] = v224
                 end
 
-                v218.frame.Parent = v213.list
-                paintRow(v218, v217, v217.id == v215, layoutOrder, nil, true)
+                v224.frame.Parent = v219.list
+                paintRow(v224, v223, v223.id == v221, layoutOrder, nil, true)
             end
         end
 
-        for v220, v221 in v46 do
-            if not v214[v220] then
-                v221.frame:Destroy()
-                v46[v220] = nil
+        for v226, v227 in v46 do
+            if not v220[v226] then
+                v227.frame:Destroy()
+                v46[v226] = nil
             end
         end
 
@@ -791,7 +817,7 @@ function v10.Init(a13)
     local function paint()
         --[[
           name: paint
-          line: 463
+          line: 484
           upvalues:
             state (copy, index: 1)
             paintFfa (copy, index: 2)
@@ -815,18 +841,18 @@ function v10.Init(a13)
         ]]
         local compare = function(left, right)
             --[[
-              line: 538
+              line: 559
             ]]
-            local v226 = ((tonumber(left.kills) or 0) * 100) + (tonumber(left.damage) or 0) + (tonumber(left.assists)
+            local v232 = ((tonumber(left.kills) or 0) * 100) + (tonumber(left.damage) or 0) + (tonumber(left.assists)
                 or 0) * 40
-            local v227 = ((tonumber(right.kills) or 0) * 100) + (tonumber(right.damage) or 0) + (tonumber(right.assists)
+            local v233 = ((tonumber(right.kills) or 0) * 100) + (tonumber(right.damage) or 0) + (tonumber(right.assists)
                 or 0) * 40
 
-            if v226 == v227 then
+            if v232 == v233 then
                 return tostring(left.name) < tostring(right.name)
             end
 
-            return v227 < v226
+            return v233 < v232
         end
 
         local match = state.Match
@@ -835,7 +861,7 @@ function v10.Init(a13)
             return
         end
 
-        local v229
+        local v235
 
         if state.IsFfa(match) then
             paintFfa(match)
@@ -845,126 +871,126 @@ function v10.Init(a13)
         v45[2].frame.Visible = true
         v45[1].caps[3].Text = "A"
         v45[2].caps[3].Text = "A"
-        local v230 = state.MyTeam()
-        local v231 = {}
+        local v236 = state.MyTeam()
+        local v237 = {}
 
-        if v230 ~= 1 then
-            v229 = 1
+        if v236 ~= 1 then
+            v235 = 1
         else
-            v229 = 2
+            v235 = 2
         end
 
-        v231[1], v231[2] = v230, v229
-        local v232 = {}
-        local v233 = {}
-        local v234 = {{}, {}}
+        v237[1], v237[2] = v236, v235
+        local v238 = {}
+        local v239 = {}
+        local v240 = {{}, {}}
 
-        for v235, teamKey in v231 do
+        for v241, teamKey in v237 do
             local tribe, n = teamTribe(match.teams[teamKey])
-            v233[v235] = tribe and {tribe = tribe, n = n} or nil
-            local v239 = match.teams[teamKey] and match.teams[teamKey].members or {}
+            v239[v241] = tribe and {tribe = tribe, n = n} or nil
+            local v245 = match.teams[teamKey] and match.teams[teamKey].members or {}
 
-            for _, v241 in v239 do
-                if type(v241.tribe) == "table" and type(v241.tribe.id) == "number" then
-                    v234[v235][v241.tribe.id] = true
+            for _, v247 in v245 do
+                if type(v247.tribe) == "table" and type(v247.tribe.id) == "number" then
+                    v240[v241][v247.tribe.id] = true
                 end
             end
         end
 
-        local visible = v233[1] ~= nil and v233[2] ~= nil and v233[1].tribe.id ~= v233[2].tribe.id
+        local visible = v239[1] ~= nil and v239[2] ~= nil and v239[1].tribe.id ~= v239[2].tribe.id
         parent2.Visible = visible
         parent:FindFirstChildOfClass("UIStroke").Color = if visible then Color3.fromRGB(255, 196, 80) else colors.Stroke
         parent:FindFirstChildOfClass("UIStroke").Transparency = visible and 0.45 or 0.85
 
         if visible then
             for index = 1, 2 do
-                local tribe = v233[index].tribe
+                local tribe = v239[index].tribe
                 v30[index]:Set(tribe.icon, tribe.color1, tribe.color2, tribe.tag)
                 v42[index].Text = TribeEmblem.Tag(tribe.tag)
             end
 
-            v29.Color = ColorSequence.new(Tribes.Color(v233[1].tribe.color1):Lerp(colors.Panel, 0.55), Tribes.Color(v233[2].tribe.color1):Lerp(colors.Panel, 0.55))
+            v29.Color = ColorSequence.new(Tribes.Color(v239[1].tribe.color1):Lerp(colors.Panel, 0.55), Tribes.Color(v239[2].tribe.color1):Lerp(colors.Panel, 0.55))
             local uppercaseText = string.upper((tostring(match.mapName or "this map")))
-            local v246 = mapHolder(match)
+            local v252 = mapHolder(match)
 
-            if v246 and (v246.id == v233[1].tribe.id or v246.id == v233[2].tribe.id) then
-                parent4.Text = `{TribeEmblem.Tag(v246.tag)} DEFENDS {uppercaseText}`
-            elseif v246 then
-                parent4.Text = `{uppercaseText}  ·  HELD BY {(TribeEmblem.Tag(v246.tag))}`
+            if v252 and (v252.id == v239[1].tribe.id or v252.id == v239[2].tribe.id) then
+                parent4.Text = `{TribeEmblem.Tag(v252.tag)} DEFENDS {uppercaseText}`
+            elseif v252 then
+                parent4.Text = `{uppercaseText}  ·  HELD BY {(TribeEmblem.Tag(v252.tag))}`
             else
                 parent4.Text = `GLORY DECIDES WHO HOLDS {uppercaseText}`
             end
         end
 
-        for v247, teamKey in v231 do
+        for v253, teamKey in v237 do
             local team = match.teams[teamKey]
-            local v250 = v45[v247]
-            local v251 = teamKey == v230
-            local v252 = if v251 then colors.Ally else colors.Enemy
-            local v253 = v233[v247]
-            v250.bar.BackgroundColor3 = v252
-            v250.scorePill.BackgroundColor3 = v252
-            local score = v250.score
+            local v256 = v45[v253]
+            local v257 = teamKey == v236
+            local v258 = if v257 then colors.Ally else colors.Enemy
+            local v259 = v239[v253]
+            v256.bar.BackgroundColor3 = v258
+            v256.scorePill.BackgroundColor3 = v258
+            local score = v256.score
             local score2 = team and team.score or 0
             score.Text = tostring(score2)
-            v250.crestHolder.Visible = v253 ~= nil
+            v256.crestHolder.Visible = v259 ~= nil
 
-            if v253 then
-                local tribe = v253.tribe
-                v250.crest:Set(tribe.icon, tribe.color1, tribe.color2, tribe.tag)
-                v250.title.Text = string.format("<font color=\"#%s\">%s</font>  %s", TribeEmblem.TagColor(tribe.color1):ToHex(), TribeEmblem.Tag(tribe.tag), string.upper((tostring(tribe.name
+            if v259 then
+                local tribe = v259.tribe
+                v256.crest:Set(tribe.icon, tribe.color1, tribe.color2, tribe.tag)
+                v256.title.Text = string.format("<font color=\"#%s\">%s</font>  %s", TribeEmblem.TagColor(tribe.color1):ToHex(), TribeEmblem.Tag(tribe.tag), string.upper((tostring(tribe.name
                     or ""))))
-                v250.title.TextColor3 = colors.Text
-                local v257 = v234[3 - v247][tribe.id] == true
-                v250.chip.Visible = true
-                v250.chipText.Text = v257 and "SPLIT  ·  NO GLORY"
-                    or string.format("×%s GLORY", (tostring(Tribes.STACK_MULT[math.clamp(v253.n, 1, 3)])))
-                v250.chipText.TextColor3 = if v257 then colors.TextDim else Color3.fromRGB(255, 196, 80)
-                v250.chip.BackgroundTransparency = v257 and 0.9 or 0.82
+                v256.title.TextColor3 = colors.Text
+                local v263 = v240[3 - v253][tribe.id] == true
+                v256.chip.Visible = true
+                v256.chipText.Text = v263 and "SPLIT  ·  NO GLORY"
+                    or string.format("×%s GLORY", (tostring(Tribes.STACK_MULT[math.clamp(v259.n, 1, 3)])))
+                v256.chipText.TextColor3 = if v263 then colors.TextDim else Color3.fromRGB(255, 196, 80)
+                v256.chip.BackgroundTransparency = v263 and 0.9 or 0.82
             else
-                local title = v250.title
+                local title = v256.title
                 local t = a13.Loc.T
                 local stringUpper = string.upper
-                local v261 = team and team.name or v251 and "Your team" or "Enemies"
-                title.Text = t(stringUpper((tostring(v261))))
-                v250.title.TextColor3 = v252:Lerp(colors.Text, 0.25)
-                v250.chip.Visible = false
+                local v267 = team and team.name or v257 and "Your team" or "Enemies"
+                title.Text = t(stringUpper((tostring(v267))))
+                v256.title.TextColor3 = v258:Lerp(colors.Text, 0.25)
+                v256.chip.Visible = false
             end
 
-            v253 = table.clone
-            local v262 = team and team.members or {}
-            v253 = v253(v262)
-            table.sort(v253, compare)
-            local v263
+            v259 = table.clone
+            local v268 = team and team.members or {}
+            v259 = v259(v268)
+            table.sort(v259, compare)
+            local v269
 
-            for layoutOrder, v265 in v253 do
-                if type(v265) == "table" then
-                    if type(v265.id) ~= "string" then
+            for layoutOrder, v271 in v259 do
+                if type(v271) == "table" then
+                    if type(v271.id) ~= "string" then
                         continue
                     end
 
-                    local v266
-                    v232[v265.id] = true
-                    v263 = v46[v265.id]
+                    local v272
+                    v238[v271.id] = true
+                    v269 = v46[v271.id]
 
-                    if v263 then
-                        v266 = v263
+                    if v269 then
+                        v272 = v269
                     else
-                        v266 = makeRow(v265.id)
-                        v46[v265.id] = v266
+                        v272 = makeRow(v271.id)
+                        v46[v271.id] = v272
                     end
 
-                    v266.frame.Parent = v250.list
-                    local v267 = if v233[v247] then v233[v247].tribe else nil
-                    paintRow(v266, v265, v251, layoutOrder, v267)
+                    v272.frame.Parent = v256.list
+                    local v273 = if v239[v253] then v239[v253].tribe else nil
+                    paintRow(v272, v271, v257, layoutOrder, v273)
                 end
             end
         end
 
-        for v268, v269 in v46 do
-            if not v232[v268] then
-                v269.frame:Destroy()
-                v46[v268] = nil
+        for v274, v275 in v46 do
+            if not v238[v274] then
+                v275.frame:Destroy()
+                v46[v274] = nil
             end
         end
 
@@ -974,7 +1000,7 @@ function v10.Init(a13)
     local function layout()
         --[[
           name: layout
-          line: 567
+          line: 588
           upvalues:
             ui (copy, index: 1)
             v12 (copy, index: 2)
@@ -987,52 +1013,52 @@ function v10.Init(a13)
             parent4 (copy, index: 9)
             placeColumns (copy, index: 10)
         ]]
-        local v271 = if ui.Compact then v12 else v11
+        local v277 = if ui.Compact then v12 else v11
 
-        if v271 ~= v26 then
-            v26 = v271
+        if v277 ~= v26 then
+            v26 = v277
 
-            for v272, v273 in v46 do
-                v273.frame:Destroy()
-                v46[v272] = nil
+            for v278, v279 in v46 do
+                v279.frame:Destroy()
+                v46[v278] = nil
             end
         end
 
-        local v274 = ui.CanvasSize()
-        parent.Size = UDim2.fromOffset(math.clamp(v274.X - 24, math.min(v26.width, 240), v26.width), 0)
+        local v280 = ui.CanvasSize()
+        parent.Size = UDim2.fromOffset(math.clamp(v280.X - 24, math.min(v26.width, 240), v26.width), 0)
         local compact = ui.Compact
 
         if const uiPadding = parent:FindFirstChildOfClass("UIPadding") then
             local newUDim = UDim.new
-            local v278 = compact and 10 or 14
-            uiPadding.PaddingTop = newUDim(0, v278)
+            local v284 = compact and 10 or 14
+            uiPadding.PaddingTop = newUDim(0, v284)
             newUDim = UDim.new
-            local v279 = compact and 10 or 16
-            uiPadding.PaddingBottom = newUDim(0, v279)
+            local v285 = compact and 10 or 16
+            uiPadding.PaddingBottom = newUDim(0, v285)
         end
 
         if const uiListLayout = parent:FindFirstChildOfClass("UIListLayout") then
             local newUDim = UDim.new
-            local v282 = compact and 6 or 10
-            uiListLayout.Padding = newUDim(0, v282)
+            local v288 = compact and 6 or 10
+            uiListLayout.Padding = newUDim(0, v288)
         end
 
         local newUDim2 = UDim2.new
-        local v284 = compact and 50 or 60
-        parent2.Size = newUDim2(1, 0, 0, v284)
+        local v290 = compact and 50 or 60
+        parent2.Size = newUDim2(1, 0, 0, v290)
         newUDim2 = UDim2.new
-        local v285 = compact and 4 or 8
-        parent3.Position = newUDim2(0.5, 0, 0, v285)
+        local v291 = compact and 4 or 8
+        parent3.Position = newUDim2(0.5, 0, 0, v291)
         newUDim2 = UDim2.new
-        local v286 = compact and 30 or 36
-        parent4.Position = newUDim2(0.5, 0, 0, v286)
+        local v292 = compact and 30 or 36
+        parent4.Position = newUDim2(0.5, 0, 0, v292)
         placeColumns()
     end
 
     local function allowed()
         --[[
           name: allowed
-          line: 596
+          line: 617
           upvalues:
             state (copy, index: 1)
             localPlayer (copy, index: 2)
@@ -1049,7 +1075,7 @@ function v10.Init(a13)
     update = function()
         --[[
           name: update
-          line: 603
+          line: 624
           upvalues:
             v76 (ref,  index: 1)
             v74 (ref,  index: 2)
@@ -1068,34 +1094,34 @@ function v10.Init(a13)
             showBans (copy, index: 15)
             ui2 (copy, index: 16)
         ]]
-        local v289
+        local v295
 
         if v76 == nil then
-            v289 = v74 or v75
+            v295 = v74 or v75
         else
-            v289 = v76
+            v295 = v76
         end
 
-        local v290 = v289
+        local v296 = v295
             and (v76 == true
                 or state.SeesMatch()
                     and state.Phase() ~= "MatchEnd"
                     and localPlayer:GetAttribute("ReplayPlaying") ~= true
                     and menuManager.Current() == nil)
-        if not v290 then
-            local v291 = state.SeesMatch()
+        if not v296 then
+            local v297 = state.SeesMatch()
                 and state.Phase() ~= "MatchEnd"
                 and localPlayer:GetAttribute("ReplayPlaying") ~= true
                 and menuManager.Current() == nil
-            v75 = if v291 then v75 else false
+            v75 = if v297 then v75 else false
         end
 
-        if v290 and not parent.Visible then
+        if v296 and not parent.Visible then
             layout()
             paint()
             parent.Visible = true
             ui.Pop(parent, 0.97)
-        elseif v290 then
+        elseif v296 then
             paint()
         else
             parent.Visible = false
@@ -1107,12 +1133,12 @@ function v10.Init(a13)
             v79 = nil
         end
 
-        local v292 = parent.Visible and mod and not v75 and not ui.Gamepad
+        local v298 = parent.Visible and mod and not v75 and not ui.Gamepad
 
-        if v292 ~= cursor then
-            cursor = v292
+        if v298 ~= cursor then
+            cursor = v298
 
-            if v292 then
+            if v298 then
                 menuManager.PushMouse("TabListMod")
             else
                 menuManager.PopMouse("TabListMod")
@@ -1128,15 +1154,15 @@ function v10.Init(a13)
             task.defer(
                 function()
                     --[[
-                      line: 640
+                      line: 661
                       upvalues:
                         ui (copy, index: 1)
                         ui2 (copy, index: 2)
                         parent (copy, index: 3)
                     ]]
-                    local v294 = math.max(ui.Scale, 0.01)
+                    local v300 = math.max(ui.Scale, 0.01)
                     ui2.Position = parent.Position
-                    ui2.Size = UDim2.fromOffset(parent.AbsoluteSize.X / v294, parent.AbsoluteSize.Y / v294)
+                    ui2.Size = UDim2.fromOffset(parent.AbsoluteSize.X / v300, parent.AbsoluteSize.Y / v300)
                 end
             )
         end
@@ -1144,9 +1170,9 @@ function v10.Init(a13)
 
     child.OnInput(
         "Began",
-        function(a295, a296)
+        function(a301, a302)
             --[[
-              line: 648
+              line: 669
               upvalues:
                 userInputService (copy, index: 1)
                 child (copy, index: 2)
@@ -1154,27 +1180,27 @@ function v10.Init(a13)
                 v74 (ref,  index: 4)
                 update (ref,  index: 5)
             ]]
-            local v297, v298 = false, false
+            local v303, v304 = false, false
 
             if userInputService:GetFocusedTextBox() then
                 return
             end
 
-            if child.ActionOf(a295) == "Scoreboard" then
-                if a296 then
-                    v297 = true
+            if child.ActionOf(a301) == "Scoreboard" then
+                if a302 then
+                    v303 = true
                 else
-                    v298 = true
+                    v304 = true
                 end
             else
-                v297 = true
+                v303 = true
             end
 
-            if v297 and child.IsPad(a295, "Scoreboard") and state.SeesMatch() and not child.PadBlocked() then
-                v298 = true
+            if v303 and child.IsPad(a301, "Scoreboard") and state.SeesMatch() and not child.PadBlocked() then
+                v304 = true
             end
 
-            if v298 then
+            if v304 then
                 v74 = true
                 update()
             end
@@ -1183,15 +1209,15 @@ function v10.Init(a13)
 
     child.OnInput(
         "Ended",
-        function(a299)
+        function(a305)
             --[[
-              line: 659
+              line: 680
               upvalues:
                 child (copy, index: 1)
                 v74 (ref,  index: 2)
                 update (ref,  index: 3)
             ]]
-            if child.ActionOf(a299) == "Scoreboard" or child.IsPad(a299, "Scoreboard") then
+            if child.ActionOf(a305) == "Scoreboard" or child.IsPad(a305, "Scoreboard") then
                 v74 = false
                 update()
             end
@@ -1201,7 +1227,7 @@ function v10.Init(a13)
     local function hookScoreboard()
         --[[
           name: hookScoreboard
-          line: 666
+          line: 687
           upvalues:
             a13 (copy, index: 1)
             ui (copy, index: 2)
@@ -1219,7 +1245,7 @@ function v10.Init(a13)
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 672
+                  line: 693
                   upvalues:
                     v75 (ref, index: 1)
                     update (ref, index: 2)
@@ -1235,7 +1261,7 @@ function v10.Init(a13)
     ui2.Activated:Connect(
         function()
             --[[
-              line: 678
+              line: 699
               upvalues:
                 v75 (ref, index: 1)
                 update (ref, index: 2)
@@ -1250,7 +1276,7 @@ function v10.Init(a13)
     state.MatchChanged:Connect(
         function()
             --[[
-              line: 685
+              line: 706
               upvalues:
                 hookScoreboard (copy, index: 1)
                 parent (copy, index: 2)
@@ -1269,7 +1295,7 @@ function v10.Init(a13)
     state.PlayerStateChanged:Connect(
         function()
             --[[
-              line: 691
+              line: 712
               upvalues:
                 v74 (ref, index: 1)
                 v75 (ref, index: 2)
@@ -1284,7 +1310,7 @@ function v10.Init(a13)
     state.WatchChanged:Connect(
         function()
             --[[
-              line: 695
+              line: 716
               upvalues:
                 v74 (ref, index: 1)
                 v75 (ref, index: 2)
@@ -1299,7 +1325,7 @@ function v10.Init(a13)
     menuManager.Changed:Connect(
         function()
             --[[
-              line: 699
+              line: 720
               upvalues:
                 update (ref, index: 1)
             ]]
@@ -1311,7 +1337,7 @@ function v10.Init(a13)
     ui.OnResize(
         function()
             --[[
-              line: 703
+              line: 724
               upvalues:
                 parent (copy, index: 1)
                 layout (copy, index: 2)
@@ -1325,7 +1351,7 @@ function v10.Init(a13)
     ui.LayoutChanged:Connect(
         function()
             --[[
-              line: 708
+              line: 729
               upvalues:
                 parent (copy, index: 1)
                 layout (copy, index: 2)
@@ -1340,9 +1366,9 @@ function v10.Init(a13)
 
     layout()
 
-    a13.Debug.tablist = function(a303, a304, key)
+    a13.Debug.tablist = function(a309, a310, key)
         --[[
-          line: 716
+          line: 737
           upvalues:
             v76 (ref,  index: 1)
             mod (ref,  index: 2)
@@ -1355,8 +1381,8 @@ function v10.Init(a13)
             parent (copy, index: 9)
             cursor (ref,  index: 10)
         ]]
-        if a304 ~= nil then
-            if a304 == "mod" then
+        if a310 ~= nil then
+            if a310 == "mod" then
                 mod = key == true
 
                 if mod then
@@ -1364,10 +1390,10 @@ function v10.Init(a13)
                 else
                     timestamp = os.clock()
                 end
-            elseif a304 == "ban" and type(key) == "string" then
-                local v306 = v46[key]
+            elseif a310 == "ban" and type(key) == "string" then
+                local v312 = v46[key]
 
-                if not v80 and v306 and mod then
+                if not v80 and v312 and mod then
                     v80 = true
 
                     task.spawn(
@@ -1377,24 +1403,24 @@ function v10.Init(a13)
                               upvalues:
                                 a13 (copy, index: 1)
                                 key (copy, index: 2)
-                                v306 (copy, index: 3)
+                                v312 (copy, index: 3)
                                 v80 (ref,  index: 4)
                             ]]
-                            local v307, v308, v309 = a13.Remotes.Invoke("ModAction", "RowBan", key, v306.who)
+                            local v313, v314, v315 = a13.Remotes.Invoke("ModAction", "RowBan", key, v312.who)
                             v80 = false
 
-                            if not v307 then
+                            if not v313 then
                                 a13.Toast("Couldn't reach the server. Try again.", "error")
                                 return
                             end
 
-                            if v308 ~= true and type(v309) == "string" and v309 ~= "" then
-                                a13.Toast(v309, "error")
+                            if v314 ~= true and type(v315) == "string" and v315 ~= "" then
+                                a13.Toast(v315, "error")
                             end
                         end
                     )
                 end
-            elseif a304 == "hover" then
+            elseif a310 == "hover" then
                 if type(key) ~= "string" then
                     v79 = nil
                 else
@@ -1402,15 +1428,15 @@ function v10.Init(a13)
                 end
             end
         else
-            v76 = if a303 ~= nil then a303 == true and true or false else nil
+            v76 = if a309 ~= nil then a309 == true and true or false else nil
         end
 
         update()
         local bans = {}
 
-        for v311, v312 in v46 do
-            if v312.ban then
-                bans[v311] = v312.ban.Visible
+        for v317, v318 in v46 do
+            if v318.ban then
+                bans[v317] = v318.ban.Visible
             end
         end
 

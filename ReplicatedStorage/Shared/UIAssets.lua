@@ -36,6 +36,7 @@ return {
         Flare = "rbxassetid://76289087675153"
     },
     Mouse = {Left = "rbxassetid://130699253681146", Right = "rbxassetid://109697423841513"},
+    Devices = {pc = "rbxassetid://95323555364160", phone = "rbxassetid://75320073187943", tablet = "rbxassetid://80945843535713", console = "rbxassetid://80378862769447"},
     News = {NewWeapons = "rbxassetid://139552399595431"},
     WeaponArt = {
         short_bow = "rbxassetid://130889399161340",

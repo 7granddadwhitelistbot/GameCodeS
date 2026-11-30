@@ -1,6 +1,6 @@
 local v1 = {
     MODE = "gungame",
-    LADDER = {"musket", "crossbow", "blunderbuss", "longbow", "flintlock", "short_bow", "javelins", "throwing_knives", "sling", "spear", "battle_axe", "bare_fists"},
+    LADDER = {"musket", "crossbow", "javelins", "blunderbuss", "longbow", "throwing_knives", "flintlock", "short_bow", "sling", "spear", "battle_axe", "bare_fists"},
     MAPS = {"SunstoneTemple", "FrostfangPass", "IcefallFjord", "SakuraCitadel", "SandstoneOasis", "OchreQuarry", "HarvestHollow", "HighlandHenge", "EmberCanyon", "MirageOutpost", "AuroraGlacier", "MangroveMarsh"},
     FIGHTERS = 6,
     TIME_LIMIT = 420,
@@ -33,7 +33,7 @@ table.freeze(v1.LADDER)
 function v1.Steps()
     --[[
       name: Steps
-      line: 107
+      line: 110
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -43,7 +43,7 @@ end
 function v1.WeaponAt(a7)
     --[[
       name: WeaponAt
-      line: 111
+      line: 114
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -56,7 +56,7 @@ end
 function v1.Loadout(a10)
     --[[
       name: Loadout
-      line: 118
+      line: 121
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -78,7 +78,7 @@ end
 local function num(a17, a18)
     --[[
       name: num
-      line: 131
+      line: 134
     ]]
     if type(a17) == "number" and a17 == a17 then
         return a17
@@ -90,7 +90,7 @@ end
 function v1.Better(a19, a20)
     --[[
       name: Better
-      line: 137
+      line: 140
     ]]
     local step
     local step2
@@ -186,7 +186,7 @@ end
 function v1.Standings(a37)
     --[[
       name: Standings
-      line: 157
+      line: 160
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -201,7 +201,7 @@ local v39 = {"1ST", "2ND", "3RD"}
 function v1.Ordinal(key)
     --[[
       name: Ordinal
-      line: 164
+      line: 167
       upvalues:
         v39 (copy, index: 1)
     ]]

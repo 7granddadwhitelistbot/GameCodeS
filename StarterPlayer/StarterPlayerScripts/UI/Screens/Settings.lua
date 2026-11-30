@@ -3,17 +3,18 @@ local userInputService = game:GetService("UserInputService")
 local runService = game:GetService("RunService")
 local guiService = game:GetService("GuiService")
 local Keybinds = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Keybinds"))
-local v6 = {}
+local HudColors = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudColors"))
+local v7 = {}
 
-local function pct(a8)
+local function pct(a9)
     --[[
       name: pct
-      line: 71
+      line: 73
     ]]
-    return string.format("%d%%", (math.floor((a8 * 100) + 0.5)))
+    return string.format("%d%%", (math.floor((a9 * 100) + 0.5)))
 end
 
-local v9 = {
+local v10 = {
     {
         title = "CAMERA",
         items = {
@@ -24,12 +25,12 @@ local v9 = {
                 desc = "How fast the camera turns",
                 step = 0.05,
                 notPad = true,
-                fmt = (function(a10: number)
+                fmt = (function(a11: number)
                     --[[
                       name: fmt
-                      line: 79
+                      line: 81
                     ]]
-                    return string.format("%.2fx", a10)
+                    return string.format("%.2fx", a11)
                 end)
             },
             {
@@ -39,12 +40,12 @@ local v9 = {
                 desc = "How fast the right stick turns the camera",
                 step = 0.05,
                 padOnly = true,
-                fmt = (function(a11: number)
+                fmt = (function(a12: number)
                     --[[
                       name: fmt
-                      line: 82
+                      line: 84
                     ]]
-                    return string.format("%.2fx", a11)
+                    return string.format("%.2fx", a12)
                 end)
             },
             {key = "padInvertY", kind = "switch", label = "INVERT Y", desc = "Push the stick up to look down", padOnly = true},
@@ -55,12 +56,12 @@ local v9 = {
                 desc = "How much of the map you see",
                 step = 1,
                 round = true,
-                fmt = (function(a12)
+                fmt = (function(a13)
                     --[[
                       name: fmt
-                      line: 86
+                      line: 88
                     ]]
-                    return (tostring((math.floor(a12 + 0.5))))
+                    return (tostring((math.floor(a13 + 0.5))))
                 end)
             },
             {key = "aimZoom", kind = "slider", label = "AIM ZOOM", desc = "How far aiming zooms in", step = 0.05, fmt = pct},
@@ -70,17 +71,75 @@ local v9 = {
                 label = "AIM SENSITIVITY",
                 desc = "How fast the camera turns while aiming",
                 step = 0.05,
-                fmt = (function(a13: number)
+                fmt = (function(a14: number)
                     --[[
                       name: fmt
-                      line: 92
+                      line: 94
                     ]]
-                    return string.format("%.2fx", a13)
+                    return string.format("%.2fx", a14)
                 end)
             },
             {key = "aimAssist", kind = "switch", label = "AIM ASSIST", desc = "Helps your aim stay on enemies", assistOnly = true},
             {key = "firstPerson", kind = "switch", label = "FIRST PERSON", desc = "Start in first person", capAction = "View", pad = Enum.KeyCode.DPadUp},
             {key = "viewBobbing", kind = "switch", label = "VIEW BOBBING", desc = "Camera bounce as you walk in first person"}
+        }
+    },
+    {
+        title = "CROSSHAIR",
+        items = {
+            {key = "crosshair", kind = "switch", label = "CROSSHAIR", desc = "Off: no crosshair (for your own overlay)"},
+            {
+                key = "crosshairColor",
+                kind = "slider",
+                label = "CROSSHAIR COLOR",
+                desc = "The colour of your crosshair",
+                step = 1,
+                round = true,
+                fmt = (function(a15)
+                    --[[
+                      name: fmt
+                      line: 108
+                      upvalues:
+                        HudColors (copy, index: 1)
+                    ]]
+                    return HudColors.Pick(HudColors.CROSSHAIR, a15).name
+                end),
+                tint = (function(a16)
+                    --[[
+                      name: tint
+                      line: 110
+                      upvalues:
+                        HudColors (copy, index: 1)
+                    ]]
+                    return HudColors.Pick(HudColors.CROSSHAIR, a16).color
+                end)
+            },
+            {
+                key = "outlineColor",
+                kind = "slider",
+                label = "ENEMY OUTLINE",
+                desc = "The colour enemies are outlined in",
+                step = 1,
+                round = true,
+                fmt = (function(a17)
+                    --[[
+                      name: fmt
+                      line: 113
+                      upvalues:
+                        HudColors (copy, index: 1)
+                    ]]
+                    return HudColors.Pick(HudColors.OUTLINE, a17).name
+                end),
+                tint = (function(a18)
+                    --[[
+                      name: tint
+                      line: 115
+                      upvalues:
+                        HudColors (copy, index: 1)
+                    ]]
+                    return HudColors.Pick(HudColors.OUTLINE, a18).color
+                end)
+            }
         }
     },
     {title = "AUDIO", items = {{key = "music", kind = "slider", label = "MUSIC", desc = "Lobby and match music", step = 0.05, fmt = pct}, {key = "sfx", kind = "slider", label = "SOUND EFFECTS", desc = "Combat, menus and ambience", step = 0.05, fmt = pct}}},
@@ -101,95 +160,95 @@ local v9 = {
         }
     }
 }
-local v14 = {winW = 720, rowH = 64, pad = 18, label = 19, desc = 16, title = 16, cap = 22, switchW = 58, trackW = 236, trackH = 8, knob = 22, valueW = 64, value = 19, sectionGap = 18, titleGap = 8, footerBtn = 52, footerTop = 16, button = 20, kbRowH = 52, chipW = 124, chipH = 36, chipText = 16, chipGap = 8, itemGap = 6, kbHeader = 34}
-local v15 = {winW = 880, rowH = 74, pad = 20, label = 22, desc = 17, title = 18, cap = 24, switchW = 70, trackW = 272, trackH = 10, knob = 28, valueW = 78, value = 22, sectionGap = 18, titleGap = 8, footerBtn = 58, footerTop = 14, button = 22, kbRowH = 60, chipW = 136, chipH = 42, chipText = 18, chipGap = 8, itemGap = 6, kbHeader = 38}
+local v19 = {winW = 720, rowH = 64, pad = 18, label = 19, desc = 16, title = 16, cap = 22, switchW = 58, trackW = 236, trackH = 8, knob = 22, valueW = 64, value = 19, sectionGap = 18, titleGap = 8, footerBtn = 52, footerTop = 16, button = 20, kbRowH = 52, chipW = 124, chipH = 36, chipText = 16, chipGap = 8, itemGap = 6, kbHeader = 34}
+local v20 = {winW = 880, rowH = 74, pad = 20, label = 22, desc = 17, title = 18, cap = 24, switchW = 70, trackW = 272, trackH = 10, knob = 28, valueW = 78, value = 22, sectionGap = 18, titleGap = 8, footerBtn = 58, footerTop = 14, button = 22, kbRowH = 60, chipW = 136, chipH = 42, chipText = 18, chipGap = 8, itemGap = 6, kbHeader = 38}
 local backgroundColor3 = Color3.fromRGB(58, 63, 78)
 local textColor3 = Color3.fromRGB(142, 149, 166)
 
-function v6.Init(a18)
+function v7.Init(a23)
     --[[
       name: Init
-      line: 168
+      line: 188
       upvalues:
-        v14 (copy, index: 1)
+        v19 (copy, index: 1)
         players (copy, index: 2)
         guiService (copy, index: 3)
         userInputService (copy, index: 4)
         textColor3 (copy, index: 5)
         backgroundColor3 (copy, index: 6)
         Keybinds (copy, index: 7)
-        v15 (copy, index: 8)
-        v9 (copy, index: 9)
+        v20 (copy, index: 8)
+        v10 (copy, index: 9)
         runService (copy, index: 10)
     ]]
-    local ui = a18.UI
-    local theme = a18.Theme
-    local state = a18.State
+    local ui = a23.UI
+    local theme = a23.Theme
+    local state = a23.State
     local colors = theme.Colors
     local fonts = theme.Fonts
     local SettingsStore = require(script.Parent.Parent.SettingsStore)
-    local v25 = ui.Window(
+    local v30 = ui.Window(
         {
             Name = "Settings",
             Title = "SETTINGS",
-            Size = UDim2.fromOffset(v14.winW, 640),
-            Parent = a18.Canvas.Menus,
+            Size = UDim2.fromOffset(v19.winW, 640),
+            Parent = a23.Canvas.Menus,
             OnCloseRequested = (function()
                 --[[
                   name: OnCloseRequested
-                  line: 178
+                  line: 198
                   upvalues:
-                    a18 (copy, index: 1)
+                    a23 (copy, index: 1)
                 ]]
-                a18.MenuManager.Close("Settings")
+                a23.MenuManager.Close("Settings")
             end)
         }
     )
-    local content = v25.Content
-    local v27 = {}
-    local v28 = {}
-    local v29 = {}
-    local v30 = {}
+    local content = v30.Content
+    local v32 = {}
+    local v33 = {}
+    local v34 = {}
+    local v35 = {}
     local selectedObject = nil
     local ui2 = nil
     local ui3 = nil
-    local v34 = nil
-    local v35 = nil
-    local v36 = 640
-    local v37 = v14
-    local v38 = nil
+    local v39 = nil
+    local v40 = nil
+    local v41 = 640
+    local v42 = v19
+    local v43 = nil
     local timestamp = 0
-    local v40 = false
+    local v45 = false
     local count = 0
-    local v42 = {}
-    local v43 = {}
-    local v44 = nil
+    local v47 = {}
+    local v48 = {}
+    local v49 = nil
 
-    local function addNav(items, a47)
+    local function addNav(items, a52)
         --[[
           name: addNav
-          line: 208
+          line: 228
           upvalues:
-            v42 (ref, index: 1)
+            v47 (ref, index: 1)
         ]]
-        table.insert(v42, {items = items, land = a47 or items[1]})
+        table.insert(v47, {items = items, land = a52 or items[1]})
 
-        for v48, v49 in items do
+        for v53, v54 in items do
             pcall(
                 function()
                     --[[
-                      line: 211
+                      line: 231
                       upvalues:
-                        v49 (copy, index: 1)
-                        v48 (copy, index: 2)
+                        v54 (copy, index: 1)
+                        v53 (copy, index: 2)
                         items (copy, index: 3)
                     ]]
-                    if v48 == 1 then
-                        v49.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
+                    if v53 == 1 then
+                        v54.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
                     end
 
-                    if v48 == #items then
-                        v49.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
+                    if v53 == #items then
+                        v54.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
                     end
                 end
             )
@@ -199,7 +258,7 @@ function v6.Init(a18)
     local function leaveCost()
         --[[
           name: leaveCost
-          line: 226
+          line: 246
           upvalues:
             state (copy, index: 1)
             players (copy, index: 2)
@@ -210,6 +269,7 @@ function v6.Init(a18)
         if workspace:GetAttribute("CustomServer") == true then
             return "You'll wait in this server's lobby until the next match.", false
         end
+
         if phase == "MatchEnd" then
             return "The match is over. Your result and rewards are kept.", false
         end
@@ -236,75 +296,75 @@ function v6.Init(a18)
             end
         end
 
-        local v57 = "You'll forfeit: it counts as a loss with no XP, and a bot takes your place."
+        local v62 = "You'll forfeit: it counts as a loss with no XP, and a bot takes your place."
         local number = tonumber(players.LocalPlayer:GetAttribute("Streak")) or 0
 
         if 2 <= number then
-            v57 ..= string.format("\nYour 🔥 %d win streak ends.", number)
+            v62 ..= string.format("\nYour 🔥 %d win streak ends.", number)
         end
 
-        return v57, true
+        return v62, true
     end
 
-    local v59 = nil
+    local v64 = nil
 
     local function closeConfirm()
         --[[
           name: closeConfirm
-          line: 254
+          line: 274
           upvalues:
-            v59 (ref, index: 1)
+            v64 (ref, index: 1)
         ]]
-        if v59 then
-            v59.layer.Visible = false
+        if v64 then
+            v64.layer.Visible = false
         end
     end
 
     local function openConfirm()
         --[[
           name: openConfirm
-          line: 259
+          line: 279
           upvalues:
-            v59 (ref,  index: 1)
+            v64 (ref,  index: 1)
             ui (copy, index: 2)
             colors (copy, index: 3)
             theme (copy, index: 4)
-            v25 (copy, index: 5)
+            v30 (copy, index: 5)
             closeConfirm (copy, index: 6)
             fonts (copy, index: 7)
-            a18 (copy, index: 8)
+            a23 (copy, index: 8)
             leaveCost (copy, index: 9)
             guiService (copy, index: 10)
         ]]
-        if not v59 then
+        if not v64 then
             local newUi = ui.new
-            local v63 = {Name = "LeaveConfirm", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 40, [1] = (ui.Corner((theme.Radius.Window
-                or UDim.new(0, 18)))), Parent = v25.Holder}
-            local ui2 = newUi("TextButton", v63)
+            local v68 = {Name = "LeaveConfirm", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 40, [1] = (ui.Corner((theme.Radius.Window
+                or UDim.new(0, 18)))), Parent = v30.Holder}
+            local ui2 = newUi("TextButton", v68)
             ui2.Activated:Connect(closeConfirm)
-            local v65 = ui.Panel({Name = "Card", BackgroundTransparency = 0.02, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(470, 250), Radius = UDim.new(0, 16), Parent = ui2})
-            ui.new("TextButton", {Name = "Sink", BackgroundTransparency = 1, Text = "", Selectable = false, ZIndex = 41, Size = UDim2.fromScale(1, 1), Parent = v65})
+            local v70 = ui.Panel({Name = "Card", BackgroundTransparency = 0.02, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(470, 250), Radius = UDim.new(0, 16), Parent = ui2})
+            ui.new("TextButton", {Name = "Sink", BackgroundTransparency = 1, Text = "", Selectable = false, ZIndex = 41, Size = UDim2.fromScale(1, 1), Parent = v70})
 
             pcall(
                 function()
                     --[[
-                      line: 285
+                      line: 305
                       upvalues:
-                        v65 (copy, index: 1)
+                        v70 (copy, index: 1)
                     ]]
-                    v65.SelectionGroup = true
-                    v65.SelectionBehaviorUp, v65.SelectionBehaviorDown = Enum.SelectionBehavior.Stop, Enum.SelectionBehavior.Stop
-                    v65.SelectionBehaviorLeft, v65.SelectionBehaviorRight = Enum.SelectionBehavior.Stop, Enum.SelectionBehavior.Stop
+                    v70.SelectionGroup = true
+                    v70.SelectionBehaviorUp, v70.SelectionBehaviorDown = Enum.SelectionBehavior.Stop, Enum.SelectionBehavior.Stop
+                    v70.SelectionBehaviorLeft, v70.SelectionBehaviorRight = Enum.SelectionBehavior.Stop, Enum.SelectionBehavior.Stop
                 end
             )
 
-            ui.DisplayText({Name = "Title", Text = "LEAVE MATCH?", TextSize = 36, ZIndex = 42, Position = UDim2.fromOffset(0, 24), Size = UDim2.new(1, 0, 0, 40), TextColor3 = colors.Text, Parent = v65})
+            ui.DisplayText({Name = "Title", Text = "LEAVE MATCH?", TextSize = 36, ZIndex = 42, Position = UDim2.fromOffset(0, 24), Size = UDim2.new(1, 0, 0, 40), TextColor3 = colors.Text, Parent = v70})
 
-            v59 = {
+            v64 = {
                 layer = ui2,
-                card = v65,
-                body = ui.new("TextLabel", {Name = "Body", Text = "", TextSize = 19, TextWrapped = true, ZIndex = 42, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 74), Size = UDim2.new(1, -56, 0, 70), FontFace = fonts.Bold, TextColor3 = colors.TextDim, Parent = v65}),
-                stay = ui.Button({Name = "Stay", Text = "STAY", TextSize = 22, Style = "Dark", ZIndex = 43, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 28, 1, -24), Size = UDim2.fromOffset(196, 58), Parent = v65, OnClick = closeConfirm}),
+                card = v70,
+                body = ui.new("TextLabel", {Name = "Body", Text = "", TextSize = 19, TextWrapped = true, ZIndex = 42, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 74), Size = UDim2.new(1, -56, 0, 70), FontFace = fonts.Bold, TextColor3 = colors.TextDim, Parent = v70}),
+                stay = ui.Button({Name = "Stay", Text = "STAY", TextSize = 22, Style = "Dark", ZIndex = 43, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 28, 1, -24), Size = UDim2.fromOffset(196, 58), Parent = v70, OnClick = closeConfirm}),
                 go = ui.Button(
                     {
                         Name = "Leave",
@@ -315,54 +375,54 @@ function v6.Init(a18)
                         AnchorPoint = Vector2.new(1, 1),
                         Position = UDim2.new(1, -28, 1, -24),
                         Size = UDim2.fromOffset(196, 58),
-                        Parent = v65,
+                        Parent = v70,
                         OnClick = (function()
                             --[[
                               name: OnClick
-                              line: 336
+                              line: 356
                               upvalues:
-                                v59 (ref,  index: 1)
-                                a18 (copy, index: 2)
+                                v64 (ref,  index: 1)
+                                a23 (copy, index: 2)
                             ]]
-                            if v59 then
-                                v59.layer.Visible = false
+                            if v64 then
+                                v64.layer.Visible = false
                             end
 
-                            a18.MenuManager.Close("Settings")
-                            a18.QueueAction("LeaveMatch")
+                            a23.MenuManager.Close("Settings")
+                            a23.QueueAction("LeaveMatch")
                         end)
                     }
                 )
             }
         end
 
-        local v66 = v59
-        local text, v68 = leaveCost()
-        v66.body.Text = text
-        v66.body.TextColor3 = if v68 then colors.Text else colors.TextDim
-        v66.layer.Visible = true
-        ui.Enter(v66.card, Vector2.new(0, 16), 0, UDim2.fromScale(0.5, 0.5))
+        local v71 = v64
+        local text, v73 = leaveCost()
+        v71.body.Text = text
+        v71.body.TextColor3 = if v73 then colors.Text else colors.TextDim
+        v71.layer.Visible = true
+        ui.Enter(v71.card, Vector2.new(0, 16), 0, UDim2.fromScale(0.5, 0.5))
 
         if ui.Gamepad then
-            guiService.SelectedObject = v66.stay.Instance
+            guiService.SelectedObject = v71.stay.Instance
         end
     end
 
     local function showControls()
         --[[
           name: showControls
-          line: 355
+          line: 375
           upvalues:
             ui (copy, index: 1)
-            a18 (copy, index: 2)
+            a23 (copy, index: 2)
         ]]
-        return ui.Touch and (a18.OpenTouchEditor ~= nil)
+        return ui.Touch and (a23.OpenTouchEditor ~= nil)
     end
 
     local function lastIsGamepad()
         --[[
           name: lastIsGamepad
-          line: 358
+          line: 378
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -372,7 +432,7 @@ function v6.Init(a18)
     local function showKeybinds()
         --[[
           name: showKeybinds
-          line: 362
+          line: 382
           upvalues:
             ui (copy, index: 1)
             userInputService (copy, index: 2)
@@ -380,151 +440,151 @@ function v6.Init(a18)
         return not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
     end
 
-    local v72 = false
+    local v77 = false
 
     local function showAssist()
         --[[
           name: showAssist
-          line: 367
+          line: 387
           upvalues:
             ui (copy, index: 1)
-            v72 (ref,  index: 2)
+            v77 (ref,  index: 2)
         ]]
-        return ui.Touch or ui.Gamepad or v72
+        return ui.Touch or ui.Gamepad or v77
     end
 
     local function modeKey()
         --[[
           name: modeKey
-          line: 370
+          line: 390
           upvalues:
             ui (copy, index: 1)
-            a18 (copy, index: 2)
+            a23 (copy, index: 2)
             userInputService (copy, index: 3)
-            v72 (ref,  index: 4)
+            v77 (ref,  index: 4)
         ]]
-        local v75 = ui.Compact and "c" or "d"
-        local v76 = ui.Touch and a18.OpenTouchEditor ~= nil
-        local v77 = v76 and "t" or ""
-        local v78 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-        local v79 = v78 and "k" or ""
-        local v80 = ui.Touch or ui.Gamepad or v72
-        local v81 = v80 and "a" or ""
-        local v82 = ui.Gamepad and "p" or ""
+        local v80 = ui.Compact and "c" or "d"
+        local v81 = ui.Touch and a23.OpenTouchEditor ~= nil
+        local v82 = v81 and "t" or ""
+        local v83 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+        local v84 = v83 and "k" or ""
+        local v85 = ui.Touch or ui.Gamepad or v77
+        local v86 = v85 and "a" or ""
+        local v87 = ui.Gamepad and "p" or ""
 
-        return v75 .. v77 .. v79 .. v81 .. v82
+        return v80 .. v82 .. v84 .. v86 .. v87
     end
 
     local selectionImageObject = ui.new("Frame", {Name = "SettingsSelection", Size = UDim2.fromScale(1, 1), ui.Corner(12), ui.Stroke(colors.Accent, 2, 0)})
 
-    local function setHighlight(a85, backgroundTransparency)
+    local function setHighlight(a90, backgroundTransparency)
         --[[
           name: setHighlight
-          line: 384
+          line: 404
           upvalues:
             ui (copy, index: 1)
             theme (copy, index: 2)
         ]]
-        ui.Tween(a85, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
+        ui.Tween(a90, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
     end
 
-    local v87 = nil
+    local v92 = nil
 
-    local function hookRowFeedback(a89, a90)
+    local function hookRowFeedback(a94, a95)
         --[[
           name: hookRowFeedback
-          line: 389
+          line: 409
           upvalues:
             ui (copy, index: 1)
             theme (copy, index: 2)
-            v87 (ref,  index: 3)
+            v92 (ref,  index: 3)
         ]]
-        local v91 = false
+        local v96 = false
 
-        a89.MouseEnter:Connect(
+        a94.MouseEnter:Connect(
             function()
                 --[[
-                  line: 391
+                  line: 411
                   upvalues:
                     ui (copy, index: 1)
-                    v91 (ref,  index: 2)
-                    a90 (copy, index: 3)
+                    v96 (ref,  index: 2)
+                    a95 (copy, index: 3)
                     theme (copy, index: 4)
                 ]]
                 if not ui.Touch then
-                    v91 = true
-                    ui.Tween(a90, theme.Tween.Fast, {BackgroundTransparency = 0.955})
+                    v96 = true
+                    ui.Tween(a95, theme.Tween.Fast, {BackgroundTransparency = 0.955})
                 end
             end
         )
 
-        a89.MouseLeave:Connect(
+        a94.MouseLeave:Connect(
             function()
                 --[[
-                  line: 397
+                  line: 417
                   upvalues:
-                    v91 (ref,  index: 1)
-                    a90 (copy, index: 2)
-                    v87 (ref,  index: 3)
+                    v96 (ref,  index: 1)
+                    a95 (copy, index: 2)
+                    v92 (ref,  index: 3)
                     ui (copy, index: 4)
                     theme (copy, index: 5)
                 ]]
-                v91 = false
-                local backgroundTransparency = v87 ~= a90 and 1 or 0.94
-                ui.Tween(a90, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
+                v96 = false
+                local backgroundTransparency = v92 ~= a95 and 1 or 0.94
+                ui.Tween(a95, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
             end
         )
 
-        if a89:IsA("GuiButton") then
-            a89.MouseButton1Down:Connect(
+        if a94:IsA("GuiButton") then
+            a94.MouseButton1Down:Connect(
                 function()
                     --[[
-                      line: 402
+                      line: 422
                       upvalues:
-                        a90 (copy, index: 1)
+                        a95 (copy, index: 1)
                         ui (copy, index: 2)
                         theme (copy, index: 3)
                     ]]
-                    local v93 = a90
-                    ui.Tween(v93, theme.Tween.Fast, {BackgroundTransparency = 0.93})
+                    local v98 = a95
+                    ui.Tween(v98, theme.Tween.Fast, {BackgroundTransparency = 0.93})
                 end
             )
 
-            a89.MouseButton1Up:Connect(
+            a94.MouseButton1Up:Connect(
                 function()
                     --[[
-                      line: 405
+                      line: 425
                       upvalues:
-                        a90 (copy, index: 1)
-                        v91 (ref,  index: 2)
+                        a95 (copy, index: 1)
+                        v96 (ref,  index: 2)
                         ui (copy, index: 3)
                         theme (copy, index: 4)
                     ]]
-                    local backgroundTransparency = v91 and 0.955 or 1
-                    ui.Tween(a90, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
+                    local backgroundTransparency = v96 and 0.955 or 1
+                    ui.Tween(a95, theme.Tween.Fast, {BackgroundTransparency = backgroundTransparency})
                 end
             )
         end
     end
 
-    local function tick(a96)
+    local function tick(a101)
         --[[
           name: tick
-          line: 411
+          line: 431
           upvalues:
             timestamp (ref,  index: 1)
-            a18 (copy, index: 2)
+            a23 (copy, index: 2)
         ]]
         if 0.06 < os.clock() - timestamp then
             timestamp = os.clock()
-            a18.Sounds.Play("Tick", {volume = 0.2, pitch = (a96 * 0.6) + 0.8})
+            a23.Sounds.Play("Tick", {volume = 0.2, pitch = (a101 * 0.6) + 0.8})
         end
     end
 
-    local function setSlider(slider, a99)
+    local function setSlider(slider, a104)
         --[[
           name: setSlider
-          line: 418
+          line: 438
           upvalues:
             SettingsStore (copy, index: 1)
             tick (copy, index: 2)
@@ -533,62 +593,62 @@ function v6.Init(a18)
         local range = SettingsStore.RANGES[key]
 
         if slider.round then
-            a99 = math.floor(a99 + 0.5)
+            a104 = math.floor(a104 + 0.5)
         elseif slider.step then
-            a99 = math.floor((a99 / slider.step) + 0.5) * slider.step
+            a104 = math.floor((a104 / slider.step) + 0.5) * slider.step
         end
 
-        SettingsStore.Set(key, a99, true)
+        SettingsStore.Set(key, a104, true)
         tick((SettingsStore.Get(key) - range[1]) / (range[2] - range[1]))
     end
 
-    local function textBlock(parent, a104, a105)
+    local function textBlock(parent, a109, a110)
         --[[
           name: textBlock
-          line: 431
+          line: 451
           upvalues:
             ui (copy, index: 1)
-            v37 (ref,  index: 2)
+            v42 (ref,  index: 2)
             fonts (copy, index: 3)
             colors (copy, index: 4)
             textColor3 (copy, index: 5)
         ]]
-        local parent2 = ui.new("Frame", {Name = "Text", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, v37.pad, 0.5, 0), Size = UDim2.new(1, -(((v37.pad * 2) + a105) + 16), 0, v37.label + 4 + v37.desc), Parent = parent})
-        local parent3 = ui.new("Frame", {Name = "Line", Size = UDim2.new(1, 0, 0, v37.label), (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
-        ui.new("TextLabel", {Name = "Label", LayoutOrder = 1, Text = a104.label, FontFace = fonts.Heavy, TextSize = v37.label, TextColor3 = colors.Text, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.new(0, 0, 1, 0), TextXAlignment = Enum.TextXAlignment.Left, Parent = parent3})
+        local parent2 = ui.new("Frame", {Name = "Text", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, v42.pad, 0.5, 0), Size = UDim2.new(1, -(((v42.pad * 2) + a110) + 16), 0, v42.label + 4 + v42.desc), Parent = parent})
+        local parent3 = ui.new("Frame", {Name = "Line", Size = UDim2.new(1, 0, 0, v42.label), (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
+        ui.new("TextLabel", {Name = "Label", LayoutOrder = 1, Text = a109.label, FontFace = fonts.Heavy, TextSize = v42.label, TextColor3 = colors.Text, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.new(0, 0, 1, 0), TextXAlignment = Enum.TextXAlignment.Left, Parent = parent3})
 
-        if a104.capAction then
-            ui.ActionCap(a104.capAction, {LayoutOrder = 2, Height = v37.cap, TextSize = v37.cap - 8, Gamepad = a104.pad, Parent = parent3})
-        elseif a104.cap then
-            ui.KeyCap(a104.cap, {LayoutOrder = 2, Height = v37.cap, TextSize = v37.cap - 8, Gamepad = a104.pad, Parent = parent3})
+        if a109.capAction then
+            ui.ActionCap(a109.capAction, {LayoutOrder = 2, Height = v42.cap, TextSize = v42.cap - 8, Gamepad = a109.pad, Parent = parent3})
+        elseif a109.cap then
+            ui.KeyCap(a109.cap, {LayoutOrder = 2, Height = v42.cap, TextSize = v42.cap - 8, Gamepad = a109.pad, Parent = parent3})
         end
 
-        ui.new("TextLabel", {Name = "Desc", Text = a104.desc, FontFace = fonts.SemiBold, TextSize = v37.desc, TextColor3 = textColor3, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.fromOffset(0, v37.label + 4), Size = UDim2.new(1, 0, 0, v37.desc), Parent = parent2})
+        ui.new("TextLabel", {Name = "Desc", Text = a109.desc, FontFace = fonts.SemiBold, TextSize = v42.desc, TextColor3 = textColor3, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Position = UDim2.fromOffset(0, v42.label + 4), Size = UDim2.new(1, 0, 0, v42.desc), Parent = parent2})
     end
 
-    local function rowBase(a109: string, parent, layoutOrder, item)
+    local function rowBase(a114: string, parent, layoutOrder, item)
         --[[
           name: rowBase
-          line: 476
+          line: 496
           upvalues:
             ui (copy, index: 1)
-            v37 (ref,  index: 2)
+            v42 (ref,  index: 2)
             colors (copy, index: 3)
             selectionImageObject (copy, index: 4)
-            v30 (ref,  index: 5)
+            v35 (ref,  index: 5)
             addNav (copy, index: 6)
         ]]
         local newUi = ui.new
-        local v114 = {Name = item.key or item.label, Size = UDim2.new(1, 0, 0, v37.rowH), LayoutOrder = layoutOrder, Parent = parent}
-        local parent2 = newUi(a109, v114)
+        local v119 = {Name = item.key or item.label, Size = UDim2.new(1, 0, 0, v42.rowH), LayoutOrder = layoutOrder, Parent = parent}
+        local parent2 = newUi(a114, v119)
 
         if 1 < layoutOrder then
-            ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v37.pad, 0), Size = UDim2.new(1, -v37.pad * 2, 0, 1), Parent = parent2})
+            ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v42.pad, 0), Size = UDim2.new(1, -v42.pad * 2, 0, 1), Parent = parent2})
         end
 
         local ui2 = ui.new("Frame", {Name = "Highlight", BackgroundColor3 = colors.White, BackgroundTransparency = 1, Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), (ui.Corner(9)), Parent = parent2})
         parent2.SelectionImageObject = selectionImageObject
-        v30[parent2] = ui2
+        v35[parent2] = ui2
         addNav({parent2})
 
         return parent2, ui2
@@ -597,10 +657,10 @@ function v6.Init(a18)
     local function sliderRow(ui3, layoutOrder, item)
         --[[
           name: sliderRow
-          line: 508
+          line: 528
           upvalues:
             SettingsStore (copy, index: 1)
-            v37 (ref,  index: 2)
+            v42 (ref,  index: 2)
             rowBase (copy, index: 3)
             textBlock (copy, index: 4)
             ui (copy, index: 5)
@@ -608,30 +668,30 @@ function v6.Init(a18)
             colors (copy, index: 7)
             backgroundColor3 (copy, index: 8)
             theme (copy, index: 9)
-            v29 (ref,  index: 10)
+            v34 (ref,  index: 10)
             hookRowFeedback (copy, index: 11)
             selectedObject (ref,  index: 12)
-            v27 (ref,  index: 13)
-            v38 (ref,  index: 14)
+            v32 (ref,  index: 13)
+            v43 (ref,  index: 14)
             ui2 (ref,  index: 15)
         ]]
         local key = item.key
         local range = SettingsStore.RANGES[key]
-        local v123 = v37.trackW + 16 + v37.valueW
-        local parent, v125 = rowBase("Frame", ui3, layoutOrder, item)
-        textBlock(parent, item, v123)
-        local parent2 = ui.new("Frame", {Name = "Control", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -v37.pad, 0, 0), Size = UDim2.new(0, v123, 1, 0), Parent = parent})
-        local ui4 = ui.new("TextLabel", {Name = "Value", Text = "", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(v37.valueW, v37.value + 4), FontFace = fonts.Heavy, TextSize = v37.value, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Right, Parent = parent2})
-        local ui5 = ui.new("Frame", {Name = "Track", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(v37.trackW, v37.trackH), BackgroundColor3 = backgroundColor3, (ui.Corner(theme.Radius.Pill)), Parent = parent2})
+        local v128 = v42.trackW + 16 + v42.valueW
+        local parent, v130 = rowBase("Frame", ui3, layoutOrder, item)
+        textBlock(parent, item, v128)
+        local parent2 = ui.new("Frame", {Name = "Control", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -v42.pad, 0, 0), Size = UDim2.new(0, v128, 1, 0), Parent = parent})
+        local ui4 = ui.new("TextLabel", {Name = "Value", Text = "", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(v42.valueW, v42.value + 4), FontFace = fonts.Heavy, TextSize = v42.value, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Right, Parent = parent2})
+        local ui5 = ui.new("Frame", {Name = "Track", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(v42.trackW, v42.trackH), BackgroundColor3 = backgroundColor3, (ui.Corner(theme.Radius.Pill)), Parent = parent2})
         local ui6 = ui.new("Frame", {Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = colors.Accent, (ui.Corner(theme.Radius.Pill)), Parent = ui5})
-        local knob = ui.new("Frame", {Name = "Knob", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(v37.knob, v37.knob), BackgroundColor3 = colors.Bone, ZIndex = 2, ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.AccentDark, 2, 0.1)), Parent = ui5})
-        local ui7 = ui.new("TextButton", {Name = "Hit", ZIndex = 5, Selectable = false, Position = UDim2.fromOffset(-14, 0), Size = UDim2.new(1, 14 + v37.pad, 1, 0), Parent = parent2})
+        local knob = ui.new("Frame", {Name = "Knob", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(v42.knob, v42.knob), BackgroundColor3 = colors.Bone, ZIndex = 2, ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.AccentDark, 2, 0.1)), Parent = ui5})
+        local ui7 = ui.new("TextButton", {Name = "Hit", ZIndex = 5, Selectable = false, Position = UDim2.fromOffset(-14, 0), Size = UDim2.new(1, 14 + v42.pad, 1, 0), Parent = parent2})
         parent.Selectable = true
 
         pcall(
             function()
                 --[[
-                  line: 571
+                  line: 591
                   upvalues:
                     parent (copy, index: 1)
                 ]]
@@ -640,13 +700,13 @@ function v6.Init(a18)
             end
         )
 
-        v29[parent] = item
-        hookRowFeedback(ui7, v125)
+        v34[parent] = item
+        hookRowFeedback(ui7, v130)
         selectedObject = selectedObject or parent
 
-        v27[key] = function(a132, a133)
+        v32[key] = function(a137, a138)
             --[[
-              line: 578
+              line: 598
               upvalues:
                 range (copy, index: 1)
                 ui4 (copy, index: 2)
@@ -656,10 +716,16 @@ function v6.Init(a18)
                 ui (copy, index: 6)
                 theme (copy, index: 7)
             ]]
-            local clampedValue = math.clamp((a132 - range[1]) / (range[2] - range[1]), 0, 1)
-            ui4.Text = item.fmt(a132)
+            local clampedValue = math.clamp((a137 - range[1]) / (range[2] - range[1]), 0, 1)
+            ui4.Text = item.fmt(a137)
 
-            if a133 then
+            if item.tint then
+                local v140 = item.tint(a137)
+                ui4.TextColor3 = v140
+                ui6.BackgroundColor3 = v140
+            end
+
+            if a138 then
                 ui6.Size = UDim2.fromScale(clampedValue, 1)
                 knob.Position = UDim2.fromScale(clampedValue, 0.5)
 
@@ -673,9 +739,9 @@ function v6.Init(a18)
         ui7.MouseButton1Down:Connect(
             function()
                 --[[
-                  line: 589
+                  line: 614
                   upvalues:
-                    v38 (ref,  index: 1)
+                    v43 (ref,  index: 1)
                     item (copy, index: 2)
                     ui5 (copy, index: 3)
                     knob (copy, index: 4)
@@ -683,7 +749,7 @@ function v6.Init(a18)
                     ui (copy, index: 6)
                     theme (copy, index: 7)
                 ]]
-                v38 = {item = item, track = ui5, knob = knob}
+                v43 = {item = item, track = ui5, knob = knob}
 
                 if ui2 then
                     ui2.ScrollingEnabled = false
@@ -694,21 +760,23 @@ function v6.Init(a18)
         )
     end
 
-    local function sessionSwitch(a136)
+    local function sessionSwitch(a142)
         --[[
           name: sessionSwitch
-          line: 599
+          line: 624
           upvalues:
-            a18 (copy, index: 1)
+            a23 (copy, index: 1)
         ]]
-        if a136 == "moveDebug" then
-            return a18.MoveDebugShown, a18.MoveDebugToggle
+        if a142 == "moveDebug" then
+            return a23.MoveDebugShown, a23.MoveDebugToggle
         end
-        if a136 == "bodySmoothing" then
-            return a18.BodySmoothingOn, a18.BodySmoothingToggle
+
+        if a142 == "bodySmoothing" then
+            return a23.BodySmoothingOn, a23.BodySmoothingToggle
         end
-        if a136 == "premiumTest" then
-            return a18.PremiumTestOn, a18.PremiumTestToggle
+
+        if a142 == "premiumTest" then
+            return a23.PremiumTestOn, a23.PremiumTestToggle
         end
 
         return nil, nil
@@ -717,303 +785,303 @@ function v6.Init(a18)
     local function switchRow(ui2, layoutOrder, item)
         --[[
           name: switchRow
-          line: 610
+          line: 635
           upvalues:
             rowBase (copy, index: 1)
             ui (copy, index: 2)
-            v37 (ref,  index: 3)
+            v42 (ref,  index: 3)
             textBlock (copy, index: 4)
             hookRowFeedback (copy, index: 5)
             selectedObject (ref,  index: 6)
-            v27 (ref,  index: 7)
-            a18 (copy, index: 8)
+            v32 (ref,  index: 7)
+            a23 (copy, index: 8)
             SettingsStore (copy, index: 9)
-            v28 (ref,  index: 10)
+            v33 (ref,  index: 10)
         ]]
         local key = item.key
-        local parent, v143 = rowBase("TextButton", ui2, layoutOrder, item)
-        local v144 = ui.Switch({Width = v37.switchW, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v37.pad, 0.5, 0), Parent = parent})
-        textBlock(parent, item, v37.switchW)
-        hookRowFeedback(parent, v143)
+        local parent, v149 = rowBase("TextButton", ui2, layoutOrder, item)
+        local v150 = ui.Switch({Width = v42.switchW, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v42.pad, 0.5, 0), Parent = parent})
+        textBlock(parent, item, v42.switchW)
+        hookRowFeedback(parent, v149)
         selectedObject = selectedObject or parent
 
-        v27[key] = function(a145, a146)
+        v32[key] = function(a151, a152)
             --[[
-              line: 623
+              line: 648
               upvalues:
                 item (copy, index: 1)
                 key (copy, index: 2)
-                a18 (copy, index: 3)
-                v144 (copy, index: 4)
+                a23 (copy, index: 3)
+                v150 (copy, index: 4)
             ]]
-            local v147
+            local v153
 
             if not item.session then
-                v144:Set(0.5 <= a145, a146)
+                v150:Set(0.5 <= a151, a152)
                 return
             end
 
             local key2 = key
 
             if key2 == "moveDebug" then
-                v147 = a18.MoveDebugShown
-                local _ = a18.MoveDebugToggle
+                v153 = a23.MoveDebugShown
+                local _ = a23.MoveDebugToggle
             elseif key2 == "bodySmoothing" then
-                v147 = a18.BodySmoothingOn
-                local _ = a18.BodySmoothingToggle
+                v153 = a23.BodySmoothingOn
+                local _ = a23.BodySmoothingToggle
             elseif key2 == "premiumTest" then
-                v147 = a18.PremiumTestOn
-                local _ = a18.PremiumTestToggle
+                v153 = a23.PremiumTestOn
+                local _ = a23.PremiumTestToggle
             else
-                v147 = nil
+                v153 = nil
             end
 
-            local v152 = v147 ~= nil and v147() == true
-            v144:Set(v152, a146)
+            local v158 = v153 ~= nil and v153() == true
+            v150:Set(v158, a152)
         end
 
         local function flip()
             --[[
               name: flip
-              line: 631
+              line: 656
               upvalues:
                 item (copy, index: 1)
                 key (copy, index: 2)
-                a18 (copy, index: 3)
-                v144 (copy, index: 4)
+                a23 (copy, index: 3)
+                v150 (copy, index: 4)
                 SettingsStore (copy, index: 5)
             ]]
             if not item.session then
                 local pitch
-                local v155 = SettingsStore.Get(key) < 0.5
+                local v161 = SettingsStore.Get(key) < 0.5
                 local set = SettingsStore.Set
-                local v157 = v155 and 1 or 0
-                set(key, v157, true)
-                local play = a18.Sounds.Play
-                local v159 = {}
+                local v163 = v161 and 1 or 0
+                set(key, v163, true)
+                local play = a23.Sounds.Play
+                local v165 = {}
 
-                if v155 then
+                if v161 then
                     pitch = 1.08
                 else
                     pitch = 0.94
                 end
 
-                v159.pitch = pitch
-                play("Click", v159)
+                v165.pitch = pitch
+                play("Click", v165)
 
                 return
             end
 
-            local v160, v161
+            local v166, v167
             local pitch
             local key2 = key
 
             if key2 == "moveDebug" then
-                v161 = a18.MoveDebugShown
-                v160 = a18.MoveDebugToggle
+                v167 = a23.MoveDebugShown
+                v166 = a23.MoveDebugToggle
             elseif key2 == "bodySmoothing" then
-                v161 = a18.BodySmoothingOn
-                v160 = a18.BodySmoothingToggle
+                v167 = a23.BodySmoothingOn
+                v166 = a23.BodySmoothingToggle
             elseif key2 == "premiumTest" then
-                v161 = a18.PremiumTestOn
-                v160 = a18.PremiumTestToggle
+                v167 = a23.PremiumTestOn
+                v166 = a23.PremiumTestToggle
             else
-                v160, v161 = nil, nil
+                v166, v167 = nil, nil
             end
 
-            if v160 then
-                v160()
+            if v166 then
+                v166()
             end
 
-            local v164 = false
+            local v170 = false
 
-            if v161 == nil then
-                v164 = a18
+            if v167 == nil then
+                v170 = a23
             else
-                v164 = v161() == true
-                v164 = a18
+                v170 = v167() == true
+                v170 = a23
             end
 
-            v144:Set(v164, false)
-            local play = v164.Sounds.Play
-            local v166 = {}
+            v150:Set(v170, false)
+            local play = v170.Sounds.Play
+            local v172 = {}
 
-            if v164 then
+            if v170 then
                 pitch = 1.08
             else
                 pitch = 0.94
             end
 
-            v166.pitch = pitch
-            play("Click", v166)
+            v172.pitch = pitch
+            play("Click", v172)
         end
 
-        v28[key] = flip
+        v33[key] = flip
         parent.Activated:Connect(flip)
     end
 
     local function actionRow(ui2, layoutOrder, item)
         --[[
           name: actionRow
-          line: 650
+          line: 675
           upvalues:
             rowBase (copy, index: 1)
             ui (copy, index: 2)
-            v37 (ref,  index: 3)
+            v42 (ref,  index: 3)
             fonts (copy, index: 4)
             colors (copy, index: 5)
             textBlock (copy, index: 6)
             hookRowFeedback (copy, index: 7)
             selectedObject (ref,  index: 8)
-            a18 (copy, index: 9)
+            a23 (copy, index: 9)
         ]]
-        local parent, v172 = rowBase("TextButton", ui2, layoutOrder, item)
-        local v173 = item.button and 120 or 90
-        local parent2 = ui.new("Frame", {Name = "Edit", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v37.pad, 0.5, 0), Size = UDim2.fromOffset(v173, v37.label + 8), (ui.List(Enum.FillDirection.Horizontal, 4, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center)), Parent = parent})
-        ui.new("TextLabel", {Name = "Text", LayoutOrder = 1, Text = item.button or "EDIT", FontFace = fonts.Heavy, TextSize = v37.value, TextColor3 = colors.Accent, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.new(0, 0, 1, 0), Parent = parent2})
-        ui.Icon("chevRight", v37.value, colors.Accent, {LayoutOrder = 2, Parent = parent2})
-        textBlock(parent, item, v173)
-        hookRowFeedback(parent, v172)
+        local parent, v178 = rowBase("TextButton", ui2, layoutOrder, item)
+        local v179 = item.button and 120 or 90
+        local parent2 = ui.new("Frame", {Name = "Edit", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v42.pad, 0.5, 0), Size = UDim2.fromOffset(v179, v42.label + 8), (ui.List(Enum.FillDirection.Horizontal, 4, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center)), Parent = parent})
+        ui.new("TextLabel", {Name = "Text", LayoutOrder = 1, Text = item.button or "EDIT", FontFace = fonts.Heavy, TextSize = v42.value, TextColor3 = colors.Accent, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.new(0, 0, 1, 0), Parent = parent2})
+        ui.Icon("chevRight", v42.value, colors.Accent, {LayoutOrder = 2, Parent = parent2})
+        textBlock(parent, item, v179)
+        hookRowFeedback(parent, v178)
         selectedObject = selectedObject or parent
 
         parent.Activated:Connect(
             function()
                 --[[
-                  line: 676
+                  line: 701
                   upvalues:
-                    a18 (copy, index: 1)
+                    a23 (copy, index: 1)
                     item (copy, index: 2)
                 ]]
-                a18.Sounds.Play("Click")
+                a23.Sounds.Play("Click")
 
                 if item.run ~= "replayNewPlayer" and item.run ~= "replayFullHub" then
                     if item.run == "showNews" then
-                        a18.MenuManager.Open("News")
+                        a23.MenuManager.Open("News")
                         return
                     end
 
-                    if a18.OpenTouchEditor then
-                        a18.OpenTouchEditor()
+                    if a23.OpenTouchEditor then
+                        a23.OpenTouchEditor()
                     end
 
                     return
                 end
 
-                if a18.ReplayNewPlayer then
-                    task.spawn(a18.ReplayNewPlayer, item.run == "replayFullHub")
+                if a23.ReplayNewPlayer then
+                    task.spawn(a23.ReplayNewPlayer, item.run == "replayFullHub")
                 end
             end
         )
     end
 
-    local v175 = {}
-    local v176 = nil
+    local v181 = {}
+    local v182 = nil
 
     for _, action in Keybinds.ACTIONS do
         if action.group ~= "items" or action.max ~= 1 then
-            table.insert(v175, {items = false, label = action.label, ids = {action.id}})
+            table.insert(v181, {items = false, label = action.label, ids = {action.id}})
         else
-            if not v176 then
-                v176 = {label = "ITEMS", items = true, ids = {}}
-                table.insert(v175, v176)
+            if not v182 then
+                v182 = {label = "ITEMS", items = true, ids = {}}
+                table.insert(v181, v182)
             end
 
-            table.insert(v176.ids, action.id)
+            table.insert(v182.ids, action.id)
         end
     end
 
-    local v179 = {}
-    local v180 = nil
+    local v185 = {}
+    local v186 = nil
     local ui4 = nil
     local count2 = 0
     local void = colors.Void
     local ui5 = nil
 
-    local function paintChip(a186)
+    local function paintChip(a192)
         --[[
           name: paintChip
-          line: 716
+          line: 741
           upvalues:
             Keybinds (copy, index: 1)
             colors (copy, index: 2)
             ui5 (ref,  index: 3)
         ]]
-        local v187 = Keybinds.Get(a186.id)
-        local v188 = v187[a186.slot]
-        a186.label.Text = not v188 and "—"
-            or (if a186.items then Keybinds.CapFor(v188) or "?" else Keybinds.Display(v188))
-        a186.label.TextColor3 = if v188 then colors.Text else colors.TextMuted
-        a186.button.BackgroundTransparency = v188 and 0.35 or 0.72
+        local v193 = Keybinds.Get(a192.id)
+        local v194 = v193[a192.slot]
+        a192.label.Text = not v194 and "—"
+            or (if a192.items then Keybinds.CapFor(v194) or "?" else Keybinds.Display(v194))
+        a192.label.TextColor3 = if v194 then colors.Text else colors.TextMuted
+        a192.button.BackgroundTransparency = v194 and 0.35 or 0.72
 
-        if ui5 ~= a186.button then
-            a186.stroke.Color = colors.Stroke
-            a186.stroke.Transparency = v188 and 0.8 or 0.9
+        if ui5 ~= a192.button then
+            a192.stroke.Color = colors.Stroke
+            a192.stroke.Transparency = v194 and 0.8 or 0.9
         end
     end
 
     local function paintKeybinds()
         --[[
           name: paintKeybinds
-          line: 726
+          line: 751
           upvalues:
-            v179 (ref,  index: 1)
+            v185 (ref,  index: 1)
             paintChip (copy, index: 2)
-            v180 (ref,  index: 3)
+            v186 (ref,  index: 3)
             Keybinds (copy, index: 4)
         ]]
-        for _, v191 in v179 do
-            for _, v193 in v191 do
-                paintChip(v193)
+        for _, v197 in v185 do
+            for _, v199 in v197 do
+                paintChip(v199)
             end
         end
 
-        if v180 then
-            v180:SetEnabled(not Keybinds.AllDefault())
+        if v186 then
+            v186:SetEnabled(not Keybinds.AllDefault())
         end
     end
 
-    local function flashChips(a195)
+    local function flashChips(a201)
         --[[
           name: flashChips
-          line: 736
+          line: 761
           upvalues:
-            v179 (ref,  index: 1)
+            v185 (ref,  index: 1)
             colors (copy, index: 2)
             ui (copy, index: 3)
             void (copy, index: 4)
             paintChip (copy, index: 5)
             theme (copy, index: 6)
         ]]
-        local v196 = v179[a195] or {}
+        local v202 = v185[a201] or {}
 
-        for _, v198 in v196 do
-            v198.button.BackgroundColor3 = colors.AccentDark
-            v198.button.BackgroundTransparency = 0.05
-            ui.Tween(v198.button, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = void})
+        for _, v204 in v202 do
+            v204.button.BackgroundColor3 = colors.AccentDark
+            v204.button.BackgroundTransparency = 0.05
+            ui.Tween(v204.button, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = void})
 
             task.delay(
                 0.7,
                 function()
                     --[[
-                      line: 741
+                      line: 766
                       upvalues:
-                        v198 (copy, index: 1)
+                        v204 (copy, index: 1)
                         paintChip (copy, index: 2)
                     ]]
-                    if v198.button.Parent then
-                        paintChip(v198)
+                    if v204.button.Parent then
+                        paintChip(v204)
                     end
                 end
             )
 
-            ui.Pop(v198.button, 0.25, theme.Tween.PopSmall)
+            ui.Pop(v204.button, 0.25, theme.Tween.PopSmall)
         end
     end
 
     local function notice(text)
         --[[
           name: notice
-          line: 749
+          line: 774
           upvalues:
             ui4 (ref,  index: 1)
             count2 (ref,  index: 2)
@@ -1026,7 +1094,7 @@ function v6.Init(a18)
         end
 
         count2 += 1
-        local v202 = count2
+        local v208 = count2
         ui2.Text = text
         ui2.TextTransparency = 0
 
@@ -1034,87 +1102,87 @@ function v6.Init(a18)
             4,
             function()
                 --[[
-                  line: 758
+                  line: 783
                   upvalues:
-                    v202 (copy, index: 1)
+                    v208 (copy, index: 1)
                     count2 (ref,  index: 2)
                     ui2 (copy, index: 3)
                     ui (copy, index: 4)
                     theme (copy, index: 5)
                 ]]
-                if v202 == count2 and ui2.Parent then
+                if v208 == count2 and ui2.Parent then
                     ui.Tween(ui2, theme.Tween.Smooth, {TextTransparency = 1})
                 end
             end
         )
     end
 
-    local function actionLabel(a204)
+    local function actionLabel(a210)
         --[[
           name: actionLabel
-          line: 764
+          line: 789
           upvalues:
             Keybinds (copy, index: 1)
         ]]
-        return if const v205 = Keybinds.Action(a204) then v205.label else a204
+        return if const v211 = Keybinds.Action(a210) then v211.label else a210
     end
 
-    local v206 = nil
-    local v207 = nil
+    local v212 = nil
+    local v213 = nil
     local count3 = 0
     local sel = nil
-    local v210 = 0
+    local v216 = 0
 
     local function releaseSink()
         --[[
           name: releaseSink
-          line: 786
+          line: 811
           upvalues:
-            v206 (ref, index: 1)
+            v212 (ref, index: 1)
         ]]
-        local v212 = v206
+        local v218 = v212
 
-        if v212 and v212.box:IsFocused() then
-            v212.box:ReleaseFocus()
+        if v218 and v218.box:IsFocused() then
+            v218.box:ReleaseFocus()
         end
     end
 
     local function closeCapture()
         --[[
           name: closeCapture
-          line: 792
+          line: 817
           upvalues:
-            v207 (ref,  index: 1)
+            v213 (ref,  index: 1)
             count3 (ref,  index: 2)
-            a18 (copy, index: 3)
-            v206 (ref,  index: 4)
-            v210 (ref,  index: 5)
+            a23 (copy, index: 3)
+            v212 (ref,  index: 4)
+            v216 (ref,  index: 5)
             sel (ref,  index: 6)
-            v25 (copy, index: 7)
+            v30 (copy, index: 7)
             ui (copy, index: 8)
             guiService (copy, index: 9)
         ]]
-        local v214 = v207
-        v207 = nil
+        local v220 = v213
+        v213 = nil
         count3 += 1
-        a18.PadCapturing = false
+        a23.PadCapturing = false
 
-        if v206 then
-            v206.layer.Visible = false
+        if v212 then
+            v212.layer.Visible = false
         end
 
-        local v215 = v206
+        local v221 = v212
 
-        if v215 and v215.box:IsFocused() then
-            v215.box:ReleaseFocus()
+        if v221 and v221.box:IsFocused() then
+            v221.box:ReleaseFocus()
         end
 
-        if v214 and v214.pad then
-            v210 = os.clock() + 0.25
-            local sel2 = v214.sel
+        if v220 and v220.pad then
+            v216 = os.clock() + 0.25
+            local sel2 = v220.sel
             sel = sel2
 
-            if sel2 and v25.IsOpen and ui.Gamepad and sel2.Parent and guiService.SelectedObject == nil then
+            if sel2 and v30.IsOpen and ui.Gamepad and sel2.Parent and guiService.SelectedObject == nil then
                 guiService.SelectedObject = sel2
             end
         end
@@ -1123,68 +1191,68 @@ function v6.Init(a18)
     local function padIdle()
         --[[
           name: padIdle
-          line: 811
+          line: 836
           upvalues:
-            v206 (ref,  index: 1)
-            v207 (ref,  index: 2)
+            v212 (ref,  index: 1)
+            v213 (ref,  index: 2)
             colors (copy, index: 3)
         ]]
-        local v218 = v206
-        local pad = v207 ~= nil and v207.pad == true
-        v218.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
-        v218.line1.TextColor3 = colors.Text
-        v218.line2.Text = "or click here with a mouse button"
-        v218.line2.Visible = not pad
-        v218.holdHint.Visible = pad
-        v218.padStroke.Color = colors.Accent
+        local v224 = v212
+        local pad = v213 ~= nil and v213.pad == true
+        v224.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
+        v224.line1.TextColor3 = colors.Text
+        v224.line2.Text = "or click here with a mouse button"
+        v224.line2.Visible = not pad
+        v224.holdHint.Visible = pad
+        v224.padStroke.Color = colors.Accent
     end
 
     local function refuse(text)
         --[[
           name: refuse
-          line: 821
+          line: 846
           upvalues:
-            v206 (ref,  index: 1)
+            v212 (ref,  index: 1)
             count3 (ref,  index: 2)
-            v207 (ref,  index: 3)
+            v213 (ref,  index: 3)
             colors (copy, index: 4)
             ui (copy, index: 5)
-            a18 (copy, index: 6)
+            a23 (copy, index: 6)
         ]]
-        local v222 = v206
+        local v228 = v212
         count3 += 1
-        local v223 = count3
-        local pad = v207 ~= nil and v207.pad == true
-        v222.line1.Text = string.upper(text)
-        v222.line1.TextColor3 = colors.Danger
-        v222.line2.Text = pad and "Pick another button" or "Pick another key"
-        v222.line2.Visible = true
-        v222.holdHint.Visible = false
-        v222.padStroke.Color = colors.Danger
-        ui.Shake(v222.pad, 6)
-        a18.Sounds.Play("Error")
+        local v229 = count3
+        local pad = v213 ~= nil and v213.pad == true
+        v228.line1.Text = string.upper(text)
+        v228.line1.TextColor3 = colors.Danger
+        v228.line2.Text = pad and "Pick another button" or "Pick another key"
+        v228.line2.Visible = true
+        v228.holdHint.Visible = false
+        v228.padStroke.Color = colors.Danger
+        ui.Shake(v228.pad, 6)
+        a23.Sounds.Play("Error")
 
         task.delay(
             1.8,
             function()
                 --[[
-                  line: 834
+                  line: 859
                   upvalues:
-                    v223 (copy, index: 1)
+                    v229 (copy, index: 1)
                     count3 (ref,  index: 2)
-                    v207 (ref,  index: 3)
-                    v206 (ref,  index: 4)
+                    v213 (ref,  index: 3)
+                    v212 (ref,  index: 4)
                     colors (copy, index: 5)
                 ]]
-                if v223 == count3 and v207 then
-                    local v225 = v206
-                    local pad = v207 ~= nil and v207.pad == true
-                    v225.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
-                    v225.line1.TextColor3 = colors.Text
-                    v225.line2.Text = "or click here with a mouse button"
-                    v225.line2.Visible = not pad
-                    v225.holdHint.Visible = pad
-                    v225.padStroke.Color = colors.Accent
+                if v229 == count3 and v213 then
+                    local v231 = v212
+                    local pad = v213 ~= nil and v213.pad == true
+                    v231.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
+                    v231.line1.TextColor3 = colors.Text
+                    v231.line2.Text = "or click here with a mouse button"
+                    v231.line2.Visible = not pad
+                    v231.holdHint.Visible = pad
+                    v231.padStroke.Color = colors.Accent
                 end
             end
         )
@@ -1193,12 +1261,12 @@ function v6.Init(a18)
     local function commit(name: string)
         --[[
           name: commit
-          line: 840
+          line: 865
           upvalues:
-            v207 (ref,  index: 1)
+            v213 (ref,  index: 1)
             closeCapture (copy, index: 2)
             Keybinds (copy, index: 3)
-            a18 (copy, index: 4)
+            a23 (copy, index: 4)
             SettingsStore (copy, index: 5)
             flashChips (copy, index: 6)
             ui4 (ref,  index: 7)
@@ -1206,38 +1274,38 @@ function v6.Init(a18)
             ui (copy, index: 9)
             theme (copy, index: 10)
         ]]
-        local v229 = v207
-        if not v229 then
+        local v235 = v213
+        if not v235 then
             return
         end
 
         closeCapture()
-        local v230, v231, v232 = Keybinds.Assign(v229.id, v229.slot, name)
+        local v236, v237, v238 = Keybinds.Assign(v235.id, v235.slot, name)
 
-        if #v230 == 0 then
-            a18.Sounds.Play("Click")
+        if #v236 == 0 then
+            a23.Sounds.Play("Click")
             return
         end
 
-        SettingsStore.SaveKeybinds(v230)
-        a18.Sounds.Play("Select")
-        flashChips(v229.id)
+        SettingsStore.SaveKeybinds(v236)
+        a23.Sounds.Play("Select")
+        flashChips(v235.id)
 
-        if v231 then
-            flashChips(v231)
-            local v233 = v232 or {}
+        if v237 then
+            flashChips(v237)
+            local v239 = v238 or {}
 
-            if #v233 == 0 then
+            if #v239 == 0 then
                 local stringFormat = string.format
-                local v236 = if const v235 = Keybinds.Action(v231) then v235.label else v231
-                local text = stringFormat("%s IS NOW UNBOUND", v236)
+                local v242 = if const v241 = Keybinds.Action(v237) then v241.label else v237
+                local text = stringFormat("%s IS NOW UNBOUND", v242)
                 local ui2 = ui4
                 if not ui2 then
                     return
                 end
 
                 count2 += 1
-                local v239 = count2
+                local v245 = count2
                 ui2.Text = text
                 ui2.TextTransparency = 0
 
@@ -1245,15 +1313,15 @@ function v6.Init(a18)
                     4,
                     function()
                         --[[
-                          line: 758
+                          line: 783
                           upvalues:
-                            v239 (copy, index: 1)
+                            v245 (copy, index: 1)
                             count2 (ref,  index: 2)
                             ui2 (copy, index: 3)
                             ui (copy, index: 4)
                             theme (copy, index: 5)
                         ]]
-                        if v239 == count2 and ui2.Parent then
+                        if v245 == count2 and ui2.Parent then
                             ui.Tween(ui2, theme.Tween.Smooth, {TextTransparency = 1})
                         end
                     end
@@ -1263,15 +1331,15 @@ function v6.Init(a18)
             end
 
             local stringFormat = string.format
-            local v242 = if const v241 = Keybinds.Action(v231) then v241.label else v231
-            local text = stringFormat("SWAPPED · %s NOW USES %s", v242, Keybinds.Display(v233[1]))
+            local v248 = if const v247 = Keybinds.Action(v237) then v247.label else v237
+            local text = stringFormat("SWAPPED · %s NOW USES %s", v248, Keybinds.Display(v239[1]))
             local ui3 = ui4
             if not ui3 then
                 return
             end
 
             count2 += 1
-            local v245 = count2
+            local v251 = count2
             ui3.Text = text
             ui3.TextTransparency = 0
 
@@ -1279,15 +1347,15 @@ function v6.Init(a18)
                 4,
                 function()
                     --[[
-                      line: 758
+                      line: 783
                       upvalues:
-                        v245 (copy, index: 1)
+                        v251 (copy, index: 1)
                         count2 (ref,  index: 2)
                         ui3 (copy, index: 3)
                         ui (copy, index: 4)
                         theme (copy, index: 5)
                     ]]
-                    if v245 == count2 and ui3.Parent then
+                    if v251 == count2 and ui3.Parent then
                         ui.Tween(ui3, theme.Tween.Smooth, {TextTransparency = 1})
                     end
                 end
@@ -1298,44 +1366,44 @@ function v6.Init(a18)
     local function buildCapture()
         --[[
           name: buildCapture
-          line: 864
+          line: 889
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
             theme (copy, index: 3)
-            v25 (copy, index: 4)
+            v30 (copy, index: 4)
             closeCapture (copy, index: 5)
             fonts (copy, index: 6)
-            v207 (ref,  index: 7)
+            v213 (ref,  index: 7)
             Keybinds (copy, index: 8)
             SettingsStore (copy, index: 9)
             flashChips (copy, index: 10)
         ]]
         local newUi = ui.new
-        local v248 = {Name = "KeyCapture", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, Text = "", AutoButtonColor = false, Selectable = false, Visible = false, ZIndex = 50, [1] = (ui.Corner((theme.Radius.Window
-            or UDim.new(0, 18)))), Parent = v25.Holder}
-        local ui2 = newUi("TextButton", v248)
+        local v254 = {Name = "KeyCapture", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, Text = "", AutoButtonColor = false, Selectable = false, Visible = false, ZIndex = 50, [1] = (ui.Corner((theme.Radius.Window
+            or UDim.new(0, 18)))), Parent = v30.Holder}
+        local ui2 = newUi("TextButton", v254)
         ui2.Activated:Connect(closeCapture)
-        local v250 = ui.Panel({Name = "Card", BackgroundTransparency = 0.02, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(480, 330), Radius = UDim.new(0, 16), Parent = ui2})
-        ui.new("TextButton", {Name = "Sink", BackgroundTransparency = 1, Text = "", Selectable = false, ZIndex = 51, Size = UDim2.fromScale(1, 1), Parent = v250})
-        local eyebrow = ui.new("TextLabel", {Name = "Eyebrow", Text = "REBIND", TextSize = 15, ZIndex = 52, Position = UDim2.fromOffset(0, 22), Size = UDim2.new(1, 0, 0, 18), FontFace = fonts.Heavy, TextColor3 = colors.TextMuted, Parent = v250})
-        local title = ui.DisplayText({Name = "Title", Text = "", TextSize = 34, ZIndex = 52, Position = UDim2.fromOffset(0, 42), Size = UDim2.new(1, 0, 0, 38), TextColor3 = colors.Text, Parent = v250})
-        local now = ui.new("TextLabel", {Name = "Now", Text = "", TextSize = 16, RichText = true, ZIndex = 52, Position = UDim2.fromOffset(0, 82), Size = UDim2.new(1, 0, 0, 20), FontFace = fonts.Bold, TextColor3 = colors.TextDim, Parent = v250})
-        local ui3 = ui.new("Frame", {Name = "NowPad", Position = UDim2.fromOffset(0, 80), Size = UDim2.new(1, 0, 0, 24), Visible = false, (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v250})
+        local v256 = ui.Panel({Name = "Card", BackgroundTransparency = 0.02, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(480, 330), Radius = UDim.new(0, 16), Parent = ui2})
+        ui.new("TextButton", {Name = "Sink", BackgroundTransparency = 1, Text = "", Selectable = false, ZIndex = 51, Size = UDim2.fromScale(1, 1), Parent = v256})
+        local eyebrow = ui.new("TextLabel", {Name = "Eyebrow", Text = "REBIND", TextSize = 15, ZIndex = 52, Position = UDim2.fromOffset(0, 22), Size = UDim2.new(1, 0, 0, 18), FontFace = fonts.Heavy, TextColor3 = colors.TextMuted, Parent = v256})
+        local title = ui.DisplayText({Name = "Title", Text = "", TextSize = 34, ZIndex = 52, Position = UDim2.fromOffset(0, 42), Size = UDim2.new(1, 0, 0, 38), TextColor3 = colors.Text, Parent = v256})
+        local now = ui.new("TextLabel", {Name = "Now", Text = "", TextSize = 16, RichText = true, ZIndex = 52, Position = UDim2.fromOffset(0, 82), Size = UDim2.new(1, 0, 0, 20), FontFace = fonts.Bold, TextColor3 = colors.TextDim, Parent = v256})
+        local ui3 = ui.new("Frame", {Name = "NowPad", Position = UDim2.fromOffset(0, 80), Size = UDim2.new(1, 0, 0, 24), Visible = false, (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v256})
         ui.new("TextLabel", {Name = "Label", Text = "NOW", TextSize = 16, LayoutOrder = 1, ZIndex = 52, FontFace = fonts.Bold, TextColor3 = colors.TextDim, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 20), Parent = ui3})
         local nowCap = ui.PadCap(Enum.KeyCode.ButtonA, {Height = 24, LayoutOrder = 2, ZIndex = 52, Parent = ui3})
-        local ui4 = ui.new("Frame", {Name = "Pad", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 114), Size = UDim2.new(1, -56, 0, 112), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.4, ZIndex = 52, (ui.Corner(14)), Parent = v250})
+        local ui4 = ui.new("Frame", {Name = "Pad", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 114), Size = UDim2.new(1, -56, 0, 112), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.4, ZIndex = 52, (ui.Corner(14)), Parent = v256})
         local padStroke = ui.Stroke(colors.Accent, 2, 0.1)
         padStroke.Parent = ui4
-        local v258 = ui.DisplayText({Name = "Line1", Text = "PRESS A KEY", TextSize = 28, TextScaled = true, ZIndex = 53, Position = UDim2.fromOffset(12, 26), Size = UDim2.new(1, -24, 0, 32), TextColor3 = colors.Text, Parent = ui4})
-        ui.new("UITextSizeConstraint", {MaxTextSize = 28, MinTextSize = 12, Parent = v258})
+        local v264 = ui.DisplayText({Name = "Line1", Text = "PRESS A KEY", TextSize = 28, TextScaled = true, ZIndex = 53, Position = UDim2.fromOffset(12, 26), Size = UDim2.new(1, -24, 0, 32), TextColor3 = colors.Text, Parent = ui4})
+        ui.new("UITextSizeConstraint", {MaxTextSize = 28, MinTextSize = 12, Parent = v264})
         local line2 = ui.new("TextLabel", {Name = "Line2", Text = "", TextSize = 17, ZIndex = 53, Position = UDim2.fromOffset(12, 64), Size = UDim2.new(1, -24, 0, 20), FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, Parent = ui4})
         local ui5 = ui.new("Frame", {Name = "HoldHint", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 62), Size = UDim2.new(1, -24, 0, 26), Visible = false, (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = ui4})
 
         local function hintText(text: string, layoutOrder: number)
             --[[
               name: hintText
-              line: 990
+              line: 1015
               upvalues:
                 ui (copy, index: 1)
                 fonts (copy, index: 2)
@@ -1361,56 +1429,56 @@ function v6.Init(a18)
                 AnchorPoint = Vector2.new(0, 1),
                 Position = UDim2.new(0, 28, 1, -24),
                 Size = UDim2.fromOffset(200, 54),
-                Parent = v250,
+                Parent = v256,
                 OnClick = (function()
                     --[[
                       name: OnClick
-                      line: 1037
+                      line: 1062
                       upvalues:
-                        v207 (ref,  index: 1)
+                        v213 (ref,  index: 1)
                         closeCapture (copy, index: 2)
                         Keybinds (copy, index: 3)
                         SettingsStore (copy, index: 4)
                         flashChips (copy, index: 5)
                     ]]
-                    local v268 = v207
-                    if not v268 then
+                    local v274 = v213
+                    if not v274 then
                         return
                     end
 
                     closeCapture()
-                    local v269 = Keybinds.Get(v268.id)
+                    local v275 = Keybinds.Get(v274.id)
 
-                    if v269[v268.slot] then
-                        Keybinds.Clear(v268.id, v268.slot)
-                        SettingsStore.SaveKeybinds({v268.id})
-                        flashChips(v268.id)
+                    if v275[v274.slot] then
+                        Keybinds.Clear(v274.id, v274.slot)
+                        SettingsStore.SaveKeybinds({v274.id})
+                        flashChips(v274.id)
                     end
                 end)
             }
         )
 
-        local cancel = ui.Button({Name = "Cancel", Text = "CANCEL", TextSize = 20, Style = "Dark", ZIndex = 53, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -24), Size = UDim2.fromOffset(200, 54), Parent = v250, OnClick = closeCapture})
+        local cancel = ui.Button({Name = "Cancel", Text = "CANCEL", TextSize = 20, Style = "Dark", ZIndex = 53, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -28, 1, -24), Size = UDim2.fromOffset(200, 54), Parent = v256, OnClick = closeCapture})
         local box = ui.new("TextBox", {Name = "KeySink", BackgroundTransparency = 1, TextTransparency = 1, Text = "", ClearTextOnFocus = true, Selectable = false, ZIndex = 50, Size = UDim2.fromOffset(1, 1), Parent = ui2})
         box.FocusLost:Connect(
             function()
                 --[[
-                  line: 1075
+                  line: 1100
                   upvalues:
-                    v207 (ref,  index: 1)
+                    v213 (ref,  index: 1)
                     ui2 (copy, index: 2)
                     box (copy, index: 3)
                 ]]
                 task.defer(
                     function()
                         --[[
-                          line: 1076
+                          line: 1101
                           upvalues:
-                            v207 (ref,  index: 1)
+                            v213 (ref,  index: 1)
                             ui2 (copy, index: 2)
                             box (copy, index: 3)
                         ]]
-                        if v207 and not v207.pad and ui2.Visible and not box:IsFocused() then
+                        if v213 and not v213.pad and ui2.Visible and not box:IsFocused() then
                             box:CaptureFocus()
                         end
                     end
@@ -1421,7 +1489,7 @@ function v6.Init(a18)
         box:GetPropertyChangedSignal("Text"):Connect(
             function()
                 --[[
-                  line: 1082
+                  line: 1107
                   upvalues:
                     box (copy, index: 1)
                 ]]
@@ -1436,44 +1504,44 @@ function v6.Init(a18)
             0.03333333333333333,
             function()
                 --[[
-                  line: 1087
+                  line: 1112
                   upvalues:
                     ui2 (copy, index: 1)
-                    v207 (ref,  index: 2)
+                    v213 (ref,  index: 2)
                     padStroke (copy, index: 3)
                 ]]
-                if ui2.Visible and v207 then
+                if ui2.Visible and v213 then
                     padStroke.Transparency = (((math.sin(os.clock() * 5) * 0.5) + 0.5) * 0.35) + 0.15
                 end
             end
         )
 
-        return {layer = ui2, card = v250, eyebrow = eyebrow, title = title, now = now, pad = ui4, padStroke = padStroke, line1 = v258, line2 = line2, clear = clear, cancel = cancel, box = box, nowPad = ui3, nowCap = nowCap, holdHint = ui5, holdCap = holdCap, hold = ui6, holdFill = holdFill}
+        return {layer = ui2, card = v256, eyebrow = eyebrow, title = title, now = now, pad = ui4, padStroke = padStroke, line1 = v264, line2 = line2, clear = clear, cancel = cancel, box = box, nowPad = ui3, nowCap = nowCap, holdHint = ui5, holdCap = holdCap, hold = ui6, holdFill = holdFill}
     end
 
-    local function openCapture(id, a274)
+    local function openCapture(id, a280)
         --[[
           name: openCapture
-          line: 1098
+          line: 1123
           upvalues:
-            v206 (ref,  index: 1)
+            v212 (ref,  index: 1)
             buildCapture (copy, index: 2)
             Keybinds (copy, index: 3)
-            v207 (ref,  index: 4)
+            v213 (ref,  index: 4)
             count3 (ref,  index: 5)
-            a18 (copy, index: 6)
+            a23 (copy, index: 6)
             colors (copy, index: 7)
             ui (copy, index: 8)
         ]]
         local text
-        v206 = v206 or buildCapture()
-        local v276 = v206
-        local v277 = Keybinds.Get(id)
-        local slot = math.clamp(a274, 1, #v277 + 1)
-        v207 = {id = id, slot = slot, at = os.clock()}
+        v212 = v212 or buildCapture()
+        local v282 = v212
+        local v283 = Keybinds.Get(id)
+        local slot = math.clamp(a280, 1, #v283 + 1)
+        v213 = {id = id, slot = slot, at = os.clock()}
         count3 += 1
-        local v279 = Keybinds.Action(id)
-        local eyebrow = v276.eyebrow
+        local v285 = Keybinds.Action(id)
+        local eyebrow = v282.eyebrow
 
         if not (1 < slot) then
             text = "REBIND"
@@ -1482,65 +1550,65 @@ function v6.Init(a18)
         end
 
         eyebrow.Text = text
-        v276.title.Text = if v279 then v279.label else id
-        local v281 = v277[slot]
-        local rich = a18.Loc.Rich
-        local now = v276.now
-        local v284 = not v281 and "NOT BOUND"
-            or string.format("NOW  <font color=\"#FFFFFF\">%s</font>", Keybinds.Display(v281))
-        rich(now, v284)
-        v276.now.Visible = true
-        v276.nowPad.Visible = false
-        v276.hold.Visible = false
-        v276.cancel.Instance.Visible = true
-        v276.card.Size = UDim2.fromOffset(480, 330)
-        local v285 = v206
-        local pad = v207 ~= nil and v207.pad == true
-        v285.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
-        v285.line1.TextColor3 = colors.Text
-        v285.line2.Text = "or click here with a mouse button"
-        v285.line2.Visible = not pad
-        v285.holdHint.Visible = pad
-        v285.padStroke.Color = colors.Accent
-        local visible = v281 ~= nil
-        v276.clear.Instance.Visible = visible
-        v276.cancel.Instance.AnchorPoint = if visible then Vector2.new(1, 1) else Vector2.new(0.5, 1)
-        v276.cancel.Instance.Position = if visible then UDim2.new(1, -28, 1, -24) else UDim2.new(0.5, 0, 1, -24)
-        v276.layer.Visible = true
-        ui.Enter(v276.card, Vector2.new(0, 14), 0, UDim2.fromScale(0.5, 0.5))
-        a18.Sounds.Play("Click")
+        v282.title.Text = if v285 then v285.label else id
+        local v287 = v283[slot]
+        local rich = a23.Loc.Rich
+        local now = v282.now
+        local v290 = not v287 and "NOT BOUND"
+            or string.format("NOW  <font color=\"#FFFFFF\">%s</font>", Keybinds.Display(v287))
+        rich(now, v290)
+        v282.now.Visible = true
+        v282.nowPad.Visible = false
+        v282.hold.Visible = false
+        v282.cancel.Instance.Visible = true
+        v282.card.Size = UDim2.fromOffset(480, 330)
+        local v291 = v212
+        local pad = v213 ~= nil and v213.pad == true
+        v291.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
+        v291.line1.TextColor3 = colors.Text
+        v291.line2.Text = "or click here with a mouse button"
+        v291.line2.Visible = not pad
+        v291.holdHint.Visible = pad
+        v291.padStroke.Color = colors.Accent
+        local visible = v287 ~= nil
+        v282.clear.Instance.Visible = visible
+        v282.cancel.Instance.AnchorPoint = if visible then Vector2.new(1, 1) else Vector2.new(0.5, 1)
+        v282.cancel.Instance.Position = if visible then UDim2.new(1, -28, 1, -24) else UDim2.new(0.5, 0, 1, -24)
+        v282.layer.Visible = true
+        ui.Enter(v282.card, Vector2.new(0, 14), 0, UDim2.fromScale(0.5, 0.5))
+        a23.Sounds.Play("Click")
 
         task.defer(
             function()
                 --[[
-                  line: 1125
+                  line: 1150
                   upvalues:
-                    v207 (ref,  index: 1)
-                    v276 (copy, index: 2)
+                    v213 (ref,  index: 1)
+                    v282 (copy, index: 2)
                 ]]
-                if v207 and not v276.box:IsFocused() then
-                    v276.box:CaptureFocus()
+                if v213 and not v282.box:IsFocused() then
+                    v282.box:CaptureFocus()
                 end
             end
         )
     end
 
-    local function inside(a289, vector2: Vector2)
+    local function inside(a295, vector2: Vector2)
         --[[
           name: inside
-          line: 1131
+          line: 1156
         ]]
-        if not a289.Visible then
+        if not a295.Visible then
             return false
         end
 
-        local absolutePosition = a289.AbsolutePosition
-        local absoluteSize = a289.AbsoluteSize
-        local v293 = false
+        local absolutePosition = a295.AbsolutePosition
+        local absoluteSize = a295.AbsoluteSize
+        local v299 = false
         local x = vector2.X
 
         if absolutePosition.X <= x then
-            v293 = false
+            v299 = false
             local y = vector2.Y
 
             if absolutePosition.Y <= y then
@@ -1549,25 +1617,25 @@ function v6.Init(a18)
             end
         end
 
-        return v293
+        return v299
     end
 
     userInputService.InputBegan:Connect(
         function(input: InputObject)
             --[[
-              line: 1138
+              line: 1163
               upvalues:
-                v206 (ref,  index: 1)
-                v207 (ref,  index: 2)
+                v212 (ref,  index: 1)
+                v213 (ref,  index: 2)
                 Keybinds (copy, index: 3)
                 commit (copy, index: 4)
                 refuse (copy, index: 5)
                 closeCapture (copy, index: 6)
                 inside (copy, index: 7)
             ]]
-            local v297 = v206
+            local v303 = v212
 
-            if not v207 or not v297 or v207.pad then
+            if not v213 or not v303 or v213.pad then
                 return
             end
 
@@ -1579,13 +1647,13 @@ function v6.Init(a18)
                 end
 
                 local name = input.KeyCode.Name
-                local v300, v301 = Keybinds.Bindable(name)
-                if v300 then
+                local v306, v307 = Keybinds.Bindable(name)
+                if v306 then
                     commit(name)
                     return
                 end
 
-                refuse((v301 or "That key can't be used"))
+                refuse((v307 or "That key can't be used"))
 
                 return
             end
@@ -1596,12 +1664,12 @@ function v6.Init(a18)
             then
                 local vector2 = Vector2.new(input.Position.X, input.Position.Y)
 
-                if inside(v297.pad, vector2) then
+                if inside(v303.pad, vector2) then
                     commit(userInputType.Name)
                     return
                 end
 
-                if inside(v297.card, vector2) then
+                if inside(v303.card, vector2) then
                     return
                 end
 
@@ -1612,13 +1680,13 @@ function v6.Init(a18)
         end
     )
 
-    local function keyChip(parent, id, slot: number, a307, items: boolean, layoutOrder)
+    local function keyChip(parent, id, slot: number, a313, items: boolean, layoutOrder)
         --[[
           name: keyChip
-          line: 1168
+          line: 1193
           upvalues:
             ui (copy, index: 1)
-            v37 (ref,  index: 2)
+            v42 (ref,  index: 2)
             void (copy, index: 3)
             colors (copy, index: 4)
             fonts (copy, index: 5)
@@ -1626,20 +1694,20 @@ function v6.Init(a18)
             theme (copy, index: 7)
             Keybinds (copy, index: 8)
             openCapture (copy, index: 9)
-            v179 (ref,  index: 10)
+            v185 (ref,  index: 10)
             paintChip (copy, index: 11)
         ]]
-        local ui2 = ui.new("TextButton", {Name = id .. "_" .. slot, Size = UDim2.fromOffset(a307, v37.chipH), BackgroundColor3 = void, BackgroundTransparency = 0.35, AutoButtonColor = false, Text = "", Selectable = false, LayoutOrder = layoutOrder, (ui.Corner(8)), Parent = parent})
+        local ui2 = ui.new("TextButton", {Name = id .. "_" .. slot, Size = UDim2.fromOffset(a313, v42.chipH), BackgroundColor3 = void, BackgroundTransparency = 0.35, AutoButtonColor = false, Text = "", Selectable = false, LayoutOrder = layoutOrder, (ui.Corner(8)), Parent = parent})
         local stroke = ui.Stroke(colors.Stroke, 1, 0.8)
         stroke.Parent = ui2
-        local ui3 = ui.new("TextLabel", {Name = "Key", AutoLocalize = false, Text = "", TextScaled = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 0, v37.chipText + 2), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui2})
-        ui.new("UITextSizeConstraint", {MinTextSize = 9, MaxTextSize = v37.chipText, Parent = ui3})
-        local v313 = {button = ui2, label = ui3, stroke = stroke, id = id, slot = slot, items = items}
+        local ui3 = ui.new("TextLabel", {Name = "Key", AutoLocalize = false, Text = "", TextScaled = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 0, v42.chipText + 2), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui2})
+        ui.new("UITextSizeConstraint", {MinTextSize = 9, MaxTextSize = v42.chipText, Parent = ui3})
+        local v319 = {button = ui2, label = ui3, stroke = stroke, id = id, slot = slot, items = items}
 
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1197
+                  line: 1222
                   upvalues:
                     ui5 (ref,  index: 1)
                     ui2 (copy, index: 2)
@@ -1656,7 +1724,7 @@ function v6.Init(a18)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 1201
+                  line: 1226
                   upvalues:
                     ui5 (ref,  index: 1)
                     ui2 (copy, index: 2)
@@ -1676,7 +1744,7 @@ function v6.Init(a18)
 
                 local tween = ui.Tween
                 local fast = theme.Tween.Fast
-                local v317 = {Color = colors.Stroke}
+                local v323 = {Color = colors.Stroke}
 
                 if Keybinds.Get(id)[slot] then
                     transparency = 0.8
@@ -1684,15 +1752,15 @@ function v6.Init(a18)
                     transparency = 0.9
                 end
 
-                v317.Transparency = transparency
-                tween(stroke, fast, v317)
+                v323.Transparency = transparency
+                tween(stroke, fast, v323)
             end
         )
 
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 1207
+                  line: 1232
                   upvalues:
                     openCapture (copy, index: 1)
                     id (copy, index: 2)
@@ -1701,25 +1769,25 @@ function v6.Init(a18)
                 openCapture(id, slot)
             end
         )
-        local v318 = v179
-        local v319 = v179[id] or {}
-        v318[id] = v319
-        table.insert(v179[id], v313)
-        paintChip(v313)
+        local v324 = v185
+        local v325 = v185[id] or {}
+        v324[id] = v325
+        table.insert(v185[id], v319)
+        paintChip(v319)
 
-        return v313
+        return v319
     end
 
     local function keybindSection(parent, layoutOrder: number)
         --[[
           name: keybindSection
-          line: 1216
+          line: 1241
           upvalues:
-            v179 (ref,  index: 1)
-            v37 (ref,  index: 2)
-            v175 (copy, index: 3)
+            v185 (ref,  index: 1)
+            v42 (ref,  index: 2)
+            v181 (copy, index: 3)
             ui (copy, index: 4)
-            v180 (ref,  index: 5)
+            v186 (ref,  index: 5)
             closeCapture (copy, index: 6)
             Keybinds (copy, index: 7)
             SettingsStore (copy, index: 8)
@@ -1733,14 +1801,14 @@ function v6.Init(a18)
             paintKeybinds (copy, index: 16)
         ]]
         local textSize
-        v179 = {}
-        local kbHeader = v37.kbHeader
-        local v325 = #v175 * v37.kbRowH
-        local parent2 = ui.new("Frame", {Name = "KEYBINDS", Size = UDim2.new(1, 0, 0, (kbHeader + v37.titleGap) + v325), LayoutOrder = layoutOrder, Parent = parent})
-        local v327 = v37.title + 8
-        ui.SectionTitle("CONTROLS", {Position = UDim2.fromOffset(0, kbHeader - v327), Size = UDim2.new(1, 0, 0, v327), TextSize = v37.title, Parent = parent2})
+        v185 = {}
+        local kbHeader = v42.kbHeader
+        local v331 = #v181 * v42.kbRowH
+        local parent2 = ui.new("Frame", {Name = "KEYBINDS", Size = UDim2.new(1, 0, 0, (kbHeader + v42.titleGap) + v331), LayoutOrder = layoutOrder, Parent = parent})
+        local v333 = v42.title + 8
+        ui.SectionTitle("CONTROLS", {Position = UDim2.fromOffset(0, kbHeader - v333), Size = UDim2.new(1, 0, 0, v333), TextSize = v42.title, Parent = parent2})
         local button = ui.Button
-        local v329 = {Name = "ResetKeys", Text = "RESET TO DEFAULTS", Style = "Dark", Radius = 9}
+        local v335 = {Name = "ResetKeys", Text = "RESET TO DEFAULTS", Style = "Dark", Radius = 9}
 
         if ui.Compact then
             textSize = 16
@@ -1748,18 +1816,18 @@ function v6.Init(a18)
             textSize = 14
         end
 
-        v329.TextSize = textSize
-        v329.AnchorPoint = Vector2.new(1, 1)
-        v329.Position = UDim2.new(1, 0, 0, kbHeader)
+        v335.TextSize = textSize
+        v335.AnchorPoint = Vector2.new(1, 1)
+        v335.Position = UDim2.new(1, 0, 0, kbHeader)
         local udim2FromOffset = UDim2.fromOffset
-        local v331 = ui.Compact and 214 or 186
-        v329.Size = udim2FromOffset(v331, kbHeader - 2)
-        v329.Parent = parent2
+        local v337 = ui.Compact and 214 or 186
+        v335.Size = udim2FromOffset(v337, kbHeader - 2)
+        v335.Parent = parent2
 
-        function v329.OnClick()
+        function v335.OnClick()
             --[[
               name: OnClick
-              line: 1243
+              line: 1268
               upvalues:
                 closeCapture (copy, index: 1)
                 Keybinds (copy, index: 2)
@@ -1771,13 +1839,13 @@ function v6.Init(a18)
                 theme (copy, index: 8)
             ]]
             closeCapture()
-            local v332 = Keybinds.ResetAll()
+            local v338 = Keybinds.ResetAll()
 
-            if 0 < #v332 then
-                SettingsStore.SaveKeybinds(v332)
+            if 0 < #v338 then
+                SettingsStore.SaveKeybinds(v338)
 
-                for _, v334 in v332 do
-                    flashChips(v334)
+                for _, v340 in v338 do
+                    flashChips(v340)
                 end
 
                 local ui2 = ui4
@@ -1786,7 +1854,7 @@ function v6.Init(a18)
                 end
 
                 count2 += 1
-                local v336 = count2
+                local v342 = count2
                 ui2.Text = "EVERY KEY IS BACK TO ITS DEFAULT"
                 ui2.TextTransparency = 0
 
@@ -1794,15 +1862,15 @@ function v6.Init(a18)
                     4,
                     function()
                         --[[
-                          line: 758
+                          line: 783
                           upvalues:
-                            v336 (copy, index: 1)
+                            v342 (copy, index: 1)
                             count2 (ref,  index: 2)
                             ui2 (copy, index: 3)
                             ui (copy, index: 4)
                             theme (copy, index: 5)
                         ]]
-                        if v336 == count2 and ui2.Parent then
+                        if v342 == count2 and ui2.Parent then
                             ui.Tween(ui2, theme.Tween.Smooth, {TextTransparency = 1})
                         end
                     end
@@ -1810,58 +1878,58 @@ function v6.Init(a18)
             end
         end
 
-        v180 = button(v329)
+        v186 = button(v335)
         local newUi = ui.new
-        local v338 = {Name = "Notice", Text = "", TextTransparency = 1, AnchorPoint = Vector2.new(1, 1)}
+        local v344 = {Name = "Notice", Text = "", TextTransparency = 1, AnchorPoint = Vector2.new(1, 1)}
         local newUDim2 = UDim2.new
-        local v340 = ui.Compact and 214 or 186
-        v338.Position = newUDim2(1, -(v340 + 12), 0, kbHeader - 4)
+        local v346 = ui.Compact and 214 or 186
+        v344.Position = newUDim2(1, -(v346 + 12), 0, kbHeader - 4)
         newUDim2 = UDim2.new
-        local v341 = ui.Compact and 214 or 186
-        v338.Size = newUDim2(1, -((v341 + 12) + 150), 0, v327)
-        v338.FontFace = fonts.Heavy
-        v338.TextSize = ui.Compact and 15 or 13
-        v338.TextColor3 = colors.Warning
-        v338.TextXAlignment = Enum.TextXAlignment.Right
-        v338.TextTruncate = Enum.TextTruncate.AtEnd
-        v338.Parent = parent2
-        ui4 = newUi("TextLabel", v338)
+        local v347 = ui.Compact and 214 or 186
+        v344.Size = newUDim2(1, -((v347 + 12) + 150), 0, v333)
+        v344.FontFace = fonts.Heavy
+        v344.TextSize = ui.Compact and 15 or 13
+        v344.TextColor3 = colors.Warning
+        v344.TextXAlignment = Enum.TextXAlignment.Right
+        v344.TextTruncate = Enum.TextTruncate.AtEnd
+        v344.Parent = parent2
+        ui4 = newUi("TextLabel", v344)
         local newUi2 = ui.new
-        local v343 = {Name = "Card", Position = UDim2.fromOffset(0, kbHeader + v37.titleGap), Size = UDim2.new(1, 0, 0, v325), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3}
-        v343[1], v343[2], v343[3] = ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0))
-        v343.Parent = parent2
-        local parent3 = newUi2("Frame", v343)
-        local v345 = v37.chipW * 2 + v37.chipGap
+        local v349 = {Name = "Card", Position = UDim2.fromOffset(0, kbHeader + v42.titleGap), Size = UDim2.new(1, 0, 0, v331), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3}
+        v349[1], v349[2], v349[3] = ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0))
+        v349.Parent = parent2
+        local parent3 = newUi2("Frame", v349)
+        local v351 = v42.chipW * 2 + v42.chipGap
 
-        for layoutOrder2, v347 in v175 do
-            local parent4 = ui.new("Frame", {Name = v347.ids[1], Size = UDim2.new(1, 0, 0, v37.kbRowH), LayoutOrder = layoutOrder2, Parent = parent3})
+        for layoutOrder2, v353 in v181 do
+            local parent4 = ui.new("Frame", {Name = v353.ids[1], Size = UDim2.new(1, 0, 0, v42.kbRowH), LayoutOrder = layoutOrder2, Parent = parent3})
 
             if 1 < layoutOrder2 then
-                ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v37.pad, 0), Size = UDim2.new(1, -v37.pad * 2, 0, 1), Parent = parent4})
+                ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v42.pad, 0), Size = UDim2.new(1, -v42.pad * 2, 0, 1), Parent = parent4})
             end
 
-            ui.new("TextLabel", {Name = "Label", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, v37.pad, 0.5, 0), Size = UDim2.new(1, -(((v37.pad * 2) + v345) + 12), 0, v37.label + 4), Text = v347.label, FontFace = fonts.Heavy, TextSize = v37.label, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent4})
+            ui.new("TextLabel", {Name = "Label", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, v42.pad, 0.5, 0), Size = UDim2.new(1, -(((v42.pad * 2) + v351) + 12), 0, v42.label + 4), Text = v353.label, FontFace = fonts.Heavy, TextSize = v42.label, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent4})
             local newUi3 = ui.new
-            local v350 = {Name = "Keys", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v37.pad, 0.5, 0), Size = UDim2.fromOffset(v345, v37.chipH)}
+            local v356 = {Name = "Keys", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v42.pad, 0.5, 0), Size = UDim2.fromOffset(v351, v42.chipH)}
             local list = ui.List
             local horizontal = Enum.FillDirection.Horizontal
-            local v353 = if v347.items then v37.itemGap else v37.chipGap
-            v350[1] = (list(horizontal, v353, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center))
-            v350.Parent = parent4
-            local ui2 = newUi3("Frame", v350)
+            local v359 = if v353.items then v42.itemGap else v42.chipGap
+            v356[1] = (list(horizontal, v359, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center))
+            v356.Parent = parent4
+            local ui2 = newUi3("Frame", v356)
 
-            if v347.items then
-                local idsLength = #v347.ids
-                local flooredValue = math.floor((v345 - ((idsLength - 1) * v37.itemGap)) / idsLength)
+            if v353.items then
+                local idsLength = #v353.ids
+                local flooredValue = math.floor((v351 - ((idsLength - 1) * v42.itemGap)) / idsLength)
 
-                for layoutOrder3, id in v347.ids do
+                for layoutOrder3, id in v353.ids do
                     keyChip(ui2, id, 1, flooredValue, true, layoutOrder3)
                 end
             else
-                local v359 = Keybinds.Action(v347.ids[1])
+                local v365 = Keybinds.Action(v353.ids[1])
 
-                for index = 1, v359.max do
-                    keyChip(ui2, v359.id, index, v37.chipW, false, index)
+                for index = 1, v365.max do
+                    keyChip(ui2, v365.id, index, v42.chipW, false, index)
                 end
             end
         end
@@ -1872,19 +1940,19 @@ function v6.Init(a18)
     end
 
     Keybinds.Changed:Connect(paintKeybinds)
-    local v361 = {}
-    local v362 = {}
-    local v363 = nil
+    local v367 = {}
+    local v368 = {}
+    local v369 = nil
     local ui6 = nil
     local ui7 = nil
-    local v366 = nil
+    local v372 = nil
     local count4 = 0
     local selectionImageObject2 = ui.new("Frame", {Name = "ChipSelection", Position = UDim2.fromOffset(-4, -4), Size = UDim2.new(1, 8, 1, 8), BackgroundTransparency = 1, ui.Corner(12), ui.Stroke(colors.Accent, 2, 0)})
 
     local function padCode(key)
         --[[
           name: padCode
-          line: 1357
+          line: 1382
         ]]
         if not key then
             return nil
@@ -1893,7 +1961,7 @@ function v6.Init(a18)
         local success, result = pcall(
             function()
                 --[[
-                  line: 1361
+                  line: 1386
                   upvalues:
                     key (copy, index: 1)
                 ]]
@@ -1907,39 +1975,39 @@ function v6.Init(a18)
         return nil
     end
 
-    local function padLabel(a374)
+    local function padLabel(a380)
         --[[
           name: padLabel
-          line: 1366
+          line: 1391
           upvalues:
             Keybinds (copy, index: 1)
         ]]
-        return if const v375 = Keybinds.PadAction(a374) then v375.label else a374
+        return if const v381 = Keybinds.PadAction(a380) then v381.label else a380
     end
 
-    local function paintPadChip(a377)
+    local function paintPadChip(a383)
         --[[
           name: paintPadChip
-          line: 1370
+          line: 1395
           upvalues:
             Keybinds (copy, index: 1)
             ui (copy, index: 2)
         ]]
         local result
-        local v379 = Keybinds.PadGet(a377.id)
-        local v380 = v379[a377.slot]
+        local v385 = Keybinds.PadGet(a383.id)
+        local v386 = v385[a383.slot]
         local setCapPad = ui.SetCapPad
-        local cap = a377.cap
+        local cap = a383.cap
 
-        if v380 then
+        if v386 then
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1361
+                      line: 1386
                       upvalues:
-                        v380 (copy, index: 1)
+                        v386 (copy, index: 1)
                     ]]
-                    return Enum.KeyCode[v380]
+                    return Enum.KeyCode[v386]
                 end
             )
 
@@ -1953,24 +2021,24 @@ function v6.Init(a18)
         end
 
         setCapPad(cap, result)
-        a377.dash.Visible = v380 == nil
-        a377.button.BackgroundTransparency = v380 and 0.35 or 0.72
-        a377.stroke.Transparency = v380 and 0.8 or 0.9
+        a383.dash.Visible = v386 == nil
+        a383.button.BackgroundTransparency = v386 and 0.35 or 0.72
+        a383.stroke.Transparency = v386 and 0.8 or 0.9
     end
 
     local function firstPadChip()
         --[[
           name: firstPadChip
-          line: 1377
+          line: 1402
           upvalues:
             Keybinds (copy, index: 1)
-            v361 (ref,  index: 2)
+            v367 (ref,  index: 2)
         ]]
         local padAction = Keybinds.PAD_ACTIONS[1]
-        local v387 = padAction and v361[padAction.id]
+        local v393 = padAction and v367[padAction.id]
 
-        if v387 and 0 < #v387 then
-            return v387[#v387].button
+        if v393 and 0 < #v393 then
+            return v393[#v393].button
         end
 
         return nil
@@ -1979,32 +2047,32 @@ function v6.Init(a18)
     local function paintPadBinds()
         --[[
           name: paintPadBinds
-          line: 1382
+          line: 1407
           upvalues:
-            v361 (ref,  index: 1)
+            v367 (ref,  index: 1)
             Keybinds (copy, index: 2)
             ui (copy, index: 3)
-            v363 (ref,  index: 4)
+            v369 (ref,  index: 4)
             guiService (copy, index: 5)
             selectedObject (ref,  index: 6)
         ]]
-        for _, v390 in v361 do
-            for _, v392 in v390 do
+        for _, v396 in v367 do
+            for _, v398 in v396 do
                 local result
-                local v394 = Keybinds.PadGet(v392.id)
-                local v395 = v394[v392.slot]
+                local v400 = Keybinds.PadGet(v398.id)
+                local v401 = v400[v398.slot]
                 local setCapPad = ui.SetCapPad
-                local cap = v392.cap
+                local cap = v398.cap
 
-                if v395 then
+                if v401 then
                     local success, result2 = pcall(
                         function()
                             --[[
-                              line: 1361
+                              line: 1386
                               upvalues:
-                                v395 (copy, index: 1)
+                                v401 (copy, index: 1)
                             ]]
-                            return Enum.KeyCode[v395]
+                            return Enum.KeyCode[v401]
                         end
                     )
 
@@ -2018,72 +2086,72 @@ function v6.Init(a18)
                 end
 
                 setCapPad(cap, result)
-                v392.dash.Visible = v395 == nil
-                v392.button.BackgroundTransparency = v395 and 0.35 or 0.72
-                v392.stroke.Transparency = v395 and 0.8 or 0.9
+                v398.dash.Visible = v401 == nil
+                v398.button.BackgroundTransparency = v401 and 0.35 or 0.72
+                v398.stroke.Transparency = v401 and 0.8 or 0.9
             end
         end
 
-        if v363 then
+        if v369 then
             local enabled = not Keybinds.PadAllDefault()
-            v363:SetEnabled(enabled)
-            v363.Instance.Selectable = enabled
+            v369:SetEnabled(enabled)
+            v369.Instance.Selectable = enabled
 
-            if not enabled and guiService.SelectedObject == v363.Instance then
+            if not enabled and guiService.SelectedObject == v369.Instance then
                 local padAction = Keybinds.PAD_ACTIONS[1]
-                local v402 = padAction and v361[padAction.id]
-                local v403 = if v402 and 0 < #v402 then v402[#v402].button else nil
-                guiService.SelectedObject = v403 or selectedObject
+                local v408 = padAction and v367[padAction.id]
+                local v409 = if v408 and 0 < #v408 then v408[#v408].button else nil
+                guiService.SelectedObject = v409 or selectedObject
             end
         end
     end
 
-    local function flashPadChips(a405)
+    local function flashPadChips(a411)
         --[[
           name: flashPadChips
-          line: 1398
+          line: 1423
           upvalues:
-            v361 (ref,  index: 1)
+            v367 (ref,  index: 1)
             colors (copy, index: 2)
             ui (copy, index: 3)
             void (copy, index: 4)
             Keybinds (copy, index: 5)
             theme (copy, index: 6)
         ]]
-        local v406 = v361[a405] or {}
+        local v412 = v367[a411] or {}
 
-        for _, v408 in v406 do
-            v408.button.BackgroundColor3 = colors.AccentDark
-            v408.button.BackgroundTransparency = 0.05
-            ui.Tween(v408.button, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = void})
+        for _, v414 in v412 do
+            v414.button.BackgroundColor3 = colors.AccentDark
+            v414.button.BackgroundTransparency = 0.05
+            ui.Tween(v414.button, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundColor3 = void})
 
             task.delay(
                 0.7,
                 function()
                     --[[
-                      line: 1403
+                      line: 1428
                       upvalues:
-                        v408 (copy, index: 1)
+                        v414 (copy, index: 1)
                         Keybinds (copy, index: 2)
                         ui (copy, index: 3)
                     ]]
-                    if v408.button.Parent then
+                    if v414.button.Parent then
                         local result
-                        local v410 = v408
-                        local v411 = Keybinds.PadGet(v410.id)
-                        local v412 = v411[v410.slot]
+                        local v416 = v414
+                        local v417 = Keybinds.PadGet(v416.id)
+                        local v418 = v417[v416.slot]
                         local setCapPad = ui.SetCapPad
-                        local cap = v410.cap
+                        local cap = v416.cap
 
-                        if v412 then
+                        if v418 then
                             local success, result2 = pcall(
                                 function()
                                     --[[
-                                      line: 1361
+                                      line: 1386
                                       upvalues:
-                                        v412 (copy, index: 1)
+                                        v418 (copy, index: 1)
                                     ]]
-                                    return Enum.KeyCode[v412]
+                                    return Enum.KeyCode[v418]
                                 end
                             )
 
@@ -2097,43 +2165,43 @@ function v6.Init(a18)
                         end
 
                         setCapPad(cap, result)
-                        v410.dash.Visible = v412 == nil
-                        v410.button.BackgroundTransparency = v412 and 0.35 or 0.72
-                        v410.stroke.Transparency = v412 and 0.8 or 0.9
+                        v416.dash.Visible = v418 == nil
+                        v416.button.BackgroundTransparency = v418 and 0.35 or 0.72
+                        v416.stroke.Transparency = v418 and 0.8 or 0.9
                     end
                 end
             )
 
-            ui.Pop(v408.button, 0.25, theme.Tween.PopSmall)
+            ui.Pop(v414.button, 0.25, theme.Tween.PopSmall)
         end
     end
 
-    local function padNote(text, a419)
+    local function padNote(text, a425)
         --[[
           name: padNote
-          line: 1412
+          line: 1437
           upvalues:
             ui6 (ref,  index: 1)
             ui7 (ref,  index: 2)
-            v366 (ref,  index: 3)
+            v372 (ref,  index: 3)
             count4 (ref,  index: 4)
             ui (copy, index: 5)
             theme (copy, index: 6)
         ]]
         local ui2 = ui6
         local ui3 = ui7
-        local v422 = v366
+        local v428 = v372
 
-        if not ui2 or not ui3 or not v422 then
+        if not ui2 or not ui3 or not v428 then
             return
         end
 
         count4 += 1
-        local v423 = count4
+        local v429 = count4
         ui3.Text = text
         ui3.TextTransparency = 0
-        ui.SetCapFade(v422, 0)
-        ui.SetCapPad(v422, a419)
+        ui.SetCapFade(v428, 0)
+        ui.SetCapPad(v428, a425)
         ui2.Visible = true
         ui2.BackgroundTransparency = 0.1
         ui.Pop(ui2, 0.85, theme.Tween.PopSmall)
@@ -2142,32 +2210,32 @@ function v6.Init(a18)
             4,
             function()
                 --[[
-                  line: 1426
+                  line: 1451
                   upvalues:
-                    v423 (copy, index: 1)
+                    v429 (copy, index: 1)
                     count4 (ref,  index: 2)
                     ui2 (copy, index: 3)
                     ui (copy, index: 4)
                     ui3 (copy, index: 5)
                     theme (copy, index: 6)
-                    v422 (copy, index: 7)
+                    v428 (copy, index: 7)
                 ]]
-                if v423 == count4 and ui2.Parent then
+                if v429 == count4 and ui2.Parent then
                     ui.Tween(ui3, theme.Tween.Smooth, {TextTransparency = 1})
                     ui.Tween(ui2, theme.Tween.Smooth, {BackgroundTransparency = 1})
-                    ui.SetCapFade(v422, 0.6)
+                    ui.SetCapFade(v428, 0.6)
 
                     task.delay(
                         0.35,
                         function()
                             --[[
-                              line: 1431
+                              line: 1456
                               upvalues:
-                                v423 (copy, index: 1)
+                                v429 (copy, index: 1)
                                 count4 (ref,  index: 2)
                                 ui2 (copy, index: 3)
                             ]]
-                            if v423 == count4 and ui2.Parent then
+                            if v429 == count4 and ui2.Parent then
                                 ui2.Visible = false
                             end
                         end
@@ -2177,66 +2245,66 @@ function v6.Init(a18)
         )
     end
 
-    local function noteMoves(a425)
+    local function noteMoves(a431)
         --[[
           name: noteMoves
-          line: 1441
+          line: 1466
           upvalues:
             Keybinds (copy, index: 1)
             padNote (copy, index: 2)
         ]]
-        if #a425 == 0 then
+        if #a431 == 0 then
             return
         end
 
-        local v426 = a425[1].now[1]
+        local v432 = a431[1].now[1]
         local parts = {}
-        local id = a425[1].id
-        local v429 = Keybinds.PadAction(id)
-        parts[1] = if v429 then v429.label else id
+        local id = a431[1].id
+        local v435 = Keybinds.PadAction(id)
+        parts[1] = if v435 then v435.label else id
         local count = 0
 
-        for index = 2, #a425 do
-            if a425[index].now[1] == v426 then
-                local v432 = a425[index].id
+        for index = 2, #a431 do
+            if a431[index].now[1] == v432 then
+                local v438 = a431[index].id
 
-                if const v433 = Keybinds.PadAction(v432) then
-                    v432 = v433.label
+                if const v439 = Keybinds.PadAction(v438) then
+                    v438 = v439.label
                 end
 
-                table.insert(parts, v432)
+                table.insert(parts, v438)
             else
                 count += 1
             end
         end
 
         local text = table.concat(parts, " AND ")
-        local v435 = not (0 < count) and "" or string.format(" (+%d)", count)
-        local v436 = text .. v435
-        local v437 = 1 < #parts
+        local v441 = not (0 < count) and "" or string.format(" (+%d)", count)
+        local v442 = text .. v441
+        local v443 = 1 < #parts
 
-        if v426 == nil then
+        if v432 == nil then
             local stringFormat = string.format
-            local v439 = v437 and "ARE" or "IS"
-            padNote(stringFormat("%s %s NOW UNBOUND", v436, v439), nil)
+            local v445 = v443 and "ARE" or "IS"
+            padNote(stringFormat("%s %s NOW UNBOUND", v442, v445), nil)
 
             return
         end
 
         local result
         local stringFormat = string.format
-        local v442 = v437 and "USE" or "USES"
-        local formattedText = stringFormat("SWAPPED · %s NOW %s", v436, v442)
+        local v448 = v443 and "USE" or "USES"
+        local formattedText = stringFormat("SWAPPED · %s NOW %s", v442, v448)
 
-        if v426 then
+        if v432 then
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1361
+                      line: 1386
                       upvalues:
-                        v426 (copy, index: 1)
+                        v432 (copy, index: 1)
                     ]]
-                    return Enum.KeyCode[v426]
+                    return Enum.KeyCode[v432]
                 end
             )
 
@@ -2252,53 +2320,53 @@ function v6.Init(a18)
         padNote(formattedText, result)
     end
 
-    local function openPadCapture(id, a448, a449)
+    local function openPadCapture(id, a454, a455)
         --[[
           name: openPadCapture
-          line: 1465
+          line: 1490
           upvalues:
             Keybinds (copy, index: 1)
-            v206 (ref,  index: 2)
+            v212 (ref,  index: 2)
             buildCapture (copy, index: 3)
-            v207 (ref,  index: 4)
+            v213 (ref,  index: 4)
             guiService (copy, index: 5)
             count3 (ref,  index: 6)
-            a18 (copy, index: 7)
+            a23 (copy, index: 7)
             ui (copy, index: 8)
             colors (copy, index: 9)
             sel (ref,  index: 10)
         ]]
         local result
-        local v451 = Keybinds.PadAction(id)
-        if not v451 then
+        local v457 = Keybinds.PadAction(id)
+        if not v457 then
             return
         end
 
-        v206 = v206 or buildCapture()
-        local v452 = v206
-        local v453 = Keybinds.PadGet(id)
-        local slot = math.clamp(a448, 1, (math.min(v451.max, #v453 + 1)))
-        v207 = {pad = true, id = id, slot = slot, sel = a449 or guiService.SelectedObject, at = os.clock()}
+        v212 = v212 or buildCapture()
+        local v458 = v212
+        local v459 = Keybinds.PadGet(id)
+        local slot = math.clamp(a454, 1, (math.min(v457.max, #v459 + 1)))
+        v213 = {pad = true, id = id, slot = slot, sel = a455 or guiService.SelectedObject, at = os.clock()}
         count3 += 1
-        a18.PadCapturing = true
-        v452.eyebrow.Text = not (1 < slot) and "REBIND" or "SECOND BUTTON FOR"
-        v452.title.Text = v451.label
-        local v455 = v453[slot]
-        a18.Loc.Rich(v452.now, "NOT BOUND")
-        v452.now.Visible = v455 == nil
-        v452.nowPad.Visible = v455 ~= nil
+        a23.PadCapturing = true
+        v458.eyebrow.Text = not (1 < slot) and "REBIND" or "SECOND BUTTON FOR"
+        v458.title.Text = v457.label
+        local v461 = v459[slot]
+        a23.Loc.Rich(v458.now, "NOT BOUND")
+        v458.now.Visible = v461 == nil
+        v458.nowPad.Visible = v461 ~= nil
         local setCapPad = ui.SetCapPad
-        local nowCap = v452.nowCap
+        local nowCap = v458.nowCap
 
-        if v455 then
+        if v461 then
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1361
+                      line: 1386
                       upvalues:
-                        v455 (copy, index: 1)
+                        v461 (copy, index: 1)
                     ]]
-                    return Enum.KeyCode[v455]
+                    return Enum.KeyCode[v461]
                 end
             )
 
@@ -2312,23 +2380,23 @@ function v6.Init(a18)
         end
 
         setCapPad(nowCap, result)
-        ui.SetCapPad(v452.holdCap, Enum.KeyCode.ButtonB)
-        v452.hold.Visible = false
-        v452.holdFill.Size = UDim2.fromScale(0, 1)
-        v452.clear.Instance.Visible = false
-        v452.cancel.Instance.Visible = false
-        v452.card.Size = UDim2.fromOffset(480, 262)
-        local v460 = v206
-        local pad = v207 ~= nil and v207.pad == true
-        v460.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
-        v460.line1.TextColor3 = colors.Text
-        v460.line2.Text = "or click here with a mouse button"
-        v460.line2.Visible = not pad
-        v460.holdHint.Visible = pad
-        v460.padStroke.Color = colors.Accent
-        v452.layer.Visible = true
-        ui.Enter(v452.card, Vector2.new(0, 14), 0, UDim2.fromScale(0.5, 0.5))
-        a18.Sounds.Play("Click")
+        ui.SetCapPad(v458.holdCap, Enum.KeyCode.ButtonB)
+        v458.hold.Visible = false
+        v458.holdFill.Size = UDim2.fromScale(0, 1)
+        v458.clear.Instance.Visible = false
+        v458.cancel.Instance.Visible = false
+        v458.card.Size = UDim2.fromOffset(480, 262)
+        local v466 = v212
+        local pad = v213 ~= nil and v213.pad == true
+        v466.line1.Text = pad and "PRESS A BUTTON" or "PRESS A KEY"
+        v466.line1.TextColor3 = colors.Text
+        v466.line2.Text = "or click here with a mouse button"
+        v466.line2.Visible = not pad
+        v466.holdHint.Visible = pad
+        v466.padStroke.Color = colors.Accent
+        v458.layer.Visible = true
+        ui.Enter(v458.card, Vector2.new(0, 14), 0, UDim2.fromScale(0.5, 0.5))
+        a23.Sounds.Play("Click")
         sel = nil
         guiService.SelectedObject = nil
     end
@@ -2336,87 +2404,87 @@ function v6.Init(a18)
     local function padCommit(name)
         --[[
           name: padCommit
-          line: 1501
+          line: 1526
           upvalues:
-            v207 (ref,  index: 1)
+            v213 (ref,  index: 1)
             closeCapture (copy, index: 2)
             Keybinds (copy, index: 3)
-            a18 (copy, index: 4)
+            a23 (copy, index: 4)
             SettingsStore (copy, index: 5)
             flashPadChips (copy, index: 6)
             noteMoves (copy, index: 7)
         ]]
-        local v464 = v207
+        local v470 = v213
 
-        if not v464 or not v464.pad then
+        if not v470 or not v470.pad then
             return
         end
 
         closeCapture()
-        local v465, v466 = Keybinds.PadAssign(v464.id, v464.slot, name)
+        local v471, v472 = Keybinds.PadAssign(v470.id, v470.slot, name)
 
-        if #v465 == 0 then
-            a18.Sounds.Play("Click")
+        if #v471 == 0 then
+            a23.Sounds.Play("Click")
             return
         end
 
-        SettingsStore.SavePadBinds(v465)
-        a18.Sounds.Play("Select")
+        SettingsStore.SavePadBinds(v471)
+        a23.Sounds.Play("Select")
 
-        for _, v468 in v465 do
-            flashPadChips(v468)
+        for _, v474 in v471 do
+            flashPadChips(v474)
         end
 
-        noteMoves(v466)
+        noteMoves(v472)
     end
 
-    local function padUnbind(a470)
+    local function padUnbind(a476)
         --[[
           name: padUnbind
-          line: 1520
+          line: 1545
           upvalues:
             Keybinds (copy, index: 1)
             SettingsStore (copy, index: 2)
-            a18 (copy, index: 3)
+            a23 (copy, index: 3)
             flashPadChips (copy, index: 4)
             padNote (copy, index: 5)
         ]]
-        local v471 = Keybinds.PadGet(a470.id)
+        local v477 = Keybinds.PadGet(a476.id)
 
-        if not v471[a470.slot] then
+        if not v477[a476.slot] then
             return
         end
 
-        Keybinds.PadClear(a470.id, a470.slot)
-        SettingsStore.SavePadBinds({a470.id})
-        a18.Sounds.Play("Click", {pitch = 0.9})
-        flashPadChips(a470.id)
-        local v472 = Keybinds.PadGet(a470.id)
+        Keybinds.PadClear(a476.id, a476.slot)
+        SettingsStore.SavePadBinds({a476.id})
+        a23.Sounds.Play("Click", {pitch = 0.9})
+        flashPadChips(a476.id)
+        local v478 = Keybinds.PadGet(a476.id)
 
-        if #v472 == 0 then
+        if #v478 == 0 then
             local stringFormat = string.format
-            local id = a470.id
-            local v476 = if const v475 = Keybinds.PadAction(id) then v475.label else id
-            padNote(stringFormat("%s IS NOW UNBOUND", v476), nil)
+            local id = a476.id
+            local v482 = if const v481 = Keybinds.PadAction(id) then v481.label else id
+            padNote(stringFormat("%s IS NOW UNBOUND", v482), nil)
 
             return
         end
 
         local result
-        local v478 = string.format
-        local id = a470.id
-        local v481 = if const v480 = Keybinds.PadAction(id) then v480.label else id
-        v478 = v478("%s NOW USES", v481)
+        local v484 = string.format
+        local id = a476.id
+        local v487 = if const v486 = Keybinds.PadAction(id) then v486.label else id
+        v484 = v484("%s NOW USES", v487)
 
-        if const v482 = v472[1] then
+        if const v488 = v478[1] then
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1361
+                      line: 1386
                       upvalues:
-                        v482 (copy, index: 1)
+                        v488 (copy, index: 1)
                     ]]
-                    return Enum.KeyCode[v482]
+                    return Enum.KeyCode[v488]
                 end
             )
 
@@ -2429,76 +2497,76 @@ function v6.Init(a18)
             result = nil
         end
 
-        padNote(v478, result)
+        padNote(v484, result)
     end
 
     Keybinds.OnInput(
         "Began",
-        function(a485)
+        function(a491)
             --[[
-              line: 1538
+              line: 1563
               upvalues:
-                v207 (ref,  index: 1)
-                v25 (copy, index: 2)
+                v213 (ref,  index: 1)
+                v30 (copy, index: 2)
                 ui (copy, index: 3)
                 guiService (copy, index: 4)
-                v362 (ref,  index: 5)
+                v368 (ref,  index: 5)
                 padUnbind (copy, index: 6)
                 closeCapture (copy, index: 7)
-                v206 (ref,  index: 8)
-                a18 (copy, index: 9)
+                v212 (ref,  index: 8)
+                a23 (copy, index: 9)
                 Keybinds (copy, index: 10)
                 refuse (copy, index: 11)
                 colors (copy, index: 12)
             ]]
-            local userInputType = a485.UserInputType
-            local keyCode = a485.KeyCode
-            local v488 = string.sub(userInputType.Name, 1, 7) == "Gamepad"
-            local v489 = v207
-            if not v489 then
-                if v488 and keyCode == Enum.KeyCode.ButtonX and v25.IsOpen and ui.Gamepad then
+            local userInputType = a491.UserInputType
+            local keyCode = a491.KeyCode
+            local v494 = string.sub(userInputType.Name, 1, 7) == "Gamepad"
+            local v495 = v213
+            if not v495 then
+                if v494 and keyCode == Enum.KeyCode.ButtonX and v30.IsOpen and ui.Gamepad then
                     local selectedObject = guiService.SelectedObject
 
-                    if const v491 = selectedObject and v362[selectedObject] then
-                        padUnbind(v491)
+                    if const v497 = selectedObject and v368[selectedObject] then
+                        padUnbind(v497)
                     end
                 end
 
                 return
             end
 
-            if v489.pad and v25.IsOpen then
+            if v495.pad and v30.IsOpen then
                 if userInputType ~= Enum.UserInputType.Keyboard then
-                    if v488
+                    if v494
                         and keyCode ~= Enum.KeyCode.Unknown
                         and string.sub(keyCode.Name, 1, 10) ~= "Thumbstick"
-                        and not (os.clock() - v489.at < 0.15)
-                        and not v489.down
+                        and not (os.clock() - v495.at < 0.15)
+                        and not v495.down
                     then
                         local name = keyCode.Name
-                        local v493 = v206
+                        local v499 = v212
 
                         if name == "ButtonB" then
-                            v489.down, v489.bAt = name, os.clock()
-                            v493.hold.Visible = true
+                            v495.down, v495.bAt = name, os.clock()
+                            v499.hold.Visible = true
 
                             task.spawn(
                                 function()
                                     --[[
-                                      line: 1575
+                                      line: 1600
                                       upvalues:
-                                        v207 (ref,  index: 1)
-                                        v489 (copy, index: 2)
-                                        v493 (copy, index: 3)
-                                        a18 (copy, index: 4)
+                                        v213 (ref,  index: 1)
+                                        v495 (copy, index: 2)
+                                        v499 (copy, index: 3)
+                                        a23 (copy, index: 4)
                                         closeCapture (copy, index: 5)
                                     ]]
-                                    while v207 == v489 and v489.bAt do
-                                        local v494 = (os.clock() - v489.bAt) / 0.6
-                                        v493.holdFill.Size = UDim2.fromScale(math.clamp(v494, 0, 1), 1)
+                                    while v213 == v495 and v495.bAt do
+                                        local v500 = (os.clock() - v495.bAt) / 0.6
+                                        v499.holdFill.Size = UDim2.fromScale(math.clamp(v500, 0, 1), 1)
 
-                                        if 1 <= v494 then
-                                            a18.Sounds.Play("Close")
+                                        if 1 <= v500 then
+                                            a23.Sounds.Play("Close")
                                             closeCapture()
 
                                             return
@@ -2512,13 +2580,13 @@ function v6.Init(a18)
                             return
                         end
 
-                        local v495, v496 = Keybinds.PadBindable(name)
+                        local v501, v502 = Keybinds.PadBindable(name)
 
-                        if v495 then
-                            v489.down = name
-                            v493.padStroke.Color = colors.Text
+                        if v501 then
+                            v495.down = name
+                            v499.padStroke.Color = colors.Text
                         else
-                            refuse((v496 or "That button can't be used"))
+                            refuse((v502 or "That button can't be used"))
                         end
                     end
                 elseif keyCode ~= Enum.KeyCode.Unknown then
@@ -2530,27 +2598,27 @@ function v6.Init(a18)
 
     Keybinds.OnInput(
         "Ended",
-        function(a497)
+        function(a503)
             --[[
-              line: 1597
+              line: 1622
               upvalues:
-                v207 (ref,  index: 1)
+                v213 (ref,  index: 1)
                 padCommit (copy, index: 2)
             ]]
-            local v498 = v207
-            local name = a497.KeyCode.Name
+            local v504 = v213
+            local name = a503.KeyCode.Name
 
-            if not v498 or not v498.pad or v498.down ~= name then
+            if not v504 or not v504.pad or v504.down ~= name then
                 return
             end
 
             if name == "ButtonB" then
                 local timestamp = os.clock()
-                local v501 = v498.bAt or os.clock()
-                local v502 = timestamp - v501
-                v498.bAt = nil
+                local v507 = v504.bAt or os.clock()
+                local v508 = timestamp - v507
+                v504.bAt = nil
 
-                if 0.6 <= v502 then
+                if 0.6 <= v508 then
                     return
                 end
             end
@@ -2562,30 +2630,30 @@ function v6.Init(a18)
     local function padChip(parent, id, slot: number, layoutOrder: number)
         --[[
           name: padChip
-          line: 1613
+          line: 1638
           upvalues:
             ui (copy, index: 1)
-            v37 (ref,  index: 2)
+            v42 (ref,  index: 2)
             void (copy, index: 3)
             selectionImageObject2 (copy, index: 4)
             colors (copy, index: 5)
             fonts (copy, index: 6)
             theme (copy, index: 7)
             Keybinds (copy, index: 8)
-            v207 (ref,  index: 9)
-            v210 (ref,  index: 10)
+            v213 (ref,  index: 9)
+            v216 (ref,  index: 10)
             openPadCapture (copy, index: 11)
-            v361 (ref,  index: 12)
-            v362 (ref,  index: 13)
+            v367 (ref,  index: 12)
+            v368 (ref,  index: 13)
         ]]
         local result
-        local ui2 = ui.new("TextButton", {Name = id .. "_" .. slot, Size = UDim2.fromOffset(v37.chipW, v37.chipH), BackgroundColor3 = void, BackgroundTransparency = 0.35, AutoButtonColor = false, Text = "", Selectable = true, SelectionImageObject = selectionImageObject2, LayoutOrder = layoutOrder, (ui.Corner(8)), Parent = parent})
+        local ui2 = ui.new("TextButton", {Name = id .. "_" .. slot, Size = UDim2.fromOffset(v42.chipW, v42.chipH), BackgroundColor3 = void, BackgroundTransparency = 0.35, AutoButtonColor = false, Text = "", Selectable = true, SelectionImageObject = selectionImageObject2, LayoutOrder = layoutOrder, (ui.Corner(8)), Parent = parent})
         local stroke = ui.Stroke(colors.Stroke, 1, 0.8)
         stroke.Parent = ui2
-        local v511 = {
+        local v517 = {
             button = ui2,
-            cap = ui.PadCap(Enum.KeyCode.ButtonA, {ZIndex = 2, Height = v37.chipH - 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui2}),
-            dash = ui.new("TextLabel", {Name = "Empty", Text = "—", Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 0, v37.chipText + 2), FontFace = fonts.Heavy, TextSize = v37.chipText, TextColor3 = colors.TextMuted, Parent = ui2}),
+            cap = ui.PadCap(Enum.KeyCode.ButtonA, {ZIndex = 2, Height = v42.chipH - 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui2}),
+            dash = ui.new("TextLabel", {Name = "Empty", Text = "—", Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 0, v42.chipText + 2), FontFace = fonts.Heavy, TextSize = v42.chipText, TextColor3 = colors.TextMuted, Parent = ui2}),
             stroke = stroke,
             id = id,
             slot = slot
@@ -2593,7 +2661,7 @@ function v6.Init(a18)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1649
+                  line: 1674
                   upvalues:
                     ui (copy, index: 1)
                     stroke (copy, index: 2)
@@ -2607,7 +2675,7 @@ function v6.Init(a18)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 1652
+                  line: 1677
                   upvalues:
                     ui (copy, index: 1)
                     stroke (copy, index: 2)
@@ -2620,7 +2688,7 @@ function v6.Init(a18)
                 local transparency
                 local tween = ui.Tween
                 local fast = theme.Tween.Fast
-                local v515 = {Color = colors.Stroke}
+                local v521 = {Color = colors.Stroke}
 
                 if Keybinds.PadGet(id)[slot] then
                     transparency = 0.8
@@ -2628,24 +2696,24 @@ function v6.Init(a18)
                     transparency = 0.9
                 end
 
-                v515.Transparency = transparency
-                tween(stroke, fast, v515)
+                v521.Transparency = transparency
+                tween(stroke, fast, v521)
             end
         )
 
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 1655
+                  line: 1680
                   upvalues:
-                    v207 (ref,  index: 1)
-                    v210 (ref,  index: 2)
+                    v213 (ref,  index: 1)
+                    v216 (ref,  index: 2)
                     openPadCapture (copy, index: 3)
                     id (copy, index: 4)
                     slot (copy, index: 5)
                     ui2 (copy, index: 6)
                 ]]
-                if v207 or os.clock() < v210 then
+                if v213 or os.clock() < v216 then
                     return
                 end
 
@@ -2653,25 +2721,25 @@ function v6.Init(a18)
             end
         )
 
-        local v516 = v361
-        local v517 = v361[id] or {}
-        v516[id] = v517
-        table.insert(v361[id], v511)
-        v362[ui2] = v511
-        local v518 = Keybinds.PadGet(v511.id)
-        local v519 = v518[v511.slot]
+        local v522 = v367
+        local v523 = v367[id] or {}
+        v522[id] = v523
+        table.insert(v367[id], v517)
+        v368[ui2] = v517
+        local v524 = Keybinds.PadGet(v517.id)
+        local v525 = v524[v517.slot]
         local setCapPad = ui.SetCapPad
-        local cap = v511.cap
+        local cap = v517.cap
 
-        if v519 then
+        if v525 then
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1361
+                      line: 1386
                       upvalues:
-                        v519 (copy, index: 1)
+                        v525 (copy, index: 1)
                     ]]
-                    return Enum.KeyCode[v519]
+                    return Enum.KeyCode[v525]
                 end
             )
 
@@ -2685,53 +2753,53 @@ function v6.Init(a18)
         end
 
         setCapPad(cap, result)
-        v511.dash.Visible = v519 == nil
-        v511.button.BackgroundTransparency = v519 and 0.35 or 0.72
-        v511.stroke.Transparency = v519 and 0.8 or 0.9
+        v517.dash.Visible = v525 == nil
+        v517.button.BackgroundTransparency = v525 and 0.35 or 0.72
+        v517.stroke.Transparency = v525 and 0.8 or 0.9
 
-        return v511
+        return v517
     end
 
     local function padSection(parent, layoutOrder: number)
         --[[
           name: padSection
-          line: 1668
+          line: 1693
           upvalues:
-            v361 (ref,  index: 1)
-            v362 (ref,  index: 2)
-            v37 (ref,  index: 3)
+            v367 (ref,  index: 1)
+            v368 (ref,  index: 2)
+            v42 (ref,  index: 3)
             Keybinds (copy, index: 4)
             ui (copy, index: 5)
-            v363 (ref,  index: 6)
-            v207 (ref,  index: 7)
+            v369 (ref,  index: 6)
+            v213 (ref,  index: 7)
             closeCapture (copy, index: 8)
             SettingsStore (copy, index: 9)
             flashPadChips (copy, index: 10)
             padNote (copy, index: 11)
             addNav (copy, index: 12)
-            v43 (ref,  index: 13)
+            v48 (ref,  index: 13)
             colors (copy, index: 14)
             textBlock (copy, index: 15)
             padChip (copy, index: 16)
-            v30 (ref,  index: 17)
+            v35 (ref,  index: 17)
             fonts (copy, index: 18)
             textColor3 (copy, index: 19)
             paintPadBinds (copy, index: 20)
         ]]
         local textSize
-        local v528 = {}
-        local v529 = {}
-        v361 = v528
-        v362 = v529
-        local kbHeader = v37.kbHeader
-        local v531 = #Keybinds.PAD_ACTIONS * v37.rowH
-        local v532 = v37.desc + 22
-        local parent2 = ui.new("Frame", {Name = "CONTROLLER", Size = UDim2.new(1, 0, 0, ((kbHeader + v37.titleGap) + v531) + v532), LayoutOrder = layoutOrder, Parent = parent})
-        local v534 = v37.title + 8
-        ui.SectionTitle("CONTROLLER", {Position = UDim2.fromOffset(0, kbHeader - v534), Size = UDim2.new(1, 0, 0, v534), TextSize = v37.title, Parent = parent2})
-        local v535 = ui.Compact and 214 or 186
+        local v534 = {}
+        local v535 = {}
+        v367 = v534
+        v368 = v535
+        local kbHeader = v42.kbHeader
+        local v537 = #Keybinds.PAD_ACTIONS * v42.rowH
+        local v538 = v42.desc + 22
+        local parent2 = ui.new("Frame", {Name = "CONTROLLER", Size = UDim2.new(1, 0, 0, ((kbHeader + v42.titleGap) + v537) + v538), LayoutOrder = layoutOrder, Parent = parent})
+        local v540 = v42.title + 8
+        ui.SectionTitle("CONTROLLER", {Position = UDim2.fromOffset(0, kbHeader - v540), Size = UDim2.new(1, 0, 0, v540), TextSize = v42.title, Parent = parent2})
+        local v541 = ui.Compact and 214 or 186
         local button = ui.Button
-        local v537 = {Name = "ResetPad", Text = "RESET TO DEFAULTS", Style = "Dark", Radius = 9}
+        local v543 = {Name = "ResetPad", Text = "RESET TO DEFAULTS", Style = "Dark", Radius = 9}
 
         if ui.Compact then
             textSize = 16
@@ -2739,105 +2807,105 @@ function v6.Init(a18)
             textSize = 14
         end
 
-        v537.TextSize = textSize
-        v537.AnchorPoint = Vector2.new(1, 1)
-        v537.Position = UDim2.new(1, 0, 0, kbHeader)
-        v537.Size = UDim2.fromOffset(v535, kbHeader - 2)
-        v537.Parent = parent2
+        v543.TextSize = textSize
+        v543.AnchorPoint = Vector2.new(1, 1)
+        v543.Position = UDim2.new(1, 0, 0, kbHeader)
+        v543.Size = UDim2.fromOffset(v541, kbHeader - 2)
+        v543.Parent = parent2
 
-        function v537.OnClick()
+        function v543.OnClick()
             --[[
               name: OnClick
-              line: 1697
+              line: 1722
               upvalues:
-                v207 (ref,  index: 1)
+                v213 (ref,  index: 1)
                 closeCapture (copy, index: 2)
                 Keybinds (copy, index: 3)
                 SettingsStore (copy, index: 4)
                 flashPadChips (copy, index: 5)
                 padNote (copy, index: 6)
             ]]
-            if v207 then
+            if v213 then
                 closeCapture()
             end
 
-            local v538 = Keybinds.PadResetAll()
+            local v544 = Keybinds.PadResetAll()
 
-            if 0 < #v538 then
-                SettingsStore.SavePadBinds(v538)
+            if 0 < #v544 then
+                SettingsStore.SavePadBinds(v544)
 
-                for _, v540 in v538 do
-                    flashPadChips(v540)
+                for _, v546 in v544 do
+                    flashPadChips(v546)
                 end
 
                 padNote("EVERY BUTTON IS BACK TO ITS DEFAULT", nil)
             end
         end
 
-        v363 = button(v537)
-        addNav({v363.Instance})
-        v43[v363.Instance] = parent2
-        local v541 = ui.new
-        local v542 = {Name = "Card", Position = UDim2.fromOffset(0, kbHeader + v37.titleGap), Size = UDim2.new(1, 0, 0, v531), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3}
-        v542[1], v542[2], v542[3] = ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0))
-        v542.Parent = parent2
-        local parent3 = v541("Frame", v542)
-        local v544 = v37.chipW * 2 + v37.chipGap
+        v369 = button(v543)
+        addNav({v369.Instance})
+        v48[v369.Instance] = parent2
+        local v547 = ui.new
+        local v548 = {Name = "Card", Position = UDim2.fromOffset(0, kbHeader + v42.titleGap), Size = UDim2.new(1, 0, 0, v537), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3}
+        v548[1], v548[2], v548[3] = ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0))
+        v548.Parent = parent2
+        local parent3 = v547("Frame", v548)
+        local v550 = v42.chipW * 2 + v42.chipGap
 
         for layoutOrder2, padAction in Keybinds.PAD_ACTIONS do
-            local parent4 = ui.new("Frame", {Name = padAction.id, Size = UDim2.new(1, 0, 0, v37.rowH), LayoutOrder = layoutOrder2, Parent = parent3})
+            local parent4 = ui.new("Frame", {Name = padAction.id, Size = UDim2.new(1, 0, 0, v42.rowH), LayoutOrder = layoutOrder2, Parent = parent3})
 
             if 1 < layoutOrder2 then
-                ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v37.pad, 0), Size = UDim2.new(1, -v37.pad * 2, 0, 1), Parent = parent4})
+                ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.93, BackgroundColor3 = colors.Stroke, Position = UDim2.fromOffset(v42.pad, 0), Size = UDim2.new(1, -v42.pad * 2, 0, 1), Parent = parent4})
             end
 
             local ui2 = ui.new("Frame", {Name = "Highlight", BackgroundColor3 = colors.White, BackgroundTransparency = 1, Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), (ui.Corner(9)), Parent = parent4})
-            textBlock(parent4, {kind = "padbind", label = padAction.label, desc = padAction.desc}, v544)
-            local ui3 = ui.new("Frame", {Name = "Buttons", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v37.pad, 0.5, 0), Size = UDim2.fromOffset(v544, v37.chipH), (ui.List(Enum.FillDirection.Horizontal, v37.chipGap, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center)), Parent = parent4})
+            textBlock(parent4, {kind = "padbind", label = padAction.label, desc = padAction.desc}, v550)
+            local ui3 = ui.new("Frame", {Name = "Buttons", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -v42.pad, 0.5, 0), Size = UDim2.fromOffset(v550, v42.chipH), (ui.List(Enum.FillDirection.Horizontal, v42.chipGap, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Center)), Parent = parent4})
             local items = {}
 
             for index = 1, padAction.max do
-                local v552 = padChip(ui3, padAction.id, index, index)
-                v30[v552.button] = ui2
-                table.insert(items, v552.button)
+                local v558 = padChip(ui3, padAction.id, index, index)
+                v35[v558.button] = ui2
+                table.insert(items, v558.button)
             end
 
             addNav(items, items[#items])
 
             if layoutOrder2 == 1 then
-                v43[items[#items]] = parent2
+                v48[items[#items]] = parent2
             end
         end
 
-        v541 = ui.new("Frame", {Name = "Legend", Position = UDim2.fromOffset(v37.pad, ((kbHeader + v37.titleGap) + v531) + 10), Size = UDim2.new(1, -v37.pad * 2, 0, v37.desc + 6), (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
+        v547 = ui.new("Frame", {Name = "Legend", Position = UDim2.fromOffset(v42.pad, ((kbHeader + v42.titleGap) + v537) + 10), Size = UDim2.new(1, -v42.pad * 2, 0, v42.desc + 6), (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
 
-        local function legendText(text: string, layoutOrder: number, a556: boolean)
+        local function legendText(text: string, layoutOrder: number, a562: boolean)
             --[[
               name: legendText
-              line: 1780
+              line: 1805
               upvalues:
                 ui (copy, index: 1)
                 fonts (copy, index: 2)
-                v37 (ref,  index: 3)
+                v42 (ref,  index: 3)
                 colors (copy, index: 4)
                 textColor3 (copy, index: 5)
-                v541 (copy, index: 6)
+                v547 (copy, index: 6)
             ]]
             local newUi = ui.new
-            local v558 = {Name = "T" .. layoutOrder, Text = text, FontFace = if a556 then fonts.Heavy else fonts.SemiBold}
-            v558.TextSize = v37.desc
-            v558.TextColor3 = if a556 then colors.TextDim else textColor3
-            v558.AutomaticSize = Enum.AutomaticSize.X
-            v558.Size = UDim2.fromOffset(0, v37.desc + 4)
-            v558.LayoutOrder = layoutOrder
-            v558.Parent = v541
-            newUi("TextLabel", v558)
+            local v564 = {Name = "T" .. layoutOrder, Text = text, FontFace = if a562 then fonts.Heavy else fonts.SemiBold}
+            v564.TextSize = v42.desc
+            v564.TextColor3 = if a562 then colors.TextDim else textColor3
+            v564.AutomaticSize = Enum.AutomaticSize.X
+            v564.Size = UDim2.fromOffset(0, v42.desc + 4)
+            v564.LayoutOrder = layoutOrder
+            v564.Parent = v547
+            newUi("TextLabel", v564)
         end
 
-        ui.PadCap(Enum.KeyCode.ButtonA, {LayoutOrder = 1, Height = v37.desc + 6, Parent = v541})
+        ui.PadCap(Enum.KeyCode.ButtonA, {LayoutOrder = 1, Height = v42.desc + 6, Parent = v547})
         legendText("CHANGE", 2, true)
         legendText("  ", 3, false)
-        ui.PadCap(Enum.KeyCode.ButtonX, {LayoutOrder = 4, Height = v37.desc + 6, Parent = v541})
+        ui.PadCap(Enum.KeyCode.ButtonX, {LayoutOrder = 4, Height = v42.desc + 6, Parent = v547})
         legendText("UNBIND", 5, true)
         legendText("   ·   Menu buttons can't be changed", 6, false)
         paintPadBinds()
@@ -2850,7 +2918,7 @@ function v6.Init(a18)
     local function updateFade()
         --[[
           name: updateFade
-          line: 1805
+          line: 1830
           upvalues:
             ui2 (ref, index: 1)
             ui3 (ref, index: 2)
@@ -2868,60 +2936,60 @@ function v6.Init(a18)
     local function build()
         --[[
           name: build
-          line: 1814
+          line: 1839
           upvalues:
             content (copy, index: 1)
-            v27 (ref,  index: 2)
-            v28 (ref,  index: 3)
-            v29 (ref,  index: 4)
-            v30 (ref,  index: 5)
+            v32 (ref,  index: 2)
+            v33 (ref,  index: 3)
+            v34 (ref,  index: 4)
+            v35 (ref,  index: 5)
             selectedObject (ref,  index: 6)
-            v87 (ref,  index: 7)
-            v38 (ref,  index: 8)
-            v42 (ref,  index: 9)
-            v43 (ref,  index: 10)
-            v44 (ref,  index: 11)
+            v92 (ref,  index: 7)
+            v43 (ref,  index: 8)
+            v47 (ref,  index: 9)
+            v48 (ref,  index: 10)
+            v49 (ref,  index: 11)
             sel (ref,  index: 12)
             closeCapture (copy, index: 13)
-            v206 (ref,  index: 14)
-            v179 (ref,  index: 15)
-            v180 (ref,  index: 16)
+            v212 (ref,  index: 14)
+            v185 (ref,  index: 15)
+            v186 (ref,  index: 16)
             ui4 (ref,  index: 17)
-            v361 (ref,  index: 18)
-            v362 (ref,  index: 19)
-            v363 (ref,  index: 20)
+            v367 (ref,  index: 18)
+            v368 (ref,  index: 19)
+            v369 (ref,  index: 20)
             ui6 (ref,  index: 21)
             ui7 (ref,  index: 22)
-            v366 (ref,  index: 23)
-            v37 (ref,  index: 24)
+            v372 (ref,  index: 23)
+            v42 (ref,  index: 24)
             ui (copy, index: 25)
-            v15 (copy, index: 26)
-            v14 (copy, index: 27)
-            v35 (ref,  index: 28)
-            a18 (copy, index: 29)
+            v20 (copy, index: 26)
+            v19 (copy, index: 27)
+            v40 (ref,  index: 28)
+            a23 (copy, index: 29)
             userInputService (copy, index: 30)
-            v72 (ref,  index: 31)
+            v77 (ref,  index: 31)
             ui2 (ref,  index: 32)
-            v9 (copy, index: 33)
+            v10 (copy, index: 33)
             keybindSection (copy, index: 34)
             padSection (copy, index: 35)
             colors (copy, index: 36)
             sliderRow (copy, index: 37)
             switchRow (copy, index: 38)
             actionRow (copy, index: 39)
-            v36 (ref,  index: 40)
+            v41 (ref,  index: 40)
             ui3 (ref,  index: 41)
             updateFade (copy, index: 42)
             SettingsStore (copy, index: 43)
-            v34 (ref,  index: 44)
+            v39 (ref,  index: 44)
             state (copy, index: 45)
-            v40 (ref,  index: 46)
+            v45 (ref,  index: 46)
             openConfirm (copy, index: 47)
             theme (copy, index: 48)
             fonts (copy, index: 49)
-            v59 (ref,  index: 50)
+            v64 (ref,  index: 50)
         ]]
-        local v563
+        local v569
 
         for _, child in content:GetChildren() do
             if not child:IsA("UIPadding") then
@@ -2929,105 +2997,108 @@ function v6.Init(a18)
             end
         end
 
-        local v566 = {}
-        local v567 = {}
-        local v568 = {}
-        local v569 = {}
-        v27 = v566
-        v28 = v567
-        v29 = v568
-        v30 = v569
+        local v572 = {}
+        local v573 = {}
+        local v574 = {}
+        local v575 = {}
+        v32 = v572
+        v33 = v573
+        v34 = v574
+        v35 = v575
         selectedObject = nil
-        v87 = nil
-        v38 = nil
-        local v570 = {}
-        local v571 = {}
-        v42 = v570
-        v43 = v571
-        v44 = nil
+        v92 = nil
+        v43 = nil
+        local v576 = {}
+        local v577 = {}
+        v47 = v576
+        v48 = v577
+        v49 = nil
         sel = nil
         closeCapture()
 
-        if v206 then
-            v206.layer:Destroy()
-            v206 = nil
+        if v212 then
+            v212.layer:Destroy()
+            v212 = nil
         end
 
-        v179 = {}
-        v180 = nil
+        v185 = {}
+        v186 = nil
         ui4 = nil
-        local v572 = {}
-        local v573 = {}
-        v361 = v572
-        v362 = v573
-        v363 = nil
+        local v578 = {}
+        local v579 = {}
+        v367 = v578
+        v368 = v579
+        v369 = nil
         ui6 = nil
         ui7 = nil
-        v366 = nil
-        v37 = if ui.Compact then v15 else v14
-        local v574 = ui.Compact and "c" or "d"
-        local v575 = ui.Touch and a18.OpenTouchEditor ~= nil
-        local v576 = v575 and "t" or ""
-        local v577 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-        local v578 = v577 and "k" or ""
-        local v579 = ui.Touch or ui.Gamepad or v72
-        local v580 = v579 and "a" or ""
-        local v581 = ui.Gamepad and "p" or ""
-        v35 = v574 .. v576 .. v578 .. v580 .. v581
-        local v582 = ui.Touch and a18.OpenTouchEditor ~= nil
+        v372 = nil
+        v42 = if ui.Compact then v20 else v19
+        local v580 = ui.Compact and "c" or "d"
+        local v581 = ui.Touch and a23.OpenTouchEditor ~= nil
+        local v582 = v581 and "t" or ""
         local v583 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-        local v584 = ui.Touch or ui.Gamepad or v72
-        local v585 = v37.footerTop + v37.footerBtn
-        local parent = ui.new("ScrollingFrame", {Name = "Scroll", ScrollBarThickness = 5, Selectable = false, Size = UDim2.new(1, 14, 1, -(v585 + 14)), AutomaticCanvasSize = Enum.AutomaticSize.None, VerticalScrollBarInset = Enum.ScrollBarInset.None, Parent = content})
+        local v584 = v583 and "k" or ""
+        local v585 = ui.Touch or ui.Gamepad or v77
+        local v586 = v585 and "a" or ""
+        local v587 = ui.Gamepad and "p" or ""
+        v40 = v580 .. v582 .. v584 .. v586 .. v587
+        local v588 = ui.Touch and a23.OpenTouchEditor ~= nil
+        local v589 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+        local v590 = ui.Touch or ui.Gamepad or v77
+        local v591 = v42.footerTop + v42.footerBtn
+        local parent = ui.new("ScrollingFrame", {Name = "Scroll", ScrollBarThickness = 5, Selectable = false, Size = UDim2.new(1, 14, 1, -(v591 + 14)), AutomaticCanvasSize = Enum.AutomaticSize.None, VerticalScrollBarInset = Enum.ScrollBarInset.None, Parent = content})
         ui2 = parent
-        local parent2 = ui.new("Frame", {Name = "List", Size = UDim2.new(1, -14, 1, 0), (ui.List(Enum.FillDirection.Vertical, v37.sectionGap)), Parent = parent})
+        local parent2 = ui.new("Frame", {Name = "List", Size = UDim2.new(1, -14, 1, 0), (ui.List(Enum.FillDirection.Vertical, v42.sectionGap)), Parent = parent})
         local total = 0
         local count = 0
 
-        for layoutOrder, v591 in v9 do
-            if v591.touchOnly and not v582 then
-                continue
-            end
-            if v591.keyboardOnly and not v583 then
-                continue
-            end
-            if v591.staging and not a18.ReplayNewPlayer then
+        for layoutOrder, v597 in v10 do
+            if v597.touchOnly and not v588 then
                 continue
             end
 
-            if v591.keybinds then
+            if v597.keyboardOnly and not v589 then
+                continue
+            end
+
+            if v597.staging and not a23.ReplayNewPlayer then
+                continue
+            end
+
+            if v597.keybinds then
                 total += keybindSection(parent2, layoutOrder).Size.Y.Offset
                 count += 1
-            elseif v591.padbinds then
+            elseif v597.padbinds then
                 if ui.Gamepad then
                     total += padSection(parent2, layoutOrder).Size.Y.Offset
                     count += 1
                 end
             else
-                local v592 = {}
+                local v598 = {}
                 local gamepad = ui.Gamepad
 
-                for _, item in v591.items do
-                    if not v584 and item.assistOnly then
+                for _, item in v597.items do
+                    if not v590 and item.assistOnly then
                         continue
                     end
+
                     if not gamepad and item.padOnly then
                         continue
                     end
 
                     if not gamepad or not item.notPad then
-                        table.insert(v592, item)
+                        table.insert(v598, item)
                     end
                 end
 
-                local v596 = #v592 * v37.rowH
-                local v597 = v37.title + 8
-                local parent3 = ui.new("Frame", {Name = v591.title, Size = UDim2.new(1, 0, 0, (v597 + v37.titleGap) + v596), LayoutOrder = layoutOrder, Parent = parent2})
-                ui.SectionTitle(v591.title, {Size = UDim2.new(1, 0, 0, v597), TextSize = v37.title, Parent = parent3})
-                local ui5 = ui.new("Frame", {Name = "Card", Position = UDim2.fromOffset(0, v597 + v37.titleGap), Size = UDim2.new(1, 0, 0, v596), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3, ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0)), Parent = parent3})
-                local length = #v42
+                local v602 = #v598 * v42.rowH
+                local v603 = v42.title + 8
+                local parent3 = ui.new("Frame", {Name = v597.title, Size = UDim2.new(1, 0, 0, (v603 + v42.titleGap) + v602), LayoutOrder = layoutOrder, Parent = parent2})
+                ui.SectionTitle(v597.title, {Size = UDim2.new(1, 0, 0, v603), TextSize = v42.title, Parent = parent3})
+                local ui5 = ui.new("Frame", {Name = "Card", Position = UDim2.fromOffset(0, v603 + v42.titleGap), Size = UDim2.new(1, 0, 0, v602), BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.3, ui.Corner(12), ui.Stroke(colors.Stroke, 1, 0.92), (ui.List(Enum.FillDirection.Vertical, 0)), Parent = parent3})
+                local length = #v47
 
-                for layoutOrder2, item in v592 do
+                for layoutOrder2, item in v598 do
                     if item.kind == "slider" then
                         sliderRow(ui5, layoutOrder2, item)
                     elseif item.kind ~= "switch" then
@@ -3037,8 +3108,8 @@ function v6.Init(a18)
                     end
                 end
 
-                if const v603 = v42[length + 1] then
-                    v43[v603.land] = parent3
+                if const v609 = v47[length + 1] then
+                    v48[v609.land] = parent3
                 end
 
                 total += parent3.Size.Y.Offset
@@ -3046,65 +3117,65 @@ function v6.Init(a18)
             end
         end
 
-        local v604 = total + ((math.max(0, count - 1) * v37.sectionGap) + 4)
-        parent.CanvasSize = UDim2.fromOffset(0, v604)
-        v36 = (((v604 + 92) + 14) + v585) + 18
-        ui3 = ui.new("Frame", {Name = "Fade", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 0, 1, -(v585 + 14)), Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = colors.PanelLo, ZIndex = 4, Visible = false, (ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 90, NumberSequence.new(1, 0.05))), Parent = content})
+        local v610 = total + ((math.max(0, count - 1) * v42.sectionGap) + 4)
+        parent.CanvasSize = UDim2.fromOffset(0, v610)
+        v41 = (((v610 + 92) + 14) + v591) + 18
+        ui3 = ui.new("Frame", {Name = "Fade", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 0, 1, -(v591 + 14)), Size = UDim2.new(1, 0, 0, 36), BackgroundColor3 = colors.PanelLo, ZIndex = 4, Visible = false, (ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 90, NumberSequence.new(1, 0.05))), Parent = content})
         parent:GetPropertyChangedSignal("CanvasPosition"):Connect(updateFade)
         parent:GetPropertyChangedSignal("AbsoluteWindowSize"):Connect(updateFade)
         parent:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(updateFade)
-        local parent4 = ui.new("Frame", {Name = "Footer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, v585), Parent = content})
+        local parent4 = ui.new("Frame", {Name = "Footer", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, v591), Parent = content})
         ui.new("Frame", {Name = "Divider", BackgroundTransparency = 0.92, BackgroundColor3 = colors.Stroke, Size = UDim2.new(1, 0, 0, 1), Parent = parent4})
         local button = ui.Button
-        local v607 = {Name = "Reset", Text = "DEFAULTS", Style = "Dark", TextSize = v37.button, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1)}
+        local v613 = {Name = "Reset", Text = "DEFAULTS", Style = "Dark", TextSize = v42.button, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1)}
         local udim2FromOffset = UDim2.fromOffset
 
         if ui.Compact then
-            v563 = 210
+            v569 = 210
         else
-            v563 = 190
+            v569 = 190
         end
 
-        v607.Size = udim2FromOffset(v563, v37.footerBtn)
-        v607.Parent = parent4
+        v613.Size = udim2FromOffset(v569, v42.footerBtn)
+        v613.Parent = parent4
 
-        function v607.OnClick()
+        function v613.OnClick()
             --[[
               name: OnClick
-              line: 1968
+              line: 1993
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
-            for v609, default in SettingsStore.DEFAULTS do
-                if not SettingsStore.MEMORY[v609] then
-                    SettingsStore.Set(v609, default, true)
+            for v615, default in SettingsStore.DEFAULTS do
+                if not SettingsStore.MEMORY[v615] then
+                    SettingsStore.Set(v615, default, true)
                 end
             end
         end
 
-        local v611 = button(v607)
+        local v617 = button(v613)
         local button2 = ui.Button
-        local v613 = {Name = "LeaveMatch", Text = "LEAVE MATCH", Style = "Danger", TextSize = v37.button, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1, 1)}
+        local v619 = {Name = "LeaveMatch", Text = "LEAVE MATCH", Style = "Danger", TextSize = v42.button, AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1, 1)}
         udim2FromOffset = UDim2.fromOffset
-        local v614 = ui.Compact and 250 or 230
-        v613.Size = udim2FromOffset(v614, v37.footerBtn)
-        v613.Visible = state.InMatch()
-        v613.Parent = parent4
-        v34 = button2(v613)
-        v40 = false
-        v34.Activated:Connect(openConfirm)
-        v44 = {items = {v611.Instance, v34.Instance}, land = v611.Instance}
+        local v620 = ui.Compact and 250 or 230
+        v619.Size = udim2FromOffset(v620, v42.footerBtn)
+        v619.Visible = state.InMatch()
+        v619.Parent = parent4
+        v39 = button2(v619)
+        v45 = false
+        v39.Activated:Connect(openConfirm)
+        v49 = {items = {v617.Instance, v39.Instance}, land = v617.Instance}
 
         if ui.Gamepad then
             local textSize
-            local v616 = ui.Compact and 36 or 32
+            local v622 = ui.Compact and 36 or 32
             local parent5 = ui.new(
                 "Frame",
                 {
                     Name = "PadNotice",
                     AnchorPoint = Vector2.new(0.5, 1),
-                    Position = UDim2.new(0.5, 0, 1, -((v585 + 14) + 8)),
-                    Size = UDim2.fromOffset(0, v616),
+                    Position = UDim2.new(0.5, 0, 1, -((v591 + 14) + 8)),
+                    Size = UDim2.fromOffset(0, v622),
                     AutomaticSize = Enum.AutomaticSize.X,
                     BackgroundColor3 = colors.Void,
                     BackgroundTransparency = 0.1,
@@ -3118,7 +3189,7 @@ function v6.Init(a18)
                 }
             )
             local newUi = ui.new
-            local v619 = {Name = "Text", Text = "", LayoutOrder = 1, ZIndex = 9, FontFace = fonts.Heavy}
+            local v625 = {Name = "Text", Text = "", LayoutOrder = 1, ZIndex = 9, FontFace = fonts.Heavy}
 
             if ui.Compact then
                 textSize = 16
@@ -3126,26 +3197,26 @@ function v6.Init(a18)
                 textSize = 14
             end
 
-            v619.TextSize = textSize
-            v619.TextColor3 = colors.Warning
-            v619.AutomaticSize = Enum.AutomaticSize.X
-            v619.Size = UDim2.fromOffset(0, v616)
-            v619.Parent = parent5
-            ui7 = newUi("TextLabel", v619)
-            v366 = ui.PadCap(Enum.KeyCode.ButtonA, {LayoutOrder = 2, ZIndex = 9, Height = v616 - 8, Parent = parent5})
+            v625.TextSize = textSize
+            v625.TextColor3 = colors.Warning
+            v625.AutomaticSize = Enum.AutomaticSize.X
+            v625.Size = UDim2.fromOffset(0, v622)
+            v625.Parent = parent5
+            ui7 = newUi("TextLabel", v625)
+            v372 = ui.PadCap(Enum.KeyCode.ButtonA, {LayoutOrder = 2, ZIndex = 9, Height = v622 - 8, Parent = parent5})
             ui6 = parent5
         end
 
         pcall(
             function()
                 --[[
-                  line: 2025
+                  line: 2050
                   upvalues:
-                    v611 (copy, index: 1)
-                    v34 (ref,  index: 2)
+                    v617 (copy, index: 1)
+                    v39 (ref,  index: 2)
                 ]]
-                local instance = v611.Instance
-                local instance2 = v34.Instance
+                local instance = v617.Instance
+                local instance2 = v39.Instance
                 instance.SelectionBehaviorLeft = Enum.SelectionBehavior.Stop
                 instance2.SelectionBehaviorRight = Enum.SelectionBehavior.Stop
                 instance.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
@@ -3153,72 +3224,72 @@ function v6.Init(a18)
             end
         )
 
-        a18.Debug.leaveConfirm = function()
+        a23.Debug.leaveConfirm = function()
             --[[
-              line: 2033
+              line: 2058
               upvalues:
                 openConfirm (copy, index: 1)
-                v59 (ref,  index: 2)
+                v64 (ref,  index: 2)
             ]]
             openConfirm()
-            local v622 = v59
+            local v628 = v64
 
-            return {visible = v622 and v622.layer.Visible, body = v622 and v622.body.Text}
+            return {visible = v628 and v628.layer.Visible, body = v628 and v628.body.Text}
         end
 
-        for v623, v624 in v27 do
-            v624(SettingsStore.Get(v623), true)
+        for v629, v630 in v32 do
+            v630(SettingsStore.Get(v629), true)
         end
     end
 
     local function resize()
         --[[
           name: resize
-          line: 2045
+          line: 2070
           upvalues:
             ui (copy, index: 1)
-            v36 (ref,  index: 2)
-            v37 (ref,  index: 3)
-            v25 (copy, index: 4)
+            v41 (ref,  index: 2)
+            v42 (ref,  index: 3)
+            v30 (copy, index: 4)
             updateFade (copy, index: 5)
         ]]
-        local v626 = ui.CanvasSize()
-        local v627 = v626.Y - ui.TopInset() - 12
-        local v628 = math.max(math.min(v36, v627), (math.min(v36, 360)))
-        local v629 = math.min(v37.winW, v626.X - 24)
-        v25.Holder.Size = UDim2.fromOffset(v629, v628)
-        v25.Refit()
+        local v632 = ui.CanvasSize()
+        local v633 = v632.Y - ui.TopInset() - 12
+        local v634 = math.max(math.min(v41, v633), (math.min(v41, 360)))
+        local v635 = math.min(v42.winW, v632.X - 24)
+        v30.Holder.Size = UDim2.fromOffset(v635, v634)
+        v30.Refit()
         task.defer(updateFade)
     end
 
     local function relayout()
         --[[
           name: relayout
-          line: 2055
+          line: 2080
           upvalues:
-            v25 (copy, index: 1)
+            v30 (copy, index: 1)
             ui (copy, index: 2)
-            a18 (copy, index: 3)
+            a23 (copy, index: 3)
             userInputService (copy, index: 4)
-            v72 (ref,  index: 5)
-            v35 (ref,  index: 6)
+            v77 (ref,  index: 5)
+            v40 (ref,  index: 6)
             build (copy, index: 7)
             resize (copy, index: 8)
         ]]
-        if not v25.IsOpen then
+        if not v30.IsOpen then
             return
         end
 
-        local v631 = ui.Compact and "c" or "d"
-        local v632 = ui.Touch and a18.OpenTouchEditor ~= nil
-        local v633 = v632 and "t" or ""
-        local v634 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-        local v635 = v634 and "k" or ""
-        local v636 = ui.Touch or ui.Gamepad or v72
-        local v637 = v636 and "a" or ""
-        local v638 = ui.Gamepad and "p" or ""
+        local v637 = ui.Compact and "c" or "d"
+        local v638 = ui.Touch and a23.OpenTouchEditor ~= nil
+        local v639 = v638 and "t" or ""
+        local v640 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+        local v641 = v640 and "k" or ""
+        local v642 = ui.Touch or ui.Gamepad or v77
+        local v643 = v642 and "a" or ""
+        local v644 = ui.Gamepad and "p" or ""
 
-        if v631 .. v633 .. v635 .. v637 .. v638 ~= v35 then
+        if v637 .. v639 .. v641 .. v643 .. v644 ~= v40 then
             build()
         end
 
@@ -3233,43 +3304,43 @@ function v6.Init(a18)
     ui.GamepadChanged:Connect(
         function()
             --[[
-              line: 2069
+              line: 2094
               upvalues:
-                v25 (copy, index: 1)
-                v207 (ref,  index: 2)
+                v30 (copy, index: 1)
+                v213 (ref,  index: 2)
                 ui (copy, index: 3)
-                a18 (copy, index: 4)
+                a23 (copy, index: 4)
                 userInputService (copy, index: 5)
-                v72 (ref,  index: 6)
-                v35 (ref,  index: 7)
+                v77 (ref,  index: 6)
+                v40 (ref,  index: 7)
                 build (copy, index: 8)
                 resize (copy, index: 9)
             ]]
-            if v25.IsOpen and not v207 then
-                local v639 = ui.Compact and "c" or "d"
-                local v640 = ui.Touch and a18.OpenTouchEditor ~= nil
-                local v641 = v640 and "t" or ""
-                local v642 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-                local v643 = v642 and "k" or ""
-                local v644 = ui.Touch or ui.Gamepad or v72
-                local v645 = v644 and "a" or ""
-                local v646 = ui.Gamepad and "p" or ""
+            if v30.IsOpen and not v213 then
+                local v645 = ui.Compact and "c" or "d"
+                local v646 = ui.Touch and a23.OpenTouchEditor ~= nil
+                local v647 = v646 and "t" or ""
+                local v648 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+                local v649 = v648 and "k" or ""
+                local v650 = ui.Touch or ui.Gamepad or v77
+                local v651 = v650 and "a" or ""
+                local v652 = ui.Gamepad and "p" or ""
 
-                if v639 .. v641 .. v643 .. v645 .. v646 ~= v35 then
-                    if not v25.IsOpen then
+                if v645 .. v647 .. v649 .. v651 .. v652 ~= v40 then
+                    if not v30.IsOpen then
                         return
                     end
 
-                    local v647 = ui.Compact and "c" or "d"
-                    local v648 = ui.Touch and a18.OpenTouchEditor ~= nil
-                    local v649 = v648 and "t" or ""
-                    local v650 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-                    local v651 = v650 and "k" or ""
-                    local v652 = ui.Touch or ui.Gamepad or v72
-                    local v653 = v652 and "a" or ""
-                    local v654 = ui.Gamepad and "p" or ""
+                    local v653 = ui.Compact and "c" or "d"
+                    local v654 = ui.Touch and a23.OpenTouchEditor ~= nil
+                    local v655 = v654 and "t" or ""
+                    local v656 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+                    local v657 = v656 and "k" or ""
+                    local v658 = ui.Touch or ui.Gamepad or v77
+                    local v659 = v658 and "a" or ""
+                    local v660 = ui.Gamepad and "p" or ""
 
-                    if v647 .. v649 .. v651 .. v653 .. v654 ~= v35 then
+                    if v653 .. v655 .. v657 .. v659 .. v660 ~= v40 then
                         build()
                     end
 
@@ -3280,16 +3351,16 @@ function v6.Init(a18)
     )
 
     SettingsStore.Changed:Connect(
-        function(key, a656)
+        function(key, a662)
             --[[
-              line: 2076
+              line: 2101
               upvalues:
-                v27 (ref,  index: 1)
-                v25 (copy, index: 2)
-                v38 (ref,  index: 3)
+                v32 (ref,  index: 1)
+                v30 (copy, index: 2)
+                v43 (ref,  index: 3)
             ]]
-            if const v657 = v27[key] then
-                v657(a656, not v25.IsOpen or v38 ~= nil and v38.item.key == key)
+            if const v663 = v32[key] then
+                v663(a662, not v30.IsOpen or v43 ~= nil and v43.item.key == key)
             end
         end
     )
@@ -3297,53 +3368,53 @@ function v6.Init(a18)
     local function endDrag()
         --[[
           name: endDrag
-          line: 2083
+          line: 2108
           upvalues:
-            v38 (ref,  index: 1)
+            v43 (ref,  index: 1)
             ui2 (ref,  index: 2)
             ui (copy, index: 3)
             theme (copy, index: 4)
         ]]
-        local v659 = v38
-        if not v659 then
+        local v665 = v43
+        if not v665 then
             return
         end
 
-        v38 = nil
+        v43 = nil
 
         if ui2 then
             ui2.ScrollingEnabled = true
         end
 
-        ui.Tween(ui.GetScaleObj(v659.knob), theme.Tween.PopSmall, {Scale = 1})
+        ui.Tween(ui.GetScaleObj(v665.knob), theme.Tween.PopSmall, {Scale = 1})
     end
 
     userInputService.InputEnded:Connect(
         function(input: InputObject)
             --[[
-              line: 2094
+              line: 2119
               upvalues:
-                v38 (ref,  index: 1)
+                v43 (ref,  index: 1)
                 ui2 (ref,  index: 2)
                 ui (copy, index: 3)
                 theme (copy, index: 4)
             ]]
-            if v38 then
+            if v43 then
                 if input.UserInputType == Enum.UserInputType.MouseButton1
                     or input.UserInputType == Enum.UserInputType.Touch
                 then
-                    local v661 = v38
-                    if not v661 then
+                    local v667 = v43
+                    if not v667 then
                         return
                     end
 
-                    v38 = nil
+                    v43 = nil
 
                     if ui2 then
                         ui2.ScrollingEnabled = true
                     end
 
-                    ui.Tween(ui.GetScaleObj(v661.knob), theme.Tween.PopSmall, {Scale = 1})
+                    ui.Tween(ui.GetScaleObj(v667.knob), theme.Tween.PopSmall, {Scale = 1})
                 end
             end
         end
@@ -3352,111 +3423,112 @@ function v6.Init(a18)
     runService.RenderStepped:Connect(
         function()
             --[[
-              line: 2099
+              line: 2124
               upvalues:
-                v38 (ref,  index: 1)
-                v25 (copy, index: 2)
+                v43 (ref,  index: 1)
+                v30 (copy, index: 2)
                 ui2 (ref,  index: 3)
                 ui (copy, index: 4)
                 theme (copy, index: 5)
                 SettingsStore (copy, index: 6)
                 tick (copy, index: 7)
             ]]
-            local v662 = v38
-            if not v662 then
+            local v668 = v43
+            if not v668 then
                 return
             end
 
-            if not v25.IsOpen then
-                local v663 = v38
-                if not v663 then
+            if not v30.IsOpen then
+                local v669 = v43
+                if not v669 then
                     return
                 end
 
-                v38 = nil
+                v43 = nil
 
                 if ui2 then
                     ui2.ScrollingEnabled = true
                 end
 
-                ui.Tween(ui.GetScaleObj(v663.knob), theme.Tween.PopSmall, {Scale = 1})
+                ui.Tween(ui.GetScaleObj(v669.knob), theme.Tween.PopSmall, {Scale = 1})
 
                 return
             end
 
-            local key = v662.item.key
+            local key = v668.item.key
             local range = SettingsStore.RANGES[key]
-            local v666 = ui.PointerAbs()
-            local clampedValue = math.clamp((v666.X - v662.track.AbsolutePosition.X) / math.max(1, v662.track.AbsoluteSize.X), 0, 1)
-            local v668 = range[1] + clampedValue * (range[2] - range[1])
+            local v672 = ui.PointerAbs()
+            local clampedValue = math.clamp((v672.X - v668.track.AbsolutePosition.X) / math.max(1, v668.track.AbsoluteSize.X), 0, 1)
+            local v674 = range[1] + clampedValue * (range[2] - range[1])
 
-            if v662.item.round then
-                v668 = math.floor(v668 + 0.5)
+            if v668.item.round then
+                v674 = math.floor(v674 + 0.5)
             end
 
-            if v668 ~= SettingsStore.Get(key) then
-                SettingsStore.Set(key, v668, true)
+            if v674 ~= SettingsStore.Get(key) then
+                SettingsStore.Set(key, v674, true)
                 tick(clampedValue)
             end
         end
     )
 
-    local v669 = {token = 0, dir = 0, source = nil, steps = 0}
+    local v675 = {token = 0, dir = 0, source = nil, steps = 0}
 
-    local function stopNudge(a671)
+    local function stopNudge(a677)
         --[[
           name: stopNudge
-          line: 2129
+          line: 2154
           upvalues:
-            v669 (copy, index: 1)
+            v675 (copy, index: 1)
         ]]
-        if a671 == nil or v669.source == a671 then
-            v669.token += 1
-            v669.dir = 0
-            v669.source = nil
+        if a677 == nil or v675.source == a677 then
+            v675.token += 1
+            v675.dir = 0
+            v675.source = nil
         end
     end
 
     local function startNudge(dir, source: string)
         --[[
           name: startNudge
-          line: 2135
+          line: 2160
           upvalues:
             guiService (copy, index: 1)
-            v29 (ref,  index: 2)
-            v25 (copy, index: 3)
-            v207 (ref,  index: 4)
-            v669 (copy, index: 5)
+            v34 (ref,  index: 2)
+            v30 (copy, index: 3)
+            v213 (ref,  index: 4)
+            v675 (copy, index: 5)
             setSlider (copy, index: 6)
             SettingsStore (copy, index: 7)
         ]]
         local selectedObject = guiService.SelectedObject
-        local slider = selectedObject and v29[selectedObject]
+        local slider = selectedObject and v34[selectedObject]
 
-        if not slider or not v25.IsOpen or v207 then
+        if not slider or not v30.IsOpen or v213 then
             return false
         end
-        if v669.dir == dir and v669.source == source then
+
+        if v675.dir == dir and v675.source == source then
             return true
         end
 
-        v669.token += 1
-        local token = v669.token
-        v669.dir = dir
-        v669.source = source
+        v675.token += 1
+        local token = v675.token
+        v675.dir = dir
+        v675.source = source
         local key = slider.key
         local step = slider.step or 0.05
         setSlider(slider, SettingsStore.Get(key) + (dir * step))
-        v669.steps += 1
+        v675.steps += 1
 
         task.spawn(
             function()
                 --[[
-                  line: 2151
+                  line: 2176
                   upvalues:
                     token (copy, index: 1)
-                    v669 (copy, index: 2)
-                    v25 (copy, index: 3)
+                    v675 (copy, index: 2)
+                    v30 (copy, index: 3)
                     guiService (copy, index: 4)
                     selectedObject (copy, index: 5)
                     setSlider (copy, index: 6)
@@ -3469,13 +3541,13 @@ function v6.Init(a18)
                 task.wait(0.35)
                 local timestamp = os.clock()
 
-                while token == v669.token and v25.IsOpen do
+                while token == v675.token and v30.IsOpen do
                     if guiService.SelectedObject ~= selectedObject then
                         break
                     end
 
                     setSlider(slider, SettingsStore.Get(key) + (dir * step))
-                    v669.steps += 1
+                    v675.steps += 1
                     local clampedValue = math.clamp((os.clock() - timestamp) / 1, 0, 1)
                     task.wait((clampedValue * -0.06) + 0.09)
                 end
@@ -3487,18 +3559,18 @@ function v6.Init(a18)
 
     Keybinds.OnInput(
         "Began",
-        function(a682)
+        function(a688)
             --[[
-              line: 2163
+              line: 2188
               upvalues:
-                v25 (copy, index: 1)
+                v30 (copy, index: 1)
                 startNudge (copy, index: 2)
             ]]
-            local dir = a682.KeyCode ~= Enum.KeyCode.DPadLeft
-                and (a682.KeyCode ~= Enum.KeyCode.DPadRight and 0 or 1)
+            local dir = a688.KeyCode ~= Enum.KeyCode.DPadLeft
+                and (a688.KeyCode ~= Enum.KeyCode.DPadRight and 0 or 1)
                 or -1
 
-            if dir ~= 0 and v25.IsOpen then
+            if dir ~= 0 and v30.IsOpen then
                 startNudge(dir, "dpad")
             end
         end
@@ -3506,52 +3578,52 @@ function v6.Init(a18)
 
     Keybinds.OnInput(
         "Ended",
-        function(a684)
+        function(a690)
             --[[
-              line: 2169
+              line: 2194
               upvalues:
-                v669 (copy, index: 1)
+                v675 (copy, index: 1)
             ]]
-            if a684.KeyCode == Enum.KeyCode.DPadLeft or a684.KeyCode == Enum.KeyCode.DPadRight then
-                if v669.source == "dpad" then
-                    v669.token += 1
-                    v669.dir = 0
-                    v669.source = nil
+            if a690.KeyCode == Enum.KeyCode.DPadLeft or a690.KeyCode == Enum.KeyCode.DPadRight then
+                if v675.source == "dpad" then
+                    v675.token += 1
+                    v675.dir = 0
+                    v675.source = nil
                 end
-            elseif a684.KeyCode == Enum.KeyCode.Thumbstick1 and v669.source == "stick" then
-                v669.token += 1
-                v669.dir = 0
-                v669.source = nil
+            elseif a690.KeyCode == Enum.KeyCode.Thumbstick1 and v675.source == "stick" then
+                v675.token += 1
+                v675.dir = 0
+                v675.source = nil
             end
         end
     )
 
     Keybinds.OnInput(
         "Changed",
-        function(a685)
+        function(a691)
             --[[
-              line: 2176
+              line: 2201
               upvalues:
-                v25 (copy, index: 1)
+                v30 (copy, index: 1)
                 startNudge (copy, index: 2)
-                v669 (copy, index: 3)
+                v675 (copy, index: 3)
             ]]
-            if a685.KeyCode ~= Enum.KeyCode.Thumbstick1 then
+            if a691.KeyCode ~= Enum.KeyCode.Thumbstick1 then
                 return
             end
 
-            local x = a685.Position.X
-            local y = a685.Position.Y
+            local x = a691.Position.X
+            local y = a691.Position.Y
             local absoluteValue = math.abs(x)
 
             if not (0.5 <= absoluteValue) or not (math.abs(y) < absoluteValue) then
-                if (absoluteValue < 0.35 or absoluteValue < math.abs(y)) and v669.source == "stick" then
-                    v669.token += 1
-                    v669.dir = 0
-                    v669.source = nil
+                if (absoluteValue < 0.35 or absoluteValue < math.abs(y)) and v675.source == "stick" then
+                    v675.token += 1
+                    v675.dir = 0
+                    v675.source = nil
                 end
             else
-                if v25.IsOpen then
+                if v30.IsOpen then
                     local dir = not (0 < x) and -1 or 1
 
                     if startNudge(dir, "stick") then
@@ -3559,127 +3631,127 @@ function v6.Init(a18)
                     end
                 end
 
-                if v669.source == "stick" then
-                    v669.token += 1
-                    v669.dir = 0
-                    v669.source = nil
+                if v675.source == "stick" then
+                    v675.token += 1
+                    v675.dir = 0
+                    v675.source = nil
                 end
             end
         end
     )
 
-    local function navUsable(a691)
+    local function navUsable(a697)
         --[[
           name: navUsable
-          line: 2193
+          line: 2218
         ]]
-        if not a691 or not a691.Parent or not a691.Selectable then
+        if not a697 or not a697.Parent or not a697.Selectable then
             return false
         end
 
-        local v692
-        v692 = a691
+        local v698
+        v698 = a697
 
-        while v692 and not v692:IsA("LayerCollector") do
-            if v692:IsA("GuiObject") and not v692.Visible then
+        while v698 and not v698:IsA("LayerCollector") do
+            if v698:IsA("GuiObject") and not v698.Visible then
                 return false
             end
 
-            v692 = v692.Parent
+            v698 = v698.Parent
         end
 
-        local v693 = v692 ~= nil
-        return v693
+        local v699 = v698 ~= nil
+        return v699
     end
 
     local function navChain()
         --[[
           name: navChain
-          line: 2207
+          line: 2232
           upvalues:
             navUsable (copy, index: 1)
-            v25 (copy, index: 2)
-            v42 (ref,  index: 3)
-            v44 (ref,  index: 4)
+            v30 (copy, index: 2)
+            v47 (ref,  index: 3)
+            v49 (ref,  index: 4)
         ]]
-        local v695 = {}
+        local v701 = {}
 
-        local function add(a697)
+        local function add(a703)
             --[[
               name: add
-              line: 2209
+              line: 2234
               upvalues:
                 navUsable (copy, index: 1)
-                v695 (copy, index: 2)
+                v701 (copy, index: 2)
             ]]
             local items = {}
 
-            for _, item in a697.items do
+            for _, item in a703.items do
                 if navUsable(item) then
                     table.insert(items, item)
                 end
             end
 
             if 0 < #items then
-                local v701 = {items = items, land = if table.find(items, a697.land) then a697.land else items[#items]}
-                table.insert(v695, v701)
+                local v707 = {items = items, land = if table.find(items, a703.land) then a703.land else items[#items]}
+                table.insert(v701, v707)
             end
         end
 
-        add({items = {v25.CloseButton}, land = v25.CloseButton})
+        add({items = {v30.CloseButton}, land = v30.CloseButton})
 
-        for _, v703 in v42 do
-            add(v703)
+        for _, v709 in v47 do
+            add(v709)
         end
 
-        if v44 then
-            add(v44)
+        if v49 then
+            add(v49)
         end
 
-        return v695
+        return v701
     end
 
     local function wireNav(selectedObject: GuiObject?)
         --[[
           name: wireNav
-          line: 2231
+          line: 2256
           upvalues:
             navChain (copy, index: 1)
         ]]
-        local v706 = navChain()
+        local v712 = navChain()
         local index
 
-        for v708, v709 in v706 do
-            index = table.find(v709.items, selectedObject)
+        for v714, v715 in v712 do
+            index = table.find(v715.items, selectedObject)
 
             if index then
-                local v710 = v706[v708 - 1]
-                local v711 = v706[v708 + 1]
+                local v716 = v712[v714 - 1]
+                local v717 = v712[v714 + 1]
 
                 pcall(
                     function()
                         --[[
-                          line: 2237
+                          line: 2262
                           upvalues:
                             selectedObject (copy, index: 1)
-                            v710 (copy, index: 2)
-                            v711 (copy, index: 3)
-                            v709 (copy, index: 4)
+                            v716 (copy, index: 2)
+                            v717 (copy, index: 3)
+                            v715 (copy, index: 4)
                             index (copy, index: 5)
                         ]]
                         local land
                         local selectedObject2 = selectedObject
 
-                        if v710 then
-                            land = v710.land
+                        if v716 then
+                            land = v716.land
                         else
                             land = nil
                         end
 
                         selectedObject2.NextSelectionUp = land
-                        selectedObject2.NextSelectionDown = if v711 then v711.land else nil
-                        selectedObject2.NextSelectionLeft = v709.items[index - 1]
-                        selectedObject2.NextSelectionRight = v709.items[index + 1]
+                        selectedObject2.NextSelectionDown = if v717 then v717.land else nil
+                        selectedObject2.NextSelectionLeft = v715.items[index - 1]
+                        selectedObject2.NextSelectionRight = v715.items[index + 1]
                     end
                 )
 
@@ -3693,11 +3765,11 @@ function v6.Init(a18)
     local function revealSelected(selectedObject: GuiObject?)
         --[[
           name: revealSelected
-          line: 2251
+          line: 2276
           upvalues:
             ui2 (ref,  index: 1)
             ui (copy, index: 2)
-            v43 (ref,  index: 3)
+            v48 (ref,  index: 3)
             theme (copy, index: 4)
         ]]
         local ancestor = ui2
@@ -3706,25 +3778,25 @@ function v6.Init(a18)
             return
         end
 
-        local v717
+        local v723
         local y = ancestor.AbsoluteWindowSize.Y
-        local v719 = if 0 < selectedObject.Size.Y.Offset and selectedObject.Size.Y.Scale == 0 then selectedObject.AbsoluteSize.Y / selectedObject.Size.Y.Offset else ui.Scale
-        local v720 = selectedObject.AbsolutePosition.Y - ancestor.AbsolutePosition.Y
-        local v721 = v720 + selectedObject.AbsoluteSize.Y
+        local v725 = if 0 < selectedObject.Size.Y.Offset and selectedObject.Size.Y.Scale == 0 then selectedObject.AbsoluteSize.Y / selectedObject.Size.Y.Offset else ui.Scale
+        local v726 = selectedObject.AbsolutePosition.Y - ancestor.AbsolutePosition.Y
+        local v727 = v726 + selectedObject.AbsoluteSize.Y
 
-        if const v722 = v43[selectedObject] then
-            v720 = math.min(v720, v722.AbsolutePosition.Y - ancestor.AbsolutePosition.Y)
+        if const v728 = v48[selectedObject] then
+            v726 = math.min(v726, v728.AbsolutePosition.Y - ancestor.AbsolutePosition.Y)
         end
 
         local y2 = ancestor.CanvasPosition.Y
 
-        if v720 < 6 * v719 then
-            v717 = y2 + v720 - 6 * v719
+        if v726 < 6 * v725 then
+            v723 = y2 + v726 - 6 * v725
         else
-            v717 = if y - (48 * v719) < v721 then y2 + v721 - (y - (48 * v719)) else y2
+            v723 = if y - (48 * v725) < v727 then y2 + v727 - (y - (48 * v725)) else y2
         end
 
-        local y3 = math.clamp(v717, 0, (math.max(0, ancestor.AbsoluteCanvasSize.Y - y)))
+        local y3 = math.clamp(v723, 0, (math.max(0, ancestor.AbsoluteCanvasSize.Y - y)))
 
         if 1 < math.abs(y3 - y2) then
             ui.Tween(ancestor, theme.Tween.Fast, {CanvasPosition = Vector2.new(0, y3)})
@@ -3734,31 +3806,31 @@ function v6.Init(a18)
     guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
         function()
             --[[
-              line: 2277
+              line: 2302
               upvalues:
                 guiService (copy, index: 1)
-                v30 (ref,  index: 2)
-                v87 (ref,  index: 3)
+                v35 (ref,  index: 2)
+                v92 (ref,  index: 3)
                 ui (copy, index: 4)
                 theme (copy, index: 5)
-                v25 (copy, index: 6)
+                v30 (copy, index: 6)
                 wireNav (copy, index: 7)
                 revealSelected (copy, index: 8)
             ]]
             local selectedObject = guiService.SelectedObject
-            local v726 = selectedObject and v30[selectedObject]
+            local v732 = selectedObject and v35[selectedObject]
 
-            if v87 and v87 ~= v726 then
-                ui.Tween(v87, theme.Tween.Fast, {BackgroundTransparency = 1})
+            if v92 and v92 ~= v732 then
+                ui.Tween(v92, theme.Tween.Fast, {BackgroundTransparency = 1})
             end
 
-            v87 = v726
+            v92 = v732
 
-            if v726 then
-                ui.Tween(v726, theme.Tween.Fast, {BackgroundTransparency = 0.94})
+            if v732 then
+                ui.Tween(v732, theme.Tween.Fast, {BackgroundTransparency = 0.94})
             end
 
-            if selectedObject and v25.IsOpen and selectedObject:IsDescendantOf(v25.Root) then
+            if selectedObject and v30.IsOpen and selectedObject:IsDescendantOf(v30.Root) then
                 wireNav(selectedObject)
                 revealSelected(selectedObject)
             end
@@ -3768,28 +3840,28 @@ function v6.Init(a18)
     state.PlayerStateChanged:Connect(
         function()
             --[[
-              line: 2293
+              line: 2318
               upvalues:
-                v34 (ref,  index: 1)
+                v39 (ref,  index: 1)
                 state (copy, index: 2)
             ]]
-            if v34 then
-                v34.Instance.Visible = state.InMatch()
+            if v39 then
+                v39.Instance.Visible = state.InMatch()
             end
         end
     )
 
-    a18.Debug.aimAssistRow = function(a727, a728)
+    a23.Debug.aimAssistRow = function(a733, a734)
         --[[
-          line: 2302
+          line: 2327
           upvalues:
-            v28 (ref,  index: 1)
-            v72 (ref,  index: 2)
-            v25 (copy, index: 3)
+            v33 (ref,  index: 1)
+            v77 (ref,  index: 2)
+            v30 (copy, index: 3)
             ui (copy, index: 4)
-            a18 (copy, index: 5)
+            a23 (copy, index: 5)
             userInputService (copy, index: 6)
-            v35 (ref,  index: 7)
+            v40 (ref,  index: 7)
             build (copy, index: 8)
             resize (copy, index: 9)
             content (copy, index: 10)
@@ -3797,24 +3869,24 @@ function v6.Init(a18)
         ]]
         local camera
 
-        if a727 == "flip" then
-            if const aimAssist = v28.aimAssist then
+        if a733 == "flip" then
+            if const aimAssist = v33.aimAssist then
                 aimAssist()
             end
-        elseif a727 == "show" then
-            v72 = a728 == true
+        elseif a733 == "show" then
+            v77 = a734 == true
 
-            if v25.IsOpen then
-                local v731 = ui.Compact and "c" or "d"
-                local v732 = ui.Touch and a18.OpenTouchEditor ~= nil
-                local v733 = v732 and "t" or ""
-                local v734 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-                local v735 = v734 and "k" or ""
-                local v736 = ui.Touch or ui.Gamepad or v72
-                local v737 = v736 and "a" or ""
-                local v738 = ui.Gamepad and "p" or ""
+            if v30.IsOpen then
+                local v737 = ui.Compact and "c" or "d"
+                local v738 = ui.Touch and a23.OpenTouchEditor ~= nil
+                local v739 = v738 and "t" or ""
+                local v740 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+                local v741 = v740 and "k" or ""
+                local v742 = ui.Touch or ui.Gamepad or v77
+                local v743 = v742 and "a" or ""
+                local v744 = ui.Gamepad and "p" or ""
 
-                if v731 .. v733 .. v735 .. v737 .. v738 ~= v35 then
+                if v737 .. v739 .. v741 .. v743 .. v744 ~= v40 then
                     build()
                 end
 
@@ -3825,372 +3897,388 @@ function v6.Init(a18)
         local aimAssist = content:FindFirstChild("aimAssist", true)
         local shown = false
 
-        if aimAssist and aimAssist:IsA("GuiObject") and v25.IsOpen then
-            local v741
+        if aimAssist and aimAssist:IsA("GuiObject") and v30.IsOpen then
+            local v747
             shown = true
-            v741 = aimAssist
+            v747 = aimAssist
 
-            while v741 do
-                if v741 ~= content then
-                    if v741:IsA("GuiObject") and not v741.Visible then
+            while v747 do
+                if v747 ~= content then
+                    if v747:IsA("GuiObject") and not v747.Visible then
                         shown = false
                     end
 
-                    v741 = v741.Parent
+                    v747 = v747.Parent
                     continue
                 end
 
-                local success, result = pcall(require, (game:GetService("ReplicatedStorage").Shared:FindFirstChild("Camera")))
-
-                if success then
-                    if type(result) == "table" and type(result.GetAimAssistEnabled) == "function" then
-                        camera = result.GetAimAssistEnabled()
-                    end
-                else
-                    camera = nil
-                end
-
-                return {shown = shown, row = aimAssist ~= nil, value = SettingsStore.Get("aimAssist"), camera = camera, touch = ui.Touch}
+                break
             end
         end
 
         local success, result = pcall(require, (game:GetService("ReplicatedStorage").Shared:FindFirstChild("Camera")))
 
-        if success then
-            if type(result) == "table" and type(result.GetAimAssistEnabled) == "function" then
-                camera = result.GetAimAssistEnabled()
-            end
-        else
+        if not success or type(result) ~= "table" or type(result.GetAimAssistEnabled) ~= "function" then
             camera = nil
+        else
+            camera = result.GetAimAssistEnabled()
         end
 
         return {shown = shown, row = aimAssist ~= nil, value = SettingsStore.Get("aimAssist"), camera = camera, touch = ui.Touch}
     end
 
-    a18.Debug.keybinds = function(a744, id, a746)
+    a23.Debug.keybinds = function(a750, id, a752)
         --[[
-          line: 2332
+          line: 2357
           upvalues:
             openCapture (copy, index: 1)
             closeCapture (copy, index: 2)
             Keybinds (copy, index: 3)
             SettingsStore (copy, index: 4)
-            v206 (ref,  index: 5)
-            v207 (ref,  index: 6)
+            v212 (ref,  index: 5)
+            v213 (ref,  index: 6)
             ui4 (ref,  index: 7)
-            v179 (ref,  index: 8)
+            v185 (ref,  index: 8)
         ]]
-        if a744 == "capture" and type(id) == "string" then
-            openCapture(id, (a746 or 1))
-        elseif a744 == "cancel" then
+        if a750 == "capture" and type(id) == "string" then
+            openCapture(id, (a752 or 1))
+        elseif a750 == "cancel" then
             closeCapture()
-        elseif a744 == "reset" then
-            local v747 = Keybinds.ResetAll()
-            SettingsStore.SaveKeybinds(v747)
+        elseif a750 == "reset" then
+            local v753 = Keybinds.ResetAll()
+            SettingsStore.SaveKeybinds(v753)
 
-            return v747
+            return v753
         end
 
-        local v748 = {}
+        local v754 = {}
 
         for _, action in Keybinds.ACTIONS do
-            v748[action.id] = table.concat(Keybinds.Get(action.id), ",")
+            v754[action.id] = table.concat(Keybinds.Get(action.id), ",")
         end
 
-        local v751 = v206
-        v748._capturing = if v207 then v207.id .. "#" .. v207.slot else false
-        v748._card = v751 ~= nil and v751.layer.Visible
-        v748._pad = if v751 then v751.line1.Text else nil
-        v748._focus = v751 ~= nil and v751.box:IsFocused()
-        v748._notice = if ui4 then ui4.Text else nil
-        local section = next(v179) ~= nil
-        v748._section = section
+        local v757 = v212
+        v754._capturing = if v213 then v213.id .. "#" .. v213.slot else false
+        v754._card = v757 ~= nil and v757.layer.Visible
+        v754._pad = if v757 then v757.line1.Text else nil
+        v754._focus = v757 ~= nil and v757.box:IsFocused()
+        v754._notice = if ui4 then ui4.Text else nil
+        local section = next(v185) ~= nil
+        v754._section = section
 
-        return v748
+        return v754
     end
 
     local function guiName(key)
         --[[
           name: guiName
-          line: 2363
+          line: 2388
           upvalues:
-            v362 (ref, index: 1)
+            v368 (ref, index: 1)
         ]]
-        return if not key then nil elseif const v755 = v362[key] then "chip:" .. v755.id .. "#" .. v755.slot else key.Name
+        return if not key then nil elseif const v761 = v368[key] then "chip:" .. v761.id .. "#" .. v761.slot else key.Name
     end
 
-    a18.Debug.padSettings = function(a756, key, a758)
+    a23.Debug.padSettings = function(a762, key, a764)
         --[[
-          line: 2373
+          line: 2398
           upvalues:
-            v361 (ref,  index: 1)
+            v367 (ref,  index: 1)
             guiService (copy, index: 2)
             ui2 (ref,  index: 3)
             openPadCapture (copy, index: 4)
-            v363 (ref,  index: 5)
+            v369 (ref,  index: 5)
             Keybinds (copy, index: 6)
             SettingsStore (copy, index: 7)
             paintPadBinds (copy, index: 8)
-            v25 (copy, index: 9)
+            v30 (copy, index: 9)
             ui (copy, index: 10)
-            v362 (ref,  index: 11)
-            v29 (ref,  index: 12)
-            v669 (copy, index: 13)
+            v368 (ref,  index: 11)
+            v34 (ref,  index: 12)
+            v675 (copy, index: 13)
             navChain (copy, index: 14)
-            v206 (ref,  index: 15)
-            v207 (ref,  index: 16)
+            v212 (ref,  index: 15)
+            v213 (ref,  index: 16)
             ui6 (ref,  index: 17)
             ui7 (ref,  index: 18)
-            a18 (copy, index: 19)
+            a23 (copy, index: 19)
         ]]
-        local v759
+        local v765
         local capturing
-        local v761
+        local v767
 
-        if a756 == "select" and type(key) == "string" then
-            local v762 = v361[key]
+        if a762 == "select" and type(key) == "string" then
+            local v768 = v367[key]
 
-            if const v763 = v762 and v762[math.clamp((a758 or 1), 1, #v762)] then
-                guiService.SelectedObject = v763.button
+            if const v769 = v768 and v768[math.clamp((a764 or 1), 1, #v768)] then
+                guiService.SelectedObject = v769.button
             end
-        elseif a756 == "row" and type(key) == "string" then
+        elseif a762 == "row" and type(key) == "string" then
             local selectedObject = ui2 and ui2:FindFirstChild(key, true)
 
             if selectedObject and selectedObject:IsA("GuiObject") then
                 guiService.SelectedObject = selectedObject
             end
-        elseif a756 == "nav" and type(key) == "string" then
+        elseif a762 == "nav" and type(key) == "string" then
             local selectedObject = guiService.SelectedObject
 
             if const selectedObject2 = selectedObject and selectedObject["NextSelection" .. key] then
                 guiService.SelectedObject = selectedObject2
             end
-        elseif a756 == "capture" and type(key) == "string" then
-            local v767 = v361[key]
-            local v768 = v767 and v767[math.clamp((a758 or 1), 1, (math.max(1, #v767)))]
-            openPadCapture(key, (a758 or 1), (v768 and v768.button))
-        elseif a756 == "reset" and v363 then
-            local v769 = Keybinds.PadResetAll()
-            SettingsStore.SavePadBinds(v769)
+        elseif a762 == "capture" and type(key) == "string" then
+            local v773 = v367[key]
+            local v774 = v773 and v773[math.clamp((a764 or 1), 1, (math.max(1, #v773)))]
+            openPadCapture(key, (a764 or 1), (v774 and v774.button))
+        elseif a762 == "reset" and v369 then
+            local v775 = Keybinds.PadResetAll()
+            SettingsStore.SavePadBinds(v775)
             paintPadBinds()
         end
 
         local selectedObject = guiService.SelectedObject
-        local v771 = {open = v25.IsOpen, gamepad = ui.Gamepad}
+        local v777 = {open = v30.IsOpen, gamepad = ui.Gamepad}
 
         if selectedObject then
-            v759 = if const v772 = v362[selectedObject] then "chip:" .. v772.id .. "#" .. v772.slot else selectedObject.Name
+            v765 = if const v778 = v368[selectedObject] then "chip:" .. v778.id .. "#" .. v778.slot else selectedObject.Name
         else
-            v759 = nil
+            v765 = nil
         end
 
-        v771.selected = v759 or false
-        local v773 = selectedObject and v29[selectedObject]
-        v771.slider = v773 and {key = v773.key, value = SettingsStore.Get(v773.key)} or false
-        v771.nudgeSteps = v669.steps
+        v777.selected = v765 or false
+        local v779 = selectedObject and v34[selectedObject]
+        v777.slider = v779 and {key = v779.key, value = SettingsStore.Get(v779.key)} or false
+        v777.nudgeSteps = v675.steps
         local chain = {}
 
-        for _, v776 in navChain() do
+        for _, v782 in navChain() do
             local parts = {}
 
-            for _, item in v776.items do
-                local v780
+            for _, item in v782.items do
+                local v786
 
                 if item then
-                    v780 = if const v781 = v362[item] then "chip:" .. v781.id .. "#" .. v781.slot else item.Name
+                    v786 = if const v787 = v368[item] then "chip:" .. v787.id .. "#" .. v787.slot else item.Name
                 else
-                    v780 = nil
+                    v786 = nil
                 end
 
-                table.insert(parts, v780)
+                table.insert(parts, v786)
             end
 
             table.insert(chain, table.concat(parts, "|"))
         end
 
-        v771.chain = chain
+        v777.chain = chain
 
         if ui2 then
-            v771.canvasY = math.floor(ui2.CanvasPosition.Y + 0.5)
-            v771.view = math.floor(ui2.AbsoluteWindowSize.Y + 0.5)
-            v771.canvasH = math.floor(ui2.AbsoluteCanvasSize.Y + 0.5)
+            v777.canvasY = math.floor(ui2.CanvasPosition.Y + 0.5)
+            v777.view = math.floor(ui2.AbsoluteWindowSize.Y + 0.5)
+            v777.canvasH = math.floor(ui2.AbsoluteCanvasSize.Y + 0.5)
 
             if selectedObject and selectedObject:IsDescendantOf(ui2) then
-                local v782 = selectedObject.AbsolutePosition.Y - ui2.AbsolutePosition.Y
-                v771.selTop, v771.selBottom = math.floor(v782 + 0.5), math.floor((v782 + selectedObject.AbsoluteSize.Y) + 0.5)
+                local v788 = selectedObject.AbsolutePosition.Y - ui2.AbsolutePosition.Y
+                v777.selTop, v777.selBottom = math.floor(v788 + 0.5), math.floor((v788 + selectedObject.AbsoluteSize.Y) + 0.5)
             end
         end
 
-        local v783 = v206
+        local v789 = v212
 
-        if v207 then
-            local id = v207.id
-            local slot = v207.slot
-            local v786 = v207.pad and " pad" or " kb"
-            capturing = id .. "#" .. slot .. v786
+        if v213 then
+            local id = v213.id
+            local slot = v213.slot
+            local v792 = v213.pad and " pad" or " kb"
+            capturing = id .. "#" .. slot .. v792
         else
             capturing = false
         end
 
-        v771._capturing = capturing
-        v771._card = v783 ~= nil and v783.layer.Visible
-        v771._pad = if v783 then v783.line1.Text else nil
+        v777._capturing = capturing
+        v777._card = v789 ~= nil and v789.layer.Visible
+        v777._pad = if v789 then v789.line1.Text else nil
 
-        if v783 then
-            v761 = v783.holdHint.Visible and "hold B to cancel" or v783.line2.Text
+        if v789 then
+            v767 = v789.holdHint.Visible and "hold B to cancel" or v789.line2.Text
         else
-            v761 = nil
+            v767 = nil
         end
 
-        v771._hint = v761
-        v771._notice = if ui6 and ui6.Visible and ui7 then ui7.Text else false
-        local section = next(v361) ~= nil
-        v771._section = section
-        v771._resetEnabled = if v363 then v363.Instance.Selectable else nil
-        v771._padCapturing = a18.PadCapturing == true
+        v777._hint = v767
+        v777._notice = if ui6 and ui6.Visible and ui7 then ui7.Text else false
+        local section = next(v367) ~= nil
+        v777._section = section
+        v777._resetEnabled = if v369 then v369.Instance.Selectable else nil
+        v777._padCapturing = a23.PadCapturing == true
         local rows = {}
 
-        for v789, v790 in v361 do
+        for v795, v796 in v367 do
             local parts = {}
 
-            for _, v793 in v790 do
-                local glyph = v793.cap:FindFirstChild("Glyph")
-                local v795 = v793.dash.Visible and "-"
+            for _, v799 in v796 do
+                local glyph = v799.cap:FindFirstChild("Glyph")
+                local v801 = v799.dash.Visible and "-"
                     or glyph and glyph.Visible and "img"
-                    or v793.cap:FindFirstChild("Key").Text
-                table.insert(parts, v795)
+                    or v799.cap:FindFirstChild("Key").Text
+                table.insert(parts, v801)
             end
 
-            rows[v789] = table.concat(Keybinds.PadGet(v789), ",") .. " [" .. table.concat(parts, ",") .. "]"
+            rows[v795] = table.concat(Keybinds.PadGet(v795), ",") .. " [" .. table.concat(parts, ",") .. "]"
         end
 
-        v771.rows = rows
+        v777.rows = rows
 
-        return v771
+        return v777
     end
 
-    a18.MenuManager.Register(
+    a23.Debug.settingsOpen = function(a802, a803)
+        --[[
+          line: 2474
+          upvalues:
+            SettingsStore (copy, index: 1)
+            a23 (copy, index: 2)
+            content (copy, index: 3)
+        ]]
+        if type(a802) == "string" and type(a803) == "number" then
+            SettingsStore.Set(a802, a803)
+        end
+
+        a23.MenuManager.Open("Settings")
+
+        if type(a802) == "string" then
+            task.wait(0.5)
+            local v804 = content:FindFirstChild(a802, true)
+            local v805 = content:FindFirstAncestorWhichIsA("ScrollingFrame") or content
+
+            if v804 and v804:IsA("GuiObject") and v805:IsA("ScrollingFrame") then
+                v805.CanvasPosition = Vector2.new(0, (math.max(0, (v804.AbsolutePosition.Y - v805.AbsolutePosition.Y + v805.CanvasPosition.Y) - 120)))
+            end
+        end
+
+        return a23.MenuManager.IsOpen("Settings")
+    end
+
+    a23.MenuManager.Register(
         "Settings",
         {
             open = (function()
                 --[[
                   name: open
-                  line: 2449
+                  line: 2491
                   upvalues:
                     ui (copy, index: 1)
-                    a18 (copy, index: 2)
+                    a23 (copy, index: 2)
                     userInputService (copy, index: 3)
-                    v72 (ref,  index: 4)
-                    v35 (ref,  index: 5)
+                    v77 (ref,  index: 4)
+                    v40 (ref,  index: 5)
                     build (copy, index: 6)
-                    v27 (ref,  index: 7)
+                    v32 (ref,  index: 7)
                     SettingsStore (copy, index: 8)
-                    v34 (ref,  index: 9)
+                    v39 (ref,  index: 9)
                     state (copy, index: 10)
-                    v59 (ref,  index: 11)
-                    v40 (ref,  index: 12)
+                    v64 (ref,  index: 11)
+                    v45 (ref,  index: 12)
                     count (ref,  index: 13)
                     ui2 (ref,  index: 14)
                     resize (copy, index: 15)
-                    v25 (copy, index: 16)
+                    v30 (copy, index: 16)
                     selectedObject (ref,  index: 17)
                     guiService (copy, index: 18)
                 ]]
-                local v796 = ui.Compact and "c" or "d"
-                local v797 = ui.Touch and a18.OpenTouchEditor ~= nil
-                local v798 = v797 and "t" or ""
-                local v799 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
-                local v800 = v799 and "k" or ""
-                local v801 = ui.Touch or ui.Gamepad or v72
-                local v802 = v801 and "a" or ""
-                local v803 = ui.Gamepad and "p" or ""
+                local v806 = ui.Compact and "c" or "d"
+                local v807 = ui.Touch and a23.OpenTouchEditor ~= nil
+                local v808 = v807 and "t" or ""
+                local v809 = not ui.Touch and userInputService.KeyboardEnabled and not ui.Gamepad
+                local v810 = v809 and "k" or ""
+                local v811 = ui.Touch or ui.Gamepad or v77
+                local v812 = v811 and "a" or ""
+                local v813 = ui.Gamepad and "p" or ""
 
-                if v796 .. v798 .. v800 .. v802 .. v803 ~= v35 then
+                if v806 .. v808 .. v810 .. v812 .. v813 ~= v40 then
                     build()
                 end
 
-                for v804, v805 in v27 do
-                    v805(SettingsStore.Get(v804), true)
+                for v814, v815 in v32 do
+                    v815(SettingsStore.Get(v814), true)
                 end
 
-                v34.Instance.Visible = state.InMatch()
+                v39.Instance.Visible = state.InMatch()
 
-                if v59 then
-                    v59.layer.Visible = false
+                if v64 then
+                    v64.layer.Visible = false
                 end
 
-                v40 = false
+                v45 = false
                 count += 1
-                v34:SetText("LEAVE MATCH")
+                v39:SetText("LEAVE MATCH")
 
                 if ui2 then
                     ui2.CanvasPosition = Vector2.zero
                 end
 
                 resize()
-                v25:Open()
+                v30:Open()
 
                 if selectedObject and ui.Gamepad then
                     guiService.SelectedObject = selectedObject
                 end
             end),
-            close = (function(a806)
+            close = (function(a816)
                 --[[
                   name: close
-                  line: 2470
+                  line: 2512
                   upvalues:
-                    v59 (ref,  index: 1)
+                    v64 (ref,  index: 1)
                     closeCapture (copy, index: 2)
                     sel (ref,  index: 3)
-                    v669 (copy, index: 4)
-                    v38 (ref,  index: 5)
+                    v675 (copy, index: 4)
+                    v43 (ref,  index: 5)
                     ui2 (ref,  index: 6)
                     ui (copy, index: 7)
                     theme (copy, index: 8)
                     guiService (copy, index: 9)
-                    v25 (copy, index: 10)
+                    v30 (copy, index: 10)
                 ]]
-                if v59 then
-                    v59.layer.Visible = false
+                if v64 then
+                    v64.layer.Visible = false
                 end
 
                 closeCapture()
                 sel = nil
-                v669.token += 1
-                v669.dir = 0
-                v669.source = nil
+                v675.token += 1
+                v675.dir = 0
+                v675.source = nil
 
-                if const v807 = v38 then
-                    v38 = nil
+                if const v817 = v43 then
+                    v43 = nil
 
                     if ui2 then
                         ui2.ScrollingEnabled = true
                     end
 
-                    ui.Tween(ui.GetScaleObj(v807.knob), theme.Tween.PopSmall, {Scale = 1})
+                    ui.Tween(ui.GetScaleObj(v817.knob), theme.Tween.PopSmall, {Scale = 1})
                 end
 
                 local selectedObject = guiService.SelectedObject
 
-                if selectedObject and selectedObject:IsDescendantOf(v25.Root) then
+                if selectedObject and selectedObject:IsDescendantOf(v30.Root) then
                     guiService.SelectedObject = nil
                 end
 
-                v25:Close(a806)
+                v30:Close(a816)
             end),
             select = (function()
                 --[[
                   name: select
-                  line: 2482
+                  line: 2524
                   upvalues:
-                    v207 (ref,  index: 1)
+                    v213 (ref,  index: 1)
                     sel (ref,  index: 2)
                     navUsable (copy, index: 3)
                     selectedObject (ref,  index: 4)
                 ]]
-                if v207 and v207.pad then
+                if v213 and v213.pad then
                     return nil
                 end
+
                 if sel and navUsable(sel) then
                     return sel
                 end
@@ -4200,33 +4288,33 @@ function v6.Init(a18)
             back = (function()
                 --[[
                   name: back
-                  line: 2493
+                  line: 2535
                   upvalues:
-                    v207 (ref,  index: 1)
+                    v213 (ref,  index: 1)
                     closeCapture (copy, index: 2)
-                    v59 (ref,  index: 3)
-                    v34 (ref,  index: 4)
+                    v64 (ref,  index: 3)
+                    v39 (ref,  index: 4)
                     ui (copy, index: 5)
                     guiService (copy, index: 6)
                 ]]
-                if v207 then
-                    if not v207.pad then
+                if v213 then
+                    if not v213.pad then
                         closeCapture()
                     end
 
                     return true
                 end
 
-                if not v59 or not v59.layer.Visible then
+                if not v64 or not v64.layer.Visible then
                     return false
                 end
 
-                if v59 then
-                    v59.layer.Visible = false
+                if v64 then
+                    v64.layer.Visible = false
                 end
 
-                if v34 and ui.Gamepad then
-                    guiService.SelectedObject = v34.Instance
+                if v39 and ui.Gamepad then
+                    guiService.SelectedObject = v39.Instance
                 end
 
                 return true
@@ -4235,4 +4323,4 @@ function v6.Init(a18)
     )
 end
 
-return v6
+return v7

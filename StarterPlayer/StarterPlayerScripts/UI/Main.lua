@@ -1314,7 +1314,7 @@ if runService:IsStudio() then
         return {touch = UI.Touch, gamepad = UI.Gamepad, tv = UI.TenFoot, compact = UI.Compact, tablet = UI.Tablet, scale = math.floor((UI.Scale * 1000) + 0.5) / 1000, canvas = string.format("%dx%d", v264.X, v264.Y), topInset = UI.TopInset()}
     end
 
-    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges"}
+    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges", settingsOpen = "Settings"}
 
     local function onInvoke(key, ...)
         --[[
