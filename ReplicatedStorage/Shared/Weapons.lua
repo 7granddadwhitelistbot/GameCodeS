@@ -80,8 +80,8 @@ local v15 = {
         description = "A quick-drawing bow. Hold to draw, release to shoot; arrows drop over distance. Uses arrows.",
         unlock = false,
         stats = {damage = 4.5, rate = 8, range = 6.5},
-        details = {{"Damage", "40 (70 head)"}, {"Draw", "0.5 s"}, {"Ammo", "arrows"}},
-        tuning = {ammo = "arrows", damage = 40, damageMin = 8, drawTime = 0.5, speedMin = 120, speedMax = 250, gravity = 55, radius = 0.3, cooldown = 0.15, tapCooldown = 0.35, headshotMult = 1.75, aimFov = 55, drawSpeedMult = 0.8, speedMult = 1, projectile = "Arrow", range = 400}
+        details = {{"Damage", "43 (75 head)"}, {"Draw", "0.5 s"}, {"Ammo", "arrows"}},
+        tuning = {ammo = "arrows", damage = 43, damageMin = 8, drawTime = 0.5, speedMin = 120, speedMax = 250, gravity = 55, radius = 0.3, cooldown = 0.15, tapCooldown = 0.35, headshotMult = 1.75, aimFov = 55, drawSpeedMult = 0.8, speedMult = 1, projectile = "Arrow", range = 400}
     },
     {
         id = "longbow",
@@ -222,7 +222,7 @@ local v15 = {
         id = "harpoon",
         name = "Harpoon",
         category = "throwable",
-        points = 4,
+        points = 3,
         hotbar = true,
         slot = "secondary",
         kind = "Javelin",
@@ -230,8 +230,8 @@ local v15 = {
         description = "Wind it up and hurl it: the enemy it hits is dragged toward you. Slow to ready again. Three per round.",
         unlock = false,
         stats = {damage = 5.5, rate = 2, range = 5.5},
-        details = {{"Damage", "38–45 (68 head)"}, {"Pull", "11 studs"}, {"Wind-up", "0.6 s"}, {"Harpoons", "3 per round"}},
-        tuning = {damage = 45, damageMin = 30, drawTime = 0.6, minCharge = 0.5, charges = 3, cooldown = 1, speedMin = 110, speedMax = 160, gravity = 55, radius = 0.5, headshotMult = 1.5, drawSpeedMult = 0.7, speedMult = 0.95, projectile = "Harpoon", range = 220, pull = {distance = 11, stop = 3.5}}
+        details = {{"Damage", "45–55 (83 head)"}, {"Pull", "11 studs"}, {"Wind-up", "0.6 s"}, {"Harpoons", "3 per round"}},
+        tuning = {damage = 55, damageMin = 35, drawTime = 0.6, minCharge = 0.5, charges = 3, cooldown = 1, speedMin = 110, speedMax = 160, gravity = 55, radius = 0.5, headshotMult = 1.5, drawSpeedMult = 0.7, speedMult = 0.95, projectile = "Harpoon", range = 220, pull = {distance = 11, stop = 3.5}}
     },
     {
         id = "chakram",
@@ -276,7 +276,7 @@ local v15 = {
         unlock = false,
         stats = {damage = 9, rate = 3.5, range = 3.2},
         details = {{"Damage", "44 / 56 (heavy 80)"}, {"Wind-up", "0.7 s"}, {"Kill", "2 chops"}},
-        tuning = {damage = 44, cooldown = 0.78, comboWindow = 1.3, range = 10, arc = 60, maxTargets = 2, knockback = 22, speedMult = 0.95, combo = {1, 1.28}, heavy = {damage = 80, charge = 0.7, cooldown = 1.2, knockback = 50, range = 11, speedMult = 0.5}}
+        tuning = {damage = 44, cooldown = 0.65, comboWindow = 1.3, range = 10, arc = 60, maxTargets = 2, knockback = 22, speedMult = 1, combo = {1, 1.28}, heavy = {damage = 80, charge = 0.7, cooldown = 1.2, knockback = 50, range = 11, speedMult = 0.5}}
     },
     {
         id = "spear",
@@ -290,8 +290,8 @@ local v15 = {
         description = "The longest reach of any melee weapon. Hold aim to charge a lunge, release to dash forward.",
         unlock = false,
         stats = {damage = 6.5, rate = 5, range = 5},
-        details = {{"Damage", "34 (lunge 55)"}, {"Reach", "13"}, {"Kill", "3 pokes / lunge + 2"}},
-        tuning = {damage = 34, cooldown = 0.5, comboWindow = 1.1, range = 13, arc = 30, maxTargets = 2, knockback = 12, speedMult = 1, combo = {1, 1}, lunge = {damage = 55, charge = 0.6, cooldown = 1.5, speed = 72, distance = 16, range = 14, knockback = 38, speedMult = 0.55}}
+        details = {{"Damage", "34 (lunge 50)"}, {"Reach", "13"}, {"Kill", "3 pokes / lunge + 2"}},
+        tuning = {damage = 34, cooldown = 0.5, comboWindow = 1.1, range = 13, arc = 30, maxTargets = 2, knockback = 12, speedMult = 1, combo = {1, 1}, lunge = {damage = 50, charge = 0.6, cooldown = 1.8, speed = 72, distance = 16, range = 14, knockback = 38, speedMult = 0.55}}
     },
     {
         id = "obsidian_dagger",
@@ -396,8 +396,8 @@ local v15 = {
         description = "Fast chops with a hatchet in each hand. Aim to throw one for 45, then walk over it to pick it back up (it flies back by itself after 5 s).",
         unlock = false,
         stats = {damage = 5.5, rate = 9, range = 6},
-        details = {{"Damage", "24 / 24 / 24 / 34"}, {"Kill", "4 chops"}, {"Throw", "45 (head 68)"}, {"Pick up", "walk over it, or 5 s"}},
-        tuning = {damage = 24, cooldown = 0.27, comboWindow = 0.7, range = 7.5, arc = 60, maxTargets = 1, knockback = 6, speedMult = 1.06, combo = {1, 1, 1, 1.4}, oneHanded = {cooldown = 0.34, combo = {1, 1}}, throw = {damage = 45, speed = 150, gravity = 40, radius = 0.75, headshotMult = 1.5, knockback = 8, range = 170, cooldown = 2, returnTime = 5, pickup = 8}}
+        details = {{"Damage", "26 / 26 / 26 / 36"}, {"Kill", "4 chops"}, {"Throw", "45 (head 68)"}, {"Pick up", "walk over it, or 5 s"}},
+        tuning = {damage = 26, cooldown = 0.27, comboWindow = 0.7, range = 7.5, arc = 60, maxTargets = 1, knockback = 6, speedMult = 1.06, combo = {1, 1, 1, 1.4}, oneHanded = {cooldown = 0.34, combo = {1, 1}}, throw = {damage = 45, speed = 150, gravity = 40, radius = 0.75, headshotMult = 1.5, knockback = 8, range = 170, cooldown = 2, returnTime = 5, pickup = 8}}
     },
     {
         id = "shield",
@@ -411,8 +411,8 @@ local v15 = {
         description = "Hold aim to raise it: nothing shot or thrown gets through from the front, and most of a melee hit is stopped. It wears down as it blocks and breaks if it takes too much; it mends when it isn't hit. Click to bash. Slow while raised; blasts go around it.",
         unlock = false,
         stats = {damage = 2, rate = 3, range = 2.5},
-        details = {{"Block", "all shots, 60% melee"}, {"Durability", "200, breaks for 5 s"}, {"Covers", "100° in front"}, {"Bash", "18 + knockback"}},
-        tuning = {damage = 18, cooldown = 1.2, comboWindow = 0.5, range = 8, arc = 80, maxTargets = 1, knockback = 26, speedMult = 0.98, combo = {1}, block = {melee = 0.6, ranged = 1, arc = 100, explosion = 0, speedMult = 0.7, swapDelay = 0.5, durability = {max = 200, regen = 40, regenDelay = 2.5, brokenFor = 5}}}
+        details = {{"Block", "all shots, 60% melee"}, {"Durability", "200, breaks for 5 s"}, {"Covers", "100° in front"}, {"Bash", "30 + knockback"}},
+        tuning = {damage = 30, cooldown = 1.2, comboWindow = 0.5, range = 8, arc = 80, maxTargets = 1, knockback = 26, speedMult = 0.98, combo = {1}, block = {melee = 0.6, ranged = 1, arc = 100, explosion = 0, speedMult = 0.7, swapDelay = 0.5, durability = {max = 200, regen = 40, regenDelay = 2.5, brokenFor = 5}}}
     },
     {
         id = "fire_bomb",
@@ -426,8 +426,8 @@ local v15 = {
         description = "Bursts into flames on impact: splash damage, burning, and burning ground for 3 s.",
         unlock = false,
         stats = {damage = 5, rate = 2, range = 5},
-        details = {{"Damage", "38 + burn 15"}, {"Fire", "3 s"}, {"Charges", "2 per round"}},
-        tuning = {charges = 2, drawTime = 0.35, speedMin = 60, speedMax = 110, gravity = 100, radius = 0.5, cooldown = 0.6, selfDamage = false, projectile = "FireBomb", speedMult = 1, splash = {damage = 38, radius = 11, minMult = 0.4, knockback = 30}, burn = {damage = 5, ticks = 3, interval = 0.5}, fireZone = {radius = 9, duration = 3}}
+        details = {{"Damage", "34 + burn 15"}, {"Fire", "3 s"}, {"Charges", "2 per round"}},
+        tuning = {charges = 2, drawTime = 0.35, speedMin = 60, speedMax = 110, gravity = 100, radius = 0.5, cooldown = 0.6, selfDamage = false, projectile = "FireBomb", speedMult = 1, splash = {damage = 34, radius = 11, minMult = 0.4, knockback = 30}, burn = {damage = 5, ticks = 3, interval = 0.5}, fireZone = {radius = 9, duration = 3}}
     },
     {
         id = "smoke_bomb",
@@ -577,11 +577,11 @@ local v15 = {
         slot = "armor",
         kind = "Armor",
         role = "Heavy",
-        description = "Heavy armor: takes 40% off ranged hits while it holds. Slow, but hard to knock back and it survives a sniper headshot.",
+        description = "Heavy armor: takes 35% off ranged hits while it holds. Slow, but hard to knock back and it survives a sniper headshot.",
         unlock = false,
         stats = {damage = 0, rate = 0, range = 0},
-        details = {{"Armor", "80"}, {"Vs ranged", "−40%"}, {"Knockback", "−30%"}},
-        tuning = {armor = 80, speedMult = 0.88, knockbackMult = 0.7, rangedReduction = 0.4}
+        details = {{"Armor", "80"}, {"Vs ranged", "−35%"}, {"Knockback", "−30%"}},
+        tuning = {armor = 80, speedMult = 0.88, knockbackMult = 0.7, rangedReduction = 0.35}
     }
 }
 local v16 = {}
@@ -621,7 +621,7 @@ table.sort(
     v15,
     function(left, right)
         --[[
-          line: 1385
+          line: 1391
           upvalues:
             v21 (copy, index: 1)
             v25 (copy, index: 2)
@@ -678,7 +678,7 @@ end
 function v3.Get(key)
     --[[
       name: Get
-      line: 1425
+      line: 1431
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -692,7 +692,7 @@ end
 function v3.All()
     --[[
       name: All
-      line: 1432
+      line: 1438
       upvalues:
         v15 (copy, index: 1)
     ]]
@@ -702,7 +702,7 @@ end
 function v3.IsGunGameOnly(key)
     --[[
       name: IsGunGameOnly
-      line: 1437
+      line: 1443
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -713,7 +713,7 @@ end
 function v3.GunGameOnly()
     --[[
       name: GunGameOnly
-      line: 1444
+      line: 1450
       upvalues:
         v17 (copy, index: 1)
     ]]
@@ -723,7 +723,7 @@ end
 function v3.IsStagingOnly(key)
     --[[
       name: IsStagingOnly
-      line: 1450
+      line: 1456
       upvalues:
         v16 (copy, index: 1)
     ]]
@@ -733,7 +733,7 @@ end
 function v3.ByCategory(key)
     --[[
       name: ByCategory
-      line: 1454
+      line: 1460
       upvalues:
         v20 (copy, index: 1)
     ]]
@@ -743,7 +743,7 @@ end
 function v3.IsValid(key)
     --[[
       name: IsValid
-      line: 1458
+      line: 1464
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -753,7 +753,7 @@ end
 function v3.IsHotbar(key)
     --[[
       name: IsHotbar
-      line: 1463
+      line: 1469
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -764,7 +764,7 @@ end
 function v3.IsArmor(key)
     --[[
       name: IsArmor
-      line: 1468
+      line: 1474
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -775,7 +775,7 @@ end
 function v3.Cost(a51)
     --[[
       name: Cost
-      line: 1474
+      line: 1480
       upvalues:
         v19 (copy, index: 1)
         v3 (copy, index: 2)
@@ -822,7 +822,7 @@ end
 function v3.AmmoOf(key)
     --[[
       name: AmmoOf
-      line: 1503
+      line: 1509
       upvalues:
         v19 (copy, index: 1)
         v3 (copy, index: 2)
@@ -840,7 +840,7 @@ end
 function v3.AmmoNeeded(a63)
     --[[
       name: AmmoNeeded
-      line: 1511
+      line: 1517
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -864,7 +864,7 @@ end
 function v3.MissingAmmo(a70)
     --[[
       name: MissingAmmo
-      line: 1528
+      line: 1534
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -874,7 +874,7 @@ function v3.MissingAmmo(a70)
     local function has(key)
         --[[
           name: has
-          line: 1531
+          line: 1537
           upvalues:
             v72 (copy, index: 1)
         ]]
@@ -913,7 +913,7 @@ end
 function v3.AmmoRounds(a82, key)
     --[[
       name: AmmoRounds
-      line: 1550
+      line: 1556
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -930,7 +930,7 @@ end
 function v3.FromSlots(targets)
     --[[
       name: FromSlots
-      line: 1558
+      line: 1564
       upvalues:
         v3 (copy, index: 1)
         v19 (copy, index: 2)
@@ -959,7 +959,7 @@ end
 local function defaultCopy()
     --[[
       name: defaultCopy
-      line: 1572
+      line: 1578
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -969,7 +969,7 @@ end
 function v3.Validate(a92)
     --[[
       name: Validate
-      line: 1595
+      line: 1601
       upvalues:
         defaultCopy (copy, index: 1)
         v3 (copy, index: 2)
@@ -985,7 +985,7 @@ function v3.Validate(a92)
     local function fail(a96)
         --[[
           name: fail
-          line: 1600
+          line: 1606
           upvalues:
             v94 (ref, index: 1)
         ]]
@@ -1101,7 +1101,7 @@ function v3.Validate(a92)
         local function over()
             --[[
               name: over
-              line: 1679
+              line: 1685
               upvalues:
                 v3 (copy, index: 1)
                 v113 (copy, index: 2)
@@ -1113,7 +1113,7 @@ function v3.Validate(a92)
         local function dropUnusedAmmo()
             --[[
               name: dropUnusedAmmo
-              line: 1682
+              line: 1688
               upvalues:
                 v3 (copy, index: 1)
                 v113 (copy, index: 2)
@@ -1217,7 +1217,7 @@ end
 function v3.BySlot(key)
     --[[
       name: BySlot
-      line: 1722
+      line: 1728
       upvalues:
         v24 (copy, index: 1)
     ]]
@@ -1227,7 +1227,7 @@ end
 function v3.SlotOf(key)
     --[[
       name: SlotOf
-      line: 1726
+      line: 1732
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -1238,7 +1238,7 @@ end
 function v3.IsStarter(key)
     --[[
       name: IsStarter
-      line: 1732
+      line: 1738
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -1248,7 +1248,7 @@ end
 function v3.SanitizeLoadout(a140)
     --[[
       name: SanitizeLoadout
-      line: 1737
+      line: 1743
       upvalues:
         v3 (copy, index: 1)
         v19 (copy, index: 2)

@@ -1066,12 +1066,12 @@ return {
         "Armure moyenne : réduit de 30 % les coups à distance tant qu'elle tient. Un peu plus lente, un peu plus dure à repousser."
     },
     {
-        "Heavy armor: takes 40% off ranged hits while it holds. Slow, but hard to knock back and it survives a sniper headshot.",
-        "Armadura pesada: reduce un 40% los golpes a distancia mientras aguanta. Lenta, pero difícil de empujar y aguanta un tiro a la cabeza de francotirador.",
-        "Armadura pesada: reduz 40% dos golpes à distância enquanto aguenta. Lenta, mas difícil de empurrar e aguenta um tiro na cabeça de sniper.",
-        "Тяжёлая броня: снижает урон дальних атак на 40%, пока цела. Медленная, но её трудно отбросить, и она выдерживает снайперский выстрел в голову.",
-        "เกราะหนัก: ลดดาเมจระยะไกล 40% ขณะยังไม่แตก ช้า แต่ผลักถอยยาก และรอดจากเฮดช็อตของสไนเปอร์ได้",
-        "Armure lourde : réduit de 40 % les coups à distance tant qu'elle tient. Lente, mais dure à repousser, et elle survit à un tir à la tête de sniper."
+        "Heavy armor: takes 35% off ranged hits while it holds. Slow, but hard to knock back and it survives a sniper headshot.",
+        "Armadura pesada: reduce un 35% los golpes a distancia mientras aguanta. Lenta, pero difícil de empujar y aguanta un tiro a la cabeza de francotirador.",
+        "Armadura pesada: reduz 35% dos golpes à distância enquanto aguenta. Lenta, mas difícil de empurrar e aguenta um tiro na cabeça de sniper.",
+        "Тяжёлая броня: снижает урон дальних атак на 35%, пока цела. Медленная, но её трудно отбросить, и она выдерживает снайперский выстрел в голову.",
+        "เกราะหนัก: ลดดาเมจระยะไกล 35% ขณะยังไม่แตก ช้า แต่ผลักถอยยาก และรอดจากเฮดช็อตของสไนเปอร์ได้",
+        "Armure lourde : réduit de 35 % les coups à distance tant qu'elle tient. Lente, mais dure à repousser, et elle survit à un tir à la tête de sniper."
     },
     {"LOCKED  ·  FIND {1:int} MORE SHARDS", "BLOQUEADO  ·  BUSCA {1:int} FRAGMENTOS MÁS", "BLOQUEADO  ·  ACHE MAIS {1:int} FRAGMENTOS", "ЗАКРЫТО  ·  НАЙДИТЕ ЕЩЁ {1:int} ОСКОЛКОВ", "ล็อกอยู่  ·  หาอีก {1:int} ชิ้น", "VERROUILLÉ  ·  ENCORE {1:int} ÉCLATS"},
     {"LOCKED  ·  FIND ITS SHARDS IN DROPS", "BLOQUEADO  ·  BUSCA SUS FRAGMENTOS EN LOS BOTINES", "BLOQUEADO  ·  ACHE OS FRAGMENTOS NOS DROPS", "ЗАКРЫТО  ·  ИЩИТЕ ЕГО ОСКОЛКИ В ДОБЫЧЕ", "ล็อกอยู่  ·  หาชิ้นส่วนจากดรอป", "VERROUILLÉ  ·  TROUVEZ SES ÉCLATS DANS LES BUTINS"},
