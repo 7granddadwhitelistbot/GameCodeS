@@ -47,7 +47,7 @@ local v30 = CommonUtils.get("VRFirstPersonState")
 function Class.new()
     --[[
       name: new
-      line: 156
+      line: 157
       upvalues:
         TransparencyController (copy, index: 1)
         userFlag (copy, index: 2)
@@ -78,7 +78,7 @@ function Class.new()
         players.PlayerAdded:Connect(
             function(player: Player)
                 --[[
-                  line: 180
+                  line: 181
                   upvalues:
                     v32 (copy, index: 1)
                 ]]
@@ -90,7 +90,7 @@ function Class.new()
             players.PlayerRemoving:Connect(
                 function(player: Player)
                     --[[
-                      line: 185
+                      line: 186
                       upvalues:
                         v32 (copy, index: 1)
                     ]]
@@ -108,7 +108,7 @@ function Class.new()
         bindableToggleEvent:Connect(
             function()
                 --[[
-                  line: 198
+                  line: 199
                   upvalues:
                     v32 (copy, index: 1)
                 ]]
@@ -125,7 +125,7 @@ function Class.new()
         players.LocalPlayer:GetPropertyChangedSignal(property):Connect(
             function()
                 --[[
-                  line: 208
+                  line: 209
                   upvalues:
                     v32 (copy, index: 1)
                     property (copy, index: 2)
@@ -139,7 +139,7 @@ function Class.new()
         v8:GetPropertyChangedSignal(v41):Connect(
             function()
                 --[[
-                  line: 214
+                  line: 215
                   upvalues:
                     v32 (copy, index: 1)
                     v41 (copy, index: 2)
@@ -152,7 +152,7 @@ function Class.new()
     game.Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(
         function()
             --[[
-              line: 218
+              line: 219
               upvalues:
                 v32 (copy, index: 1)
             ]]
@@ -162,7 +162,7 @@ function Class.new()
     userInputService:GetPropertyChangedSignal("PreferredInput"):Connect(
         function()
             --[[
-              line: 221
+              line: 222
               upvalues:
                 v32 (copy, index: 1)
             ]]
@@ -176,7 +176,7 @@ end
 function Class.GetCameraMovementModeFromSettings(self)
     --[[
       name: GetCameraMovementModeFromSettings
-      line: 228
+      line: 229
       upvalues:
         players (copy, index: 1)
         CameraUtils (copy, index: 2)
@@ -207,7 +207,7 @@ end
 function Class.ActivateOcclusionModule(self, occlusionMode)
     --[[
       name: ActivateOcclusionModule
-      line: 253
+      line: 254
       upvalues:
         Poppercam (copy, index: 1)
         Invisicam (copy, index: 2)
@@ -280,7 +280,7 @@ end
 function Class.ShouldUseVehicleCamera(self)
     --[[
       name: ShouldUseVehicleCamera
-      line: 337
+      line: 338
     ]]
     local camera = workspace.CurrentCamera
     if not camera then
@@ -299,7 +299,7 @@ end
 function Class.ActivateCameraController(self)
     --[[
       name: ActivateCameraController
-      line: 353
+      line: 354
       upvalues:
         LegacyCamera (copy, index: 1)
         vrService (copy, index: 2)
@@ -418,7 +418,7 @@ end
 function Class.OnCameraSubjectChanged(self)
     --[[
       name: OnCameraSubjectChanged
-      line: 464
+      line: 465
     ]]
     local instance = if const camera = workspace.CurrentCamera then camera.CameraSubject else nil
 
@@ -436,7 +436,7 @@ end
 function Class.OnCameraTypeChanged(self, a67)
     --[[
       name: OnCameraTypeChanged
-      line: 479
+      line: 480
       upvalues:
         userInputService (copy, index: 1)
         CameraUtils (copy, index: 2)
@@ -451,7 +451,7 @@ end
 function Class.OnCurrentCameraChanged(self)
     --[[
       name: OnCurrentCameraChanged
-      line: 491
+      line: 492
     ]]
     local camera = game.Workspace.CurrentCamera
     if not camera then
@@ -469,7 +469,7 @@ function Class.OnCurrentCameraChanged(self)
     self.cameraSubjectChangedConn = camera:GetPropertyChangedSignal("CameraSubject"):Connect(
         function()
             --[[
-              line: 505
+              line: 506
               upvalues:
                 self (copy, index: 1)
             ]]
@@ -479,7 +479,7 @@ function Class.OnCurrentCameraChanged(self)
     self.cameraTypeChangedConn = camera:GetPropertyChangedSignal("CameraType"):Connect(
         function()
             --[[
-              line: 509
+              line: 510
               upvalues:
                 self (copy, index: 1)
                 camera (copy, index: 2)
@@ -494,7 +494,7 @@ end
 function Class.OnLocalPlayerCameraPropertyChanged(self, a71)
     --[[
       name: OnLocalPlayerCameraPropertyChanged
-      line: 517
+      line: 518
       upvalues:
         players (copy, index: 1)
     ]]
@@ -509,10 +509,8 @@ function Class.OnLocalPlayerCameraPropertyChanged(self, a71)
             return
         end
 
-        if a71 == "CameraMinZoomDistance" or a71 == "CameraMaxZoomDistance" then
-            if self.activeCameraController then
-                self.activeCameraController:UpdateForDistancePropertyChange()
-            end
+        if (a71 == "CameraMinZoomDistance" or a71 == "CameraMaxZoomDistance") and self.activeCameraController then
+            self.activeCameraController:UpdateForDistancePropertyChange()
         end
     else
         if players.LocalPlayer.CameraMode ~= Enum.CameraMode.LockFirstPerson then

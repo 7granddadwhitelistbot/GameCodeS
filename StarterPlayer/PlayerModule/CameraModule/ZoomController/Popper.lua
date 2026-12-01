@@ -6,25 +6,23 @@ local CommonUtils = require(script.Parent.Parent.Parent:WaitForChild("CommonUtil
 local v8 = CommonUtils.get("FlagUtil")
 local v9 = CommonUtils.get("CameraWrapper")
 local v10 = CommonUtils.get("ConnectionUtil")
-local userFlag = v8.getUserFlag("UserRaycastUpdateAPI2")
-local userFlag2 = v8.getUserFlag("UserCurrentCameraUpdate2")
-local userFlag3 = v8.getUserFlag("UserPlayerConnectionMemoryLeak")
-local v14 = if userFlag2 then v9.new() else nil
+local userFlag = v8.getUserFlag("UserCurrentCameraUpdate2")
+local userFlag2 = v8.getUserFlag("UserPlayerConnectionMemoryLeak")
+local v13 = if userFlag then v9.new() else nil
 
-if userFlag2 then
+if userFlag then
     camera = nil
 else
     camera = game.Workspace.CurrentCamera
 end
 
-if userFlag2 then
-    v14:Enable()
+if userFlag then
+    v13:Enable()
 end
 
 local mathMin = math.min
 local mathTan = math.tan
 local mathRad = math.rad
-local newRay = Ray.new
 local raycastParams = RaycastParams.new()
 raycastParams.IgnoreWater = true
 raycastParams.FilterType = Enum.RaycastFilterType.Exclude
@@ -33,68 +31,58 @@ raycastParams.RespectCanCollide = true
 local raycastParams2 = RaycastParams.new()
 raycastParams2.IgnoreWater = true
 raycastParams2.FilterType = Enum.RaycastFilterType.Include
-local v21 = if userFlag3 then v10.new() else nil
+local v19 = if userFlag2 then v10.new() else nil
 
-local function getTotalTransparency(a23)
+local function getTotalTransparency(a21)
     --[[
       name: getTotalTransparency
-      line: 43
+      line: 41
     ]]
-    return 1 - ((1 - a23.Transparency) * (1 - a23.LocalTransparencyModifier))
+    return 1 - ((1 - a21.Transparency) * (1 - a21.LocalTransparencyModifier))
 end
 
-local function eraseFromEnd(a25, a26)
-    --[[
-      name: eraseFromEnd
-      line: 47
-    ]]
-    for index = #a25, a26 + 1, -1 do
-        a25[index] = nil
-    end
-end
+local v22 = nil
+local v23 = nil
 
-local v28 = nil
-local v29 = nil
-
-if userFlag2 then
+if userFlag then
     local function updateProjection()
         --[[
           name: updateProjection
-          line: 57
+          line: 49
           upvalues:
-            v14 (copy, index: 1)
+            v13 (copy, index: 1)
             mathRad (copy, index: 2)
-            v29 (ref,  index: 3)
+            v23 (ref,  index: 3)
             mathTan (copy, index: 4)
-            v28 (ref,  index: 5)
+            v22 (ref,  index: 5)
         ]]
-        local camera = v14:getCamera()
-        local v32 = mathRad(camera.FieldOfView)
+        local camera = v13:getCamera()
+        local v26 = mathRad(camera.FieldOfView)
         local viewportSize = camera.ViewportSize
-        local v34 = viewportSize.X / viewportSize.Y
-        v29 = mathTan(v32 / 2) * 2
-        v28 = v34 * v29
+        local v28 = viewportSize.X / viewportSize.Y
+        v23 = mathTan(v26 / 2) * 2
+        v22 = v28 * v23
     end
 
-    v14:Connect("FieldOfView", updateProjection)
-    v14:Connect("ViewportSize", updateProjection)
-    local camera2 = v14:getCamera()
-    local v36 = mathRad(camera2.FieldOfView)
+    v13:Connect("FieldOfView", updateProjection)
+    v13:Connect("ViewportSize", updateProjection)
+    local camera2 = v13:getCamera()
+    local v30 = mathRad(camera2.FieldOfView)
     local viewportSize = camera2.ViewportSize
-    local v38 = viewportSize.X / viewportSize.Y
-    v29 = mathTan(v36 / 2) * 2
-    v28 = v38 * v29
-    local nearPlaneZ2 = v14:getCamera().NearPlaneZ
-    v14:Connect(
+    local v32 = viewportSize.X / viewportSize.Y
+    v23 = mathTan(v30 / 2) * 2
+    v22 = v32 * v23
+    local nearPlaneZ2 = v13:getCamera().NearPlaneZ
+    v13:Connect(
         "NearPlaneZ",
         function()
             --[[
-              line: 73
+              line: 65
               upvalues:
                 nearPlaneZ2 (ref,  index: 1)
-                v14 (copy, index: 2)
+                v13 (copy, index: 2)
             ]]
-            nearPlaneZ2 = v14:getCamera().NearPlaneZ
+            nearPlaneZ2 = v13:getCamera().NearPlaneZ
         end
     )
     nearPlaneZ = nearPlaneZ2
@@ -102,33 +90,33 @@ else
     local function updateProjection()
         --[[
           name: updateProjection
-          line: 79
+          line: 71
           upvalues:
             camera (ref,  index: 1)
             mathRad (copy, index: 2)
-            v29 (ref,  index: 3)
+            v23 (ref,  index: 3)
             mathTan (copy, index: 4)
-            v28 (ref,  index: 5)
+            v22 (ref,  index: 5)
         ]]
-        local v41 = mathRad(camera.FieldOfView)
+        local v35 = mathRad(camera.FieldOfView)
         local viewportSize = camera.ViewportSize
-        local v43 = viewportSize.X / viewportSize.Y
-        v29 = mathTan(v41 / 2) * 2
-        v28 = v43 * v29
+        local v37 = viewportSize.X / viewportSize.Y
+        v23 = mathTan(v35 / 2) * 2
+        v22 = v37 * v23
     end
 
     camera:GetPropertyChangedSignal("FieldOfView"):Connect(updateProjection)
     camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateProjection)
-    local v44 = mathRad(camera.FieldOfView)
+    local v38 = mathRad(camera.FieldOfView)
     local viewportSize = camera.ViewportSize
-    local v46 = viewportSize.X / viewportSize.Y
-    v29 = mathTan(v44 / 2) * 2
-    v28 = v46 * v29
+    local v40 = viewportSize.X / viewportSize.Y
+    v23 = mathTan(v38 / 2) * 2
+    v22 = v40 * v23
     local nearPlaneZ3 = camera.NearPlaneZ
     camera:GetPropertyChangedSignal("NearPlaneZ"):Connect(
         function()
             --[[
-              line: 93
+              line: 85
               upvalues:
                 nearPlaneZ3 (ref, index: 1)
                 camera (ref, index: 2)
@@ -140,21 +128,21 @@ else
 end
 
 local filterDescendantsInstances = {}
-local v49 = {}
+local v43 = {}
 
 local function refreshIgnoreList()
     --[[
       name: refreshIgnoreList
-      line: 103
+      line: 95
       upvalues:
         filterDescendantsInstances (ref,  index: 1)
-        v49 (copy, index: 2)
+        v43 (copy, index: 2)
     ]]
     local writeIndex = 1
     filterDescendantsInstances = {}
 
-    for _, v53 in pairs(v49) do
-        filterDescendantsInstances[writeIndex] = v53
+    for _, v47 in pairs(v43) do
+        filterDescendantsInstances[writeIndex] = v47
         writeIndex += 1
     end
 end
@@ -162,28 +150,28 @@ end
 local function playerAdded(player: Player)
     --[[
       name: playerAdded
-      line: 112
+      line: 104
       upvalues:
-        v49 (copy, index: 1)
+        v43 (copy, index: 1)
         filterDescendantsInstances (ref,  index: 2)
-        userFlag3 (copy, index: 3)
-        v21 (copy, index: 4)
+        userFlag2 (copy, index: 3)
+        v19 (copy, index: 4)
     ]]
     local function characterAdded(character: Model)
         --[[
           name: characterAdded
-          line: 113
+          line: 105
           upvalues:
-            v49 (copy, index: 1)
+            v43 (copy, index: 1)
             player (copy, index: 2)
             filterDescendantsInstances (ref,  index: 3)
         ]]
-        v49[player] = character
+        v43[player] = character
         local writeIndex = 1
         filterDescendantsInstances = {}
 
-        for _, v60 in pairs(v49) do
-            filterDescendantsInstances[writeIndex] = v60
+        for _, v54 in pairs(v43) do
+            filterDescendantsInstances[writeIndex] = v54
             writeIndex += 1
         end
     end
@@ -191,38 +179,38 @@ local function playerAdded(player: Player)
     local function characterRemoving()
         --[[
           name: characterRemoving
-          line: 117
+          line: 109
           upvalues:
-            v49 (copy, index: 1)
+            v43 (copy, index: 1)
             player (copy, index: 2)
             filterDescendantsInstances (ref,  index: 3)
         ]]
-        v49[player] = nil
+        v43[player] = nil
         local writeIndex = 1
         filterDescendantsInstances = {}
 
-        for _, v64 in pairs(v49) do
-            filterDescendantsInstances[writeIndex] = v64
+        for _, v58 in pairs(v43) do
+            filterDescendantsInstances[writeIndex] = v58
             writeIndex += 1
         end
     end
 
-    if userFlag3 then
-        v21:trackConnection(`{player.UserId}CharacterAdded`, player.CharacterAdded:Connect(characterAdded))
-        v21:trackConnection(`{player.UserId}CharacterRemoving`, player.CharacterRemoving:Connect(characterRemoving))
+    if userFlag2 then
+        v19:trackConnection(`{player.UserId}CharacterAdded`, player.CharacterAdded:Connect(characterAdded))
+        v19:trackConnection(`{player.UserId}CharacterRemoving`, player.CharacterRemoving:Connect(characterRemoving))
     else
         player.CharacterAdded:Connect(characterAdded)
         player.CharacterRemoving:Connect(characterRemoving)
     end
 
     if player.Character then
-        v49[player] = player.Character
-        local v65 = 1
+        v43[player] = player.Character
+        local v59 = 1
         filterDescendantsInstances = {}
-        local writeIndex = v65
+        local writeIndex = v59
 
-        for _, v68 in pairs(v49) do
-            filterDescendantsInstances[writeIndex] = v68
+        for _, v62 in pairs(v43) do
+            filterDescendantsInstances[writeIndex] = v62
             writeIndex += 1
         end
     end
@@ -231,25 +219,25 @@ end
 local function playerRemoving(player: Player)
     --[[
       name: playerRemoving
-      line: 141
+      line: 133
       upvalues:
-        v49 (copy, index: 1)
+        v43 (copy, index: 1)
         filterDescendantsInstances (ref,  index: 2)
-        userFlag3 (copy, index: 3)
-        v21 (copy, index: 4)
+        userFlag2 (copy, index: 3)
+        v19 (copy, index: 4)
     ]]
-    v49[player] = nil
+    v43[player] = nil
     local writeIndex = 1
     filterDescendantsInstances = {}
 
-    for _, v73 in pairs(v49) do
-        filterDescendantsInstances[writeIndex] = v73
+    for _, v67 in pairs(v43) do
+        filterDescendantsInstances[writeIndex] = v67
         writeIndex += 1
     end
 
-    if userFlag3 then
-        v21:disconnect((`{player.UserId}CharacterAdded`))
-        v21:disconnect((`{player.UserId}CharacterRemoving`))
+    if userFlag2 then
+        v19:disconnect((`{player.UserId}CharacterAdded`))
+        v19:disconnect((`{player.UserId}CharacterRemoving`))
     end
 end
 
@@ -260,381 +248,212 @@ for _, player in ipairs(players:GetPlayers()) do
     playerAdded(player)
 end
 
-local v76 = 1
+local v70 = 1
 filterDescendantsInstances = {}
-writeIndex = v76
+writeIndex = v70
 
-for _, v78 in pairs(v49) do
-    filterDescendantsInstances[writeIndex] = v78
+for _, v72 in pairs(v43) do
+    filterDescendantsInstances[writeIndex] = v72
     writeIndex += 1
 end
 
-local v79 = nil
-local v80 = nil
+local v73 = nil
+local v74 = nil
 
-if userFlag2 then
-    v14:Connect(
+if userFlag then
+    v13:Connect(
         "CameraSubject",
         function()
             --[[
-              line: 181
+              line: 173
               upvalues:
-                v14 (copy, index: 1)
-                v80 (ref,  index: 2)
+                v13 (copy, index: 1)
+                v74 (ref,  index: 2)
             ]]
-            local cameraSubject = v14:getCamera().CameraSubject
+            local cameraSubject = v13:getCamera().CameraSubject
 
             if cameraSubject and cameraSubject:IsA("Humanoid") then
-                v80 = cameraSubject.RootPart
+                v74 = cameraSubject.RootPart
                 return
             end
 
             if cameraSubject and cameraSubject:IsA("BasePart") then
-                v80 = cameraSubject
+                v74 = cameraSubject
                 return
             end
 
-            v80 = nil
+            v74 = nil
         end
     )
 else
     camera:GetPropertyChangedSignal("CameraSubject"):Connect(
         function()
             --[[
-              line: 192
+              line: 184
               upvalues:
                 camera (ref, index: 1)
-                v80 (ref, index: 2)
+                v74 (ref, index: 2)
             ]]
             local cameraSubject = camera.CameraSubject
 
             if cameraSubject:IsA("Humanoid") then
-                v80 = cameraSubject.RootPart
+                v74 = cameraSubject.RootPart
                 return
             end
 
             if cameraSubject:IsA("BasePart") then
-                v80 = cameraSubject
+                v74 = cameraSubject
                 return
             end
 
-            v80 = nil
+            v74 = nil
         end
     )
 end
 
-local function canOcclude(a84)
+local function canOcclude(a78)
     --[[
       name: canOcclude
-      line: 204
+      line: 196
       upvalues:
-        userFlag (copy, index: 1)
-        v79 (ref,  index: 2)
+        v73 (ref, index: 1)
     ]]
-    local v85 = false
-    local v86 = false
-
-    if 1 - ((1 - a84.Transparency) * (1 - a84.LocalTransparencyModifier)) < 0.25 then
-        if userFlag then
-            v85 = true
-        else
-            v86 = a84.CanCollide
-
-            if v86 then
-                v85 = true
-            end
-        end
-    end
-
-    if v85 then
-        v86 = false
-
-        if v79 ~= (a84:GetRootPart() or a84) then
-            v86 = not a84:IsA("TrussPart")
-        end
-    end
-
-    return v86
+    return 1 - ((1 - a78.Transparency) * (1 - a78.LocalTransparencyModifier)) < 0.25
+        and v73 ~= (a78:GetRootPart() or a78)
+        and not a78:IsA("TrussPart")
 end
 
-local v87 = {Vector2.new(0.4, 0), Vector2.new(-0.4, 0), Vector2.new(0, -0.4), Vector2.new(0, 0.4), Vector2.new(0, 0.2)}
+local v79 = {Vector2.new(0.4, 0), Vector2.new(-0.4, 0), Vector2.new(0, -0.4), Vector2.new(0, 0.4), Vector2.new(0, 0.2)}
 
-local function getCollisionPoint(origin, direction)
+local function getCollisionPoint(origin: Vector3, direction: Vector3)
     --[[
       name: getCollisionPoint
-      line: 231
+      line: 222
       upvalues:
-        userFlag (copy, index: 1)
-        raycastParams (copy, index: 2)
-        filterDescendantsInstances (ref,  index: 3)
-        newRay (copy, index: 4)
+        raycastParams (copy, index: 1)
+        filterDescendantsInstances (ref,  index: 2)
     ]]
-    if userFlag then
-        raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
 
-        if const raycastResult = workspace:Raycast(origin, direction, raycastParams) then
-            return raycastResult.Position, true
-        end
-    else
-        local v92, v93, v94
-        local filterDescendantsInstanceCount = #filterDescendantsInstances
-
-        while true do
-            local partOnRay
-            partOnRay, v92 = workspace:FindPartOnRayWithIgnoreList(newRay(origin, direction), filterDescendantsInstances, false, true)
-
-            if partOnRay then
-                if partOnRay.CanCollide then
-                    v93 = filterDescendantsInstances
-
-                    for index = #v93, filterDescendantsInstanceCount + 1, -1 do
-                        v93[index] = nil
-                    end
-
-                    return v92, true
-                end
-
-                filterDescendantsInstances[#filterDescendantsInstances + 1] = partOnRay
-            end
-
-            if not partOnRay then
-                v94 = filterDescendantsInstances
-
-                for index = #v94, filterDescendantsInstanceCount + 1, -1 do
-                    v94[index] = nil
-                end
-
-                return origin + direction, false
-            end
-        end
+    if const raycastResult = workspace:Raycast(origin, direction, raycastParams) then
+        return raycastResult.Position, true
     end
 
     return origin + direction, false
 end
 
-queryPoint = function(a99, a100, a101, origin)
+queryPoint = function(a84, a85, a86, origin)
     --[[
       name: queryPoint
-      line: 262
+      line: 235
       upvalues:
-        filterDescendantsInstances (ref,  index: 1)
-        nearPlaneZ (ref,  index: 2)
-        userFlag (copy, index: 3)
-        raycastParams (copy, index: 4)
-        v79 (ref,  index: 5)
-        raycastParams2 (copy, index: 6)
-        newRay (copy, index: 7)
+        nearPlaneZ (ref,  index: 1)
+        raycastParams (copy, index: 2)
+        filterDescendantsInstances (ref,  index: 3)
+        v73 (ref,  index: 4)
+        raycastParams2 (copy, index: 5)
     ]]
+    local v88, magnitude, raycastParams3
     debug.profilebegin("queryPoint")
-    local filterDescendantsInstanceCount = #filterDescendantsInstances
-    a101 += nearPlaneZ
-    local origin2 = a99 + a100 * a101
-    local magnitude = math.huge
+    a86 += nearPlaneZ
+    local origin2 = a84 + a85 * a86
     local magnitude2 = math.huge
+    local magnitude3 = math.huge
     local count = 0
+    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+    v88, raycastParams3 = a84, raycastParams
 
-    if userFlag then
-        local v108, raycastParams3, v110, magnitude3
-        raycastParams.FilterDescendantsInstances = filterDescendantsInstances
-        v108, raycastParams3, v110 = a99, raycastParams, count
+    while const raycastResult = workspace:Raycast(v88, origin2 - v88, raycastParams) do
+        count += 1
+        local instance = raycastResult.Instance
+        local position = raycastResult.Position
+        magnitude = (position - a84).Magnitude
 
-        while const raycastResult = workspace:Raycast(v108, origin2 - v108, raycastParams3) do
-            local canCollide
-            local v114
-            local v115
-            local v116, v117, v118 = false, false, false
-            v110 += 1
-            local instance = raycastResult.Instance
-            local position = raycastResult.Position
-            magnitude3 = (position - a99).Magnitude
-
-            if not (64 <= v110) then
-                v115 = false
-
-                if not (1 - ((1 - instance.Transparency) * (1 - instance.LocalTransparencyModifier)) < 0.25) then
-                    v117 = true
-                elseif userFlag then
-                    v116 = true
-                else
-                    canCollide = instance.CanCollide
-
-                    if canCollide then
-                        v116 = true
-                    else
-                        v115 = canCollide
-                        v117 = true
-                    end
-                end
-            else
-                magnitude2 = magnitude3
-            end
-
-            if v116 then
-                v115 = false
-
-                if v79 ~= (instance:GetRootPart() or instance) then
-                    v115 = not instance:IsA("TrussPart")
-                end
-
-                v117 = true
-            end
-
-            if v117 and v115 then
+        if not (64 <= count) then
+            if 1 - ((1 - instance.Transparency) * (1 - instance.LocalTransparencyModifier)) < 0.25
+                and v73 ~= (instance:GetRootPart() or instance)
+                and not instance:IsA("TrussPart")
+            then
                 raycastParams2.FilterDescendantsInstances = {instance}
 
                 if workspace:Raycast(origin2, position - origin2, raycastParams2) then
-                    if origin then
-                        v114 = workspace:Raycast(origin, origin2 - origin, raycastParams2)
-                        v114 = v114 or workspace:Raycast(origin2, origin - origin2, raycastParams2)
-                    else
-                        v114 = false
-                    end
+                    local v98 = not not origin
+                        and (workspace:Raycast(origin, origin2 - origin, raycastParams2)
+                            or workspace:Raycast(origin2, origin - origin2, raycastParams2))
 
-                    v118 = true
+                    if v98 then
+                        raycastParams3, magnitude3 = raycastParams, magnitude
+                    else
+                        raycastParams3, magnitude2 = raycastParams, if a86 < magnitude2 then magnitude else magnitude2
+                    end
                 else
-                    magnitude2 = magnitude3
+                    raycastParams3, magnitude3 = raycastParams, magnitude
                 end
+            else
+                raycastParams3 = raycastParams
             end
-
-            if v118 then
-                if v114 then
-                    magnitude2 = magnitude3
-                elseif a101 < magnitude then
-                    magnitude = magnitude3
-                end
-            end
-
-            raycastParams3:AddToFilter(instance)
-            v108 = position - a100 * 0.001
-
-            if magnitude2 < math.huge then
-                break
-            end
-            if not instance then
-                break
-            end
-
-            raycastParams3 = raycastParams
+        else
+            raycastParams3, magnitude3 = raycastParams, magnitude
         end
-    else
-        local v121, v122, magnitude4, canCollide
-        v121 = a99
-        local partOnRay
 
-        repeat
-            partOnRay, v122 = workspace:FindPartOnRayWithIgnoreList(newRay(v121, origin2 - v121), filterDescendantsInstances, false, true)
-            count += 1
+        raycastParams3:AddToFilter(instance)
+        v88 = position - a85 * 0.001
 
-            if partOnRay then
-                local v126 = 64 <= count
-                local v127 = false
-                local v128 = false
-
-                if 1 - ((1 - partOnRay.Transparency) * (1 - partOnRay.LocalTransparencyModifier)) < 0.25 then
-                    if userFlag then
-                        v127 = true
-                    else
-                        canCollide = partOnRay.CanCollide
-
-                        if canCollide then
-                            v127 = true
-                        else
-                            v128 = canCollide
-                        end
-                    end
-                end
-
-                if v127 then
-                    v128 = false
-
-                    if v79 ~= (partOnRay:GetRootPart() or partOnRay) then
-                        v128 = not partOnRay:IsA("TrussPart")
-                    end
-                end
-
-                if v128 or v126 then
-                    local whitelistDescendantsTable = {partOnRay}
-                    local partOnRay2 = workspace:FindPartOnRayWithWhitelist(newRay(origin2, v122 - origin2), whitelistDescendantsTable, true)
-                    magnitude4 = (v122 - a99).Magnitude
-
-                    if partOnRay2 then
-                        if v126 then
-                            magnitude2 = magnitude4
-                        else
-                            local partOnRay3 = false
-
-                            if origin then
-                                partOnRay3 = workspace:FindPartOnRayWithWhitelist(newRay(origin, origin2 - origin), whitelistDescendantsTable, true)
-                                    or workspace:FindPartOnRayWithWhitelist(newRay(origin2, origin - origin2), whitelistDescendantsTable, true)
-                            end
-
-                            if partOnRay3 then
-                                magnitude2 = magnitude4
-                            elseif a101 < magnitude then
-                                magnitude = magnitude4
-                            end
-                        end
-                    else
-                        magnitude2 = magnitude4
-                    end
-                end
-
-                filterDescendantsInstances[#filterDescendantsInstances + 1] = partOnRay
-                v121 = v122 - a100 * 0.001
-            end
-        until magnitude2 < math.huge or not partOnRay
-
-        local v132 = filterDescendantsInstances
-
-        for index = #v132, filterDescendantsInstanceCount + 1, -1 do
-            v132[index] = nil
+        if magnitude3 < math.huge then
+            break
         end
+
+        if not instance then
+            break
+        end
+
+        raycastParams3 = raycastParams
     end
 
     debug.profileend()
 
-    return magnitude - nearPlaneZ, magnitude2 - nearPlaneZ
+    return magnitude2 - nearPlaneZ, magnitude3 - nearPlaneZ
 end
 
-queryViewport = function(a134, a135)
+queryViewport = function(a99, a100)
     --[[
       name: queryViewport
-      line: 373
+      line: 296
       upvalues:
         camera (ref,  index: 1)
-        userFlag2 (copy, index: 2)
-        v14 (copy, index: 3)
-        v28 (ref,  index: 4)
-        v29 (ref,  index: 5)
+        userFlag (copy, index: 2)
+        v13 (copy, index: 3)
+        v22 (ref,  index: 4)
+        v23 (ref,  index: 5)
         nearPlaneZ (ref,  index: 6)
         queryPoint (copy, index: 7)
     ]]
     debug.profilebegin("queryViewport")
-    local position = a134.Position
-    local rightVector = a134.rightVector
-    local upVector = a134.upVector
-    local v139 = -a134.lookVector
-    camera = if userFlag2 then v14:getCamera() else camera
+    local position = a99.Position
+    local rightVector = a99.rightVector
+    local upVector = a99.upVector
+    local v104 = -a99.lookVector
+    camera = if userFlag then v13:getCamera() else camera
     local viewportSize = camera.ViewportSize
     local minValue = math.huge
     local minValue2 = math.huge
 
     for index = 0, 1 do
-        local v144 = rightVector * ((index - 0.5) * v28)
-        local v145
+        local v109 = rightVector * ((index - 0.5) * v22)
+        local v110
 
         for index2 = 0, 1 do
-            local v147 = position + nearPlaneZ * (v144 + upVector * ((index2 - 0.5) * v29))
+            local v112 = position + nearPlaneZ * (v109 + upVector * ((index2 - 0.5) * v23))
             local camera2 = camera
-            local v149
-            v145, v149 = queryPoint(v147, v139, a135, camera2:ViewportPointToRay(viewportSize.x * index, viewportSize.y * index2).Origin)
+            local v114
+            v110, v114 = queryPoint(v112, v104, a100, camera2:ViewportPointToRay(viewportSize.x * index, viewportSize.y * index2).Origin)
 
-            if v149 < minValue then
-                minValue = v149
+            if v114 < minValue then
+                minValue = v114
             end
 
-            if v145 < minValue2 then
-                minValue2 = v145
+            if v110 < minValue2 then
+                minValue2 = v110
             end
         end
     end
@@ -644,29 +463,33 @@ queryViewport = function(a134, a135)
     return minValue2, minValue
 end
 
-local function testPromotion(a151, a152, a153)
+local function testPromotion(a116, a117, a118)
     --[[
       name: testPromotion
-      line: 413
+      line: 336
       upvalues:
-        getCollisionPoint (copy, index: 1)
-        mathMin (copy, index: 2)
-        queryPoint (copy, index: 3)
-        v87 (copy, index: 4)
+        raycastParams (copy, index: 1)
+        filterDescendantsInstances (ref,  index: 2)
+        mathMin (copy, index: 3)
+        queryPoint (copy, index: 4)
+        v79 (copy, index: 5)
     ]]
     debug.profilebegin("testPromotion")
-    local position = a151.Position
-    local rightVector = a151.rightVector
-    local upVector = a151.upVector
-    local v157 = -a151.lookVector
+    local position = a116.Position
+    local rightVector = a116.rightVector
+    local upVector = a116.upVector
+    local v122 = -a116.lookVector
     debug.profilebegin("extrapolate")
-    local magnitude = (getCollisionPoint(position, a153.posVelocity * 1.25) - position).Magnitude
-    local magnitude2 = a153.posVelocity.magnitude
+    local direction = a118.posVelocity * 1.25
+    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+    local v125 = if const raycastResult = workspace:Raycast(position, direction, raycastParams) then raycastResult.Position else position + direction
+    local magnitude = (v125 - position).Magnitude
+    local magnitude2 = a118.posVelocity.magnitude
 
-    for index = 0, mathMin(1.25, a153.rotVelocity.magnitude + (magnitude / magnitude2)), 0.0625 do
-        local v161 = a153.extrapolate(index)
+    for index = 0, mathMin(1.25, a118.rotVelocity.magnitude + (magnitude / magnitude2)), 0.0625 do
+        local v129 = a118.extrapolate(index)
 
-        if a152 <= queryPoint(v161.Position, -v161.lookVector, a152) then
+        if a117 <= queryPoint(v129.Position, -v129.lookVector, a117) then
             return false
         end
     end
@@ -674,10 +497,12 @@ local function testPromotion(a151, a152, a153)
     debug.profileend()
     debug.profilebegin("testOffsets")
 
-    for _, vector2 in ipairs(v87) do
-        local collisionPoint = getCollisionPoint(position, rightVector * vector2.x + (upVector * vector2.y))
+    for _, vector2 in ipairs(v79) do
+        local direction2 = rightVector * vector2.x + upVector * vector2.y
+        raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+        local v134 = if const raycastResult2 = workspace:Raycast(position, direction2, raycastParams) then raycastResult2.Position else position + direction2
 
-        if queryPoint(collisionPoint, ((position + (v157 * a152)) - collisionPoint).Unit, a152) == math.huge then
+        if queryPoint(v134, ((position + (v122 * a117)) - v134).Unit, a117) == math.huge then
             return false
         end
     end
@@ -688,27 +513,27 @@ local function testPromotion(a151, a152, a153)
     return true
 end
 
-return function(a165, a166, a167)
+return function(a135, a136, a137)
     --[[
       name: Popper
-      line: 462
+      line: 385
       upvalues:
-        v79 (ref,  index: 1)
-        v80 (ref,  index: 2)
+        v73 (ref,  index: 1)
+        v74 (ref,  index: 2)
         queryViewport (copy, index: 3)
         testPromotion (copy, index: 4)
     ]]
     debug.profilebegin("popper")
-    v79 = v80 and v80:GetRootPart() or v80
-    local v168, v169 = queryViewport(a165, a166)
-    local v170 = if v169 < a166 then v169 else a166
+    v73 = v74 and v74:GetRootPart() or v74
+    local v138, v139 = queryViewport(a135, a136)
+    local v140 = if v139 < a136 then v139 else a136
 
-    if v168 < v170 and testPromotion(a165, a166, a167) then
-        v170 = v168
+    if v138 < v140 and testPromotion(a135, a136, a137) then
+        v140 = v138
     end
 
-    v79 = nil
+    v73 = nil
     debug.profileend()
 
-    return v170
+    return v140
 end

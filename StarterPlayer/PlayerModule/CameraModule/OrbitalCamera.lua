@@ -1,7 +1,6 @@
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local v2 = CommonUtils.get("FlagUtil")
 local userFlag = v2.getUserFlag("UserFixOrbitalCameraAzimuth")
-require(script.Parent:WaitForChild("CameraUtils"))
 v2 = require(script.Parent:WaitForChild("CameraInput"))
 local players = game:GetService("Players")
 local BaseCamera = require(script.Parent:WaitForChild("BaseCamera"))
@@ -11,7 +10,7 @@ v6.__index = v6
 function v6.new()
     --[[
       name: new
-      line: 34
+      line: 33
       upvalues:
         BaseCamera (copy, index: 1)
         v6 (copy, index: 2)
@@ -51,7 +50,7 @@ end
 function v6.LoadOrCreateNumberValueParameter(self, name: string, className: string, callback)
     --[[
       name: LoadOrCreateNumberValueParameter
-      line: 73
+      line: 72
     ]]
     local instance = script:FindFirstChild(name)
 
@@ -76,7 +75,7 @@ function v6.LoadOrCreateNumberValueParameter(self, name: string, className: stri
         self.changedSignalConnections[name] = instance.Changed:Connect(
             function(value)
                 --[[
-                  line: 93
+                  line: 92
                   upvalues:
                     self (copy, index: 1)
                     name (copy, index: 2)
@@ -92,7 +91,7 @@ end
 function v6.SetAndBoundsCheckAzimuthValues(self)
     --[[
       name: SetAndBoundsCheckAzimuthValues
-      line: 100
+      line: 99
     ]]
     self.minAzimuthAbsoluteRad = math.rad(self.externalProperties.ReferenceAzimuth) - math.abs((math.rad(self.externalProperties.CWAzimuthTravel)))
     self.maxAzimuthAbsoluteRad = math.rad(self.externalProperties.ReferenceAzimuth) + math.abs((math.rad(self.externalProperties.CCWAzimuthTravel)))
@@ -107,7 +106,7 @@ end
 function v6.SetAndBoundsCheckElevationValues(self)
     --[[
       name: SetAndBoundsCheckElevationValues
-      line: 112
+      line: 111
     ]]
     local v17 = math.max(self.externalProperties.MinElevation, -80)
     local v18 = math.min(self.externalProperties.MaxElevation, 80)
@@ -120,7 +119,7 @@ end
 function v6.SetAndBoundsCheckDistanceValues(self)
     --[[
       name: SetAndBoundsCheckDistanceValues
-      line: 128
+      line: 127
     ]]
     self.minDistance = self.externalProperties.MinDistance
     self.maxDistance = self.externalProperties.MaxDistance
@@ -131,7 +130,7 @@ end
 function v6.LoadNumberValueParameters(self)
     --[[
       name: LoadNumberValueParameters
-      line: 136
+      line: 135
       upvalues:
         userFlag (copy, index: 1)
     ]]
@@ -157,7 +156,7 @@ end
 function v6.GetModuleName(a22)
     --[[
       name: GetModuleName
-      line: 167
+      line: 166
     ]]
     return "OrbitalCamera"
 end
@@ -165,7 +164,7 @@ end
 function v6.GetCameraToSubjectDistance(a23)
     --[[
       name: GetCameraToSubjectDistance
-      line: 173
+      line: 172
     ]]
     return a23.curDistance
 end
@@ -173,7 +172,7 @@ end
 function v6.SetCameraToSubjectDistance(cameraToSubjectDistance, a25: number)
     --[[
       name: SetCameraToSubjectDistance
-      line: 177
+      line: 176
       upvalues:
         players (copy, index: 1)
     ]]
@@ -191,7 +190,7 @@ end
 function v6.CalculateNewLookVector(a26, a27, a28)
     --[[
       name: CalculateNewLookVector
-      line: 190
+      line: 189
     ]]
     local v29 = a27 or a26:GetCameraLookVector()
     local v30 = math.asin(v29.Y)
@@ -205,7 +204,7 @@ end
 function v6.Update(a33, a34)
     --[[
       name: Update
-      line: 209
+      line: 208
       upvalues:
         v2 (copy, index: 1)
         players (copy, index: 2)

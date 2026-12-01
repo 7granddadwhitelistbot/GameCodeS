@@ -25,139 +25,76 @@ local collectionService = game:GetService("CollectionService")
 local guiService = game:GetService("GuiService")
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local v15 = CommonUtils.get("FlagUtil")
-local userFlag = v15.getUserFlag("UserRaycastUpdateAPI2")
-local userFlag2 = v15.getUserFlag("UserPSIASClickToMoveRelaxTeleport")
-local userFlag3 = v15.getUserFlag("UserPlayerScriptsRefactor2")
-local userFlag4 = v15.getUserFlag("UserDoubleJumpButtonFix")
+local userFlag = v15.getUserFlag("UserPSIASClickToMoveRelaxTeleport")
+local userFlag2 = v15.getUserFlag("UserPlayerScriptsRefactor2")
+local userFlag3 = v15.getUserFlag("UserDoubleJumpButtonFix")
 local characterContext = script.Parent.Parent:WaitForChild("InputContexts"):WaitForChild("CharacterContext")
 local clickToMoveAction = characterContext:WaitForChild("ClickToMoveAction")
 local clickToMovePositionAction = characterContext:WaitForChild("ClickToMovePositionAction")
+local v22 = true
 local v23 = true
-local v24 = true
-local v25 = false
-local v26 = 1
-local v27 = 8
+local v24 = false
+local v25 = 1
+local v26 = 8
 local localPlayer = players.LocalPlayer
 local ClickToMoveDisplay = require(script.Parent:WaitForChild("ClickToMoveDisplay"))
 local raycastParams = RaycastParams.new()
 raycastParams.FilterType = Enum.RaycastFilterType.Exclude
-local v31 = {}
-
-if not userFlag then
-    local function FindCharacterAncestor(a33)
-        --[[
-          name: FindCharacterAncestor
-          line: 70
-          upvalues:
-            FindCharacterAncestor (copy, index: 1)
-        ]]
-        if not a33 then
-            return
-        elseif const humanoid = a33:FindFirstChildOfClass("Humanoid") then
-            return a33, humanoid
-        end
-
-        return FindCharacterAncestor(a33.Parent)
-    end
-
-    v31.FindCharacterAncestor = FindCharacterAncestor
-
-    local function Raycast(ray, a37: boolean, a38)
-        --[[
-          name: Raycast
-          line: 82
-          upvalues:
-            workspace (copy, index: 1)
-            FindCharacterAncestor (copy, index: 2)
-            Raycast (copy, index: 3)
-        ]]
-        local ignoreDescendantsTable = a38 or {}
-        local partOnRay, v41, v42, v43 = workspace:FindPartOnRayWithIgnoreList(ray, ignoreDescendantsTable)
-        if not partOnRay then
-            return nil, nil
-        end
-
-        if a37 and partOnRay.CanCollide == false then
-            local v44
-
-            if partOnRay then
-                if const humanoid = partOnRay:FindFirstChildOfClass("Humanoid") then
-                    v44 = humanoid
-                else
-                    local _, v47 = FindCharacterAncestor(partOnRay.Parent)
-                    v44 = v47
-                end
-            else
-                v44 = nil
-            end
-
-            if v44 == nil then
-                table.insert(ignoreDescendantsTable, partOnRay)
-                return Raycast(ray, a37, ignoreDescendantsTable)
-            end
-        end
-
-        return partOnRay, v41, v42, v43
-    end
-
-    v31.Raycast = Raycast
-end
-
-local v48 = {}
+local v30 = {}
 
 local function findPlayerHumanoid(key)
     --[[
       name: findPlayerHumanoid
-      line: 104
+      line: 66
       upvalues:
-        v48 (copy, index: 1)
+        v30 (copy, index: 1)
     ]]
     local character = key and key.Character
     if not character then
         return
-    elseif const v52 = v48[key] then
-        if v52.Parent == character then
-            return v52
+    elseif const v34 = v30[key] then
+        if v34.Parent == character then
+            return v34
         end
     end
 
-    v48[key] = nil
+    v30[key] = nil
     local humanoid = character:FindFirstChildOfClass("Humanoid")
     if humanoid then
-        v48[key] = humanoid
+        v30[key] = humanoid
     end
 
     return humanoid
 end
 
-local v54 = nil
-local v55 = nil
+local v36 = nil
+local v37 = nil
 local rbxScriptConnection = nil
 local rbxScriptConnection2 = nil
 
 local function GetCharacter()
     --[[
       name: GetCharacter
-      line: 128
+      line: 90
       upvalues:
         localPlayer (copy, index: 1)
     ]]
     return localPlayer and localPlayer.Character
 end
 
-local function UpdateIgnoreTag(a60)
+local function UpdateIgnoreTag(a42)
     --[[
       name: UpdateIgnoreTag
-      line: 132
+      line: 94
       upvalues:
-        v55 (ref,  index: 1)
+        v37 (ref,  index: 1)
         rbxScriptConnection (ref,  index: 2)
         rbxScriptConnection2 (ref,  index: 3)
-        v54 (ref,  index: 4)
+        v36 (ref,  index: 4)
         localPlayer (copy, index: 5)
         collectionService (copy, index: 6)
     ]]
-    if a60 == v55 then
+    if a42 == v37 then
         return
     end
 
@@ -171,38 +108,38 @@ local function UpdateIgnoreTag(a60)
         rbxScriptConnection2 = nil
     end
 
-    v55 = a60
-    v54 = {[1] = localPlayer and localPlayer.Character}
+    v37 = a42
+    v36 = {[1] = localPlayer and localPlayer.Character}
 
-    if v55 ~= nil then
-        local tagged = collectionService:GetTagged(v55)
+    if v37 ~= nil then
+        local tagged = collectionService:GetTagged(v37)
 
         for _, instance in ipairs(tagged) do
-            table.insert(v54, instance)
+            table.insert(v36, instance)
         end
 
-        rbxScriptConnection = collectionService:GetInstanceAddedSignal(v55):Connect(
+        rbxScriptConnection = collectionService:GetInstanceAddedSignal(v37):Connect(
             function(instance: Instance)
                 --[[
-                  line: 152
+                  line: 114
                   upvalues:
-                    v54 (ref, index: 1)
+                    v36 (ref, index: 1)
                 ]]
-                table.insert(v54, instance)
+                table.insert(v36, instance)
             end
         )
 
-        rbxScriptConnection2 = collectionService:GetInstanceRemovedSignal(v55):Connect(
+        rbxScriptConnection2 = collectionService:GetInstanceRemovedSignal(v37):Connect(
             function(instance: Instance)
                 --[[
-                  line: 156
+                  line: 118
                   upvalues:
-                    v54 (ref, index: 1)
+                    v36 (ref, index: 1)
                 ]]
-                for index = 1, #v54 do
-                    if v54[index] == instance then
-                        v54[index] = v54[#v54]
-                        table.remove(v54)
+                for index = 1, #v36 do
+                    if v36[index] == instance then
+                        v36[index] = v36[#v36]
+                        table.remove(v36)
 
                         return
                     end
@@ -215,42 +152,42 @@ end
 local function getIgnoreList()
     --[[
       name: getIgnoreList
-      line: 168
+      line: 130
       upvalues:
-        v54 (ref,  index: 1)
+        v36 (ref,  index: 1)
         localPlayer (copy, index: 2)
     ]]
-    if v54 then
-        return v54
+    if v36 then
+        return v36
     end
 
-    v54 = {}
-    assert(v54, "")
-    table.insert(v54, (localPlayer and localPlayer.Character))
+    v36 = {}
+    assert(v36, "")
+    table.insert(v36, (localPlayer and localPlayer.Character))
 
-    return v54
+    return v36
 end
 
-local function minV(a69, a70)
+local function minV(a51, a52)
     --[[
       name: minV
-      line: 178
+      line: 140
     ]]
-    return (Vector3.new(math.min(a69.X, a70.X), math.min(a69.Y, a70.Y), (math.min(a69.Z, a70.Z))))
+    return (Vector3.new(math.min(a51.X, a52.X), math.min(a51.Y, a52.Y), (math.min(a51.Z, a52.Z))))
 end
 
-local function maxV(a72, a73)
+local function maxV(a54, a55)
     --[[
       name: maxV
-      line: 181
+      line: 143
     ]]
-    return (Vector3.new(math.max(a72.X, a73.X), math.max(a72.Y, a73.Y), (math.max(a72.Z, a73.Z))))
+    return (Vector3.new(math.max(a54.X, a55.X), math.max(a54.Y, a55.Y), (math.max(a54.Z, a55.Z))))
 end
 
 local function getCollidableExtentsSize(character: Instance?)
     --[[
       name: getCollidableExtentsSize
-      line: 184
+      line: 146
     ]]
     if character == nil or character.PrimaryPart == nil then
         return
@@ -258,15 +195,15 @@ local function getCollidableExtentsSize(character: Instance?)
 
     assert(character, "")
     assert(character.PrimaryPart, "")
-    local v76 = character.PrimaryPart.CFrame:Inverse()
+    local v58 = character.PrimaryPart.CFrame:Inverse()
     local vector3 = Vector3.new((1 / 0), (1 / 0), (1 / 0))
     local vector32 = Vector3.new((-1 / 0), (-1 / 0), (-1 / 0))
 
     for _, descendant in pairs(character:GetDescendants()) do
         if descendant:IsA("BasePart") and descendant.CanCollide then
-            local v81 = v76 * descendant.CFrame
+            local v63 = v58 * descendant.CFrame
             local vector33 = Vector3.new(descendant.Size.X / 2, descendant.Size.Y / 2, descendant.Size.Z / 2)
-            local v83 = {
+            local v65 = {
                 Vector3.new(vector33.X, vector33.Y, vector33.Z),
                 Vector3.new(vector33.X, vector33.Y, -vector33.Z),
                 Vector3.new(vector33.X, -vector33.Y, vector33.Z),
@@ -277,12 +214,12 @@ local function getCollidableExtentsSize(character: Instance?)
                 (Vector3.new(-vector33.X, -vector33.Y, -vector33.Z))
             }
 
-            for _, vector34 in ipairs(v83) do
-                local v86 = v81 * vector34
+            for _, vector34 in ipairs(v65) do
+                local v68 = v63 * vector34
                 local vector35 = vector3
-                vector3 = Vector3.new(math.min(vector35.X, v86.X), math.min(vector35.Y, v86.Y), (math.min(vector35.Z, v86.Z)))
+                vector3 = Vector3.new(math.min(vector35.X, v68.X), math.min(vector35.Y, v68.Y), (math.min(vector35.Z, v68.Z)))
                 local vector36 = vector32
-                vector32 = Vector3.new(math.max(vector36.X, v86.X), math.max(vector36.Y, v86.Y), (math.max(vector36.Z, v86.Z)))
+                vector32 = Vector3.new(math.max(vector36.X, v68.X), math.max(vector36.Y, v68.Y), (math.max(vector36.Z, v68.Z)))
             end
         end
     end
@@ -296,100 +233,100 @@ local function getCollidableExtentsSize(character: Instance?)
     return nil
 end
 
-local function Pather(a91, targetSurfaceNormal, a93)
+local function Pather(a73, targetSurfaceNormal, a75)
     --[[
       name: Pather
-      line: 223
+      line: 185
       upvalues:
-        v25 (ref,  index: 1)
+        v24 (ref,  index: 1)
         localPlayer (copy, index: 2)
-        v48 (copy, index: 3)
-        v26 (ref,  index: 4)
+        v30 (copy, index: 3)
+        v25 (ref,  index: 4)
         isUserFeatureEnabled2 (copy, index: 5)
         getCollidableExtentsSize (copy, index: 6)
         isUserFeatureEnabled4 (copy, index: 7)
         pathfindingService (copy, index: 8)
-        v23 (ref,  index: 9)
+        v22 (ref,  index: 9)
         ClickToMoveDisplay (copy, index: 10)
-        v27 (ref,  index: 11)
-        userFlag2 (copy, index: 12)
-        userFlag (copy, index: 13)
-        raycastParams (copy, index: 14)
-        v54 (ref,  index: 15)
-        workspace (copy, index: 16)
+        v26 (ref,  index: 11)
+        userFlag (copy, index: 12)
+        raycastParams (copy, index: 13)
+        v36 (ref,  index: 14)
+        workspace (copy, index: 15)
     ]]
     local directPath, directPath2
-    local v96
-    local v97 = {}
+    local v78
+    local filterDescendantsInstances
+    local v80 = {}
 
-    if a93 == nil then
-        directPath = v25
+    if a75 == nil then
+        directPath = v24
         directPath2 = true
     else
-        directPath2, directPath = a93, a93
+        directPath2, directPath = a75, a75
     end
 
-    v97.Cancelled = false
-    v97.Started = false
-    v97.Finished = Instance.new("BindableEvent")
-    v97.PathFailed = Instance.new("BindableEvent")
-    v97.PathComputing = false
-    v97.PathComputed = false
-    v97.OriginalTargetPoint = a91
-    v97.TargetPoint = a91
-    v97.TargetSurfaceNormal = targetSurfaceNormal
-    v97.DiedConn = nil
-    v97.SeatedConn = nil
-    v97.BlockedConn = nil
-    v97.TeleportedConn = nil
-    v97.CurrentPoint = 0
-    v97.HumanoidOffsetFromPath = Vector3.new(0, 0, 0)
-    v97.CurrentWaypointPosition = nil
-    v97.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
-    v97.CurrentWaypointPlaneDistance = 0
-    v97.CurrentWaypointNeedsJump = false
-    v97.CurrentHumanoidPosition = Vector3.new(0, 0, 0)
-    v97.CurrentHumanoidVelocity = 0
-    v97.NextActionMoveDirection = Vector3.new(0, 0, 0)
-    v97.NextActionJump = false
-    v97.Timeout = 0
+    v80.Cancelled = false
+    v80.Started = false
+    v80.Finished = Instance.new("BindableEvent")
+    v80.PathFailed = Instance.new("BindableEvent")
+    v80.PathComputing = false
+    v80.PathComputed = false
+    v80.OriginalTargetPoint = a73
+    v80.TargetPoint = a73
+    v80.TargetSurfaceNormal = targetSurfaceNormal
+    v80.DiedConn = nil
+    v80.SeatedConn = nil
+    v80.BlockedConn = nil
+    v80.TeleportedConn = nil
+    v80.CurrentPoint = 0
+    v80.HumanoidOffsetFromPath = Vector3.new(0, 0, 0)
+    v80.CurrentWaypointPosition = nil
+    v80.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
+    v80.CurrentWaypointPlaneDistance = 0
+    v80.CurrentWaypointNeedsJump = false
+    v80.CurrentHumanoidPosition = Vector3.new(0, 0, 0)
+    v80.CurrentHumanoidVelocity = 0
+    v80.NextActionMoveDirection = Vector3.new(0, 0, 0)
+    v80.NextActionJump = false
+    v80.Timeout = 0
     local localPlayer2 = localPlayer
     local instance = localPlayer2
     instance = localPlayer and localPlayer2.Character
 
     if instance then
-        local v100 = v48[localPlayer2]
+        local v83 = v30[localPlayer2]
 
-        if v100 and v100.Parent == instance then
-            v96 = v100
+        if v83 and v83.Parent == instance then
+            v78 = v83
         else
-            v48[localPlayer2] = nil
+            v30[localPlayer2] = nil
             local humanoid = instance:FindFirstChildOfClass("Humanoid")
             if humanoid then
-                v48[localPlayer2] = humanoid
+                v30[localPlayer2] = humanoid
             end
 
-            v96 = humanoid
+            v78 = humanoid
         end
     else
-        v96 = nil
+        v78 = nil
     end
 
-    v97.Humanoid = v96
-    v97.OriginPoint = nil
-    v97.AgentCanFollowPath = false
-    v97.DirectPath = false
-    v97.DirectPathRiseFirst = false
-    v97.stopTraverseFunc = nil
-    v97.setPointFunc = nil
-    v97.pointList = nil
+    v80.Humanoid = v78
+    v80.OriginPoint = nil
+    v80.AgentCanFollowPath = false
+    v80.DirectPath = false
+    v80.DirectPathRiseFirst = false
+    v80.stopTraverseFunc = nil
+    v80.setPointFunc = nil
+    v80.pointList = nil
 
-    if const rootPart = v97.Humanoid and v97.Humanoid.RootPart then
-        v97.OriginPoint = rootPart.CFrame.Position
+    if const rootPart = v80.Humanoid and v80.Humanoid.RootPart then
+        v80.OriginPoint = rootPart.CFrame.Position
         local agentRadius = 2
         local agentHeight = 5
         local agentCanJump = true
-        local seatPart = v97.Humanoid.SeatPart
+        local seatPart = v80.Humanoid.SeatPart
 
         if seatPart and seatPart:IsA("VehicleSeat") then
             if const firstAncestorOfClass = seatPart:FindFirstAncestorOfClass("Model") then
@@ -398,11 +335,11 @@ local function Pather(a91, targetSurfaceNormal, a93)
 
                 if directPath2 then
                     local extentsSize = firstAncestorOfClass:GetExtentsSize()
-                    agentRadius = v26 * 0.5 * math.sqrt(extentsSize.X * extentsSize.X + (extentsSize.Z * extentsSize.Z))
-                    agentHeight = v26 * extentsSize.Y
+                    agentRadius = v25 * 0.5 * math.sqrt(extentsSize.X * extentsSize.X + (extentsSize.Z * extentsSize.Z))
+                    agentHeight = v25 * extentsSize.Y
                     agentCanJump = false
-                    v97.AgentCanFollowPath = true
-                    v97.DirectPath = directPath2
+                    v80.AgentCanFollowPath = true
+                    v80.DirectPath = directPath2
                 end
 
                 firstAncestorOfClass.PrimaryPart = primaryPart
@@ -423,520 +360,499 @@ local function Pather(a91, targetSurfaceNormal, a93)
             end
 
             assert(vector3, "")
-            agentRadius = v26 * 0.5 * math.sqrt(vector3.X * vector3.X + (vector3.Z * vector3.Z))
-            agentHeight = v26 * vector3.Y
-            agentCanJump = 0 < v97.Humanoid.JumpPower
-            v97.AgentCanFollowPath = true
-            v97.DirectPath = directPath
-            v97.DirectPathRiseFirst = v97.Humanoid.Sit
+            agentRadius = v25 * 0.5 * math.sqrt(vector3.X * vector3.X + (vector3.Z * vector3.Z))
+            agentHeight = v25 * vector3.Y
+            agentCanJump = 0 < v80.Humanoid.JumpPower
+            v80.AgentCanFollowPath = true
+            v80.DirectPath = directPath
+            v80.DirectPathRiseFirst = v80.Humanoid.Sit
         end
 
         if isUserFeatureEnabled4 then
-            v97.pathResult = pathfindingService:CreatePath({AgentCanClimb = true, AgentRadius = agentRadius, AgentHeight = agentHeight, AgentCanJump = agentCanJump})
+            v80.pathResult = pathfindingService:CreatePath({AgentCanClimb = true, AgentRadius = agentRadius, AgentHeight = agentHeight, AgentCanJump = agentCanJump})
         else
-            v97.pathResult = pathfindingService:CreatePath({AgentRadius = agentRadius, AgentHeight = agentHeight, AgentCanJump = agentCanJump})
+            v80.pathResult = pathfindingService:CreatePath({AgentRadius = agentRadius, AgentHeight = agentHeight, AgentCanJump = agentCanJump})
         end
     end
 
-    function v97.Cleanup(a113)
+    function v80.Cleanup(a96)
         --[[
           name: Cleanup
-          line: 352
+          line: 314
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        if v97.stopTraverseFunc then
-            v97.stopTraverseFunc()
-            v97.stopTraverseFunc = nil
+        if v80.stopTraverseFunc then
+            v80.stopTraverseFunc()
+            v80.stopTraverseFunc = nil
         end
 
-        if v97.BlockedConn then
-            v97.BlockedConn:Disconnect()
-            v97.BlockedConn = nil
+        if v80.BlockedConn then
+            v80.BlockedConn:Disconnect()
+            v80.BlockedConn = nil
         end
 
-        if v97.DiedConn then
-            v97.DiedConn:Disconnect()
-            v97.DiedConn = nil
+        if v80.DiedConn then
+            v80.DiedConn:Disconnect()
+            v80.DiedConn = nil
         end
 
-        if v97.SeatedConn then
-            v97.SeatedConn:Disconnect()
-            v97.SeatedConn = nil
+        if v80.SeatedConn then
+            v80.SeatedConn:Disconnect()
+            v80.SeatedConn = nil
         end
 
-        if v97.TeleportedConn then
-            v97.TeleportedConn:Disconnect()
-            v97.TeleportedConn = nil
+        if v80.TeleportedConn then
+            v80.TeleportedConn:Disconnect()
+            v80.TeleportedConn = nil
         end
 
-        v97.Started = false
+        v80.Started = false
     end
 
-    function v97.Cancel(a114)
+    function v80.Cancel(a97)
         --[[
           name: Cancel
-          line: 381
+          line: 343
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        v97.Cancelled = true
-        v97:Cleanup()
+        v80.Cancelled = true
+        v80:Cleanup()
     end
 
-    function v97.IsActive(a115)
+    function v80.IsActive(a98)
         --[[
           name: IsActive
-          line: 386
+          line: 348
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        return v97.AgentCanFollowPath and v97.Started and not v97.Cancelled
+        return v80.AgentCanFollowPath and v80.Started and not v80.Cancelled
     end
 
-    function v97.OnPathInterrupted(a116)
+    function v80.OnPathInterrupted(a99)
         --[[
           name: OnPathInterrupted
-          line: 390
+          line: 352
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        v97.Cancelled = true
-        v97:OnPointReached(false)
+        v80.Cancelled = true
+        v80:OnPointReached(false)
     end
 
-    function v97.ComputePath(a117)
+    function v80.ComputePath(a100)
         --[[
           name: ComputePath
-          line: 396
+          line: 358
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        if v97.OriginPoint then
-            if v97.PathComputed or v97.PathComputing then
+        if v80.OriginPoint then
+            if v80.PathComputed or v80.PathComputing then
                 return
             end
 
-            v97.PathComputing = true
+            v80.PathComputing = true
 
-            if v97.AgentCanFollowPath then
-                if v97.DirectPath then
-                    local pathWaypoint = PathWaypoint.new(v97.OriginPoint, Enum.PathWaypointAction.Walk)
+            if v80.AgentCanFollowPath then
+                if v80.DirectPath then
+                    local pathWaypoint = PathWaypoint.new(v80.OriginPoint, Enum.PathWaypointAction.Walk)
                     local newPathWaypoint = PathWaypoint.new
-                    local targetPoint = v97.TargetPoint
-                    local v121 = v97.DirectPathRiseFirst and Enum.PathWaypointAction.Jump
+                    local targetPoint = v80.TargetPoint
+                    local v104 = v80.DirectPathRiseFirst and Enum.PathWaypointAction.Jump
                         or Enum.PathWaypointAction.Walk
-                    v97.pointList = {pathWaypoint, newPathWaypoint(targetPoint, v121)}
-                    v97.PathComputed = true
+                    v80.pointList = {pathWaypoint, newPathWaypoint(targetPoint, v104)}
+                    v80.PathComputed = true
                 else
-                    v97.pathResult:ComputeAsync(v97.OriginPoint, v97.TargetPoint)
-                    v97.pointList = v97.pathResult:GetWaypoints()
-                    v97.BlockedConn = v97.pathResult.Blocked:Connect(
-                        function(a122)
+                    v80.pathResult:ComputeAsync(v80.OriginPoint, v80.TargetPoint)
+                    v80.pointList = v80.pathResult:GetWaypoints()
+                    v80.BlockedConn = v80.pathResult.Blocked:Connect(
+                        function(a105)
                             --[[
-                              line: 415
+                              line: 377
                               upvalues:
-                                v97 (copy, index: 1)
+                                v80 (copy, index: 1)
                             ]]
-                            v97:OnPathBlocked(a122)
+                            v80:OnPathBlocked(a105)
                         end
                     )
-                    v97.PathComputed = v97.pathResult.Status == Enum.PathStatus.Success
+                    v80.PathComputed = v80.pathResult.Status == Enum.PathStatus.Success
                 end
             end
 
-            v97.PathComputing = false
+            v80.PathComputing = false
         end
     end
 
-    function v97.IsValidPath(a123)
+    function v80.IsValidPath(a106)
         --[[
           name: IsValidPath
-          line: 425
+          line: 387
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        v97:ComputePath()
-        return v97.PathComputed and v97.AgentCanFollowPath
+        v80:ComputePath()
+        return v80.PathComputed and v80.AgentCanFollowPath
     end
 
-    v97.Recomputing = false
+    v80.Recomputing = false
 
-    function v97.OnPathBlocked(a124, a125)
+    function v80.OnPathBlocked(a107, a108)
         --[[
           name: OnPathBlocked
-          line: 431
+          line: 393
           upvalues:
-            v97 (copy, index: 1)
-            v23 (ref,  index: 2)
+            v80 (copy, index: 1)
+            v22 (ref,  index: 2)
             ClickToMoveDisplay (copy, index: 3)
         ]]
-        if not (v97.CurrentPoint <= a125) or v97.Recomputing then
+        if not (v80.CurrentPoint <= a108) or v80.Recomputing then
             return
         end
 
-        v97.Recomputing = true
+        v80.Recomputing = true
 
-        if v97.stopTraverseFunc then
-            v97.stopTraverseFunc()
-            v97.stopTraverseFunc = nil
+        if v80.stopTraverseFunc then
+            v80.stopTraverseFunc()
+            v80.stopTraverseFunc = nil
         end
 
-        v97.OriginPoint = v97.Humanoid.RootPart.CFrame.Position
-        v97.pathResult:ComputeAsync(v97.OriginPoint, v97.TargetPoint)
-        v97.pointList = v97.pathResult:GetWaypoints()
+        v80.OriginPoint = v80.Humanoid.RootPart.CFrame.Position
+        v80.pathResult:ComputeAsync(v80.OriginPoint, v80.TargetPoint)
+        v80.pointList = v80.pathResult:GetWaypoints()
 
-        if 0 < #v97.pointList then
-            v97.HumanoidOffsetFromPath = v97.pointList[1].Position - v97.OriginPoint
+        if 0 < #v80.pointList then
+            v80.HumanoidOffsetFromPath = v80.pointList[1].Position - v80.OriginPoint
         end
 
-        v97.PathComputed = v97.pathResult.Status == Enum.PathStatus.Success
+        v80.PathComputed = v80.pathResult.Status == Enum.PathStatus.Success
 
-        if v23 then
-            local stopTraverseFunc, setPointFunc = ClickToMoveDisplay.CreatePathDisplay(v97.pointList)
-            v97.stopTraverseFunc = stopTraverseFunc
-            v97.setPointFunc = setPointFunc
+        if v22 then
+            local stopTraverseFunc, setPointFunc = ClickToMoveDisplay.CreatePathDisplay(v80.pointList)
+            v80.stopTraverseFunc = stopTraverseFunc
+            v80.setPointFunc = setPointFunc
         end
 
-        if v97.PathComputed then
-            v97.CurrentPoint = 1
-            v97:OnPointReached(true)
+        if v80.PathComputed then
+            v80.CurrentPoint = 1
+            v80:OnPointReached(true)
         else
-            v97.PathFailed:Fire()
-            v97:Cleanup()
+            v80.PathFailed:Fire()
+            v80:Cleanup()
         end
 
-        v97.Recomputing = false
+        v80.Recomputing = false
     end
 
-    function v97.OnRenderStepped(a128, a129)
+    function v80.OnRenderStepped(a111, a112)
         --[[
           name: OnRenderStepped
-          line: 467
+          line: 429
           upvalues:
-            v97 (copy, index: 1)
-            v27 (ref,  index: 2)
+            v80 (copy, index: 1)
+            v26 (ref,  index: 2)
         ]]
-        if v97.Started and not v97.Cancelled then
-            v97.Timeout += a129
+        if v80.Started and not v80.Cancelled then
+            v80.Timeout += a112
 
-            if v27 < v97.Timeout then
-                v97:OnPointReached(false)
+            if v26 < v80.Timeout then
+                v80:OnPointReached(false)
                 return
             end
 
-            v97.CurrentHumanoidPosition = v97.Humanoid.RootPart.Position + v97.HumanoidOffsetFromPath
-            v97.CurrentHumanoidVelocity = v97.Humanoid.RootPart.Velocity
+            v80.CurrentHumanoidPosition = v80.Humanoid.RootPart.Position + v80.HumanoidOffsetFromPath
+            v80.CurrentHumanoidVelocity = v80.Humanoid.RootPart.Velocity
 
-            while v97.Started and v97:IsCurrentWaypointReached() do
-                v97:OnPointReached(true)
+            while v80.Started and v80:IsCurrentWaypointReached() do
+                v80:OnPointReached(true)
             end
 
-            if v97.Started then
-                v97.NextActionMoveDirection = v97.CurrentWaypointPosition - v97.CurrentHumanoidPosition
+            if v80.Started then
+                v80.NextActionMoveDirection = v80.CurrentWaypointPosition - v80.CurrentHumanoidPosition
 
-                if not (1e-06 < v97.NextActionMoveDirection.Magnitude) then
-                    v97.NextActionMoveDirection = Vector3.new(0, 0, 0)
+                if not (1e-06 < v80.NextActionMoveDirection.Magnitude) then
+                    v80.NextActionMoveDirection = Vector3.new(0, 0, 0)
                 else
-                    v97.NextActionMoveDirection = v97.NextActionMoveDirection.Unit
+                    v80.NextActionMoveDirection = v80.NextActionMoveDirection.Unit
                 end
 
-                if v97.CurrentWaypointNeedsJump then
-                    v97.NextActionJump = true
-                    v97.CurrentWaypointNeedsJump = false
+                if v80.CurrentWaypointNeedsJump then
+                    v80.NextActionJump = true
+                    v80.CurrentWaypointNeedsJump = false
 
                     return
                 end
 
-                v97.NextActionJump = false
+                v80.NextActionJump = false
             end
         end
     end
 
-    function v97.IsCurrentWaypointReached(a130)
+    function v80.IsCurrentWaypointReached(a113)
         --[[
           name: IsCurrentWaypointReached
-          line: 505
+          line: 467
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        local v131 = v97.CurrentWaypointPlaneNormal == Vector3.new(0, 0, 0)
-            or v97.CurrentWaypointPlaneNormal:Dot(v97.CurrentHumanoidPosition) - v97.CurrentWaypointPlaneDistance < math.max(1, 0.0625 * -v97.CurrentWaypointPlaneNormal:Dot(v97.CurrentHumanoidVelocity))
-        if v131 then
-            v97.CurrentWaypointPosition = nil
-            v97.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
-            v97.CurrentWaypointPlaneDistance = 0
+        local v114 = v80.CurrentWaypointPlaneNormal == Vector3.new(0, 0, 0)
+            or v80.CurrentWaypointPlaneNormal:Dot(v80.CurrentHumanoidPosition) - v80.CurrentWaypointPlaneDistance < math.max(1, 0.0625 * -v80.CurrentWaypointPlaneNormal:Dot(v80.CurrentHumanoidVelocity))
+        if v114 then
+            v80.CurrentWaypointPosition = nil
+            v80.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
+            v80.CurrentWaypointPlaneDistance = 0
         end
 
-        return v131
+        return v114
     end
 
-    function v97.OnPointReached(a132, a133)
+    function v80.OnPointReached(a115, a116)
         --[[
           name: OnPointReached
-          line: 532
+          line: 494
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
         ]]
-        if not a133 or v97.Cancelled then
-            v97.PathFailed:Fire()
-            v97:Cleanup()
+        if not a116 or v80.Cancelled then
+            v80.PathFailed:Fire()
+            v80:Cleanup()
 
             return
         end
 
-        if v97.setPointFunc then
-            v97.setPointFunc(v97.CurrentPoint)
+        if v80.setPointFunc then
+            v80.setPointFunc(v80.CurrentPoint)
         end
 
-        local v134 = v97.CurrentPoint + 1
+        local v117 = v80.CurrentPoint + 1
 
-        if #v97.pointList < v134 then
-            if v97.stopTraverseFunc then
-                v97.stopTraverseFunc()
+        if #v80.pointList < v117 then
+            if v80.stopTraverseFunc then
+                v80.stopTraverseFunc()
             end
 
-            v97.Finished:Fire()
-            v97:Cleanup()
+            v80.Finished:Fire()
+            v80:Cleanup()
 
             return
         end
 
-        local v135 = v97.pointList[v97.CurrentPoint]
-        local v136 = v97.pointList[v134]
-        local state = v97.Humanoid:GetState()
+        local v118 = v80.pointList[v80.CurrentPoint]
+        local v119 = v80.pointList[v117]
+        local state = v80.Humanoid:GetState()
 
         if state == Enum.HumanoidStateType.FallingDown
             or state == Enum.HumanoidStateType.Freefall
             or (state == Enum.HumanoidStateType.Jumping)
         then
-            local v138 = v136.Action == Enum.PathWaypointAction.Jump
+            local v121 = v119.Action == Enum.PathWaypointAction.Jump
 
-            if not v138 and 1 < v97.CurrentPoint then
-                local v139 = v97.pointList[v97.CurrentPoint - 1]
-                local v140 = v135.Position - v139.Position
-                local v141 = v136.Position - v135.Position
-                local unit = Vector2.new(v140.x, v140.z).Unit
-                v138 = unit:Dot(Vector2.new(v141.x, v141.z).Unit) < 0.996
+            if not v121 and 1 < v80.CurrentPoint then
+                local v122 = v80.pointList[v80.CurrentPoint - 1]
+                local v123 = v118.Position - v122.Position
+                local v124 = v119.Position - v118.Position
+                local unit = Vector2.new(v123.x, v123.z).Unit
+                v121 = unit:Dot(Vector2.new(v124.x, v124.z).Unit) < 0.996
             end
 
-            if v138 then
-                v97.Humanoid.FreeFalling:Wait()
+            if v121 then
+                v80.Humanoid.FreeFalling:Wait()
                 wait(0.1)
             end
         end
 
-        v97:MoveToNextWayPoint(v135, v136, v134)
+        v80:MoveToNextWayPoint(v118, v119, v117)
     end
 
-    function v97.MoveToNextWayPoint(a143, a144, a145, currentPoint)
+    function v80.MoveToNextWayPoint(a126, a127, a128, currentPoint)
         --[[
           name: MoveToNextWayPoint
-          line: 594
+          line: 556
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
             isUserFeatureEnabled4 (copy, index: 2)
         ]]
-        v97.CurrentWaypointPlaneNormal = a144.Position - a145.Position
+        v80.CurrentWaypointPlaneNormal = a127.Position - a128.Position
 
-        if not isUserFeatureEnabled4 or a145.Label ~= "Climb" then
-            v97.CurrentWaypointPlaneNormal = Vector3.new(v97.CurrentWaypointPlaneNormal.X, 0, v97.CurrentWaypointPlaneNormal.Z)
+        if not isUserFeatureEnabled4 or a128.Label ~= "Climb" then
+            v80.CurrentWaypointPlaneNormal = Vector3.new(v80.CurrentWaypointPlaneNormal.X, 0, v80.CurrentWaypointPlaneNormal.Z)
         end
 
-        if not (1e-06 < v97.CurrentWaypointPlaneNormal.Magnitude) then
-            v97.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
-            v97.CurrentWaypointPlaneDistance = 0
+        if not (1e-06 < v80.CurrentWaypointPlaneNormal.Magnitude) then
+            v80.CurrentWaypointPlaneNormal = Vector3.new(0, 0, 0)
+            v80.CurrentWaypointPlaneDistance = 0
         else
-            v97.CurrentWaypointPlaneNormal = v97.CurrentWaypointPlaneNormal.Unit
-            v97.CurrentWaypointPlaneDistance = v97.CurrentWaypointPlaneNormal:Dot(a145.Position)
+            v80.CurrentWaypointPlaneNormal = v80.CurrentWaypointPlaneNormal.Unit
+            v80.CurrentWaypointPlaneDistance = v80.CurrentWaypointPlaneNormal:Dot(a128.Position)
         end
 
-        v97.CurrentWaypointNeedsJump = a145.Action == Enum.PathWaypointAction.Jump
-        v97.CurrentWaypointPosition = a145.Position
-        v97.CurrentPoint = currentPoint
-        v97.Timeout = 0
+        v80.CurrentWaypointNeedsJump = a128.Action == Enum.PathWaypointAction.Jump
+        v80.CurrentWaypointPosition = a128.Position
+        v80.CurrentPoint = currentPoint
+        v80.Timeout = 0
     end
 
-    function v97.Start(a147, a148)
+    function v80.Start(a130, a131)
         --[[
           name: Start
-          line: 627
+          line: 589
           upvalues:
-            v97 (copy, index: 1)
+            v80 (copy, index: 1)
             ClickToMoveDisplay (copy, index: 2)
-            v23 (ref,  index: 3)
-            userFlag2 (copy, index: 4)
+            v22 (ref,  index: 3)
+            userFlag (copy, index: 4)
         ]]
-        if not v97.AgentCanFollowPath then
-            v97.PathFailed:Fire()
+        if not v80.AgentCanFollowPath then
+            v80.PathFailed:Fire()
             return
         end
 
-        if v97.Started then
+        if v80.Started then
             return
         end
 
-        v97.Started = true
+        v80.Started = true
         ClickToMoveDisplay.CancelFailureAnimation()
 
-        if v23 and (a148 == nil or a148) then
-            local stopTraverseFunc, setPointFunc = ClickToMoveDisplay.CreatePathDisplay(v97.pointList, v97.OriginalTargetPoint)
-            v97.stopTraverseFunc = stopTraverseFunc
-            v97.setPointFunc = setPointFunc
+        if v22 and (a131 == nil or a131) then
+            local stopTraverseFunc, setPointFunc = ClickToMoveDisplay.CreatePathDisplay(v80.pointList, v80.OriginalTargetPoint)
+            v80.stopTraverseFunc = stopTraverseFunc
+            v80.setPointFunc = setPointFunc
         end
 
-        if not (0 < #v97.pointList) then
-            v97.PathFailed:Fire()
+        if not (0 < #v80.pointList) then
+            v80.PathFailed:Fire()
 
-            if v97.stopTraverseFunc then
-                v97.stopTraverseFunc()
+            if v80.stopTraverseFunc then
+                v80.stopTraverseFunc()
             end
         else
-            v97.HumanoidOffsetFromPath = Vector3.new(0, v97.pointList[1].Position.Y - v97.OriginPoint.Y, 0)
-            v97.CurrentHumanoidPosition = v97.Humanoid.RootPart.Position + v97.HumanoidOffsetFromPath
-            v97.CurrentHumanoidVelocity = v97.Humanoid.RootPart.Velocity
-            v97.SeatedConn = v97.Humanoid.Seated:Connect(
-                function(a151, a152)
+            v80.HumanoidOffsetFromPath = Vector3.new(0, v80.pointList[1].Position.Y - v80.OriginPoint.Y, 0)
+            v80.CurrentHumanoidPosition = v80.Humanoid.RootPart.Position + v80.HumanoidOffsetFromPath
+            v80.CurrentHumanoidVelocity = v80.Humanoid.RootPart.Velocity
+            v80.SeatedConn = v80.Humanoid.Seated:Connect(
+                function(a134, a135)
                     --[[
-                      line: 657
+                      line: 619
                       upvalues:
-                        v97 (copy, index: 1)
+                        v80 (copy, index: 1)
                     ]]
-                    v97:OnPathInterrupted()
+                    v80:OnPathInterrupted()
                 end
             )
-            v97.DiedConn = v97.Humanoid.Died:Connect(
+            v80.DiedConn = v80.Humanoid.Died:Connect(
                 function()
                     --[[
-                      line: 660
+                      line: 622
                       upvalues:
-                        v97 (copy, index: 1)
+                        v80 (copy, index: 1)
                     ]]
-                    v97:OnPathInterrupted()
+                    v80:OnPathInterrupted()
                 end
             )
 
-            if userFlag2 then
-                v97.lastPosition = v97.Humanoid.RootPart.CFrame.Position
+            if userFlag then
+                v80.lastPosition = v80.Humanoid.RootPart.CFrame.Position
 
-                v97.TeleportedConn = v97.Humanoid.RootPart:GetPropertyChangedSignal("CFrame"):Connect(
+                v80.TeleportedConn = v80.Humanoid.RootPart:GetPropertyChangedSignal("CFrame"):Connect(
                     function()
                         --[[
-                          line: 665
+                          line: 627
                           upvalues:
-                            v97 (copy, index: 1)
+                            v80 (copy, index: 1)
                         ]]
-                        local position = v97.Humanoid.RootPart.CFrame.Position
-                        local magnitude = (position - v97.lastPosition).Magnitude
-                        v97.lastPosition = position
+                        local position = v80.Humanoid.RootPart.CFrame.Position
+                        local magnitude = (position - v80.lastPosition).Magnitude
+                        v80.lastPosition = position
 
-                        if v97.Humanoid.WalkSpeed < magnitude then
-                            v97:OnPathInterrupted()
+                        if v80.Humanoid.WalkSpeed < magnitude then
+                            v80:OnPathInterrupted()
                         end
                     end
                 )
             else
-                v97.TeleportedConn = v97.Humanoid.RootPart:GetPropertyChangedSignal("CFrame"):Connect(
+                v80.TeleportedConn = v80.Humanoid.RootPart:GetPropertyChangedSignal("CFrame"):Connect(
                     function()
                         --[[
-                          line: 674
+                          line: 636
                           upvalues:
-                            v97 (copy, index: 1)
+                            v80 (copy, index: 1)
                         ]]
-                        v97:OnPathInterrupted()
+                        v80:OnPathInterrupted()
                     end
                 )
             end
 
-            v97.CurrentPoint = 1
-            v97:OnPointReached(true)
+            v80.CurrentPoint = 1
+            v80:OnPointReached(true)
         end
     end
 
-    local origin = v97.TargetPoint + v97.TargetSurfaceNormal * 1.5
+    local origin = v80.TargetPoint + v80.TargetSurfaceNormal * 1.5
 
-    if userFlag then
-        local filterDescendantsInstances
-
-        if v54 then
-            filterDescendantsInstances = v54
-        else
-            v54 = {}
-            assert(v54, "")
-            table.insert(v54, (localPlayer and localPlayer.Character))
-            filterDescendantsInstances = v54
-        end
-
-        raycastParams.FilterDescendantsInstances = filterDescendantsInstances
-
-        if const raycastResult = workspace:Raycast(origin, Vector3.new(-0, -50, -0), raycastParams) then
-            v97.TargetPoint = raycastResult.Position
-        end
+    if v36 then
+        filterDescendantsInstances = v36
     else
-        local v158
-        local ray = Ray.new(origin, Vector3.new(0, -50, 0))
-
-        if v54 then
-            v158 = v54
-        else
-            v54 = {}
-            assert(v54, "")
-            table.insert(v54, (localPlayer and localPlayer.Character))
-            v158 = v54
-        end
-
-        local partOnRay, targetPoint = workspace:FindPartOnRayWithIgnoreList(ray, v158)
-        if partOnRay then
-            v97.TargetPoint = targetPoint
-        end
+        v36 = {}
+        assert(v36, "")
+        table.insert(v36, (localPlayer and localPlayer.Character))
+        filterDescendantsInstances = v36
     end
 
-    v97:ComputePath()
+    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
 
-    return v97
+    if const raycastResult = workspace:Raycast(origin, Vector3.new(-0, -50, -0), raycastParams) then
+        v80.TargetPoint = raycastResult.Position
+    end
+
+    v80:ComputePath()
+
+    return v80
 end
 
 local function CheckAlive()
     --[[
       name: CheckAlive
-      line: 713
+      line: 667
       upvalues:
         localPlayer (copy, index: 1)
-        v48 (copy, index: 2)
+        v30 (copy, index: 2)
     ]]
-    local v163
+    local v141
     local localPlayer2 = localPlayer
     local instance = localPlayer2
     instance = localPlayer and localPlayer2.Character
 
     if instance then
-        local v166 = v48[localPlayer2]
+        local v144 = v30[localPlayer2]
 
-        if v166 and v166.Parent == instance then
-            v163 = v166
+        if v144 and v144.Parent == instance then
+            v141 = v144
         else
-            v48[localPlayer2] = nil
+            v30[localPlayer2] = nil
             local humanoid = instance:FindFirstChildOfClass("Humanoid")
             if humanoid then
-                v48[localPlayer2] = humanoid
+                v30[localPlayer2] = humanoid
             end
 
-            v163 = humanoid
+            v141 = humanoid
         end
     else
-        v163 = nil
+        v141 = nil
     end
 
-    return (v163 ~= nil) and (0 < v163.Health)
+    return (v141 ~= nil) and (0 < v141.Health)
 end
 
-local function GetEquippedTool(a169)
+local function GetEquippedTool(a147)
     --[[
       name: GetEquippedTool
-      line: 718
+      line: 672
     ]]
-    if a169 ~= nil then
-        for _, child in pairs(a169:GetChildren()) do
+    if a147 ~= nil then
+        for _, child in pairs(a147:GetChildren()) do
             if child:IsA("Tool") then
                 return child
             end
@@ -944,20 +860,20 @@ local function GetEquippedTool(a169)
     end
 end
 
-local function DisconnectEvent(a173)
+local function DisconnectEvent(a151)
     --[[
       name: DisconnectEvent
-      line: 728
+      line: 682
     ]]
-    if a173 then
-        a173:Disconnect()
+    if a151 then
+        a151:Disconnect()
     end
 end
 
 local function calculateLocalMoveVector(nextActionMoveDirection)
     --[[
       name: calculateLocalMoveVector
-      line: 734
+      line: 688
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -982,174 +898,172 @@ end
 local Class = {}
 Class.__index = Class
 
-function Class.new(a183)
+function Class.new()
     --[[
       name: new
-      line: 754
+      line: 708
       upvalues:
         Class (copy, index: 1)
-        userFlag4 (copy, index: 2)
+        userFlag3 (copy, index: 2)
     ]]
-    local v184 = setmetatable({}, Class)
-    v184.mouse2DownTime = tick()
-    v184.mouse2DownPos = Vector2.new()
-    v184.mouse2UpTime = tick()
-    v184.humanoidDiedConn = nil
-    v184.characterChildAddedConn = nil
-    v184.onCharacterAddedConn = nil
-    v184.characterChildRemovedConn = nil
-    v184.renderSteppedConn = nil
-    v184.menuOpenedConnection = nil
-    v184.preferredInputChangedConnection = nil
+    local v161 = setmetatable({}, Class)
+    v161.mouse2DownTime = tick()
+    v161.mouse2DownPos = Vector2.new()
+    v161.mouse2UpTime = tick()
+    v161.humanoidDiedConn = nil
+    v161.characterChildAddedConn = nil
+    v161.onCharacterAddedConn = nil
+    v161.characterChildRemovedConn = nil
+    v161.renderSteppedConn = nil
+    v161.menuOpenedConnection = nil
+    v161.preferredInputChangedConnection = nil
 
-    if not userFlag4 then
-        v184.jumpEnabled = true
+    if not userFlag3 then
+        v161.jumpEnabled = true
     end
 
-    v184.clickPressedConn = nil
-    v184.clickReleasedConn = nil
-    v184.shouldCleanupPath = false
-    v184.lastPatherJumped = false
-    v184.data = nil
-    v184.running = false
+    v161.clickPressedConn = nil
+    v161.clickReleasedConn = nil
+    v161.shouldCleanupPath = false
+    v161.lastPatherJumped = false
+    v161.data = nil
+    v161.running = false
 
-    return v184
+    return v161
 end
 
-local v185 = nil
-local v186 = nil
-local v187 = nil
+local v162 = nil
+local v163 = nil
+local v164 = nil
 
 function Class.CleanupPath(self)
     --[[
       name: CleanupPath
-      line: 788
+      line: 742
       upvalues:
-        v185 (ref, index: 1)
-        v186 (ref, index: 2)
-        v187 (ref, index: 3)
+        v162 (ref, index: 1)
+        v163 (ref, index: 2)
+        v164 (ref, index: 3)
     ]]
-    if v185 then
-        v185:Cancel()
-        v185 = nil
+    if v162 then
+        v162:Cancel()
+        v162 = nil
     end
 
-    if v186 then
-        v186:Disconnect()
-        v186 = nil
+    if v163 then
+        v163:Disconnect()
+        v163 = nil
     end
 
-    if v187 then
-        v187:Disconnect()
-        v187 = nil
+    if v164 then
+        v164:Disconnect()
+        v164 = nil
     end
 
     self.shouldCleanupPath = true
 end
 
-function Class.HandleMoveTo(self, a190, a191, a192, a193, a194)
+function Class.HandleMoveTo(self, a167, a168, a169, a170, a171)
     --[[
       name: HandleMoveTo
-      line: 807
+      line: 761
       upvalues:
-        v185 (ref,  index: 1)
-        v186 (ref,  index: 2)
+        v162 (ref,  index: 1)
+        v163 (ref,  index: 2)
         GetEquippedTool (copy, index: 3)
-        v187 (ref,  index: 4)
-        v24 (ref,  index: 5)
+        v164 (ref,  index: 4)
+        v23 (ref,  index: 5)
         ClickToMoveDisplay (copy, index: 6)
     ]]
     self.shouldCleanupPath = false
 
-    if v185 then
+    if v162 then
         self:CleanupPath()
     end
 
-    v185 = a190
-    a190:Start(a194)
+    v162 = a167
+    a167:Start(a171)
 
-    v186 = a190.Finished.Event:Connect(
+    v163 = a167.Finished.Event:Connect(
         function()
             --[[
-              line: 816
+              line: 770
               upvalues:
                 self (copy, index: 1)
-                a192 (copy, index: 2)
+                a169 (copy, index: 2)
                 GetEquippedTool (copy, index: 3)
-                a193 (copy, index: 4)
+                a170 (copy, index: 4)
             ]]
             self:CleanupPath()
 
-            if a192 then
-                if const equippedTool = GetEquippedTool(a193) then
+            if a169 then
+                if const equippedTool = GetEquippedTool(a170) then
                     equippedTool:Activate()
                 end
             end
         end
     )
 
-    v187 = a190.PathFailed.Event:Connect(
+    v164 = a167.PathFailed.Event:Connect(
         function()
             --[[
-              line: 825
+              line: 779
               upvalues:
                 self (copy, index: 1)
-                a194 (copy, index: 2)
-                v24 (ref,  index: 3)
-                v185 (ref,  index: 4)
+                a171 (copy, index: 2)
+                v23 (ref,  index: 3)
+                v162 (ref,  index: 4)
                 ClickToMoveDisplay (copy, index: 5)
-                a191 (copy, index: 6)
+                a168 (copy, index: 6)
             ]]
             self:CleanupPath()
 
-            if a194 == nil or a194 then
-                local v196 = v24 and not (v185 and v185:IsActive())
-                if v196 then
+            if a171 == nil or a171 then
+                local v173 = v23 and not (v162 and v162:IsActive())
+                if v173 then
                     ClickToMoveDisplay.PlayFailureAnimation()
                 end
 
-                ClickToMoveDisplay.DisplayFailureWaypoint(a191)
+                ClickToMoveDisplay.DisplayFailureWaypoint(a168)
             end
         end
     )
 end
 
-function Class.ShowPathFailedFeedback(self, a198)
+function Class.ShowPathFailedFeedback(self, a175)
     --[[
       name: ShowPathFailedFeedback
-      line: 837
+      line: 791
       upvalues:
-        v185 (ref,  index: 1)
-        v24 (ref,  index: 2)
+        v162 (ref,  index: 1)
+        v23 (ref,  index: 2)
         ClickToMoveDisplay (copy, index: 3)
     ]]
-    if v185 and v185:IsActive() then
-        v185:Cancel()
+    if v162 and v162:IsActive() then
+        v162:Cancel()
     end
 
-    if v24 then
+    if v23 then
         ClickToMoveDisplay.PlayFailureAnimation()
     end
 
-    ClickToMoveDisplay.DisplayFailureWaypoint(a198)
+    ClickToMoveDisplay.DisplayFailureWaypoint(a175)
 end
 
-function Class.OnTap(self, a200, a201)
+function Class.OnTap(self, a177, a178)
     --[[
       name: OnTap
-      line: 847
+      line: 801
       upvalues:
         workspace (copy, index: 1)
         localPlayer (copy, index: 2)
-        v48 (copy, index: 3)
-        userFlag (copy, index: 4)
-        v54 (ref,  index: 5)
-        raycastParams (copy, index: 6)
-        Pather (copy, index: 7)
-        v31 (copy, index: 8)
-        GetEquippedTool (copy, index: 9)
+        v30 (copy, index: 3)
+        v36 (ref,  index: 4)
+        raycastParams (copy, index: 5)
+        Pather (copy, index: 6)
+        GetEquippedTool (copy, index: 7)
     ]]
-    local v202
+    local v179
     local camera = workspace.CurrentCamera
     local character = localPlayer.Character
     local localPlayer2 = localPlayer
@@ -1157,142 +1071,105 @@ function Class.OnTap(self, a200, a201)
     instance2 = localPlayer and localPlayer2.Character
 
     if instance2 then
-        local v207 = v48[localPlayer2]
+        local v184 = v30[localPlayer2]
 
-        if v207 and v207.Parent == instance2 then
-            v202 = v207
+        if v184 and v184.Parent == instance2 then
+            v179 = v184
         else
-            v48[localPlayer2] = nil
+            v30[localPlayer2] = nil
             local humanoid = instance2:FindFirstChildOfClass("Humanoid")
             if humanoid then
-                v48[localPlayer2] = humanoid
+                v30[localPlayer2] = humanoid
             end
 
-            v202 = humanoid
+            v179 = humanoid
         end
     else
-        v202 = nil
+        v179 = nil
     end
 
-    if v202 == nil or not (0 < v202.Health) then
+    if v179 == nil or not (0 < v179.Health) then
         return
     end
 
-    if #a200 == 1 or a201 then
+    if #a177 == 1 or a178 then
         if camera then
-            local ray = camera:ScreenPointToRay(a200[1].X, a200[1].Y)
+            local filterDescendantsInstances
+            local raycastResult, instance
+            local ray = camera:ScreenPointToRay(a177[1].X, a177[1].Y)
+            local v190 = nil
 
-            if userFlag then
-                local filterDescendantsInstances
-                local raycastResult, instance
-                local v213 = nil
+            if v36 then
+                filterDescendantsInstances = v36
+            else
+                v36 = {}
+                assert(v36, "")
+                table.insert(v36, (localPlayer and localPlayer.Character))
+                filterDescendantsInstances = v36
+            end
 
-                if v54 then
-                    filterDescendantsInstances = v54
-                else
-                    v54 = {}
-                    assert(v54, "")
-                    table.insert(v54, (localPlayer and localPlayer.Character))
-                    filterDescendantsInstances = v54
-                end
+            filterDescendantsInstances = filterDescendantsInstances or {}
 
-                filterDescendantsInstances = filterDescendantsInstances or {}
+            repeat
+                local v191 = true
+                raycastParams.FilterDescendantsInstances = filterDescendantsInstances
+                raycastResult = workspace:Raycast(ray.Origin, ray.Direction * 1000, raycastParams)
 
-                repeat
-                    local v214 = true
-                    raycastParams.FilterDescendantsInstances = filterDescendantsInstances
-                    raycastResult = workspace:Raycast(ray.Origin, ray.Direction * 1000, raycastParams)
+                if raycastResult then
+                    instance = raycastResult.Instance
 
-                    if raycastResult then
-                        instance = raycastResult.Instance
+                    if not instance.CanCollide then
+                        local v192, humanoid, parent
+                        v192 = instance
 
-                        if not instance.CanCollide then
-                            local v215, humanoid, parent
-                            v215 = instance
+                        while true do
+                            humanoid = v192:FindFirstChildOfClass("Humanoid")
+                            parent = v192.Parent
 
-                            while true do
-                                humanoid = v215:FindFirstChildOfClass("Humanoid")
-                                parent = v215.Parent
-
-                                if humanoid then
-                                    break
-                                end
-                                if not parent then
-                                    break
-                                end
-
-                                v215 = parent
+                            if humanoid then
+                                break
                             end
 
-                            if not humanoid and parent then
-                                v214 = false
-                                table.insert(filterDescendantsInstances, parent)
-                                v213 = nil
-                            else
-                                v213 = v215
+                            if not parent then
+                                break
                             end
+
+                            v192 = parent
+                        end
+
+                        if not humanoid and parent then
+                            v191 = false
+                            table.insert(filterDescendantsInstances, parent)
+                            v190 = nil
+                        else
+                            v190 = v192
                         end
                     end
-                until v214
-
-                if not raycastResult or not character then
-                    return
                 end
+            until v191
 
-                local v218 = raycastResult.Position
-
-                if a201 then
-                    v218, v213 = a201, nil
-                end
-
-                self:CleanupPath()
-                local v219 = Pather(v218, raycastResult.Normal)
-
-                if v219:IsValidPath() then
-                    self:HandleMoveTo(v219, v218, v213, character)
-                    return
-                end
-
-                v219:Cleanup()
-                self:ShowPathFailedFeedback(v218)
-
+            if not raycastResult or not character then
                 return
             end
 
-            local v220
-            local ray2 = Ray.new(ray.Origin, ray.Direction * 1000)
-            local raycast = v31.Raycast
+            local v195 = raycastResult.Position
 
-            if v54 then
-                v220 = v54
-            else
-                v54 = {}
-                assert(v54, "")
-                table.insert(v54, (localPlayer and localPlayer.Character))
-                v220 = v54
+            if a178 then
+                v195, v190 = a178, nil
             end
 
-            local v223, v224, targetSurfaceNormal = raycast(ray2, true, v220)
-            local characterAncestor = v31.FindCharacterAncestor(v223)
+            self:CleanupPath()
+            local v196 = Pather(v195, raycastResult.Normal)
 
-            if a201 then
-                v224, characterAncestor = a201, nil
+            if v196:IsValidPath() then
+                self:HandleMoveTo(v196, v195, v190, character)
+                return
             end
 
-            if v224 and character then
-                self:CleanupPath()
-                local v227 = Pather(v224, targetSurfaceNormal)
-
-                if v227:IsValidPath() then
-                    self:HandleMoveTo(v227, v224, characterAncestor, character)
-                    return
-                end
-
-                v227:Cleanup()
-                self:ShowPathFailedFeedback(v224)
-            end
+            v196:Cleanup()
+            self:ShowPathFailedFeedback(v195)
         end
-    elseif 2 <= #a200 and camera then
+    elseif 2 <= #a177 and camera then
         if const equippedTool = GetEquippedTool(character) then
             equippedTool:Activate()
         end
@@ -1302,7 +1179,7 @@ end
 function Class.DisconnectEvents(self)
     --[[
       name: DisconnectEvents
-      line: 944
+      line: 874
     ]]
     if const humanoidDiedConn = self.humanoidDiedConn then
         humanoidDiedConn:Disconnect()
@@ -1344,7 +1221,7 @@ end
 function Class.OnPreferredInputChanged(self)
     --[[
       name: OnPreferredInputChanged
-      line: 956
+      line: 886
       upvalues:
         localPlayer (copy, index: 1)
         userInputService (copy, index: 2)
@@ -1360,16 +1237,16 @@ function Class.OnPreferredInputChanged(self)
     end
 end
 
-function Class.OnCharacterAdded(self, a245)
+function Class.OnCharacterAdded(self, a214)
     --[[
       name: OnCharacterAdded
-      line: 968
+      line: 898
       upvalues:
         clickToMoveAction (copy, index: 1)
         guiService (copy, index: 2)
         clickToMovePositionAction (copy, index: 3)
-        userFlag3 (copy, index: 4)
-        v185 (ref,  index: 5)
+        userFlag2 (copy, index: 4)
+        v162 (ref,  index: 5)
         userInputService (copy, index: 6)
     ]]
     self:DisconnectEvents()
@@ -1377,11 +1254,11 @@ function Class.OnCharacterAdded(self, a245)
     self.clickPressedConn = clickToMoveAction.Pressed:Connect(
         function()
             --[[
-              line: 971
+              line: 901
               upvalues:
                 guiService (copy, index: 1)
                 clickToMovePositionAction (copy, index: 2)
-                userFlag3 (copy, index: 3)
+                userFlag2 (copy, index: 3)
                 self (copy, index: 4)
             ]]
             local mouse2downPos
@@ -1392,7 +1269,7 @@ function Class.OnCharacterAdded(self, a245)
                 return
             end
 
-            if userFlag3 then
+            if userFlag2 then
                 local min = guiService:GetInsetArea(Enum.ScreenInsets.None).Min
                 mouse2downPos = Vector2.new(state.X + min.X, state.Y + min.Y)
             else
@@ -1407,18 +1284,18 @@ function Class.OnCharacterAdded(self, a245)
     self.clickReleasedConn = clickToMoveAction.Released:Connect(
         function()
             --[[
-              line: 987
+              line: 917
               upvalues:
                 self (copy, index: 1)
-                v185 (ref,  index: 2)
+                v162 (ref,  index: 2)
             ]]
             self.mouse2UpTime = tick()
             local mouse2downPos = self.mouse2DownPos
 
             if self.data and self.data.controlModule.actions.MoveAction then
-                local v251 = v185 or self.data.controlModule.actions.MoveAction:GetState().Magnitude <= 0
+                local v220 = v162 or self.data.controlModule.actions.MoveAction:GetState().Magnitude <= 0
 
-                if self.mouse2UpTime - self.mouse2DownTime < 0.25 and v251 then
+                if self.mouse2UpTime - self.mouse2DownTime < 0.25 and v220 then
                     self:OnTap({mouse2downPos})
                 end
             end
@@ -1428,7 +1305,7 @@ function Class.OnCharacterAdded(self, a245)
     self.menuOpenedConnection = guiService.MenuOpened:Connect(
         function()
             --[[
-              line: 1002
+              line: 932
               upvalues:
                 self (copy, index: 1)
             ]]
@@ -1436,63 +1313,63 @@ function Class.OnCharacterAdded(self, a245)
         end
     )
 
-    local function OnCharacterChildAdded(a253)
+    local function OnCharacterChildAdded(a222)
         --[[
           name: OnCharacterChildAdded
-          line: 1006
+          line: 936
           upvalues:
             userInputService (copy, index: 1)
             self (copy, index: 2)
         ]]
-        if userInputService.PreferredInput == Enum.PreferredInput.Touch and a253:IsA("Tool") then
-            a253.ManualActivationOnly = true
+        if userInputService.PreferredInput == Enum.PreferredInput.Touch and a222:IsA("Tool") then
+            a222.ManualActivationOnly = true
         end
 
-        if a253:IsA("Humanoid") then
+        if a222:IsA("Humanoid") then
             if const humanoidDiedConn = self.humanoidDiedConn then
                 humanoidDiedConn:Disconnect()
             end
 
-            self.humanoidDiedConn = a253.Died:Connect(function()
+            self.humanoidDiedConn = a222.Died:Connect(function()
                 --[[
-                  line: 1014
+                  line: 944
                 ]]
             end)
         end
     end
 
-    self.characterChildAddedConn = a245.ChildAdded:Connect(
-        function(a255)
+    self.characterChildAddedConn = a214.ChildAdded:Connect(
+        function(a224)
             --[[
-              line: 1022
+              line: 952
               upvalues:
                 OnCharacterChildAdded (copy, index: 1)
             ]]
-            OnCharacterChildAdded(a255)
+            OnCharacterChildAdded(a224)
         end
     )
 
-    self.characterChildRemovedConn = a245.ChildRemoved:Connect(
-        function(a256)
+    self.characterChildRemovedConn = a214.ChildRemoved:Connect(
+        function(a225)
             --[[
-              line: 1025
+              line: 955
               upvalues:
                 userInputService (copy, index: 1)
             ]]
-            if userInputService.PreferredInput == Enum.PreferredInput.Touch and a256:IsA("Tool") then
-                a256.ManualActivationOnly = false
+            if userInputService.PreferredInput == Enum.PreferredInput.Touch and a225:IsA("Tool") then
+                a225.ManualActivationOnly = false
             end
         end
     )
 
-    for _, child in pairs(a245:GetChildren()) do
+    for _, child in pairs(a214:GetChildren()) do
         OnCharacterChildAdded(child)
     end
 
     self.preferredInputChangedConnection = userInputService:GetPropertyChangedSignal("PreferredInput"):Connect(
         function()
             --[[
-              line: 1037
+              line: 967
               upvalues:
                 self (copy, index: 1)
             ]]
@@ -1504,7 +1381,7 @@ end
 function Class.Start(self)
     --[[
       name: Start
-      line: 1042
+      line: 972
     ]]
     self:Enable(true)
 end
@@ -1512,18 +1389,18 @@ end
 function Class.Stop(self)
     --[[
       name: Stop
-      line: 1046
+      line: 976
     ]]
     self:Enable(false)
 end
 
-function Class.Enable(self, enabled: boolean, a263, touchJumpController)
+function Class.Enable(self, enabled: boolean, a232, touchJumpController)
     --[[
       name: Enable
-      line: 1051
+      line: 981
       upvalues:
         localPlayer (copy, index: 1)
-        userFlag4 (copy, index: 2)
+        userFlag3 (copy, index: 2)
         userInputService (copy, index: 3)
         clickToMoveAction (copy, index: 4)
         clickToMovePositionAction (copy, index: 5)
@@ -1537,7 +1414,7 @@ function Class.Enable(self, enabled: boolean, a263, touchJumpController)
             self.onCharacterAddedConn = localPlayer.CharacterAdded:Connect(
                 function(character: Model)
                     --[[
-                      line: 1057
+                      line: 987
                       upvalues:
                         self (copy, index: 1)
                     ]]
@@ -1547,7 +1424,7 @@ function Class.Enable(self, enabled: boolean, a263, touchJumpController)
             self.running = true
         end
 
-        if not userFlag4 then
+        if not userFlag3 then
             self.touchJumpController = touchJumpController
 
             if self.touchJumpController then
@@ -1572,7 +1449,7 @@ function Class.Enable(self, enabled: boolean, a263, touchJumpController)
             self.running = false
         end
 
-        if not userFlag4 then
+        if not userFlag3 then
             if self.touchJumpController and not self.jumpEnabled then
                 self.touchJumpController:Enable(true)
             end
@@ -1583,16 +1460,16 @@ function Class.Enable(self, enabled: boolean, a263, touchJumpController)
 
     clickToMoveAction.Enabled = enabled
     clickToMovePositionAction.Enabled = enabled
-    self.wasdEnabled = enabled and a263 or false
+    self.wasdEnabled = enabled and a232 or false
     self.enabled = enabled
 end
 
-function Class.Update(self, data, a271)
+function Class.Update(self, data, a240)
     --[[
       name: Update
-      line: 1100
+      line: 1030
       upvalues:
-        v185 (ref,  index: 1)
+        v162 (ref,  index: 1)
         calculateLocalMoveVector (copy, index: 2)
     ]]
     assert(data.controlModule.actions.MoveAction)
@@ -1602,11 +1479,11 @@ function Class.Update(self, data, a271)
         self.data = data
     end
 
-    if const v272 = v185 then
-        v272:OnRenderStepped(a271)
+    if const v241 = v162 then
+        v241:OnRenderStepped(a240)
 
-        if v185 and v185 == v272 then
-            local moveVector = calculateLocalMoveVector(v272.NextActionMoveDirection)
+        if v162 and v162 == v241 then
+            local moveVector = calculateLocalMoveVector(v241.NextActionMoveDirection)
 
             if const clickToMoveScriptableBinding = data.controlModule.actions.MoveAction:FindFirstChild("ClickToMoveScriptableBinding") then
                 clickToMoveScriptableBinding:Fire(moveVector)
@@ -1614,7 +1491,7 @@ function Class.Update(self, data, a271)
 
             data.controlModule.moveVector = moveVector
 
-            if v272.NextActionJump then
+            if v241.NextActionJump then
                 if data.controlModule.actions.JumpAction:GetState() ~= true then
                     if const clickToMoveScriptableBinding2 = data.controlModule.actions.JumpAction:FindFirstChild("ClickToMoveScriptableBinding") then
                         clickToMoveScriptableBinding2:Fire(true)
@@ -1662,211 +1539,211 @@ function Class.Update(self, data, a271)
     end
 end
 
-function Class.SetShowPath(a280, a281)
+function Class.SetShowPath(a249, a250)
     --[[
       name: SetShowPath
-      line: 1176
+      line: 1106
       upvalues:
-        v23 (ref, index: 1)
+        v22 (ref, index: 1)
     ]]
-    v23 = a281
+    v22 = a250
 end
 
-function Class.GetShowPath(a282)
+function Class.GetShowPath(a251)
     --[[
       name: GetShowPath
-      line: 1180
+      line: 1110
       upvalues:
-        v23 (ref, index: 1)
+        v22 (ref, index: 1)
     ]]
-    return v23
+    return v22
 end
 
-function Class.SetWaypointTexture(a283, a284)
+function Class.SetWaypointTexture(a252, a253)
     --[[
       name: SetWaypointTexture
-      line: 1184
+      line: 1114
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
-    ClickToMoveDisplay.SetWaypointTexture(a284)
+    ClickToMoveDisplay.SetWaypointTexture(a253)
 end
 
-function Class.GetWaypointTexture(a285)
+function Class.GetWaypointTexture(a254)
     --[[
       name: GetWaypointTexture
-      line: 1188
+      line: 1118
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
     return ClickToMoveDisplay.GetWaypointTexture()
 end
 
-function Class.SetWaypointRadius(a286, a287)
+function Class.SetWaypointRadius(a255, a256)
     --[[
       name: SetWaypointRadius
-      line: 1192
+      line: 1122
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
-    ClickToMoveDisplay.SetWaypointRadius(a287)
+    ClickToMoveDisplay.SetWaypointRadius(a256)
 end
 
-function Class.GetWaypointRadius(a288)
+function Class.GetWaypointRadius(a257)
     --[[
       name: GetWaypointRadius
-      line: 1196
+      line: 1126
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
     return ClickToMoveDisplay.GetWaypointRadius()
 end
 
-function Class.SetEndWaypointTexture(a289, a290)
+function Class.SetEndWaypointTexture(a258, a259)
     --[[
       name: SetEndWaypointTexture
-      line: 1200
+      line: 1130
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
-    ClickToMoveDisplay.SetEndWaypointTexture(a290)
+    ClickToMoveDisplay.SetEndWaypointTexture(a259)
 end
 
-function Class.GetEndWaypointTexture(a291)
+function Class.GetEndWaypointTexture(a260)
     --[[
       name: GetEndWaypointTexture
-      line: 1204
+      line: 1134
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
     return ClickToMoveDisplay.GetEndWaypointTexture()
 end
 
-function Class.SetWaypointsAlwaysOnTop(a292, a293)
+function Class.SetWaypointsAlwaysOnTop(a261, a262)
     --[[
       name: SetWaypointsAlwaysOnTop
-      line: 1208
+      line: 1138
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
-    ClickToMoveDisplay.SetWaypointsAlwaysOnTop(a293)
+    ClickToMoveDisplay.SetWaypointsAlwaysOnTop(a262)
 end
 
-function Class.GetWaypointsAlwaysOnTop(a294)
+function Class.GetWaypointsAlwaysOnTop(a263)
     --[[
       name: GetWaypointsAlwaysOnTop
-      line: 1212
+      line: 1142
       upvalues:
         ClickToMoveDisplay (copy, index: 1)
     ]]
     return ClickToMoveDisplay.GetWaypointsAlwaysOnTop()
 end
 
-function Class.SetFailureAnimationEnabled(a295, a296)
+function Class.SetFailureAnimationEnabled(a264, a265)
     --[[
       name: SetFailureAnimationEnabled
-      line: 1216
+      line: 1146
+      upvalues:
+        v23 (ref, index: 1)
+    ]]
+    v23 = a265
+end
+
+function Class.GetFailureAnimationEnabled(a266)
+    --[[
+      name: GetFailureAnimationEnabled
+      line: 1150
+      upvalues:
+        v23 (ref, index: 1)
+    ]]
+    return v23
+end
+
+function Class.SetIgnoredPartsTag(a267, a268)
+    --[[
+      name: SetIgnoredPartsTag
+      line: 1154
+      upvalues:
+        UpdateIgnoreTag (copy, index: 1)
+    ]]
+    UpdateIgnoreTag(a268)
+end
+
+function Class.GetIgnoredPartsTag(a269)
+    --[[
+      name: GetIgnoredPartsTag
+      line: 1158
+      upvalues:
+        v37 (ref, index: 1)
+    ]]
+    return v37
+end
+
+function Class.SetUseDirectPath(a270, a271)
+    --[[
+      name: SetUseDirectPath
+      line: 1162
       upvalues:
         v24 (ref, index: 1)
     ]]
-    v24 = a296
+    v24 = a271
 end
 
-function Class.GetFailureAnimationEnabled(a297)
+function Class.GetUseDirectPath(a272)
     --[[
-      name: GetFailureAnimationEnabled
-      line: 1220
+      name: GetUseDirectPath
+      line: 1166
       upvalues:
         v24 (ref, index: 1)
     ]]
     return v24
 end
 
-function Class.SetIgnoredPartsTag(a298, a299)
-    --[[
-      name: SetIgnoredPartsTag
-      line: 1224
-      upvalues:
-        UpdateIgnoreTag (copy, index: 1)
-    ]]
-    UpdateIgnoreTag(a299)
-end
-
-function Class.GetIgnoredPartsTag(a300)
-    --[[
-      name: GetIgnoredPartsTag
-      line: 1228
-      upvalues:
-        v55 (ref, index: 1)
-    ]]
-    return v55
-end
-
-function Class.SetUseDirectPath(a301, a302)
-    --[[
-      name: SetUseDirectPath
-      line: 1232
-      upvalues:
-        v25 (ref, index: 1)
-    ]]
-    v25 = a302
-end
-
-function Class.GetUseDirectPath(a303)
-    --[[
-      name: GetUseDirectPath
-      line: 1236
-      upvalues:
-        v25 (ref, index: 1)
-    ]]
-    return v25
-end
-
-function Class.SetAgentSizeIncreaseFactor(a304, a305)
+function Class.SetAgentSizeIncreaseFactor(a273, a274)
     --[[
       name: SetAgentSizeIncreaseFactor
-      line: 1240
+      line: 1170
       upvalues:
-        v26 (ref, index: 1)
+        v25 (ref, index: 1)
     ]]
-    v26 = (a305 / 100) + 1
+    v25 = (a274 / 100) + 1
 end
 
-function Class.GetAgentSizeIncreaseFactor(a306)
+function Class.GetAgentSizeIncreaseFactor(a275)
     --[[
       name: GetAgentSizeIncreaseFactor
-      line: 1244
+      line: 1174
+      upvalues:
+        v25 (ref, index: 1)
+    ]]
+    return (v25 - 1) * 100
+end
+
+function Class.SetUnreachableWaypointTimeout(a276, a277)
+    --[[
+      name: SetUnreachableWaypointTimeout
+      line: 1178
       upvalues:
         v26 (ref, index: 1)
     ]]
-    return (v26 - 1) * 100
+    v26 = a277
 end
 
-function Class.SetUnreachableWaypointTimeout(a307, a308)
-    --[[
-      name: SetUnreachableWaypointTimeout
-      line: 1248
-      upvalues:
-        v27 (ref, index: 1)
-    ]]
-    v27 = a308
-end
-
-function Class.GetUnreachableWaypointTimeout(a309)
+function Class.GetUnreachableWaypointTimeout(a278)
     --[[
       name: GetUnreachableWaypointTimeout
-      line: 1252
+      line: 1182
       upvalues:
-        v27 (ref, index: 1)
+        v26 (ref, index: 1)
     ]]
-    return v27
+    return v26
 end
 
-if not userFlag4 then
+if not userFlag3 then
     function Class.SetUserJumpEnabled(self, userJumpEnabled)
         --[[
           name: SetUserJumpEnabled
-          line: 1257
+          line: 1187
         ]]
         self.jumpEnabled = userJumpEnabled
 
@@ -1878,16 +1755,16 @@ if not userFlag4 then
     function Class.GetUserJumpEnabled(self)
         --[[
           name: GetUserJumpEnabled
-          line: 1264
+          line: 1194
         ]]
         return self.jumpEnabled
     end
 end
 
-function Class.MoveTo(self, a314, a315, a316)
+function Class.MoveTo(self, a283, a284, a285)
     --[[
       name: MoveTo
-      line: 1269
+      line: 1199
       upvalues:
         localPlayer (copy, index: 1)
         Pather (copy, index: 2)
@@ -1897,13 +1774,13 @@ function Class.MoveTo(self, a314, a315, a316)
         return false
     end
 
-    local v318 = Pather(a314, Vector3.new(0, 1, 0), a316)
+    local v287 = Pather(a283, Vector3.new(0, 1, 0), a285)
 
-    if not v318 or not v318:IsValidPath() then
+    if not v287 or not v287:IsValidPath() then
         return false
     end
 
-    self:HandleMoveTo(v318, a314, nil, character, a315)
+    self:HandleMoveTo(v287, a283, nil, character, a284)
 
     return true
 end

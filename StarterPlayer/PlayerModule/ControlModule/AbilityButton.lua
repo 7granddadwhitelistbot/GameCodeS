@@ -66,7 +66,7 @@ return {
             local v26 = v24[2]
             local v27 = v24[3]
             local v28 = -v26 - v25
-            uiButton.Size = UDim2.new(0, v25, 0, v25)
+            uiButton.Size = UDim2.fromOffset(v25, v25)
 
             if a12 then
                 uiButton.Position = UDim2.new(1, v28, 0, v27)

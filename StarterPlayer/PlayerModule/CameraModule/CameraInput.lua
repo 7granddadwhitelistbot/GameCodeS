@@ -1,8 +1,5 @@
-game:GetService("ContextActionService")
 local userInputService = game:GetService("UserInputService")
-game:GetService("Players")
 local v2 = UserSettings():GetService("UserGameSettings")
-game:GetService("VRService")
 local guiService = game:GetService("GuiService")
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local v5 = CommonUtils.get("FlagUtil")
@@ -22,7 +19,7 @@ local cameraYInvertValue = 1
 local function updateCameraYInvert()
     --[[
       name: updateCameraYInvert
-      line: 38
+      line: 35
       upvalues:
         v2 (copy, index: 1)
         cameraYInvertValue (ref,  index: 2)
@@ -48,7 +45,7 @@ v2:GetPropertyChangedSignal("GamepadCameraSensitivity"):Connect(
     function()
         --[[
           name: updateGamepadCameraSensitivity
-          line: 52
+          line: 49
           upvalues:
             gamepadBinding (copy, index: 1)
             v2 (copy, index: 2)
@@ -73,7 +70,7 @@ v2:GetPropertyChangedSignal("MouseSensitivity"):Connect(
     function()
         --[[
           name: updateMouseCameraSensitivity
-          line: 59
+          line: 56
           upvalues:
             v2 (copy, index: 1)
             mouseBinding (copy, index: 2)
@@ -93,7 +90,7 @@ updateCameraYInvert()
 local function adjustTouchPitchSensitivity(a26)
     --[[
       name: adjustTouchPitchSensitivity
-      line: 75
+      line: 72
     ]]
     local camera = workspace.CurrentCamera
     if not camera then
@@ -117,7 +114,7 @@ local v30 = 0
 local function incPanInputCount()
     --[[
       name: incPanInputCount
-      line: 106
+      line: 103
       upvalues:
         v30 (ref, index: 1)
     ]]
@@ -127,7 +124,7 @@ end
 local function decPanInputCount()
     --[[
       name: decPanInputCount
-      line: 110
+      line: 107
       upvalues:
         v30 (ref, index: 1)
     ]]
@@ -137,7 +134,7 @@ end
 local function resetPanInputCount()
     --[[
       name: resetPanInputCount
-      line: 114
+      line: 111
       upvalues:
         v30 (ref, index: 1)
     ]]
@@ -147,7 +144,7 @@ end
 function v29.getRotationActivated()
     --[[
       name: getRotationActivated
-      line: 118
+      line: 115
       upvalues:
         v30 (ref,  index: 1)
         cameraRotationAction (copy, index: 2)
@@ -158,7 +155,7 @@ end
 function v29.getPanActivated()
     --[[
       name: getPanActivated
-      line: 123
+      line: 120
       upvalues:
         v30 (ref, index: 1)
     ]]
@@ -168,7 +165,7 @@ end
 function v29.getRotation(a34)
     --[[
       name: getRotation
-      line: 127
+      line: 124
       upvalues:
         updateCameraYInvert (copy, index: 1)
         cameraRotationAction (copy, index: 2)
@@ -188,7 +185,7 @@ end
 function v29.getZoomDelta(a36)
     --[[
       name: getZoomDelta
-      line: 136
+      line: 133
       upvalues:
         cameraZoomAction (copy, index: 1)
     ]]
@@ -202,7 +199,7 @@ local v37 = false
 function v29.setInputEnabled(inputEnabled)
     --[[
       name: setInputEnabled
-      line: 147
+      line: 144
       upvalues:
         v37 (ref,  index: 1)
         v30 (ref,  index: 2)
@@ -233,7 +230,7 @@ end
 function v29.getInputEnabled()
     --[[
       name: getInputEnabled
-      line: 168
+      line: 165
       upvalues:
         v37 (ref, index: 1)
     ]]
@@ -255,7 +252,7 @@ local time = 0
 function v29.getHoldPan()
     --[[
       name: getHoldPan
-      line: 187
+      line: 184
       upvalues:
         v39 (ref, index: 1)
     ]]
@@ -265,7 +262,7 @@ end
 function v29.getTogglePan()
     --[[
       name: getTogglePan
-      line: 191
+      line: 188
       upvalues:
         v40 (ref, index: 1)
     ]]
@@ -275,7 +272,7 @@ end
 function v29.getPanning()
     --[[
       name: getPanning
-      line: 195
+      line: 192
       upvalues:
         v40 (ref, index: 1)
         v39 (ref, index: 2)
@@ -286,7 +283,7 @@ end
 function v29.setTogglePan(togglePan)
     --[[
       name: setTogglePan
-      line: 199
+      line: 196
       upvalues:
         v40 (ref, index: 1)
     ]]
@@ -298,7 +295,7 @@ local isBusy = false
 cameraToggleAction.Pressed:Connect(
     function()
         --[[
-          line: 207
+          line: 202
           upvalues:
             v39 (ref, index: 1)
             time (ref, index: 2)
@@ -311,7 +308,7 @@ cameraToggleAction.Pressed:Connect(
 cameraToggleAction.Released:Connect(
     function()
         --[[
-          line: 212
+          line: 207
           upvalues:
             v39 (ref,  index: 1)
             time (ref,  index: 2)
@@ -329,7 +326,7 @@ cameraToggleAction.Released:Connect(
 function v29.enableCameraToggleInput()
     --[[
       name: enableCameraToggleInput
-      line: 219
+      line: 214
       upvalues:
         isBusy (ref,  index: 1)
         v39 (ref,  index: 2)
@@ -349,7 +346,7 @@ end
 function v29.disableCameraToggleInput()
     --[[
       name: disableCameraToggleInput
-      line: 231
+      line: 226
       upvalues:
         isBusy (ref,  index: 1)
         cameraToggleAction (copy, index: 2)

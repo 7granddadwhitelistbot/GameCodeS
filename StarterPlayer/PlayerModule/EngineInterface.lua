@@ -1,12 +1,11 @@
 local players = game:GetService("Players")
-require(script.Parent:WaitForChild("CommonUtils"))
 require(script.Parent.Types)
 
 return {
     update = (function(a2)
         --[[
           name: update
-          line: 20
+          line: 18
           upvalues:
             players (copy, index: 1)
         ]]
@@ -28,7 +27,7 @@ return {
     cleanDirty = (function(a7)
         --[[
           name: cleanDirty
-          line: 39
+          line: 37
         ]]
         a7.engineInterface.characterChanged = false
     end)

@@ -243,10 +243,10 @@ function v15.Create(a32, parent)
                 or UDim2.new(0, a32.thumbstickSize / 2, 1, -a32.thumbstickSize * 1.75)
         end
 
-        a32.thumbstickFrame.Size = UDim2.new(0, a32.thumbstickSize, 0, a32.thumbstickSize)
+        a32.thumbstickFrame.Size = UDim2.fromOffset(a32.thumbstickSize, a32.thumbstickSize)
         a32.thumbstickFrame.Position = a32.screenPos
-        outerImage.Size = UDim2.new(0, a32.thumbstickSize, 0, a32.thumbstickSize)
-        a32.stickImage.Size = UDim2.new(0, a32.thumbstickSize / 2, 0, a32.thumbstickSize / 2)
+        outerImage.Size = UDim2.fromOffset(a32.thumbstickSize, a32.thumbstickSize)
+        a32.stickImage.Size = UDim2.fromOffset(a32.thumbstickSize / 2, a32.thumbstickSize / 2)
         a32.stickImage.Position = UDim2.new(0, (a32.thumbstickSize / 2) - (a32.thumbstickSize / 4), 0, a32.thumbstickSize / 2 - (a32.thumbstickSize / 4))
     end
 
@@ -266,7 +266,7 @@ function v15.Create(a32, parent)
     a32.thumbstickButton.BackgroundTransparency = 1
     a32.thumbstickButton.ImageTransparency = 1
     a32.thumbstickButton.AutoButtonColor = false
-    a32.thumbstickButton.Size = UDim2.new(1, 0, 1, 0)
+    a32.thumbstickButton.Size = UDim2.fromScale(1, 1)
     a32.thumbstickButton.ZIndex = a32.thumbstickFrame.ZIndex
     a32.thumbstickButton.Visible = true
     a32.thumbstickButton.Active = false

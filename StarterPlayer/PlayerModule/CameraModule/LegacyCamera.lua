@@ -1,4 +1,3 @@
-require(script.Parent:WaitForChild("CameraUtils"))
 local CameraInput = require(script.Parent:WaitForChild("CameraInput"))
 local players = game:GetService("Players")
 local BaseCamera = require(script.Parent:WaitForChild("BaseCamera"))
@@ -8,7 +7,7 @@ v4.__index = v4
 function v4.new()
     --[[
       name: new
-      line: 22
+      line: 21
       upvalues:
         BaseCamera (copy, index: 1)
         v4 (copy, index: 2)
@@ -23,7 +22,7 @@ end
 function v4.GetModuleName(a6)
     --[[
       name: GetModuleName
-      line: 32
+      line: 31
     ]]
     return "LegacyCamera"
 end
@@ -31,7 +30,7 @@ end
 function v4.Update(a7, a8)
     --[[
       name: Update
-      line: 36
+      line: 35
       upvalues:
         players (copy, index: 1)
         CameraInput (copy, index: 2)

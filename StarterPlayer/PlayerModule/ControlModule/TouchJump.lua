@@ -6,7 +6,6 @@ local userFlag = v4.getUserFlag("UserPlayerScriptsCCLIntegrationD")
     or v4.getUserFlag("UserPlayerScriptsCCLIntegrationDGA")
 local userFlag2 = v4.getUserFlag("UserPlayerScriptsRefactor1")
 local userFlag3 = v4.getUserFlag("UserPlayerScriptsFixTouchJumpVisibility")
-game:GetService("Players")
 local AvatarAbilitiesInterface = require(script.Parent:WaitForChild("AvatarAbilitiesInterface"))
 local v9 = {"rbxasset://textures/ui/Input/JumpButtonRegular.png", "rbxasset://textures/ui/Input/JumpButtonPressed.png"}
 local ActionController = require(script.Parent:WaitForChild("ActionController"))
@@ -16,7 +15,7 @@ v11.__index = v11
 function v11.new(data)
     --[[
       name: new
-      line: 66
+      line: 64
       upvalues:
         ActionController (copy, index: 1)
         v11 (copy, index: 2)
@@ -29,7 +28,7 @@ function v11.new(data)
     v13._actionsReloadedConn = data.eventBus:subscribe("ACTIONS_RELOADED"):Connect(
         function()
             --[[
-              line: 70
+              line: 68
               upvalues:
                 v13 (copy, index: 1)
                 userFlag3 (copy, index: 2)
@@ -55,7 +54,7 @@ end
 function v11._reset(self)
     --[[
       name: _reset
-      line: 88
+      line: 86
       upvalues:
         userFlag (copy, index: 1)
         AvatarAbilitiesInterface (copy, index: 2)
@@ -74,7 +73,7 @@ end
 function v11.EnableButton(self, active)
     --[[
       name: EnableButton
-      line: 101
+      line: 99
     ]]
     if active == self._active then
         return
@@ -97,7 +96,7 @@ end
 function v11.UpdateEnabled(a17)
     --[[
       name: UpdateEnabled
-      line: 120
+      line: 118
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -119,14 +118,14 @@ end
 function v11._setupConfigurations(a19)
     --[[
       name: _setupConfigurations
-      line: 134
+      line: 132
       upvalues:
         v3 (copy, index: 1)
     ]]
     local function update()
         --[[
           name: update
-          line: 135
+          line: 133
           upvalues:
             a19 (copy, index: 1)
         ]]
@@ -138,7 +137,7 @@ function v11._setupConfigurations(a19)
         "Humanoid",
         function(a22)
             --[[
-              line: 140
+              line: 138
               upvalues:
                 a19 (copy, index: 1)
                 update (copy, index: 2)
@@ -153,7 +152,7 @@ function v11._setupConfigurations(a19)
                 a22.StateEnabledChanged:Connect(
                     function(a23, a24)
                         --[[
-                          line: 153
+                          line: 151
                           upvalues:
                             a19 (copy, index: 1)
                         ]]
@@ -172,7 +171,7 @@ end
 function v11.Enable(a25, externallyEnabled, parentUiFrame)
     --[[
       name: Enable
-      line: 165
+      line: 163
       upvalues:
         ActionController (copy, index: 1)
     ]]
@@ -199,7 +198,7 @@ end
 function v11.Destroy(a28)
     --[[
       name: Destroy
-      line: 185
+      line: 183
     ]]
     if a28._actionsReloadedConn then
         a28._actionsReloadedConn:Disconnect()
@@ -230,7 +229,7 @@ end
 function v11.Create(self)
     --[[
       name: Create
-      line: 208
+      line: 206
       upvalues:
         userFlag (copy, index: 1)
         userFlag2 (copy, index: 2)
@@ -276,7 +275,7 @@ function v11.Create(self)
     local function ResizeJumpButton()
         --[[
           name: ResizeJumpButton
-          line: 246
+          line: 244
           upvalues:
             self (copy, index: 1)
             userFlag (copy, index: 2)
@@ -294,7 +293,7 @@ function v11.Create(self)
             self.jumpButton.Image = v9[1]
             self.jumpButton.ImageRectOffset = Vector2.new(0, 0)
             self.jumpButton.ImageRectSize = Vector2.new(0, 0)
-            self.jumpButton.Size = UDim2.new(0, v32, 0, v32)
+            self.jumpButton.Size = UDim2.fromOffset(v32, v32)
             self.jumpButton.Position = UDim2.new(1, v35, 1, v36)
 
             return
@@ -304,7 +303,7 @@ function v11.Create(self)
         self.jumpButton.Image = "rbxasset://textures/ui/Input/TouchControlsSheetV2.png"
         self.jumpButton.ImageRectOffset = Vector2.new(1, 146)
         self.jumpButton.ImageRectSize = Vector2.new(144, 144)
-        self.jumpButton.Size = UDim2.new(0, v37, 0, v37)
+        self.jumpButton.Size = UDim2.fromOffset(v37, v37)
         self.jumpButton.Position = v31 and UDim2.new(1, -((v37 * 1.5) - 10), 1, -v37 - 20)
             or UDim2.new(1, -((v37 * 1.5) - 10), 1, -v37 * 1.75)
     end
@@ -327,7 +326,7 @@ function v11.Create(self)
     self.data.controlModule.actions.JumpAction.Pressed:Connect(
         function()
             --[[
-              line: 290
+              line: 288
               upvalues:
                 self (copy, index: 1)
                 userFlag (copy, index: 2)
@@ -350,7 +349,7 @@ function v11.Create(self)
     self.data.controlModule.actions.JumpAction.Released:Connect(
         function()
             --[[
-              line: 302
+              line: 300
               upvalues:
                 self (copy, index: 1)
                 userFlag (copy, index: 2)

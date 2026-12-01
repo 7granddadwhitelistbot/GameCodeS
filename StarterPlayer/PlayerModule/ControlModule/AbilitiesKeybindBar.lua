@@ -59,7 +59,7 @@ local function createEntryFrame(parent, name: string, layoutOrder: number)
     local parent2 = Instance.new("Frame")
     parent2.Name = name
     parent2.LayoutOrder = layoutOrder
-    parent2.Size = UDim2.new(0, 0, 0, 28)
+    parent2.Size = UDim2.fromOffset(0, 28)
     parent2.AutomaticSize = Enum.AutomaticSize.X
     parent2.BackgroundTransparency = 1
     parent2.BorderSizePixel = 0
@@ -96,7 +96,7 @@ local function createKeyIndicator(parent: Frame, keyCode: Enum.KeyCode, layoutOr
             local key = Instance.new("ImageLabel")
             key.Name = "Key"
             key.LayoutOrder = layoutOrder
-            key.Size = UDim2.new(0, 24, 0, 24)
+            key.Size = UDim2.fromOffset(24, 24)
             key.BackgroundTransparency = 1
             key.Image = image
             key.Parent = parent
@@ -157,7 +157,7 @@ local function createLabel(parent: Frame, text: string, layoutOrder: number)
     label.Name = "Label"
     label.LayoutOrder = layoutOrder
     label.AutomaticSize = Enum.AutomaticSize.X
-    label.Size = UDim2.new(0, 0, 0, 28)
+    label.Size = UDim2.fromOffset(0, 28)
     label.BackgroundTransparency = 1
     label.Font = builderSans
     label.TextSize = 18
@@ -518,7 +518,7 @@ function Class.Create(self)
     abilityKeybindBar.Name = "AbilityKeybindBar"
     abilityKeybindBar.AnchorPoint = Vector2.new(1, 1)
     abilityKeybindBar.Position = UDim2.new(1, -17, 1, -17)
-    abilityKeybindBar.Size = UDim2.new(0, 0, 0, 28)
+    abilityKeybindBar.Size = UDim2.fromOffset(0, 28)
     abilityKeybindBar.AutomaticSize = Enum.AutomaticSize.XY
     abilityKeybindBar.BackgroundColor3 = backgroundColor3
     abilityKeybindBar.BackgroundTransparency = 0.4

@@ -245,6 +245,7 @@ function v23.FadeThumbstick(a42, a43)
     if not a43 and a42.isTouchActive then
         return
     end
+
     if a42.isFirstTouch then
         return
     end
@@ -420,8 +421,8 @@ function v23.LayoutMiddleImages(a61, a62, a63)
             local v74 = a63 - unit * v73
             local clampedValue = math.clamp(1 - ((v73 - v66) / v69), 0, 1)
             middleImage.Visible = true
-            middleImage.Position = UDim2.new(0, v74.X, 0, v74.Y)
-            middleImage.Size = UDim2.new(0, a61.middleSize * clampedValue, 0, a61.middleSize * clampedValue)
+            middleImage.Position = UDim2.fromOffset(v74.X, v74.Y)
+            middleImage.Size = UDim2.fromOffset(a61.middleSize * clampedValue, a61.middleSize * clampedValue)
         else
             middleImage.Visible = false
         end
@@ -435,7 +436,7 @@ function v23.MoveStick(a76, a77)
     ]]
     local v78 = Vector2.new(a76.moveTouchStartPosition.X, a76.moveTouchStartPosition.Y) - a76.thumbstickFrame.AbsolutePosition
     local v79 = Vector2.new(a77.X, a77.Y) - a76.thumbstickFrame.AbsolutePosition
-    a76.endImage.Position = UDim2.new(0, v79.X, 0, v79.Y)
+    a76.endImage.Position = UDim2.fromOffset(v79.X, v79.Y)
     a76:LayoutMiddleImages(v78, v79)
 end
 
@@ -554,7 +555,7 @@ function v23.Create(a80, parent)
     a80.thumbstickButton.BackgroundTransparency = 1
     a80.thumbstickButton.ImageTransparency = 1
     a80.thumbstickButton.AutoButtonColor = false
-    a80.thumbstickButton.Size = UDim2.new(1, 0, 1, 0)
+    a80.thumbstickButton.Size = UDim2.fromScale(1, 1)
     a80.thumbstickButton.ZIndex = a80.thumbstickFrame.ZIndex
     a80.thumbstickButton.Visible = true
     a80.thumbstickButton.Active = false
@@ -642,8 +643,8 @@ function v23.Create(a80, parent)
         a80.endImageCenter.BackgroundTransparency = 0
         a80.endImageCenter.BackgroundColor3 = Color3.fromRGB(213, 215, 221)
         a80.endImageCenter.AnchorPoint = Vector2.new(0.5, 0.5)
-        a80.endImageCenter.Size = UDim2.new(0.74, 0, 0.74, 0)
-        a80.endImageCenter.Position = UDim2.new(0.5, 0, 0.5, 0)
+        a80.endImageCenter.Size = UDim2.fromScale(0.74, 0.74)
+        a80.endImageCenter.Position = UDim2.fromScale(0.5, 0.5)
         a80.endImageCenter.ZIndex = 10
         a80.endImageCenter.Parent = a80.endImage
         local uiCorner3 = Instance.new("UICorner")
@@ -698,21 +699,21 @@ function v23.Create(a80, parent)
                 local v99 = v95 and 100 or 64
                 local v100 = v95 and 112 or 64
                 a80.startImage.Position = UDim2.new(0, ((v98 * 0.5) + 100) + v99, 1, ((-v98 * 0.5) - 100) - v100)
-                a80.startImage.Size = UDim2.new(0, v98, 0, v98)
+                a80.startImage.Size = UDim2.fromOffset(v98, v98)
             else
                 a80.startImage.Position = UDim2.new(0, (a80.thumbstickRingSize * 3.3) + 100, 1, (-a80.thumbstickRingSize * 2.8) - 100)
-                a80.startImage.Size = UDim2.new(0, v98, 0, v98)
+                a80.startImage.Size = UDim2.fromOffset(v98, v98)
             end
         end
 
         a80.endImage.Position = a80.startImage.Position
 
         if userFlag and a80.newStyle then
-            a80.endImage.Size = UDim2.new(0, a80.thumbstickSize * 0.6, 0, a80.thumbstickSize * 0.6)
+            a80.endImage.Size = UDim2.fromOffset(a80.thumbstickSize * 0.6, a80.thumbstickSize * 0.6)
             return
         end
 
-        a80.endImage.Size = UDim2.new(0, a80.thumbstickSize * 0.8, 0, a80.thumbstickSize * 0.8)
+        a80.endImage.Size = UDim2.fromOffset(a80.thumbstickSize * 0.8, a80.thumbstickSize * 0.8)
     end
 
     ResizeThumbstick()
@@ -832,7 +833,7 @@ function v23.Create(a80, parent)
 
                     if not userFlag or not a80.newStyle then
                         local endImage = a80.endImage
-                        local propertyTable2 = {Size = UDim2.new(0, a80.thumbstickSize, 0, a80.thumbstickSize), ImageColor3 = Color3.new(0, 0, 0)}
+                        local propertyTable2 = {Size = UDim2.fromOffset(a80.thumbstickSize, a80.thumbstickSize), ImageColor3 = Color3.new(0, 0, 0)}
                         tweenService:Create(endImage, tweenInfo, propertyTable2):Play()
                     end
                 end
@@ -848,7 +849,7 @@ function v23.Create(a80, parent)
                 a80.moveTouchFirstChanged = false
                 local vector22 = Vector2.new(a80.moveTouchStartPosition.X - a80.thumbstickFrame.AbsolutePosition.X, a80.moveTouchStartPosition.Y - a80.thumbstickFrame.AbsolutePosition.Y)
                 a80.startImage.Visible = true
-                a80.startImage.Position = UDim2.new(0, vector22.X, 0, vector22.Y)
+                a80.startImage.Position = UDim2.fromOffset(vector22.X, vector22.Y)
                 a80.endImage.Visible = true
                 a80.endImage.Position = a80.startImage.Position
                 a80:FadeThumbstick(true)

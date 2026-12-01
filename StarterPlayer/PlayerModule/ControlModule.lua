@@ -54,31 +54,30 @@ else
 end
 
 local cameraRotationAction = script.Parent:WaitForChild("InputContexts"):WaitForChild("CameraContext"):WaitForChild("CameraRotationAction")
-local value = Enum.ContextActionPriority.Medium.Value
-local v41 = CommonUtils.get("VRFirstPersonState")
-local v42 = {}
-v42[Enum.TouchMovementMode.DPad] = DynamicThumbstick
-v42[Enum.DevTouchMovementMode.DPad] = DynamicThumbstick
-v42[Enum.TouchMovementMode.Thumbpad] = DynamicThumbstick
-v42[Enum.DevTouchMovementMode.Thumbpad] = DynamicThumbstick
-v42[Enum.TouchMovementMode.Thumbstick] = ClassicThumbstick
-v42[Enum.DevTouchMovementMode.Thumbstick] = ClassicThumbstick
-v42[Enum.TouchMovementMode.DynamicThumbstick] = DynamicThumbstick
-v42[Enum.DevTouchMovementMode.DynamicThumbstick] = DynamicThumbstick
-v42[Enum.TouchMovementMode.ClickToMove] = ClickToMoveController
-v42[Enum.DevTouchMovementMode.ClickToMove] = ClickToMoveController
-v42[Enum.TouchMovementMode.Default] = DynamicThumbstick
-v42[Enum.ComputerMovementMode.Default] = ActionController
-v42[Enum.ComputerMovementMode.KeyboardMouse] = ActionController
-v42[Enum.DevComputerMovementMode.KeyboardMouse] = ActionController
-v42[Enum.DevComputerMovementMode.Scriptable] = nil
-v42[Enum.ComputerMovementMode.ClickToMove] = ClickToMoveController
-v42[Enum.DevComputerMovementMode.ClickToMove] = ClickToMoveController
+local v40 = CommonUtils.get("VRFirstPersonState")
+local v41 = {}
+v41[Enum.TouchMovementMode.DPad] = DynamicThumbstick
+v41[Enum.DevTouchMovementMode.DPad] = DynamicThumbstick
+v41[Enum.TouchMovementMode.Thumbpad] = DynamicThumbstick
+v41[Enum.DevTouchMovementMode.Thumbpad] = DynamicThumbstick
+v41[Enum.TouchMovementMode.Thumbstick] = ClassicThumbstick
+v41[Enum.DevTouchMovementMode.Thumbstick] = ClassicThumbstick
+v41[Enum.TouchMovementMode.DynamicThumbstick] = DynamicThumbstick
+v41[Enum.DevTouchMovementMode.DynamicThumbstick] = DynamicThumbstick
+v41[Enum.TouchMovementMode.ClickToMove] = ClickToMoveController
+v41[Enum.DevTouchMovementMode.ClickToMove] = ClickToMoveController
+v41[Enum.TouchMovementMode.Default] = DynamicThumbstick
+v41[Enum.ComputerMovementMode.Default] = ActionController
+v41[Enum.ComputerMovementMode.KeyboardMouse] = ActionController
+v41[Enum.DevComputerMovementMode.KeyboardMouse] = ActionController
+v41[Enum.DevComputerMovementMode.Scriptable] = nil
+v41[Enum.ComputerMovementMode.ClickToMove] = ClickToMoveController
+v41[Enum.DevComputerMovementMode.ClickToMove] = ClickToMoveController
 
 function Class.new()
     --[[
       name: new
-      line: 123
+      line: 122
       upvalues:
         Class (copy, index: 1)
         runService (copy, index: 2)
@@ -93,95 +92,95 @@ function Class.new()
         userFlag3 (copy, index: 11)
         contextActionService (copy, index: 12)
     ]]
-    local v43 = setmetatable({}, Class)
+    local v42 = setmetatable({}, Class)
 
     if not runService:IsServer() then
-        v43.controllers = {}
-        v43.activeControlModule = nil
-        v43.activeController = nil
-        v43.touchJumpController = nil
-        v43.touchAbilitiesController = nil
-        v43.abilitiesOverflowController = nil
-        v43.abilitiesKeybindBarController = nil
-        v43.moveFunction = players.LocalPlayer.Move
-        v43.humanoid = nil
-        v43.controlsEnabled = true
-        v43.enabled = false
-        v43.humanoidSeatedConn = nil
-        v43.vehicleController = nil
-        v43.touchControlFrame = nil
-        v43.abilitiesGui = nil
-        v43.abilitiesFrame = nil
-        v43.currentTorsoAngle = 0
-        v43.inputMoveVector = Vector3.new(0, 0, 0)
-        v43.renderedRotationOverride = nil
-        v43.vehicleController = VehicleController.new()
+        v42.controllers = {}
+        v42.activeControlModule = nil
+        v42.activeController = nil
+        v42.touchJumpController = nil
+        v42.touchAbilitiesController = nil
+        v42.abilitiesOverflowController = nil
+        v42.abilitiesKeybindBarController = nil
+        v42.moveFunction = players.LocalPlayer.Move
+        v42.humanoid = nil
+        v42.controlsEnabled = true
+        v42.enabled = false
+        v42.humanoidSeatedConn = nil
+        v42.vehicleController = nil
+        v42.touchControlFrame = nil
+        v42.abilitiesGui = nil
+        v42.abilitiesFrame = nil
+        v42.currentTorsoAngle = 0
+        v42.inputMoveVector = Vector3.new(0, 0, 0)
+        v42.renderedRotationOverride = nil
+        v42.vehicleController = VehicleController.new()
 
         if not userFlag12 then
             players.LocalPlayer.CharacterAdded:Connect(
                 function(character: Model)
                     --[[
-                      line: 161
+                      line: 160
                       upvalues:
-                        v43 (copy, index: 1)
+                        v42 (copy, index: 1)
                     ]]
-                    v43:OnCharacterAdded(character)
+                    v42:OnCharacterAdded(character)
                 end
             )
             players.LocalPlayer.CharacterRemoving:Connect(
                 function(character: Model)
                     --[[
-                      line: 164
+                      line: 163
                       upvalues:
-                        v43 (copy, index: 1)
+                        v42 (copy, index: 1)
                     ]]
-                    v43:OnCharacterRemoving(character)
+                    v42:OnCharacterRemoving(character)
                 end
             )
 
             if players.LocalPlayer.Character then
-                v43:OnCharacterAdded(players.LocalPlayer.Character)
+                v42:OnCharacterAdded(players.LocalPlayer.Character)
             end
         end
 
         v11:GetPropertyChangedSignal("TouchMovementMode"):Connect(
             function()
                 --[[
-                  line: 172
+                  line: 171
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
+                v42:UpdateMovementMode()
             end
         )
         players.LocalPlayer:GetPropertyChangedSignal("DevTouchMovementMode"):Connect(
             function()
                 --[[
-                  line: 175
+                  line: 174
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
+                v42:UpdateMovementMode()
             end
         )
         v11:GetPropertyChangedSignal("ComputerMovementMode"):Connect(
             function()
                 --[[
-                  line: 179
+                  line: 178
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
+                v42:UpdateMovementMode()
             end
         )
         players.LocalPlayer:GetPropertyChangedSignal("DevComputerMovementMode"):Connect(
             function()
                 --[[
-                  line: 182
+                  line: 181
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
+                v42:UpdateMovementMode()
             end
         )
 
@@ -189,60 +188,60 @@ function Class.new()
             v3:GetEnabledChangedSignal():Connect(
                 function()
                     --[[
-                      line: 186
+                      line: 185
                       upvalues:
-                        v43 (copy, index: 1)
+                        v42 (copy, index: 1)
                     ]]
-                    v43:UpdateAbilitiesControllers()
+                    v42:UpdateAbilitiesControllers()
                 end
             )
         end
 
-        v43.playerGui = nil
-        v43.touchGui = nil
-        v43.playerGuiAddedConn = nil
+        v42.playerGui = nil
+        v42.touchGui = nil
+        v42.playerGuiAddedConn = nil
 
         guiService:GetPropertyChangedSignal("TouchControlsEnabled"):Connect(
             function()
                 --[[
-                  line: 197
+                  line: 196
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
-                v43:UpdateActiveControlModuleEnabled()
+                v42:UpdateMovementMode()
+                v42:UpdateActiveControlModuleEnabled()
             end
         )
 
         userInputService:GetPropertyChangedSignal("PreferredInput"):Connect(
             function()
                 --[[
-                  line: 202
+                  line: 201
                   upvalues:
-                    v43 (copy, index: 1)
+                    v42 (copy, index: 1)
                 ]]
-                v43:UpdateMovementMode()
+                v42:UpdateMovementMode()
             end
         )
-        v43.playerGui = players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
+        v42.playerGui = players.LocalPlayer:FindFirstChildOfClass("PlayerGui")
 
-        if not v43.playerGui then
-            v43.playerGuiAddedConn = players.LocalPlayer.ChildAdded:Connect(
+        if not v42.playerGui then
+            v42.playerGuiAddedConn = players.LocalPlayer.ChildAdded:Connect(
                 function(child: Instance)
                     --[[
-                      line: 208
+                      line: 207
                       upvalues:
-                        v43 (copy, index: 1)
+                        v42 (copy, index: 1)
                         userFlag2 (copy, index: 2)
                     ]]
                     if child:IsA("PlayerGui") then
-                        v43.playerGui = child
-                        v43.playerGuiAddedConn:Disconnect()
-                        v43.playerGuiAddedConn = nil
-                        v43:UpdateMovementMode()
+                        v42.playerGui = child
+                        v42.playerGuiAddedConn:Disconnect()
+                        v42.playerGuiAddedConn = nil
+                        v42:UpdateMovementMode()
 
                         if userFlag2 then
-                            v43:UpdateAbilitiesControllers()
+                            v42:UpdateAbilitiesControllers()
                         end
                     end
                 end
@@ -254,13 +253,13 @@ function Class.new()
         end
     end
 
-    return v43
+    return v42
 end
 
 local function _fireCustomInputs(localPlayer: Player?)
     --[[
       name: _fireCustomInputs
-      line: 229
+      line: 228
       upvalues:
         userFlag13 (copy, index: 1)
         v11 (copy, index: 2)
@@ -282,7 +281,7 @@ end
 function Class.restoreSimulatedRotation(self)
     --[[
       name: restoreSimulatedRotation
-      line: 250
+      line: 249
     ]]
     local renderedRotationOverride = self.renderedRotationOverride
     if renderedRotationOverride == nil then
@@ -299,7 +298,7 @@ end
 function Class.applyRenderedRotation(self)
     --[[
       name: applyRenderedRotation
-      line: 261
+      line: 260
       upvalues:
         workspace2 (copy, index: 1)
     ]]
@@ -339,7 +338,7 @@ end
 local function _cloneInputs(player: Player)
     --[[
       name: _cloneInputs
-      line: 293
+      line: 292
       upvalues:
         starterPlayer (copy, index: 1)
     ]]
@@ -352,7 +351,7 @@ end
 function Class.InitializeServerAuthority(self)
     --[[
       name: InitializeServerAuthority
-      line: 300
+      line: 299
       upvalues:
         runService (copy, index: 1)
         userFlag2 (copy, index: 2)
@@ -404,7 +403,7 @@ function Class.InitializeServerAuthority(self)
             players.PlayerAdded:Connect(
                 function(player: Player)
                     --[[
-                      line: 325
+                      line: 324
                       upvalues:
                         AvatarAbilitiesInterface (ref, index: 1)
                     ]]
@@ -415,30 +414,30 @@ function Class.InitializeServerAuthority(self)
 
         if userFlag10 then
             runService:BindToAnimation(
-                function(a76)
+                function(a75)
                     --[[
-                      line: 331
+                      line: 330
                       upvalues:
                         players (copy, index: 1)
                         self (copy, index: 2)
                     ]]
                     for _, player in players:GetPlayers() do
-                        self:ProcessInputs(player, a76)
+                        self:ProcessInputs(player)
                     end
                 end,
                 Enum.StepFrequency.Hz60
             )
         else
             runService:BindToSimulation(
-                function(a79)
+                function(a78)
                     --[[
-                      line: 337
+                      line: 336
                       upvalues:
                         players (copy, index: 1)
                         self (copy, index: 2)
                     ]]
                     for _, player in players:GetPlayers() do
-                        self:ProcessInputs(player, a79)
+                        self:ProcessInputs(player)
                     end
                 end,
                 Enum.StepFrequency.Hz60
@@ -453,7 +452,7 @@ function Class.InitializeServerAuthority(self)
             runService.PreAnimation:Connect(
                 function()
                     --[[
-                      line: 349
+                      line: 348
                       upvalues:
                         self (copy, index: 1)
                     ]]
@@ -467,7 +466,7 @@ function Class.InitializeServerAuthority(self)
             Enum.RenderPriority.Last.Value,
             function()
                 --[[
-                  line: 354
+                  line: 353
                   upvalues:
                     userFlag13 (copy, index: 1)
                     userFlag4 (copy, index: 2)
@@ -501,27 +500,27 @@ function Class.InitializeServerAuthority(self)
 
         if userFlag10 then
             runService:BindToAnimation(
-                function(a82)
+                function(a81)
                     --[[
-                      line: 374
+                      line: 373
                       upvalues:
                         self (copy, index: 1)
                         players (copy, index: 2)
                     ]]
-                    self:ProcessInputs(players.LocalPlayer, a82)
+                    self:ProcessInputs(players.LocalPlayer)
                 end,
                 Enum.StepFrequency.Hz60
             )
         else
             runService:BindToSimulation(
-                function(a83)
+                function(a82)
                     --[[
-                      line: 378
+                      line: 377
                       upvalues:
                         self (copy, index: 1)
                         players (copy, index: 2)
                     ]]
-                    self:ProcessInputs(players.LocalPlayer, a83)
+                    self:ProcessInputs(players.LocalPlayer)
                 end,
                 Enum.StepFrequency.Hz60
             )
@@ -534,50 +533,50 @@ function Class.InitializeServerAuthority(self)
     end
 end
 
-local function NormalizeAngle(a85)
+local function NormalizeAngle(a84)
     --[[
       name: NormalizeAngle
-      line: 390
+      line: 389
     ]]
-    local v86 = (a85 + 12.566370614359172) % math.tau
+    local v85 = (a84 + 12.566370614359172) % math.tau
 
-    if math.pi < v86 then
-        v86 -= math.tau
+    if math.pi < v85 then
+        v85 -= math.tau
     end
 
-    return v86
+    return v85
 end
 
-local function AverageAngle(a88, a89)
+local function AverageAngle(a87, a88)
     --[[
       name: AverageAngle
-      line: 398
+      line: 397
     ]]
-    local v90 = ((a89 - a88) + 12.566370614359172) % math.tau
+    local v89 = ((a88 - a87) + 12.566370614359172) % math.tau
+
+    if math.pi < v89 then
+        v89 -= math.tau
+    end
+
+    local v90 = ((a87 + (v89 / 2)) + 12.566370614359172) % math.tau
 
     if math.pi < v90 then
         v90 -= math.tau
     end
 
-    local v91 = ((a88 + (v90 / 2)) + 12.566370614359172) % math.tau
-
-    if math.pi < v91 then
-        v91 -= math.tau
-    end
-
-    return v91
+    return v90
 end
 
 function Class.GetEstimatedVRTorsoFrame(self)
     --[[
       name: GetEstimatedVRTorsoFrame
-      line: 403
+      line: 402
       upvalues:
         vrService (copy, index: 1)
     ]]
     local userCFrame = vrService:GetUserCFrame(Enum.UserCFrame.Head)
-    local _, v95 = userCFrame:ToEulerAnglesYXZ()
-    local currentTorsoAngle = -v95
+    local _, v94 = userCFrame:ToEulerAnglesYXZ()
+    local currentTorsoAngle = -v94
 
     if not vrService:GetUserCFrameEnabled(Enum.UserCFrame.RightHand)
         or not vrService:GetUserCFrameEnabled(Enum.UserCFrame.LeftHand)
@@ -588,46 +587,46 @@ function Class.GetEstimatedVRTorsoFrame(self)
         local userCFrame3 = vrService:GetUserCFrame(Enum.UserCFrame.RightHand)
         local displacement = userCFrame.Position - userCFrame2.Position
         local displacement2 = userCFrame.Position - userCFrame3.Position
-        local v101 = -math.atan2(displacement.X, displacement.Z)
-        local v102 = ((-math.atan2(displacement2.X, displacement2.Z) - v101) + 12.566370614359172) % math.tau
+        local v100 = -math.atan2(displacement.X, displacement.Z)
+        local v101 = ((-math.atan2(displacement2.X, displacement2.Z) - v100) + 12.566370614359172) % math.tau
+
+        if math.pi < v101 then
+            v101 -= math.tau
+        end
+
+        local v102 = ((v100 + (v101 / 2)) + 12.566370614359172) % math.tau
 
         if math.pi < v102 then
             v102 -= math.tau
         end
 
-        local v103 = ((v101 + (v102 / 2)) + 12.566370614359172) % math.tau
+        local v103 = ((currentTorsoAngle - self.currentTorsoAngle) + 12.566370614359172) % math.tau
 
         if math.pi < v103 then
             v103 -= math.tau
         end
 
-        local v104 = ((currentTorsoAngle - self.currentTorsoAngle) + 12.566370614359172) % math.tau
+        local v104 = ((v102 - self.currentTorsoAngle) + 12.566370614359172) % math.tau
 
         if math.pi < v104 then
             v104 -= math.tau
         end
 
-        local v105 = ((v103 - self.currentTorsoAngle) + 12.566370614359172) % math.tau
+        local v105 = -1.5707963267948966 < v104 and v104 < 1.5707963267948966
+        local v106 = if not v105 then v103 else v104
+        local v107 = math.min(v106, v103)
+        local v108 = math.max(v106, v103)
+        local v109 = 0
 
-        if math.pi < v105 then
-            v105 -= math.tau
-        end
-
-        local v106 = -1.5707963267948966 < v105 and v105 < 1.5707963267948966
-        local v107 = if not v106 then v104 else v105
-        local v108 = math.min(v107, v104)
-        local v109 = math.max(v107, v104)
-        local v110 = 0
-
-        if not (0 < v108) then
-            if v109 < 0 then
-                v110 = v109
+        if not (0 < v107) then
+            if v108 < 0 then
+                v109 = v108
             end
         else
-            v110 = v108
+            v109 = v107
         end
 
-        self.currentTorsoAngle = v110 + self.currentTorsoAngle
+        self.currentTorsoAngle = v109 + self.currentTorsoAngle
     end
 
     return CFrame.new(userCFrame.Position) * CFrame.fromEulerAnglesYXZ(0, -self.currentTorsoAngle, 0)
@@ -636,7 +635,7 @@ end
 function Class.GetActiveController(self)
     --[[
       name: GetActiveController
-      line: 448
+      line: 447
     ]]
     return self.activeController
 end
@@ -644,7 +643,7 @@ end
 function Class.UpdateAbilitiesControllers(self)
     --[[
       name: UpdateAbilitiesControllers
-      line: 452
+      line: 451
       upvalues:
         userInputService (copy, index: 1)
         ClickToMoveController (copy, index: 2)
@@ -658,16 +657,16 @@ function Class.UpdateAbilitiesControllers(self)
         v36 (copy, index: 10)
         v37 (copy, index: 11)
     ]]
-    local v113 = self.enabled
+    local v112 = self.enabled
         and self.touchControlFrame
         and userInputService.PreferredInput == Enum.PreferredInput.Touch
         and (self.activeControlModule == ClickToMoveController
             or self.activeControlModule == ClassicThumbstick
             or self.activeControlModule == DynamicThumbstick)
-    local v114 = v113 and not v3:isEnabled()
-    local isEnabled = v113 and v3:isEnabled()
+    local v113 = v112 and not v3:isEnabled()
+    local isEnabled = v112 and v3:isEnabled()
 
-    if v114 then
+    if v113 then
         if not self.controllers[TouchJump] then
             self.controllers[TouchJump] = TouchJump.new(self.data)
         end
@@ -692,7 +691,7 @@ function Class.UpdateAbilitiesControllers(self)
         self.touchAbilitiesController = self.controllers[v35]
         self.touchAbilitiesController:Enable(true)
     elseif self.touchAbilitiesController then
-        if v114 then
+        if v113 then
             self.touchAbilitiesController:Destroy()
             self.controllers[v35] = nil
             self.touchAbilitiesController = nil
@@ -745,7 +744,7 @@ end
 function Class.UpdateActiveControlModuleEnabled(self)
     --[[
       name: UpdateActiveControlModuleEnabled
-      line: 533
+      line: 532
       upvalues:
         userFlag2 (copy, index: 1)
         v3 (ref,  index: 2)
@@ -757,9 +756,9 @@ function Class.UpdateActiveControlModuleEnabled(self)
         TouchJump (copy, index: 8)
         guiService (copy, index: 9)
     ]]
-    local v118 = function()
+    local v117 = function()
         --[[
-          line: 535
+          line: 534
           upvalues:
             userFlag2 (copy, index: 1)
             self (copy, index: 2)
@@ -783,9 +782,9 @@ function Class.UpdateActiveControlModuleEnabled(self)
         end
     end
 
-    local v119 = function()
+    local v118 = function()
         --[[
-          line: 555
+          line: 554
           upvalues:
             userFlag2 (copy, index: 1)
             self (copy, index: 2)
@@ -796,28 +795,28 @@ function Class.UpdateActiveControlModuleEnabled(self)
             TouchJump (copy, index: 7)
             players (copy, index: 8)
         ]]
-        local v120, v121 = false, false
+        local v119, v120 = false, false
 
         if userFlag2 then
             self.enabled = true
             self:UpdateAbilitiesControllers()
         elseif self.touchControlFrame then
             if userInputService.PreferredInput ~= Enum.PreferredInput.Touch then
-                v121 = true
+                v120 = true
             elseif self.activeControlModule == ClickToMoveController then
-                v120 = true
+                v119 = true
             elseif self.activeControlModule == ClassicThumbstick then
-                v120 = true
+                v119 = true
             elseif self.activeControlModule ~= DynamicThumbstick then
-                v121 = true
-            else
                 v120 = true
+            else
+                v119 = true
             end
         else
-            v121 = true
+            v120 = true
         end
 
-        if v120 then
+        if v119 then
             if not self.controllers[TouchJump] then
                 self.controllers[TouchJump] = TouchJump.new(self.data)
             end
@@ -826,7 +825,7 @@ function Class.UpdateActiveControlModuleEnabled(self)
             self.touchJumpController:Enable(true, self.touchControlFrame)
         end
 
-        if v121 and self.touchJumpController then
+        if v120 and self.touchJumpController then
             self.touchJumpController:Enable(false)
         end
 
@@ -848,7 +847,7 @@ function Class.UpdateActiveControlModuleEnabled(self)
     end
 
     if not self.controlsEnabled then
-        v118()
+        v117()
         return
     end
 
@@ -858,17 +857,17 @@ function Class.UpdateActiveControlModuleEnabled(self)
             and self.activeControlModule ~= ClassicThumbstick
             and self.activeControlModule ~= DynamicThumbstick
     then
-        v119()
+        v118()
         return
     end
 
-    v118()
+    v117()
 end
 
 function Class.Enable(self, controlsEnabled)
     --[[
       name: Enable
-      line: 628
+      line: 627
       upvalues:
         userFlag13 (copy, index: 1)
     ]]
@@ -897,7 +896,7 @@ end
 function Class.Disable(self)
     --[[
       name: Disable
-      line: 651
+      line: 650
     ]]
     self:Enable(false)
 end
@@ -905,7 +904,7 @@ end
 function Class.SelectComputerMovementModule(self)
     --[[
       name: SelectComputerMovementModule
-      line: 656
+      line: 655
       upvalues:
         userFlag7 (copy, index: 1)
         userInputService (copy, index: 2)
@@ -913,16 +912,16 @@ function Class.SelectComputerMovementModule(self)
         players (copy, index: 4)
         v11 (copy, index: 5)
         ClickToMoveController (copy, index: 6)
-        v42 (copy, index: 7)
+        v41 (copy, index: 7)
     ]]
-    local v126
+    local v125
     local isMicroGamepad = false
 
     if userFlag7 then
         pcall(
             function()
                 --[[
-                  line: 659
+                  line: 658
                   upvalues:
                     isMicroGamepad (ref,  index: 1)
                     userInputService (copy, index: 2)
@@ -934,26 +933,28 @@ function Class.SelectComputerMovementModule(self)
 
     if userInputService.PreferredInput ~= Enum.PreferredInput.KeyboardAndMouse
         and userInputService.PreferredInput ~= Enum.PreferredInput.Gamepad
-        and not isMicroGamepad
     then
-        return nil, false
+        if not isMicroGamepad then
+            return nil, false
+        end
     end
 
     local devComputerMovementMode = players.LocalPlayer.DevComputerMovementMode
 
     if devComputerMovementMode ~= Enum.DevComputerMovementMode.UserChoice then
-        v126 = v42[devComputerMovementMode]
+        v125 = v41[devComputerMovementMode]
 
-        if not v126 and devComputerMovementMode ~= Enum.DevComputerMovementMode.Scriptable then
+        if not v125 and devComputerMovementMode ~= Enum.DevComputerMovementMode.Scriptable then
             warn("No character control module is associated with DevComputerMovementMode ", devComputerMovementMode)
         end
     else
-        v126 = if v11.ComputerMovementMode == Enum.ComputerMovementMode.ClickToMove then ClickToMoveController else ActionController
+        v125 = if v11.ComputerMovementMode == Enum.ComputerMovementMode.ClickToMove then ClickToMoveController else ActionController
     end
 
-    if v126 then
-        return v126, true
+    if v125 then
+        return v125, true
     end
+
     if devComputerMovementMode == Enum.DevComputerMovementMode.Scriptable then
         return nil, true
     end
@@ -964,13 +965,13 @@ end
 function Class.SelectTouchModule(self)
     --[[
       name: SelectTouchModule
-      line: 705
+      line: 704
       upvalues:
         players (copy, index: 1)
-        v42 (copy, index: 2)
+        v41 (copy, index: 2)
         v11 (copy, index: 3)
     ]]
-    local v130
+    local v129
     local devTouchMovementMode = players.LocalPlayer.DevTouchMovementMode
 
     if devTouchMovementMode ~= Enum.DevTouchMovementMode.UserChoice then
@@ -978,18 +979,18 @@ function Class.SelectTouchModule(self)
             return nil, true
         end
 
-        v130 = v42[devTouchMovementMode]
+        v129 = v41[devTouchMovementMode]
     else
-        v130 = v42[v11.TouchMovementMode]
+        v129 = v41[v11.TouchMovementMode]
     end
 
-    return v130, true
+    return v129, true
 end
 
-function Class.calculateRawMoveVector(self, a133, a134)
+function Class.calculateRawMoveVector(self, a132, a133)
     --[[
       name: calculateRawMoveVector
-      line: 718
+      line: 717
       upvalues:
         workspace2 (copy, index: 1)
         vrService (copy, index: 2)
@@ -997,62 +998,62 @@ function Class.calculateRawMoveVector(self, a133, a134)
     ]]
     local camera = workspace2.CurrentCamera
     if not camera then
-        return a134
+        return a133
     end
 
-    local v136 = camera.CFrame
+    local v135 = camera.CFrame
 
-    if vrService.VREnabled and a133.RootPart then
+    if vrService.VREnabled and a132.RootPart then
         local estimatedVrTorsoFrame = self:GetEstimatedVRTorsoFrame()
-        v136 = if (camera.Focus.Position - v136.Position).Magnitude < 3 then v136 * estimatedVrTorsoFrame else camera.CFrame * (estimatedVrTorsoFrame.Rotation + (estimatedVrTorsoFrame.Position * camera.HeadScale))
+        v135 = if (camera.Focus.Position - v135.Position).Magnitude < 3 then v135 * estimatedVrTorsoFrame else camera.CFrame * (estimatedVrTorsoFrame.Rotation + (estimatedVrTorsoFrame.Position * camera.HeadScale))
     end
 
-    local state = a133:GetState()
+    local state = a132:GetState()
 
     if state ~= Enum.HumanoidStateType.Swimming then
-        local v139, v140
-        local _, _, _, v144, v145, v146, _, _, v149, _, _, v152 = v136:GetComponents()
+        local v138, v139
+        local _, _, _, v143, v144, v145, _, _, v148, _, _, v151 = v135:GetComponents()
 
-        if not (v149 < 1) or not (-1 < v149) then
-            v139 = -v145 * math.sign(v149)
-            v140 = v144
+        if not (v148 < 1) or not (-1 < v148) then
+            v138 = -v144 * math.sign(v148)
+            v139 = v143
         else
-            v140, v139 = v152, v146
+            v139, v138 = v151, v145
         end
 
-        local v153 = math.sqrt((v140 * v140) + (v139 * v139))
+        local v152 = math.sqrt((v139 * v139) + (v138 * v138))
 
-        return (Vector3.new((v140 * a134.X + (v139 * a134.Z)) / v153, 0, (v140 * a134.Z - (v139 * a134.X)) / v153))
+        return (Vector3.new((v139 * a133.X + (v138 * a133.Z)) / v152, 0, (v139 * a133.Z - (v138 * a133.X)) / v152))
     end
 
     if not vrService.VREnabled then
-        return v136:VectorToWorldSpace(a134)
+        return v135:VectorToWorldSpace(a133)
     end
 
-    local vector3 = Vector3.new(a134.X, 0, a134.Z)
+    local vector3 = Vector3.new(a133.X, 0, a133.Z)
 
     if vector3.Magnitude < 0.01 then
         return Vector3.new(0, 0, 0)
     end
 
-    local v155 = 0
+    local v154 = 0
 
     if cameraRotationAction and cameraRotationAction.Enabled then
-        v155 = -cameraRotationAction:GetState().Y / 2.31
+        v154 = -cameraRotationAction:GetState().Y / 2.31
     end
 
-    local v156 = math.atan2(-vector3.X, -vector3.Z)
-    local _, v158 = v136:ToEulerAnglesYXZ()
-    local v159 = v156 + v158
-    local v160 = CFrame.fromEulerAnglesYXZ(v155, v159, 0)
+    local v155 = math.atan2(-vector3.X, -vector3.Z)
+    local _, v157 = v135:ToEulerAnglesYXZ()
+    local v158 = v155 + v157
+    local v159 = CFrame.fromEulerAnglesYXZ(v154, v158, 0)
 
-    return v160.LookVector
+    return v159.LookVector
 end
 
 function Class.initialize(self, data)
     --[[
       name: initialize
-      line: 779
+      line: 778
       upvalues:
         userFlag12 (copy, index: 1)
         ActionController (copy, index: 2)
@@ -1071,20 +1072,20 @@ function Class.initialize(self, data)
     end
 end
 
-function Class.Update(self, a164, a165)
+function Class.Update(self, a163, a164)
     --[[
       name: Update
-      line: 792
+      line: 791
       upvalues:
         userFlag12 (copy, index: 1)
         userFlag13 (copy, index: 2)
         ActionController (copy, index: 3)
         vrService (copy, index: 4)
     ]]
-    assert(a164.engineInterface.player)
-    local controlModule = a164.controlModule
-    local controlModule2 = a164.playerModule.ControlModule
-    local engineInterface = a164.engineInterface
+    assert(a163.engineInterface.player)
+    local controlModule = a163.controlModule
+    local controlModule2 = a163.playerModule.ControlModule
+    local engineInterface = a163.engineInterface
 
     if userFlag12 then
         local humanoid = engineInterface.humanoid
@@ -1128,14 +1129,14 @@ function Class.Update(self, a164, a165)
             controlModule.isJumping = false
             controlModule.moveVector = Vector2.new()
             controlModule.worldMoveVector = Vector3.new()
-            ActionController.update(a164)
+            ActionController.update(a163)
             self.inputMoveVector = Vector3.new()
 
             if self.vehicleController then
                 self.vehicleController:Update(Vector3.new(), true)
             end
 
-            self:characterMove(a164)
+            self:characterMove(a163)
 
             return
         end
@@ -1144,48 +1145,49 @@ function Class.Update(self, a164, a165)
             return
         end
 
-        ActionController.initializeActions(a164)
+        ActionController.initializeActions(a163)
 
         if userFlag13 then
             if not controlModule.actions.MoveAction then
                 break
             end
+
             if not controlModule.actions.JumpAction then
                 break
             end
         end
 
         if self.activeController and self.activeController.enabled and self.humanoid then
-            ActionController.update(a164)
+            ActionController.update(a163)
             local clickToMoveController = self:GetClickToMoveController()
-            clickToMoveController:Update(a164, a165)
-            local v172 = Vector3.new(controlModule.moveVector.X, 0, -controlModule.moveVector.Y)
+            clickToMoveController:Update(a163, a164)
+            local v171 = Vector3.new(controlModule.moveVector.X, 0, -controlModule.moveVector.Y)
 
             if self.vehicleController then
-                local v173
-                v172, v173 = self.vehicleController:Update(v172, true)
-                _ = v173
+                local v172
+                v171, v172 = self.vehicleController:Update(v171, true)
+                _ = v172
             end
 
-            local v174 = self:calculateRawMoveVector(self.humanoid, v172)
-            self.inputMoveVector = v174
+            local v173 = self:calculateRawMoveVector(self.humanoid, v171)
+            self.inputMoveVector = v173
 
             if vrService.VREnabled then
-                v174 = self:updateVRMoveVector(v174)
+                v173 = self:updateVRMoveVector(v173)
             end
 
-            controlModule.worldMoveVector = v174
-            self:characterMove(a164)
+            controlModule.worldMoveVector = v173
+            self:characterMove(a163)
         end
 
         return
     until true
 end
 
-function Class.characterMove(self, a176)
+function Class.characterMove(self, a175)
     --[[
       name: characterMove
-      line: 883
+      line: 882
       upvalues:
         userFlag13 (copy, index: 1)
         userFlag4 (copy, index: 2)
@@ -1199,10 +1201,10 @@ function Class.characterMove(self, a176)
         return
     end
 
-    local controlModule = a176.controlModule
+    local controlModule = a175.controlModule
 
     if userFlag4 then
-        if not a176.isServerAuthority then
+        if not a175.isServerAuthority then
             if not userFlag2 or not v3:isEnabled() then
                 self.moveFunction(players.LocalPlayer, controlModule.worldMoveVector, false)
                 self.humanoid.Jump = controlModule.isJumping
@@ -1214,66 +1216,66 @@ function Class.characterMove(self, a176)
                 v30.writeInputToCS(players.LocalPlayer, self)
             end
         end
-    elseif (not userFlag6 or not a176.isServerAuthority) and (not userFlag2 or not v3:isEnabled()) then
+    elseif (not userFlag6 or not a175.isServerAuthority) and (not userFlag2 or not v3:isEnabled()) then
         self.moveFunction(players.LocalPlayer, controlModule.worldMoveVector, false)
         self.humanoid.Jump = controlModule.isJumping
     end
 end
 
-function Class.updateVRMoveVector(self, a179)
+function Class.updateVRMoveVector(self, a178)
     --[[
       name: updateVRMoveVector
-      line: 913
+      line: 912
       upvalues:
         userFlag (copy, index: 1)
-        v41 (copy, index: 2)
+        v40 (copy, index: 2)
         vrService (copy, index: 3)
     ]]
     local camera = workspace.CurrentCamera
     local displacement = camera.Focus.Position - camera.CFrame.Position
-    local v182 = if userFlag then v41.inFirstPerson else displacement.Magnitude < 5
+    local v181 = if userFlag then v40.inFirstPerson else displacement.Magnitude < 5
 
-    if a179.Magnitude ~= 0
-        or not v182
+    if a178.Magnitude ~= 0
+        or not v181
         or not vrService.AvatarGestures
         or not self.humanoid
         or self.humanoid.Sit
     then
-        return a179
+        return a178
     end
 
     local userCFrame = vrService:GetUserCFrame(Enum.UserCFrame.Head)
-    local v184 = userCFrame.Rotation + userCFrame.Position * camera.HeadScale
+    local v183 = userCFrame.Rotation + userCFrame.Position * camera.HeadScale
     local y = -0.7 * self.humanoid.RootPart.Size.Y / 2
-    local v186 = (camera.CFrame * v184 * CFrame.new(0, y, 0)).Position - self.humanoid.RootPart.CFrame.Position
-    local vector3 = Vector3.new(v186.x, 0, v186.z)
+    local v185 = (camera.CFrame * v183 * CFrame.new(0, y, 0)).Position - self.humanoid.RootPart.CFrame.Position
+    local vector3 = Vector3.new(v185.x, 0, v185.z)
 
     if userFlag then
         local distance = (camera.Focus.Position - camera.CFrame.Position).Magnitude
 
         if math.max(4 * camera.HeadScale, 1) < distance then
-            return a179
+            return a178
         end
     end
 
     return vector3
 end
 
-function Class.OnHumanoidSeated(self, a190, a191)
+function Class.OnHumanoidSeated(self, a189, a190)
     --[[
       name: OnHumanoidSeated
-      line: 963
+      line: 962
     ]]
-    if a190 then
-        if a191 and a191:IsA("VehicleSeat") then
+    if a189 then
+        if a190 and a190:IsA("VehicleSeat") then
             if not self.vehicleController then
                 self.vehicleController = self.vehicleController.new()
             end
 
-            self.vehicleController:Enable(true, a191)
+            self.vehicleController:Enable(true, a190)
         end
     elseif self.vehicleController then
-        self.vehicleController:Enable(false, a191)
+        self.vehicleController:Enable(false, a190)
     end
 end
 
@@ -1281,7 +1283,7 @@ if userFlag12 then
     function Class.OnCharacterChanged(self, humanoid)
         --[[
           name: OnCharacterChanged
-          line: 979
+          line: 978
         ]]
         self.humanoid = humanoid
         self:UpdateMovementMode()
@@ -1296,27 +1298,27 @@ if userFlag12 then
         end
 
         self.humanoidSeatedConn = humanoid.Seated:Connect(
-            function(a194, a195)
+            function(a193, a194)
                 --[[
-                  line: 990
+                  line: 989
                   upvalues:
                     self (copy, index: 1)
                 ]]
-                self:OnHumanoidSeated(a194, a195)
+                self:OnHumanoidSeated(a193, a194)
             end
         )
     end
 else
-    function Class.OnCharacterAdded(self, a197)
+    function Class.OnCharacterAdded(self, a196)
         --[[
           name: OnCharacterAdded
-          line: 995
+          line: 994
         ]]
-        self.humanoid = a197:FindFirstChildOfClass("Humanoid")
+        self.humanoid = a196:FindFirstChildOfClass("Humanoid")
 
         while not self.humanoid do
-            a197.ChildAdded:wait()
-            self.humanoid = a197:FindFirstChildOfClass("Humanoid")
+            a196.ChildAdded:wait()
+            self.humanoid = a196:FindFirstChildOfClass("Humanoid")
         end
 
         if self.humanoidSeatedConn then
@@ -1325,22 +1327,22 @@ else
         end
 
         self.humanoidSeatedConn = self.humanoid.Seated:Connect(
-            function(a198, a199)
+            function(a197, a198)
                 --[[
-                  line: 1006
+                  line: 1005
                   upvalues:
                     self (copy, index: 1)
                 ]]
-                self:OnHumanoidSeated(a198, a199)
+                self:OnHumanoidSeated(a197, a198)
             end
         )
         self:UpdateMovementMode()
     end
 
-    function Class.OnCharacterRemoving(self, a201)
+    function Class.OnCharacterRemoving(self, a200)
         --[[
           name: OnCharacterRemoving
-          line: 1013
+          line: 1012
         ]]
         self.humanoid = nil
         self:UpdateMovementMode()
@@ -1350,7 +1352,7 @@ end
 function Class.UpdateTouchGuiVisibility(self)
     --[[
       name: UpdateTouchGuiVisibility
-      line: 1020
+      line: 1019
       upvalues:
         guiService (copy, index: 1)
         userInputService (copy, index: 2)
@@ -1371,7 +1373,7 @@ end
 function Class.SwitchToController(self, activeControlModule)
     --[[
       name: SwitchToController
-      line: 1041
+      line: 1040
     ]]
     if not activeControlModule then
         if self.activeController then
@@ -1402,7 +1404,7 @@ end
 function Class.UpdateMovementMode(self)
     --[[
       name: UpdateMovementMode
-      line: 1081
+      line: 1080
       upvalues:
         userInputService (copy, index: 1)
     ]]
@@ -1411,10 +1413,10 @@ function Class.UpdateMovementMode(self)
     if userInputService.PreferredInput ~= Enum.PreferredInput.Touch then
         self:SwitchToController((self:SelectComputerMovementModule()))
     else
-        local v207, v208 = self:SelectTouchModule()
+        local v206, v207 = self:SelectTouchModule()
 
-        if v208 and self.touchControlFrame then
-            self:SwitchToController(v207)
+        if v207 and self.touchControlFrame then
+            self:SwitchToController(v206)
         end
     end
 end
@@ -1422,7 +1424,7 @@ end
 function Class.CreateTouchGuiContainer(self)
     --[[
       name: CreateTouchGuiContainer
-      line: 1097
+      line: 1096
       upvalues:
         userFlag2 (copy, index: 1)
         userFlag9 (copy, index: 2)
@@ -1447,7 +1449,7 @@ function Class.CreateTouchGuiContainer(self)
     self.touchGui.ClipToDeviceSafeArea = false
     self.touchControlFrame = Instance.new("Frame")
     self.touchControlFrame.Name = "TouchControlFrame"
-    self.touchControlFrame.Size = UDim2.new(1, 0, 1, 0)
+    self.touchControlFrame.Size = UDim2.fromScale(1, 1)
     self.touchControlFrame.BackgroundTransparency = 1
     self.touchControlFrame.Parent = self.touchGui
     self.touchGui.Parent = self.playerGui
@@ -1456,7 +1458,7 @@ end
 function Class.CreateAbilitiesGuiContainer(self)
     --[[
       name: CreateAbilitiesGuiContainer
-      line: 1128
+      line: 1127
     ]]
     if not self.playerGui then
         return
@@ -1474,7 +1476,7 @@ function Class.CreateAbilitiesGuiContainer(self)
     self.abilitiesGui.ClipToDeviceSafeArea = false
     self.abilitiesFrame = Instance.new("Frame")
     self.abilitiesFrame.Name = "AbilitiesFrame"
-    self.abilitiesFrame.Size = UDim2.new(1, 0, 1, 0)
+    self.abilitiesFrame.Size = UDim2.fromScale(1, 1)
     self.abilitiesFrame.BackgroundTransparency = 1
     self.abilitiesFrame.Parent = self.abilitiesGui
     self.abilitiesGui.Parent = self.playerGui
@@ -1483,7 +1485,7 @@ end
 function Class.GetClickToMoveController(self)
     --[[
       name: GetClickToMoveController
-      line: 1153
+      line: 1152
       upvalues:
         ClickToMoveController (copy, index: 1)
     ]]
@@ -1494,10 +1496,10 @@ function Class.GetClickToMoveController(self)
     return self.controllers[ClickToMoveController]
 end
 
-function Class.ProcessInputs(self, a213, a214)
+function Class.ProcessInputs(self, a212)
     --[[
       name: ProcessInputs
-      line: 1160
+      line: 1159
       upvalues:
         userFlag2 (copy, index: 1)
         AvatarAbilitiesInterface (ref,  index: 2)
@@ -1505,23 +1507,23 @@ function Class.ProcessInputs(self, a213, a214)
         v30 (copy, index: 4)
     ]]
     if userFlag2 then
-        local v215 = AvatarAbilitiesInterface.get(a213)
+        local v213 = AvatarAbilitiesInterface.get(a212)
 
-        if not v215:isEnabled() then
+        if not v213:isEnabled() then
             if userFlag4 then
-                v30.processPCSInputs(a213)
+                v30.processPCSInputs(a212)
                 return
             end
 
-            v30.SendInputToHumanoidForServerAuth(a213)
+            v30.SendInputToHumanoidForServerAuth(a212)
         end
     else
         if userFlag4 then
-            v30.processPCSInputs(a213)
+            v30.processPCSInputs(a212)
             return
         end
 
-        local character = a213.Character
+        local character = a212.Character
         if character == nil then
             return
         end
@@ -1531,7 +1533,7 @@ function Class.ProcessInputs(self, a213, a214)
             return
         end
 
-        local inputContexts = a213:FindFirstChild("InputContexts")
+        local inputContexts = a212:FindFirstChild("InputContexts")
         if inputContexts == nil then
             return
         end
@@ -1545,53 +1547,53 @@ function Class.ProcessInputs(self, a213, a214)
         local rotationAction = characterContext.RotationAction
         local jumpAction = characterContext.JumpAction
 
-        local function isValidInput2D(a224)
+        local function isValidInput2D(a222)
             --[[
               name: isValidInput2D
-              line: 1196
+              line: 1195
+            ]]
+            return not (a222.X ~= a222.X
+                or a222.Y ~= a222.Y
+                or a222.X == math.huge
+                or (a222.Y == math.huge))
+        end
+
+        local function isValidInput3D(a224)
+            --[[
+              name: isValidInput3D
+              line: 1204
             ]]
             return not (a224.X ~= a224.X
                 or a224.Y ~= a224.Y
+                or a224.Z ~= a224.Z
                 or a224.X == math.huge
-                or (a224.Y == math.huge))
+                or a224.Y == math.huge
+                or (a224.Z == math.huge))
         end
 
-        local function isValidInput3D(a226)
-            --[[
-              name: isValidInput3D
-              line: 1205
-            ]]
-            return not (a226.X ~= a226.X
-                or a226.Y ~= a226.Y
-                or a226.Z ~= a226.Z
-                or a226.X == math.huge
-                or a226.Y == math.huge
-                or (a226.Z == math.huge))
-        end
+        local v225 = if moveAction ~= nil then moveAction:GetState() else Vector2.new(0, 0)
+        local v226 = a212:GetCameraState().CFrame.LookVector
 
-        local v227 = if moveAction ~= nil then moveAction:GetState() else Vector2.new(0, 0)
-        local v228 = a213:GetCameraState().CFrame.LookVector
-
-        if v227.X == v227.X
-            and v227.Y == v227.Y
-            and v227.X ~= math.huge
-            and v227.Y ~= math.huge
-            and v228.X == v228.X
-            and v228.Y == v228.Y
-            and v228.Z == v228.Z
-            and v228.X ~= math.huge
-            and v228.Y ~= math.huge
-            and v228.Z ~= math.huge
-            and 0 < v228.Magnitude
+        if v225.X == v225.X
+            and v225.Y == v225.Y
+            and v225.X ~= math.huge
+            and v225.Y ~= math.huge
+            and v226.X == v226.X
+            and v226.Y == v226.Y
+            and v226.Z == v226.Z
+            and v226.X ~= math.huge
+            and v226.Y ~= math.huge
+            and v226.Z ~= math.huge
+            and 0 < v226.Magnitude
         then
             local state = humanoid:GetState()
 
             if state ~= Enum.HumanoidStateType.Swimming then
-                v228 = Vector3.new(v228.X, 0, v228.Z).Unit
+                v226 = Vector3.new(v226.X, 0, v226.Z).Unit
             end
 
-            local unit = v228:Cross(Vector3.new(0, 1, 0)).Unit
-            humanoid:Move(v228 * v227.Y + (unit * v227.X))
+            local unit = v226:Cross(Vector3.new(0, 1, 0)).Unit
+            humanoid:Move(v226 * v225.Y + (unit * v225.X))
 
             if rotationAction:GetState() then
                 humanoid.AutoRotate = false
@@ -1601,7 +1603,7 @@ function Class.ProcessInputs(self, a213, a214)
                     and not humanoid.Sit
                     and not humanoid.RootPart:IsGrounded()
                 then
-                    humanoid.RootPart.CFrame = CFrame.new(humanoid.RootPart.CFrame.Position, humanoid.RootPart.CFrame.Position + v228)
+                    humanoid.RootPart.CFrame = CFrame.new(humanoid.RootPart.CFrame.Position, humanoid.RootPart.CFrame.Position + v226)
                 end
             else
                 humanoid.AutoRotate = true

@@ -4,7 +4,6 @@ local guiService = game:GetService("GuiService")
 local v4 = UserSettings():GetService("UserGameSettings")
 local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
 local v6 = CommonUtils.get("ConnectionUtil")
-CommonUtils.get("FlagUtil")
 local CameraUtils = require(script.Parent:WaitForChild("CameraUtils"))
 local ZoomController = require(script.Parent:WaitForChild("ZoomController"))
 local CameraToggleStateController = require(script.Parent:WaitForChild("CameraToggleStateController"))
@@ -20,7 +19,7 @@ Class.__index = Class
 function Class.new()
     --[[
       name: new
-      line: 77
+      line: 76
       upvalues:
         Class (copy, index: 1)
         v6 (copy, index: 2)
@@ -60,7 +59,7 @@ function Class.new()
     v17.gamepadZoomPressConnection = cameraGamepadZoomAction.Pressed:Connect(
         function()
             --[[
-              line: 126
+              line: 125
               upvalues:
                 v17 (copy, index: 1)
             ]]
@@ -77,7 +76,7 @@ end
 function Class.GetModuleName(a18)
     --[[
       name: GetModuleName
-      line: 139
+      line: 138
     ]]
     return "BaseCamera"
 end
@@ -85,7 +84,7 @@ end
 local function onSelectedObjectChanged()
     --[[
       name: onSelectedObjectChanged
-      line: 143
+      line: 142
       upvalues:
         cameraGamepadZoomAction (copy, index: 1)
         guiService (copy, index: 2)
@@ -96,7 +95,7 @@ end
 function Class._setUpConfigurations(self)
     --[[
       name: _setUpConfigurations
-      line: 147
+      line: 146
       upvalues:
         localPlayer (copy, index: 1)
         guiService (copy, index: 2)
@@ -107,7 +106,7 @@ function Class._setUpConfigurations(self)
         localPlayer.CharacterAdded:Connect(
             function(character: Model)
                 --[[
-                  line: 150
+                  line: 149
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -121,7 +120,7 @@ function Class._setUpConfigurations(self)
         localPlayer:GetPropertyChangedSignal("CameraMode"):Connect(
             function()
                 --[[
-                  line: 158
+                  line: 157
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -134,7 +133,7 @@ function Class._setUpConfigurations(self)
         localPlayer:GetPropertyChangedSignal("CameraMinZoomDistance"):Connect(
             function()
                 --[[
-                  line: 164
+                  line: 163
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -147,7 +146,7 @@ function Class._setUpConfigurations(self)
         localPlayer:GetPropertyChangedSignal("CameraMaxZoomDistance"):Connect(
             function()
                 --[[
-                  line: 170
+                  line: 169
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -160,7 +159,7 @@ function Class._setUpConfigurations(self)
         guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
             function()
                 --[[
-                  line: 176
+                  line: 175
                   upvalues:
                     cameraGamepadZoomAction (copy, index: 1)
                     guiService (copy, index: 2)
@@ -175,7 +174,7 @@ end
 function Class.OnCharacterAdded(self, a23)
     --[[
       name: OnCharacterAdded
-      line: 183
+      line: 182
     ]]
     local v24 = self.resetCameraAngle or self:GetEnabled()
     self.resetCameraAngle = v24
@@ -185,7 +184,7 @@ end
 function Class.GetHumanoidRootPart(self)
     --[[
       name: GetHumanoidRootPart
-      line: 190
+      line: 189
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -201,7 +200,7 @@ end
 function Class.GetSubjectCFrame(self)
     --[[
       name: GetSubjectCFrame
-      line: 202
+      line: 201
     ]]
     local v28 = self.lastSubjectCFrame
     local v29 = workspace.CurrentCamera
@@ -262,7 +261,7 @@ end
 function Class.GetSubjectVelocity(a37)
     --[[
       name: GetSubjectVelocity
-      line: 273
+      line: 272
     ]]
     local v38 = workspace.CurrentCamera
     v38 = v38
@@ -271,6 +270,7 @@ function Class.GetSubjectVelocity(a37)
     if not v38 then
         return Vector3.new(0, 0, 0)
     end
+
     if v38:IsA("BasePart") then
         return v38.Velocity
     end
@@ -291,7 +291,7 @@ end
 function Class.GetSubjectRotVelocity(a41)
     --[[
       name: GetSubjectRotVelocity
-      line: 300
+      line: 299
     ]]
     local v42 = workspace.CurrentCamera
     v42 = v42
@@ -300,6 +300,7 @@ function Class.GetSubjectRotVelocity(a41)
     if not v42 then
         return Vector3.new(0, 0, 0)
     end
+
     if v42:IsA("BasePart") then
         return v42.RotVelocity
     end
@@ -320,7 +321,7 @@ end
 function Class.StepZoom(self, a46)
     --[[
       name: StepZoom
-      line: 327
+      line: 326
       upvalues:
         CameraInput (copy, index: 1)
         ZoomController (copy, index: 2)
@@ -344,7 +345,7 @@ end
 function Class.GetSubjectPosition(self)
     --[[
       name: GetSubjectPosition
-      line: 352
+      line: 351
     ]]
     local v51 = self.lastSubjectPosition
     local v52 = game.Workspace.CurrentCamera
@@ -407,7 +408,7 @@ end
 function Class.OnCurrentCameraChanged(self)
     --[[
       name: OnCurrentCameraChanged
-      line: 430
+      line: 429
     ]]
     if self.cameraSubjectChangedConn then
         self.cameraSubjectChangedConn:Disconnect()
@@ -418,7 +419,7 @@ function Class.OnCurrentCameraChanged(self)
         self.cameraSubjectChangedConn = camera:GetPropertyChangedSignal("CameraSubject"):Connect(
             function()
                 --[[
-                  line: 439
+                  line: 438
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -432,7 +433,7 @@ end
 function Class.OnPlayerCameraPropertyChange(self)
     --[[
       name: OnPlayerCameraPropertyChange
-      line: 446
+      line: 445
     ]]
     self:SetCameraToSubjectDistance(self.currentSubjectDistance)
 end
@@ -440,7 +441,7 @@ end
 function Class.InputTranslationToCameraAngleChange(a62, a63, a64)
     --[[
       name: InputTranslationToCameraAngleChange
-      line: 451
+      line: 450
     ]]
     return a63 * a64
 end
@@ -448,7 +449,7 @@ end
 function Class.GamepadZoomPress(self)
     --[[
       name: GamepadZoomPress
-      line: 457
+      line: 456
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -488,7 +489,7 @@ end
 function Class.Enable(self, enabled)
     --[[
       name: Enable
-      line: 494
+      line: 493
     ]]
     if self.enabled ~= enabled then
         self.enabled = enabled
@@ -499,7 +500,7 @@ end
 function Class.OnEnabledChanged(self)
     --[[
       name: OnEnabledChanged
-      line: 502
+      line: 501
       upvalues:
         CameraInput (copy, index: 1)
         cameraGamepadZoomAction (copy, index: 2)
@@ -534,7 +535,7 @@ function Class.OnEnabledChanged(self)
     self.cameraChangedConn = workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(
         function()
             --[[
-              line: 521
+              line: 520
               upvalues:
                 self (copy, index: 1)
             ]]
@@ -547,7 +548,7 @@ end
 function Class.GetEnabled(self)
     --[[
       name: GetEnabled
-      line: 536
+      line: 535
     ]]
     return self.enabled
 end
@@ -555,7 +556,7 @@ end
 function Class.Cleanup(self)
     --[[
       name: Cleanup
-      line: 540
+      line: 539
       upvalues:
         CameraUtils (copy, index: 1)
     ]]
@@ -577,7 +578,7 @@ end
 function Class.UpdateMouseBehavior(self)
     --[[
       name: UpdateMouseBehavior
-      line: 557
+      line: 556
       upvalues:
         v4 (copy, index: 1)
         CameraUI (copy, index: 2)
@@ -622,7 +623,7 @@ end
 function Class.UpdateForDistancePropertyChange(self)
     --[[
       name: UpdateForDistancePropertyChange
-      line: 585
+      line: 584
     ]]
     self:SetCameraToSubjectDistance(self.currentSubjectDistance)
 end
@@ -630,7 +631,7 @@ end
 function Class.SetCameraToSubjectDistance(self, cameraToSubjectDistance: number)
     --[[
       name: SetCameraToSubjectDistance
-      line: 591
+      line: 590
       upvalues:
         localPlayer (copy, index: 1)
         ZoomController (copy, index: 2)
@@ -669,7 +670,7 @@ end
 function Class.SetCameraType(self, cameraType)
     --[[
       name: SetCameraType
-      line: 629
+      line: 628
     ]]
     self.cameraType = cameraType
 end
@@ -677,7 +678,7 @@ end
 function Class.GetCameraType(self)
     --[[
       name: GetCameraType
-      line: 634
+      line: 633
     ]]
     return self.cameraType
 end
@@ -685,7 +686,7 @@ end
 function Class.SetCameraMovementMode(self, cameraMovementMode)
     --[[
       name: SetCameraMovementMode
-      line: 639
+      line: 638
     ]]
     self.cameraMovementMode = cameraMovementMode
 end
@@ -693,7 +694,7 @@ end
 function Class.GetCameraMovementMode(self)
     --[[
       name: GetCameraMovementMode
-      line: 643
+      line: 642
     ]]
     return self.cameraMovementMode
 end
@@ -701,7 +702,7 @@ end
 function Class.SetIsMouseLocked(self, isMouseLocked)
     --[[
       name: SetIsMouseLocked
-      line: 647
+      line: 646
     ]]
     self.inMouseLockedMode = isMouseLocked
 end
@@ -709,7 +710,7 @@ end
 function Class.GetIsMouseLocked(self)
     --[[
       name: GetIsMouseLocked
-      line: 651
+      line: 650
     ]]
     return self.inMouseLockedMode
 end
@@ -717,7 +718,7 @@ end
 function Class.SetMouseLockOffset(self, mouseLockOffset)
     --[[
       name: SetMouseLockOffset
-      line: 655
+      line: 654
     ]]
     self.mouseLockOffset = mouseLockOffset
 end
@@ -725,7 +726,7 @@ end
 function Class.GetMouseLockOffset(self)
     --[[
       name: GetMouseLockOffset
-      line: 659
+      line: 658
     ]]
     return self.mouseLockOffset
 end
@@ -733,7 +734,7 @@ end
 function Class.InFirstPerson(self)
     --[[
       name: InFirstPerson
-      line: 663
+      line: 662
     ]]
     return self.inFirstPerson
 end
@@ -741,7 +742,7 @@ end
 function Class.EnterFirstPerson(self)
     --[[
       name: EnterFirstPerson
-      line: 667
+      line: 666
     ]]
     self.inFirstPerson = true
     self:UpdateMouseBehavior()
@@ -750,7 +751,7 @@ end
 function Class.LeaveFirstPerson(self)
     --[[
       name: LeaveFirstPerson
-      line: 672
+      line: 671
     ]]
     self.inFirstPerson = false
     self:UpdateMouseBehavior()
@@ -759,7 +760,7 @@ end
 function Class.GetCameraToSubjectDistance(self)
     --[[
       name: GetCameraToSubjectDistance
-      line: 678
+      line: 677
     ]]
     return self.currentSubjectDistance
 end
@@ -767,7 +768,7 @@ end
 function Class.GetMeasuredDistanceToFocus(a100)
     --[[
       name: GetMeasuredDistanceToFocus
-      line: 685
+      line: 684
     ]]
     return if const camera = game.Workspace.CurrentCamera then (camera.CoordinateFrame.Position - camera.Focus.Position).magnitude else nil
 end
@@ -775,7 +776,7 @@ end
 function Class.GetCameraLookVector(a102)
     --[[
       name: GetCameraLookVector
-      line: 693
+      line: 692
     ]]
     return game.Workspace.CurrentCamera and game.Workspace.CurrentCamera.CFrame.LookVector
         or Vector3.new(0, 0, 1)
@@ -784,7 +785,7 @@ end
 function Class.CalculateNewLookCFrameFromArg(a103, a104, a105)
     --[[
       name: CalculateNewLookCFrameFromArg
-      line: 697
+      line: 696
     ]]
     local v106 = a104 or a103:GetCameraLookVector()
     local v107 = math.asin(v106.Y)
@@ -798,7 +799,7 @@ end
 function Class.CalculateNewLookVectorFromArg(a110, a111, a112)
     --[[
       name: CalculateNewLookVectorFromArg
-      line: 709
+      line: 708
     ]]
     local v113 = a110:CalculateNewLookCFrameFromArg(a111, a112)
     return v113.LookVector
@@ -807,7 +808,7 @@ end
 function Class.CalculateNewLookVectorVRFromArg(self, a115)
     --[[
       name: CalculateNewLookVectorVRFromArg
-      line: 714
+      line: 713
     ]]
     local unit = ((self:GetSubjectPosition() - game.Workspace.CurrentCamera.CFrame.Position) * Vector3.new(1, 0, 1)).unit
     local vector2 = Vector2.new(a115.X, 0)
@@ -819,7 +820,7 @@ end
 function Class.GetHumanoid(self)
     --[[
       name: GetHumanoid
-      line: 728
+      line: 727
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -844,7 +845,7 @@ end
 function Class.OnNewCameraSubject(self)
     --[[
       name: OnNewCameraSubject
-      line: 746
+      line: 745
     ]]
     if self.subjectStateChangedConn then
         self.subjectStateChangedConn:Disconnect()
@@ -855,7 +856,7 @@ end
 function Class.IsInFirstPerson(self)
     --[[
       name: IsInFirstPerson
-      line: 753
+      line: 752
     ]]
     return self.inFirstPerson
 end
@@ -863,7 +864,7 @@ end
 function Class.Update(a125, a126)
     --[[
       name: Update
-      line: 757
+      line: 756
     ]]
     error("BaseCamera:Update() This is a virtual function that should never be getting called.", 2)
 end
@@ -871,7 +872,7 @@ end
 function Class.GetCameraHeight(self)
     --[[
       name: GetCameraHeight
-      line: 761
+      line: 760
       upvalues:
         vrService (copy, index: 1)
     ]]

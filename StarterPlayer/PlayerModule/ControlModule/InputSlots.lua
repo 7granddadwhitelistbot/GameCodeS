@@ -3,7 +3,6 @@ local v2 = CommonUtils.get("FlagUtil")
 local starterPlayer = game:GetService("StarterPlayer")
 local players = game:GetService("Players")
 local runService = game:GetService("RunService")
-UserSettings():GetService("UserGameSettings")
 local userInputService = game:GetService("UserInputService")
 local InputReplication = require(script.Parent:WaitForChild("InputReplication"))
 local AvatarAbilitiesInterface = require(script.Parent:WaitForChild("AvatarAbilitiesInterface"))
@@ -29,7 +28,7 @@ local bindableEvent2 = Instance.new("BindableEvent")
 local function shallow_equal(a26, a27)
     --[[
       name: shallow_equal
-      line: 44
+      line: 43
     ]]
     if a26 == a27 then
         return true
@@ -53,7 +52,7 @@ end
 local function findInSparseTable(a33, a34)
     --[[
       name: findInSparseTable
-      line: 61
+      line: 60
     ]]
     for v35, v36 in a33 do
         if v36 == a34 then
@@ -69,7 +68,7 @@ local v37 = {"ButtonAssetId", "ButtonPressedAssetId", "ButtonInvalidAssetId"}
 local function updateAbilityActionMetadata()
     --[[
       name: updateAbilityActionMetadata
-      line: 72
+      line: 71
       upvalues:
         v19 (copy, index: 1)
         v15 (copy, index: 2)
@@ -90,7 +89,7 @@ local function updateAbilityActionMetadata()
             updateAction = function(a46)
                 --[[
                   name: updateAction
-                  line: 81
+                  line: 80
                   upvalues:
                     enabled (copy, index: 1)
                     displayName (copy, index: 2)
@@ -127,7 +126,7 @@ end
 function Class.GetNumAbilitySlots()
     --[[
       name: GetNumAbilitySlots
-      line: 102
+      line: 101
     ]]
     return 11
 end
@@ -135,7 +134,7 @@ end
 function Class.GetNumOverflowSlots()
     --[[
       name: GetNumOverflowSlots
-      line: 106
+      line: 105
     ]]
     return 3
 end
@@ -143,7 +142,7 @@ end
 function Class.getOverflowScrollIndex()
     --[[
       name: getOverflowScrollIndex
-      line: 110
+      line: 109
       upvalues:
         v23 (ref, index: 1)
     ]]
@@ -153,7 +152,7 @@ end
 function Class.setOverflowScrollIndex(overflowScrollIndex: number)
     --[[
       name: setOverflowScrollIndex
-      line: 114
+      line: 113
       upvalues:
         v23 (ref,  index: 1)
         v16 (ref,  index: 2)
@@ -170,7 +169,7 @@ end
 function Class.getScrollIndexChangedEvent()
     --[[
       name: getScrollIndexChangedEvent
-      line: 122
+      line: 121
       upvalues:
         bindableEvent2 (copy, index: 1)
     ]]
@@ -180,7 +179,7 @@ end
 function Class.setupSlotActions(a54, a55, a56)
     --[[
       name: setupSlotActions
-      line: 126
+      line: 125
       upvalues:
         userFlag (copy, index: 1)
         userFlag3 (copy, index: 2)
@@ -206,7 +205,7 @@ function Class.setupSlotActions(a54, a55, a56)
     local function getAbilityAction(a58)
         --[[
           name: getAbilityAction
-          line: 127
+          line: 126
           upvalues:
             userFlag (copy, index: 1)
             a55 (ref,  index: 2)
@@ -225,7 +224,7 @@ function Class.setupSlotActions(a54, a55, a56)
             runService:BindToAnimation(
                 function(a61)
                     --[[
-                      line: 148
+                      line: 147
                       upvalues:
                         v9 (copy, index: 1)
                         InputReplication (copy, index: 2)
@@ -242,7 +241,7 @@ function Class.setupSlotActions(a54, a55, a56)
             runService:BindToSimulation(
                 function(a62)
                     --[[
-                      line: 155
+                      line: 154
                       upvalues:
                         v9 (copy, index: 1)
                         InputReplication (copy, index: 2)
@@ -263,7 +262,7 @@ function Class.setupSlotActions(a54, a55, a56)
     local function updateSlotMap()
         --[[
           name: updateSlotMap
-          line: 166
+          line: 165
           upvalues:
             v15 (copy, index: 1)
             v16 (ref,  index: 2)
@@ -407,7 +406,7 @@ function Class.setupSlotActions(a54, a55, a56)
             v16,
             function(left, right)
                 --[[
-                  line: 263
+                  line: 262
                   upvalues:
                     v17 (copy, index: 1)
                 ]]
@@ -493,7 +492,7 @@ function Class.setupSlotActions(a54, a55, a56)
     local function UpdateAbilityInPCS(a119, a120, a121)
         --[[
           name: UpdateAbilityInPCS
-          line: 285
+          line: 284
           upvalues:
             userFlag2 (copy, index: 1)
             v13 (copy, index: 2)
@@ -517,7 +516,7 @@ function Class.setupSlotActions(a54, a55, a56)
     local function resolveHeldAbility(a127, key, value, a130)
         --[[
           name: resolveHeldAbility
-          line: 306
+          line: 305
         ]]
         if a130 then
             a127[key] = value
@@ -540,7 +539,7 @@ function Class.setupSlotActions(a54, a55, a56)
     local function resolveAndWireActions()
         --[[
           name: resolveAndWireActions
-          line: 318
+          line: 317
           upvalues:
             count2 (ref,  index: 1)
             v132 (copy, index: 2)
@@ -593,7 +592,7 @@ function Class.setupSlotActions(a54, a55, a56)
                 v143.StateChanged:Connect(
                     function(a144)
                         --[[
-                          line: 352
+                          line: 351
                           upvalues:
                             v124 (copy, index: 1)
                             index (copy, index: 2)
@@ -647,7 +646,7 @@ function Class.setupSlotActions(a54, a55, a56)
                     v152.StateChanged:Connect(
                         function(a153)
                             --[[
-                              line: 382
+                              line: 381
                               upvalues:
                                 v125 (copy, index: 1)
                                 index (copy, index: 2)
@@ -687,7 +686,7 @@ function Class.setupSlotActions(a54, a55, a56)
         a56:subscribe("SERVER_AUTHORITY_CHANGED"):Connect(
             function(a158)
                 --[[
-                  line: 403
+                  line: 402
                   upvalues:
                     a55 (ref,  index: 1)
                     resolveAndWireActions (copy, index: 2)
@@ -706,7 +705,7 @@ end
 function Class.GetSlotMapChangedSignal()
     --[[
       name: GetSlotMapChangedSignal
-      line: 413
+      line: 412
       upvalues:
         bindableEvent (copy, index: 1)
     ]]
@@ -716,7 +715,7 @@ end
 function Class.GetSlotMap()
     --[[
       name: GetSlotMap
-      line: 417
+      line: 416
       upvalues:
         v15 (copy, index: 1)
     ]]
@@ -726,7 +725,7 @@ end
 function Class.GetAbilitiesInOverflow()
     --[[
       name: GetAbilitiesInOverflow
-      line: 421
+      line: 420
       upvalues:
         v16 (ref, index: 1)
     ]]
@@ -736,7 +735,7 @@ end
 function Class.GetActionInSlot(key)
     --[[
       name: GetActionInSlot
-      line: 425
+      line: 424
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -746,7 +745,7 @@ end
 function Class.GetOverflowAction(key)
     --[[
       name: GetOverflowAction
-      line: 429
+      line: 428
       upvalues:
         v21 (copy, index: 1)
     ]]

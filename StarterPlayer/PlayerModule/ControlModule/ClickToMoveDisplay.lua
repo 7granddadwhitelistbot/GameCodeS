@@ -2,7 +2,7 @@ local v1 = {}
 local image = "rbxasset://textures/ui/traildot.png"
 local image2 = "rbxasset://textures/ui/waypoint.png"
 local alwaysOnTop = false
-local size = UDim2.new(0, 42, 0, 50)
+local size = UDim2.fromOffset(42, 50)
 local sizeOffset = Vector2.new(0, 0.5)
 local sizeOffset2 = Vector2.new(0, 1)
 local sizeOffset3 = Vector2.new(0, 0.5)
@@ -15,15 +15,12 @@ local players = game:GetService("Players")
 local tweenService = game:GetService("TweenService")
 local runService = game:GetService("RunService")
 local workspace = game:GetService("Workspace")
-local CommonUtils = require(script.Parent.Parent:WaitForChild("CommonUtils"))
-local v18 = CommonUtils.get("FlagUtil")
-local userFlag = v18.getUserFlag("UserRaycastUpdateAPI2")
 local localPlayer = players.LocalPlayer
 
 local function CreateWaypointTemplates()
     --[[
       name: CreateWaypointTemplates
-      line: 55
+      line: 50
       upvalues:
         size2 (ref,  index: 1)
         alwaysOnTop (ref,  index: 2)
@@ -77,7 +74,7 @@ local function CreateWaypointTemplates()
     local imageLabel = Instance.new("ImageLabel")
     imageLabel.Image = image2
     imageLabel.BackgroundTransparency = 1
-    imageLabel.Size = UDim2.new(1, 0, 1, 0)
+    imageLabel.Size = UDim2.fromScale(1, 1)
     imageLabel.Parent = endWaypointBillboard
 
     local failureWaypoint = Instance.new("Part")
@@ -108,25 +105,25 @@ local function CreateWaypointTemplates()
     local parent = Instance.new("Frame")
     parent.BackgroundTransparency = 1
     parent.Size = UDim2.new(0, 0, 0, 0)
-    parent.Position = UDim2.new(0.5, 0, 1, 0)
+    parent.Position = UDim2.fromScale(0.5, 1)
     parent.Parent = failureWaypointBillboard
 
     local imageLabel2 = Instance.new("ImageLabel")
     imageLabel2.Image = image2
     imageLabel2.BackgroundTransparency = 1
-    imageLabel2.Position = UDim2.new(0, -size.X.Offset / 2, 0, -size.Y.Offset)
+    imageLabel2.Position = UDim2.fromOffset(-size.X.Offset / 2, -size.Y.Offset)
     imageLabel2.Size = size
     imageLabel2.Parent = parent
 
     return trailDot, endWaypoint, failureWaypoint
 end
 
-local waypointTemplates, v34, v35 = CreateWaypointTemplates()
+local waypointTemplates, v31, v32 = CreateWaypointTemplates()
 
 local function getTrailDotParent()
     --[[
       name: getTrailDotParent
-      line: 139
+      line: 134
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -141,45 +138,28 @@ local function getTrailDotParent()
     return clickToMoveDisplay
 end
 
-local function placePathWaypoint(a40, a41)
+local function placePathWaypoint(a37, a38)
     --[[
       name: placePathWaypoint
-      line: 150
+      line: 145
       upvalues:
-        userFlag (copy, index: 1)
-        raycastParams (copy, index: 2)
-        workspace (copy, index: 3)
-        localPlayer (copy, index: 4)
+        raycastParams (copy, index: 1)
+        workspace (copy, index: 2)
+        localPlayer (copy, index: 3)
     ]]
-    if userFlag then
-        raycastParams.FilterDescendantsInstances = {workspace.CurrentCamera, localPlayer.Character}
+    raycastParams.FilterDescendantsInstances = {workspace.CurrentCamera, localPlayer.Character}
 
-        if const raycastResult = workspace:Raycast(a41 + Vector3.new(0, 2.5, 0), Vector3.new(-0, -10, -0), raycastParams) then
-            a40.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
-            local camera = workspace.CurrentCamera
-            local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
-            if not clickToMoveDisplay then
-                clickToMoveDisplay = Instance.new("Model")
-                clickToMoveDisplay.Name = "ClickToMoveDisplay"
-                clickToMoveDisplay.Parent = camera
-            end
-
-            a40.Parent = clickToMoveDisplay
+    if const raycastResult = workspace:Raycast(a38 + Vector3.new(0, 2.5, 0), Vector3.new(-0, -10, -0), raycastParams) then
+        a37.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
+        local camera = workspace.CurrentCamera
+        local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
+        if not clickToMoveDisplay then
+            clickToMoveDisplay = Instance.new("Model")
+            clickToMoveDisplay.Name = "ClickToMoveDisplay"
+            clickToMoveDisplay.Parent = camera
         end
-    else
-        local partOnRay, v46, v47 = workspace:FindPartOnRayWithIgnoreList(Ray.new(a41 + Vector3.new(0, 2.5, 0), Vector3.new(0, -10, 0)), {workspace.CurrentCamera, localPlayer.Character})
-        if partOnRay then
-            a40.CFrame = CFrame.new(v46, v46 + v47)
-            local camera = workspace.CurrentCamera
-            local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
-            if not clickToMoveDisplay then
-                clickToMoveDisplay = Instance.new("Model")
-                clickToMoveDisplay.Name = "ClickToMoveDisplay"
-                clickToMoveDisplay.Parent = camera
-            end
 
-            a40.Parent = clickToMoveDisplay
-        end
+        a37.Parent = clickToMoveDisplay
     end
 end
 
@@ -189,36 +169,36 @@ Class.__index = Class
 function Class.Destroy(self)
     --[[
       name: Destroy
-      line: 173
+      line: 158
     ]]
     self.DisplayModel:Destroy()
 end
 
-function Class.NewDisplayModel(self, a53)
+function Class.NewDisplayModel(self, a45)
     --[[
       name: NewDisplayModel
-      line: 177
+      line: 162
       upvalues:
         waypointTemplates (ref,  index: 1)
         placePathWaypoint (copy, index: 2)
     ]]
     local waypointTemplates2 = waypointTemplates:Clone()
-    placePathWaypoint(waypointTemplates2, a53)
+    placePathWaypoint(waypointTemplates2, a45)
 
     return waypointTemplates2
 end
 
-function Class.new(a55, closestWayPoint)
+function Class.new(a47, closestWayPoint)
     --[[
       name: new
-      line: 183
+      line: 168
       upvalues:
         Class (copy, index: 1)
     ]]
-    local v57 = setmetatable({}, Class)
-    v57.DisplayModel = v57:NewDisplayModel(a55)
-    v57.ClosestWayPoint = closestWayPoint
-    return v57
+    local v49 = setmetatable({}, Class)
+    v49.DisplayModel = v49:NewDisplayModel(a47)
+    v49.ClosestWayPoint = closestWayPoint
+    return v49
 end
 
 local Class2 = {}
@@ -227,31 +207,31 @@ Class2.__index = Class2
 function Class2.Destroy(self)
     --[[
       name: Destroy
-      line: 195
+      line: 180
     ]]
     self.Destroyed = true
     self.Tween:Cancel()
     self.DisplayModel:Destroy()
 end
 
-function Class2.NewDisplayModel(self, a61)
+function Class2.NewDisplayModel(self, a53)
     --[[
       name: NewDisplayModel
-      line: 201
+      line: 186
       upvalues:
-        v34 (ref,  index: 1)
+        v31 (ref,  index: 1)
         placePathWaypoint (copy, index: 2)
     ]]
-    local v62 = v34:Clone()
-    placePathWaypoint(v62, a61)
+    local v54 = v31:Clone()
+    placePathWaypoint(v54, a53)
 
-    return v62
+    return v54
 end
 
 function Class2.CreateTween(self)
     --[[
       name: CreateTween
-      line: 207
+      line: 192
       upvalues:
         tweenService (copy, index: 1)
         sizeOffset2 (copy, index: 2)
@@ -263,16 +243,16 @@ function Class2.CreateTween(self)
     return tween
 end
 
-function Class2.TweenInFrom(self, a67)
+function Class2.TweenInFrom(self, a59)
     --[[
       name: TweenInFrom
-      line: 218
+      line: 203
       upvalues:
         tweenService (copy, index: 1)
     ]]
     local position = self.DisplayModel.Position
-    local v69 = a67 - position
-    self.DisplayModel.EndWaypointBillboard.StudsOffset = Vector3.new(0, v69.Y, 0)
+    local v61 = a59 - position
+    self.DisplayModel.EndWaypointBillboard.StudsOffset = Vector3.new(0, v61.Y, 0)
     local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
     local tween = tweenService:Create(self.DisplayModel.EndWaypointBillboard, tweenInfo, {StudsOffset = Vector3.new(0, 0, 0)})
     tween:Play()
@@ -280,41 +260,41 @@ function Class2.TweenInFrom(self, a67)
     return tween
 end
 
-function Class2.new(a72, closestWayPoint, a74)
+function Class2.new(a64, closestWayPoint, a66)
     --[[
       name: new
-      line: 229
+      line: 214
       upvalues:
         Class2 (copy, index: 1)
     ]]
-    local v75 = setmetatable({}, Class2)
-    v75.DisplayModel = v75:NewDisplayModel(a72)
-    v75.Destroyed = false
+    local v67 = setmetatable({}, Class2)
+    v67.DisplayModel = v67:NewDisplayModel(a64)
+    v67.Destroyed = false
 
-    if not a74 or not (5 < (a74 - a72).Magnitude) then
-        v75.Tween = v75:CreateTween()
+    if not a66 or not (5 < (a66 - a64).Magnitude) then
+        v67.Tween = v67:CreateTween()
     else
-        v75.Tween = v75:TweenInFrom(a74)
+        v67.Tween = v67:TweenInFrom(a66)
 
         coroutine.wrap(
             function()
                 --[[
-                  line: 236
+                  line: 221
                   upvalues:
-                    v75 (copy, index: 1)
+                    v67 (copy, index: 1)
                 ]]
-                v75.Tween.Completed:Wait()
+                v67.Tween.Completed:Wait()
 
-                if not v75.Destroyed then
-                    v75.Tween = v75:CreateTween()
+                if not v67.Destroyed then
+                    v67.Tween = v67:CreateTween()
                 end
             end
         )()
     end
 
-    v75.ClosestWayPoint = closestWayPoint
+    v67.ClosestWayPoint = closestWayPoint
 
-    return v75
+    return v67
 end
 
 local Class3 = {}
@@ -323,7 +303,7 @@ Class3.__index = Class3
 function Class3.Hide(self)
     --[[
       name: Hide
-      line: 253
+      line: 238
     ]]
     self.DisplayModel.Parent = nil
 end
@@ -331,66 +311,46 @@ end
 function Class3.Destroy(self)
     --[[
       name: Destroy
-      line: 257
+      line: 242
     ]]
     self.DisplayModel:Destroy()
 end
 
-function Class3.NewDisplayModel(self, a80)
+function Class3.NewDisplayModel(self, a72)
     --[[
       name: NewDisplayModel
-      line: 261
+      line: 246
       upvalues:
-        v35 (ref,  index: 1)
+        v32 (ref,  index: 1)
         placePathWaypoint (copy, index: 2)
-        userFlag (copy, index: 3)
-        raycastParams (copy, index: 4)
-        workspace (copy, index: 5)
-        localPlayer (copy, index: 6)
+        raycastParams (copy, index: 3)
+        workspace (copy, index: 4)
+        localPlayer (copy, index: 5)
     ]]
-    local v81 = v35:Clone()
-    placePathWaypoint(v81, a80)
+    local v73 = v32:Clone()
+    placePathWaypoint(v73, a72)
+    raycastParams.FilterDescendantsInstances = {workspace.CurrentCamera, localPlayer.Character}
 
-    if userFlag then
-        raycastParams.FilterDescendantsInstances = {workspace.CurrentCamera, localPlayer.Character}
-
-        if const raycastResult = workspace:Raycast(a80 + Vector3.new(0, 2.5, 0), Vector3.new(-0, -10, -0), raycastParams) then
-            v81.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
-            local camera = workspace.CurrentCamera
-            local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
-            if not clickToMoveDisplay then
-                clickToMoveDisplay = Instance.new("Model")
-                clickToMoveDisplay.Name = "ClickToMoveDisplay"
-                clickToMoveDisplay.Parent = camera
-            end
-
-            v81.Parent = clickToMoveDisplay
-
-            return v81
+    if const raycastResult = workspace:Raycast(a72 + Vector3.new(0, 2.5, 0), Vector3.new(-0, -10, -0), raycastParams) then
+        v73.CFrame = CFrame.lookAlong(raycastResult.Position, raycastResult.Normal)
+        local camera = workspace.CurrentCamera
+        local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
+        if not clickToMoveDisplay then
+            clickToMoveDisplay = Instance.new("Model")
+            clickToMoveDisplay.Name = "ClickToMoveDisplay"
+            clickToMoveDisplay.Parent = camera
         end
-    else
-        local partOnRay, v86, v87 = workspace:FindPartOnRayWithIgnoreList(Ray.new(a80 + Vector3.new(0, 2.5, 0), Vector3.new(0, -10, 0)), {workspace.CurrentCamera, localPlayer.Character})
-        if partOnRay then
-            v81.CFrame = CFrame.new(v86, v86 + v87)
-            local camera = workspace.CurrentCamera
-            local clickToMoveDisplay = camera:FindFirstChild("ClickToMoveDisplay")
-            if not clickToMoveDisplay then
-                clickToMoveDisplay = Instance.new("Model")
-                clickToMoveDisplay.Name = "ClickToMoveDisplay"
-                clickToMoveDisplay.Parent = camera
-            end
 
-            v81.Parent = clickToMoveDisplay
-        end
+        v73.Parent = clickToMoveDisplay
     end
 
-    return v81
+    return v73
 end
 
 function Class3.RunFailureTween(self)
     --[[
       name: RunFailureTween
-      line: 284
+      line: 259
       upvalues:
         tweenService (copy, index: 1)
         sizeOffset4 (copy, index: 2)
@@ -420,46 +380,46 @@ function Class3.RunFailureTween(self)
     wait(0.125)
 end
 
-function Class3.new(a100)
+function Class3.new(a87)
     --[[
       name: new
-      line: 355
+      line: 330
       upvalues:
         Class3 (copy, index: 1)
     ]]
-    local v101 = setmetatable({}, Class3)
-    v101.DisplayModel = v101:NewDisplayModel(a100)
-    return v101
+    local v88 = setmetatable({}, Class3)
+    v88.DisplayModel = v88:NewDisplayModel(a87)
+    return v88
 end
 
 local animation = Instance.new("Animation")
 animation.AnimationId = "rbxassetid://2874840706"
-local v103 = nil
+local v90 = nil
 
-local function getFailureAnimationTrack(a105)
+local function getFailureAnimationTrack(a92)
     --[[
       name: getFailureAnimationTrack
-      line: 369
+      line: 344
       upvalues:
-        v103 (ref,  index: 1)
+        v90 (ref,  index: 1)
         animation (copy, index: 2)
     ]]
-    if a105 == nil then
-        return v103
+    if a92 == nil then
+        return v90
     end
 
-    v103 = a105:LoadAnimation(animation)
-    assert(v103, "")
-    v103.Priority = Enum.AnimationPriority.Action
-    v103.Looped = false
+    v90 = a92:LoadAnimation(animation)
+    assert(v90, "")
+    v90.Priority = Enum.AnimationPriority.Action
+    v90.Looped = false
 
-    return v103
+    return v90
 end
 
 local function findPlayerHumanoid()
     --[[
       name: findPlayerHumanoid
-      line: 380
+      line: 355
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -468,52 +428,52 @@ local function findPlayerHumanoid()
     end
 end
 
-local function createTrailDots(a109, a110)
+local function createTrailDots(a96, a97)
     --[[
       name: createTrailDots
-      line: 387
+      line: 362
       upvalues:
         Class (copy, index: 1)
         Class2 (copy, index: 2)
     ]]
-    local v111 = {}
+    local v98 = {}
     local writeIndex = 1
 
-    for index = 1, #a109 - 1 do
-        local v114 = (a109[index].Position - a109[#a109].Position).Magnitude < 3
-        local v115 = index % 2 == 0 and not v114
-        if v115 then
-            v111[writeIndex] = Class.new(a109[index].Position, index)
+    for index = 1, #a96 - 1 do
+        local v101 = (a96[index].Position - a96[#a96].Position).Magnitude < 3
+        local v102 = index % 2 == 0 and not v101
+        if v102 then
+            v98[writeIndex] = Class.new(a96[index].Position, index)
             writeIndex += 1
         end
     end
 
-    table.insert(v111, (Class2.new(a109[#a109].Position, #a109, a110)))
-    local v116 = {}
+    table.insert(v98, (Class2.new(a96[#a96].Position, #a96, a97)))
+    local v103 = {}
     local writeIndex2 = 1
 
-    for index = #v111, 1, -1 do
-        v116[writeIndex2] = v111[index]
+    for index = #v98, 1, -1 do
+        v103[writeIndex2] = v98[index]
         writeIndex2 += 1
     end
 
-    return v116
+    return v103
 end
 
-local function getTrailDotScale(a120, a121)
+local function getTrailDotScale(a107, a108)
     --[[
       name: getTrailDotScale
-      line: 412
+      line: 387
     ]]
-    return a121 * (((math.clamp(a120 - 10, 0, 90) / 90) * 1.5) + 1)
+    return a108 * (((math.clamp(a107 - 10, 0, 90) / 90) * 1.5) + 1)
 end
 
 local count = 0
 
-function v1.CreatePathDisplay(a123, a124)
+function v1.CreatePathDisplay(a110, a111)
     --[[
       name: CreatePathDisplay
-      line: 421
+      line: 396
       upvalues:
         count (ref,  index: 1)
         createTrailDots (copy, index: 2)
@@ -522,19 +482,19 @@ function v1.CreatePathDisplay(a123, a124)
         size2 (ref,  index: 5)
     ]]
     count += 1
-    local trailDots = createTrailDots(a123, a124)
+    local trailDots = createTrailDots(a110, a111)
 
-    local function removePathBeforePoint(a127)
+    local function removePathBeforePoint(a114)
         --[[
           name: removePathBeforePoint
-          line: 425
+          line: 400
           upvalues:
             trailDots (copy, index: 1)
         ]]
         for trailDotKey = #trailDots, 1, -1 do
             local trailDot = trailDots[trailDotKey]
 
-            if not (trailDot.ClosestWayPoint <= a127) then
+            if not (trailDot.ClosestWayPoint <= a114) then
                 break
             end
 
@@ -548,7 +508,7 @@ function v1.CreatePathDisplay(a123, a124)
     local function resizeTrailDots()
         --[[
           name: resizeTrailDots
-          line: 439
+          line: 414
           upvalues:
             trailDots (copy, index: 1)
             runService (copy, index: 2)
@@ -575,21 +535,21 @@ function v1.CreatePathDisplay(a123, a124)
     return function()
         --[[
           name: removePath
-          line: 455
+          line: 430
           upvalues:
             removePathBeforePoint (copy, index: 1)
-            a123 (copy, index: 2)
+            a110 (copy, index: 2)
         ]]
-        removePathBeforePoint(#a123)
+        removePathBeforePoint(#a110)
     end, removePathBeforePoint
 end
 
 local class = nil
 
-function v1.DisplayFailureWaypoint(a136)
+function v1.DisplayFailureWaypoint(a123)
     --[[
       name: DisplayFailureWaypoint
-      line: 463
+      line: 438
       upvalues:
         class (ref,  index: 1)
         Class3 (copy, index: 2)
@@ -598,13 +558,13 @@ function v1.DisplayFailureWaypoint(a136)
         class:Hide()
     end
 
-    local class2 = Class3.new(a136)
+    local class2 = Class3.new(a123)
     class = class2
 
     coroutine.wrap(
         function()
             --[[
-              line: 469
+              line: 444
               upvalues:
                 class2 (ref, index: 1)
             ]]
@@ -615,100 +575,100 @@ function v1.DisplayFailureWaypoint(a136)
     )()
 end
 
-function v1.CreateEndWaypoint(a138)
+function v1.CreateEndWaypoint(a125)
     --[[
       name: CreateEndWaypoint
-      line: 476
+      line: 451
       upvalues:
         Class2 (copy, index: 1)
     ]]
-    return Class2.new(a138)
+    return Class2.new(a125)
 end
 
 function v1.PlayFailureAnimation()
     --[[
       name: PlayFailureAnimation
-      line: 480
+      line: 455
       upvalues:
         localPlayer (copy, index: 1)
-        v103 (ref,  index: 2)
+        v90 (ref,  index: 2)
         animation (copy, index: 3)
     ]]
     local humanoid = if const character = localPlayer.Character then character:FindFirstChildOfClass("Humanoid") else nil
 
     if humanoid then
-        local v141
+        local v128
 
         if humanoid ~= nil then
-            v103 = humanoid:LoadAnimation(animation)
-            assert(v103, "")
-            v103.Priority = Enum.AnimationPriority.Action
-            v103.Looped = false
-            v141 = v103
+            v90 = humanoid:LoadAnimation(animation)
+            assert(v90, "")
+            v90.Priority = Enum.AnimationPriority.Action
+            v90.Looped = false
+            v128 = v90
         else
-            v141 = v103
+            v128 = v90
         end
 
-        v141:Play()
+        v128:Play()
     end
 end
 
 function v1.CancelFailureAnimation()
     --[[
       name: CancelFailureAnimation
-      line: 488
+      line: 463
       upvalues:
-        v103 (ref, index: 1)
+        v90 (ref, index: 1)
     ]]
-    if v103 ~= nil and v103.IsPlaying then
-        v103:Stop()
+    if v90 ~= nil and v90.IsPlaying then
+        v90:Stop()
     end
 end
 
 function v1.SetWaypointTexture(waypointTexture)
     --[[
       name: SetWaypointTexture
-      line: 494
+      line: 469
       upvalues:
         image (ref,  index: 1)
         waypointTemplates (ref,  index: 2)
-        v34 (ref,  index: 3)
-        v35 (ref,  index: 4)
+        v31 (ref,  index: 3)
+        v32 (ref,  index: 4)
         CreateWaypointTemplates (copy, index: 5)
     ]]
     image = waypointTexture
-    waypointTemplates, v34, v35 = CreateWaypointTemplates()
+    waypointTemplates, v31, v32 = CreateWaypointTemplates()
 end
 
 function v1.GetWaypointTexture()
     --[[
       name: GetWaypointTexture
-      line: 499
+      line: 474
       upvalues:
         image (ref, index: 1)
     ]]
     return image
 end
 
-function v1.SetWaypointRadius(a143: number)
+function v1.SetWaypointRadius(a130: number)
     --[[
       name: SetWaypointRadius
-      line: 503
+      line: 478
       upvalues:
         size2 (ref,  index: 1)
         waypointTemplates (ref,  index: 2)
-        v34 (ref,  index: 3)
-        v35 (ref,  index: 4)
+        v31 (ref,  index: 3)
+        v32 (ref,  index: 4)
         CreateWaypointTemplates (copy, index: 5)
     ]]
-    size2 = Vector2.new(a143, a143)
-    waypointTemplates, v34, v35 = CreateWaypointTemplates()
+    size2 = Vector2.new(a130, a130)
+    waypointTemplates, v31, v32 = CreateWaypointTemplates()
 end
 
 function v1.GetWaypointRadius()
     --[[
       name: GetWaypointRadius
-      line: 508
+      line: 483
       upvalues:
         size2 (ref, index: 1)
     ]]
@@ -718,22 +678,22 @@ end
 function v1.SetEndWaypointTexture(endWaypointTexture)
     --[[
       name: SetEndWaypointTexture
-      line: 512
+      line: 487
       upvalues:
         image2 (ref,  index: 1)
         waypointTemplates (ref,  index: 2)
-        v34 (ref,  index: 3)
-        v35 (ref,  index: 4)
+        v31 (ref,  index: 3)
+        v32 (ref,  index: 4)
         CreateWaypointTemplates (copy, index: 5)
     ]]
     image2 = endWaypointTexture
-    waypointTemplates, v34, v35 = CreateWaypointTemplates()
+    waypointTemplates, v31, v32 = CreateWaypointTemplates()
 end
 
 function v1.GetEndWaypointTexture()
     --[[
       name: GetEndWaypointTexture
-      line: 517
+      line: 492
       upvalues:
         image2 (ref, index: 1)
     ]]
@@ -743,22 +703,22 @@ end
 function v1.SetWaypointsAlwaysOnTop(waypointsAlwaysOnTop)
     --[[
       name: SetWaypointsAlwaysOnTop
-      line: 521
+      line: 496
       upvalues:
         alwaysOnTop (ref,  index: 1)
         waypointTemplates (ref,  index: 2)
-        v34 (ref,  index: 3)
-        v35 (ref,  index: 4)
+        v31 (ref,  index: 3)
+        v32 (ref,  index: 4)
         CreateWaypointTemplates (copy, index: 5)
     ]]
     alwaysOnTop = waypointsAlwaysOnTop
-    waypointTemplates, v34, v35 = CreateWaypointTemplates()
+    waypointTemplates, v31, v32 = CreateWaypointTemplates()
 end
 
 function v1.GetWaypointsAlwaysOnTop()
     --[[
       name: GetWaypointsAlwaysOnTop
-      line: 526
+      line: 501
       upvalues:
         alwaysOnTop (ref, index: 1)
     ]]

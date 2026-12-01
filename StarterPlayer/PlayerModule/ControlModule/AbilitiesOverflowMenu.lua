@@ -131,7 +131,7 @@ function Class.CreateOverflowScrollButton(self, a21)
         local v36 = 0.5 * (v33 - v32)
         local numOverflowSlots = InputSlots.GetNumOverflowSlots()
         local v38 = numOverflowSlots * v31 + (numOverflowSlots + 1) * v30
-        scrollButton.Size = UDim2.new(0, v32, 0, v33)
+        scrollButton.Size = UDim2.fromOffset(v32, v33)
 
         if a21 ~= "previous" then
             if isPortrait then
@@ -234,6 +234,7 @@ function Class.GetScrollDirectionForMove(self, a43)
     if v47 < 1 and 0 < overflowScrollIndex then
         return "next"
     end
+
     if self.numVisibleSlots < v47 and overflowScrollIndex < v45 then
         return "previous"
     end
@@ -284,7 +285,7 @@ function Class.EnsureSelectionRing(self)
     selectionRing.Name = "SelectionRing"
     selectionRing.BackgroundTransparency = 1
     selectionRing.Size = UDim2.new(1, 8, 1, 8)
-    selectionRing.Position = UDim2.new(0, -4, 0, -4)
+    selectionRing.Position = UDim2.fromOffset(-4, -4)
 
     local uiCorner = Instance.new("UICorner")
     uiCorner.CornerRadius = UDim.new(1, 0)
@@ -464,9 +465,11 @@ function Class.EnterSelectionMode(self)
     if self.selectionMode then
         return
     end
+
     if not Class.SupportsSelection() or not self.enabled then
         return
     end
+
     if self.numVisibleSlots <= 0 then
         return
     end
@@ -523,9 +526,11 @@ function Class.MoveSelection(self, a74)
     if not self.selectionMode then
         return
     end
+
     if self.activeActionSlot then
         return
     end
+
     if a74 == "none" then
         return
     end
@@ -783,6 +788,7 @@ function Class.Create(self)
                 if gameProcessedEvent then
                     return
                 end
+
                 if not self.enabled then
                     return
                 end
