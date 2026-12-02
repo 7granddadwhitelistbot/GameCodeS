@@ -3,7 +3,7 @@ local v1 = {
     TEAM_SIZE = 3,
     DEFAULT_MODE = "3v3",
     MODES = {["3v3"] = {teamSize = 3, matchHumans = 6}, ["1v1"] = {teamSize = 1, matchHumans = 2}, gungame = {teamSize = 1, matchHumans = 6, ffa = true, fighters = 6}},
-    MENU_MODES = {"3v3", "gungame"},
+    MENU_MODES = {"3v3", "1v1", "gungame"},
     FEATURED_MODE = "gungame",
     DUEL_TROPHY_MULT = 0.65,
     DUEL_UNLOCK_MATCHES = 3,
@@ -85,14 +85,14 @@ local v1 = {
 }
 
 if game.PlaceId == v1.STAGING_PLACE_ID then
-    v1.MENU_MODES = {"3v3", "gungame"}
+    v1.MENU_MODES = {"3v3", "1v1", "gungame"}
     v1.DUEL_UNLOCK_MATCHES = 0
 end
 
 function v1.Mode(modeKey)
     --[[
       name: Mode
-      line: 201
+      line: 202
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -106,7 +106,7 @@ end
 function v1.IsFfa(modeKey)
     --[[
       name: IsFfa
-      line: 206
+      line: 207
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -117,7 +117,7 @@ end
 function v1.InMenu(target)
     --[[
       name: InMenu
-      line: 212
+      line: 213
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -127,7 +127,7 @@ end
 function v1.ArenaSlotCenter(a6)
     --[[
       name: ArenaSlotCenter
-      line: 216
+      line: 217
       upvalues:
         v1 (copy, index: 1)
     ]]
