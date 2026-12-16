@@ -18,7 +18,7 @@ return {
         end
 
         local instance = lobbyHud.PlayButton.Instance
-        local parent = ui.new("TextButton", {Name = "RankedSwitch", Size = udim2FromOffset(300, 50), AutoButtonColor = false, Text = "", BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.18, Visible = false, (ui.Corner(14)), Parent = lobbyHud.Root})
+        local parent = ui.new("TextButton", {Name = "RankedSwitch", Size = udim2FromOffset(300, 50), AutoButtonColor = false, Text = "", BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.04, Visible = false, (ui.Corner(14)), Parent = lobbyHud.Root})
         local v12 = ui.Stroke(colors.Stroke, 1, 0.86)
         v12.Parent = parent
         local RankArt = require(script.Parent.Parent:WaitForChild("RankArt"))
@@ -30,7 +30,7 @@ return {
         local function ranked()
             --[[
               name: ranked
-              line: 64
+              line: 65
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
@@ -40,7 +40,7 @@ return {
         local function paint(a20: boolean?)
             --[[
               name: paint
-              line: 67
+              line: 68
               upvalues:
                 SettingsStore (copy, index: 1)
                 ui2 (copy, index: 2)
@@ -72,7 +72,7 @@ return {
         parent.Activated:Connect(
             function()
                 --[[
-                  line: 83
+                  line: 84
                   upvalues:
                     a1 (copy, index: 1)
                     SettingsStore (copy, index: 2)
@@ -92,7 +92,7 @@ return {
         SettingsStore.Changed:Connect(
             function(a27)
                 --[[
-                  line: 89
+                  line: 90
                   upvalues:
                     paint (copy, index: 1)
                 ]]
@@ -107,7 +107,7 @@ return {
         local function played()
             --[[
               name: played
-              line: 96
+              line: 97
               upvalues:
                 state (copy, index: 1)
             ]]
@@ -118,7 +118,7 @@ return {
         local function place()
             --[[
               name: place
-              line: 100
+              line: 101
               upvalues:
                 lobbyHud (copy, index: 1)
                 instance (copy, index: 2)

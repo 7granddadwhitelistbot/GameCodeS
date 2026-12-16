@@ -1302,37 +1302,30 @@ local function pickDeathSpot(position2, a344, filterDescendantsInstances)
 
     for v349, position in {position2, position2 + Vector3.new(0, 7, 0), position2 + Vector3.new(0, 14, 0), (a344 + (vector3 * 16)) + Vector3.new(0, 8, 0), (a344 + (vector3 * 11)) + Vector3.new(0, 4, 0), (a344 + (vector3 * 14)) + Vector3.new(0, 18, 0)} do
         local v351 = Occlusion.Cast(position, a344, filterDescendantsInstances)
-        local success, partBoundsInRadius, v354
-        local v355, v356 = false, false
 
         if ((a344 - position).Magnitude - 0.5) <= v351 then
             if v349 == 1 then
-                v356 = true
-            else
-                overlapParams2.FilterDescendantsInstances = filterDescendantsInstances
-                success, partBoundsInRadius = pcall(
-                    function()
-                        --[[
-                          line: 839
-                          upvalues:
-                            workspace (copy, index: 1)
-                            position (copy, index: 2)
-                            overlapParams2 (copy, index: 3)
-                        ]]
-                        return workspace:GetPartBoundsInRadius(position, 0.6, overlapParams2)
-                    end
-                )
-                v354 = success
-                v354 = v354 and #partBoundsInRadius == 0
-                v355 = true
+                return position
             end
-        end
 
-        if v355 and v354 then
-            v356 = true
-        end
+            overlapParams2.FilterDescendantsInstances = filterDescendantsInstances
+            local success, partBoundsInRadius = pcall(
+                function()
+                    --[[
+                      line: 839
+                      upvalues:
+                        workspace (copy, index: 1)
+                        position (copy, index: 2)
+                        overlapParams2 (copy, index: 3)
+                    ]]
+                    return workspace:GetPartBoundsInRadius(position, 0.6, overlapParams2)
+                end
+            )
+            local v354 = success and #partBoundsInRadius == 0
+            if not v354 then
+                continue
+            end
 
-        if v356 then
             return position
         end
     end
@@ -1340,7 +1333,7 @@ local function pickDeathSpot(position2, a344, filterDescendantsInstances)
     return position2 + Vector3.new(0, 10, 0)
 end
 
-local function deathView(a358: number)
+local function deathView(a356: number)
     --[[
       name: deathView
       line: 881
@@ -1362,7 +1355,7 @@ local function deathView(a358: number)
     local targetValue2
     local clampedValue = math.clamp(Spectate.DeathElapsed() / 0.35, 0, 1)
     local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
-    local v363 = v72
+    local v361 = v72
     local killer = Spectate.GetKiller()
 
     if killer and killer.Parent then
@@ -1378,38 +1371,38 @@ local function deathView(a358: number)
 
         if v336 == nil or 0.25 < timestamp - v48.deathSpot then
             v48.deathSpot = timestamp
-            v336 = pickDeathSpot(v363.Position, targetValue, (ignoreList(localPlayer.Character)))
+            v336 = pickDeathSpot(v361.Position, targetValue, (ignoreList(localPlayer.Character)))
         end
 
         targetValue2 = v336
     else
-        targetValue2 = v363.Position + Vector3.new(0, 3, 0)
-        targetValue = Spectate.GetDeathPosition() or v363.Position + v363.LookVector * 10
+        targetValue2 = v361.Position + Vector3.new(0, 3, 0)
+        targetValue = Spectate.GetDeathPosition() or v361.Position + v361.LookVector * 10
     end
 
     if v335 == nil then
-        v335 = v363.Position
+        v335 = v361.Position
     end
 
-    local v367 = v335
-    v335 = v367:Lerp(targetValue2, 1 - math.exp(a358 * -5))
-    local v368 = v335
+    local v365 = v335
+    v335 = v365:Lerp(targetValue2, 1 - math.exp(a356 * -5))
+    local v366 = v335
 
     if killer and killer.Parent then
-        clampedValue2 = math.clamp(math.deg((math.atan(9 / math.max((targetValue - v368).Magnitude, 1)))) * 2, 35, fieldOfView2)
+        clampedValue2 = math.clamp(math.deg((math.atan(9 / math.max((targetValue - v366).Magnitude, 1)))) * 2, 35, fieldOfView2)
     end
 
     if v74 ~= nil then
         local startValue = v74
-        v74 = startValue:Lerp(targetValue, 1 - math.exp(a358 * -8))
+        v74 = startValue:Lerp(targetValue, 1 - math.exp(a356 * -8))
     else
         v74 = targetValue
     end
 
-    local v370 = v74
-    local v371 = if 0.1 < (v370 - v368).Magnitude then CFrame.lookAt(v368, v370) else CFrame.new(v368) * v363.Rotation
+    local v368 = v74
+    local v369 = if 0.1 < (v368 - v366).Magnitude then CFrame.lookAt(v366, v368) else CFrame.new(v366) * v361.Rotation
 
-    return v363.Rotation:Lerp(v371.Rotation, alpha) + v368, v73 + ((clampedValue2 - v73) * alpha)
+    return v361.Rotation:Lerp(v369.Rotation, alpha) + v366, v73 + ((clampedValue2 - v73) * alpha)
 end
 
 function v33.fovNow()
@@ -1428,7 +1421,7 @@ function v33.fovNow()
     return clampedValue + ((fieldOfView2 - clampedValue) * (1 - v33.zoom))
 end
 
-local function readLookInput(a373: number, a374: boolean, a375)
+local function readLookInput(a371: number, a372: boolean, a373)
     --[[
       name: readLookInput
       line: 932
@@ -1451,64 +1444,64 @@ local function readLookInput(a373: number, a374: boolean, a375)
         maxValue (ref,  index: 16)
         minValue (ref,  index: 17)
     ]]
-    local v376 = clampedValue3 * a375
+    local v374 = clampedValue3 * a373
 
     if v28 then
-        v376 *= math.clamp(v33.fovNow() / fieldOfView2, 0.35, 1) * v33.sens
+        v374 *= math.clamp(v33.fovNow() / fieldOfView2, 0.35, 1) * v33.sens
     end
 
-    if not a374 then
+    if not a372 then
         if userInputService.MouseBehavior == Enum.MouseBehavior.LockCenter
             and userInputService:GetLastInputType() ~= Enum.UserInputType.Touch
         then
             local mouseDelta = userInputService:GetMouseDelta()
-            local v378 = 0.006283185307179587 * v376
-            v26 -= (mouseDelta.X * v378)
-            v27 -= (mouseDelta.Y * v378)
+            local v376 = 0.006283185307179587 * v374
+            v26 -= (mouseDelta.X * v376)
+            v27 -= (mouseDelta.Y * v376)
         end
 
         v68 += AimAssist.TakeInjected()
-        local v379, v380 = v21.PadLook.Step(vector2, a373, v28)
-        local v381 = v379 * (v376 / clampedValue3)
-        local v382 = v380 * (v376 / clampedValue3)
-        local v383 = v381 - (v68.X * 0.01745) * v376
-        local v384 = (-v68.Y * 0.01745) * 0.66 * v376
+        local v377, v378 = v21.PadLook.Step(vector2, a371, v28)
+        local v379 = v377 * (v374 / clampedValue3)
+        local v380 = v378 * (v374 / clampedValue3)
+        local v381 = v379 - (v68.X * 0.01745) * v374
+        local v382 = (-v68.Y * 0.01745) * 0.66 * v374
 
-        if 0 < v384 * v27 then
-            v384 *= ((1 - ((math.min(math.abs(v27), 1.5707963267948966) * 2 / math.pi) ^ 0.75)) * 0.75) + 0.25
+        if 0 < v382 * v27 then
+            v382 *= ((1 - ((math.min(math.abs(v27), 1.5707963267948966) * 2 / math.pi) ^ 0.75)) * 0.75) + 0.25
         end
 
-        local v385 = v382 + v384
+        local v383 = v380 + v382
         local apply = AimAssist.Apply
-        local v387 = v26
-        local v388 = v27
+        local v385 = v26
+        local v386 = v27
         local combatMode = localPlayer:GetAttribute("CombatMode")
-        local v390 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
-        local v391 = ignoreList(localPlayer.Character)
-        local v392 = v28
-        local v393 = v33.fovNow()
-        local v394, v395 = apply(a373, v383, v385, v387, v388, v390, v391, v392, v393, v39.CombatDraw ~= nil)
-        v26 += v394
-        v27 += v395
+        local v388 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
+        local v389 = ignoreList(localPlayer.Character)
+        local v390 = v28
+        local v391 = v33.fovNow()
+        local v392, v393 = apply(a371, v381, v383, v385, v386, v388, v389, v390, v391, v39.CombatDraw ~= nil)
+        v26 += v392
+        v27 += v393
         v47.touchLookPx += (math.abs(v68.X) + math.abs(v68.Y))
     end
 
     v68 = Vector2.zero
     v26 = ((v26 + math.pi) % math.tau) - math.pi
-    local v396 = maxValue
+    local v394 = maxValue
 
-    for _, v398 in v39 do
-        if v398.maxPitch then
-            if not (v398.maxPitch < v396) then
+    for _, v396 in v39 do
+        if v396.maxPitch then
+            if not (v396.maxPitch < v394) then
                 continue
             end
 
-            v396 = v398.maxPitch
+            v394 = v396.maxPitch
         end
     end
 
-    if v396 < v27 then
-        v27 += ((v396 - v27) * (1 - math.exp(a373 * -5)))
+    if v394 < v27 then
+        v27 += ((v394 - v27) * (1 - math.exp(a371 * -5)))
     end
 
     v27 = math.clamp(v27, minValue, maxValue)
@@ -1555,7 +1548,7 @@ do
     end
 end
 
-local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?)
+local function setLobby(a403: boolean, camera: Camera?, cameraSubject: Humanoid?)
     --[[
       name: setLobby
       line: 999
@@ -1590,7 +1583,7 @@ local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?
         v57 (ref,  index: 28)
     ]]
     local humanoidRootPart
-    v60 = a405
+    v60 = a403
 
     if const character = localPlayer and localPlayer.Character then
         local humanoidRootPart2 = character:FindFirstChild("HumanoidRootPart")
@@ -1611,7 +1604,7 @@ local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?
 
     v21.PopMouseUnlock("FreeCursor")
 
-    if not a405 then
+    if not a403 then
         local lookVector = camera.CFrame.LookVector
         v26 = math.atan2(-lookVector.X, -lookVector.Z)
         v27 = math.clamp(math.asin((math.clamp(lookVector.Y, -1, 1))), -0.6981317007977318, 0.4363323129985824)
@@ -1635,25 +1628,25 @@ local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?
         v59 = false
     end
 
-    local v414 = 0
+    local v412 = 0
 
-    if v414 < 0.01 then
-        v414 = 0
+    if v412 < 0.01 then
+        v412 = 0
     end
 
-    local _ = math.max(v414, 0) < 0.01
+    local _ = math.max(v412, 0) < 0.01
 
     if v165 ~= nil then
-        for _, v417 in v157 do
-            local inst = v417.inst
+        for _, v415 in v157 do
+            local inst = v415.inst
 
             if inst.Parent and inst.LocalTransparencyModifier ~= 0 then
                 inst.LocalTransparencyModifier = 0
             end
         end
 
-        for _, v420 in v159 do
-            v420:Disconnect()
+        for _, v418 in v159 do
+            v418:Disconnect()
         end
 
         table.clear(v159)
@@ -1665,9 +1658,9 @@ local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?
         v162 = false
     end
 
-    for v421 in v207 do
-        if v421.Parent then
-            v421.LocalTransparencyModifier = 0
+    for v419 in v207 do
+        if v419.Parent then
+            v419.LocalTransparencyModifier = 0
         end
     end
 
@@ -1682,7 +1675,7 @@ local function setLobby(a405: boolean, camera: Camera?, cameraSubject: Humanoid?
     userInputService.MouseIconEnabled = true
 end
 
-local function updateLobby(a423: number, camera: Camera?, humanoidRootPart, cameraSubject: Humanoid?)
+local function updateLobby(a421: number, camera: Camera?, humanoidRootPart, cameraSubject: Humanoid?)
     --[[
       name: updateLobby
       line: 1035
@@ -1721,30 +1714,30 @@ local function updateLobby(a423: number, camera: Camera?, humanoidRootPart, came
     end
 
     v68 = Vector2.zero
-    local v427 = totalModifier()
-    spring.target = fieldOfView2 + v427
-    spring:Update(a423)
+    local v425 = totalModifier()
+    spring.target = fieldOfView2 + v425
+    spring:Update(a421)
     local fieldOfView3 = math.clamp(spring.value, 20, 110)
-    local v429 = camera.CFrame
+    local v427 = camera.CFrame
 
     if v61 then
         v61 = false
         local position2 = camera.Focus.Position
-        local z = math.clamp((v429.Position - position2).Magnitude, 6, 40)
-        v429 = CFrame.new(position2) * CFrame.fromEulerAnglesYXZ(v27, v26, 0) * CFrame.new(0, 0, z)
-        camera.CFrame = v429
+        local z = math.clamp((v427.Position - position2).Magnitude, 6, 40)
+        v427 = CFrame.new(position2) * CFrame.fromEulerAnglesYXZ(v27, v26, 0) * CFrame.new(0, 0, z)
+        camera.CFrame = v427
     else
-        local lookVector = v429.LookVector
+        local lookVector = v427.LookVector
         v26 = math.atan2(-lookVector.X, -lookVector.Z)
         v27 = math.asin((math.clamp(lookVector.Y, -1, 1)))
     end
 
     if v64 < 1 and cFrame then
         if not humanoidRootPart or not position or not (40 < (humanoidRootPart.Position - position).Magnitude) then
-            v64 = math.min(1, v64 + (a423 / 0.5))
+            v64 = math.min(1, v64 + (a421 / 0.5))
             local clampedValue = math.clamp(v64, 0, 1)
             local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
-            local cFrame2 = cFrame:Lerp(v429, alpha)
+            local cFrame2 = cFrame:Lerp(v427, alpha)
             fieldOfView3 = fieldOfView + (fieldOfView3 - fieldOfView) * alpha
             camera.CFrame = cFrame2
         else
@@ -1752,11 +1745,11 @@ local function updateLobby(a423: number, camera: Camera?, humanoidRootPart, came
         end
     end
 
-    local v436 = Smoothing.CameraOffset()
+    local v434 = Smoothing.CameraOffset()
 
-    if v436 ~= Vector3.new(0, 0, 0) then
-        camera.CFrame += v436
-        camera.Focus += v436
+    if v434 ~= Vector3.new(0, 0, 0) then
+        camera.CFrame += v434
+        camera.Focus += v434
     end
 
     local cFrame3 = Occlusion.AboveWater(camera.CFrame)
@@ -1771,7 +1764,7 @@ local function updateLobby(a423: number, camera: Camera?, humanoidRootPart, came
     v66 = true
 end
 
-local function update(a439: number)
+local function update(a437: number)
     --[[
       name: update
       line: 1098
@@ -1857,7 +1850,6 @@ local function update(a439: number)
         v49 (ref,  index: 79)
     ]]
     local humanoidRootPart, humanoid, character2
-    local v443
     Guards.Step()
 
     if not v34 then
@@ -1865,7 +1857,7 @@ local function update(a439: number)
         return
     end
 
-    a439 = if a439 == a439 and 0 < a439 then math.min(a439, 0.1) else 0.016666666666666666
+    a437 = if a437 == a437 and 0 < a437 then math.min(a437, 0.1) else 0.016666666666666666
     local camera = workspace.CurrentCamera
     if not camera then
         return
@@ -1879,19 +1871,19 @@ local function update(a439: number)
     end
 
     firstPerson = false
-    local v448 = if humanoidRootPart then humanoidRootPart.Position else nil
+    local v445 = if humanoidRootPart then humanoidRootPart.Position else nil
 
-    if v448 and not Finite.Vector(v448) then
+    if v445 and not Finite.Vector(v445) then
         Finite.Say("own root")
-        v448 = nil
+        v445 = nil
     end
 
-    local v449 = v71
+    local v446 = v71
     local step = Spectate.Step
-    local v451 = v448 or v56
-    v71 = step(v451)
+    local v448 = v445 or v56
+    v71 = step(v448)
 
-    if v71 ~= v449 then
+    if v71 ~= v446 then
         if v71 == "death" then
             v72 = v78
             v73 = v79
@@ -1906,18 +1898,18 @@ local function update(a439: number)
             v77 = 0
             target4 = nil
         else
-            local v452
+            local humanoidRootPart3
 
             if const character4 = localPlayer and localPlayer.Character then
-                local humanoidRootPart3 = character4:FindFirstChild("HumanoidRootPart")
+                local humanoidRootPart4 = character4:FindFirstChild("HumanoidRootPart")
                 character4:FindFirstChildOfClass("Humanoid")
-                v452 = if humanoidRootPart3 and humanoidRootPart3:IsA("BasePart") and humanoidRootPart3 then v443 else nil
+                humanoidRootPart3 = humanoidRootPart4 and humanoidRootPart4:IsA("BasePart") and humanoidRootPart4 or nil
             else
-                v452 = nil
+                humanoidRootPart3 = nil
             end
 
-            if v452 then
-                local lookVector = v452.CFrame.LookVector
+            if humanoidRootPart3 then
+                local lookVector = humanoidRootPart3.CFrame.LookVector
                 v26 = math.atan2(-lookVector.X, -lookVector.Z)
                 v27 = -0.20943951023931956
             end
@@ -1940,48 +1932,48 @@ local function update(a439: number)
         v64 = 1
     end
 
-    local v456 = false
+    local v453 = false
 
     if v71 == "none" then
         local combatMode = localPlayer:GetAttribute("CombatMode")
-        local v458 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
-        v456 = not v458 and v51.target == 0 and v51.blend == 0
+        local v455 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
+        v453 = not v455 and v51.target == 0 and v51.blend == 0
     end
 
-    if v456 ~= v60 then
-        setLobby(v456, camera, humanoid)
+    if v453 ~= v60 then
+        setLobby(v453, camera, humanoid)
     end
 
     if v60 then
-        updateLobby(a439, camera, humanoidRootPart, humanoid)
+        updateLobby(a437, camera, humanoidRootPart, humanoid)
         Fades.ClearAllies()
-        local v459 = Smoothing.DrawnModel() or character2
-        local head = v459 and v459:FindFirstChild("Head")
+        local v456 = Smoothing.DrawnModel() or character2
+        local head = v456 and v456:FindFirstChild("Head")
         local updateDecor = Fades.UpdateDecor
         local position2 = camera.CFrame.Position
-        v443 = if head and head:IsA("BasePart") then head.Position else nil
-        updateDecor(position2, v443)
+        local v460 = if head and head:IsA("BasePart") then head.Position else nil
+        updateDecor(position2, v460)
 
         return
     end
 
     local target2
     local target3
-    local v465, v466, v467
-    local v468, fieldOfView3
+    local v463, v464, v465
+    local v466, fieldOfView3
 
     if camera.CameraType ~= Enum.CameraType.Scriptable then
         camera.CameraType = Enum.CameraType.Scriptable
     end
 
     applyMouseBehavior()
-    local v470 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
-    local v471, v472, v473, v474 = totalModifier()
+    local v468 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
+    local v469, v470, v471, v472 = totalModifier()
 
     if v71 ~= "none" or next(lookLocks) ~= nil then
         v68 = Vector2.zero
     else
-        readLookInput(a439, v470, v474)
+        readLookInput(a437, v468, v472)
     end
 
     if not Finite.Number(v26) then
@@ -1998,55 +1990,55 @@ local function update(a439: number)
     Finite.HealSpring(spring2, 10.5, "distance")
     Finite.HealSpring(spring3, Vector3.new(0, 0, 0), "pivot")
     local healSpring = Finite.HealSpring
-    local v476 = not v448 and 0 or v448.Y
-    healSpring(spring4, v476, "height")
+    local v474 = not v445 and 0 or v445.Y
+    healSpring(spring4, v474, "height")
     Finite.HealSpring(spring5, 0, "dip")
     Finite.HealSpring(spring6, Vector3.new(0, 0, 0), "recoil")
     Finite.HealSpring(v21.SlowRecoil, Vector3.new(0, 0, 0), "slow recoil")
-    local v477 = v71 ~= "none"
+    local v475 = v71 ~= "none"
 
     if v28 then
         target2 = v33.fovNow()
     else
-        target2 = if v477 then fieldOfView2 else fieldOfView2 + v471
+        target2 = if v475 then fieldOfView2 else fieldOfView2 + v469
     end
 
     spring.target = target2
 
     if v28 then
-        target3 = math.clamp(50 / v33.fovNow(), 1, 1.6) * 8 + v472
+        target3 = math.clamp(50 / v33.fovNow(), 1, 1.6) * 8 + v470
     else
-        target3 = v477 and 10.5 or clampedValue2 + v472
+        target3 = v475 and 10.5 or clampedValue2 + v470
     end
 
     spring2.target = target3
-    spring3.target = v477 and Vector3.new(0, 0, 0) or v473
-    spring:Update(a439)
-    spring2:Update(a439)
+    spring3.target = v475 and Vector3.new(0, 0, 0) or v471
+    spring:Update(a437)
+    spring2:Update(a437)
     local step2 = Shoulder.Step
-    local v479 = v28 and 2.8 or 2.9
-    step2(a439, v479)
-    spring3:Update(a439)
-    spring5:Update(a439)
-    spring6:Update(a439)
+    local v477 = v28 and 2.8 or 2.9
+    step2(a437, v477)
+    spring3:Update(a437)
+    spring5:Update(a437)
+    spring6:Update(a437)
     local slowRecoil = v21.SlowRecoil
-    slowRecoil.target *= math.exp(-a439 / v21.SLOW_RECOIL_FADE)
-    slowRecoil:Update(a439)
+    slowRecoil.target *= math.exp(-a437 / v21.SLOW_RECOIL_FADE)
+    slowRecoil:Update(a437)
     local slowRecoilStay = v21.SlowRecoilStay
 
     if not (1e-05 < slowRecoilStay.Magnitude) then
         v21.SlowRecoilStay = Vector3.new(0, 0, 0)
     else
-        local v482 = slowRecoilStay * (1 - math.exp(-a439 * 14))
-        v27 = math.clamp(v27 + v482.X, minValue, maxValue)
-        v26 = (((v26 + v482.Y) + math.pi) % math.tau) - math.pi
-        v21.SlowRecoilStay = slowRecoilStay - v482
+        local v480 = slowRecoilStay * (1 - math.exp(-a437 * 14))
+        v27 = math.clamp(v27 + v480.X, minValue, maxValue)
+        v26 = (((v26 + v480.Y) + math.pi) % math.tau) - math.pi
+        v21.SlowRecoilStay = slowRecoilStay - v480
     end
 
     if v71 == "death" then
-        local v483, v484 = deathView(a439)
-        v465 = v483
-        v467 = v465.Position + v465.LookVector * 10
+        local v481, v482 = deathView(a437)
+        v463 = v481
+        v465 = v463.Position + v463.LookVector * 10
         v58 = false
 
         if v59 then
@@ -2055,12 +2047,12 @@ local function update(a439: number)
         end
 
         setCharacterFade((Smoothing.DrawnModel() or character2), 0, 0)
-        v466 = v484
+        v464 = v482
     elseif v71 == "follow" then
         local target = Spectate.GetTarget()
-        local humanoidRootPart4 = target and target:FindFirstChild("HumanoidRootPart")
-        local v487, v488
-        local v489, v490, v491, v492, v493 = false, false, false, false, false
+        local humanoidRootPart5 = target and target:FindFirstChild("HumanoidRootPart")
+        local v485, v486
+        local v487, v488, v489, v490, v491 = false, false, false, false, false
         v58 = false
 
         if v59 then
@@ -2071,44 +2063,44 @@ local function update(a439: number)
         setCharacterFade((Smoothing.DrawnModel() or character2), 0, 0)
 
         if target then
-            if humanoidRootPart4 then
-                if humanoidRootPart4:IsA("BasePart") then
-                    if Finite.Vector(humanoidRootPart4.Position) then
-                        if Finite.Vector(humanoidRootPart4.CFrame.LookVector) then
-                            v491 = true
-                        else
+            if humanoidRootPart5 then
+                if humanoidRootPart5:IsA("BasePart") then
+                    if Finite.Vector(humanoidRootPart5.Position) then
+                        if Finite.Vector(humanoidRootPart5.CFrame.LookVector) then
                             v489 = true
+                        else
+                            v487 = true
                         end
                     else
-                        v489 = true
+                        v487 = true
                     end
                 else
-                    v490 = true
+                    v488 = true
                 end
             else
-                v490 = true
+                v488 = true
             end
         else
-            v490 = true
+            v488 = true
+        end
+
+        if v487 then
+            if Finite.Say("follow root") then
+                v489 = true
+            else
+                v488 = true
+            end
+        end
+
+        if v488 then
+            v485 = v78
+            v486 = v79
+            v465 = v485.Position + v485.LookVector * 10
         end
 
         if v489 then
-            if Finite.Say("follow root") then
-                v491 = true
-            else
-                v490 = true
-            end
-        end
-
-        if v490 then
-            v487 = v78
-            v488 = v79
-            v467 = v487.Position + v487.LookVector * 10
-        end
-
-        if v491 then
             if target == target4 then
-                v493 = true
+                v491 = true
             else
                 if target4 ~= nil then
                     v75 = v78
@@ -2116,63 +2108,63 @@ local function update(a439: number)
                     v77 = 0
                 end
 
-                v492 = true
+                v490 = true
             end
         end
 
-        if v492 then
+        if v490 then
             target4 = target
-            local lookVector = humanoidRootPart4.CFrame.LookVector
+            local lookVector = humanoidRootPart5.CFrame.LookVector
             v26 = math.atan2(-lookVector.X, -lookVector.Z)
             v27 = -0.17453292519943295
-            v493 = true
+            v491 = true
         end
 
-        if v493 then
-            local v495 = v26
-            local lookVector = humanoidRootPart4.CFrame.LookVector
-            v26 = (((v495 + (((((math.atan2(-lookVector.X, -lookVector.Z) - v495) + math.pi) % math.tau) - math.pi) * (1 - math.exp(a439 * -4)))) + math.pi) % math.tau) - math.pi
-            v27 += ((-0.17453292519943295 - v27) * (1 - math.exp(a439 * -3)))
-            local v497 = ignoreList(target)
-            v487, v467 = frameSubject(a439, target, humanoidRootPart4.Position, v497)
-            v488 = math.clamp(spring.value, 20, 110)
+        if v491 then
+            local v493 = v26
+            local lookVector = humanoidRootPart5.CFrame.LookVector
+            v26 = (((v493 + (((((math.atan2(-lookVector.X, -lookVector.Z) - v26) + math.pi) % math.tau) - math.pi) * (1 - math.exp(a437 * -4)))) + math.pi) % math.tau) - math.pi
+            v27 += ((-0.17453292519943295 - v27) * (1 - math.exp(a437 * -3)))
+            local v495 = ignoreList(target)
+            v485, v465 = frameSubject(a437, target, humanoidRootPart5.Position, v495)
+            v486 = math.clamp(spring.value, 20, 110)
         end
 
         if v77 < 1 and v75 then
-            v77 = math.min(1, v77 + (a439 / 0.45))
+            v77 = math.min(1, v77 + (a437 / 0.45))
             local clampedValue = math.clamp(v77, 0, 1)
             local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
-            v465 = v75:Lerp(v487, alpha)
-            v466 = v76 + (v488 - v76) * alpha
+            v463 = v75:Lerp(v485, alpha)
+            v464 = v76 + (v486 - v76) * alpha
         else
-            v465, v466 = v487, v488
+            v463, v464 = v485, v486
         end
     else
-        if not humanoidRootPart or not character2 or not v448 then
+        if not humanoidRootPart or not character2 or not v445 then
             return
         end
 
         if humanoid then
-            updateCharacterRotation(a439, humanoidRootPart, humanoid, v470)
+            updateCharacterRotation(a437, humanoidRootPart, humanoid, v468)
         end
 
-        local v500 = ignoreList(character2)
-        local v501 = v448 + Finite.Offset(Smoothing)
-        local startValue, startValue2 = frameSubject(a439, character2, v501, v500)
-        local v504 = startValue
-        local v505 = v51.target == 0 and v51.blend == 0 and humanoid ~= nil and 0 < humanoid.Health
-        local v506 = FirstPerson.Step(a439, v505)
-        firstPerson = 0.5 <= v506
+        local v498 = ignoreList(character2)
+        local v499 = v445 + Finite.Offset(Smoothing)
+        local startValue, startValue2 = frameSubject(a437, character2, v499, v498)
+        local v502 = startValue
+        local v503 = v51.target == 0 and v51.blend == 0 and humanoid ~= nil and 0 < humanoid.Health
+        local v504 = FirstPerson.Step(a437, v503)
+        firstPerson = 0.5 <= v504
 
-        if not (0 < v506) then
-            v467 = startValue2
+        if not (0 < v504) then
+            v465 = startValue2
         else
             local head
             local head2 = character2:FindFirstChild("Head")
             local stepBob = FirstPerson.StepBob
             local isNotAir = humanoid ~= nil and humanoid.FloorMaterial ~= Enum.Material.Air
-            stepBob(a439, v501, isNotAir, character2:GetAttribute("Sliding") == true, humanoidRootPart.AssemblyLinearVelocity, v504)
-            local v511, rotationX, rotationZ = FirstPerson.CameraBob()
+            stepBob(a437, v499, isNotAir, character2:GetAttribute("Sliding") == true, humanoidRootPart.AssemblyLinearVelocity, v502)
+            local v509, rotationX, rotationZ = FirstPerson.CameraBob()
             local eye = FirstPerson.Eye
 
             if not head2 or not head2:IsA("BasePart") then
@@ -2181,30 +2173,30 @@ local function update(a439: number)
                 head = head2
             end
 
-            local v515 = eye(a439, v501, humanoidRootPart, head, startValue.LookVector) + Vector3.new(0, (spring5.value * 0.5) + v511, 0)
-            local targetValue = CFrame.new(v515) * startValue.Rotation * CFrame.Angles(rotationX, 0, rotationZ)
+            local v513 = eye(a437, v499, humanoidRootPart, head, startValue.LookVector) + Vector3.new(0, (spring5.value * 0.5) + v509, 0)
+            local targetValue = CFrame.new(v513) * startValue.Rotation * CFrame.Angles(rotationX, 0, rotationZ)
             local alpha = FirstPerson.Eased()
 
             if not (1 <= alpha) then
-                v504 = startValue:Lerp(targetValue, alpha)
+                v502 = startValue:Lerp(targetValue, alpha)
             else
-                v504 = targetValue
+                v502 = targetValue
             end
 
-            v467 = startValue2:Lerp(v515 + (v504.LookVector * 10), alpha)
+            v465 = startValue2:Lerp(v513 + (v502.LookVector * 10), alpha)
         end
 
-        local v518 = firstPerson and 0.6 or 1
-        v465 = applyShake(v504, a439, v518)
-        v466 = math.clamp(spring.value, 20, 110)
+        local v516 = firstPerson and 0.6 or 1
+        v463 = applyShake(v502, a437, v516)
+        v464 = math.clamp(spring.value, 20, 110)
 
         if v64 < 1 and cFrame then
             if not position or not (40 < (humanoidRootPart.Position - position).Magnitude) then
-                v64 = math.min(1, v64 + (a439 / 0.5))
+                v64 = math.min(1, v64 + (a437 / 0.5))
                 local clampedValue = math.clamp(v64, 0, 1)
                 local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
-                v465 = cFrame:Lerp(v465, alpha)
-                v466 = fieldOfView + (v466 - fieldOfView) * alpha
+                v463 = cFrame:Lerp(v463, alpha)
+                v464 = fieldOfView + (v464 - fieldOfView) * alpha
             else
                 v64 = 1
             end
@@ -2212,16 +2204,16 @@ local function update(a439: number)
     end
 
     if 0 < v51.target then
-        local v521 = os.clock() - v51.startedAt
-        local v522 = false
+        local v519 = os.clock() - v51.startedAt
+        local v520 = false
 
-        if 0.5 < v521 then
-            v522 = next(unlockReasons) == nil and not (v50 and v50.untilStopped)
+        if 0.5 < v519 then
+            v520 = next(unlockReasons) == nil and not (v50 and v50.untilStopped)
         end
 
-        local v523 = character ~= character2 or humanoid ~= nil and humanoid.Health <= 0
+        local v521 = character ~= character2 or humanoid ~= nil and humanoid.Health <= 0
 
-        if v522 or v523 or 120 < v521 then
+        if v520 or v521 or 120 < v519 then
             v51.target = 0
             v52 = 2.5
         end
@@ -2230,15 +2222,15 @@ local function update(a439: number)
     local target = v51.target
 
     if v51.blend < target then
-        v51.blend = math.min(v51.target, v51.blend + (a439 * v52))
+        v51.blend = math.min(v51.target, v51.blend + (a437 * v52))
     elseif v51.target < v51.blend then
-        v51.blend = math.max(v51.target, v51.blend - (a439 * v52))
+        v51.blend = math.max(v51.target, v51.blend - (a437 * v52))
     end
 
-    local v525 = v50
-    if v525 then
-        v54 = v525.cf
-        v55 = v525.fov or v55
+    local v523 = v50
+    if v523 then
+        v54 = v523.cf
+        v55 = v523.fov or v55
     end
 
     if not (0 < v51.blend) then
@@ -2248,43 +2240,43 @@ local function update(a439: number)
     else
         local clampedValue = math.clamp(v51.blend, 0, 1)
         local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
-        v465 = v465:Lerp(v54, alpha)
-        v466 += (v55 - v466) * alpha
+        v463 = v463:Lerp(v54, alpha)
+        v464 += (v55 - v464) * alpha
     end
 
     if v51.blend <= 0 then
-        v465 = Occlusion.AboveWater(v465)
+        v463 = Occlusion.AboveWater(v463)
     end
 
-    local clampedValue = math.clamp(v466 + fovKickNow(), 20, 110)
+    local clampedValue = math.clamp(v464 + fovKickNow(), 20, 110)
 
-    if not Finite.Vector(v465.Position)
-        or not Finite.Vector(v465.LookVector)
+    if not Finite.Vector(v463.Position)
+        or not Finite.Vector(v463.LookVector)
         or not Finite.Number(clampedValue)
     then
         Finite.Say("view " .. v71)
-        v468 = v78
+        v466 = v78
         fieldOfView3 = v79
-        v467 = v468.Position + v468.LookVector * 10
-    elseif Finite.Vector(v467) then
-        v468, fieldOfView3 = v465, clampedValue
+        v465 = v466.Position + v466.LookVector * 10
+    elseif Finite.Vector(v465) then
+        v466, fieldOfView3 = v463, clampedValue
     else
-        v467 = v465.Position + v465.LookVector * 10
-        v468, fieldOfView3 = v465, clampedValue
+        v465 = v463.Position + v463.LookVector * 10
+        v466, fieldOfView3 = v463, clampedValue
     end
 
-    camera.CFrame = v468
+    camera.CFrame = v466
     local newCFrame = CFrame.new
-    local v530 = if 0.5 < v51.blend then v54.Position else v467
-    camera.Focus = newCFrame(v530)
+    local v528 = if 0.5 < v51.blend then v54.Position else v465
+    camera.Focus = newCFrame(v528)
     camera.FieldOfView = fieldOfView3
-    v78 = v468
+    v78 = v466
     v79 = fieldOfView3
     v66 = true
 
     if v21.FrameLog then
-        local v531 = v448 or Vector3.new(0, 0, 0)
-        local v532 = v531 + Finite.Offset(Smoothing)
+        local v529 = v445 or Vector3.new(0, 0, 0)
+        local v530 = v529 + Finite.Offset(Smoothing)
         local value = spring3.value
         local count = 0
 
@@ -2293,19 +2285,19 @@ local function update(a439: number)
         end
 
         local frameLog = v21.FrameLog
-        local v537 = {os.clock(), a439, v468.X, v468.Y, v468.Z, v26, v27, fieldOfView3, v531.X, v531.Y, v531.Z, v532.X, v532.Y, v532.Z, spring2.value, (Shoulder.Value())}
+        local v535 = {os.clock(), a437, v466.X, v466.Y, v466.Z, v26, v27, fieldOfView3, v529.X, v529.Y, v529.Z, v530.X, v530.Y, v530.Z, spring2.value, (Shoulder.Value())}
         local x = value.X
         local y = value.Y
         local z = value.Z
         local value2 = spring4.value
         local value3 = spring5.value
         local value4 = spring.value
-        local v544 = v64
-        local v545 = v71 == "none" and 0 or v71 ~= "death" and 2 or 1
-        local v546 = Shoulder.Get()
-        local v547 = localPlayer:GetAttribute("Frozen") ~= true and 0 or 1
-        v537[17], v537[18], v537[19], v537[20], v537[21], v537[22], v537[23], v537[24], v537[25], v537[26], v537[27], v537[28] = x, y, z, value2, value3, value4, v544, v545, count, v546, v547, spring6.value.Magnitude
-        table.insert(frameLog, v537)
+        local v542 = v64
+        local v543 = v71 == "none" and 0 or v71 ~= "death" and 2 or 1
+        local v544 = Shoulder.Get()
+        local v545 = localPlayer:GetAttribute("Frozen") ~= true and 0 or 1
+        v535[17], v535[18], v535[19], v535[20], v535[21], v535[22], v535[23], v535[24], v535[25], v535[26], v535[27], v535[28] = x, y, z, value2, value3, value4, v542, v543, count, v544, v545, spring6.value.Magnitude
+        table.insert(frameLog, v535)
     end
 
     if v71 ~= "none" then
@@ -2313,59 +2305,59 @@ local function update(a439: number)
 
         if v209 <= v48.propFadeFrame then
             v48.propFadeFrame = 0
-            updatePropFade(v468.Position, v467, (ignoreList(character2)))
+            updatePropFade(v466.Position, v465, (ignoreList(character2)))
         end
 
         Fades.ClearAllies()
-        Fades.UpdateDecor(v468.Position, v467)
+        Fades.UpdateDecor(v466.Position, v465)
 
         return
     end
 
-    local v548
-    local v549 = Smoothing.DrawnModel() or character2
-    local v550 = v448 or v468.Position
-    local v551 = v550 + Finite.Offset(Smoothing)
-    local head = v549 and v549:FindFirstChild("Head")
-    local v553 = if head and head:IsA("BasePart") then head.Position else v551 + Vector3.new(0, 1.5, 0)
-    local magnitude = (v468.Position - v553).Magnitude
-    local v555 = 0
-    local v556 = if magnitude < 2.6 then math.clamp((2.6 - magnitude) / 1.6, 0, 0.85) else v555
+    local v546
+    local v547 = Smoothing.DrawnModel() or character2
+    local v548 = v445 or v466.Position
+    local v549 = v548 + Finite.Offset(Smoothing)
+    local head = v547 and v547:FindFirstChild("Head")
+    local v551 = if head and head:IsA("BasePart") then head.Position else v549 + Vector3.new(0, 1.5, 0)
+    local magnitude = (v466.Position - v551).Magnitude
+    local v553 = 0
+    local v554 = if magnitude < 2.6 then math.clamp((2.6 - magnitude) / 1.6, 0, 0.85) else v553
 
-    if v525 and v525.hide then
-        v556 = math.max(v556, v51.blend)
+    if v523 and v523.hide then
+        v554 = math.max(v554, v51.blend)
     end
 
-    local v557 = 0
+    local v555 = 0
 
     if character2 then
         if not (v51.blend < 0.5) then
-            v548 = v557
+            v546 = v555
         elseif firstPerson then
-            v548 = v557
+            v546 = v555
         else
-            v548 = headCrowdsCrosshair(camera, v49) and 0.6 or v557
+            v546 = headCrowdsCrosshair(camera, v49) and 0.6 or v555
         end
     else
-        v548 = v557
+        v546 = v555
     end
 
-    v49 = 0 < v548
-    v48.headFade += ((v548 - v48.headFade) * (1 - math.exp(a439 * -12)))
+    v49 = 0 < v546
+    v48.headFade += ((v546 - v48.headFade) * (1 - math.exp(a437 * -12)))
 
-    if v548 == 0 and v48.headFade < 0.02 then
+    if v546 == 0 and v48.headFade < 0.02 then
         v48.headFade = 0
     end
 
-    local v558 = firstPerson and 0 or v556
-    setCharacterFade(v549, v558, v48.headFade, firstPerson)
-    Fades.UpdateAllies(v468.Position, v553, character2)
-    Fades.UpdateDecor(v468.Position, v553)
+    local v556 = firstPerson and 0 or v554
+    setCharacterFade(v547, v556, v48.headFade, firstPerson)
+    Fades.UpdateAllies(v466.Position, v551, character2)
+    Fades.UpdateDecor(v466.Position, v551)
     v48.propFadeFrame += 1
 
     if v209 <= v48.propFadeFrame then
         v48.propFadeFrame = 0
-        updatePropFade(v468.Position, v553, (ignoreList(character2)))
+        updatePropFade(v466.Position, v551, (ignoreList(character2)))
     end
 end
 
@@ -2398,7 +2390,7 @@ local function inThumbstickArea(position: Vector3)
     local playerGui = localPlayer:FindFirstChildOfClass("PlayerGui")
     local touchGui = playerGui and playerGui:FindFirstChild("TouchGui")
     local instance = if touchGui and touchGui:IsA("ScreenGui") and touchGui.Enabled then touchGui:FindFirstChild("TouchControlFrame") else nil
-    local v567 = false
+    local v565 = false
 
     for _, childName in {"DynamicThumbstickFrame", "ThumbstickFrame"} do
         if const child = instance and instance:FindFirstChild(childName) then
@@ -2410,38 +2402,38 @@ local function inThumbstickArea(position: Vector3)
                 continue
             end
 
-            v567 = true
+            v565 = true
             local absolutePosition = child.AbsolutePosition
-            local v572 = absolutePosition + child.AbsoluteSize
+            local v570 = absolutePosition + child.AbsoluteSize
             local x = position.X
 
             if absolutePosition.X <= x then
                 local y = position.Y
 
-                if absolutePosition.Y <= y and position.X <= v572.X and position.Y <= v572.Y then
+                if absolutePosition.Y <= y and position.X <= v570.X and position.Y <= v570.Y then
                     return true
                 end
             end
         end
     end
 
-    if v567 then
+    if v565 then
         return false
     end
 
     local camera = workspace.CurrentCamera
-    local v576 = false
+    local v574 = false
 
     if camera ~= nil then
-        v576 = false
+        v574 = false
 
         if position.X < camera.ViewportSize.X * 0.4 then
             local y = position.Y
-            v576 = camera.ViewportSize.Y / 3 < y
+            v574 = camera.ViewportSize.Y / 3 < y
         end
     end
 
-    return v576
+    return v574
 end
 
 local inputObject = nil
@@ -2512,20 +2504,20 @@ local function onInputChanged(input: InputObject, gameProcessedEvent: boolean)
         end
 
         if count == 2 then
-            local v588
-            local v589
-            v588, v589 = nil, nil
+            local v586
+            local v587
+            v586, v587 = nil, nil
 
-            for v590 in touches do
-                if v588 then
-                    v589 = v590
+            for v588 in touches do
+                if v586 then
+                    v587 = v588
                 else
-                    v588 = v590
+                    v586 = v588
                 end
             end
 
-            if v588 and v589 then
-                local magnitude2 = (Vector2.new(v588.Position.X, v588.Position.Y) - Vector2.new(v589.Position.X, v589.Position.Y)).Magnitude
+            if v586 and v587 then
+                local magnitude2 = (Vector2.new(v586.Position.X, v586.Position.Y) - Vector2.new(v587.Position.X, v587.Position.Y)).Magnitude
 
                 if magnitude then
                     clampedValue2 = math.clamp(clampedValue2 - ((magnitude2 - magnitude) * 0.03), 7, 14)
@@ -2775,9 +2767,9 @@ do
                 Shoulder (copy, index: 8)
                 v71 (ref,  index: 9)
             ]]
-            local v607 = Keybinds.Inputs("FreeCursor")
+            local v605 = Keybinds.Inputs("FreeCursor")
 
-            if #v607 ~= 0 then
+            if #v605 ~= 0 then
                 contextActionService:BindActionAtPriority(
                     "TribesFreeCursor",
                     function(actionName: string, inputState: Enum.UserInputState, inputObject: InputObject)
@@ -2807,44 +2799,44 @@ do
                     end,
                     false,
                     Enum.ContextActionPriority.Low.Value,
-                    table.unpack(v607)
+                    table.unpack(v605)
                 )
             else
                 contextActionService:UnbindAction("TribesFreeCursor")
             end
 
-            local function inputsOf(a612)
+            local function inputsOf(a610)
                 --[[
                   name: inputsOf
                   line: 1613
                   upvalues:
                     Keybinds (copy, index: 1)
                 ]]
-                local v613 = Keybinds.Inputs(a612)
+                local v611 = Keybinds.Inputs(a610)
 
-                for _, v615 in Keybinds.PadInputs(a612) do
-                    table.insert(v613, v615)
+                for _, v613 in Keybinds.PadInputs(a610) do
+                    table.insert(v611, v613)
                 end
 
-                return v613
+                return v611
             end
 
-            local v616 = Keybinds.Inputs("Shoulder")
+            local v614 = Keybinds.Inputs("Shoulder")
 
-            for _, v618 in Keybinds.PadInputs("Shoulder") do
-                table.insert(v616, v618)
+            for _, v616 in Keybinds.PadInputs("Shoulder") do
+                table.insert(v614, v616)
             end
 
-            local v619 = Keybinds.Inputs("View")
+            local v617 = Keybinds.Inputs("View")
 
-            for _, v621 in Keybinds.PadInputs("View") do
-                table.insert(v619, v621)
+            for _, v619 in Keybinds.PadInputs("View") do
+                table.insert(v617, v619)
             end
 
             contextActionService:UnbindAction("TribesShoulderSwap")
             contextActionService:UnbindAction("TribesFirstPerson")
 
-            if 0 < #v616 then
+            if 0 < #v614 then
                 contextActionService:BindActionAtPriority(
                     "TribesShoulderSwap",
                     function(actionName: string, inputState: Enum.UserInputState)
@@ -2857,9 +2849,9 @@ do
                             Shoulder (copy, index: 4)
                         ]]
                         if inputState == Enum.UserInputState.Begin then
-                            local v624 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
+                            local v622 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
 
-                            if not v624 and not v60 then
+                            if not v622 and not v60 then
                                 Shoulder.Toggle()
                             end
                         end
@@ -2868,11 +2860,11 @@ do
                     end,
                     false,
                     Enum.ContextActionPriority.Low.Value,
-                    table.unpack(v616)
+                    table.unpack(v614)
                 )
             end
 
-            if 0 < #v619 then
+            if 0 < #v617 then
                 contextActionService:BindActionAtPriority(
                     "TribesFirstPerson",
                     function(actionName: string, inputState: Enum.UserInputState)
@@ -2886,9 +2878,9 @@ do
                             v21 (copy, index: 5)
                         ]]
                         if inputState == Enum.UserInputState.Begin then
-                            local v627 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
+                            local v625 = next(unlockReasons) ~= nil or guiService.MenuIsOpen
 
-                            if not v627 and not v60 and v71 == "none" then
+                            if not v625 and not v60 and v71 == "none" then
                                 v21.ToggleFirstPerson()
                             end
                         end
@@ -2897,30 +2889,30 @@ do
                     end,
                     false,
                     Enum.ContextActionPriority.Low.Value,
-                    table.unpack(v619)
+                    table.unpack(v617)
                 )
             end
         end
 
         bindKeys()
 
-        local function rebindFor(a629)
+        local function rebindFor(a627)
             --[[
               name: rebindFor
               line: 1641
+              upvalues:
+                bindKeys (copy, index: 1)
             ]]
-            for _, v631 in a629 do
-                if v631 == "FreeCursor" then
-                    break
+            for _, v629 in a627 do
+                if v629 ~= "FreeCursor" and v629 ~= "Shoulder" then
+                    if v629 ~= "View" then
+                        continue
+                    end
                 end
 
-                if v631 == "Shoulder" then
-                    break
-                end
+                bindKeys()
 
-                if v631 == "View" then
-                    break
-                end
+                return
             end
         end
 
@@ -2962,25 +2954,25 @@ do
                 v51.blend = 0
                 v50 = nil
                 v48.headFade = 0
-                local v633 = 0
+                local v631 = 0
 
-                if v633 < 0.01 then
-                    v633 = 0
+                if v631 < 0.01 then
+                    v631 = 0
                 end
 
-                local _ = math.max(v633, 0) < 0.01
+                local _ = math.max(v631, 0) < 0.01
 
                 if v165 ~= nil then
-                    for _, v636 in v157 do
-                        local inst = v636.inst
+                    for _, v634 in v157 do
+                        local inst = v634.inst
 
                         if inst.Parent and inst.LocalTransparencyModifier ~= 0 then
                             inst.LocalTransparencyModifier = 0
                         end
                     end
 
-                    for _, v639 in v159 do
-                        v639:Disconnect()
+                    for _, v637 in v159 do
+                        v637:Disconnect()
                     end
 
                     table.clear(v159)
@@ -3064,23 +3056,23 @@ do
                 lookLocks = lookLocks,
                 unlockReasons = unlockReasons,
                 touches = touches,
-                popLookLock = (function(a650)
+                popLookLock = (function(a648)
                     --[[
                       name: popLookLock
                       line: 1703
                       upvalues:
                         v21 (copy, index: 1)
                     ]]
-                    v21.PopLookLock(a650)
+                    v21.PopLookLock(a648)
                 end),
-                popUnlock = (function(a651)
+                popUnlock = (function(a649)
                     --[[
                       name: popUnlock
                       line: 1706
                       upvalues:
                         v21 (copy, index: 1)
                     ]]
-                    v21.PopMouseUnlock(a651)
+                    v21.PopMouseUnlock(a649)
                 end),
                 blockers = (function()
                     --[[
@@ -3119,7 +3111,7 @@ do
         )
     end
 
-    function v21.SetAiming(a655, a656: number)
+    function v21.SetAiming(a653, a654: number)
         --[[
           name: SetAiming
           line: 1734
@@ -3128,13 +3120,13 @@ do
             v71 (ref, index: 2)
             clampedValue (ref, index: 3)
         ]]
-        v28 = a655 == true and v71 == "none"
+        v28 = a653 == true and v71 == "none"
 
         if v28 then
-            if typeof(a656) ~= "number" then
+            if typeof(a654) ~= "number" then
                 clampedValue = 50
             else
-                clampedValue = math.clamp(a656, 20, 90)
+                clampedValue = math.clamp(a654, 20, 90)
             end
         end
     end
@@ -3166,7 +3158,7 @@ do
         return Ray.new(cFrame.Position, cFrame.LookVector)
     end
 
-    function v21.GetAimPoint(a659, a660)
+    function v21.GetAimPoint(a657, a658)
         --[[
           name: GetAimPoint
           line: 1760
@@ -3179,7 +3171,7 @@ do
         local humanoidRootPart
         local aimRay = v21.GetAimRay()
         local character = localPlayer and localPlayer.Character
-        local v664 = aimRay.Origin
+        local v662 = aimRay.Origin
 
         if const character2 = localPlayer and localPlayer.Character then
             local humanoidRootPart2 = character2:FindFirstChild("HumanoidRootPart")
@@ -3190,10 +3182,10 @@ do
         end
 
         if humanoidRootPart then
-            local v667 = (humanoidRootPart.Position - v664):Dot(aimRay.Direction)
+            local v665 = (humanoidRootPart.Position - v662):Dot(aimRay.Direction)
 
-            if 0 < v667 then
-                v664 += aimRay.Direction * math.max(0, v667 - 1.5)
+            if 0 < v665 then
+                v662 += aimRay.Direction * math.max(0, v665 - 1.5)
             end
         end
 
@@ -3209,9 +3201,9 @@ do
             end
         end
 
-        if a660 then
-            for _, v673 in a660 do
-                table.insert(filterDescendantsInstances, v673)
+        if a658 then
+            for _, v671 in a658 do
+                table.insert(filterDescendantsInstances, v671)
             end
         end
 
@@ -3220,44 +3212,44 @@ do
         raycastParams.FilterDescendantsInstances = filterDescendantsInstances
         raycastParams.IgnoreWater = true
         require(script.Parent:WaitForChild("ShotPass")).Apply(raycastParams)
-        local v675 = (a659 or 1000) - (v664 - aimRay.Origin).Magnitude
+        local v673 = (a657 or 1000) - (v662 - aimRay.Origin).Magnitude
 
-        if const raycastResult = workspace:Raycast(v664, aimRay.Direction * v675, raycastParams) then
+        if const raycastResult = workspace:Raycast(v662, aimRay.Direction * v673, raycastParams) then
             return raycastResult.Position, raycastResult
         end
 
-        return v664 + (aimRay.Direction * v675), nil
+        return v662 + (aimRay.Direction * v673), nil
     end
 
-    function v21.FovKick(a677: number, a678, a679)
+    function v21.FovKick(a675: number, a676, a677)
         --[[
           name: FovKick
           line: 1804
           upvalues:
             v115 (copy, index: 1)
         ]]
-        if typeof(a677) ~= "number" or a677 ~= a677 then
+        if typeof(a675) ~= "number" or a675 ~= a675 then
             return
         end
 
-        v115.amount = math.clamp(a677, -20, 20)
+        v115.amount = math.clamp(a675, -20, 20)
         v115.t0 = os.clock()
-        v115.rise = math.max((a678 or 0.05), 0.01)
-        v115.fall = math.max((a679 or 0.2), 0.01)
+        v115.rise = math.max((a676 or 0.05), 0.01)
+        v115.fall = math.max((a677 or 0.2), 0.01)
     end
 
-    function v21.Shake(a680: number, a681: number)
+    function v21.Shake(a678: number, a679: number)
         --[[
           name: Shake
           line: 1816
           upvalues:
             v40 (copy, index: 1)
         ]]
-        if typeof(a680) ~= "number" or typeof(a681) ~= "number" then
+        if typeof(a678) ~= "number" or typeof(a679) ~= "number" then
             return
         end
 
-        if a680 <= 0 or a681 <= 0 then
+        if a678 <= 0 or a679 <= 0 then
             return
         end
 
@@ -3265,24 +3257,24 @@ do
             table.remove(v40, 1)
         end
 
-        table.insert(v40, {t = 0, intensity = math.min(a680, 3), duration = math.min(a681, 5)})
+        table.insert(v40, {t = 0, intensity = math.min(a678, 3), duration = math.min(a679, 5)})
     end
 
-    function v21.Recoil(a682: number, a683, a684)
+    function v21.Recoil(a680: number, a681, a682)
         --[[
           name: Recoil
           line: 1830
           upvalues:
             spring6 (copy, index: 1)
         ]]
-        spring6:Impulse(Vector3.new(math.rad(a682), math.rad((a683 or 0)), (math.rad((a684 or 0)))) * 12)
+        spring6:Impulse(Vector3.new(math.rad(a680), math.rad((a681 or 0)), (math.rad((a682 or 0)))) * 12)
     end
 
     v21.SlowRecoil = Spring.new(Vector3.new(0, 0, 0), 8, 1)
     v21.SlowRecoilStay = Vector3.new(0, 0, 0)
     v21.SLOW_RECOIL_FADE = 0.3
 
-    function v21.RecoilSlow(a685: number, a686, a687, a688)
+    function v21.RecoilSlow(a683: number, a684, a685, a686)
         --[[
           name: RecoilSlow
           line: 1843
@@ -3290,26 +3282,26 @@ do
             v21 (copy, index: 1)
         ]]
         local slowRecoil = v21.SlowRecoil
-        local v690 = slowRecoil.target + Vector3.new(math.rad(a685), math.rad((a686 or 0)), 0)
-        slowRecoil.target = Vector3.new(math.clamp(v690.X, -0.4363323129985824, 0.4363323129985824), math.clamp(v690.Y, -0.4363323129985824, 0.4363323129985824), 0)
-        v21.SlowRecoilStay += Vector3.new(math.rad((a687 or 0)), math.rad((a688 or 0)), 0)
+        local v688 = slowRecoil.target + Vector3.new(math.rad(a683), math.rad((a684 or 0)), 0)
+        slowRecoil.target = Vector3.new(math.clamp(v688.X, -0.4363323129985824, 0.4363323129985824), math.clamp(v688.Y, -0.4363323129985824, 0.4363323129985824), 0)
+        v21.SlowRecoilStay += Vector3.new(math.rad((a685 or 0)), math.rad((a686 or 0)), 0)
     end
 
-    function v21.Dip(a691: number)
+    function v21.Dip(a689: number)
         --[[
           name: Dip
           line: 1852
           upvalues:
             spring5 (copy, index: 1)
         ]]
-        if typeof(a691) ~= "number" then
+        if typeof(a689) ~= "number" then
             return
         end
 
-        spring5:Impulse(-math.clamp(a691, -3, 3) * 6)
+        spring5:Impulse(-math.clamp(a689, -3, 3) * 6)
     end
 
-    function v21.PushMouseUnlock(a692)
+    function v21.PushMouseUnlock(a690)
         --[[
           name: PushMouseUnlock
           line: 1859
@@ -3318,14 +3310,14 @@ do
             v35 (ref,  index: 2)
             applyMouseBehavior (copy, index: 3)
         ]]
-        unlockReasons[tostring(a692)] = true
+        unlockReasons[tostring(a690)] = true
 
         if v35 then
             applyMouseBehavior()
         end
     end
 
-    function v21.PopMouseUnlock(a693)
+    function v21.PopMouseUnlock(a691)
         --[[
           name: PopMouseUnlock
           line: 1866
@@ -3334,14 +3326,14 @@ do
             v35 (ref,  index: 2)
             applyMouseBehavior (copy, index: 3)
         ]]
-        unlockReasons[tostring(a693)] = nil
+        unlockReasons[tostring(a691)] = nil
 
         if v35 then
             applyMouseBehavior()
         end
     end
 
-    function v21.PushLookLock(a694, a695)
+    function v21.PushLookLock(a692, a693)
         --[[
           name: PushLookLock
           line: 1879
@@ -3349,12 +3341,12 @@ do
             lookLocks (copy, index: 1)
             Guards (copy, index: 2)
         ]]
-        local text = tostring(a694)
+        local text = tostring(a692)
         lookLocks[text] = true
-        Guards.LockPushed(text, a695)
+        Guards.LockPushed(text, a693)
     end
 
-    function v21.PopLookLock(a697)
+    function v21.PopLookLock(a695)
         --[[
           name: PopLookLock
           line: 1885
@@ -3362,7 +3354,7 @@ do
             lookLocks (copy, index: 1)
             Guards (copy, index: 2)
         ]]
-        local text = tostring(a697)
+        local text = tostring(a695)
         lookLocks[text] = nil
         Guards.LockPopped(text)
     end
@@ -3390,43 +3382,43 @@ do
             unlockReasons (copy, index: 6)
             guiService (copy, index: 7)
         ]]
-        local v699
-        local v700 = {}
+        local v697
+        local v698 = {}
 
         if not v34 then
-            table.insert(v700, "disabled")
+            table.insert(v698, "disabled")
         end
 
         if v60 then
-            table.insert(v700, "lobby")
+            table.insert(v698, "lobby")
         end
 
         if v71 ~= "none" then
-            table.insert(v700, "spectate:" .. v71)
+            table.insert(v698, "spectate:" .. v71)
         end
 
         if 0 < v51.target or 0 < v51.blend then
-            table.insert(v700, "cinematic")
-            v699 = v700
+            table.insert(v698, "cinematic")
+            v697 = v698
         else
-            v699 = v700
+            v697 = v698
         end
 
-        for v701 in lookLocks do
-            table.insert(v699, "lock:" .. v701)
+        for v699 in lookLocks do
+            table.insert(v697, "lock:" .. v699)
         end
 
-        for v702 in unlockReasons do
-            table.insert(v699, "unlock:" .. v702)
+        for v700 in unlockReasons do
+            table.insert(v697, "unlock:" .. v700)
         end
 
         if guiService.MenuIsOpen then
-            table.insert(v699, "robloxMenu")
+            table.insert(v697, "robloxMenu")
         end
 
-        table.sort(v699)
+        table.sort(v697)
 
-        return v699
+        return v697
     end
 
     function v21.IsMouseUnlocked()
@@ -3461,13 +3453,13 @@ do
           upvalues:
             unlockReasons (copy, index: 1)
         ]]
-        local v703 = {}
+        local v701 = {}
 
-        for v704 in unlockReasons do
-            table.insert(v703, v704)
+        for v702 in unlockReasons do
+            table.insert(v701, v702)
         end
 
-        return v703
+        return v701
     end
 
     function v21.GetShoulderSide()
@@ -3579,24 +3571,24 @@ do
         v39[key] = value
     end
 
-    function v21.SuspendCharacterRotation(a710)
+    function v21.SuspendCharacterRotation(a708)
         --[[
           name: SuspendCharacterRotation
           line: 2004
           upvalues:
             v38 (copy, index: 1)
         ]]
-        v38[tostring(a710)] = true
+        v38[tostring(a708)] = true
     end
 
-    function v21.ResumeCharacterRotation(a711)
+    function v21.ResumeCharacterRotation(a709)
         --[[
           name: ResumeCharacterRotation
           line: 2008
           upvalues:
             v38 (copy, index: 1)
         ]]
-        v38[tostring(a711)] = nil
+        v38[tostring(a709)] = nil
     end
 
     function v21.FaceCamera()
@@ -3643,23 +3635,23 @@ do
         ]]
         if AimAssist.IsEnabled() then
             local combatMode = localPlayer:GetAttribute("CombatMode")
-            local v718 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
-            if v718 then
+            local v716 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
+            if v716 then
                 local shot = AimAssist.Shot
-                local v720 = ignoreList(localPlayer.Character)
-                local v721 = v26
-                local v722 = v27
-                local v723 = v28
-                local v724 = v33.fovNow()
+                local v718 = ignoreList(localPlayer.Character)
+                local v719 = v26
+                local v720 = v27
+                local v721 = v28
+                local v722 = v33.fovNow()
 
-                return shot(v720, v721, v722, v723, v724, v39.CombatDraw ~= nil)
+                return shot(v718, v719, v720, v721, v722, v39.CombatDraw ~= nil)
             end
         end
 
         return nil
     end
 
-    function v21.GetAimAssist(a725)
+    function v21.GetAimAssist(a723)
         --[[
           name: GetAimAssist
           line: 2039
@@ -3668,7 +3660,7 @@ do
         ]]
         local aimAssistShot = v21.GetAimAssistShot()
 
-        if aimAssistShot and (a725 == nil or not (a725 < aimAssistShot.deg)) then
+        if aimAssistShot and (a723 == nil or not (a723 < aimAssistShot.deg)) then
             return aimAssistShot.model, aimAssistShot.part, aimAssistShot.deg
         end
 
@@ -3695,7 +3687,7 @@ do
         return AimAssist.InputKind()
     end
 
-    function v21.Nudge(a727, a728)
+    function v21.Nudge(a725, a726)
         --[[
           name: Nudge
           line: 2055
@@ -3703,16 +3695,16 @@ do
             v26 (ref,  index: 1)
             AimAssist (copy, index: 2)
         ]]
-        if typeof(a727) ~= "number" or a727 ~= a727 then
+        if typeof(a725) ~= "number" or a725 ~= a725 then
             return
         end
 
-        if (a728 or 0) <= 0 then
-            v26 = (((v26 + a727) + math.pi) % math.tau) - math.pi
+        if (a726 or 0) <= 0 then
+            v26 = (((v26 + a725) + math.pi) % math.tau) - math.pi
             return
         end
 
-        AimAssist.Nudge(a727, a728)
+        AimAssist.Nudge(a725, a726)
     end
 
     function v21.SetAimAssist(aimAssist)
@@ -3735,14 +3727,14 @@ do
         return AimAssist.IsEnabled()
     end
 
-    function v21.AimAssistDebug(a730, ...)
+    function v21.AimAssistDebug(a728, ...)
         --[[
           name: AimAssistDebug
           line: 2074
           upvalues:
             AimAssist (copy, index: 1)
         ]]
-        return AimAssist.Debug(a730, ...)
+        return AimAssist.Debug(a728, ...)
     end
 
     function v21.GetYaw()
@@ -3777,14 +3769,14 @@ do
         end
     end
 
-    function v21.AddTouchLook(a732)
+    function v21.AddTouchLook(a730)
         --[[
           name: AddTouchLook
           line: 2096
           upvalues:
             v68 (ref, index: 1)
         ]]
-        v68 += a732
+        v68 += a730
     end
 
     function v21.GetSensitivity()
@@ -3855,7 +3847,7 @@ do
         end
     end
 
-    function v21.SpectateNext(a737)
+    function v21.SpectateNext(a735)
         --[[
           name: SpectateNext
           line: 2137
@@ -3863,8 +3855,8 @@ do
             Spectate (copy, index: 1)
         ]]
         local next = Spectate.Next
-        local v739 = typeof(a737) == "number" and a737 < 0 and -1 or 1
-        next(v739)
+        local v737 = typeof(a735) == "number" and a735 < 0 and -1 or 1
+        next(v737)
     end
 
     function v21.GetSpectateTarget()
@@ -3899,7 +3891,7 @@ do
 
     v21.SpectateChanged = Spectate.Changed
 
-    function v21.PlayCinematic(cf, a741: number, options)
+    function v21.PlayCinematic(cf, a739: number, options)
         --[[
           name: PlayCinematic
           line: 2165
@@ -3917,22 +3909,22 @@ do
             return
         end
 
-        local v743 = options or {}
-        local v744 = {cf = cf, fov = if typeof(a741) ~= "number" then nil else math.clamp(a741, 20, 100)}
-        v744.hide = v743.hideCharacter ~= false
-        v744.untilStopped = v743.untilStopped == true
-        v50 = v744
+        local v741 = options or {}
+        local v742 = {cf = cf, fov = if typeof(a739) ~= "number" then nil else math.clamp(a739, 20, 100)}
+        v742.hide = v741.hideCharacter ~= false
+        v742.untilStopped = v741.untilStopped == true
+        v50 = v742
         v51.target = 1
-        v52 = 1 / math.max(0.05, v743.duration or 0.6)
+        v52 = 1 / math.max(0.05, v741.duration or 0.6)
         v51.startedAt = os.clock()
         character = localPlayer and localPlayer.Character
 
-        if not v744.fov then
+        if not v742.fov then
             v55 = workspace.CurrentCamera and workspace.CurrentCamera.FieldOfView or fieldOfView2
         end
     end
 
-    function v21.StopCinematic(a745)
+    function v21.StopCinematic(a743)
         --[[
           name: StopCinematic
           line: 2186
@@ -3941,7 +3933,7 @@ do
             v52 (ref,  index: 2)
         ]]
         v51.target = 0
-        v52 = 1 / math.max(0.05, (a745 or 0.5))
+        v52 = 1 / math.max(0.05, (a743 or 0.5))
     end
 
     function v21.IsCinematic()
@@ -4011,9 +4003,9 @@ do
         FirstPerson.Step(0, false)
         setCharacterFade(v165, 0, 0)
 
-        for v750 in v207 do
-            if v750.Parent then
-                v750.LocalTransparencyModifier = 0
+        for v748 in v207 do
+            if v748.Parent then
+                v748.LocalTransparencyModifier = 0
             end
         end
 
@@ -4032,19 +4024,19 @@ do
         return v34
     end
 
-    function v21.DebugOcclusion(a751)
+    function v21.DebugOcclusion(a749)
         --[[
           name: DebugOcclusion
           line: 2226
           upvalues:
             Occlusion (copy, index: 1)
         ]]
-        return Occlusion.Debug(a751)
+        return Occlusion.Debug(a749)
     end
 
     v21.FrameLog = nil
 
-    function v21.DebugFrames(a752)
+    function v21.DebugFrames(a750)
         --[[
           name: DebugFrames
           line: 2234
@@ -4052,9 +4044,9 @@ do
             v21 (copy, index: 1)
         ]]
         local frameLog = v21.FrameLog
-        v21.FrameLog = a752 and {} or nil
+        v21.FrameLog = a750 and {} or nil
 
-        if not a752 and frameLog then
+        if not a750 and frameLog then
             return (game:GetService("HttpService"):JSONEncode(frameLog))
         end
 
@@ -4071,14 +4063,14 @@ do
         return Smoothing.DrawnCFrame()
     end
 
-    function v21.Drawn(a754)
+    function v21.Drawn(a752)
         --[[
           name: Drawn
           line: 2251
           upvalues:
             Smoothing (copy, index: 1)
         ]]
-        return Smoothing.Drawn(a754)
+        return Smoothing.Drawn(a752)
     end
 
     function v21.GetDrawnModel()
@@ -4093,14 +4085,14 @@ do
 
     v21.DrawnChanged = Smoothing.DrawnChanged
 
-    function v21.SmoothingTrace(a755)
+    function v21.SmoothingTrace(a753)
         --[[
           name: SmoothingTrace
           line: 2263
           upvalues:
             Smoothing (copy, index: 1)
         ]]
-        return if const input = Smoothing.Trace(a755) then (game:GetService("HttpService"):JSONEncode(input)) else nil
+        return if const input = Smoothing.Trace(a753) then (game:GetService("HttpService"):JSONEncode(input)) else nil
     end
 
     function v21.DebugStats()
@@ -4120,8 +4112,8 @@ do
         ]]
         local msPerFrame
         local timestamp = os.clock()
-        local v759 = math.max(0.001, timestamp - v47.since)
-        local v760 = {msPerSec = (v47.time * 1000) / v759}
+        local v757 = math.max(0.001, timestamp - v47.since)
+        local v758 = {msPerSec = (v47.time * 1000) / v757}
 
         if not (0 < v47.frames) then
             msPerFrame = 0
@@ -4129,46 +4121,46 @@ do
             msPerFrame = v47.time * 1000 / v47.frames
         end
 
-        v760.msPerFrame = msPerFrame
-        v760.maxFrameMs = v47.max * 1000
-        v760.fps = v47.frames / v759
-        v760.touchLookPx = v47.touchLookPx
-        v760.touchesIgnored = v47.touchesIgnored
+        v758.msPerFrame = msPerFrame
+        v758.maxFrameMs = v47.max * 1000
+        v758.fps = v47.frames / v757
+        v758.touchLookPx = v47.touchLookPx
+        v758.touchesIgnored = v47.touchesIgnored
         v47.time = 0
         v47.max = 0
         v47.frames = 0
         v47.since = timestamp
 
-        for v761, v762 in Fades.Stats() do
-            v760[v761] = v762
+        for v759, v760 in Fades.Stats() do
+            v758[v759] = v760
         end
 
-        for v763, v764 in AimAssist.Stats() do
-            v760[v763] = v764
+        for v761, v762 in AimAssist.Stats() do
+            v758[v761] = v762
         end
 
-        for v765, v766 in Smoothing.Stats() do
-            v760[v765] = v766
+        for v763, v764 in Smoothing.Stats() do
+            v758[v763] = v764
         end
 
-        for v767, v768 in Occlusion.Debug("stats") do
-            v760["occ_" .. v767] = v768
+        for v765, v766 in Occlusion.Debug("stats") do
+            v758["occ_" .. v765] = v766
         end
 
-        for v769, v770 in Guards.Stats() do
-            v760["guard_" .. v769] = v770
+        for v767, v768 in Guards.Stats() do
+            v758["guard_" .. v767] = v768
         end
 
         if runService:IsStudio() and Simulation.WriteGuardStats then
-            for v771, v772 in Simulation.WriteGuardStats() do
-                v760["wg_" .. v771] = v772
+            for v769, v770 in Simulation.WriteGuardStats() do
+                v758["wg_" .. v769] = v770
             end
         end
 
-        v760.firstPerson = firstPerson
-        v760.waterLifts = Occlusion.WaterLifts()
+        v758.firstPerson = firstPerson
+        v758.waterLifts = Occlusion.WaterLifts()
 
-        return v760
+        return v758
     end
 
     if v24 and localPlayer then
@@ -4176,16 +4168,16 @@ do
             local tribesCameraBridge2 = localPlayer:FindFirstChild("TribesCameraBridge")
 
             if tribesCameraBridge2 and tribesCameraBridge2:IsA("BindableFunction") then
-                for v774, v775 in v21 do
-                    if type(v775) == "function" then
-                        v21[v774] = function(...)
+                for v772, v773 in v21 do
+                    if type(v773) == "function" then
+                        v21[v772] = function(...)
                             --[[
                               line: 2316
                               upvalues:
                                 tribesCameraBridge2 (copy, index: 1)
-                                v774 (copy, index: 2)
+                                v772 (copy, index: 2)
                             ]]
-                            return tribesCameraBridge2:Invoke(v774, ...)
+                            return tribesCameraBridge2:Invoke(v772, ...)
                         end
                     end
                 end

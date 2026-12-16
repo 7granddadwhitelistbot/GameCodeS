@@ -820,25 +820,36 @@ function v5.Preload(childName: string, a199, a200)
     return v208
 end
 
-function v5.PreloadSkins(a209)
+function v5.IsFetched(a209, a210)
+    --[[
+      name: IsFetched
+      line: 528
+      upvalues:
+        v193 (copy, index: 1)
+    ]]
+    local v211 = if a210 then a209 .. "@" .. a210 else a209
+    return v193[v211] == true
+end
+
+function v5.PreloadSkins(a212)
     --[[
       name: PreloadSkins
-      line: 528
+      line: 533
       upvalues:
         Skins (copy, index: 1)
         v5 (copy, index: 2)
     ]]
-    for _, v211 in a209 do
-        if const v212 = Skins.Get(v211) then
-            v5.Preload(v212.weapon, v212.id, 0)
+    for _, v214 in a212 do
+        if const v215 = Skins.Get(v214) then
+            v5.Preload(v215.weapon, v215.id, 0)
         end
     end
 end
 
-function v5.Set(key, id, a215)
+function v5.Set(key, id, a218)
     --[[
       name: Set
-      line: 538
+      line: 543
       upvalues:
         v10 (copy, index: 1)
         v193 (copy, index: 2)
@@ -846,40 +857,40 @@ function v5.Set(key, id, a215)
         render (copy, index: 4)
     ]]
     local skin
-    local v217 = v10[key]
+    local v220 = v10[key]
 
-    if a215 and type(a215.skin) == "string" then
-        skin = a215.skin
+    if a218 and type(a218.skin) == "string" then
+        skin = a218.skin
     else
         skin = nil
     end
 
-    if v217
-        and v217.id == id
-        and v217.skin == skin
-        and v217.kind ~= nil
-        and v217.kind ~= "glyph"
-        and v217.kind ~= "art"
+    if v220
+        and v220.id == id
+        and v220.skin == skin
+        and v220.kind ~= nil
+        and v220.kind ~= "glyph"
+        and v220.kind ~= "art"
     then
         return
     end
 
-    if not v217 then
-        v217 = {id = id, opts = a215 or {}}
-        v10[key] = v217
+    if not v220 then
+        v220 = {id = id, opts = a218 or {}}
+        v10[key] = v220
 
         key.Destroying:Connect(
             function()
                 --[[
-                  line: 547
+                  line: 552
                   upvalues:
                     v10 (copy, index: 1)
                     key (copy, index: 2)
                 ]]
-                local v218 = v10[key]
+                local v221 = v10[key]
 
-                if v218 and v218.spinConn then
-                    v218.spinConn:Disconnect()
+                if v221 and v221.spinConn then
+                    v221.spinConn:Disconnect()
                 end
 
                 v10[key] = nil
@@ -887,31 +898,31 @@ function v5.Set(key, id, a215)
         )
     end
 
-    v217.id = id
-    v217.skin = skin
-    v217.opts = a215 or v217.opts or {}
+    v220.id = id
+    v220.skin = skin
+    v220.opts = a218 or v220.opts or {}
 
-    if id and skin and not v217.opts.noModel then
-        local v219 = if skin then id .. "@" .. skin else id
+    if id and skin and not v220.opts.noModel then
+        local v222 = if skin then id .. "@" .. skin else id
 
-        if not v193[v219] then
+        if not v193[v222] then
             task.spawn(
                 function()
                     --[[
-                      line: 561
+                      line: 566
                       upvalues:
                         v5 (copy, index: 1)
                         id (copy, index: 2)
                         skin (copy, index: 3)
                         v10 (copy, index: 4)
                         key (copy, index: 5)
-                        v217 (copy, index: 6)
+                        v220 (copy, index: 6)
                         render (copy, index: 7)
                     ]]
                     v5.Preload(id, skin, 6)
 
-                    if v10[key] == v217 and v217.id == id and v217.skin == skin and key.Parent then
-                        render(key, v217)
+                    if v10[key] == v220 and v220.id == id and v220.skin == skin and key.Parent then
+                        render(key, v220)
                     end
                 end
             )
@@ -920,28 +931,28 @@ function v5.Set(key, id, a215)
         end
     end
 
-    render(key, v217)
+    render(key, v220)
 end
 
 function v5.SetDim(key, dim)
     --[[
       name: SetDim
-      line: 573
+      line: 578
       upvalues:
         v10 (copy, index: 1)
         color32 (copy, index: 2)
         color3 (copy, index: 3)
     ]]
-    local v222 = v10[key]
-    if v222 then
-        v222.dim = dim
+    local v225 = v10[key]
+    if v225 then
+        v225.dim = dim
     end
 
     local weaponOutline = key:FindFirstChild("WeaponOutline")
 
     if weaponOutline and weaponOutline:IsA("ViewportFrame") then
-        local v224 = v222 and v222.opts and v222.opts.outlineColor or color32
-        weaponOutline.ImageColor3 = if dim then v224:Lerp(Color3.new(0, 0, 0), 0.4) else v224
+        local v227 = v225 and v225.opts and v225.opts.outlineColor or color32
+        weaponOutline.ImageColor3 = if dim then v227:Lerp(Color3.new(0, 0, 0), 0.4) else v227
     end
 
     local weaponIcon = key:FindFirstChild("WeaponIcon")
@@ -952,33 +963,33 @@ function v5.SetDim(key, dim)
     end
 
     if weaponIcon and weaponIcon:IsA("ImageLabel") then
-        local v226 = weaponIcon:GetAttribute("BaseColor")
+        local v229 = weaponIcon:GetAttribute("BaseColor")
 
-        if typeof(v226) ~= "Color3" then
-            v226 = weaponIcon.ImageColor3
-            weaponIcon:SetAttribute("BaseColor", v226)
+        if typeof(v229) ~= "Color3" then
+            v229 = weaponIcon.ImageColor3
+            weaponIcon:SetAttribute("BaseColor", v229)
         end
 
-        weaponIcon.ImageColor3 = if dim then v226:Lerp(Color3.new(0, 0, 0), 0.45) else v226
+        weaponIcon.ImageColor3 = if dim then v229:Lerp(Color3.new(0, 0, 0), 0.45) else v229
     end
 end
 
-function v5.SetTransparency(a227, imageTransparency)
+function v5.SetTransparency(a230, imageTransparency)
     --[[
       name: SetTransparency
-      line: 596
+      line: 601
     ]]
-    local weaponIcon = a227:FindFirstChild("WeaponIcon")
+    local weaponIcon = a230:FindFirstChild("WeaponIcon")
 
     if weaponIcon and (weaponIcon:IsA("ViewportFrame") or weaponIcon:IsA("ImageLabel")) then
         weaponIcon.ImageTransparency = imageTransparency
     end
 end
 
-function v5.Init(a230, a231)
+function v5.Init(a233, a234)
     --[[
       name: Init
-      line: 603
+      line: 608
       upvalues:
         v6 (ref,  index: 1)
         v7 (ref,  index: 2)
@@ -991,32 +1002,32 @@ function v5.Init(a230, a231)
         modelSource (copy, index: 9)
     ]]
     local instance2
-    v6 = a230
-    v7 = a231
+    v6 = a233
+    v7 = a234
 
-    local function hook(a234)
+    local function hook(a237)
         --[[
           name: hook
-          line: 607
+          line: 612
           upvalues:
             v11 (copy, index: 1)
             v10 (copy, index: 2)
             render (copy, index: 3)
         ]]
-        a234.ChildAdded:Connect(
-            function(a235)
+        a237.ChildAdded:Connect(
+            function(a238)
                 --[[
-                  line: 608
+                  line: 613
                   upvalues:
                     v11 (copy, index: 1)
                     v10 (copy, index: 2)
                     render (copy, index: 3)
                 ]]
-                v11[a235.Name] = nil
+                v11[a238.Name] = nil
 
-                for parent, v237 in v10 do
-                    if v237.id == a235.Name and v237.kind ~= "model" then
-                        task.defer(render, parent, v237)
+                for parent, v240 in v10 do
+                    if v240.id == a238.Name and v240.kind ~= "model" then
+                        task.defer(render, parent, v240)
                     end
                 end
             end
@@ -1027,7 +1038,7 @@ function v5.Init(a230, a231)
         3,
         function()
             --[[
-              line: 619
+              line: 624
               upvalues:
                 instance (ref,  index: 1)
                 replicatedStorage (copy, index: 2)
@@ -1052,16 +1063,16 @@ function v5.Init(a230, a231)
                 return
             end
 
-            local v240 = {}
+            local v243 = {}
 
             for _, child in instance2:GetChildren() do
                 if child:FindFirstChildWhichIsA("SurfaceAppearance", true) then
-                    table.insert(v240, child)
+                    table.insert(v243, child)
                 end
             end
 
-            if 0 < #v240 then
-                pcall(contentProvider.PreloadAsync, contentProvider, v240)
+            if 0 < #v243 then
+                pcall(contentProvider.PreloadAsync, contentProvider, v243)
             end
         end
     )
@@ -1082,7 +1093,7 @@ function v5.Init(a230, a231)
         instance2.ChildAdded:Connect(
             function(child)
                 --[[
-                  line: 608
+                  line: 613
                   upvalues:
                     v11 (copy, index: 1)
                     v10 (copy, index: 2)
@@ -1090,9 +1101,9 @@ function v5.Init(a230, a231)
                 ]]
                 v11[child.Name] = nil
 
-                for parent, v247 in v10 do
-                    if v247.id == child.Name and v247.kind ~= "model" then
-                        task.defer(render, parent, v247)
+                for parent, v250 in v10 do
+                    if v250.id == child.Name and v250.kind ~= "model" then
+                        task.defer(render, parent, v250)
                     end
                 end
             end
@@ -1104,7 +1115,7 @@ function v5.Init(a230, a231)
     task.spawn(
         function()
             --[[
-              line: 638
+              line: 643
               upvalues:
                 replicatedStorage (copy, index: 1)
                 instance (ref,  index: 2)
@@ -1122,7 +1133,7 @@ function v5.Init(a230, a231)
                 weapons.ChildAdded:Connect(
                     function(child: Instance)
                         --[[
-                          line: 608
+                          line: 613
                           upvalues:
                             v11 (copy, index: 1)
                             v10 (copy, index: 2)
@@ -1130,17 +1141,17 @@ function v5.Init(a230, a231)
                         ]]
                         v11[child.Name] = nil
 
-                        for parent, v252 in v10 do
-                            if v252.id == child.Name and v252.kind ~= "model" then
-                                task.defer(render, parent, v252)
+                        for parent, v255 in v10 do
+                            if v255.id == child.Name and v255.kind ~= "model" then
+                                task.defer(render, parent, v255)
                             end
                         end
                     end
                 )
 
-                for parent, v254 in v10 do
-                    if v254.kind ~= "model" and modelSource((v254.id or "")) then
-                        task.defer(render, parent, v254)
+                for parent, v257 in v10 do
+                    if v257.kind ~= "model" and modelSource((v257.id or "")) then
+                        task.defer(render, parent, v257)
                     end
                 end
             end

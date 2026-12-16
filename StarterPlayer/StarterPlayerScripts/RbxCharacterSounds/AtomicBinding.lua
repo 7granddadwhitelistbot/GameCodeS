@@ -245,6 +245,7 @@ function Class.bindRoot(self, instance)
                         if not child then
                             return
                         end
+
                         if child.instance ~= a68 then
                             return
                         end

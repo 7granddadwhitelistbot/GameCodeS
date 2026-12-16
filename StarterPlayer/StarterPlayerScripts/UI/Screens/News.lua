@@ -1,776 +1,1385 @@
 local players = game:GetService("Players")
 local replicatedStorage = game:GetService("ReplicatedStorage")
-local lighting = game:GetService("Lighting")
 local runService = game:GetService("RunService")
-local tweenService = game:GetService("TweenService")
 local shared = replicatedStorage:WaitForChild("Shared")
 local News = require(shared:WaitForChild("News"))
-local Skins = require(shared:WaitForChild("Skins"))
-local Weapons = require(shared:WaitForChild("Weapons"))
-local RankArt = require(script.Parent.Parent:WaitForChild("RankArt"))
+local Season = require(shared:WaitForChild("Season"))
+local SkinArt = require(script.Parent.Parent:WaitForChild("SkinArt"))
+local childName = "Skins"
+local child = require(shared:WaitForChild(childName))
+local HeroText = require(script.Parent.Parent:WaitForChild("HeroText"))
 local v11 = {}
-local color3 = Color3.fromRGB(255, 206, 92)
-local color32 = Color3.fromRGB(214, 140, 34)
-local color = Skins.Rarity("exclusive").color
-local v15 = {0, 4, 7}
-local v16 = {{key = "gungame", title = "GUN GAME", text = "Free-for-all of six.\nKills climb the ladder."}, {key = "maps", title = "3 NEW MAPS", text = "Three arenas built\nfor Gun Game."}, {key = "challenges", title = "CHALLENGES", text = "Unlock limited skins\nfor good."}, {key = "rankskins", title = "RANK SKINS", text = "A skin for every rank.\nYours for good."}}
+local colors = Season.COLORS
+local aurora = colors.Aurora
+local night = colors.Night
+local ice = colors.Ice
+local textColor3 = Color3.fromRGB(255, 196, 64)
+local color3 = Color3.fromRGB(255, 238, 170)
+local color32 = Color3.fromRGB(232, 150, 40)
+local color33 = Color3.fromRGB(110, 170, 255)
+local v20 = {}
 
-function v11.Init(a17)
+for _, v22 in {"longnight", "hearthfire", "aurora"} do
+    if not child.CrateWithdrawn(v22) then
+        table.insert(v20, v22)
+    end
+end
+
+local v23 = {
+    {col = 1, title = "SEASON PASS", color = Color3.fromRGB(126, 240, 214), lines = {"Season 1: Long Night. Every match earns season XP: climb 40 tiers of rewards.", "Free and premium tracks: new skins, banners, shards, crate tickets and XP boosts.", "Premium unlocks for 399 Robux, or for 79 crate tickets.", "The Winter Wolf musket waits at tier 40."}},
+    {col = 1, title = "NEW CRATES", color = Color3.fromRGB(110, 170, 255), lines = {"Long Night and Hearthfire crates, opened with crate tickets.", "Tickets come from daily and weekly quests, the daily wheel, the pass and a chance after every match.", "Tap a crate to see every skin inside it and its chance.", "A skin you already own pays back crate tickets."}},
+    {col = 1, title = "SKINS & KILL EFFECTS", color = Color3.fromRGB(190, 130, 255), lines = {"Mythical skins with their own kill effects: Winter Wolf (a howling frost wolf) and Yule Goat (a burning straw goat).", "Preview any kill effect in the skin locker or on the crate page."}},
+    {col = 1, title = "NEW MODE: 2V2", color = Color3.fromRGB(120, 230, 120), lines = {"Play 2v2 alone or with a friend; a bot fills a missing ally.", "Opens together with 1v1."}},
+    {col = 2, title = "REWARDS FOR THE BEST", color = Color3.fromRGB(255, 196, 64), lines = {"Every week the top 3 tribes on the Glory board get crate tickets for each member: #1 20, #2 10, #3 5.", "Launch week: every member of the #1 tribe gets 30 tickets.", "Season ranked rewards: a title from Silver, a banner from Diamond, the season badge at Immortal.", "Veterans who played before Season 1 get crate tickets back for the shards they invested."}},
+    {col = 2, title = "RANKED", color = Color3.fromRGB(255, 110, 110), lines = {"Ranked reset: trophies above Diamond are lowered for the new season.", "Fair parties: a party with a 1,000+ trophy gap plays unranked; with a 400+ gap the lower members win fewer trophies."}},
+    {col = 2, title = "WEAPONS & ITEMS", color = Color3.fromRGB(255, 160, 80), lines = {"New models: Diamond Dagger, Battle Axe, Shield, Throwing Knives, Chakram, Bear Trap, Fire Bomb, Smoke Bomb.", "New healing items: Apple, Golden Apple, Healing Flask, Healing Herbs, Healing Tonic, Bandage.", "Brighter Diamond armor."}},
+    {col = 2, title = "LOBBY & MORE", color = Color3.fromRGB(200, 220, 240), lines = {"A winter lobby: snow, the aurora sky and the Long Night light.", "Match history: your last 20 matches with everyone's stats; report cheaters from there.", "The Player Card is back on the Profile screen.", "Fixes: the low-health heartbeat no longer sticks after a round; the lobby fits on phones again."}}
+}
+
+local function geoFor(compact, a26)
+    --[[
+      name: geoFor
+      line: 165
+    ]]
+    if compact then
+        return {foot = 64, W = 1240, heroW = 1240, heroH = 320, tileW = 612, tileH = 236, gap = 16, phone = true, pad = 24, emblem = 76, season = 48, night = 18, title = 70, tier = 36, bar = 24, btnH = 58, btnW = 420, nextS = 74, tTitle = 36, tInfo = 26, tBtnH = 54, tPad = 20, headH = math.max(a26, 80)}
+    end
+
+    return {foot = 68, W = 1500, heroW = 960, heroH = 640, tileW = 520, tileH = 310, gap = 20, phone = false, pad = 40, emblem = 96, season = 64, night = 24, title = 120, tier = 64, bar = 36, btnH = 80, btnW = 420, nextS = 120, tTitle = 44, tInfo = 30, tBtnH = 60, tPad = 26, headH = math.max(a26, 110)}
+end
+
+function v11.Init(a27)
     --[[
       name: Init
-      line: 55
+      line: 172
       upvalues:
         players (copy, index: 1)
-        tweenService (copy, index: 2)
-        color3 (copy, index: 3)
-        color32 (copy, index: 4)
-        Skins (copy, index: 5)
-        color (copy, index: 6)
-        Weapons (copy, index: 7)
-        v16 (copy, index: 8)
-        RankArt (copy, index: 9)
-        lighting (copy, index: 10)
-        v15 (copy, index: 11)
-        News (copy, index: 12)
-        runService (copy, index: 13)
+        HeroText (copy, index: 2)
+        child (copy, index: 3)
+        aurora (copy, index: 4)
+        night (copy, index: 5)
+        color3 (copy, index: 6)
+        color32 (copy, index: 7)
+        textColor3 (copy, index: 8)
+        v23 (copy, index: 9)
+        Season (copy, index: 10)
+        color33 (copy, index: 11)
+        v20 (copy, index: 12)
+        SkinArt (copy, index: 13)
+        ice (copy, index: 14)
+        geoFor (copy, index: 15)
+        News (copy, index: 16)
+        runService (copy, index: 17)
     ]]
-    local ui = a17.UI
-    local theme = a17.Theme
-    local state = a17.State
+    local ui = a27.UI
+    local theme = a27.Theme
+    local state = a27.State
     local colors = theme.Colors
     local fonts = theme.Fonts
     local assets = ui.Assets
-    local weaponIcon = a17.WeaponIcon
-    local menuManager = a17.MenuManager
+    local menuManager = a27.MenuManager
+    local wallet = a27.Wallet
+    local weaponIcon = a27.WeaponIcon
     local localPlayer = players.LocalPlayer
-    local v27 = nil
+    local udim2FromOffset = UDim2.fromOffset
+    local v39 = nil
+    local v40 = false
+    local v41 = nil
+    local veteran = 0
+    local v43 = false
     local count = 0
-    local playing = false
-    local v30 = nil
-    local v31 = nil
+    local timestamp = 0
     local renderSteppedConnection = nil
-
-    local function tw(instance: Instance, a35: number?, propertyTable, a37, a38)
-        --[[
-          name: tw
-          line: 70
-          upvalues:
-            tweenService (copy, index: 1)
-        ]]
-        local newTweenInfo = TweenInfo.new
-        local v40 = a37 or Enum.EasingStyle.Quad
-        local v41 = a38 or Enum.EasingDirection.Out
-        local tween = tweenService:Create(instance, newTweenInfo(a35, v40, v41), propertyTable)
-        tween:Play()
-
-        return tween
-    end
 
     local function close()
         --[[
           name: close
-          line: 76
+          line: 191
           upvalues:
             menuManager (copy, index: 1)
         ]]
         menuManager.Close("News")
     end
 
+    local function go(key: string)
+        --[[
+          name: go
+          line: 194
+          upvalues:
+            menuManager (copy, index: 1)
+        ]]
+        if key == "pass" then
+            menuManager.Open("Season")
+            return
+        end
+
+        if key == "crates" then
+            menuManager.Open("Shop", {tab = "crates"})
+            return
+        end
+
+        menuManager.Open("Quests")
+    end
+
+    local function label(parent, name: string, text, textSize: number, fontFace, textColor3, options)
+        --[[
+          name: label
+          line: 205
+          upvalues:
+            ui (copy, index: 1)
+            colors (copy, index: 2)
+        ]]
+        local v58 = options or {}
+        local newUi = ui.new
+        local v60 = {Name = name, AutoLocalize = v58.AutoLocalize ~= false, AutomaticSize = v58.AutomaticSize}
+        local v61 = v58.Size or UDim2.new(1, 0, 0, textSize + 6)
+        v60.Size = v61
+        v60.Position = v58.Position
+        v60.AnchorPoint = v58.AnchorPoint
+        v60.Text = text
+        v60.FontFace = fontFace
+        v60.TextSize = textSize
+        v60.TextColor3 = textColor3
+        v60.TextXAlignment = v58.X or Enum.TextXAlignment.Left
+        v60.LayoutOrder = v58.LayoutOrder or 0
+        v60.ZIndex = v58.ZIndex or 6
+        v60.Parent = parent
+        local parent2 = newUi("TextLabel", v60)
+        local textStroke = ui.TextStroke
+        local void = colors.Void
+        local v65 = not (40 <= textSize) and 1.5 or 2.5
+        textStroke(void, v65, 0.4).Parent = parent2
+
+        return parent2
+    end
+
+    local function shine(parent, a68: number, zIndex: number)
+        --[[
+          name: shine
+          line: 227
+          upvalues:
+            ui (copy, index: 1)
+            HeroText (copy, index: 2)
+        ]]
+        local parent2 = ui.new("Frame", {Name = "Shine", BackgroundTransparency = 0, Size = UDim2.fromScale(1, 1), BackgroundColor3 = HeroText.LIGHT, ZIndex = zIndex, Parent = parent})
+        local v71 = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 20, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.4, 1), NumberSequenceKeypoint.new(0.5, a68), NumberSequenceKeypoint.new(0.6, 1), NumberSequenceKeypoint.new(1, 1)}))
+        v71.Offset = Vector2.new(-1.3, 0)
+        v71.Parent = parent2
+        return v71
+    end
+
+    local function fitStack(a73)
+        --[[
+          name: fitStack
+          line: 242
+          upvalues:
+            a27 (copy, index: 1)
+        ]]
+        if a27.Loc.Lang() ~= "en" then
+            for _, layer in a73.layers do
+                a27.Loc.Fit(layer)
+            end
+        end
+    end
+
+    local function cardIn(parent, name: string, a79, a80: number)
+        --[[
+          name: cardIn
+          line: 250
+          upvalues:
+            ui (copy, index: 1)
+        ]]
+        local parent2 = ui.new("Frame", {Name = name, Parent = parent})
+        local parent3 = ui.new("TextButton", {Name = "Card", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Text = "", AutoButtonColor = false, Selectable = false, ClipsDescendants = true, (ui.Corner(a80)), Parent = parent2})
+        ui.Stroke(a79, 2, 0.4).Parent = parent3
+
+        return parent2, parent3
+    end
+
+    local function drawReward(parent, a85)
+        --[[
+          name: drawReward
+          line: 259
+          upvalues:
+            child (copy, index: 1)
+            wallet (copy, index: 2)
+            weaponIcon (copy, index: 3)
+            ui (copy, index: 4)
+            assets (copy, index: 5)
+        ]]
+        for _, child2 in parent:GetChildren() do
+            if child2.Name == "Art" then
+                child2:Destroy()
+            end
+        end
+
+        if type(a85) == "table" and a85.kind == "skin" and not child.Get(a85.id) and a85.fallback then
+            a85 = a85.fallback
+        end
+
+        if type(a85) ~= "table" then
+            return
+        end
+
+        if a85.kind == "fangs" or a85.kind == "tickets" or a85.kind == "shards" then
+            if wallet then
+                wallet.Icon(a85.kind, 80, {Name = "Art", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent}).Size = UDim2.fromScale(0.74, 0.74)
+                return
+            end
+        end
+
+        if a85.kind == "skin" then
+            if weaponIcon then
+                local v88 = child.Get(a85.id)
+                local ui2 = ui.new("Frame", {Name = "Art", Rotation = -20, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.92, 0.92), Parent = parent})
+
+                if v88 then
+                    pcall(weaponIcon.Set, ui2, v88.weapon, {outline = false, glow = false, skin = a85.id})
+                    return
+                end
+
+                return
+            end
+        end
+
+        ui.Image((assets.Icons.SeasonEmblem or ""), {Name = "Art", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8), ScaleType = Enum.ScaleType.Fit, Parent = parent})
+    end
+
+    local function buildHero(ui2)
+        --[[
+          name: buildHero
+          line: 286
+          upvalues:
+            cardIn (copy, index: 1)
+            aurora (copy, index: 2)
+            ui (copy, index: 3)
+            night (copy, index: 4)
+            colors (copy, index: 5)
+            assets (copy, index: 6)
+            HeroText (copy, index: 7)
+            weaponIcon (copy, index: 8)
+            a27 (copy, index: 9)
+            color3 (copy, index: 10)
+            color32 (copy, index: 11)
+            fitStack (copy, index: 12)
+            label (copy, index: 13)
+            fonts (copy, index: 14)
+            udim2FromOffset (copy, index: 15)
+            textColor3 (copy, index: 16)
+            theme (copy, index: 17)
+            menuManager (copy, index: 18)
+            shine (copy, index: 19)
+        ]]
+        local v92 = {}
+        local slot, v94 = cardIn(ui2, "Pass", aurora, 24)
+        v92.slot = slot
+        v92.card = v94
+        v94.Selectable = true
+        ui.Gradient(night:Lerp(aurora, 0.2), night:Lerp(colors.Void, 0.4), 115).Parent = v94
+        v92.art = ui.new("Frame", {Name = "Art", ZIndex = 2, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromScale(0.5, 1), Parent = v94})
+        v92.rays = ui.Image(assets.Fx.Rays, {Name = "Rays", ImageTransparency = 0.74, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageColor3 = aurora, Parent = v92.art})
+        v92.artGlow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.3, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.15, 1.15), SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageColor3 = HeroText.Cap(aurora), Parent = v92.art})
+        local gun = ui.new("Frame", {Name = "Wolf", ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = v92.art})
+        v92.gun = gun
+
+        if weaponIcon then
+            pcall(weaponIcon.Set, gun, "musket", {skin = "musket_winter_wolf", outline = false, glow = false, spin = true})
+        end
+
+        v92.titleBox = ui.new("Frame", {Name = "Title", ZIndex = 6, Parent = v94})
+        v92.title = HeroText.Stack(v92.titleBox, a27.Loc.T("SEASON PASS"), 120, color3, color32, {ZIndex = 6, X = Enum.TextXAlignment.Left})
+        fitStack(v92.title)
+        local ui3 = ui.new("Frame", {Name = "Col", AnchorPoint = Vector2.new(0, 1), ZIndex = 6, (ui.List(Enum.FillDirection.Vertical, 14, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Bottom)), Parent = v94})
+        v92.col = ui3
+        local ui4 = ui.new("Frame", {Name = "TierRow", LayoutOrder = 1, ZIndex = 6, Parent = ui3})
+        v92.tierRow = ui4
+        local ui5 = ui.new("Frame", {Name = "Tier", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromScale(1, 1), ZIndex = 6, (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = ui4})
+        v92.tier = label(ui5, "Tier", "TIER 1", 54, fonts.Display, colors.Text, {AutoLocalize = false, LayoutOrder = 1, AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 60)})
+        v92.tierMax = label(ui5, "Max", "/ 40", 34, fonts.Display, colors.TextDim, {AutoLocalize = false, LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 40)})
+        v92.next = ui.new("Frame", {Name = "Next", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, ZIndex = 7, (ui.Corner(16)), Parent = ui4})
+        v92.nextStroke = ui.Stroke(textColor3, 2, 0.3)
+        v92.nextStroke.Parent = v92.next
+        v92.nextCap = ui.Pill("NEXT", textColor3, {Name = "Cap", Height = 22, TextSize = 13, Transparency = 0, PadX = 10, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0), TextColor = colors.TextDark, Parent = v92.next})
+        local ui6 = ui.new("Frame", {Name = "Bar", BackgroundColor3 = colors.Void, BackgroundTransparency = 0.3, LayoutOrder = 2, ZIndex = 6, ClipsDescendants = true, (ui.Corner(theme.Radius.Pill)), Parent = ui3})
+        ui.Stroke(aurora, 1.5, 0.55).Parent = ui6
+        v92.bar = ui6
+        v92.fill = ui.new("Frame", {Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0, ZIndex = 7, (ui.Corner(theme.Radius.Pill)), Parent = ui6})
+        ui.Gradient(HeroText.Cap(aurora:Lerp(Color3.new(1, 1, 1), 0.3)), aurora:Lerp(night, 0.25), 0).Parent = v92.fill
+        v92.xp = label(ui6, "Xp", "", 20, fonts.Heavy, colors.Text, {AutoLocalize = false, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), X = Enum.TextXAlignment.Center})
+        local ui7 = ui.new("Frame", {Name = "ButtonBox", LayoutOrder = 3, ZIndex = 6, Parent = ui3})
+        v92.btnBox = ui7
+        v92.btn = ui.Button({Name = "Main", Text = "VIEW PASS  ›", TextSize = 26, Style = "Primary", Size = UDim2.fromScale(1, 1), Parent = ui7})
+
+        v92.btn.Activated:Connect(
+            function()
+                --[[
+                  line: 331
+                  upvalues:
+                    a27 (copy, index: 1)
+                    menuManager (copy, index: 2)
+                ]]
+                local season = a27.Season
+
+                if season and season.PendingCount and 0 < season.PendingCount() then
+                    menuManager.Open("Season")
+                    return
+                end
+
+                if not season or season.Premium() or season.Phase() ~= "live" then
+                    menuManager.Open("Season")
+                elseif not season.PremiumPending() then
+                    season.BuyPremium()
+                end
+            end
+        )
+
+        v94.Activated:Connect(
+            function()
+                --[[
+                  line: 343
+                  upvalues:
+                    a27 (copy, index: 1)
+                    menuManager (copy, index: 2)
+                ]]
+                a27.Sounds.Play("Click")
+                menuManager.Open("Season")
+            end
+        )
+
+        v92.shine = shine(v94, 0.82, 9)
+
+        return v92
+    end
+
+    local function buildTile(key: string, a104: string, startValue: Color3, color3: Color3, color32: Color3, text: string)
+        --[[
+          name: buildTile
+          line: 351
+          upvalues:
+            cardIn (copy, index: 1)
+            v39 (ref,  index: 2)
+            ui (copy, index: 3)
+            colors (copy, index: 4)
+            assets (copy, index: 5)
+            HeroText (copy, index: 6)
+            a27 (copy, index: 7)
+            fitStack (copy, index: 8)
+            go (copy, index: 9)
+        ]]
+        local v109 = {key = key}
+        local slot, v111 = cardIn(v39.holder, "Tile_" .. key, startValue, 20)
+        v109.slot = slot
+        v109.card = v111
+        local v112 = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 115)
+        v112.Color = ColorSequence.new(startValue:Lerp(colors.Panel, 0.72), colors.Panel:Lerp(colors.Void, 0.3))
+        v112.Parent = v111
+        v109.art = ui.new("Frame", {Name = "Art", ZIndex = 3, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromScale(0.56, 1), Parent = v111})
+        ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.55, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.1, 1.1), SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageColor3 = HeroText.Cap(startValue), Parent = v109.art})
+        v109.titleBox = ui.new("Frame", {Name = "Title", ZIndex = 6, Parent = v111})
+        v109.title = HeroText.Stack(v109.titleBox, a27.Loc.T(a104), 44, color3, color32, {ZIndex = 6, X = Enum.TextXAlignment.Left})
+        fitStack(v109.title)
+        v109.col = ui.new("Frame", {Name = "Col", AnchorPoint = Vector2.new(0, 1), ZIndex = 6, (ui.List(Enum.FillDirection.Vertical, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Bottom)), Parent = v111})
+        v109.btnBox = ui.new("Frame", {Name = "ButtonBox", LayoutOrder = 9, ZIndex = 6, Parent = v109.col})
+        v109.btn = ui.Button({Name = "Go", TextSize = 22, Style = "Dark", Text = text, Size = UDim2.fromScale(1, 1), Parent = v109.btnBox})
+        v109.btn.Activated:Connect(
+            function()
+                --[[
+                  line: 366
+                  upvalues:
+                    go (copy, index: 1)
+                    key (copy, index: 2)
+                ]]
+                go(key)
+            end
+        )
+
+        v111.Activated:Connect(
+            function()
+                --[[
+                  line: 369
+                  upvalues:
+                    a27 (copy, index: 1)
+                    go (copy, index: 2)
+                    key (copy, index: 3)
+                ]]
+                a27.Sounds.Play("Click")
+                go(key)
+            end
+        )
+
+        return v109
+    end
+
+    local function infoRow(a114, name: string, a116: string?, layoutOrder: number, display)
+        --[[
+          name: infoRow
+          line: 376
+          upvalues:
+            ui (copy, index: 1)
+            wallet (copy, index: 2)
+            label (copy, index: 3)
+            colors (copy, index: 4)
+            udim2FromOffset (copy, index: 5)
+        ]]
+        local parent = ui.new("Frame", {Name = name, LayoutOrder = layoutOrder, ZIndex = 6, (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = a114.col})
+
+        if a116 and wallet then
+            local v120 = wallet.Icon(a116, 36, {Name = "Icon", LayoutOrder = 1, ZIndex = 7, Parent = parent})
+            a114[name .. "Icon"] = v120
+        end
+
+        local v121 = label(parent, "Text", "", 30, display, colors.Text, {AutoLocalize = false, LayoutOrder = 2, ZIndex = 7, AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 36)})
+        a114[name .. "Row"] = parent
+
+        return v121
+    end
+
+    local function makeClose()
+        --[[
+          name: makeClose
+          line: 387
+          upvalues:
+            ui (copy, index: 1)
+            udim2FromOffset (copy, index: 2)
+            colors (copy, index: 3)
+            v39 (ref,  index: 4)
+            close (copy, index: 5)
+        ]]
+        local v123 = ui.WindowCloseSize()
+        return ui.IconButton({Name = "Close", IconName = "cross", Sound = "Close", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Size = udim2FromOffset(v123, v123), Color = colors.Raised, HoverColor = colors.Danger, Parent = v39.header, OnClick = close})
+    end
+
+    local v124 = nil
+
+    local function showNotes(visible: boolean)
+        --[[
+          name: showNotes
+          line: 395
+          upvalues:
+            v39 (ref,  index: 1)
+            ui (copy, index: 2)
+            a27 (copy, index: 3)
+        ]]
+        if not v39 or not v39.notes then
+            return
+        end
+
+        v39.notes.Visible = visible
+        v39.holder.Visible = not visible
+
+        if visible then
+            v39.notesScroll.CanvasPosition = Vector2.zero
+            v39.notesCard.Position = UDim2.fromOffset(0, v39.notesCard.Position.Y.Offset + 30)
+            ui.Tween(v39.notesCard, TweenInfo.new(0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Position = UDim2.fromOffset(0, v39.notesCard.Position.Y.Offset - 30)})
+            a27.Sounds.Play("Open")
+
+            return
+        end
+
+        a27.Sounds.Play("Click")
+    end
+
+    local function buildNotes(parent)
+        --[[
+          name: buildNotes
+          line: 410
+          upvalues:
+            ui (copy, index: 1)
+            v39 (ref,  index: 2)
+            label (copy, index: 3)
+            fonts (copy, index: 4)
+            HeroText (copy, index: 5)
+            aurora (copy, index: 6)
+            a27 (copy, index: 7)
+            colors (copy, index: 8)
+            v23 (copy, index: 9)
+            udim2FromOffset (copy, index: 10)
+        ]]
+        local ui2 = ui.new("Frame", {Name = "Changes", Visible = false, Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent})
+        v39.notes = ui2
+        v39.notesFit = ui.GetScaleObj(ui2, "FitScale")
+        local ui3 = ui.new("Frame", {Name = "Header", Parent = ui2})
+        v39.notesHead = ui3
+        local options = {ZIndex = 3}
+        v39.notesTitle = label(ui3, "Title", "WHAT'S NEW", 64, fonts.Display, Color3.fromRGB(232, 240, 244), options)
+        v39.notesTitle.TextXAlignment = Enum.TextXAlignment.Left
+        local options2 = {AutoLocalize = false, ZIndex = 3}
+        v39.notesSub = label(ui3, "Sub", HeroText.Track("SEASON 1 · LONG NIGHT"), 22, fonts.Heavy, HeroText.Cap(aurora), options2)
+        v39.notesSub.TextXAlignment = Enum.TextXAlignment.Left
+        v39.notesBack = ui.Button({Name = "Back", Text = "‹  BACK", TextSize = 22, Style = "Dark", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(1, 0.5), Parent = ui3})
+
+        v39.notesBack.Activated:Connect(
+            function()
+                --[[
+                  line: 421
+                  upvalues:
+                    v39 (ref,  index: 1)
+                    a27 (copy, index: 2)
+                ]]
+                if v39 and v39.notes then
+                    v39.notes.Visible = false
+                    v39.holder.Visible = true
+                    a27.Sounds.Play("Click")
+                end
+            end
+        )
+
+        local ui4 = ui.new("Frame", {Name = "Card", BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.08, (ui.Corner(24)), Parent = ui2})
+        ui.Stroke(aurora, 2, 0.4).Parent = ui4
+        v39.notesCard = ui4
+        local ui5 = ui.new("ScrollingFrame", {Name = "List", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 8, ScrollBarImageColor3 = aurora, ScrollBarImageTransparency = 0.3, Selectable = true, (ui.Padding(26, 34, 30, 34)), Parent = ui4})
+        v39.notesScroll = ui5
+        local parent2 = ui.new("Frame", {Name = "Columns", Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = ui5})
+        v39.notesList = ui.List(Enum.FillDirection.Horizontal, 40, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)
+        v39.notesList.Parent = parent2
+        v39.notesCols = {}
+        v39.notesText = {}
+        v39.notesHeads = {}
+
+        for v136 = 1, 2 do
+            local ui6 = ui.new("Frame", {Name = "Column" .. v136, AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = v136, (ui.List(Enum.FillDirection.Vertical, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)), Parent = parent2})
+            v39.notesCols[v136] = ui6
+        end
+
+        local v138 = 0
+        local v139 = v138
+
+        for v140, v141 in v23 do
+            local parent3 = v39.notesCols[v141.col]
+            local layoutOrder = v139 + 1
+            local parent4 = ui.new("Frame", {Name = "Head" .. v140, Size = UDim2.new(1, 0, 0, 52), LayoutOrder = layoutOrder, Parent = parent3})
+            ui.new("Frame", {Name = "Bar", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 0, 1, -8), Size = udim2FromOffset(6, 30), BackgroundColor3 = v141.color, (ui.Corner(3)), Parent = parent4})
+            local v145 = label(parent4, "Text", v141.title, 32, fonts.Display, v141.color, {AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 18, 1, -4), Size = UDim2.new(1, -18, 0, 38)})
+            v145.TextXAlignment = Enum.TextXAlignment.Left
+            table.insert(v39.notesHeads, v145)
+
+            for v146, line in v141.lines do
+                layoutOrder += 1
+                local parent5 = ui.new("Frame", {Name = "Line" .. v140 .. "_" .. v146, Size = UDim2.fromScale(1, 0), AutomaticSize = Enum.AutomaticSize.Y, LayoutOrder = layoutOrder, Parent = parent3})
+                ui.new("Frame", {Name = "Dot", Position = udim2FromOffset(4, 10), Size = udim2FromOffset(8, 8), BackgroundColor3 = v141.color, (ui.Corner(4)), Parent = parent5})
+                local v149 = label(parent5, "Text", line, 23, fonts.SemiBold, colors.Text, {Position = udim2FromOffset(22, 0), Size = UDim2.new(1, -22, 0, 0), AutomaticSize = Enum.AutomaticSize.Y})
+                v149.TextWrapped = true
+                v149.TextXAlignment = Enum.TextXAlignment.Left
+                v149.TextYAlignment = Enum.TextYAlignment.Top
+                v149.LineHeight = 1.1
+                table.insert(v39.notesText, v149)
+            end
+
+            local layoutOrder2 = layoutOrder + 1
+            ui.new("Frame", {Name = "Gap" .. v140, Size = UDim2.new(1, 0, 0, 14), LayoutOrder = layoutOrder2, Parent = parent3})
+            v139 = layoutOrder2
+        end
+    end
+
     local function build()
         --[[
           name: build
-          line: 80
+          line: 477
           upvalues:
-            v27 (ref,  index: 1)
+            v39 (ref,  index: 1)
             ui (copy, index: 2)
-            a17 (copy, index: 3)
-            colors (copy, index: 4)
-            assets (copy, index: 5)
-            color3 (copy, index: 6)
-            theme (copy, index: 7)
-            fonts (copy, index: 8)
-            color32 (copy, index: 9)
-            Skins (copy, index: 10)
-            color (copy, index: 11)
-            weaponIcon (copy, index: 12)
-            Weapons (copy, index: 13)
-            v16 (copy, index: 14)
-            RankArt (copy, index: 15)
-            menuManager (copy, index: 16)
-            close (copy, index: 17)
+            a27 (copy, index: 3)
+            night (copy, index: 4)
+            colors (copy, index: 5)
+            assets (copy, index: 6)
+            aurora (copy, index: 7)
+            makeClose (copy, index: 8)
+            v124 (ref,  index: 9)
+            HeroText (copy, index: 10)
+            Season (copy, index: 11)
+            fitStack (copy, index: 12)
+            label (copy, index: 13)
+            fonts (copy, index: 14)
+            udim2FromOffset (copy, index: 15)
+            theme (copy, index: 16)
+            textColor3 (copy, index: 17)
+            wallet (copy, index: 18)
+            buildHero (copy, index: 19)
+            buildTile (copy, index: 20)
+            color33 (copy, index: 21)
+            v20 (copy, index: 22)
+            SkinArt (copy, index: 23)
+            shine (copy, index: 24)
+            infoRow (copy, index: 25)
+            color3 (copy, index: 26)
+            color32 (copy, index: 27)
+            menuManager (copy, index: 28)
+            showNotes (copy, index: 29)
+            buildNotes (copy, index: 30)
+            ice (copy, index: 31)
         ]]
-        if v27 then
+        if v39 then
             return
         end
 
-        local sg, parent = ui.Screen("TR_News", 30, a17.PlayerGui, {fullBleed = true})
-        v27 = {sg = sg}
-        local ui2 = ui.new("Frame", {Name = "Root", Visible = false, Size = UDim2.fromScale(1, 1), Parent = parent})
-        v27.root = ui2
-        v27.dim = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = ui2})
-        v27.catcher = ui.new("TextButton", {Name = "Backdrop", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 2, Size = UDim2.fromScale(1, 1), Parent = ui2})
-        local ui3 = ui.new("Frame", {Name = "Stage", ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(1600, 900), Parent = ui2})
-        local ui4 = ui.new("UIScale", {Scale = 1, Parent = ui3})
+        v39 = {}
+        local newUi = ui.new
+        local v153 = {Name = "SeasonHubBack", Visible = false, ZIndex = 1, Size = UDim2.fromScale(1, 1), Parent = ui.BackdropCanvas
+            or a27.Canvas.Menus}
+        local ui2 = newUi("Frame", v153)
+        v39.back = ui2
+        ui.new("TextButton", {Name = "Block", Text = "", AutoButtonColor = false, Modal = true, Selectable = false, ZIndex = 1, Size = UDim2.fromScale(1, 1), Parent = ui2})
+        v39.fill = ui.new("Frame", {Name = "Fill", BackgroundTransparency = 0, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = ui2})
+        ui.Gradient(night:Lerp(colors.Void, 0.15), colors.Void, 90).Parent = v39.fill
+        v39.art = ui.Image((assets.Icons.PlayerBannerLongNight or ""), {Name = "Art", ImageTransparency = 0.25, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.11, 1.06), ScaleType = Enum.ScaleType.Crop, Parent = ui2})
+        ui.new("Frame", {Name = "Shade", BackgroundTransparency = 0.5, ZIndex = 3, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = ui2})
+        v39.glow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.82, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.35, 0.45), Size = UDim2.fromScale(1.2, 1.2), SizeConstraint = Enum.SizeConstraint.RelativeYY, ImageColor3 = aurora, Parent = ui2})
+        ui.Image((assets.Fx.Vignette or ""), {Name = "Vignette", ImageTransparency = 0.15, ZIndex = 5, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = colors.Void, Parent = ui2})
+        local ui3 = ui.new("Frame", {Name = "News", Visible = false, Size = UDim2.fromScale(1, 1), Parent = a27.Canvas.Menus})
+        v39.root = ui3
+        local ui4 = ui.new("Frame", {Name = "Holder", Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui3})
+        v39.holder = ui4
+        v39.fit = ui.GetScaleObj(ui4, "FitScale")
+        v39.header = ui.new("Frame", {Name = "Header", Parent = ui4})
+        v39.close = makeClose()
 
-        local function fit()
-            --[[
-              name: fit
-              line: 93
-              upvalues:
-                ui (copy, index: 1)
-                ui4 (copy, index: 2)
-            ]]
-            local v51 = ui.CanvasSize()
-            ui4.Scale = math.min(1, v51.X / 1600, v51.Y / 900)
-        end
-
-        local v52 = ui.CanvasSize()
-        ui4.Scale = math.min(1, v52.X / 1600, v52.Y / 900)
-        ui.ScaleChanged:Connect(fit)
-        ui.LayoutChanged:Connect(fit)
-        v27.stage = ui3
-        v27.glow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 300), Size = UDim2.fromOffset(1500, 1000), ImageColor3 = color3, Parent = ui3})
-        v27.rays = ui.Image(assets.Fx.Rays, {Name = "Rays", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1250, 1250), ImageColor3 = color3, Parent = ui3})
-        v27.raysThin = ui.Image(assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 1, ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 270), Size = UDim2.fromOffset(1500, 1500), ImageColor3 = theme.Lighten(color3, 0.4), Parent = ui3})
-        v27.pill = ui.new("Frame", {Name = "Pill", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 62), Size = UDim2.fromOffset(232, 46), BackgroundColor3 = colors.Accent, ZIndex = 6, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-        ui.new("TextLabel", {Name = "T", Text = "NEW UPDATE", TextSize = 25, ZIndex = 7, Size = UDim2.fromScale(1, 1), FontFace = fonts.Display, TextColor3 = Color3.new(1, 1, 1), Parent = v27.pill})
-        v27.pillScale = ui.new("UIScale", {Scale = 1, Parent = v27.pill})
-        v27.title = ui.DisplayText({Name = "Title", Text = "GUN GAME & SKINS", TextSize = 116, StrokeThickness = 4, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 150), Size = UDim2.fromOffset(1500, 128), TextColor3 = Color3.new(1, 1, 1), Parent = ui3})
-        ui.Gradient(theme.Lighten(color3, 0.45), color32, 90).Parent = v27.title
-        v27.titleScale = ui.new("UIScale", {Scale = 1, Parent = v27.title})
-        v27.sub = ui.new("TextLabel", {Name = "Sub", Text = "Every kill, a new weapon. Earn limited skins.", TextSize = 36, TextTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(800, 238), Size = UDim2.fromOffset(1300, 44), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui3})
-        v27.subStroke = ui.TextStroke(colors.Void, 2, 0.35)
-        v27.subStroke.Parent = v27.sub
-        v27.skins = {}
-        local challenges = Skins.CHALLENGES
-        local challengeCount = #challenges
-        local v55 = 800 - ((challengeCount * 380 + ((challengeCount - 1) * 40)) / 2) + 190
-
-        for skinKey, challenge in challenges do
-            local imageTransparency
-            local text
-            local v60 = Skins.Get(challenge.skin)
-            local special = challenge.special == true
-            local v62 = if special then color3 else color
-            local v63 = v55 + (skinKey - 1) * 420
-            local ui5 = ui.new("Frame", {Visible = false, ZIndex = 7, Name = "Skin" .. skinKey, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v63, 420), Size = UDim2.fromOffset(380, 230), Parent = ui3})
-            local scale = ui.new("UIScale", {Scale = 1, Parent = ui5})
-            local image = ui.Image
-            local glow = assets.Icons.Glow
-            local v68 = {Name = "Glow", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromOffset(399, 241.5), ImageColor3 = v62}
-
-            if special then
-                imageTransparency = 0.25
-            else
-                imageTransparency = 0.4
-            end
-
-            v68.ImageTransparency = imageTransparency
-            v68.Parent = ui5
-            image(glow, v68)
-            local ui6 = ui.new("Frame", {Name = "Icon", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromOffset(349.6, 197.79999999999998), Parent = ui5})
-
-            if v60 then
-                weaponIcon.Set(ui6, v60.weapon, {outline = false, glow = false, skin = v60.id})
-            end
-
-            local v70 = v60 and Weapons.Get(v60.weapon)
-            local displayText = ui.DisplayText
-            local v72 = {Name = "Name", TextSize = 30, StrokeThickness = 2, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, -50), Size = UDim2.fromOffset(380, 34)}
-
-            if v60 then
-                local stringUpper = string.upper
-                local name = v60.name
-                local v75 = not v70 and "" or v70.name
-                text = stringUpper(name .. " " .. v75)
-            else
-                text = ""
-            end
-
-            v72.Text = text
-            v72.TextColor3 = v62:Lerp(Color3.new(1, 1, 1), 0.25)
-            v72.Parent = ui5
-            displayText(v72).AutoLocalize = false
-            local parent2 = ui.new("TextLabel", {Name = "How", TextSize = 25, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, -14), Size = UDim2.fromOffset(410, 30), Text = string.format(challenge.title, challenge.goal), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui5})
-            ui.TextStroke(colors.Void, 2, 0.3).Parent = parent2
-            local ui7 = ui.new("Frame", {Name = "Ring", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(v63, 400), Size = UDim2.fromOffset(160, 160), BackgroundTransparency = 1, Visible = false, ZIndex = 6, (ui.Corner(UDim.new(0.5, 0))), Parent = ui3})
-            local ringStroke = ui.Stroke(v62, 4, 0)
-            ringStroke.Parent = ui7
-            v27.skins[skinKey] = {holder = ui5, scale = scale, ring = ui7, ringStroke = ringStroke, special = special}
-        end
-
-        v27.cards = {}
-        local v79 = 800 - (#v16 * 372 + ((#v16 - 1) * 16)) / 2
-
-        for cardKey, v81 in v16 do
-            local parent3 = ui.Panel({BackgroundTransparency = 0.12, StrokeTransparency = 0.55, Visible = false, ZIndex = 6, Name = "Card_" .. v81.key, Position = UDim2.fromOffset(v79 + ((cardKey - 1) * 388), 594), Size = UDim2.fromOffset(372, 136), StrokeColor = color3, Parent = ui3})
-            local parent4 = ui.new("Frame", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 7, Position = UDim2.fromOffset(10, 0), Size = UDim2.fromOffset(100, 136), Parent = parent3})
-
-            if v81.key == "gungame" then
-                weaponIcon.Set(parent4, "musket", {outline = false, glow = false})
-            elseif v81.key == "maps" then
-                ui.Image(assets.Icons.CrossedArrows, {Name = "Art", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(72, 67), ImageColor3 = color3, Parent = parent4})
-            elseif v81.key ~= "rankskins" then
-                RankArt.Trophy(84, {ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent4})
-            else
-                local emblem = RankArt.Emblem(2, 84, {Name = "Emblem", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent4})
-                emblem.Parent = ui.new("CanvasGroup", {Name = "Fade", BackgroundTransparency = 1, GroupTransparency = 0.55, ZIndex = 7, Size = UDim2.fromScale(1, 1), Parent = parent4})
-                local light = ui.Image(assets.Icons.Glow, {Name = "Light", ImageTransparency = 0.3, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(130, 110), ImageColor3 = color3, Parent = parent4})
-                local ui8 = ui.new("Frame", {Name = "Skin", ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromOffset(104, 64), Parent = parent4})
-                v27.cycle = {i = 0, emblem = emblem, gun = ui8, light = light, scale = ui.new("UIScale", {Scale = 1, Parent = ui8})}
-            end
-
-            ui.DisplayText({Name = "Title", TextSize = 30, StrokeThickness = 2, ZIndex = 7, Position = UDim2.fromOffset(118, 20), Size = UDim2.fromOffset(242, 38), Text = v81.title, TextColor3 = color3, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent3})
-            ui.new("TextLabel", {Name = "Text", TextSize = 22, TextWrapped = true, ZIndex = 7, Position = UDim2.fromOffset(118, 60), Size = UDim2.fromOffset(242, 64), Text = v81.text, FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = parent3})
-            v27.cards[cardKey] = parent3
-        end
-
-        local function button(name: string, text: string, style: string, a91: number)
-            --[[
-              name: button
-              line: 266
-              upvalues:
-                ui (copy, index: 1)
-                ui3 (copy, index: 2)
-            ]]
-            return ui.Button({TextSize = 28, Radius = 16, Visible = false, Name = name, Text = text, Style = style, Size = UDim2.fromOffset(330, 80), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(a91, 800), Parent = ui3})
-        end
-
-        v27.playBtn = button("PlayGunGame", "PLAY GUN GAME", "Primary", 440)
-        v27.chBtn = button("Challenges", "CHALLENGES", "Dark", 800)
-        v27.goBtn = button("Go", "LET'S GO", "Dark", 1160)
-        v27.playBtn.Activated:Connect(
+        ui.TouchChanged:Connect(
             function()
                 --[[
-                  line: 283
+                  line: 501
                   upvalues:
-                    menuManager (copy, index: 1)
+                    v39 (ref,  index: 1)
+                    makeClose (copy, index: 2)
+                    v124 (ref,  index: 3)
                 ]]
-                menuManager.Open("Mode")
+                if v39.close then
+                    v39.close:Destroy()
+                end
+
+                v39.close = makeClose()
+                v124()
             end
         )
-        v27.chBtn.Activated:Connect(
+
+        local ui5 = ui.new("Frame", {Name = "Brand", Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X, (ui.List(Enum.FillDirection.Horizontal, 18, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = v39.header})
+        local ui6 = ui.new("Frame", {Name = "Emblem", LayoutOrder = 1, Parent = ui5})
+        local glow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.45, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.7, 1.7), ImageColor3 = aurora, Parent = ui6})
+        ui.Image(assets.Icons.SeasonEmblem, {Name = "Art", ZIndex = 2, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Fit, Parent = ui6})
+        local ui7 = ui.new("Frame", {Name = "Name", LayoutOrder = 2, Parent = ui5})
+        local seasonBox = ui.new("Frame", {Name = "Season", Size = UDim2.fromScale(1, 0), Parent = ui7})
+        local season = HeroText.Stack(seasonBox, a27.Loc.T("SEASON " .. tostring(Season.CURRENT.number or 1)), 64, Color3.fromRGB(232, 240, 244), Color3.fromRGB(138, 160, 190), {ZIndex = 3, X = Enum.TextXAlignment.Left})
+        fitStack(season)
+        local options = {AutoLocalize = false, ZIndex = 3}
+        local night2 = label(ui7, "Night", HeroText.Track("LONG NIGHT"), 24, fonts.Heavy, HeroText.Cap(aurora), options)
+        night2.TextXAlignment = Enum.TextXAlignment.Left
+        local ui8 = ui.new("Frame", {Name = "Meta", LayoutOrder = 3, Size = udim2FromOffset(260, 0), Parent = ui5})
+        local ui9 = ui.new("Frame", {Name = "NewSeason", Size = udim2FromOffset(0, 40), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = night, BackgroundTransparency = 0.15, ui.Corner(theme.Radius.Pill), (ui.Padding(0, 18, 0, 18)), Parent = ui8})
+        local badgeStroke = ui.Stroke(aurora, 2, 0.1)
+        badgeStroke.Parent = ui9
+        local badgeGlow = ui.Image(assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.6, ZIndex = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 60, 2.2, 0), ImageColor3 = aurora, Parent = ui9})
+        local badgeText = label(ui9, "Text", "NEW SEASON", 20, fonts.Display, HeroText.Cap(Color3.fromRGB(226, 238, 240)), {ZIndex = 3, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1)})
+        local v170 = "ENDS IN " .. string.upper(Season.TimeLeftText(Season.TimeLeft()))
+        pcall(
             function()
                 --[[
-                  line: 286
+                  line: 537
                   upvalues:
-                    menuManager (copy, index: 1)
+                    v170 (ref,  index: 1)
+                    Season (copy, index: 2)
                 ]]
-                menuManager.Open("Challenges")
+                v170 = "ENDS " .. string.upper(DateTime.fromUnixTimestamp(Season.EndsAt()):FormatUniversalTime("MMM D", "en-us"))
             end
         )
-        v27.goBtn.Activated:Connect(close)
-    end
 
-    local ui2 = nil
-
-    local function setBlur(blur)
-        --[[
-          name: setBlur
-          line: 294
-          upvalues:
-            ui2 (ref,  index: 1)
-            ui (copy, index: 2)
-            lighting (copy, index: 3)
-            tweenService (copy, index: 4)
-        ]]
-        if blur then
-            if not ui2 or not ui2.Parent then
-                ui2 = ui.new("BlurEffect", {Name = "TR_NewsBlur", Size = 0, Parent = lighting})
-            end
-
-            local propertyTable = {Size = 16}
-            tweenService:Create(ui2, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
-
-            return
+        if a27.Loc.Lang() ~= "en" then
+            v170 = a27.Loc.T("ENDS IN") .. " " .. a27.Loc.T(string.upper(Season.TimeLeftText(Season.TimeLeft())))
         end
 
-        if ui2 then
-            local instance = ui2
-            ui2 = nil
-            local propertyTable = {Size = 0}
-            local tween = tweenService:Create(instance, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable)
-            tween:Play()
-            tween.Completed:Connect(
+        local ends = label(ui8, "Ends", v170, 20, fonts.Heavy, colors.TextMuted, {AutoLocalize = false, ZIndex = 3})
+        ends.TextXAlignment = Enum.TextXAlignment.Left
+        v39.brand = {frame = ui5, emblem = ui6, glow = glow, name = ui7, seasonBox = seasonBox, season = season, night = night2, meta = ui8, badge = ui9, badgeStroke = badgeStroke, badgeGlow = badgeGlow, badgeText = badgeText, ends = ends}
+        local ui10 = ui.new(
+            "Frame",
+            {Name = "Veteran", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -90, 0.5, 0), Size = udim2FromOffset(0, 44), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = colors.Void, BackgroundTransparency = 0.25, Visible = false, ui.Corner(theme.Radius.Pill), ui.Stroke(textColor3, 1.5, 0.3), ui.Padding(0, 18, 0, 16), (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = v39.header}
+        )
+        v39.vet = ui10
+        ui.new("TextLabel", {Name = "Head", Text = "VETERAN BONUS", TextSize = 18, LayoutOrder = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, TextColor3 = textColor3, Parent = ui10})
+
+        if wallet then
+            wallet.Icon("tickets", 26, {LayoutOrder = 2, Parent = ui10})
+        end
+
+        local v173 = v39
+        local newUi2 = ui.new
+        local v175 = {Name = "Amount", AutoLocalize = false, Text = "+0", TextSize = 22, LayoutOrder = 3, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Display, TextColor3 = if wallet then wallet.COLORS.tickets else colors.Text}
+        v175.Parent = ui10
+        v173.vetAmount = newUi2("TextLabel", v175)
+        v39.setVet = ui.CountUp(
+            v39.vetAmount,
+            function(a176)
+                --[[
+                  line: 570
+                  upvalues:
+                    ui (copy, index: 1)
+                ]]
+                return "+" .. ui.FormatNumber(a176)
+            end,
+            1.1
+        )
+        v39.hero = buildHero(ui4)
+        local crates = buildTile("crates", "CRATES", color33, Color3.fromRGB(226, 238, 240), color33, "OPEN  ›")
+        crates.crates = {}
+
+        for crateKey, v179 in v20 do
+            local result
+            local success, result2 = pcall(
                 function()
                     --[[
-                      line: 303
+                      line: 580
                       upvalues:
-                        instance (copy, index: 1)
+                        a27 (copy, index: 1)
+                        v179 (copy, index: 2)
                     ]]
-                    instance:Destroy()
+                    return a27.Skins.Data.Crate(v179)
                 end
             )
+            local success2, result3 = pcall(
+                function()
+                    --[[
+                      line: 583
+                      upvalues:
+                        a27 (copy, index: 1)
+                        v179 (copy, index: 2)
+                    ]]
+                    return a27.Skins.CrateLook(v179)
+                end
+            )
+            local crate = SkinArt.Crate
+            local v186 = {Size = 150, Glow = true}
+
+            if success then
+                result = result2
+            else
+                result = nil
+            end
+
+            v186.Crate = result
+            local v187
+
+            if success2 and type(result3) == "table" then
+                v187 = result3.accent
+                v186.Accent = v187
+                v186.AnchorPoint = Vector2.new(0.5, 0.5)
+                v186.Position = UDim2.fromScale(((#v20 ~= 1 and (crateKey ~= 1 and 0.76 or 0.46)) or 0.6), 0.55)
+                v186.ZIndex = 4 + crateKey
+                v186.Parent = crates.art
+                local v188 = crate(v186)
+                v188.Frame.Size = UDim2.fromScale(0.54, 0.54)
+                v188.Frame.SizeConstraint = Enum.SizeConstraint.RelativeYY
+                crates.crates[crateKey] = {frame = v188.Frame, x = v188.Frame.Position.X.Scale}
+            else
+                v187 = color33
+                v186.Accent = v187
+                v186.AnchorPoint = Vector2.new(0.5, 0.5)
+                v186.Position = UDim2.fromScale(((#v20 ~= 1 and (crateKey ~= 1 and 0.76 or 0.46)) or 0.6), 0.55)
+                v186.ZIndex = 4 + crateKey
+                v186.Parent = crates.art
+                local v188 = crate(v186)
+                v188.Frame.Size = UDim2.fromScale(0.54, 0.54)
+                v188.Frame.SizeConstraint = Enum.SizeConstraint.RelativeYY
+                crates.crates[crateKey] = {frame = v188.Frame, x = v188.Frame.Position.X.Scale}
+            end
+        end
+
+        crates.shine = shine(crates.art, 0.7, 9)
+        crates.tickets = infoRow(crates, "Tickets", "tickets", 1, fonts.Display)
+        v39.crates = crates
+        local quests = buildTile("quests", "DAILY QUESTS", textColor3, color3, color32, "QUESTS  ›")
+
+        if (assets.Icons.QuestScroll or "") ~= "" then
+            quests.scroll = ui.Image(assets.Icons.QuestScroll, {Name = "Scroll", Rotation = 8, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.55, 0.55), Size = UDim2.fromScale(0.82, 0.82), SizeConstraint = Enum.SizeConstraint.RelativeYY, ScaleType = Enum.ScaleType.Fit, Parent = quests.art})
+        end
+
+        quests.count = infoRow(quests, "Count", nil, 1, fonts.Display)
+        quests.count.RichText = true
+        quests.tickets = infoRow(quests, "Tickets", "tickets", 2, fonts.Display)
+        quests.ready = if wallet then wallet.ReadyBadge("1 CRATE READY", {Name = "CrateReady", Height = 34, TextSize = 17, PadX = 14, ZIndex = 8, AnchorPoint = Vector2.new(1, 1), Parent = quests.card}) else nil
+        v39.quests = quests
+        v39.foot = ui.new("Frame", {Name = "Footer", (ui.List(Enum.FillDirection.Horizontal, 16, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = ui4})
+        v39.trailerBtn = ui.Button({Name = "Trailer", Text = "WATCH TRAILER", TextSize = 22, Style = "Dark", LayoutOrder = 1, Parent = v39.foot})
+
+        v39.trailerBtn.Activated:Connect(
+            function()
+                --[[
+                  line: 621
+                  upvalues:
+                    menuManager (copy, index: 1)
+                ]]
+                if menuManager.Has("Trailer") then
+                    menuManager.Open("Trailer")
+                end
+            end
+        )
+
+        v39.notesBtn = ui.Button({Name = "Changes", Text = "ALL CHANGES  ›", TextSize = 22, Style = "Dark", LayoutOrder = 2, Parent = v39.foot})
+        v39.notesBtn.Activated:Connect(
+            function()
+                --[[
+                  line: 627
+                  upvalues:
+                    showNotes (copy, index: 1)
+                ]]
+                showNotes(true)
+            end
+        )
+        buildNotes(ui3)
+        v39.snowLayer = ui.new("Frame", {Name = "Snow", ZIndex = 40, Size = UDim2.fromScale(1, 1), Parent = ui3})
+        v39.snow = {}
+
+        for index = 1, 26 do
+            local snow = v39.snow
+            local image = ui.Image
+            local v193 = if index % 3 == 0 then assets.Fx.Sparkle else assets.Icons.Glow
+            local v194 = {ImageTransparency = 1, ZIndex = 40, Name = "Flake" .. index, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(8, 8), ImageColor3 = if index % 2 == 0 then ice else aurora}
+            v194.Parent = v39.snowLayer
+            snow[index] = image(v193, v194)
+        end
+
+        v124()
+    end
+
+    v124 = function()
+        --[[
+          line: 642
+          upvalues:
+            v39 (ref,  index: 1)
+            ui (copy, index: 2)
+            geoFor (copy, index: 3)
+            udim2FromOffset (copy, index: 4)
+            veteran (ref,  index: 5)
+        ]]
+        local v195
+        local textSize
+        local v197
+        local v198
+
+        if not v39 then
+            return
+        end
+
+        local v199 = ui.WindowCloseSize()
+        local g = geoFor(ui.Compact, v199)
+        v39.G = g
+        local v201 = if g.phone then g.heroH + g.gap + g.tileH else g.heroH
+        local v202 = ((g.headH + g.gap) + v201) + g.gap + g.foot
+        v39.holder.Size = udim2FromOffset(g.W, v202)
+        local v203 = ui.CanvasSize()
+        local v204 = ui.TopInset()
+        local scale = math.min(1, (v203.X - 32) / g.W, ((v203.Y - v204) - 16) / (v202 + 14))
+        v39.fit.Scale = scale
+        local v206 = math.max(v203.Y / 2, (v204 + 8) + ((v202 * scale) / 2))
+        v39.holder.Position = UDim2.new(0.5, 0, 0, (math.floor(v206)))
+        v39.header.Size = UDim2.new(1, 0, 0, g.headH)
+        v39.close.Size = udim2FromOffset(v199, v199)
+        v39.vet.Position = UDim2.new(1, -(v199 + 20), 0.5, 0)
+        local brand = v39.brand
+        local emblem = g.emblem
+        brand.emblem.Size = udim2FromOffset(emblem, emblem)
+        local flooredValue = math.floor(g.season * 1.08)
+        local v210 = g.night + 6
+        brand.name.Size = udim2FromOffset(math.floor(g.season * 4.6), flooredValue + v210)
+        brand.seasonBox.Size = UDim2.new(1, 0, 0, flooredValue)
+
+        for _, layer in brand.season.layers do
+            layer.TextSize = g.season
+        end
+
+        brand.night.Position = udim2FromOffset(2, flooredValue)
+        brand.night.Size = UDim2.new(1, 0, 0, v210)
+        brand.night.TextSize = g.night
+        local v213 = g.night + 16
+        brand.badge.Size = udim2FromOffset(0, v213)
+        brand.badgeText.TextSize = g.night - 4
+        local meta = brand.meta
+        local v215 = g.phone and 200 or 260
+        meta.Size = udim2FromOffset(v215, (v213 + 8) + v210)
+        brand.ends.Position = udim2FromOffset(4, v213 + 8)
+        brand.ends.Size = UDim2.new(1, 0, 0, v210)
+        brand.ends.TextSize = g.night - 4
+        local v216 = g.headH + g.gap
+        local hero = v39.hero
+        hero.slot.Position = udim2FromOffset(0, v216)
+        hero.slot.Size = udim2FromOffset(g.heroW, g.heroH)
+        local pad = g.pad
+        local flooredValue2 = math.floor(g.title * 1.1)
+        hero.titleBox.Position = udim2FromOffset(pad, pad - 6)
+        hero.titleBox.Size = UDim2.new(1, pad * -2, 0, flooredValue2)
+
+        for _, layer in hero.title.layers do
+            layer.TextSize = g.title
+        end
+
+        local v222 = g.phone and 0.46 or 0.5
+        hero.art.Size = UDim2.fromScale(v222, 1)
+        local v223 = math.min(g.heroW * v222, g.heroH)
+
+        if g.phone then
+            v195 = 0.92
+        else
+            v195 = 0.86
+        end
+
+        local flooredValue3 = math.floor(v223 * v195)
+        hero.gun.Size = udim2FromOffset(flooredValue3, flooredValue3)
+        local v225 = math.floor(g.heroW * (1 - v222)) - pad - 10
+        local v226 = math.max(g.tier + 8, g.nextS)
+        local v227 = (v226 + 14 + g.bar) + 14 + g.btnH
+        hero.col.Position = UDim2.new(0, pad, 1, -pad)
+        hero.col.Size = udim2FromOffset(v225, v227)
+        hero.tierRow.Size = udim2FromOffset(v225, v226)
+        hero.tier.TextSize = g.tier
+        hero.tierBase = g.tier
+        hero.tier.Size = udim2FromOffset(0, g.tier + 6)
+        hero.tierMax.TextSize = math.floor(g.tier * 0.62)
+        hero.tierMax.Size = udim2FromOffset(0, g.tier + 6)
+        hero.next.Size = udim2FromOffset(g.nextS, g.nextS)
+        hero.bar.Size = udim2FromOffset(v225, g.bar)
+        hero.xp.TextSize = math.floor(g.bar * 0.6)
+        hero.btnBox.Size = udim2FromOffset(math.min(v225, g.btnW), g.btnH)
+        local label = hero.btn.Label
+
+        if g.phone then
+            textSize = 22
+        else
+            textSize = 26
+        end
+
+        label.TextSize = textSize
+
+        for v229, v230 in {v39.crates, v39.quests} do
+            local v231
+
+            if g.phone then
+                v230.slot.Position = udim2FromOffset((v229 - 1) * (g.tileW + g.gap), v216 + g.heroH + g.gap)
+            else
+                v230.slot.Position = udim2FromOffset(g.heroW + g.gap, v216 + ((v229 - 1) * (g.tileH + g.gap)))
+            end
+
+            v230.slot.Size = udim2FromOffset(g.tileW, g.tileH)
+            local tPad = g.tPad
+            local flooredValue4 = math.floor(g.tTitle * 1.15)
+            v230.titleBox.Position = udim2FromOffset(tPad, tPad - 4)
+            v230.titleBox.Size = UDim2.new(1, tPad * -2, 0, flooredValue4)
+
+            for _, layer in v230.title.layers do
+                layer.TextSize = g.tTitle
+            end
+
+            local flooredValue5 = math.floor(g.tileW * 0.46)
+
+            if v230.key == "quests" then
+                v231 = 2
+            else
+                v231 = 1
+            end
+
+            v230.col.Position = UDim2.new(0, tPad, 1, -tPad)
+            v230.col.Size = udim2FromOffset(flooredValue5, (v231 * (g.tInfo + 10)) + 10 + g.tBtnH)
+
+            for _, v238 in {"Tickets", "Count"} do
+                if const v239 = v230[v238 .. "Row"] then
+                    v239.Size = udim2FromOffset(flooredValue5, g.tInfo + 8)
+
+                    if const text = v239:FindFirstChild("Text") then
+                        text.TextSize = if v238 == "Count" then math.floor(g.tInfo * 1.35) else g.tInfo
+                        text.Size = udim2FromOffset(0, g.tInfo + 8)
+                    end
+
+                    local v241 = v230[v238 .. "Icon"]
+                    if not v241 then
+                        continue
+                    end
+
+                    v241.Size = udim2FromOffset(g.tInfo + 8, g.tInfo + 8)
+                end
+            end
+
+            v230.btnBox.Size = udim2FromOffset(flooredValue5, g.tBtnH)
+
+            if v230.ready then
+                v230.ready.Position = UDim2.new(1, -tPad, 1, -tPad)
+            end
+
+            v230.btn.Label.TextSize = g.phone and 20 or 22
+        end
+
+        local vet = v39.vet
+        local visible = 0 < veteran
+        vet.Visible = visible
+        v39.foot.Position = udim2FromOffset(0, v216 + v201 + g.gap)
+        v39.foot.Size = UDim2.new(1, 0, 0, g.foot)
+        local v244 = g.phone and 380 or 320
+        v39.trailerBtn.Instance.Size = udim2FromOffset(v244, g.foot)
+        v39.notesBtn.Instance.Size = udim2FromOffset(v244, g.foot)
+        v39.trailerBtn.Label.TextSize = g.phone and 24 or 22
+        local label2 = v39.notesBtn.Label
+
+        if g.phone then
+            v197 = 24
+            v197 = udim2FromOffset
+        else
+            v197 = 22
+            v197 = udim2FromOffset
+        end
+
+        label2.TextSize = v197
+        v39.notes.Size = v39.holder.Size
+        v39.notes.Position = v39.holder.Position
+        v39.notesFit.Scale = v39.fit.Scale
+        v39.notesHead.Size = UDim2.new(1, 0, 0, g.headH)
+        local flooredValue6 = math.floor(g.season * 1.08)
+        v39.notesTitle.TextSize = g.season
+        v39.notesTitle.Size = UDim2.new(1, -260, 0, flooredValue6)
+        v39.notesTitle.Position = v197(4, (math.floor(((g.headH - flooredValue6 - g.night) - 6) / 2)))
+        v39.notesSub.TextSize = g.night
+        v39.notesSub.Size = UDim2.new(1, -260, 0, g.night + 6)
+        v39.notesSub.Position = v197(6, v39.notesTitle.Position.Y.Offset + flooredValue6)
+        local instance = v39.notesBack.Instance
+
+        if g.phone then
+            v198 = 220
+        else
+            v198 = 200
+        end
+
+        local v248 = g.phone and 64 or 60
+        instance.Size = v197(v198, v248)
+        v39.notesCard.Position = v197(0, g.headH + g.gap)
+        v39.notesCard.Size = UDim2.new(1, 0, 0, v202 - g.headH - g.gap)
+        local v249 = g.W - 68 - 12
+
+        if g.phone then
+            v39.notesList.FillDirection = Enum.FillDirection.Vertical
+            v39.notesList.Padding = UDim.new(0, 0)
+
+            for _, notesCol in v39.notesCols do
+                notesCol.Size = UDim2.new(0, v249, 0, 0)
+            end
+        else
+            v39.notesList.FillDirection = Enum.FillDirection.Horizontal
+            v39.notesList.Padding = UDim.new(0, 40)
+
+            for _, notesCol in v39.notesCols do
+                notesCol.Size = UDim2.new(0, math.floor((v249 - 40) / 2), 0, 0)
+            end
+        end
+
+        for _, v255 in v39.notesText do
+            v255.TextSize = g.phone and 28 or 23
+        end
+
+        for _, notesHead in v39.notesHeads do
+            notesHead.TextSize = g.phone and 36 or 32
+        end
+    end
+
+    ui.LayoutChanged:Connect(
+        function()
+            --[[
+              line: 801
+              upvalues:
+                v39 (ref, index: 1)
+                v124 (ref, index: 2)
+            ]]
+            if v39 then
+                v124()
+            end
+        end
+    )
+
+    local function paint()
+        --[[
+          name: paint
+          line: 808
+          upvalues:
+            v39 (ref,  index: 1)
+            a27 (copy, index: 2)
+            Season (copy, index: 3)
+            ui (copy, index: 4)
+            drawReward (copy, index: 5)
+            colors (copy, index: 6)
+            textColor3 (copy, index: 7)
+            wallet (copy, index: 8)
+        ]]
+        local text3
+        local v260
+
+        if not v39 then
+            return
+        end
+
+        local hero = v39.hero
+        local season = a27.Season
+        local number = tonumber((Season.CURRENT and Season.CURRENT.levels)) or 40
+        local v264 = 1
+        local v265 = 0
+        local v266 = 0
+        local v267 = false
+
+        if season then
+            v264 = season.Level()
+            v265, v266 = season.Progress()
+            v267 = season.Premium()
+        end
+
+        hero.tier.Text = a27.Loc.T("TIER") .. " " .. tostring(v264)
+        hero.tierMax.Text = "/ " .. tostring(number)
+
+        if a27.Loc.Lang() ~= "en" then
+            task.defer(
+                function()
+                    --[[
+                      line: 825
+                      upvalues:
+                        hero (copy, index: 1)
+                    ]]
+                    local v268
+                    local v269 = hero.tier.Parent and (hero.tierBase or hero.tier.TextSize)
+                    if not v269 then
+                        return
+                    end
+
+                    hero.tierBase = v269
+                    hero.tier.TextSize, hero.tierMax.TextSize = v269, math.floor(v269 * 0.62)
+                    task.wait()
+                    local x = hero.tierRow.AbsoluteSize.X
+
+                    if hero.next.Visible then
+                        v268 = hero.next.AbsoluteSize.X + 16
+                    else
+                        v268 = 0
+                    end
+
+                    local v271 = x - v268
+                    local v272 = hero.tier.AbsoluteSize.X + 10 + hero.tierMax.AbsoluteSize.X
+
+                    if 0 < v271 and v271 < v272 then
+                        local v273 = math.max(0.6, v271 / v272)
+                        hero.tier.TextSize, hero.tierMax.TextSize = math.floor(v269 * v273), math.floor((v269 * 0.62) * v273)
+                    end
+                end
+            )
+        end
+
+        local v274 = not (0 < v266) and 1 or math.clamp(v265 / v266, 0, 1)
+        hero.fill.Size = UDim2.fromScale(math.max(v274, 0.04), 1)
+        local xp = hero.xp
+
+        if not (0 < v266) then
+            text3 = a27.Loc.T("MAX")
+        else
+            text3 = ui.FormatNumber(v265) .. " / " .. ui.FormatNumber(v266) .. " XP"
+        end
+
+        xp.Text = text3
+        local v276 = v264 + 1
+        hero.next.Visible = v276 <= number
+
+        if v276 <= number then
+            local v277
+            local v278
+
+            if v267 then
+                v277 = Season.Reward(v276, "premium")
+            else
+                v277 = Season.Reward(v276, "free") or Season.Reward(v276, "premium")
+            end
+
+            local text = tostring(v276)
+
+            if v267 then
+                v278 = "p"
+            else
+                v278 = "f"
+            end
+
+            local nextKey = text .. v278
+
+            if v39.nextKey ~= nextKey then
+                v39.nextKey = nextKey
+                drawReward(hero.next, v277)
+            end
+        end
+
+        local v281 = season ~= nil and not v267 and season.Phase() == "live"
+        local v282 = if season and season.PendingCount then season.PendingCount() else 0
+        local v283 = hero.nextCap
+
+        if not (0 < v282) then
+            v260 = textColor3
+        else
+            v260 = colors.Success
+        end
+
+        v283.BackgroundColor3 = v260
+
+        if const text = hero.nextCap:FindFirstChild("Text") then
+            text.Text = not (0 < v282) and "NEXT" or string.format("CLAIM %d", v282)
+        end
+
+        if not (0 < v282) then
+            if v281 then
+                hero.btn:SetStyle("Success")
+                local btn = hero.btn
+                local text2 = season.PremiumPending() and "…"
+                    or a27.Loc.T("GET PREMIUM") .. "   " .. season.PriceText()
+                btn:SetText(text2)
+            else
+                hero.btn:SetStyle("Primary")
+                hero.btn:SetText("VIEW PASS  ›")
+            end
+        else
+            hero.btn:SetStyle("Success")
+            hero.btn:SetText(string.format("CLAIM %d  ›", v282))
+        end
+
+        if wallet then
+            local v287
+            local v288
+            local v289
+            local g = v39.G
+            local v291 = wallet.Tickets()
+            local tickets = v39.crates.tickets
+            v283 = a27.Loc.T
+
+            if not (0 < v291) then
+                v287 = "FROM QUESTS"
+            else
+                local v293 = ui.FormatNumber(v291)
+                local v294 = v291 ~= 1 and " TICKETS" or " TICKET"
+                v287 = v293 .. v294
+            end
+
+            tickets.Text = v283(v287)
+
+            if not (0 < v291) then
+                v288 = math.floor(g.tInfo * 0.72)
+                v288 = a27
+            else
+                v288 = g.tInfo
+                v288 = a27
+            end
+
+            tickets.TextSize = v288
+            local v295 = wallet.DailySummary()
+            v39.quests.count.Text = string.format("%d / %d  <font size=\"%d\">%s</font>", v295.done, v295.total, math.floor(g.tInfo * 0.7), v288.Loc.T("TODAY"))
+            local tickets2 = v39.quests.tickets
+            local t = v288.Loc.T
+            local v298 = ui.FormatNumber(v291)
+
+            if v291 ~= 1 then
+                v289 = " TICKETS"
+            else
+                v289 = " TICKET"
+            end
+
+            tickets2.Text = t(v298 .. v289)
+            local crateTickets = wallet.Rules and wallet.Rules.CRATE_TICKETS
+            local flooredValue = math.floor(v291 / math.max(1, tonumber(crateTickets) or 10))
+
+            if const ready = v39.quests.ready then
+                ready.Visible = 0 < flooredValue
+
+                if const textLabel = ready:FindFirstChildWhichIsA("TextLabel", true) then
+                    textLabel.Text = flooredValue == 1 and "1 CRATE READY" or tostring(flooredValue) .. " CRATES READY"
+                end
+            end
+        end
+    end
+
+    local function hash(a304, a305)
+        --[[
+          name: hash
+          line: 901
+        ]]
+        local v306 = math.sin((a304 * 127.1) + (a305 * 311.7)) * 43758.5453
+        return v306 - math.floor(v306)
+    end
+
+    local function step()
+        --[[
+          name: step
+          line: 905
+          upvalues:
+            v39 (ref,  index: 1)
+            v40 (ref,  index: 2)
+            timestamp (ref,  index: 3)
+            udim2FromOffset (copy, index: 4)
+        ]]
+        if not v39 or not v40 then
+            return
+        end
+
+        local v308 = os.clock() - timestamp
+        v39.hero.rays.Rotation = v308 * 4
+        local v309 = math.sin(((v308 * math.pi) * 2) / 1.6) * 0.5 + 0.5
+        local brand = v39.brand
+        brand.badgeStroke.Transparency = ((1 - v309) * 0.4) + 0.05
+        brand.badgeGlow.ImageTransparency = 0.75 - (v309 * 0.35)
+        brand.badgeGlow.Size = UDim2.new(1, (v309 * 30) + 50, (v309 * 0.6) + 2, 0)
+        brand.glow.ImageTransparency = 0.5 - (v309 * 0.15)
+
+        local function sweep(a312, a313)
+            --[[
+              name: sweep
+              line: 919
+            ]]
+            local clampedValue = math.clamp((a313 % 4.5) / 0.9, 0, 1)
+            a312.Offset = Vector2.new((clampedValue * 2.6) + -1.3, 0)
+        end
+
+        local shine = v39.hero.shine
+        local clampedValue = math.clamp(((v308 - 1) % 4.5) / 0.9, 0, 1)
+        shine.Offset = Vector2.new((clampedValue * 2.6) + -1.3, 0)
+        local shine2 = v39.crates.shine
+        local clampedValue2 = math.clamp(((v308 - 2.5) % 4.5) / 0.9, 0, 1)
+        shine2.Offset = Vector2.new((clampedValue2 * 2.6) + -1.3, 0)
+
+        for v319, crate in v39.crates.crates do
+            crate.frame.Position = UDim2.new(crate.x, 0, 0.55, (math.floor((math.sin((v308 * 1.8) + (v319 * 1.3)) * 6) + 0.5)))
+            crate.frame.Rotation = math.sin((v308 * 1.3) + (v319 * 2)) * 2
+        end
+
+        for v321, v322 in v39.snow do
+            local v323 = math.sin((v321 * 127.1) + 311.7) * 43758.5453
+            local v324 = (v323 - math.floor(v323)) * 0.03 + 0.02
+            local v325 = math.sin((v321 * 127.1) + 623.4) * 43758.5453
+            local v326 = -0.05 + (v325 - math.floor(v325) + (v308 * v324)) % 1.1
+            local v327 = math.sin((v321 * 127.1) + 935.0999999999999) * 43758.5453
+            local v328 = v327 - math.floor(v327)
+            local v329 = math.sin((v321 * 127.1) + 1246.8) * 43758.5453
+            local v330 = v328 + math.sin((v308 * ((v329 - math.floor(v329)) + 0.5)) + v321) * 0.02
+            local v331 = math.sin((v321 * 127.1) + 1558.5) * 43758.5453
+            local flooredValue = math.floor(((v331 - math.floor(v331)) * 9) + 4)
+            v322.Position = UDim2.fromScale(v330, v326)
+            v322.Size = udim2FromOffset(flooredValue, flooredValue)
+            local v333 = math.sin((v321 * 127.1) + 1870.1999999999998) * 43758.5453
+            v322.ImageTransparency = 1 - (((v333 - math.floor(v333)) * 0.3) + 0.2)
         end
     end
 
     local function markSeen()
         --[[
           name: markSeen
-          line: 309
+          line: 942
           upvalues:
-            v31 (ref,  index: 1)
-            a17 (copy, index: 2)
+            v41 (ref,  index: 1)
+            a27 (copy, index: 2)
+            veteran (ref,  index: 3)
+            v43 (ref,  index: 4)
+            wallet (copy, index: 5)
         ]]
-        if v31 then
-            a17.Remotes.Fire("NewsAction", "Seen", v31)
-            v31 = nil
-        end
-    end
-
-    local function buttons()
-        --[[
-          name: buttons
-          line: 316
-          upvalues:
-            v27 (ref, index: 1)
-        ]]
-        return {v27.playBtn, v27.chBtn, v27.goBtn}
-    end
-
-    local count2 = 0
-
-    local function startCycle()
-        --[[
-          name: startCycle
-          line: 323
-          upvalues:
-            count2 (ref,  index: 1)
-            v27 (ref,  index: 2)
-            Skins (copy, index: 3)
-            RankArt (copy, index: 4)
-            weaponIcon (copy, index: 5)
-            tweenService (copy, index: 6)
-        ]]
-        count2 += 1
-        local v103 = count2
-        local cycle = v27 and v27.cycle
-        local rankSkins = Skins.RANK_SKINS
-
-        if not cycle or #rankSkins == 0 then
-            return
+        if v41 then
+            a27.Remotes.Fire("NewsAction", "Seen", v41)
+            v41 = nil
         end
 
-        task.spawn(
-            function()
-                --[[
-                  line: 331
-                  upvalues:
-                    v103 (copy, index: 1)
-                    count2 (ref,  index: 2)
-                    cycle (copy, index: 3)
-                    rankSkins (copy, index: 4)
-                    RankArt (copy, index: 5)
-                    weaponIcon (copy, index: 6)
-                    tweenService (copy, index: 7)
-                ]]
-                while v103 == count2 do
-                    cycle.i = (cycle.i % #rankSkins) + 1
-                    local rankSkin = rankSkins[cycle.i]
-                    RankArt.SetEmblem(cycle.emblem, rankSkin.rank)
-                    cycle.light.ImageColor3 = RankArt.Color(rankSkin.rank):Lerp(Color3.new(1, 1, 1), 0.15)
-                    weaponIcon.Set(cycle.gun, rankSkin.weapon, {outline = false, glow = false, skin = rankSkin.id})
-                    cycle.scale.Scale = 0.7
-                    local scale = cycle.scale
-                    local propertyTable = {Scale = 1}
-                    local back = Enum.EasingStyle.Back
-                    local newTweenInfo = TweenInfo.new
-                    local easingStyle = back or Enum.EasingStyle.Quad
-                    tweenService:Create(scale, newTweenInfo(0.3, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                    task.wait(1.3)
-                end
-            end
-        )
-    end
-
-    local function showAll()
-        --[[
-          name: showAll
-          line: 346
-          upvalues:
-            v27 (ref, index: 1)
-            v30 (ref, index: 2)
-            playing (ref, index: 3)
-        ]]
-        v27.dim.BackgroundTransparency = 0.18
-        v27.glow.ImageTransparency = 0.72
-        v27.rays.ImageTransparency = 0.8
-        v27.raysThin.ImageTransparency = 0.88
-        v27.pill.Visible = true
-        v27.pillScale.Scale = 1
-        v27.title.Visible = true
-        v27.titleScale.Scale = 1
-        v27.sub.TextTransparency = 0
-        v27.subStroke.Transparency = 0.35
-
-        for _, skin in v27.skins do
-            skin.holder.Visible = true
-            skin.scale.Scale = 1
-            skin.ring.Visible = false
+        if 0 < veteran and not v43 and wallet then
+            wallet.VeteranSeen()
         end
 
-        for _, card in v27.cards do
-            card.Visible = true
-            card.Position = UDim2.fromOffset(card.Position.X.Offset, 594)
-        end
-
-        for _, v118 in {v27.playBtn, v27.chBtn, v27.goBtn} do
-            v118.Instance.Visible = true
-        end
-
-        v30 = nil
-        playing = false
-    end
-
-    local function play()
-        --[[
-          name: play
-          line: 373
-          upvalues:
-            count (ref,  index: 1)
-            playing (ref,  index: 2)
-            v27 (ref,  index: 3)
-            v30 (ref,  index: 4)
-            showAll (copy, index: 5)
-            tweenService (copy, index: 6)
-            a17 (copy, index: 7)
-            ui (copy, index: 8)
-            v15 (copy, index: 9)
-        ]]
-        count += 1
-        local v120 = count
-        playing = true
-        v27.dim.BackgroundTransparency = 1
-
-        for _, v122 in {v27.glow, v27.rays, v27.raysThin} do
-            v122.ImageTransparency = 1
-        end
-
-        v27.pill.Visible = false
-        v27.title.Visible = false
-        v27.sub.TextTransparency = 1
-        v27.subStroke.Transparency = 1
-
-        for _, skin in v27.skins do
-            skin.holder.Visible = false
-            skin.ring.Visible = false
-        end
-
-        for _, card in v27.cards do
-            card.Visible = false
-        end
-
-        for _, v128 in {v27.playBtn, v27.chBtn, v27.goBtn} do
-            v128.Instance.Visible = false
-        end
-
-        v30 = function()
-            --[[
-              line: 396
-              upvalues:
-                count (ref,  index: 1)
-                showAll (copy, index: 2)
-            ]]
-            count += 1
-            showAll()
-        end
-
-        local function at(a130: number, callback)
-            --[[
-              name: at
-              line: 400
-              upvalues:
-                v120 (copy, index: 1)
-                count (ref,  index: 2)
-            ]]
-            task.delay(
-                a130,
-                function()
-                    --[[
-                      line: 401
-                      upvalues:
-                        v120 (copy, index: 1)
-                        count (ref,  index: 2)
-                        callback (copy, index: 3)
-                    ]]
-                    if v120 == count then
-                        callback()
-                    end
-                end
-            )
-        end
-
-        local propertyTable = {BackgroundTransparency = 0.18}
-        tweenService:Create(v27.dim, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
-        local propertyTable2 = {ImageTransparency = 0.72}
-        tweenService:Create(v27.glow, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
-        local propertyTable3 = {ImageTransparency = 0.8}
-        tweenService:Create(v27.rays, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
-        local propertyTable4 = {ImageTransparency = 0.88}
-        tweenService:Create(v27.raysThin, TweenInfo.new(1.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
-
-        local v136 = function()
-            --[[
-              line: 411
-              upvalues:
-                v27 (ref,  index: 1)
-                tweenService (copy, index: 2)
-                a17 (copy, index: 3)
-            ]]
-            v27.pill.Visible = true
-            v27.pillScale.Scale = 0.4
-            local pillScale = v27.pillScale
-            local propertyTable = {Scale = 1}
-            local back = Enum.EasingStyle.Back
-            local newTweenInfo = TweenInfo.new
-            local easingStyle = back or Enum.EasingStyle.Quad
-            tweenService:Create(pillScale, newTweenInfo(0.35, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-            a17.Sounds.Play("Whoosh")
-        end
-
-        task.delay(
-            0.15,
-            function()
-                --[[
-                  line: 401
-                  upvalues:
-                    v120 (copy, index: 1)
-                    count (ref,  index: 2)
-                    v136 (copy, index: 3)
-                ]]
-                if v120 == count then
-                    v136()
-                end
-            end
-        )
-
-        local v142 = function()
-            --[[
-              line: 417
-              upvalues:
-                v27 (ref,  index: 1)
-                tweenService (copy, index: 2)
-                a17 (copy, index: 3)
-                ui (copy, index: 4)
-            ]]
-            v27.title.Visible = true
-            v27.titleScale.Scale = 1.9
-            local titleScale = v27.titleScale
-            local propertyTable = {Scale = 1}
-            local back = Enum.EasingStyle.Back
-            local newTweenInfo = TweenInfo.new
-            local easingStyle = back or Enum.EasingStyle.Quad
-            tweenService:Create(titleScale, newTweenInfo(0.32, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-            a17.Sounds.Play("LevelUp")
-            ui.Shake(v27.stage, 6, 0.25)
-        end
-
-        task.delay(
-            0.3,
-            function()
-                --[[
-                  line: 401
-                  upvalues:
-                    v120 (copy, index: 1)
-                    count (ref,  index: 2)
-                    v142 (copy, index: 3)
-                ]]
-                if v120 == count then
-                    v142()
-                end
-            end
-        )
-
-        local v148 = function()
-            --[[
-              line: 424
-              upvalues:
-                v27 (ref,  index: 1)
-                tweenService (copy, index: 2)
-            ]]
-            local propertyTable = {TextTransparency = 0}
-            tweenService:Create(v27.sub, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
-            local propertyTable2 = {Transparency = 0.35}
-            tweenService:Create(v27.subStroke, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
-        end
-
-        task.delay(
-            0.6,
-            function()
-                --[[
-                  line: 401
-                  upvalues:
-                    v120 (copy, index: 1)
-                    count (ref,  index: 2)
-                    v148 (copy, index: 3)
-                ]]
-                if v120 == count then
-                    v148()
-                end
-            end
-        )
-
-        local skinCount = #v27.skins
-
-        for v152, skin in v27.skins do
-            local v154 = 0.8 + (v152 - 1) * 0.38
-
-            local v155 = function()
-                --[[
-                  line: 432
-                  upvalues:
-                    skin (copy, index: 1)
-                    tweenService (copy, index: 2)
-                    a17 (copy, index: 3)
-                    ui (copy, index: 4)
-                    v27 (ref,  index: 5)
-                    v120 (copy, index: 6)
-                    count (ref,  index: 7)
-                    v15 (copy, index: 8)
-                    v152 (copy, index: 9)
-                ]]
-                skin.holder.Visible = true
-                skin.scale.Scale = skin.special and 1.9 or 1.5
-                local scale = skin.scale
-                local v157 = skin.special and 0.5 or 0.36
-                local propertyTable = {Scale = 1}
-                local back = Enum.EasingStyle.Back
-                local newTweenInfo = TweenInfo.new
-                local easingStyle = back or Enum.EasingStyle.Quad
-                tweenService:Create(scale, newTweenInfo(v157, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                skin.ring.Visible = true
-                skin.ring.Size = UDim2.fromOffset(120, 120)
-                skin.ringStroke.Transparency = 0
-                local ring = skin.ring
-                local propertyTable2 = {Size = UDim2.fromOffset(300, 300)}
-                tweenService:Create(ring, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable2):Play()
-                local propertyTable3 = {Transparency = 1}
-                tweenService:Create(skin.ringStroke, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable3):Play()
-
-                if skin.special then
-                    a17.Sounds.Play("Fanfare")
-                    ui.Shake(v27.stage, 10, 0.35)
-                    local propertyTable4 = {ImageTransparency = 0.5}
-                    tweenService:Create(v27.glow, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable4):Play()
-
-                    task.delay(
-                        0.3,
-                        function()
-                            --[[
-                              line: 445
-                              upvalues:
-                                v120 (copy, index: 1)
-                                count (ref,  index: 2)
-                                v27 (ref,  index: 3)
-                                tweenService (copy, index: 4)
-                            ]]
-                            if v120 == count then
-                                local propertyTable = {ImageTransparency = 0.72}
-                                local tween = tweenService:Create(v27.glow, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable)
-                                tween:Play()
-                            end
-                        end
-                    )
-
-                    return
-                end
-
-                a17.Sounds.Play("Rank_Pop", {pitch = 0.8 * (2 ^ (function(...) return ... end)((((v15[v152] or 7) / 12))))})
-            end
-
-            task.delay(
-                v154,
-                function()
-                    --[[
-                      line: 401
-                      upvalues:
-                        v120 (copy, index: 1)
-                        count (ref,  index: 2)
-                        v155 (copy, index: 3)
-                    ]]
-                    if v120 == count then
-                        v155()
-                    end
-                end
-            )
-        end
-
-        local v168 = ((skinCount - 1) * 0.38) + 0.8 + 0.5
-
-        for v169, instance in v27.cards do
-            local v171 = v168 + (v169 - 1) * 0.12
-
-            local v172 = function()
-                --[[
-                  line: 457
-                  upvalues:
-                    instance (copy, index: 1)
-                    tweenService (copy, index: 2)
-                    a17 (copy, index: 3)
-                ]]
-                instance.Visible = true
-                local offset = instance.Position.X.Offset
-                instance.Position = UDim2.fromOffset(offset, 674)
-                local propertyTable = {Position = UDim2.fromOffset(offset, 594)}
-                local back = Enum.EasingStyle.Back
-                local newTweenInfo = TweenInfo.new
-                local easingStyle = back or Enum.EasingStyle.Quad
-                tweenService:Create(instance, newTweenInfo(0.4, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                a17.Sounds.Play("Whoosh", {volume = 0.3})
-            end
-
-            task.delay(
-                v171,
-                function()
-                    --[[
-                      line: 401
-                      upvalues:
-                        v120 (copy, index: 1)
-                        count (ref,  index: 2)
-                        v172 (copy, index: 3)
-                    ]]
-                    if v120 == count then
-                        v172()
-                    end
-                end
-            )
-        end
-
-        local v178 = v168 + 0.55
-
-        local v179 = function()
-            --[[
-              line: 465
-              upvalues:
-                v27 (ref,  index: 1)
-                ui (copy, index: 2)
-                v30 (ref,  index: 3)
-                playing (ref,  index: 4)
-            ]]
-            for _, v181 in {v27.playBtn, v27.chBtn, v27.goBtn} do
-                v181.Instance.Visible = true
-                ui.Pop(v181.Instance, 0.7)
-            end
-
-            v30 = nil
-            playing = false
-        end
-
-        task.delay(
-            v178,
-            function()
-                --[[
-                  line: 401
-                  upvalues:
-                    v120 (copy, index: 1)
-                    count (ref,  index: 2)
-                    v179 (copy, index: 3)
-                ]]
-                if v120 == count then
-                    v179()
-                end
-            end
-        )
+        veteran = 0
+        v43 = false
     end
 
     menuManager.Register(
@@ -779,204 +1388,215 @@ function v11.Init(a17)
             open = (function()
                 --[[
                   name: open
-                  line: 476
+                  line: 955
                   upvalues:
                     build (copy, index: 1)
-                    v31 (ref,  index: 2)
+                    v41 (ref,  index: 2)
                     localPlayer (copy, index: 3)
                     News (copy, index: 4)
-                    a17 (copy, index: 5)
-                    ui2 (ref,  index: 6)
-                    ui (copy, index: 7)
-                    lighting (copy, index: 8)
-                    tweenService (copy, index: 9)
-                    v27 (ref,  index: 10)
-                    renderSteppedConnection (ref,  index: 11)
-                    runService (copy, index: 12)
-                    play (copy, index: 13)
-                    count2 (ref,  index: 14)
-                    Skins (copy, index: 15)
-                    RankArt (copy, index: 16)
-                    weaponIcon (copy, index: 17)
+                    v43 (ref,  index: 5)
+                    veteran (ref,  index: 6)
+                    a27 (copy, index: 7)
+                    v40 (ref,  index: 8)
+                    count (ref,  index: 9)
+                    timestamp (ref,  index: 10)
+                    v39 (ref,  index: 11)
+                    v124 (ref,  index: 12)
+                    paint (copy, index: 13)
+                    ui (copy, index: 14)
+                    renderSteppedConnection (ref,  index: 15)
+                    runService (copy, index: 16)
+                    step (copy, index: 17)
                 ]]
                 build()
-                v31 = localPlayer:GetAttribute("News") or News.CURRENT
-                a17.SetHudHidden("News", true)
+                v41 = localPlayer:GetAttribute("News") or News.CURRENT
 
-                if not ui2 or not ui2.Parent then
-                    ui2 = ui.new("BlurEffect", {Name = "TR_NewsBlur", Size = 0, Parent = lighting})
+                if not v43 then
+                    veteran = 0
                 end
 
-                local propertyTable = {Size = 16}
-                tweenService:Create(ui2, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
+                a27.SetHudHidden("News", true)
 
-                if a17.TopbarSettings and type(a17.TopbarSettings.SetHidden) == "function" then
-                    pcall(a17.TopbarSettings.SetHidden, "News", true)
+                if a27.TopbarSettings and type(a27.TopbarSettings.SetHidden) == "function" then
+                    pcall(a27.TopbarSettings.SetHidden, "News", true)
                 end
 
-                v27.root.Visible = true
+                v40 = true
+                count += 1
+                timestamp = os.clock()
+                v39.nextKey = nil
+                v124()
+                paint()
+                v39.root.Visible = true
+                v39.back.Visible = true
+                v39.notes.Visible = false
+                v39.holder.Visible = true
+                local trailerLanding = a27.TrailerLanding == true
+                a27.TrailerLanding = nil
+                v39.fill.BackgroundTransparency = trailerLanding and 0 or 1
+
+                if not trailerLanding then
+                    local v336 = {BackgroundTransparency = 0}
+                    ui.Tween(v39.fill, TweenInfo.new(0.25), v336)
+                end
+
+                for v337, v338 in {v39.hero, v39.crates, v39.quests} do
+                    v338.card.Position = UDim2.new(0.5, 0, 0.5, 40)
+                    ui.Tween(v338.card, TweenInfo.new(0.42, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0.05 + ((v337 - 1) * 0.08)), {Position = UDim2.fromScale(0.5, 0.5)})
+                end
+
+                if 0 < veteran then
+                    v39.setVet(0, true)
+                    local v339 = count
+
+                    task.delay(
+                        0.35,
+                        function()
+                            --[[
+                              line: 994
+                              upvalues:
+                                v40 (ref,  index: 1)
+                                v339 (copy, index: 2)
+                                count (ref,  index: 3)
+                                v39 (ref,  index: 4)
+                                veteran (ref,  index: 5)
+                                a27 (copy, index: 6)
+                            ]]
+                            if v40 and v339 == count then
+                                v39.setVet(veteran)
+                                a27.Sounds.Play("Coin")
+                            end
+                        end
+                    )
+                end
 
                 if renderSteppedConnection then
                     renderSteppedConnection:Disconnect()
                 end
 
-                renderSteppedConnection = runService.RenderStepped:Connect(
-                    function(deltaTime: number)
-                        --[[
-                          line: 489
-                          upvalues:
-                            v27 (ref, index: 1)
-                        ]]
-                        v27.rays.Rotation = (v27.rays.Rotation + (deltaTime * 6)) % 360
-                        v27.raysThin.Rotation = (v27.raysThin.Rotation - (deltaTime * 3.5)) % 360
-                    end
-                )
-
-                play()
-                count2 += 1
-                local v184 = count2
-                local cycle = v27 and v27.cycle
-                local rankSkins = Skins.RANK_SKINS
-
-                if cycle and #rankSkins ~= 0 then
-                    task.spawn(
-                        function()
-                            --[[
-                              line: 331
-                              upvalues:
-                                v184 (copy, index: 1)
-                                count2 (ref,  index: 2)
-                                cycle (copy, index: 3)
-                                rankSkins (copy, index: 4)
-                                RankArt (copy, index: 5)
-                                weaponIcon (copy, index: 6)
-                                tweenService (copy, index: 7)
-                            ]]
-                            while v184 == count2 do
-                                cycle.i = (cycle.i % #rankSkins) + 1
-                                local rankSkin = rankSkins[cycle.i]
-                                RankArt.SetEmblem(cycle.emblem, rankSkin.rank)
-                                cycle.light.ImageColor3 = RankArt.Color(rankSkin.rank):Lerp(Color3.new(1, 1, 1), 0.15)
-                                weaponIcon.Set(cycle.gun, rankSkin.weapon, {outline = false, glow = false, skin = rankSkin.id})
-                                cycle.scale.Scale = 0.7
-                                local scale = cycle.scale
-                                local propertyTable = {Scale = 1}
-                                local back = Enum.EasingStyle.Back
-                                local newTweenInfo = TweenInfo.new
-                                local easingStyle = back or Enum.EasingStyle.Quad
-                                tweenService:Create(scale, newTweenInfo(0.3, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-                                task.wait(1.3)
-                            end
-                        end
-                    )
-                end
+                renderSteppedConnection = runService.RenderStepped:Connect(step)
+                step()
+                a27.Sounds.Play("Open")
             end),
-            close = (function(a193)
+            close = (function(a340)
                 --[[
                   name: close
-                  line: 496
+                  line: 1008
                   upvalues:
-                    count (ref,  index: 1)
-                    count2 (ref,  index: 2)
-                    v30 (ref,  index: 3)
-                    playing (ref,  index: 4)
-                    renderSteppedConnection (ref,  index: 5)
-                    a17 (copy, index: 6)
-                    ui2 (ref,  index: 7)
-                    tweenService (copy, index: 8)
-                    v31 (ref,  index: 9)
-                    v27 (ref,  index: 10)
+                    v40 (ref,  index: 1)
+                    count (ref,  index: 2)
+                    renderSteppedConnection (ref,  index: 3)
+                    a27 (copy, index: 4)
+                    v41 (ref,  index: 5)
+                    veteran (ref,  index: 6)
+                    v43 (ref,  index: 7)
+                    wallet (copy, index: 8)
+                    v39 (ref,  index: 9)
                 ]]
+                v40 = false
                 count += 1
-                count2 += 1
-                v30 = nil
-                playing = false
 
                 if renderSteppedConnection then
                     renderSteppedConnection:Disconnect()
                     renderSteppedConnection = nil
                 end
 
-                a17.SetHudHidden("News", false)
+                a27.SetHudHidden("News", false)
 
-                if ui2 then
-                    local instance = ui2
-                    ui2 = nil
-                    local propertyTable = {Size = 0}
-                    local tween = tweenService:Create(instance, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable)
-                    tween:Play()
-                    tween.Completed:Connect(
-                        function()
-                            --[[
-                              line: 303
-                              upvalues:
-                                instance (copy, index: 1)
-                            ]]
-                            instance:Destroy()
-                        end
-                    )
+                if a27.TopbarSettings and type(a27.TopbarSettings.SetHidden) == "function" then
+                    pcall(a27.TopbarSettings.SetHidden, "News", false)
                 end
 
-                if a17.TopbarSettings and type(a17.TopbarSettings.SetHidden) == "function" then
-                    pcall(a17.TopbarSettings.SetHidden, "News", false)
+                if v41 then
+                    a27.Remotes.Fire("NewsAction", "Seen", v41)
+                    v41 = nil
                 end
 
-                if v31 then
-                    a17.Remotes.Fire("NewsAction", "Seen", v31)
-                    v31 = nil
+                if 0 < veteran and not v43 and wallet then
+                    wallet.VeteranSeen()
                 end
 
-                if v27 then
-                    v27.root.Visible = false
+                veteran = 0
+                v43 = false
+
+                if v39 then
+                    v39.root.Visible = false
+                    v39.back.Visible = false
                 end
             end),
             select = (function()
                 --[[
                   name: select
-                  line: 515
+                  line: 1025
                   upvalues:
-                    v27 (ref, index: 1)
+                    v39 (ref, index: 1)
                 ]]
-                if v27 then
-                    return v27.playBtn.Instance
+                if v39 then
+                    return v39.hero.btn.Instance
                 end
 
                 return nil
-            end),
-            back = (function()
-                --[[
-                  name: back
-                  line: 519
-                  upvalues:
-                    playing (ref, index: 1)
-                ]]
-                return playing
             end)
         }
+    )
+
+    local function repaint()
+        --[[
+          name: repaint
+          line: 1030
+          upvalues:
+            v40 (ref,  index: 1)
+            paint (copy, index: 2)
+        ]]
+        if v40 then
+            paint()
+        end
+    end
+
+    if wallet and wallet.Changed then
+        wallet.Changed:Connect(repaint)
+    end
+
+    ui.LayoutChanged:Connect(repaint)
+
+    task.defer(
+        function()
+            --[[
+              line: 1039
+              upvalues:
+                a27 (copy, index: 1)
+                repaint (copy, index: 2)
+            ]]
+            local season = a27.Season
+
+            if season and season.Changed then
+                season.Changed:Connect(repaint)
+            end
+        end
     )
 
     local function lobbyQuiet()
         --[[
           name: lobbyQuiet
-          line: 526
+          line: 1048
           upvalues:
             state (copy, index: 1)
             menuManager (copy, index: 2)
-            a17 (copy, index: 3)
+            a27 (copy, index: 3)
             localPlayer (copy, index: 4)
         ]]
-        local v198 = not state.InMatch()
+        local v344 = not state.InMatch()
             and not menuManager.IsOpen()
-            and not a17.IsHudHiddenFor("Reveal")
-            and not a17.IsHudHiddenFor("RankUp")
-            and not a17.IsHudHiddenFor("MatchEnd")
-            and not a17.IsHudHiddenFor("Celebrate")
-            and not a17.IsHudHiddenFor("Intro")
+            and not a27.IsHudHiddenFor("Reveal")
+            and not a27.IsHudHiddenFor("RankUp")
+            and not a27.IsHudHiddenFor("MatchEnd")
+            and not a27.IsHudHiddenFor("Celebrate")
+            and not a27.IsHudHiddenFor("Intro")
             and localPlayer:GetAttribute("WelcomeCard") ~= true
             and localPlayer:GetAttribute("Teleporting") ~= true
             and localPlayer:GetAttribute("Queued") ~= true
             and localPlayer.Character ~= nil
-        return v198
+        return v344
     end
 
     local waiting = false
@@ -984,7 +1604,7 @@ function v11.Init(a17)
     local function maybeShow()
         --[[
           name: maybeShow
-          line: 540
+          line: 1062
           upvalues:
             waiting (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -1001,7 +1621,7 @@ function v11.Init(a17)
                 task.spawn(
                     function()
                         --[[
-                          line: 545
+                          line: 1067
                           upvalues:
                             localPlayer (copy, index: 1)
                             News (copy, index: 2)
@@ -1029,7 +1649,13 @@ function v11.Init(a17)
                                 timestamp3 = timestamp or os.clock()
 
                                 if 1.5 <= os.clock() - timestamp3 then
-                                    menuManager.Open("News")
+                                    if localPlayer:GetAttribute("JoinPopup") == nil then
+                                        localPlayer:SetAttribute("JoinPopup", "News")
+                                    end
+
+                                    local open = menuManager.Open
+                                    local v353 = menuManager.Has("Trailer") and "Trailer" or "News"
+                                    open(v353)
                                     break
                                 end
                             else
@@ -1058,7 +1684,7 @@ function v11.Init(a17)
             task.spawn(
                 function()
                     --[[
-                      line: 545
+                      line: 1067
                       upvalues:
                         localPlayer (copy, index: 1)
                         News (copy, index: 2)
@@ -1086,7 +1712,13 @@ function v11.Init(a17)
                             timestamp3 = timestamp or os.clock()
 
                             if 1.5 <= os.clock() - timestamp3 then
-                                menuManager.Open("News")
+                                if localPlayer:GetAttribute("JoinPopup") == nil then
+                                    localPlayer:SetAttribute("JoinPopup", "News")
+                                end
+
+                                local open = menuManager.Open
+                                local v360 = menuManager.Has("Trailer") and "Trailer" or "News"
+                                open(v360)
                                 break
                             end
                         else
@@ -1103,35 +1735,57 @@ function v11.Init(a17)
         end
     end
 
-    a17.ShowNews = function()
+    task.delay(
+        1,
+        function()
+            --[[
+              line: 1093
+              upvalues:
+                state (copy, index: 1)
+                menuManager (copy, index: 2)
+            ]]
+            if not state.InMatch() and workspace:FindFirstChild("Lobby") then
+                pcall(menuManager.Has, "Trailer")
+            end
+        end
+    )
+
+    a27.ShowNews = function()
         --[[
-          line: 566
+          line: 1099
           upvalues:
             menuManager (copy, index: 1)
         ]]
         menuManager.Open("News")
     end
 
-    a17.Debug.news = function(a211)
+    a27.Debug.news = function(a361, a362)
         --[[
-          line: 569
+          line: 1102
           upvalues:
             menuManager (copy, index: 1)
-            v30 (ref,  index: 2)
-            localPlayer (copy, index: 3)
-            waiting (ref,  index: 4)
-            News (copy, index: 5)
-            playing (ref,  index: 6)
+            v43 (ref,  index: 2)
+            veteran (ref,  index: 3)
+            showNotes (copy, index: 4)
+            localPlayer (copy, index: 5)
+            waiting (ref,  index: 6)
+            News (copy, index: 7)
         ]]
-        if a211 == "open" then
+        if a361 == "open" then
             menuManager.Open("News")
-        elseif a211 == "skip" and v30 then
-            v30()
-        elseif a211 == "close" then
+        elseif a361 == "veteran" then
+            v43 = true
+            veteran = math.floor((tonumber(a362) or 1234))
+            menuManager.Open("News")
+        elseif a361 == "close" then
             menuManager.Close("News")
+        elseif a361 == "changes" then
+            menuManager.Open("News")
+            showNotes(a362 ~= false)
         end
 
-        return {attr = localPlayer:GetAttribute("News") or false, open = menuManager.IsOpen("News"), waiting = waiting, item = News.CURRENT, playing = playing}
+        return {attr = localPlayer:GetAttribute("News") or false, open = menuManager.IsOpen("News"), waiting = waiting, item = News.CURRENT, veteran = veteran, joinPopup = localPlayer:GetAttribute("JoinPopup")
+            or false}
     end
 end
 

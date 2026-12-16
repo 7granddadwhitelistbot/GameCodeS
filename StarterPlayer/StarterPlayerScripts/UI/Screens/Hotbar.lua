@@ -942,15 +942,22 @@ function hotbar.Init(a8)
             isBusy (ref,  index: 5)
             rebuild (copy, index: 6)
         ]]
+        local backpack
         local character
 
-        for _, v191 in v185 do
-            v191:Disconnect()
+        for _, v192 in v185 do
+            v192:Disconnect()
         end
 
         table.clear(v185)
 
-        if const backpack = if v71 then v71.backpack else localPlayer:FindFirstChildOfClass("Backpack") then
+        if v71 then
+            backpack = v71.backpack
+        else
+            backpack = localPlayer:FindFirstChildOfClass("Backpack")
+        end
+
+        if backpack then
             table.insert(v185, backpack.ChildAdded:Connect(queueRebuild))
             table.insert(v185, backpack.ChildRemoved:Connect(queueRebuild))
         end
@@ -1094,7 +1101,7 @@ function hotbar.Init(a8)
 
         table.clear(v211)
 
-        local function onAttr(text: string)
+        local function onAttr(text)
             --[[
               name: onAttr
               line: 717

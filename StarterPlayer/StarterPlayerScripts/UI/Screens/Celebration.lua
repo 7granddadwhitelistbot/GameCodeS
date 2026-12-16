@@ -227,8 +227,8 @@ function v5.Init(a23)
     local instance14 = ui.new("TextLabel", {Name = "Caption", Text = "", TextSize = 26, TextTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(700, 32), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = parent3})
     local instance15 = ui.TextStroke(colors.Void, 1.5, 0.5)
     instance15.Parent = instance14
-    local instance16 = ui.new("Frame", {Name = "Score", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(300, 80), Parent = parent3})
-    local ui8 = ui.new("UIScale", {Parent = instance16})
+    local parent5 = ui.new("Frame", {Name = "Score", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(300, 80), Parent = parent3})
+    local ui8 = ui.new("UIScale", {Parent = parent5})
 
     local function digitSlot(a85: number)
         --[[
@@ -236,11 +236,11 @@ function v5.Init(a23)
           line: 318
           upvalues:
             ui (copy, index: 1)
-            instance16 (copy, index: 2)
+            parent5 (copy, index: 2)
             fontFace (copy, index: 3)
             colors (copy, index: 4)
         ]]
-        local parent = ui.new("Frame", {ClipsDescendants = true, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, a85, 0.5, 0), Size = UDim2.fromOffset(90, 80), Parent = instance16})
+        local parent = ui.new("Frame", {ClipsDescendants = true, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, a85, 0.5, 0), Size = UDim2.fromOffset(90, 80), Parent = parent5})
         local ui2 = ui.new("UIScale", {Parent = parent})
 
         local function digit()
@@ -259,42 +259,50 @@ function v5.Init(a23)
         return parent, digit(), digit(), ui2
     end
 
-    local v89, instance40, instance41, instance42 = digitSlot(-76)
-    local v93, instance43, instance44, instance45 = digitSlot(76)
-    local instance17 = ui.new("Frame", {Name = "Dash", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(34, 6), BackgroundColor3 = colors.TextDim, ZIndex = 6, (ui.Corner(3)), Parent = instance16})
-    local parent5 = ui.new("Frame", {Name = "Team", Visible = false, AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(480, 170), Parent = parent3})
-    local v99 = {}
+    local v89, instance30, instance31, instance32 = digitSlot(-76)
+    local v93, instance33, instance34, instance35 = digitSlot(76)
+    local instance16 = ui.new("Frame", {Name = "Dash", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(34, 6), BackgroundColor3 = colors.TextDim, ZIndex = 6, (ui.Corner(3)), Parent = parent5})
+    local parent6 = ui.new("Frame", {Name = "Team", Visible = false, AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(480, 170), Parent = parent3})
+    local PlayerCard = require(script.Parent.Parent:WaitForChild("PlayerCard"))
+    local v100 = {}
 
     for index = 1, 3 do
-        local ui9 = ui.new("Frame", {ZIndex = 6, Name = "P" .. index, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, (index - 2) * 150, 0, 0), Size = UDim2.fromOffset(124, 168), Parent = parent5})
+        local ui9 = ui.new("Frame", {ZIndex = 6, Name = "P" .. index, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, (index - 2) * 150, 0, 0), Size = UDim2.fromOffset(124, 168), Parent = parent6})
         local ui10 = ui.new("ImageLabel", {Name = "Img", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(112, 112), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.1, ScaleType = Enum.ScaleType.Crop, ZIndex = 6, (ui.Corner(theme.Radius.Pill)), Parent = ui9})
         local stroke = ui.Stroke(colors.Ally, 3, 0)
         stroke.Parent = ui10
         local ui11 = ui.new("TextLabel", {Name = "Name", AutoLocalize = false, Text = "", TextSize = 20, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 120), Size = UDim2.fromOffset(150, 26), FontFace = fonts.Bold, TextColor3 = colors.Text, TextTruncate = Enum.TextTruncate.AtEnd, Parent = ui9})
         ui.TextStroke(colors.Void, 1.5, 0.4).Parent = ui11
-        v99[index] = {frame = ui9, img = ui10, name = ui11, star = ui.Image(ui.Assets.Icons.Star, {Name = "Star", Visible = false, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 44, 0, 10), Size = UDim2.fromOffset(34, 34), ImageColor3 = colors.Gold, Parent = ui9}), stroke = stroke}
+        v100[index] = {
+            frame = ui9,
+            img = ui10,
+            name = ui11,
+            star = ui.Image(ui.Assets.Icons.Star, {Name = "Star", Visible = false, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 44, 0, 10), Size = UDim2.fromOffset(34, 34), ImageColor3 = colors.Gold, Parent = ui9}),
+            stroke = stroke,
+            title = PlayerCard.TitleLabel({Name = "Title", TextSize = 12, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 147), Size = UDim2.fromOffset(150, 15), TextXAlignment = Enum.TextXAlignment.Center, Parent = ui9})
+        }
     end
 
-    local instance18 = ui.new("ImageLabel", {Name = "CeremonyFlare", ImageTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(820, 56), Image = v31.Flare
+    local instance17 = ui.new("ImageLabel", {Name = "CeremonyFlare", ImageTransparency = 1, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(820, 56), Image = v31.Flare
         or "", Parent = parent3})
-    local instance19 = ui.new("Frame", {Name = "CeremonyPlate", AnchorPoint = Vector2.new(0.5, 0), AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 66), BackgroundColor3 = colors.Panel, BackgroundTransparency = 1, Visible = false, ZIndex = 5, (ui.Corner(theme.Radius.Pill)), Parent = parent3})
-    local v107 = ui.Padding(0, 22, 0, 5)
-    v107.Parent = instance19
+    local instance18 = ui.new("Frame", {Name = "CeremonyPlate", AnchorPoint = Vector2.new(0.5, 0), AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 66), BackgroundColor3 = colors.Panel, BackgroundTransparency = 1, Visible = false, ZIndex = 5, (ui.Corner(theme.Radius.Pill)), Parent = parent3})
+    local v108 = ui.Padding(0, 22, 0, 5)
+    v108.Parent = instance18
 
-    local instance20 = ui.Stroke(colors.Ally, 2, 1)
-    instance20.Parent = instance19
-    ui.new("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 14), Parent = instance19})
+    local instance19 = ui.Stroke(colors.Ally, 2, 1)
+    instance19.Parent = instance18
+    ui.new("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 14), Parent = instance18})
 
-    local function face(parent, a111: number, layoutOrder: number)
+    local function face(parent, a112: number, layoutOrder: number)
         --[[
           name: face
-          line: 455
+          line: 458
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
             theme (copy, index: 3)
         ]]
-        local ui2 = ui.new("Frame", {ZIndex = 6, Name = "Face" .. layoutOrder, Size = UDim2.fromOffset(a111, a111), LayoutOrder = layoutOrder, Parent = parent})
+        local ui2 = ui.new("Frame", {ZIndex = 6, Name = "Face" .. layoutOrder, Size = UDim2.fromOffset(a112, a112), LayoutOrder = layoutOrder, Parent = parent})
         local ui3 = ui.new("ImageLabel", {Name = "Img", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.1, ScaleType = Enum.ScaleType.Crop, ZIndex = 6, (ui.Corner(theme.Radius.Pill)), Parent = ui2})
         local stroke = ui.Stroke(colors.Ally, 3, 0)
         stroke.Parent = ui3
@@ -302,92 +310,92 @@ function v5.Init(a23)
         return {holder = ui2, img = ui3, stroke = stroke, scale = ui.new("UIScale", {Parent = ui2})}
     end
 
-    local v116 = {[1] = face(instance19, 56, 1), [2] = face(instance19, 56, 2), [3] = face(instance19, 56, 3)}
+    local v117 = {[1] = face(instance18, 56, 1), [2] = face(instance18, 56, 2), [3] = face(instance18, 56, 3)}
 
     local function nameLabel(parent, textSize: number, layoutOrder: number)
         --[[
           name: nameLabel
-          line: 475
+          line: 478
           upvalues:
             ui (copy, index: 1)
             fonts (copy, index: 2)
             colors (copy, index: 3)
         ]]
         local parent2 = ui.new("TextLabel", {Name = "Name", AutoLocalize = false, Text = "", TextTransparency = 1, ZIndex = 6, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, textSize + 8), FontFace = fonts.Heavy, TextSize = textSize, TextColor3 = colors.Text, LayoutOrder = layoutOrder, Parent = parent})
-        local v122 = ui.TextStroke(colors.Void, 2, 1)
-        v122.Parent = parent2
+        local v123 = ui.TextStroke(colors.Void, 2, 1)
+        v123.Parent = parent2
 
-        return parent2, v122
+        return parent2, v123
     end
 
-    local function vsPill(parent, a125: number, textSize: number, layoutOrder: number)
+    local function vsPill(parent, a126: number, textSize: number, layoutOrder: number)
         --[[
           name: vsPill
-          line: 494
+          line: 497
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
             theme (copy, index: 3)
             fontFace (copy, index: 4)
         ]]
-        local parent2 = ui.new("Frame", {Name = "Vs", AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, a125), BackgroundColor3 = colors.Ally, BackgroundTransparency = 1, LayoutOrder = layoutOrder, ZIndex = 6, ui.Corner(theme.Radius.Pill), (ui.Padding(0, 12, 0, 12)), Parent = parent})
+        local parent2 = ui.new("Frame", {Name = "Vs", AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, a126), BackgroundColor3 = colors.Ally, BackgroundTransparency = 1, LayoutOrder = layoutOrder, ZIndex = 6, ui.Corner(theme.Radius.Pill), (ui.Padding(0, 12, 0, 12)), Parent = parent})
         local ui2 = ui.new("TextLabel", {Name = "Text", Text = "", TextTransparency = 1, ZIndex = 7, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fontFace, TextSize = textSize, TextColor3 = colors.Text, Parent = parent2})
         local parent3 = parent2
 
         return parent3, ui2, ui.new("UIScale", {Parent = parent2})
     end
 
-    local instance21, instance22 = nameLabel(instance19, 36, 4)
-    local instance23, instance24, instance25 = vsPill(instance19, 34, 26, 5)
-    local instance26 = ui.new("ImageLabel", {Name = "CeremonyRibbon", ImageTransparency = 1, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(0, 92), Image = v31.Band
+    local instance36, instance37 = nameLabel(instance18, 36, 4)
+    local instance38, instance39, instance40 = vsPill(instance18, 34, 26, 5)
+    local instance20 = ui.new("ImageLabel", {Name = "CeremonyRibbon", ImageTransparency = 1, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(0, 92), Image = v31.Band
         or "", ScaleType = Enum.ScaleType.Stretch, Parent = parent3})
-    ui.new("UIGradient", {Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.16, 0), NumberSequenceKeypoint.new(0.84, 0), NumberSequenceKeypoint.new(1, 1)}), Parent = instance26})
-    local instance27 = ui.new("Frame", {Name = "CeremonyAccolade", Visible = false, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(900, 84), Parent = parent3})
-    local ui12 = ui.new("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 20), Parent = instance27})
-    local instance28 = ui.new("TextLabel", {Name = "Word", AutoLocalize = false, Text = "", TextSize = 80, TextTransparency = 1, LayoutOrder = 1, ZIndex = 6, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 84), FontFace = fontFace, TextColor3 = colors.Text, Parent = instance27})
-    local ui13 = ui.new("UIGradient", {Rotation = 90, Parent = instance28})
-    local instance29 = ui.TextStroke(colors.Void, 2, 1)
-    instance29.Parent = instance28
-    local instance30 = ui.new("Frame", {Name = "Bar", Size = UDim2.fromOffset(4, 46), BackgroundColor3 = colors.Ally, BackgroundTransparency = 1, LayoutOrder = 2, ZIndex = 6, (ui.Corner(2)), Parent = instance27})
-    local v143 = face(instance27, 58, 3)
-    local instance31, instance32 = nameLabel(instance27, 38, 4)
-    local instance33, instance34, instance35 = vsPill(instance27, 34, 26, 5)
+    ui.new("UIGradient", {Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.16, 0), NumberSequenceKeypoint.new(0.84, 0), NumberSequenceKeypoint.new(1, 1)}), Parent = instance20})
+    local instance21 = ui.new("Frame", {Name = "CeremonyAccolade", Visible = false, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 1), Size = UDim2.fromOffset(900, 84), Parent = parent3})
+    local ui12 = ui.new("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 20), Parent = instance21})
+    local instance22 = ui.new("TextLabel", {Name = "Word", AutoLocalize = false, Text = "", TextSize = 80, TextTransparency = 1, LayoutOrder = 1, ZIndex = 6, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 84), FontFace = fontFace, TextColor3 = colors.Text, Parent = instance21})
+    local ui13 = ui.new("UIGradient", {Rotation = 90, Parent = instance22})
+    local instance23 = ui.TextStroke(colors.Void, 2, 1)
+    instance23.Parent = instance22
+    local instance24 = ui.new("Frame", {Name = "Bar", Size = UDim2.fromOffset(4, 46), BackgroundColor3 = colors.Ally, BackgroundTransparency = 1, LayoutOrder = 2, ZIndex = 6, (ui.Corner(2)), Parent = instance21})
+    local v144 = face(instance21, 58, 3)
+    local instance25, instance26 = nameLabel(instance21, 38, 4)
+    local instance27, instance28, instance29 = vsPill(instance21, 34, 26, 5)
     local ui14 = ui.new("Frame", {Name = "Particles", ZIndex = 7, Size = UDim2.fromOffset(0, 0), Parent = parent3})
-    local v150 = require(script.Parent.Parent.Fx).Pool(ui14, 72, 7)
+    local v151 = require(script.Parent.Parent.Fx).Pool(ui14, 72, 7)
     local random = Random.new()
 
-    local function burst(a153, color, x, y, speed, options)
+    local function burst(a154, color, x, y, speed, options)
         --[[
           name: burst
-          line: 599
+          line: 602
           upvalues:
-            v150 (copy, index: 1)
+            v151 (copy, index: 1)
             pace (ref,  index: 2)
             colors (copy, index: 3)
         ]]
-        local v159 = options or {}
-        v150.Pace = pace
-        v150:Burst(a153, {mode = "box", whiteChance = 0.35, box = Vector2.new(x, y), speed = speed, color = color, white = colors.Text, sparkChance = v159.sparkChance
-            or 0.55, grav = v159.grav, drag = v159.drag, base = v159.base, lifeMult = v159.lifeMult})
+        local v160 = options or {}
+        v151.Pace = pace
+        v151:Burst(a154, {mode = "box", whiteChance = 0.35, box = Vector2.new(x, y), speed = speed, color = color, white = colors.Text, sparkChance = v160.sparkChance
+            or 0.55, grav = v160.grav, drag = v160.drag, base = v160.base, lifeMult = v160.lifeMult})
     end
 
     local function clearParticles()
         --[[
           name: clearParticles
-          line: 616
+          line: 619
           upvalues:
-            v150 (copy, index: 1)
+            v151 (copy, index: 1)
         ]]
-        v150:Clear()
+        v151:Clear()
     end
 
     local ui15 = nil
     local ui16 = nil
 
-    local function screenFx(a164, visible: boolean)
+    local function screenFx(a165, visible: boolean)
         --[[
           name: screenFx
-          line: 623
+          line: 626
           upvalues:
             ui15 (ref,  index: 1)
             ui (copy, index: 2)
@@ -401,10 +409,10 @@ function v5.Init(a23)
         instance.Enabled = true
         instance.Brightness, instance.Contrast, instance.Saturation, instance.TintColor = 0, 0, 0, Color3.new(1, 1, 1)
 
-        if a164 == "win" then
+        if a165 == "win" then
             local propertyTable = {Contrast = 0.12, Saturation = 0.18, TintColor = Color3.fromRGB(236, 244, 255)}
             tweenService:Create(instance, TweenInfo.new(pace * 0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-        elseif a164 == "lose" then
+        elseif a165 == "lose" then
             local propertyTable = {Contrast = 0.05, Saturation = -0.65, Brightness = -0.05, TintColor = Color3.fromRGB(255, 232, 232)}
             tweenService:Create(instance, TweenInfo.new(pace * 0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         else
@@ -422,10 +430,10 @@ function v5.Init(a23)
         end
     end
 
-    local function screenFxOut(a173: number)
+    local function screenFxOut(a174: number)
         --[[
           name: screenFxOut
-          line: 648
+          line: 651
           upvalues:
             ui15 (ref,  index: 1)
             tweenService (copy, index: 2)
@@ -437,9 +445,9 @@ function v5.Init(a23)
             local propertyTable = {Contrast = 0, Saturation = 0, Brightness = 0, TintColor = Color3.new(1, 1, 1)}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v178 = a173 * pace
+            local v179 = a174 * pace
             local easingStyle = quad or Enum.EasingStyle.Quint
-            local tween = tweenService:Create(instance, newTweenInfo(v178, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+            local tween = tweenService:Create(instance, newTweenInfo(v179, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
             tween:Play()
         end
 
@@ -448,9 +456,9 @@ function v5.Init(a23)
             local propertyTable = {Size = 0}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v185 = a173 * pace
+            local v186 = a174 * pace
             local easingStyle = quad or Enum.EasingStyle.Quint
-            local tween = tweenService:Create(instance, newTweenInfo(v185, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+            local tween = tweenService:Create(instance, newTweenInfo(v186, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
             tween:Play()
         end
     end
@@ -458,7 +466,7 @@ function v5.Init(a23)
     local function screenFxOff()
         --[[
           name: screenFxOff
-          line: 656
+          line: 659
           upvalues:
             ui15 (ref, index: 1)
             ui16 (ref, index: 2)
@@ -476,29 +484,29 @@ function v5.Init(a23)
 
     local count = 0
     local active = false
-    local v191 = false
+    local v192 = false
 
-    local function setDigits(digits, a194, a195, textColor3)
+    local function setDigits(digits, a195, a196, textColor3)
         --[[
           name: setDigits
-          line: 672
+          line: 675
         ]]
-        digits.Text = tostring(a195)
+        digits.Text = tostring(a196)
         digits.Position = UDim2.new()
         digits.TextColor3 = textColor3
         digits.TextTransparency = 0
-        a194.Visible = false
+        a195.Visible = false
     end
 
-    local function rollDigit(a198, instance, instance2, instance3, a202, textColor3)
+    local function rollDigit(a199, instance, instance2, instance3, a203, textColor3)
         --[[
           name: rollDigit
-          line: 680
+          line: 683
           upvalues:
             tweenService (copy, index: 1)
             pace (ref,  index: 2)
         ]]
-        instance2.Text = tostring(a202)
+        instance2.Text = tostring(a203)
         instance2.TextColor3 = textColor3
         instance2.Visible = true
         instance2.TextTransparency = 0
@@ -507,32 +515,32 @@ function v5.Init(a23)
         local quint = Enum.EasingStyle.Quint
         local inValue = Enum.EasingDirection.In
         local newTweenInfo = TweenInfo.new
-        local v208 = pace * 0.28
+        local v209 = pace * 0.28
         local quint2 = quint or Enum.EasingStyle.Quint
         local easingDirection = inValue or Enum.EasingDirection.Out
-        tweenService:Create(instance, newTweenInfo(v208, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+        tweenService:Create(instance, newTweenInfo(v209, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
         local propertyTable2 = {Position = UDim2.new()}
         local back = Enum.EasingStyle.Back
         local out = Enum.EasingDirection.Out
         newTweenInfo = TweenInfo.new
-        local v214 = pace * 0.34
+        local v215 = pace * 0.34
         local easingStyle = back or Enum.EasingStyle.Quint
         local out2 = out or Enum.EasingDirection.Out
-        tweenService:Create(instance2, newTweenInfo(v214, easingStyle, out2, 0, false, 0.08 * pace), propertyTable2):Play()
+        tweenService:Create(instance2, newTweenInfo(v215, easingStyle, out2, 0, false, 0.08 * pace), propertyTable2):Play()
 
-        local v217 = function()
+        local v218 = function()
             --[[
-              line: 688
+              line: 691
               upvalues:
                 instance (copy, index: 1)
-                a202 (copy, index: 2)
+                a203 (copy, index: 2)
                 textColor3 (copy, index: 3)
                 instance2 (copy, index: 4)
                 instance3 (copy, index: 5)
                 tweenService (copy, index: 6)
                 pace (ref,  index: 7)
             ]]
-            instance.Text = tostring(a202)
+            instance.Text = tostring(a203)
             instance.TextColor3 = textColor3
             instance.Position = UDim2.new()
             instance2.Visible = false
@@ -540,18 +548,18 @@ function v5.Init(a23)
             local propertyTable = {Scale = 1}
             local back = Enum.EasingStyle.Back
             local newTweenInfo = TweenInfo.new
-            local v221 = pace * 0.35
+            local v222 = pace * 0.35
             local easingStyle = back or Enum.EasingStyle.Quint
-            tweenService:Create(instance3, newTweenInfo(v221, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(instance3, newTweenInfo(v222, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         end
 
-        task.delay(pace * 0.42, v217)
+        task.delay(pace * 0.42, v218)
     end
 
-    local function shake(a224, a225)
+    local function shake(a225, a226)
         --[[
           name: shake
-          line: 700
+          line: 703
           upvalues:
             count (ref,  index: 1)
             pace (ref,  index: 2)
@@ -559,27 +567,27 @@ function v5.Init(a23)
             random (copy, index: 4)
             runService (copy, index: 5)
         ]]
-        local v226 = count
+        local v227 = count
 
         task.spawn(
             function()
                 --[[
-                  line: 702
+                  line: 705
                   upvalues:
-                    a225 (copy, index: 1)
+                    a226 (copy, index: 1)
                     pace (ref,  index: 2)
-                    v226 (copy, index: 3)
+                    v227 (copy, index: 3)
                     count (ref,  index: 4)
                     parent3 (copy, index: 5)
                     random (copy, index: 6)
-                    a224 (copy, index: 7)
+                    a225 (copy, index: 7)
                     runService (copy, index: 8)
                 ]]
                 local timestamp = os.clock()
 
-                while os.clock() - timestamp < a225 * pace and v226 == count do
-                    local v228 = 1 - (os.clock() - timestamp) / (a225 * pace)
-                    parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * a224) * v228, (random:NextNumber(-1, 1) * a224) * v228)
+                while os.clock() - timestamp < a226 * pace and v227 == count do
+                    local v229 = 1 - (os.clock() - timestamp) / (a226 * pace)
+                    parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * a225) * v229, (random:NextNumber(-1, 1) * a225) * v229)
                     runService.RenderStepped:Wait()
                 end
 
@@ -591,141 +599,141 @@ function v5.Init(a23)
     local function ceremonyOff()
         --[[
           name: ceremonyOff
-          line: 714
+          line: 717
           upvalues:
-            instance19 (copy, index: 1)
-            instance27 (copy, index: 2)
-            instance18 (copy, index: 3)
-            instance26 (copy, index: 4)
+            instance18 (copy, index: 1)
+            instance21 (copy, index: 2)
+            instance17 (copy, index: 3)
+            instance20 (copy, index: 4)
             instance11 (copy, index: 5)
             instance12 (copy, index: 6)
             parent4 (copy, index: 7)
             instance9 (copy, index: 8)
         ]]
-        instance19.Visible = false
-        instance27.Visible = false
-        instance18.ImageTransparency = 1
-        instance26.ImageTransparency = 1
+        instance18.Visible = false
+        instance21.Visible = false
+        instance17.ImageTransparency = 1
+        instance20.ImageTransparency = 1
 
-        for _, v231 in {instance11, instance12, parent4, instance9} do
-            v231.MaxVisibleGraphemes = -1
+        for _, v232 in {instance11, instance12, parent4, instance9} do
+            v232.MaxVisibleGraphemes = -1
         end
     end
 
-    local function ceremonyFade(a233: number)
+    local function ceremonyFade(a234: number)
         --[[
           name: ceremonyFade
-          line: 724
+          line: 727
           upvalues:
-            instance21 (copy, index: 1)
-            instance24 (copy, index: 2)
-            instance28 (copy, index: 3)
-            instance31 (copy, index: 4)
-            instance34 (copy, index: 5)
+            instance36 (copy, index: 1)
+            instance39 (copy, index: 2)
+            instance22 (copy, index: 3)
+            instance25 (copy, index: 4)
+            instance28 (copy, index: 5)
             tweenService (copy, index: 6)
             pace (ref,  index: 7)
-            instance22 (copy, index: 8)
-            instance29 (copy, index: 9)
-            instance32 (copy, index: 10)
-            instance23 (copy, index: 11)
-            instance33 (copy, index: 12)
-            instance30 (copy, index: 13)
-            instance19 (copy, index: 14)
-            instance20 (copy, index: 15)
-            v116 (copy, index: 16)
-            v143 (copy, index: 17)
-            instance18 (copy, index: 18)
-            instance26 (copy, index: 19)
+            instance37 (copy, index: 8)
+            instance23 (copy, index: 9)
+            instance26 (copy, index: 10)
+            instance38 (copy, index: 11)
+            instance27 (copy, index: 12)
+            instance24 (copy, index: 13)
+            instance18 (copy, index: 14)
+            instance19 (copy, index: 15)
+            v117 (copy, index: 16)
+            v144 (copy, index: 17)
+            instance17 (copy, index: 18)
+            instance20 (copy, index: 19)
         ]]
-        for _, instance in {instance21, instance24, instance28, instance31, instance34} do
+        for _, instance in {instance36, instance39, instance22, instance25, instance28} do
             local propertyTable = {TextTransparency = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v239 = a233 * pace
+            local v240 = a234 * pace
             local easingStyle = quad or Enum.EasingStyle.Quint
-            tweenService:Create(instance, newTweenInfo(v239, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(instance, newTweenInfo(v240, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         end
 
-        for _, instance in {instance22, instance29, instance32} do
+        for _, instance in {instance37, instance23, instance26} do
             local easingStyle
             local propertyTable = {Transparency = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v247 = a233 * pace
+            local v248 = a234 * pace
             easingStyle = if const quad2 = quad then quad2 else Enum.EasingStyle.Quint
-            tweenService:Create(instance, newTweenInfo(v247, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(instance, newTweenInfo(v248, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         end
 
-        for _, instance in {instance23, instance33} do
+        for _, instance in {instance38, instance27} do
             local easingStyle
             local propertyTable = {BackgroundTransparency = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v255 = a233 * pace
+            local v256 = a234 * pace
             easingStyle = if const quad3 = quad then quad3 else Enum.EasingStyle.Quint
-            tweenService:Create(instance, newTweenInfo(v255, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(instance, newTweenInfo(v256, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         end
 
         local propertyTable = {BackgroundTransparency = 1}
         local quad = Enum.EasingStyle.Quad
         local newTweenInfo = TweenInfo.new
-        local v260 = a233 * pace
+        local v261 = a234 * pace
         local easingStyle = quad or Enum.EasingStyle.Quint
-        tweenService:Create(instance30, newTweenInfo(v260, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+        tweenService:Create(instance24, newTweenInfo(v261, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         local propertyTable2 = {BackgroundTransparency = 1}
         local quad4 = Enum.EasingStyle.Quad
         local newTweenInfo2 = TweenInfo.new
-        local v265 = a233 * pace
+        local v266 = a234 * pace
         local easingStyle2 = quad4 or Enum.EasingStyle.Quint
-        tweenService:Create(instance19, newTweenInfo2(v265, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+        tweenService:Create(instance18, newTweenInfo2(v266, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
         local propertyTable3 = {Transparency = 1}
         local quad5 = Enum.EasingStyle.Quad
         local newTweenInfo3 = TweenInfo.new
-        local v270 = a233 * pace
+        local v271 = a234 * pace
         local easingStyle3 = quad5 or Enum.EasingStyle.Quint
-        tweenService:Create(instance20, newTweenInfo3(v270, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+        tweenService:Create(instance19, newTweenInfo3(v271, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
 
-        for _, v273 in {v116[1], v116[2], v116[3], v143} do
-            local scale = v273.scale
+        for _, v274 in {v117[1], v117[2], v117[3], v144} do
+            local scale = v274.scale
             local propertyTable4 = {Scale = 0}
             local quint = Enum.EasingStyle.Quint
             local inValue = Enum.EasingDirection.In
             local newTweenInfo4 = TweenInfo.new
-            local v279 = a233 * pace
+            local v280 = a234 * pace
             local quint2 = quint or Enum.EasingStyle.Quint
             local easingDirection = inValue or Enum.EasingDirection.Out
-            local tween = tweenService:Create(scale, newTweenInfo4(v279, quint2, easingDirection, 0, false, 0 * pace), propertyTable4)
+            local tween = tweenService:Create(scale, newTweenInfo4(v280, quint2, easingDirection, 0, false, 0 * pace), propertyTable4)
             tween:Play()
         end
 
         local propertyTable5 = {ImageTransparency = 1}
         local quad6 = Enum.EasingStyle.Quad
         local newTweenInfo5 = TweenInfo.new
-        local v286 = a233 * pace
+        local v287 = a234 * pace
         local easingStyle4 = quad6 or Enum.EasingStyle.Quint
-        tweenService:Create(instance18, newTweenInfo5(v286, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
+        tweenService:Create(instance17, newTweenInfo5(v287, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
         local propertyTable6 = {ImageTransparency = 1}
         local quad7 = Enum.EasingStyle.Quad
         local newTweenInfo6 = TweenInfo.new
-        local v291 = a233 * pace
+        local v292 = a234 * pace
         local easingStyle5 = quad7 or Enum.EasingStyle.Quint
-        tweenService:Create(instance26, newTweenInfo6(v291, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable6):Play()
+        tweenService:Create(instance20, newTweenInfo6(v292, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable6):Play()
     end
 
-    local function stop(a294: boolean)
+    local function stop(a295: boolean)
         --[[
           name: stop
-          line: 744
+          line: 747
           upvalues:
             active (ref,  index: 1)
             count (ref,  index: 2)
-            v191 (ref,  index: 3)
+            v192 (ref,  index: 3)
             a23 (copy, index: 4)
-            v150 (copy, index: 5)
-            instance19 (copy, index: 6)
-            instance27 (copy, index: 7)
-            instance18 (copy, index: 8)
-            instance26 (copy, index: 9)
+            v151 (copy, index: 5)
+            instance18 (copy, index: 6)
+            instance21 (copy, index: 7)
+            instance17 (copy, index: 8)
+            instance20 (copy, index: 9)
             instance11 (copy, index: 10)
             instance12 (copy, index: 11)
             parent4 (copy, index: 12)
@@ -749,24 +757,24 @@ function v5.Init(a23)
         end
 
         count += 1
-        local v295 = count
+        local v296 = count
         active = false
 
-        if v191 then
+        if v192 then
             a23.SetHudHidden("Celebrate", false)
         end
 
-        v191 = false
+        v192 = false
 
-        if a294 then
-            v150:Clear()
-            instance19.Visible = false
-            instance27.Visible = false
-            instance18.ImageTransparency = 1
-            instance26.ImageTransparency = 1
+        if a295 then
+            v151:Clear()
+            instance18.Visible = false
+            instance21.Visible = false
+            instance17.ImageTransparency = 1
+            instance20.ImageTransparency = 1
 
-            for _, v297 in {instance11, instance12, parent4, instance9} do
-                v297.MaxVisibleGraphemes = -1
+            for _, v298 in {instance11, instance12, parent4, instance9} do
+                v298.MaxVisibleGraphemes = -1
             end
 
             parent.Visible = false
@@ -788,55 +796,55 @@ function v5.Init(a23)
             local propertyTable = {TextTransparency = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v303 = pace * 0.15
+            local v304 = pace * 0.15
             local easingStyle = quad or Enum.EasingStyle.Quint
-            tweenService:Create(instance2, newTweenInfo(v303, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(instance2, newTweenInfo(v304, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         end
 
         local propertyTable = {Transparency = 1}
         local quad = Enum.EasingStyle.Quad
         local newTweenInfo = TweenInfo.new
-        local v308 = pace * 0.15
+        local v309 = pace * 0.15
         local easingStyle = quad or Enum.EasingStyle.Quint
-        tweenService:Create(instance15, newTweenInfo(v308, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+        tweenService:Create(instance15, newTweenInfo(v309, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
         local propertyTable2 = {ImageTransparency = 1}
         local quad2 = Enum.EasingStyle.Quad
         local newTweenInfo2 = TweenInfo.new
-        local v313 = pace * 0.15
+        local v314 = pace * 0.15
         local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-        tweenService:Create(instance6, newTweenInfo2(v313, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+        tweenService:Create(instance6, newTweenInfo2(v314, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
         local propertyTable3 = {ImageTransparency = 1}
         local quad3 = Enum.EasingStyle.Quad
         local newTweenInfo3 = TweenInfo.new
-        local v318 = pace * 0.15
+        local v319 = pace * 0.15
         local easingStyle3 = quad3 or Enum.EasingStyle.Quint
-        tweenService:Create(instance7, newTweenInfo3(v318, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+        tweenService:Create(instance7, newTweenInfo3(v319, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
         local propertyTable4 = {ImageTransparency = 1}
         local quad4 = Enum.EasingStyle.Quad
         local newTweenInfo4 = TweenInfo.new
-        local v323 = pace * 0.2
+        local v324 = pace * 0.2
         local easingStyle4 = quad4 or Enum.EasingStyle.Quint
-        tweenService:Create(instance3, newTweenInfo4(v323, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
+        tweenService:Create(instance3, newTweenInfo4(v324, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
         local propertyTable5 = {BackgroundTransparency = 1}
         local quad5 = Enum.EasingStyle.Quad
         local newTweenInfo5 = TweenInfo.new
-        local v328 = pace * 0.2
+        local v329 = pace * 0.2
         local easingStyle5 = quad5 or Enum.EasingStyle.Quint
-        tweenService:Create(instance, newTweenInfo5(v328, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
+        tweenService:Create(instance, newTweenInfo5(v329, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
         ceremonyFade(0.15)
         screenFxOut(0.2)
 
-        local v330 = function()
+        local v331 = function()
             --[[
-              line: 773
+              line: 776
               upvalues:
-                v295 (copy, index: 1)
+                v296 (copy, index: 1)
                 count (ref,  index: 2)
-                v150 (copy, index: 3)
-                instance19 (copy, index: 4)
-                instance27 (copy, index: 5)
-                instance18 (copy, index: 6)
-                instance26 (copy, index: 7)
+                v151 (copy, index: 3)
+                instance18 (copy, index: 4)
+                instance21 (copy, index: 5)
+                instance17 (copy, index: 6)
+                instance20 (copy, index: 7)
                 instance11 (copy, index: 8)
                 instance12 (copy, index: 9)
                 parent4 (copy, index: 10)
@@ -845,15 +853,15 @@ function v5.Init(a23)
                 ui15 (ref,  index: 13)
                 ui16 (ref,  index: 14)
             ]]
-            if v295 == count then
-                v150:Clear()
-                instance19.Visible = false
-                instance27.Visible = false
-                instance18.ImageTransparency = 1
-                instance26.ImageTransparency = 1
+            if v296 == count then
+                v151:Clear()
+                instance18.Visible = false
+                instance21.Visible = false
+                instance17.ImageTransparency = 1
+                instance20.ImageTransparency = 1
 
-                for _, v332 in {instance11, instance12, parent4, instance9} do
-                    v332.MaxVisibleGraphemes = -1
+                for _, v333 in {instance11, instance12, parent4, instance9} do
+                    v333.MaxVisibleGraphemes = -1
                 end
 
                 parent.Visible = false
@@ -870,48 +878,48 @@ function v5.Init(a23)
             end
         end
 
-        task.delay(pace * 0.22, v330)
+        task.delay(pace * 0.22, v331)
     end
 
     local function momentMember(options)
         --[[
           name: momentMember
-          line: 784
+          line: 787
           upvalues:
             state (copy, index: 1)
         ]]
-        local v335 = if options.id then state.FindMember(options.id) else nil
-        return v335 or {userId = false, id = options.id or "", name = options.name or ""}
+        local v336 = if options.id then state.FindMember(options.id) else nil
+        return v336 or {userId = false, id = options.id or "", name = options.name or ""}
     end
 
     local function teamMembers(teamKey)
         --[[
           name: teamMembers
-          line: 788
+          line: 791
           upvalues:
             state (copy, index: 1)
         ]]
-        local v338 = state.Match
-        v338 = v338 and v338.teams and v338.teams[teamKey]
+        local v339 = state.Match
+        v339 = v339 and v339.teams and v339.teams[teamKey]
 
-        return v338 and v338.members or {}
+        return v339 and v339.members or {}
     end
 
-    local function letterX(a340, centreKey, centreKey2, a343)
+    local function letterX(a341, centreKey, centreKey2, a344)
         --[[
           name: letterX
-          line: 794
+          line: 797
         ]]
-        local centre = a340.centres[centreKey] or 0
-        local v345 = a340.centres[centreKey2] or a340.width
+        local centre = a341.centres[centreKey] or 0
+        local v346 = a341.centres[centreKey2] or a341.width
 
-        return ((centre + v345) / 2 - (a340.width / 2)) * a343
+        return ((centre + v346) / 2 - (a341.width / 2)) * a344
     end
 
-    local function portraitWhenGrown(img, a348, color3: Color3, a350, a351: number)
+    local function portraitWhenGrown(img, a349, color3: Color3, a351, a352: number)
         --[[
           name: portraitWhenGrown
-          line: 802
+          line: 805
           upvalues:
             portraits (copy, index: 1)
             count (ref,  index: 2)
@@ -920,71 +928,71 @@ function v5.Init(a23)
         local function apply()
             --[[
               name: apply
-              line: 803
+              line: 806
               upvalues:
                 img (copy, index: 1)
                 portraits (copy, index: 2)
-                a348 (copy, index: 3)
+                a349 (copy, index: 3)
                 color3 (copy, index: 4)
             ]]
-            for _, v354 in {"RigHead", "RigBack"} do
-                if const v355 = img:FindFirstChild(v354) then
-                    v355:Destroy()
+            for _, v355 in {"RigHead", "RigBack"} do
+                if const v356 = img:FindFirstChild(v355) then
+                    v356:Destroy()
                 end
             end
 
-            portraits.Apply(img, a348, 150)
+            portraits.Apply(img, a349, 150)
             portraits.SetTint(img, color3, 0)
         end
 
         apply()
 
-        if portraits.ThumbFor(a348, 150) == "" then
-            local v356 = function()
+        if portraits.ThumbFor(a349, 150) == "" then
+            local v357 = function()
                 --[[
-                  line: 815
+                  line: 818
                   upvalues:
-                    a351 (copy, index: 1)
+                    a352 (copy, index: 1)
                     count (ref,  index: 2)
                     apply (copy, index: 3)
                 ]]
-                if a351 == count then
+                if a352 == count then
                     apply()
                 end
             end
 
-            task.delay(a350 * pace, v356)
+            task.delay(a351 * pace, v357)
         end
     end
 
-    local function pointBurst(a358, color, x, y: number, speed, options)
+    local function pointBurst(a359, color, x, y: number, speed, options)
         --[[
           name: pointBurst
-          line: 822
+          line: 825
           upvalues:
-            v150 (copy, index: 1)
+            v151 (copy, index: 1)
             pace (ref,  index: 2)
         ]]
-        local v364 = options or {}
-        v150.Pace = pace
-        v150:Burst(a358, {mode = "point", at = Vector2.new(x, y), jitter = v364.jitter or 30, speed = speed, color = color, white = v364.white, whiteChance = v364.whiteChance
-            or 0.3, sparkChance = v364.sparkChance or 0.75, kind = v364.kind, size = v364.size, grav = v364.grav, drag = v364.drag, lifeMult = v364.lifeMult})
+        local v365 = options or {}
+        v151.Pace = pace
+        v151:Burst(a359, {mode = "point", at = Vector2.new(x, y), jitter = v365.jitter or 30, speed = speed, color = color, white = v365.white, whiteChance = v365.whiteChance
+            or 0.3, sparkChance = v365.sparkChance or 0.75, kind = v365.kind, size = v365.size, grav = v365.grav, drag = v365.drag, lifeMult = v365.lifeMult})
     end
 
-    local function play(a366, visible: boolean, a368, a369, a370, a371, a372, a373, options, a375)
+    local function play(a367, visible: boolean, a369, a370, a371, a372, a373, a374, a375, a376)
         --[[
           name: play
-          line: 844
+          line: 847
           upvalues:
             active (ref,  index: 1)
             count (ref,  index: 2)
-            v191 (ref,  index: 3)
+            v192 (ref,  index: 3)
             a23 (copy, index: 4)
-            v150 (copy, index: 5)
-            instance19 (copy, index: 6)
-            instance27 (copy, index: 7)
-            instance18 (copy, index: 8)
-            instance26 (copy, index: 9)
+            v151 (copy, index: 5)
+            instance18 (copy, index: 6)
+            instance21 (copy, index: 7)
+            instance17 (copy, index: 8)
+            instance20 (copy, index: 9)
             instance11 (copy, index: 10)
             instance12 (copy, index: 11)
             parent4 (copy, index: 12)
@@ -1027,2258 +1035,1999 @@ function v5.Init(a23)
             instance14 (copy, index: 49)
             instance15 (copy, index: 50)
             state (copy, index: 51)
-            v116 (copy, index: 52)
+            v117 (copy, index: 52)
             portraitWhenGrown (copy, index: 53)
-            instance21 (copy, index: 54)
-            instance22 (copy, index: 55)
-            instance23 (copy, index: 56)
-            instance24 (copy, index: 57)
-            instance25 (copy, index: 58)
-            v107 (copy, index: 59)
-            instance20 (copy, index: 60)
-            instance16 (copy, index: 61)
+            instance36 (copy, index: 54)
+            instance37 (copy, index: 55)
+            instance38 (copy, index: 56)
+            instance39 (copy, index: 57)
+            instance40 (copy, index: 58)
+            v108 (copy, index: 59)
+            instance19 (copy, index: 60)
+            parent5 (copy, index: 61)
             ui8 (copy, index: 62)
-            instance40 (copy, index: 63)
-            instance41 (copy, index: 64)
-            instance43 (copy, index: 65)
-            instance44 (copy, index: 66)
-            instance17 (copy, index: 67)
+            instance30 (copy, index: 63)
+            instance31 (copy, index: 64)
+            instance33 (copy, index: 65)
+            instance34 (copy, index: 66)
+            instance16 (copy, index: 67)
             rollDigit (copy, index: 68)
             v89 (copy, index: 69)
-            instance42 (copy, index: 70)
+            instance32 (copy, index: 70)
             v93 (copy, index: 71)
-            instance45 (copy, index: 72)
-            parent5 (copy, index: 73)
-            v99 (copy, index: 74)
-            instance28 (copy, index: 75)
-            ui13 (copy, index: 76)
-            instance29 (copy, index: 77)
-            instance30 (copy, index: 78)
-            v143 (copy, index: 79)
-            instance31 (copy, index: 80)
-            instance33 (copy, index: 81)
-            instance32 (copy, index: 82)
-            instance34 (copy, index: 83)
-            instance35 (copy, index: 84)
-            ui12 (copy, index: 85)
-            ceremonyFade (copy, index: 86)
-            screenFxOut (copy, index: 87)
+            instance35 (copy, index: 72)
+            parent6 (copy, index: 73)
+            v100 (copy, index: 74)
+            PlayerCard (copy, index: 75)
+            instance22 (copy, index: 76)
+            ui13 (copy, index: 77)
+            instance23 (copy, index: 78)
+            instance24 (copy, index: 79)
+            v144 (copy, index: 80)
+            instance25 (copy, index: 81)
+            instance27 (copy, index: 82)
+            instance26 (copy, index: 83)
+            instance28 (copy, index: 84)
+            instance29 (copy, index: 85)
+            ui12 (copy, index: 86)
+            ceremonyFade (copy, index: 87)
+            screenFxOut (copy, index: 88)
         ]]
+        local v377
+        local v378
+        local v379
+        local imageTransparency
+        local pitch
+        local v382, v383
+        local v384
+        local text2
+        local v386
+        local v387
+
         do
-            local v376
-            local v377
-            local v378
-            local imageTransparency
-            local pitch
-            local v381, v382
-            local v383
-            local text2
-            local v385
+            local v388
 
-            do
-                local v386
+            if active then
+                count += 1
+                active = false
 
-                if active then
-                    count += 1
-                    active = false
-
-                    if v191 then
-                        a23.SetHudHidden("Celebrate", false)
-                    end
-
-                    v191 = false
-                    v150:Clear()
-                    instance19.Visible = false
-                    instance27.Visible = false
-                    instance18.ImageTransparency = 1
-                    instance26.ImageTransparency = 1
-
-                    for _, v388 in {instance11, instance12, parent4, instance9} do
-                        v388.MaxVisibleGraphemes = -1
-                    end
-
-                    parent.Visible = false
-
-                    if ui15 then
-                        ui15:Destroy()
-                        ui15 = nil
-                    end
-
-                    if ui16 then
-                        ui16:Destroy()
-                        ui16 = nil
-                    end
+                if v192 then
+                    a23.SetHudHidden("Celebrate", false)
                 end
 
-                count += 1
+                v192 = false
+                v151:Clear()
+                instance18.Visible = false
+                instance21.Visible = false
+                instance17.ImageTransparency = 1
+                instance20.ImageTransparency = 1
+
+                for _, v390 in {instance11, instance12, parent4, instance9} do
+                    v390.MaxVisibleGraphemes = -1
+                end
+
+                parent.Visible = false
+
+                if ui15 then
+                    ui15:Destroy()
+                    ui15 = nil
+                end
+
+                if ui16 then
+                    ui16:Destroy()
+                    ui16 = nil
+                end
+            end
+
+            count += 1
+
+            do
+                local v391 = count
+                active = true
+                v192 = visible
+                local v392 = a367 == "win"
+                local v393 = a367 == "lose"
+
+                if not v392 and not v393 then
+                    a375 = nil
+                end
+
+                local v394 = if a375 and not visible then v8[a375.kind] else nil
+                local v395 = if a375 and visible then v8[a375.kind] else nil
+
+                if v392 then
+                    v377 = colors.Ally
+                else
+                    v377 = if v393 then colors.Enemy else colors.Bone
+                end
+
+                local void = colors.Void
+                local alpha = v393 and 0.55 or 0.4
+                local startValue = v377:Lerp(void, alpha)
+                local compact = ui.Compact
+                ui2.Scale = (compact and (v394 and 0.7 or 0.74)) or 1
+
+                if visible then
+                    if compact then
+                        v378 = v395 and 0.36 or 0.33
+                    else
+                        v378 = v395 and 0.385 or 0.36
+                    end
+                elseif v394 then
+                    v378 = compact and 0.2867 or 0.265
+                else
+                    v378 = compact and 0.27 or 0.29
+                end
+
+                parent2.Position = UDim2.fromScale(0.5, v378)
+                parent3.Position = UDim2.new()
+                instance18.Visible = false
+                instance21.Visible = false
+                instance17.ImageTransparency = 1
+                instance20.ImageTransparency = 1
+
+                for _, v401 in {instance11, instance12, parent4, instance9} do
+                    v401.MaxVisibleGraphemes = -1
+                end
+
+                parent.Visible = true
+
+                if visible then
+                    a23.SetHudHidden("Celebrate", true)
+                end
 
                 do
-                    local v389 = count
-                    active = true
-                    v191 = visible
-                    local v390 = a366 == "win"
-                    local v391 = a366 == "lose"
-
-                    if not v390 and not v391 then
-                        options = nil
-                    end
-
-                    local v392 = if options and not visible then v8[options.kind] else nil
-                    local v393 = if options and visible then v8[options.kind] else nil
-
-                    if v390 then
-                        v376 = colors.Ally
-                    else
-                        v376 = if v391 then colors.Enemy else colors.Bone
-                    end
-
-                    local void = colors.Void
-                    local alpha = v391 and 0.55 or 0.4
-                    local startValue = v376:Lerp(void, alpha)
-                    local compact = ui.Compact
-                    ui2.Scale = (compact and (v392 and 0.7 or 0.74)) or 1
-
-                    if visible then
-                        if compact then
-                            v377 = v393 and 0.36 or 0.33
-                        else
-                            v377 = v393 and 0.385 or 0.36
-                        end
-                    elseif v392 then
-                        v377 = compact and 0.2867 or 0.265
-                    else
-                        v377 = compact and 0.27 or 0.29
-                    end
-
-                    parent2.Position = UDim2.fromScale(0.5, v377)
-                    parent3.Position = UDim2.new()
-                    instance19.Visible = false
-                    instance27.Visible = false
-                    instance18.ImageTransparency = 1
-                    instance26.ImageTransparency = 1
-
-                    for _, v399 in {instance11, instance12, parent4, instance9} do
-                        v399.MaxVisibleGraphemes = -1
-                    end
-
-                    parent.Visible = true
-
-                    if visible then
-                        a23.SetHudHidden("Celebrate", true)
-                    end
+                    local v402 = visible and 2000 or v394 and 1600 or 1500
 
                     do
-                        local v400 = visible and 2000 or v392 and 1600 or 1500
+                        local v403 = visible and 210 or v394 and (compact and 156 or 172) or 150
+                        local v404 = visible and 2.35 or not v394 and 1.55 or v394.headS
+
+                        if v394 then
+                            v379 = v394.text
+                        elseif a376 then
+                            v379 = v392 and "VICTORY" or GunGame.Ordinal(a376.placement) .. " PLACE"
+                        else
+                            v379 = if visible then v392 and "VICTORY" or v393 and "DEFEAT" or "DRAW" else v392
+                                and "ROUND WON"
+                                or v393 and "ROUND LOST"
+                                or "DRAW"
+                        end
+
+                        local v405 = if v394 then v394.style else nil
+                        local volume = v393 and 0.6 or 1
+                        instance.BackgroundTransparency = 1
+
+                        if visible then
+                            local backgroundTransparency
+
+                            do
+                                local propertyTable = {}
+
+                                if v393 then
+                                    backgroundTransparency = 0.4
+                                else
+                                    backgroundTransparency = 0.5
+                                end
+
+                                propertyTable.BackgroundTransparency = backgroundTransparency
+                                tweenService:Create(instance, TweenInfo.new(pace * 0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                            end
+                        end
+
+                        instance2.BackgroundColor3 = v377
+                        instance2.BackgroundTransparency = v393 and 0.84 or 0.6
+                        local v409 = v393 and 0.6 or 0.45
+                        local propertyTable = {BackgroundTransparency = 1}
+                        local quad = Enum.EasingStyle.Quad
+                        local newTweenInfo = TweenInfo.new
+                        local v413 = v409 * pace
+                        local easingStyle = quad or Enum.EasingStyle.Quint
+                        tweenService:Create(instance2, newTweenInfo(v413, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                        local imageTransparency2 = v393 and 0.2 or 0.3
+                        instance3.ImageColor3 = if v393 then v377:Lerp(colors.Void, 0.78) else v377:Lerp(colors.Void, 0.25)
+                        instance3.ImageTransparency = 1
 
                         do
-                            local v401 = visible and 210 or v392 and (compact and 156 or 172) or 150
-                            local v402 = visible and 2.35 or not v392 and 1.55 or v392.headS
+                            local v416 = {ImageTransparency = imageTransparency2}
+                            tweenService:Create(instance3, TweenInfo.new(pace * 0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), v416):Play()
+                            screenFx(a367, visible)
+                            instance6.ImageColor3 = Color3.new(1, 1, 1)
+                            v416 = ColorSequence.new
+                            local colorSequenceKeypoint = ColorSequenceKeypoint.new(0, startValue)
+                            local newColorSequenceKeypoint = ColorSequenceKeypoint.new
+                            local void2 = colors.Void
+                            local alpha2 = v393 and 0.4 or 0.18
+                            ui3.Color = v416({colorSequenceKeypoint, newColorSequenceKeypoint(0.35, v377:Lerp(void2, alpha2)), ColorSequenceKeypoint.new(0.65, startValue), ColorSequenceKeypoint.new(1, startValue:Lerp(colors.Void, 0.3))})
+                            instance6.ImageTransparency = v393 and 0.18 or 0.04
+                        end
 
-                            if v392 then
-                                v378 = v392.text
-                            elseif a375 then
-                                v378 = v390 and "VICTORY" or GunGame.Ordinal(a375.placement) .. " PLACE"
+                        instance7.ImageColor3 = startValue
+                        instance7.Size = UDim2.fromOffset(v402 * 0.6, v403 * 1.55)
+                        instance7.ImageTransparency = 1
+                        local propertyTable2 = {Size = UDim2.fromOffset(v402 * 1.15, v403 * 1.55)}
+
+                        if v393 then
+                            imageTransparency = 0.7
+                        else
+                            imageTransparency = 0.55
+                        end
+
+                        propertyTable2.ImageTransparency = imageTransparency
+                        tweenService:Create(instance7, TweenInfo.new(pace * 0.7, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+                        instance6.AnchorPoint = Vector2.new(0, 0.5)
+                        instance6.Position = UDim2.fromOffset(-v402 / 2, 0)
+                        instance6.Size = UDim2.fromOffset(0, v403)
+                        local v422 = not v393 and v405 ~= "hold" and 0.3 or 0.45
+
+                        do
+                            local propertyTable3 = {Size = UDim2.fromOffset(v402, v403)}
+                            tweenService:Create(instance6, TweenInfo.new(v422 * pace, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+                        end
+
+                        instance8.BackgroundColor3 = theme.Lighten(v377, 0.25)
+                        instance8.AnchorPoint = Vector2.new(1, 0.5)
+                        instance8.Position = UDim2.fromOffset((v402 / 2) - 60, (v403 / 2) - 2)
+
+                        do
+                            local udim2FromOffset = UDim2.fromOffset
+                            local v425 = visible and 6 or 5
+                            instance8.Size = udim2FromOffset(0, v425)
+                            instance8.BackgroundTransparency = 0
+                        end
+
+                        do
+                            local propertyTable4 = {}
+                            local udim2FromOffset = UDim2.fromOffset
+                            local v428 = v402 * 0.8
+                            local v429 = visible and 6 or 5
+                            propertyTable4.Size = udim2FromOffset(v428, v429)
+                            local quint = Enum.EasingStyle.Quint
+                            local out = Enum.EasingDirection.Out
+
+                            do
+                                local newTweenInfo2 = TweenInfo.new
+                                local v433 = pace * 0.35
+                                local quint2 = quint or Enum.EasingStyle.Quint
+                                local out2 = out or Enum.EasingDirection.Out
+                                tweenService:Create(instance8, newTweenInfo2(v433, quint2, out2, 0, false, 0.06 * pace), propertyTable4):Play()
+                            end
+                        end
+
+                        do
+                            local play = a23.Sounds.Play
+                            local v437 = {volume = 0.35}
+
+                            if v393 then
+                                pitch = 0.85
                             else
-                                v378 = if visible then v390 and "VICTORY" or v391 and "DEFEAT" or "DRAW" else v390
-                                    and "ROUND WON"
-                                    or v391 and "ROUND LOST"
-                                    or "DRAW"
+                                pitch = 1
                             end
 
-                            local v403 = if v392 then v392.style else nil
-                            local volume = v391 and 0.6 or 1
-                            instance.BackgroundTransparency = 1
+                            v437.pitch = pitch
+                            play("Whoosh", v437)
 
-                            if visible then
-                                local backgroundTransparency
+                            for _, v439 in {instance11, instance12, parent4, instance9} do
+                                v439.AutoLocalize = v394 == nil
+                                v439.Text = v379
+                                v439.TextTransparency = 1
+                                v439.Position = UDim2.fromOffset(0, 0)
+                            end
+                        end
 
+                        instance9.TextColor3 = theme.Lighten(v377, 0.35)
+                        instance12.Position = UDim2.fromOffset(0, 7)
+
+                        do
+                            local newColorSequence = ColorSequence.new
+                            local text = colors.Text
+                            local lighten = theme.Lighten
+                            local v443 = v392 and 0.55 or 0.7
+                            ui5.Color = newColorSequence(text, lighten(v377, v443))
+                            instance13.Offset = Vector2.new(-1, 0)
+                            instance10.Scale = v404
+                            instance5.Position = UDim2.new()
+
+                            if v394 then
                                 do
-                                    local propertyTable = {}
+                                    local v444 = a375
+                                    local v445 = not v393
 
-                                    if v391 then
-                                        backgroundTransparency = 0.4
-                                    else
-                                        backgroundTransparency = 0.5
-                                    end
+                                    local function ceremonyImpact(a447)
+                                        --[[
+                                          name: ceremonyImpact
+                                          line: 1012
+                                          upvalues:
+                                            v444 (copy, index: 1)
+                                            ui4 (copy, index: 2)
+                                            ui6 (copy, index: 3)
+                                            ui7 (copy, index: 4)
+                                            v404 (copy, index: 5)
+                                            v445 (copy, index: 6)
+                                            tweenService (copy, index: 7)
+                                            pace (ref,  index: 8)
+                                            count (ref,  index: 9)
+                                            parent3 (copy, index: 10)
+                                            random (copy, index: 11)
+                                            runService (copy, index: 12)
+                                            instance9 (copy, index: 13)
+                                            instance10 (copy, index: 14)
+                                            v394 (copy, index: 15)
+                                            v151 (copy, index: 16)
+                                            theme (copy, index: 17)
+                                            v377 (copy, index: 18)
+                                            burst (copy, index: 19)
+                                            colors (copy, index: 20)
+                                            instance5 (copy, index: 21)
+                                            instance4 (copy, index: 22)
+                                            v402 (copy, index: 23)
+                                            v403 (copy, index: 24)
+                                            volume (copy, index: 25)
+                                            result (ref,  index: 26)
+                                        ]]
+                                        local kind = v444.kind
 
-                                    propertyTable.BackgroundTransparency = backgroundTransparency
-                                    tweenService:Create(instance, TweenInfo.new(pace * 0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                end
-                            end
-
-                            instance2.BackgroundColor3 = v376
-                            instance2.BackgroundTransparency = v391 and 0.84 or 0.6
-                            local v407 = v391 and 0.6 or 0.45
-                            local propertyTable = {BackgroundTransparency = 1}
-                            local quad = Enum.EasingStyle.Quad
-                            local newTweenInfo = TweenInfo.new
-                            local v411 = v407 * pace
-                            local easingStyle = quad or Enum.EasingStyle.Quint
-                            tweenService:Create(instance2, newTweenInfo(v411, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                            local imageTransparency2 = v391 and 0.2 or 0.3
-                            instance3.ImageColor3 = if v391 then v376:Lerp(colors.Void, 0.78) else v376:Lerp(colors.Void, 0.25)
-                            instance3.ImageTransparency = 1
-
-                            do
-                                local v414 = {ImageTransparency = imageTransparency2}
-                                tweenService:Create(instance3, TweenInfo.new(pace * 0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), v414):Play()
-                                screenFx(a366, visible)
-                                instance6.ImageColor3 = Color3.new(1, 1, 1)
-                                v414 = ColorSequence.new
-                                local colorSequenceKeypoint = ColorSequenceKeypoint.new(0, startValue)
-                                local newColorSequenceKeypoint = ColorSequenceKeypoint.new
-                                local void2 = colors.Void
-                                local alpha2 = v391 and 0.4 or 0.18
-                                ui3.Color = v414({colorSequenceKeypoint, newColorSequenceKeypoint(0.35, v376:Lerp(void2, alpha2)), ColorSequenceKeypoint.new(0.65, startValue), ColorSequenceKeypoint.new(1, startValue:Lerp(colors.Void, 0.3))})
-                                instance6.ImageTransparency = v391 and 0.18 or 0.04
-                            end
-
-                            instance7.ImageColor3 = startValue
-                            instance7.Size = UDim2.fromOffset(v400 * 0.6, v401 * 1.55)
-                            instance7.ImageTransparency = 1
-                            local propertyTable2 = {Size = UDim2.fromOffset(v400 * 1.15, v401 * 1.55)}
-
-                            if v391 then
-                                imageTransparency = 0.7
-                            else
-                                imageTransparency = 0.55
-                            end
-
-                            propertyTable2.ImageTransparency = imageTransparency
-                            tweenService:Create(instance7, TweenInfo.new(pace * 0.7, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
-                            instance6.AnchorPoint = Vector2.new(0, 0.5)
-                            instance6.Position = UDim2.fromOffset(-v400 / 2, 0)
-                            instance6.Size = UDim2.fromOffset(0, v401)
-                            local v420 = not v391 and v403 ~= "hold" and 0.3 or 0.45
-
-                            do
-                                local propertyTable3 = {Size = UDim2.fromOffset(v400, v401)}
-                                tweenService:Create(instance6, TweenInfo.new(v420 * pace, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
-                            end
-
-                            instance8.BackgroundColor3 = theme.Lighten(v376, 0.25)
-                            instance8.AnchorPoint = Vector2.new(1, 0.5)
-                            instance8.Position = UDim2.fromOffset((v400 / 2) - 60, (v401 / 2) - 2)
-
-                            do
-                                local udim2FromOffset = UDim2.fromOffset
-                                local v423 = visible and 6 or 5
-                                instance8.Size = udim2FromOffset(0, v423)
-                                instance8.BackgroundTransparency = 0
-                            end
-
-                            do
-                                local propertyTable4 = {}
-                                local udim2FromOffset = UDim2.fromOffset
-                                local v426 = v400 * 0.8
-                                local v427 = visible and 6 or 5
-                                propertyTable4.Size = udim2FromOffset(v426, v427)
-                                local quint = Enum.EasingStyle.Quint
-
-                                do
-                                    local out = Enum.EasingDirection.Out
-                                    local newTweenInfo2 = TweenInfo.new
-                                    local v431 = pace * 0.35
-                                    local quint2 = quint or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance8, newTweenInfo2(v431, quint2, (out
-                                        or Enum.EasingDirection.Out), 0, false, 0.06 * pace), propertyTable4):Play()
-                                end
-                            end
-
-                            do
-                                local play = a23.Sounds.Play
-                                local v434 = {volume = 0.35}
-
-                                if v391 then
-                                    pitch = 0.85
-                                else
-                                    pitch = 1
-                                end
-
-                                v434.pitch = pitch
-                                play("Whoosh", v434)
-
-                                for _, v436 in {instance11, instance12, parent4, instance9} do
-                                    v436.AutoLocalize = v392 == nil
-                                    v436.Text = v378
-                                    v436.TextTransparency = 1
-                                    v436.Position = UDim2.fromOffset(0, 0)
-                                end
-                            end
-
-                            instance9.TextColor3 = theme.Lighten(v376, 0.35)
-                            instance12.Position = UDim2.fromOffset(0, 7)
-
-                            do
-                                local newColorSequence = ColorSequence.new
-                                local text = colors.Text
-                                local lighten = theme.Lighten
-                                local v440 = v390 and 0.55 or 0.7
-                                ui5.Color = newColorSequence(text, lighten(v376, v440))
-                                instance13.Offset = Vector2.new(-1, 0)
-                                instance10.Scale = v402
-                                instance5.Position = UDim2.new()
-
-                                if v392 then
-                                    do
-                                        local v441 = options
-                                        local v442 = not v391
-
-                                        local function ceremonyImpact(a444)
-                                            --[[
-                                              name: ceremonyImpact
-                                              line: 1009
-                                              upvalues:
-                                                v441 (copy, index: 1)
-                                                ui4 (copy, index: 2)
-                                                ui6 (copy, index: 3)
-                                                ui7 (copy, index: 4)
-                                                v402 (copy, index: 5)
-                                                v442 (copy, index: 6)
-                                                tweenService (copy, index: 7)
-                                                pace (ref,  index: 8)
-                                                count (ref,  index: 9)
-                                                parent3 (copy, index: 10)
-                                                random (copy, index: 11)
-                                                runService (copy, index: 12)
-                                                instance9 (copy, index: 13)
-                                                instance10 (copy, index: 14)
-                                                v392 (copy, index: 15)
-                                                v150 (copy, index: 16)
-                                                theme (copy, index: 17)
-                                                v376 (copy, index: 18)
-                                                burst (copy, index: 19)
-                                                colors (copy, index: 20)
-                                                instance5 (copy, index: 21)
-                                                instance4 (copy, index: 22)
-                                                v400 (copy, index: 23)
-                                                v401 (copy, index: 24)
-                                                volume (copy, index: 25)
-                                                result (ref,  index: 26)
-                                            ]]
-                                            local kind = v441.kind
-
-                                            for _, instance in {ui4, ui6, ui7} do
-                                                instance.Scale = v402 * ((kind ~= "flawless" and (v442 and 1.1 or 1.05))
-                                                    or 1.03)
-                                                local propertyTable = {Scale = v402}
-                                                local back = Enum.EasingStyle.Back
-                                                local newTweenInfo = TweenInfo.new
-                                                local v451 = pace * 0.26
-                                                local easingStyle = back or Enum.EasingStyle.Quint
-                                                tweenService:Create(instance, newTweenInfo(v451, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                            end
-
-                                            if kind ~= "flawless" then
-                                                local v453 = v442 and (kind ~= "clutch" and 10 or 13) or 3
-                                                local v454 = kind ~= "clutch" and 0.24 or 0.32
-                                                local v455 = count
-
-                                                task.spawn(
-                                                    function()
-                                                        --[[
-                                                          line: 702
-                                                          upvalues:
-                                                            v454 (copy, index: 1)
-                                                            pace (ref,  index: 2)
-                                                            v455 (copy, index: 3)
-                                                            count (ref,  index: 4)
-                                                            parent3 (copy, index: 5)
-                                                            random (copy, index: 6)
-                                                            v453 (copy, index: 7)
-                                                            runService (copy, index: 8)
-                                                        ]]
-                                                        local timestamp = os.clock()
-
-                                                        while os.clock() - timestamp < v454 * pace and v455 == count do
-                                                            local v457 = 1 - (os.clock() - timestamp) / (v454 * pace)
-                                                            parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v453) * v457, (random:NextNumber(-1, 1) * v453) * v457)
-                                                            runService.RenderStepped:Wait()
-                                                        end
-
-                                                        parent3.Position = UDim2.new()
-                                                    end
-                                                )
-                                            end
-
-                                            instance9.MaxVisibleGraphemes = -1
-                                            instance9.TextTransparency = v442 and 0.2 or 0.55
-                                            instance10.Scale = v402 * 1.02
-                                            local propertyTable = {}
-                                            local v459 = v442 and 1.32 or 1.18
-                                            propertyTable.Scale = v402 * v459
-                                            local quart = Enum.EasingStyle.Quart
+                                        for _, instance in {ui4, ui6, ui7} do
+                                            instance.Scale = v404 * ((kind ~= "flawless" and (v445 and 1.1 or 1.05))
+                                                or 1.03)
+                                            local propertyTable = {Scale = v404}
+                                            local back = Enum.EasingStyle.Back
                                             local newTweenInfo = TweenInfo.new
-                                            local v462 = pace * 0.6
-                                            local easingStyle = quart or Enum.EasingStyle.Quint
-                                            tweenService:Create(instance10, newTweenInfo(v462, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                            local propertyTable2 = {TextTransparency = 1}
-                                            local v465 = Enum.EasingStyle.Quad
-                                            local newTweenInfo2 = TweenInfo.new
-                                            local v467 = pace * 0.6
-                                            local v468 = v465 or Enum.EasingStyle.Quint
-                                            tweenService:Create(instance9, newTweenInfo2(v467, v468, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
-                                            local x = v392.width * v402
-
-                                            if kind ~= "flawless" then
-                                                local v470 = v442 and (kind ~= "clutch" and 44 or 50) or 14
-                                                local v471 = if v442 then theme.Lighten(v376, 0.25) else v376:Lerp(colors.Void, 0.3)
-                                                local y = 80 * v402
-                                                local speed = v442 and 1500 or 700
-                                                burst(v470, v471, x, y, speed)
-                                            else
-                                                v150.Pace = pace
-                                                local v474 = v442 and 28 or 12
-                                                v150:Burst(v474, {mode = "box", kind = "sparkle", size = 32, speed = 240, whiteChance = 0.45, grav = -60, drag = 1.5, lifeMult = 1.7, box = Vector2.new(x, 70 * v402), color = theme.Lighten(v376, 0.45), white = theme.Lighten(v376, 0.72)})
-                                            end
-
-                                            instance5.ImageColor3 = theme.Lighten(v376, 0.3)
-                                            v465 = UDim2.fromOffset
-                                            local v475 = if kind ~= "flawless" and kind ~= "clutch" then a444 else 0
-                                            instance5.Position = v465(v475, 0)
-                                            instance5.Size = UDim2.fromOffset(120, 120)
-                                            instance5.ImageTransparency = v442 and 0.2 or 0.55
-                                            local propertyTable3 = {ImageTransparency = 1, Size = UDim2.fromOffset(1500, 1500)}
-                                            local quart2 = Enum.EasingStyle.Quart
-                                            local newTweenInfo3 = TweenInfo.new
-                                            local v479 = pace * 0.65
-                                            local easingStyle2 = quart2 or Enum.EasingStyle.Quint
-                                            tweenService:Create(instance5, newTweenInfo3(v479, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
-                                            instance4.ImageColor3 = v376
-                                            instance4.Size = UDim2.fromOffset(v400 * 0.45, v401 * 1.6)
-                                            instance4.ImageTransparency = v442 and 0.3 or 0.6
-                                            local propertyTable4 = {ImageTransparency = 1, Size = UDim2.fromOffset(v400 * 0.7, v401 * 2.4)}
-                                            local quad = Enum.EasingStyle.Quad
-                                            local newTweenInfo4 = TweenInfo.new
-                                            local v484 = pace * 0.8
-                                            local easingStyle3 = quad or Enum.EasingStyle.Quint
-                                            tweenService:Create(instance4, newTweenInfo4(v484, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
-
-                                            if kind == "ace" then
-                                                local v486 = {pitch = 1.16, volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "Match/Elimination", nil, v486)
-                                                end
-
-                                                local v487 = {volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "Kill_Triple", nil, v487)
-                                                end
-                                            elseif kind == "teamace" then
-                                                local v488 = {pitch = 1.2, volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "Kill_Ally", nil, v488)
-                                                end
-
-                                                local v489 = {volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "Kill_Triple", nil, v489)
-                                                end
-                                            elseif kind == "clutch" then
-                                                local v490 = {volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "Match/Final_Round", nil, v490)
-                                                end
-                                            else
-                                                local v491 = {volume = volume}
-
-                                                if result then
-                                                    pcall(result.Play, "UI/Card_Reveal", nil, v491)
-                                                end
-                                            end
+                                            local v454 = pace * 0.26
+                                            local easingStyle = back or Enum.EasingStyle.Quint
+                                            tweenService:Create(instance, newTweenInfo(v454, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
                                         end
 
-                                        if v392.style == "stamp" then
-                                            do
-                                                local v492 = {}
+                                        if kind ~= "flawless" then
+                                            local v456 = v445 and (kind ~= "clutch" and 10 or 13) or 3
+                                            local v457 = kind ~= "clutch" and 0.24 or 0.32
+                                            local v458 = count
 
-                                                for index = math.max(v392.lead, 1), #v392.ends do
-                                                    table.insert(v492, index)
-                                                end
-
-                                                v381 = 0.1
-
-                                                for _, v495 in {ui4, ui6, ui7} do
-                                                    v495.Scale = v402
-                                                end
-
-                                                for _, v497 in {instance11, instance12, parent4, instance9} do
-                                                    v497.MaxVisibleGraphemes = 0
-                                                end
-
-                                                do
-                                                    local v498 = 0
-                                                    v382, v382 = v381, v381
-
-                                                    for v499, v500 in v492 do
-                                                        local maxVisibleGraphemes = v392.ends[v500]
-                                                        local v502 = v499 == 1 and 1 < v500
-                                                        local v503 = v499 == #v492
-
-                                                        do
-                                                            local v504 = v498
-
-                                                            local v505 = function()
-                                                                --[[
-                                                                  line: 1095
-                                                                  upvalues:
-                                                                    v389 (copy, index: 1)
-                                                                    count (ref,  index: 2)
-                                                                    instance11 (copy, index: 3)
-                                                                    instance12 (copy, index: 4)
-                                                                    parent4 (copy, index: 5)
-                                                                    maxVisibleGraphemes (copy, index: 6)
-                                                                    v392 (copy, index: 7)
-                                                                    v504 (copy, index: 8)
-                                                                    v500 (copy, index: 9)
-                                                                    v402 (copy, index: 10)
-                                                                    v502 (copy, index: 11)
-                                                                    tweenService (copy, index: 12)
-                                                                    pace (ref,  index: 13)
-                                                                    ui4 (copy, index: 14)
-                                                                    ui6 (copy, index: 15)
-                                                                    v503 (copy, index: 16)
-                                                                    ceremonyImpact (copy, index: 17)
-                                                                    v442 (copy, index: 18)
-                                                                    parent3 (copy, index: 19)
-                                                                    random (copy, index: 20)
-                                                                    runService (copy, index: 21)
-                                                                    pointBurst (copy, index: 22)
-                                                                    theme (copy, index: 23)
-                                                                    v376 (copy, index: 24)
-                                                                    colors (copy, index: 25)
-                                                                    instance5 (copy, index: 26)
-                                                                    v441 (copy, index: 27)
-                                                                    volume (copy, index: 28)
-                                                                    v499 (copy, index: 29)
-                                                                    result (ref,  index: 30)
-                                                                ]]
-                                                                if v389 ~= count then
-                                                                    return
-                                                                end
-
-                                                                for _, v507 in {instance11, instance12, parent4} do
-                                                                    v507.MaxVisibleGraphemes = maxVisibleGraphemes
-                                                                end
-
-                                                                local v508 = v392
-                                                                local centreKey = v504 + 1
-                                                                local centre = v508.centres[centreKey] or 0
-                                                                local v511 = v508.centres[v500] or v508.width
-                                                                local x = ((centre + v511) / 2 - (v508.width / 2)) * v402
-
-                                                                if v502 then
-                                                                    instance11.TextTransparency = 1
-                                                                    instance12.TextTransparency = 1
-                                                                    local propertyTable = {TextTransparency = 0}
-                                                                    local quad = Enum.EasingStyle.Quad
-                                                                    local newTweenInfo = TweenInfo.new
-                                                                    local v516 = pace * 0.12
-                                                                    local easingStyle = quad or Enum.EasingStyle.Quint
-                                                                    tweenService:Create(instance11, newTweenInfo(v516, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                                                    local propertyTable2 = {TextTransparency = 0.55}
-                                                                    local quad2 = Enum.EasingStyle.Quad
-                                                                    local newTweenInfo2 = TweenInfo.new
-                                                                    local v521 = pace * 0.18
-                                                                    local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-                                                                    tweenService:Create(instance12, newTweenInfo2(v521, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
-
-                                                                    for _, instance in {ui4, ui6} do
-                                                                        instance.Scale = v402 * 1.12
-                                                                        local propertyTable3 = {Scale = v402}
-                                                                        local quint = Enum.EasingStyle.Quint
-                                                                        local newTweenInfo3 = TweenInfo.new
-                                                                        local v528 = pace * 0.2
-                                                                        local quint2 = quint or Enum.EasingStyle.Quint
-                                                                        local tween = tweenService:Create(instance, newTweenInfo3(v528, quint2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3)
-                                                                        tween:Play()
-                                                                    end
-
-                                                                    return
-                                                                end
-
-                                                                instance11.TextTransparency = 0
-                                                                instance12.TextTransparency = 0.55
-
-                                                                if v503 then
-                                                                    ceremonyImpact(x)
-                                                                    return
-                                                                end
-
-                                                                for _, instance in {ui4, ui6} do
-                                                                    local easingStyle
-                                                                    instance.Scale = v402 * 1.06
-                                                                    local propertyTable = {Scale = v402}
-                                                                    local back = Enum.EasingStyle.Back
-                                                                    local newTweenInfo = TweenInfo.new
-                                                                    local v537 = pace * 0.14
-                                                                    easingStyle = if const back2 = back then back2 else Enum.EasingStyle.Quint
-                                                                    local tween = tweenService:Create(instance, newTweenInfo(v537, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
-                                                                    tween:Play()
-                                                                end
-
-                                                                local v540 = v442 and 5 or 2
-                                                                local v541 = count
-                                                                local v542 = 0.12
-
-                                                                task.spawn(
-                                                                    function()
-                                                                        --[[
-                                                                          line: 702
-                                                                          upvalues:
-                                                                            v542 (copy, index: 1)
-                                                                            pace (ref,  index: 2)
-                                                                            v541 (copy, index: 3)
-                                                                            count (ref,  index: 4)
-                                                                            parent3 (copy, index: 5)
-                                                                            random (copy, index: 6)
-                                                                            v540 (copy, index: 7)
-                                                                            runService (copy, index: 8)
-                                                                        ]]
-                                                                        local timestamp = os.clock()
-
-                                                                        while os.clock() - timestamp < v542 * pace
-                                                                            and v541 == count
-                                                                        do
-                                                                            local v544 = 1 - (os.clock() - timestamp) / (v542 * pace)
-                                                                            parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v540) * v544, (random:NextNumber(-1, 1) * v540) * v544)
-                                                                            runService.RenderStepped:Wait()
-                                                                        end
-
-                                                                        parent3.Position = UDim2.new()
-                                                                    end
-                                                                )
-
-                                                                local v545 = v442 and 12 or 5
-                                                                local v546 = if v442 then theme.Lighten(v376, 0.3) else v376:Lerp(colors.Void, 0.3)
-                                                                local speed = v442 and 950 or 500
-                                                                pointBurst(v545, v546, x, 0, speed, {jitter = 34 * v402, white = theme.Lighten(v376, 0.7)})
-                                                                instance5.ImageColor3 = theme.Lighten(v376, 0.35)
-                                                                instance5.Position = UDim2.fromOffset(x, 0)
-                                                                instance5.Size = UDim2.fromOffset(60, 60)
-                                                                instance5.ImageTransparency = v442 and 0.3 or 0.6
-                                                                local propertyTable = {ImageTransparency = 1, Size = UDim2.fromOffset(380, 380)}
-                                                                local quart = Enum.EasingStyle.Quart
-                                                                local newTweenInfo = TweenInfo.new
-                                                                local v551 = pace * 0.32
-                                                                local easingStyle = quart or Enum.EasingStyle.Quint
-                                                                tweenService:Create(instance5, newTweenInfo(v551, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-
-                                                                if v441.kind ~= "teamace" then
-                                                                    v540 = "Match/Elimination"
-                                                                else
-                                                                    local _ = "Kill_Ally"
-                                                                end
-
-                                                                local v554 = {volume = volume * 0.9, pitch = 0.9 + (0.08 * v499)}
-
-                                                                if result then
-                                                                    pcall(result.Play, v540, nil, v554)
-                                                                end
-                                                            end
-
-                                                            task.delay(v382 * pace, v505)
-                                                        end
-
-                                                        v498 = v500
-                                                        local v555 = v502 and 0.2 or 0.15
-
-                                                        do
-                                                            local v556 = v382 + v555
-                                                            v382 = v556
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        elseif v392.style == "hold" then
-                                            local backgroundTransparency
-                                            v381 = 0.02
-
-                                            do
-                                                local scale = v402 * 1.45
-
-                                                for _, instance36 in {ui4, ui6, ui7} do
-                                                    instance36.Scale = v402 * 2.1
-
-                                                    do
-                                                        local propertyTable5 = {Scale = scale}
-                                                        local quad2 = Enum.EasingStyle.Quad
-                                                        local out = Enum.EasingDirection.Out
-                                                        local newTweenInfo3 = TweenInfo.new
-                                                        local v565 = pace * 0.34
-                                                        local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-                                                        local out2 = out or Enum.EasingDirection.Out
-                                                        tweenService:Create(instance36, newTweenInfo3(v565, easingStyle2, out2, 0, false, (v381
-                                                            or 0) * pace), propertyTable5):Play()
-                                                    end
-                                                end
-                                            end
-
-                                            do
-                                                local propertyTable6 = {TextTransparency = 0.62}
-                                                local quad3 = Enum.EasingStyle.Quad
-                                                local out = Enum.EasingDirection.Out
-                                                local newTweenInfo4 = TweenInfo.new
-                                                local v572 = pace * 0.3
-                                                local easingStyle3 = quad3 or Enum.EasingStyle.Quint
-                                                local out3 = out or Enum.EasingDirection.Out
-                                                tweenService:Create(instance11, newTweenInfo4(v572, easingStyle3, out3, 0, false, (v381
-                                                    or 0) * pace), propertyTable6):Play()
-                                                instance.BackgroundTransparency = 1
-                                            end
-
-                                            do
-                                                local propertyTable7 = {}
-
-                                                if v442 then
-                                                    backgroundTransparency = 0.72
-                                                else
-                                                    backgroundTransparency = 0.8
-                                                end
-
-                                                propertyTable7.BackgroundTransparency = backgroundTransparency
-                                                local quad4 = Enum.EasingStyle.Quad
-
-                                                do
-                                                    local newTweenInfo5 = TweenInfo.new
-                                                    local v578 = pace * 0.3
-                                                    local easingStyle4 = quad4 or Enum.EasingStyle.Quint
-                                                    tweenService:Create(instance, newTweenInfo5(v578, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable7):Play()
-
-                                                    do
-                                                        local v580 = {volume = volume}
-
-                                                        if result then
-                                                            pcall(result.Play, "Match/Final_Heartbeat", nil, v580)
-                                                        end
-                                                    end
-                                                end
-                                            end
-
-                                            for _, v582 in {{0.04, 0.02}, {0.26, 0.08}} do
-                                                do
-                                                    local v583 = v582[1]
-
-                                                    local v584 = function()
-                                                        --[[
-                                                          line: 1151
-                                                          upvalues:
-                                                            v389 (copy, index: 1)
-                                                            count (ref,  index: 2)
-                                                            instance3 (copy, index: 3)
-                                                            v582 (copy, index: 4)
-                                                            imageTransparency2 (copy, index: 5)
-                                                            tweenService (copy, index: 6)
-                                                            pace (ref,  index: 7)
-                                                        ]]
-                                                        if v389 == count then
-                                                            instance3.ImageTransparency = v582[2]
-                                                            local propertyTable = {ImageTransparency = imageTransparency2}
-                                                            local quad = Enum.EasingStyle.Quad
-                                                            local newTweenInfo = TweenInfo.new
-                                                            local v588 = pace * 0.18
-                                                            local easingStyle = quad or Enum.EasingStyle.Quint
-                                                            local tween = tweenService:Create(instance3, newTweenInfo(v588, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
-                                                            tween:Play()
-                                                        end
-                                                    end
-
-                                                    task.delay(v583 * pace, v584)
-                                                end
-                                            end
-
-                                            do
-                                                local v591 = function()
+                                            task.spawn(
+                                                function()
                                                     --[[
-                                                      line: 1160
+                                                      line: 705
                                                       upvalues:
-                                                        v389 (copy, index: 1)
-                                                        count (ref,  index: 2)
-                                                        ui4 (copy, index: 3)
-                                                        ui6 (copy, index: 4)
-                                                        ui7 (copy, index: 5)
-                                                        v402 (copy, index: 6)
-                                                        tweenService (copy, index: 7)
-                                                        pace (ref,  index: 8)
-                                                        instance11 (copy, index: 9)
-                                                        instance12 (copy, index: 10)
+                                                        v457 (copy, index: 1)
+                                                        pace (ref,  index: 2)
+                                                        v458 (copy, index: 3)
+                                                        count (ref,  index: 4)
+                                                        parent3 (copy, index: 5)
+                                                        random (copy, index: 6)
+                                                        v456 (copy, index: 7)
+                                                        runService (copy, index: 8)
                                                     ]]
-                                                    if v389 ~= count then
-                                                        return
+                                                    local timestamp = os.clock()
+
+                                                    while os.clock() - timestamp < v457 * pace and v458 == count do
+                                                        local v460 = 1 - (os.clock() - timestamp) / (v457 * pace)
+                                                        parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v456) * v460, (random:NextNumber(-1, 1) * v456) * v460)
+                                                        runService.RenderStepped:Wait()
                                                     end
 
-                                                    for _, instance in {ui4, ui6, ui7} do
-                                                        local propertyTable = {Scale = v402}
-                                                        local quint = Enum.EasingStyle.Quint
-                                                        local inValue = Enum.EasingDirection.In
-                                                        local newTweenInfo = TweenInfo.new
-                                                        local v598 = pace * 0.12
-                                                        local quint2 = quint or Enum.EasingStyle.Quint
-                                                        local easingDirection = inValue or Enum.EasingDirection.Out
-                                                        local tween = tweenService:Create(instance, newTweenInfo(v598, quint2, easingDirection, 0, false, 0 * pace), propertyTable)
-                                                        tween:Play()
-                                                    end
-
-                                                    local propertyTable = {TextTransparency = 0}
-                                                    local quad = Enum.EasingStyle.Quad
-                                                    local inValue = Enum.EasingDirection.In
-                                                    local newTweenInfo = TweenInfo.new
-                                                    local v606 = pace * 0.1
-                                                    local easingStyle = quad or Enum.EasingStyle.Quint
-                                                    local easingDirection = inValue or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance11, newTweenInfo(v606, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
-                                                    local propertyTable2 = {TextTransparency = 0.55}
-                                                    local quad2 = Enum.EasingStyle.Quad
-                                                    local inValue2 = Enum.EasingDirection.In
-                                                    newTweenInfo = TweenInfo.new
-                                                    local v612 = pace * 0.12
-                                                    local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-                                                    local easingDirection2 = inValue2 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance12, newTweenInfo(v612, easingStyle2, easingDirection2, 0, false, 0 * pace), propertyTable2):Play()
+                                                    parent3.Position = UDim2.new()
                                                 end
+                                            )
+                                        end
 
-                                                task.delay(pace * 0.42, v591)
+                                        instance9.MaxVisibleGraphemes = -1
+                                        instance9.TextTransparency = v445 and 0.2 or 0.55
+                                        instance10.Scale = v404 * 1.02
+                                        local propertyTable = {}
+                                        local v462 = v445 and 1.32 or 1.18
+                                        propertyTable.Scale = v404 * v462
+                                        local quart = Enum.EasingStyle.Quart
+                                        local newTweenInfo = TweenInfo.new
+                                        local v465 = pace * 0.6
+                                        local easingStyle = quart or Enum.EasingStyle.Quint
+                                        tweenService:Create(instance10, newTweenInfo(v465, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                                        local propertyTable2 = {TextTransparency = 1}
+                                        local v468 = Enum.EasingStyle.Quad
+                                        local newTweenInfo2 = TweenInfo.new
+                                        local v470 = pace * 0.6
+                                        local v471 = v468 or Enum.EasingStyle.Quint
+                                        tweenService:Create(instance9, newTweenInfo2(v470, v471, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+                                        local x = v394.width * v404
+
+                                        if kind ~= "flawless" then
+                                            local v473 = v445 and (kind ~= "clutch" and 44 or 50) or 14
+                                            local v474 = if v445 then theme.Lighten(v377, 0.25) else v377:Lerp(colors.Void, 0.3)
+                                            local y = 80 * v404
+                                            local speed = v445 and 1500 or 700
+                                            burst(v473, v474, x, y, speed)
+                                        else
+                                            v151.Pace = pace
+                                            local v477 = v445 and 28 or 12
+                                            v151:Burst(v477, {mode = "box", kind = "sparkle", size = 32, speed = 240, whiteChance = 0.45, grav = -60, drag = 1.5, lifeMult = 1.7, box = Vector2.new(x, 70 * v404), color = theme.Lighten(v377, 0.45), white = theme.Lighten(v377, 0.72)})
+                                        end
+
+                                        instance5.ImageColor3 = theme.Lighten(v377, 0.3)
+                                        v468 = UDim2.fromOffset
+                                        local v478 = if kind ~= "flawless" and kind ~= "clutch" then a447 else 0
+                                        instance5.Position = v468(v478, 0)
+                                        instance5.Size = UDim2.fromOffset(120, 120)
+                                        instance5.ImageTransparency = v445 and 0.2 or 0.55
+                                        local propertyTable3 = {ImageTransparency = 1, Size = UDim2.fromOffset(1500, 1500)}
+                                        local quart2 = Enum.EasingStyle.Quart
+                                        local newTweenInfo3 = TweenInfo.new
+                                        local v482 = pace * 0.65
+                                        local easingStyle2 = quart2 or Enum.EasingStyle.Quint
+                                        tweenService:Create(instance5, newTweenInfo3(v482, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+                                        instance4.ImageColor3 = v377
+                                        instance4.Size = UDim2.fromOffset(v402 * 0.45, v403 * 1.6)
+                                        instance4.ImageTransparency = v445 and 0.3 or 0.6
+                                        local propertyTable4 = {ImageTransparency = 1, Size = UDim2.fromOffset(v402 * 0.7, v403 * 2.4)}
+                                        local quad = Enum.EasingStyle.Quad
+                                        local newTweenInfo4 = TweenInfo.new
+                                        local v487 = pace * 0.8
+                                        local easingStyle3 = quad or Enum.EasingStyle.Quint
+                                        tweenService:Create(instance4, newTweenInfo4(v487, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
+
+                                        if kind == "ace" then
+                                            local v489 = {pitch = 1.16, volume = volume}
+
+                                            if result then
+                                                pcall(result.Play, "Match/Elimination", nil, v489)
                                             end
 
-                                            v382 = 0.54
+                                            local v490 = {volume = volume}
 
-                                            do
-                                                local v615 = function()
-                                                    --[[
-                                                      line: 1171
-                                                      upvalues:
-                                                        v389 (copy, index: 1)
-                                                        count (ref,  index: 2)
-                                                        instance (copy, index: 3)
-                                                        tweenService (copy, index: 4)
-                                                        pace (ref,  index: 5)
-                                                        ceremonyImpact (copy, index: 6)
-                                                    ]]
-                                                    if v389 == count then
-                                                        local propertyTable = {BackgroundTransparency = 1}
-                                                        local quad = Enum.EasingStyle.Quad
-                                                        local newTweenInfo = TweenInfo.new
-                                                        local v619 = pace * 0.35
-                                                        local easingStyle = quad or Enum.EasingStyle.Quint
-                                                        local tween = tweenService:Create(instance, newTweenInfo(v619, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
-                                                        tween:Play()
-                                                        ceremonyImpact(0)
-                                                    end
-                                                end
+                                            if result then
+                                                pcall(result.Play, "Kill_Triple", nil, v490)
+                                            end
+                                        elseif kind == "teamace" then
+                                            local v491 = {pitch = 1.2, volume = volume}
 
-                                                task.delay(v382 * pace, v615)
+                                            if result then
+                                                pcall(result.Play, "Kill_Ally", nil, v491)
+                                            end
+
+                                            local v492 = {volume = volume}
+
+                                            if result then
+                                                pcall(result.Play, "Kill_Triple", nil, v492)
+                                            end
+                                        elseif kind == "clutch" then
+                                            local v493 = {volume = volume}
+
+                                            if result then
+                                                pcall(result.Play, "Match/Final_Round", nil, v493)
                                             end
                                         else
-                                            v381 = 0.08
+                                            local v494 = {volume = volume}
 
-                                            for _, instance37 in {ui4, ui6, ui7} do
-                                                instance37.Scale = v402 * 1.28
+                                            if result then
+                                                pcall(result.Play, "UI/Card_Reveal", nil, v494)
+                                            end
+                                        end
+                                    end
 
-                                                do
-                                                    local propertyTable8 = {Scale = v402}
-                                                    local quint = Enum.EasingStyle.Quint
-                                                    local out = Enum.EasingDirection.Out
-                                                    local newTweenInfo6 = TweenInfo.new
-                                                    local v628 = pace * 0.42
-                                                    local quint3 = quint or Enum.EasingStyle.Quint
-                                                    local out4 = out or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance37, newTweenInfo6(v628, quint3, out4, 0, false, (v381
-                                                        or 0) * pace), propertyTable8):Play()
-                                                end
+                                    if v394.style == "stamp" then
+                                        do
+                                            local v495 = {}
+
+                                            for index = math.max(v394.lead, 1), #v394.ends do
+                                                table.insert(v495, index)
                                             end
 
-                                            local propertyTable9 = {TextTransparency = 0}
-                                            local quad5 = Enum.EasingStyle.Quad
-                                            local out = Enum.EasingDirection.Out
+                                            v382 = 0.1
+
+                                            for _, v498 in {ui4, ui6, ui7} do
+                                                v498.Scale = v404
+                                            end
+
+                                            for _, v500 in {instance11, instance12, parent4, instance9} do
+                                                v500.MaxVisibleGraphemes = 0
+                                            end
 
                                             do
-                                                local newTweenInfo7 = TweenInfo.new
-                                                local v635 = pace * 0.22
-                                                local easingStyle5 = quad5 or Enum.EasingStyle.Quint
-                                                local out5 = out or Enum.EasingDirection.Out
-                                                tweenService:Create(instance11, newTweenInfo7(v635, easingStyle5, out5, 0, false, (v381
-                                                    or 0) * pace), propertyTable9):Play()
+                                                local v501 = 0
+                                                local v502
+                                                v383, v383 = v382, v382
 
-                                                do
-                                                    local propertyTable10 = {TextTransparency = 0.55}
-                                                    local quad6 = Enum.EasingStyle.Quad
-                                                    local out6 = Enum.EasingDirection.Out
-                                                    newTweenInfo7 = TweenInfo.new
-                                                    local v641 = pace * 0.3
-                                                    local easingStyle6 = quad6 or Enum.EasingStyle.Quint
-                                                    local out7 = out6 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance12, newTweenInfo7(v641, easingStyle6, out7, 0, false, (v381
-                                                        or 0) * pace), propertyTable10):Play()
-                                                    v382 = v381 + 0.24
+                                                for v503, v504 in v495 do
+                                                    local maxVisibleGraphemes = v394.ends[v504]
+                                                    v502 = v503 == 1 and 1 < v504
+                                                    local v506 = v503 == #v495
 
                                                     do
-                                                        local v644 = function()
+                                                        local v507 = v501
+
+                                                        local v508 = function()
                                                             --[[
-                                                              line: 1187
+                                                              line: 1098
                                                               upvalues:
-                                                                v389 (copy, index: 1)
+                                                                v391 (copy, index: 1)
                                                                 count (ref,  index: 2)
-                                                                ceremonyImpact (copy, index: 3)
-                                                                instance18 (copy, index: 4)
-                                                                theme (copy, index: 5)
-                                                                v376 (copy, index: 6)
-                                                                v400 (copy, index: 7)
-                                                                v401 (copy, index: 8)
-                                                                v442 (copy, index: 9)
-                                                                tweenService (copy, index: 10)
-                                                                pace (ref,  index: 11)
+                                                                instance11 (copy, index: 3)
+                                                                instance12 (copy, index: 4)
+                                                                parent4 (copy, index: 5)
+                                                                maxVisibleGraphemes (copy, index: 6)
+                                                                v394 (copy, index: 7)
+                                                                v507 (copy, index: 8)
+                                                                v504 (copy, index: 9)
+                                                                v404 (copy, index: 10)
+                                                                v502 (copy, index: 11)
+                                                                tweenService (copy, index: 12)
+                                                                pace (ref,  index: 13)
+                                                                ui4 (copy, index: 14)
+                                                                ui6 (copy, index: 15)
+                                                                v506 (copy, index: 16)
+                                                                ceremonyImpact (copy, index: 17)
+                                                                v445 (copy, index: 18)
+                                                                parent3 (copy, index: 19)
+                                                                random (copy, index: 20)
+                                                                runService (copy, index: 21)
+                                                                pointBurst (copy, index: 22)
+                                                                theme (copy, index: 23)
+                                                                v377 (copy, index: 24)
+                                                                colors (copy, index: 25)
+                                                                instance5 (copy, index: 26)
+                                                                v444 (copy, index: 27)
+                                                                volume (copy, index: 28)
+                                                                v503 (copy, index: 29)
+                                                                result (ref,  index: 30)
                                                             ]]
-                                                            if v389 ~= count then
+                                                            if v391 ~= count then
                                                                 return
                                                             end
 
-                                                            ceremonyImpact(0)
-                                                            instance18.ImageColor3 = theme.Lighten(v376, 0.55)
-                                                            instance18.Position = UDim2.fromOffset(-v400 * 0.32, (-v401 / 2) + 4)
-                                                            instance18.ImageTransparency = v442 and 0.25 or 0.6
-                                                            local propertyTable = {Position = UDim2.fromOffset(v400 * 0.32, (-v401 / 2) + 4)}
-                                                            local quad = Enum.EasingStyle.Quad
-                                                            local inOut = Enum.EasingDirection.InOut
+                                                            for _, v510 in {instance11, instance12, parent4} do
+                                                                v510.MaxVisibleGraphemes = maxVisibleGraphemes
+                                                            end
+
+                                                            local v511 = v394
+                                                            local centreKey = v507 + 1
+                                                            local centre = v511.centres[centreKey] or 0
+                                                            local v514 = v511.centres[v504] or v511.width
+                                                            local x = ((centre + v514) / 2 - (v511.width / 2)) * v404
+
+                                                            if v502 then
+                                                                instance11.TextTransparency = 1
+                                                                instance12.TextTransparency = 1
+                                                                local propertyTable = {TextTransparency = 0}
+                                                                local quad = Enum.EasingStyle.Quad
+                                                                local newTweenInfo = TweenInfo.new
+                                                                local v519 = pace * 0.12
+                                                                local easingStyle = quad or Enum.EasingStyle.Quint
+                                                                tweenService:Create(instance11, newTweenInfo(v519, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                                                                local propertyTable2 = {TextTransparency = 0.55}
+                                                                local quad2 = Enum.EasingStyle.Quad
+                                                                local newTweenInfo2 = TweenInfo.new
+                                                                local v524 = pace * 0.18
+                                                                local easingStyle2 = quad2 or Enum.EasingStyle.Quint
+                                                                tweenService:Create(instance12, newTweenInfo2(v524, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+
+                                                                for _, instance in {ui4, ui6} do
+                                                                    instance.Scale = v404 * 1.12
+                                                                    local propertyTable3 = {Scale = v404}
+                                                                    local quint = Enum.EasingStyle.Quint
+                                                                    local newTweenInfo3 = TweenInfo.new
+                                                                    local v531 = pace * 0.2
+                                                                    local quint2 = quint or Enum.EasingStyle.Quint
+                                                                    local tween = tweenService:Create(instance, newTweenInfo3(v531, quint2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3)
+                                                                    tween:Play()
+                                                                end
+
+                                                                return
+                                                            end
+
+                                                            instance11.TextTransparency = 0
+                                                            instance12.TextTransparency = 0.55
+
+                                                            if v506 then
+                                                                ceremonyImpact(x)
+                                                                return
+                                                            end
+
+                                                            for _, instance in {ui4, ui6} do
+                                                                local easingStyle
+                                                                instance.Scale = v404 * 1.06
+                                                                local propertyTable = {Scale = v404}
+                                                                local back = Enum.EasingStyle.Back
+                                                                local newTweenInfo = TweenInfo.new
+                                                                local v540 = pace * 0.14
+                                                                easingStyle = if const back2 = back then back2 else Enum.EasingStyle.Quint
+                                                                local tween = tweenService:Create(instance, newTweenInfo(v540, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                                                                tween:Play()
+                                                            end
+
+                                                            local v543 = v445 and 5 or 2
+                                                            local v544 = count
+                                                            local v545 = 0.12
+
+                                                            task.spawn(
+                                                                function()
+                                                                    --[[
+                                                                      line: 705
+                                                                      upvalues:
+                                                                        v545 (copy, index: 1)
+                                                                        pace (ref,  index: 2)
+                                                                        v544 (copy, index: 3)
+                                                                        count (ref,  index: 4)
+                                                                        parent3 (copy, index: 5)
+                                                                        random (copy, index: 6)
+                                                                        v543 (copy, index: 7)
+                                                                        runService (copy, index: 8)
+                                                                    ]]
+                                                                    local timestamp = os.clock()
+
+                                                                    while os.clock() - timestamp < v545 * pace
+                                                                        and v544 == count
+                                                                    do
+                                                                        local v547 = 1 - (os.clock() - timestamp) / (v545 * pace)
+                                                                        parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v543) * v547, (random:NextNumber(-1, 1) * v543) * v547)
+                                                                        runService.RenderStepped:Wait()
+                                                                    end
+
+                                                                    parent3.Position = UDim2.new()
+                                                                end
+                                                            )
+
+                                                            local v548 = v445 and 12 or 5
+                                                            local v549 = if v445 then theme.Lighten(v377, 0.3) else v377:Lerp(colors.Void, 0.3)
+                                                            local speed = v445 and 950 or 500
+                                                            pointBurst(v548, v549, x, 0, speed, {jitter = 34 * v404, white = theme.Lighten(v377, 0.7)})
+                                                            instance5.ImageColor3 = theme.Lighten(v377, 0.35)
+                                                            instance5.Position = UDim2.fromOffset(x, 0)
+                                                            instance5.Size = UDim2.fromOffset(60, 60)
+                                                            instance5.ImageTransparency = v445 and 0.3 or 0.6
+                                                            local propertyTable = {ImageTransparency = 1, Size = UDim2.fromOffset(380, 380)}
+                                                            local quart = Enum.EasingStyle.Quart
                                                             local newTweenInfo = TweenInfo.new
-                                                            local v649 = pace * 0.75
-                                                            local easingStyle = quad or Enum.EasingStyle.Quint
-                                                            local easingDirection = inOut or Enum.EasingDirection.Out
-                                                            tweenService:Create(instance18, newTweenInfo(v649, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
-                                                            local propertyTable2 = {ImageTransparency = 1}
-                                                            local quad2 = Enum.EasingStyle.Quad
-                                                            local inValue = Enum.EasingDirection.In
-                                                            local newTweenInfo2 = TweenInfo.new
-                                                            local v656 = pace * 0.3
-                                                            local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-                                                            local easingDirection2 = inValue or Enum.EasingDirection.Out
-                                                            tweenService:Create(instance18, newTweenInfo2(v656, easingStyle2, easingDirection2, 0, false, 0.5 * pace), propertyTable2):Play()
+                                                            local v554 = pace * 0.32
+                                                            local easingStyle = quart or Enum.EasingStyle.Quint
+                                                            tweenService:Create(instance5, newTweenInfo(v554, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+
+                                                            if v444.kind ~= "teamace" then
+                                                                v543 = "Match/Elimination"
+                                                            else
+                                                                local _ = "Kill_Ally"
+                                                            end
+
+                                                            local v557 = {volume = volume * 0.9, pitch = 0.9 + (0.08 * v503)}
+
+                                                            if result then
+                                                                pcall(result.Play, v543, nil, v557)
+                                                            end
                                                         end
 
-                                                        task.delay(v382 * pace, v644)
+                                                        task.delay(v383 * pace, v508)
+                                                    end
+
+                                                    v501 = v504
+                                                    local v558 = v502 and 0.2 or 0.15
+
+                                                    do
+                                                        local v559 = v383 + v558
+                                                        v383 = v559
                                                     end
                                                 end
                                             end
                                         end
-                                    end
-                                else
-                                    do
-                                        local v659 = v391 and 1.12 or 1.75
-                                        ui4.Scale = v402 * v659
-                                        ui6.Scale = v402 * v659
-                                        ui7.Scale = v402 * v659
-                                        local v660 = v391 and 0.5 or 0.26
-                                        local easingStyle7 = if v391 then Enum.EasingStyle.Quint else Enum.EasingStyle.Back
-                                        v381 = v391 and 0.1 or 0.08
-
-                                        for _, instance46 in {ui4, ui6, ui7} do
-                                            tw(instance46, v660, {Scale = v402}, easingStyle7, Enum.EasingDirection.Out, v381)
-                                        end
-                                    end
-
-                                    local propertyTable11 = {TextTransparency = 0}
-                                    local quad7 = Enum.EasingStyle.Quad
-                                    local out = Enum.EasingDirection.Out
-                                    local newTweenInfo8 = TweenInfo.new
-
-                                    do
-                                        local v668 = pace * 0.12
-                                        local easingStyle8 = quad7 or Enum.EasingStyle.Quint
-                                        local out8 = out or Enum.EasingDirection.Out
-                                        tweenService:Create(instance11, newTweenInfo8(v668, easingStyle8, out8, 0, false, (v381
-                                            or 0) * pace), propertyTable11):Play()
-                                    end
-
-                                    local propertyTable12 = {TextTransparency = 0.55}
-                                    local quad8 = Enum.EasingStyle.Quad
-                                    local out9 = Enum.EasingDirection.Out
-                                    newTweenInfo8 = TweenInfo.new
-                                    local v674 = pace * 0.2
-                                    local easingStyle9 = quad8 or Enum.EasingStyle.Quint
-
-                                    do
-                                        local out10 = out9 or Enum.EasingDirection.Out
-                                        tweenService:Create(instance12, newTweenInfo8(v674, easingStyle9, out10, 0, false, (v381
-                                            or 0) * pace), propertyTable12):Play()
-                                        local v677 = v391 and 0.3 or 0.2
-                                        v382 = v381 + v677
+                                    elseif v394.style == "hold" then
+                                        local backgroundTransparency
+                                        v382 = 0.02
 
                                         do
-                                            local v678 = function()
-                                                --[[
-                                                  line: 965
-                                                  upvalues:
-                                                    v389 (copy, index: 1)
-                                                    count (ref,  index: 2)
-                                                    v391 (copy, index: 3)
-                                                    ui4 (copy, index: 4)
-                                                    ui6 (copy, index: 5)
-                                                    ui7 (copy, index: 6)
-                                                    v402 (copy, index: 7)
-                                                    tweenService (copy, index: 8)
-                                                    pace (ref,  index: 9)
-                                                    visible (copy, index: 10)
-                                                    parent3 (copy, index: 11)
-                                                    random (copy, index: 12)
-                                                    runService (copy, index: 13)
-                                                    instance9 (copy, index: 14)
-                                                    instance10 (copy, index: 15)
-                                                    v378 (copy, index: 16)
-                                                    burst (copy, index: 17)
-                                                    theme (copy, index: 18)
-                                                    v376 (copy, index: 19)
-                                                    instance5 (copy, index: 20)
-                                                    instance4 (copy, index: 21)
-                                                    v400 (copy, index: 22)
-                                                    v401 (copy, index: 23)
-                                                    colors (copy, index: 24)
-                                                ]]
-                                                if v389 ~= count then
-                                                    return
+                                            local scale = v404 * 1.45
+
+                                            for _, instance41 in {ui4, ui6, ui7} do
+                                                instance41.Scale = v404 * 2.1
+                                                tw(instance41, 0.34, {Scale = scale}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                            end
+                                        end
+
+                                        tw(instance11, 0.3, {TextTransparency = 0.62}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                        instance.BackgroundTransparency = 1
+
+                                        do
+                                            local propertyTable5 = {}
+
+                                            if v445 then
+                                                backgroundTransparency = 0.72
+                                            else
+                                                backgroundTransparency = 0.8
+                                            end
+
+                                            propertyTable5.BackgroundTransparency = backgroundTransparency
+                                            local quad2 = Enum.EasingStyle.Quad
+
+                                            do
+                                                local newTweenInfo3 = TweenInfo.new
+                                                local v567 = pace * 0.3
+                                                local easingStyle2 = quad2 or Enum.EasingStyle.Quint
+                                                tweenService:Create(instance, newTweenInfo3(v567, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
+
+                                                do
+                                                    local v569 = {volume = volume}
+
+                                                    if result then
+                                                        pcall(result.Play, "Match/Final_Heartbeat", nil, v569)
+                                                    end
+                                                end
+                                            end
+                                        end
+
+                                        for _, v571 in {{0.04, 0.02}, {0.26, 0.08}} do
+                                            do
+                                                local v572 = v571[1]
+
+                                                local v573 = function()
+                                                    --[[
+                                                      line: 1154
+                                                      upvalues:
+                                                        v391 (copy, index: 1)
+                                                        count (ref,  index: 2)
+                                                        instance3 (copy, index: 3)
+                                                        v571 (copy, index: 4)
+                                                        imageTransparency2 (copy, index: 5)
+                                                        tweenService (copy, index: 6)
+                                                        pace (ref,  index: 7)
+                                                    ]]
+                                                    if v391 == count then
+                                                        instance3.ImageTransparency = v571[2]
+                                                        local propertyTable = {ImageTransparency = imageTransparency2}
+                                                        local quad = Enum.EasingStyle.Quad
+                                                        local newTweenInfo = TweenInfo.new
+                                                        local v577 = pace * 0.18
+                                                        local easingStyle = quad or Enum.EasingStyle.Quint
+                                                        local tween = tweenService:Create(instance3, newTweenInfo(v577, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                                                        tween:Play()
+                                                    end
                                                 end
 
-                                                if v391 then
-                                                    instance4.ImageColor3 = v376:Lerp(colors.Void, 0.4)
-                                                    instance4.Size = UDim2.fromOffset(v400 * 0.5, v401 * 1.8)
-                                                    instance4.ImageTransparency = 0.6
-                                                    local propertyTable = {ImageTransparency = 1}
-                                                    local quad = Enum.EasingStyle.Quad
-                                                    local newTweenInfo = TweenInfo.new
-                                                    local v682 = pace * 1.2
-                                                    local easingStyle = quad or Enum.EasingStyle.Quint
-                                                    tweenService:Create(instance4, newTweenInfo(v682, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                                                task.delay(v572 * pace, v573)
+                                            end
+                                        end
 
-                                                    if visible then
-                                                        local options = {sparkChance = 0, grav = 520, drag = 1.2, base = 0.35, lifeMult = 1.6}
-                                                        burst(10, v376:Lerp(colors.Void, 0.3), 700, 80, 260, options)
-                                                    end
-
+                                        do
+                                            local v580 = function()
+                                                --[[
+                                                  line: 1163
+                                                  upvalues:
+                                                    v391 (copy, index: 1)
+                                                    count (ref,  index: 2)
+                                                    ui4 (copy, index: 3)
+                                                    ui6 (copy, index: 4)
+                                                    ui7 (copy, index: 5)
+                                                    v404 (copy, index: 6)
+                                                    tweenService (copy, index: 7)
+                                                    pace (ref,  index: 8)
+                                                    instance11 (copy, index: 9)
+                                                    instance12 (copy, index: 10)
+                                                ]]
+                                                if v391 ~= count then
                                                     return
                                                 end
 
                                                 for _, instance in {ui4, ui6, ui7} do
-                                                    instance.Scale = v402 * 1.07
-                                                    local propertyTable = {Scale = v402}
-                                                    local back = Enum.EasingStyle.Back
+                                                    local propertyTable = {Scale = v404}
+                                                    local quint = Enum.EasingStyle.Quint
+                                                    local inValue = Enum.EasingDirection.In
                                                     local newTweenInfo = TweenInfo.new
-                                                    local v690 = pace * 0.22
-                                                    local easingStyle = back or Enum.EasingStyle.Quint
-                                                    local tween = tweenService:Create(instance, newTweenInfo(v690, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                                                    local v587 = pace * 0.12
+                                                    local quint2 = quint or Enum.EasingStyle.Quint
+                                                    local easingDirection = inValue or Enum.EasingDirection.Out
+                                                    local tween = tweenService:Create(instance, newTweenInfo(v587, quint2, easingDirection, 0, false, 0 * pace), propertyTable)
                                                     tween:Play()
                                                 end
 
-                                                local v693 = visible and 9 or 6
-                                                local v694 = count
-                                                local v695 = 0.22
-
-                                                task.spawn(
-                                                    function()
-                                                        --[[
-                                                          line: 702
-                                                          upvalues:
-                                                            v695 (copy, index: 1)
-                                                            pace (ref,  index: 2)
-                                                            v694 (copy, index: 3)
-                                                            count (ref,  index: 4)
-                                                            parent3 (copy, index: 5)
-                                                            random (copy, index: 6)
-                                                            v693 (copy, index: 7)
-                                                            runService (copy, index: 8)
-                                                        ]]
-                                                        local timestamp = os.clock()
-
-                                                        while os.clock() - timestamp < v695 * pace and v694 == count do
-                                                            local v697 = 1 - (os.clock() - timestamp) / (v695 * pace)
-                                                            parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v693) * v697, (random:NextNumber(-1, 1) * v693) * v697)
-                                                            runService.RenderStepped:Wait()
-                                                        end
-
-                                                        parent3.Position = UDim2.new()
-                                                    end
-                                                )
-
-                                                instance9.TextTransparency = 0.25
-                                                instance10.Scale = v402 * 1.02
-                                                local propertyTable = {Scale = v402 * 1.28}
-                                                local quart = Enum.EasingStyle.Quart
-                                                local newTweenInfo = TweenInfo.new
-                                                local v701 = pace * 0.55
-                                                local easingStyle = quart or Enum.EasingStyle.Quint
-                                                tweenService:Create(instance10, newTweenInfo(v701, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                                local propertyTable2 = {TextTransparency = 1}
+                                                local propertyTable = {TextTransparency = 0}
                                                 local quad = Enum.EasingStyle.Quad
-                                                local newTweenInfo2 = TweenInfo.new
-                                                local v706 = pace * 0.55
-                                                local easingStyle2 = quad or Enum.EasingStyle.Quint
-                                                tweenService:Create(instance9, newTweenInfo2(v706, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
-                                                local x = #v378 * 43 * v402
-                                                local v709 = visible and 48 or 34
-                                                local color = theme.Lighten(v376, 0.25)
-                                                local y = 80 * v402
-                                                local speed = visible and 1400 or 1150
-                                                burst(v709, color, x, y, speed)
-                                                instance5.ImageColor3 = theme.Lighten(v376, 0.3)
-                                                instance5.Size = UDim2.fromOffset(120, 120)
-                                                instance5.ImageTransparency = 0.25
-                                                local propertyTable3 = {ImageTransparency = 1}
-                                                local udim2FromOffset = UDim2.fromOffset
-                                                local v715 = visible and 1700 or 1200
-                                                local v716 = visible and 1700 or 1200
-                                                propertyTable3.Size = udim2FromOffset(v715, v716)
-                                                local quart2 = Enum.EasingStyle.Quart
-                                                local newTweenInfo3 = TweenInfo.new
-                                                local v719 = pace * 0.6
-                                                local easingStyle3 = quart2 or Enum.EasingStyle.Quint
-                                                tweenService:Create(instance5, newTweenInfo3(v719, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
-                                                instance4.ImageColor3 = v376
-                                                instance4.Size = UDim2.fromOffset(v400 * 0.45, v401 * 1.6)
-                                                instance4.ImageTransparency = 0.35
-                                                local propertyTable4 = {ImageTransparency = 1, Size = UDim2.fromOffset(v400 * 0.7, v401 * 2.4)}
+                                                local inValue = Enum.EasingDirection.In
+                                                local newTweenInfo = TweenInfo.new
+                                                local v595 = pace * 0.1
+                                                local easingStyle = quad or Enum.EasingStyle.Quint
+                                                local easingDirection = inValue or Enum.EasingDirection.Out
+                                                tweenService:Create(instance11, newTweenInfo(v595, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+                                                local propertyTable2 = {TextTransparency = 0.55}
                                                 local quad2 = Enum.EasingStyle.Quad
-                                                local newTweenInfo4 = TweenInfo.new
-                                                local v724 = pace * 0.7
-                                                local easingStyle4 = quad2 or Enum.EasingStyle.Quint
-                                                tweenService:Create(instance4, newTweenInfo4(v724, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
+                                                local inValue2 = Enum.EasingDirection.In
+                                                newTweenInfo = TweenInfo.new
+                                                local v601 = pace * 0.12
+                                                local easingStyle2 = quad2 or Enum.EasingStyle.Quint
+                                                local easingDirection2 = inValue2 or Enum.EasingDirection.Out
+                                                tweenService:Create(instance12, newTweenInfo(v601, easingStyle2, easingDirection2, 0, false, 0 * pace), propertyTable2):Play()
                                             end
 
-                                            task.delay(v382 * pace, v678)
+                                            task.delay(pace * 0.42, v580)
+                                        end
+
+                                        v383 = 0.54
+
+                                        do
+                                            local v604 = function()
+                                                --[[
+                                                  line: 1174
+                                                  upvalues:
+                                                    v391 (copy, index: 1)
+                                                    count (ref,  index: 2)
+                                                    instance (copy, index: 3)
+                                                    tweenService (copy, index: 4)
+                                                    pace (ref,  index: 5)
+                                                    ceremonyImpact (copy, index: 6)
+                                                ]]
+                                                if v391 == count then
+                                                    local propertyTable = {BackgroundTransparency = 1}
+                                                    local quad = Enum.EasingStyle.Quad
+                                                    local newTweenInfo = TweenInfo.new
+                                                    local v608 = pace * 0.35
+                                                    local easingStyle = quad or Enum.EasingStyle.Quint
+                                                    local tween = tweenService:Create(instance, newTweenInfo(v608, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                                                    tween:Play()
+                                                    ceremonyImpact(0)
+                                                end
+                                            end
+
+                                            task.delay(v383 * pace, v604)
+                                        end
+                                    else
+                                        v382 = 0.08
+
+                                        for _, instance42 in {ui4, ui6, ui7} do
+                                            instance42.Scale = v404 * 1.28
+                                            tw(instance42, 0.42, {Scale = v404}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, v382)
+                                        end
+
+                                        tw(instance11, 0.22, {TextTransparency = 0}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                        tw(instance12, 0.3, {TextTransparency = 0.55}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                        v383 = v382 + 0.24
+
+                                        do
+                                            local v613 = function()
+                                                --[[
+                                                  line: 1190
+                                                  upvalues:
+                                                    v391 (copy, index: 1)
+                                                    count (ref,  index: 2)
+                                                    ceremonyImpact (copy, index: 3)
+                                                    instance17 (copy, index: 4)
+                                                    theme (copy, index: 5)
+                                                    v377 (copy, index: 6)
+                                                    v402 (copy, index: 7)
+                                                    v403 (copy, index: 8)
+                                                    v445 (copy, index: 9)
+                                                    tweenService (copy, index: 10)
+                                                    pace (ref,  index: 11)
+                                                ]]
+                                                if v391 ~= count then
+                                                    return
+                                                end
+
+                                                ceremonyImpact(0)
+                                                instance17.ImageColor3 = theme.Lighten(v377, 0.55)
+                                                instance17.Position = UDim2.fromOffset(-v402 * 0.32, (-v403 / 2) + 4)
+                                                instance17.ImageTransparency = v445 and 0.25 or 0.6
+                                                local propertyTable = {Position = UDim2.fromOffset(v402 * 0.32, (-v403 / 2) + 4)}
+                                                local quad = Enum.EasingStyle.Quad
+                                                local inOut = Enum.EasingDirection.InOut
+                                                local newTweenInfo = TweenInfo.new
+                                                local v618 = pace * 0.75
+                                                local easingStyle = quad or Enum.EasingStyle.Quint
+                                                local easingDirection = inOut or Enum.EasingDirection.Out
+                                                tweenService:Create(instance17, newTweenInfo(v618, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+                                                local propertyTable2 = {ImageTransparency = 1}
+                                                local quad2 = Enum.EasingStyle.Quad
+                                                local inValue = Enum.EasingDirection.In
+                                                local newTweenInfo2 = TweenInfo.new
+                                                local v625 = pace * 0.3
+                                                local easingStyle2 = quad2 or Enum.EasingStyle.Quint
+                                                local easingDirection2 = inValue or Enum.EasingDirection.Out
+                                                tweenService:Create(instance17, newTweenInfo2(v625, easingStyle2, easingDirection2, 0, false, 0.5 * pace), propertyTable2):Play()
+                                            end
+
+                                            task.delay(v383 * pace, v613)
                                         end
                                     end
                                 end
-                            end
-
-                            if v392 then
-                                v383 = v382 + 0.08
                             else
-                                local v726 = v391 and 0.55 or 0.34
-                                v383 = v381 + v726
-                            end
+                                do
+                                    local v628 = v393 and 1.12 or 1.75
+                                    ui4.Scale = v404 * v628
+                                    ui6.Scale = v404 * v628
+                                    ui7.Scale = v404 * v628
+                                    local v629 = v393 and 0.5 or 0.26
+                                    local easingStyle3 = if v393 then Enum.EasingStyle.Quint else Enum.EasingStyle.Back
+                                    v382 = v393 and 0.1 or 0.08
 
-                            do
-                                local v727 = v403 ~= "shine" and (v391 and 0.9 or 0.55) or 0.85
+                                    for _, instance43 in {ui4, ui6, ui7} do
+                                        tw(instance43, v629, {Scale = v404}, easingStyle3, Enum.EasingDirection.Out, v382)
+                                    end
+                                end
 
                                 do
-                                    local v728 = function()
-                                        --[[
-                                          line: 1205
-                                          upvalues:
-                                            v389 (copy, index: 1)
-                                            count (ref,  index: 2)
-                                            parent4 (copy, index: 3)
-                                            v391 (copy, index: 4)
-                                            instance13 (copy, index: 5)
-                                            v727 (copy, index: 6)
-                                            tweenService (copy, index: 7)
-                                            pace (ref,  index: 8)
-                                        ]]
-                                        if v389 ~= count then
-                                            return
-                                        end
+                                    tw(instance11, 0.12, {TextTransparency = 0}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                    tw(instance12, 0.2, {TextTransparency = 0.55}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v382)
+                                    local v633 = v393 and 0.3 or 0.2
+                                    v383 = v382 + v633
 
-                                        parent4.MaxVisibleGraphemes = -1
-                                        parent4.TextTransparency = v391 and 0.55 or 0
-                                        instance13.Offset = Vector2.new(-1, 0)
-                                        local propertyTable = {Offset = Vector2.new(1, 0)}
-                                        local quad = Enum.EasingStyle.Quad
-                                        local inOut = Enum.EasingDirection.InOut
-                                        local newTweenInfo = TweenInfo.new
-                                        local v733 = v727 * pace
-                                        local easingStyle = quad or Enum.EasingStyle.Quint
-                                        local easingDirection = inOut or Enum.EasingDirection.Out
-                                        tweenService:Create(instance13, newTweenInfo(v733, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
-                                        local v736 = v727 + 0.05
-
-                                        local v737 = function()
+                                    do
+                                        local v634 = function()
                                             --[[
-                                              line: 1213
+                                              line: 968
                                               upvalues:
-                                                v389 (copy, index: 1)
+                                                v391 (copy, index: 1)
                                                 count (ref,  index: 2)
-                                                parent4 (copy, index: 3)
+                                                v393 (copy, index: 3)
+                                                ui4 (copy, index: 4)
+                                                ui6 (copy, index: 5)
+                                                ui7 (copy, index: 6)
+                                                v404 (copy, index: 7)
+                                                tweenService (copy, index: 8)
+                                                pace (ref,  index: 9)
+                                                visible (copy, index: 10)
+                                                parent3 (copy, index: 11)
+                                                random (copy, index: 12)
+                                                runService (copy, index: 13)
+                                                instance9 (copy, index: 14)
+                                                instance10 (copy, index: 15)
+                                                v379 (copy, index: 16)
+                                                burst (copy, index: 17)
+                                                theme (copy, index: 18)
+                                                v377 (copy, index: 19)
+                                                instance5 (copy, index: 20)
+                                                instance4 (copy, index: 21)
+                                                v402 (copy, index: 22)
+                                                v403 (copy, index: 23)
+                                                colors (copy, index: 24)
                                             ]]
-                                            if v389 == count then
-                                                parent4.TextTransparency = 1
+                                            if v391 ~= count then
+                                                return
                                             end
+
+                                            if v393 then
+                                                instance4.ImageColor3 = v377:Lerp(colors.Void, 0.4)
+                                                instance4.Size = UDim2.fromOffset(v402 * 0.5, v403 * 1.8)
+                                                instance4.ImageTransparency = 0.6
+                                                local propertyTable = {ImageTransparency = 1}
+                                                local quad = Enum.EasingStyle.Quad
+                                                local newTweenInfo = TweenInfo.new
+                                                local v638 = pace * 1.2
+                                                local easingStyle = quad or Enum.EasingStyle.Quint
+                                                tweenService:Create(instance4, newTweenInfo(v638, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+
+                                                if visible then
+                                                    local options = {sparkChance = 0, grav = 520, drag = 1.2, base = 0.35, lifeMult = 1.6}
+                                                    burst(10, v377:Lerp(colors.Void, 0.3), 700, 80, 260, options)
+                                                end
+
+                                                return
+                                            end
+
+                                            for _, instance in {ui4, ui6, ui7} do
+                                                instance.Scale = v404 * 1.07
+                                                local propertyTable = {Scale = v404}
+                                                local back = Enum.EasingStyle.Back
+                                                local newTweenInfo = TweenInfo.new
+                                                local v646 = pace * 0.22
+                                                local easingStyle = back or Enum.EasingStyle.Quint
+                                                local tween = tweenService:Create(instance, newTweenInfo(v646, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                                                tween:Play()
+                                            end
+
+                                            local v649 = visible and 9 or 6
+                                            local v650 = count
+                                            local v651 = 0.22
+
+                                            task.spawn(
+                                                function()
+                                                    --[[
+                                                      line: 705
+                                                      upvalues:
+                                                        v651 (copy, index: 1)
+                                                        pace (ref,  index: 2)
+                                                        v650 (copy, index: 3)
+                                                        count (ref,  index: 4)
+                                                        parent3 (copy, index: 5)
+                                                        random (copy, index: 6)
+                                                        v649 (copy, index: 7)
+                                                        runService (copy, index: 8)
+                                                    ]]
+                                                    local timestamp = os.clock()
+
+                                                    while os.clock() - timestamp < v651 * pace and v650 == count do
+                                                        local v653 = 1 - (os.clock() - timestamp) / (v651 * pace)
+                                                        parent3.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v649) * v653, (random:NextNumber(-1, 1) * v649) * v653)
+                                                        runService.RenderStepped:Wait()
+                                                    end
+
+                                                    parent3.Position = UDim2.new()
+                                                end
+                                            )
+
+                                            instance9.TextTransparency = 0.25
+                                            instance10.Scale = v404 * 1.02
+                                            local propertyTable = {Scale = v404 * 1.28}
+                                            local quart = Enum.EasingStyle.Quart
+                                            local newTweenInfo = TweenInfo.new
+                                            local v657 = pace * 0.55
+                                            local easingStyle = quart or Enum.EasingStyle.Quint
+                                            tweenService:Create(instance10, newTweenInfo(v657, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                                            local propertyTable2 = {TextTransparency = 1}
+                                            local quad = Enum.EasingStyle.Quad
+                                            local newTweenInfo2 = TweenInfo.new
+                                            local v662 = pace * 0.55
+                                            local easingStyle2 = quad or Enum.EasingStyle.Quint
+                                            tweenService:Create(instance9, newTweenInfo2(v662, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+                                            local x = #v379 * 43 * v404
+                                            local v665 = visible and 48 or 34
+                                            local color = theme.Lighten(v377, 0.25)
+                                            local y = 80 * v404
+                                            local speed = visible and 1400 or 1150
+                                            burst(v665, color, x, y, speed)
+                                            instance5.ImageColor3 = theme.Lighten(v377, 0.3)
+                                            instance5.Size = UDim2.fromOffset(120, 120)
+                                            instance5.ImageTransparency = 0.25
+                                            local propertyTable3 = {ImageTransparency = 1}
+                                            local udim2FromOffset = UDim2.fromOffset
+                                            local v671 = visible and 1700 or 1200
+                                            local v672 = visible and 1700 or 1200
+                                            propertyTable3.Size = udim2FromOffset(v671, v672)
+                                            local quart2 = Enum.EasingStyle.Quart
+                                            local newTweenInfo3 = TweenInfo.new
+                                            local v675 = pace * 0.6
+                                            local easingStyle3 = quart2 or Enum.EasingStyle.Quint
+                                            tweenService:Create(instance5, newTweenInfo3(v675, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+                                            instance4.ImageColor3 = v377
+                                            instance4.Size = UDim2.fromOffset(v402 * 0.45, v403 * 1.6)
+                                            instance4.ImageTransparency = 0.35
+                                            local propertyTable4 = {ImageTransparency = 1, Size = UDim2.fromOffset(v402 * 0.7, v403 * 2.4)}
+                                            local quad2 = Enum.EasingStyle.Quad
+                                            local newTweenInfo4 = TweenInfo.new
+                                            local v680 = pace * 0.7
+                                            local easingStyle4 = quad2 or Enum.EasingStyle.Quint
+                                            tweenService:Create(instance4, newTweenInfo4(v680, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
                                         end
 
-                                        task.delay(v736 * pace, v737)
+                                        task.delay(v383 * pace, v634)
                                     end
-
-                                    task.delay(v383 * pace, v728)
                                 end
                             end
+                        end
 
-                            local v738 = -v401 / 2 - 8
-                            instance14.AutoLocalize = a375 == nil
+                        if v394 then
+                            v384 = v383 + 0.08
+                        else
+                            local v682 = v393 and 0.55 or 0.34
+                            v384 = v382 + v682
+                        end
 
-                            if a375 then
-                                text2 = if v390 then a23.Loc.T("GUN GAME CHAMPION") else a23.Loc.T(string.upper((tostring(a375.winnerName
+                        do
+                            local v683 = v405 ~= "shine" and (v393 and 0.9 or 0.55) or 0.85
+
+                            do
+                                local v684 = function()
+                                    --[[
+                                      line: 1208
+                                      upvalues:
+                                        v391 (copy, index: 1)
+                                        count (ref,  index: 2)
+                                        parent4 (copy, index: 3)
+                                        v393 (copy, index: 4)
+                                        instance13 (copy, index: 5)
+                                        v683 (copy, index: 6)
+                                        tweenService (copy, index: 7)
+                                        pace (ref,  index: 8)
+                                    ]]
+                                    if v391 ~= count then
+                                        return
+                                    end
+
+                                    parent4.MaxVisibleGraphemes = -1
+                                    parent4.TextTransparency = v393 and 0.55 or 0
+                                    instance13.Offset = Vector2.new(-1, 0)
+                                    local propertyTable = {Offset = Vector2.new(1, 0)}
+                                    local quad = Enum.EasingStyle.Quad
+                                    local inOut = Enum.EasingDirection.InOut
+                                    local newTweenInfo = TweenInfo.new
+                                    local v689 = v683 * pace
+                                    local easingStyle = quad or Enum.EasingStyle.Quint
+                                    local easingDirection = inOut or Enum.EasingDirection.Out
+                                    tweenService:Create(instance13, newTweenInfo(v689, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+                                    local v692 = v683 + 0.05
+
+                                    local v693 = function()
+                                        --[[
+                                          line: 1216
+                                          upvalues:
+                                            v391 (copy, index: 1)
+                                            count (ref,  index: 2)
+                                            parent4 (copy, index: 3)
+                                        ]]
+                                        if v391 == count then
+                                            parent4.TextTransparency = 1
+                                        end
+                                    end
+
+                                    task.delay(v692 * pace, v693)
+                                end
+
+                                task.delay(v384 * pace, v684)
+                            end
+                        end
+
+                        do
+                            local v694 = -v403 / 2 - 8
+                            instance14.AutoLocalize = a376 == nil
+
+                            if a376 then
+                                text2 = if v392 then a23.Loc.T("GUN GAME CHAMPION") else a23.Loc.T(string.upper((tostring(a376.winnerName
                                     or "?"))) .. " WINS")
                             elseif visible then
-                                text2 = v390 and "MATCH WON" or v391 and "MATCH LOST" or "MATCH DRAWN"
-                            elseif v392 then
-                                text2 = v390 and "ROUND WON" or "ROUND LOST"
+                                text2 = v392 and "MATCH WON" or v393 and "MATCH LOST" or "MATCH DRAWN"
+                            elseif v394 then
+                                text2 = v392 and "ROUND WON" or "ROUND LOST"
                             else
-                                text2 = string.format("ROUND %d", a372 or 1)
+                                text2 = string.format("ROUND %d", a373 or 1)
                             end
 
                             instance14.Text = text2
-                            instance14.TextColor3 = if v390 then theme.Lighten(v376, 0.45) else colors.TextDim
-                            instance14.Position = UDim2.fromOffset(0, v738 + 14)
+                            instance14.TextColor3 = if v392 then theme.Lighten(v377, 0.45) else colors.TextDim
+                            instance14.Position = UDim2.fromOffset(0, v694 + 14)
                             instance14.TextTransparency = 1
-                            instance14.Visible = v393 == nil and (visible or not compact)
-                            local propertyTable13 = {TextTransparency = 0, Position = UDim2.fromOffset(0, v738)}
-                            local quint = Enum.EasingStyle.Quint
-                            local out = Enum.EasingDirection.Out
-                            local v742 = v381 + 0.3
+                            instance14.Visible = v395 == nil and (visible or not compact)
+                            tw(instance14, 0.3, {TextTransparency = 0, Position = UDim2.fromOffset(0, v694)}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, v382 + 0.3)
+                            instance15.Transparency = 1
+                            tw(instance15, 0.3, {Transparency = 0.5}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, v382 + 0.3)
+                        end
 
-                            do
-                                local newTweenInfo9 = TweenInfo.new
-                                local v744 = pace * 0.3
-                                local quint4 = quint or Enum.EasingStyle.Quint
-                                local out11 = out or Enum.EasingDirection.Out
-                                tweenService:Create(instance14, newTweenInfo9(v744, quint4, out11, 0, false, (v742 or 0) * pace), propertyTable13):Play()
-                                instance15.Transparency = 1
+                        local v695 = v403 / 2
+                        local v696 = compact and 8 or 10
 
+                        do
+                            local v697 = v695 + v696
+
+                            if v394 and a375 then
                                 do
-                                    local propertyTable14 = {Transparency = 0.5}
-                                    local quint5 = Enum.EasingStyle.Quint
-                                    local out12 = Enum.EasingDirection.Out
-                                    local v750 = v381 + 0.3
-                                    newTweenInfo9 = TweenInfo.new
-                                    local v751 = pace * 0.3
-                                    local quint6 = quint5 or Enum.EasingStyle.Quint
-                                    local out13 = out12 or Enum.EasingDirection.Out
-                                    tweenService:Create(instance15, newTweenInfo9(v751, quint6, out13, 0, false, (v750
-                                        or 0) * pace), propertyTable14):Play()
-                                end
-                            end
-
-                            local v754 = v401 / 2
-                            local v755 = compact and 8 or 10
-
-                            do
-                                local v756 = v754 + v755
-
-                                if v392 and options then
                                     do
+                                        local v698
+                                        local v699 = a375
+
                                         do
-                                            local v757
-                                            local v758 = options
+                                            local v700 = v383 + 0.12
+                                            local named = v394.named
+
+                                            if named then
+                                                do
+                                                    v698 = {}
+                                                    local v702 = if v699.id then state.FindMember(v699.id) else nil
+                                                    v698[1] = v702
+                                                        or {userId = false, id = v699.id or "", name = v699.name
+                                                            or ""}
+                                                end
+                                            else
+                                                local team = v699.team
+                                                local match = state.Match
+                                                local team2 = match and match.teams and match.teams[team]
+                                                v698 = team2 and team2.members or {}
+                                            end
+
+                                            local v706
+                                            local alpha3
+                                            local backgroundTransparency
 
                                             do
-                                                local v759 = v382 + 0.12
-                                                local named = v392.named
-
-                                                if named then
-                                                    do
-                                                        v757 = {}
-                                                        local v761 = if v758.id then state.FindMember(v758.id) else nil
-                                                        v757[1] = v761
-                                                            or {userId = false, id = options.id or "", name = options.name
-                                                                or ""}
-                                                    end
-                                                else
-                                                    local team = v758.team
-
-                                                    local v763 = state.Match
-                                                    v763 = v763 and v763.teams and v763.teams[team]
-                                                    v757 = v763 and v763.members or {}
-                                                end
-
-                                                local v764
-                                                local alpha3
-                                                local backgroundTransparency
                                                 local transparency
 
-                                                for v768, v769 in v116 do
+                                                for v710, v711 in v117 do
                                                     do
-                                                        local v770 = v757[v768]
-                                                        v769.holder.Visible = v770 ~= nil
-                                                        v769.scale.Scale = 0
+                                                        local v712 = v698[v710]
+                                                        v711.holder.Visible = v712 ~= nil
+                                                        v711.scale.Scale = 0
 
-                                                        if v770 then
-                                                            v769.stroke.Color = if v391 then v376:Lerp(colors.Void, 0.2) else v376
+                                                        if v712 then
+                                                            v711.stroke.Color = if v393 then v377:Lerp(colors.Void, 0.2) else v377
 
-                                                            local v771 = v759 + (v768 - 1) * 0.06
-                                                            local scale = v769.scale
-                                                            local propertyTable15 = {Scale = 1}
-                                                            local back = Enum.EasingStyle.Back
-                                                            local out14 = Enum.EasingDirection.Out
-                                                            local newTweenInfo10 = TweenInfo.new
-                                                            local v777 = pace * 0.4
-                                                            local easingStyle10 = back or Enum.EasingStyle.Quint
-                                                            local out15 = out14 or Enum.EasingDirection.Out
-                                                            tweenService:Create(scale, newTweenInfo10(v777, easingStyle10, out15, 0, false, (v771
-                                                                or 0) * pace), propertyTable15):Play()
-
-                                                            do
-                                                                local img = v769.img
-                                                                local color3 = if v391 then Color3.fromRGB(200, 200, 200) else Color3.new(1, 1, 1)
-                                                                portraitWhenGrown(img, v770, color3, v771 + 0.42, v389)
-                                                            end
+                                                            local v713 = v700 + (v710 - 1) * 0.06
+                                                            tw(v711.scale, 0.4, {Scale = 1}, Enum.EasingStyle.Back, Enum.EasingDirection.Out, v713)
+                                                            local img = v711.img
+                                                            local color3 = if v393 then Color3.fromRGB(200, 200, 200) else Color3.new(1, 1, 1)
+                                                            portraitWhenGrown(img, v712, color3, v713 + 0.42, v391)
                                                         end
                                                     end
                                                 end
 
-                                                instance21.Visible = named
+                                                instance36.Visible = named
 
                                                 if named then
-                                                    v764 = options.name
+                                                    v706 = a375.name
 
-                                                    if not v764 then
-                                                        local name = v757[1] and v757[1].name or ""
-                                                        v764 = tostring(name)
+                                                    if not v706 then
+                                                        local name = v698[1] and v698[1].name or ""
+                                                        v706 = tostring(name)
                                                     end
                                                 else
-                                                    v764 = ""
+                                                    v706 = ""
                                                 end
 
-                                                instance21.Text = v764
-                                                instance21.TextTransparency = 1
-                                                instance22.Transparency = 1
-                                                local propertyTable16 = {TextTransparency = 0}
-                                                local quad9 = Enum.EasingStyle.Quad
-                                                local out16 = Enum.EasingDirection.Out
-                                                local v786 = v759 + 0.06
-                                                local newTweenInfo11 = TweenInfo.new
-
-                                                do
-                                                    local v788 = pace * 0.3
-                                                    local easingStyle11 = quad9 or Enum.EasingStyle.Quint
-                                                    local out17 = out16 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance21, newTweenInfo11(v788, easingStyle11, out17, 0, false, (v786
-                                                        or 0) * pace), propertyTable16):Play()
-                                                end
-
-                                                do
-                                                    local propertyTable17 = {Transparency = 0.35}
-                                                    local quad10 = Enum.EasingStyle.Quad
-                                                    local out18 = Enum.EasingDirection.Out
-                                                    local v794 = v759 + 0.06
-                                                    newTweenInfo11 = TweenInfo.new
-                                                    local v795 = pace * 0.3
-                                                    local easingStyle12 = quad10 or Enum.EasingStyle.Quint
-                                                    local out19 = out18 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance22, newTweenInfo11(v795, easingStyle12, out19, 0, false, (v794
-                                                        or 0) * pace), propertyTable17):Play()
-                                                    instance23.Visible = options.kind == "clutch"
-                                                        and 2 <= options.vs
-                                                end
-
-                                                instance24.Text = "1v" .. tostring(options.vs)
+                                                instance36.Text = v706
+                                                instance36.TextTransparency = 1
+                                                instance37.Transparency = 1
+                                                tw(instance36, 0.3, {TextTransparency = 0}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700 + 0.06)
+                                                tw(instance37, 0.3, {Transparency = 0.35}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700 + 0.06)
+                                                instance38.Visible = a375.kind == "clutch" and 2 <= a375.vs
+                                                instance39.Text = "1v" .. tostring(a375.vs)
 
                                                 do
                                                     local void3 = colors.Void
 
-                                                    if v391 then
+                                                    if v393 then
                                                         alpha3 = 0.45
                                                     else
                                                         alpha3 = 0.15
                                                     end
 
-                                                    instance23.BackgroundColor3 = v376:Lerp(void3, alpha3)
-                                                    instance23.BackgroundTransparency = 1
-                                                    instance24.TextTransparency = 1
-                                                    instance25.Scale = 0.6
+                                                    instance38.BackgroundColor3 = v377:Lerp(void3, alpha3)
+                                                    instance38.BackgroundTransparency = 1
+                                                    instance39.TextTransparency = 1
+                                                    instance40.Scale = 0.6
+                                                    tw(instance38, 0.22, {BackgroundTransparency = 0.05}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700 + 0.18)
+                                                    tw(instance39, 0.22, {TextTransparency = 0}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700 + 0.18)
+                                                    tw(instance40, 0.35, {Scale = 1}, Enum.EasingStyle.Back, Enum.EasingDirection.Out, v700 + 0.18)
                                                 end
 
                                                 do
-                                                    local propertyTable18 = {BackgroundTransparency = 0.05}
-                                                    local quad11 = Enum.EasingStyle.Quad
-                                                    local out20 = Enum.EasingDirection.Out
-                                                    local v802 = v759 + 0.18
-                                                    newTweenInfo11 = TweenInfo.new
-                                                    local v803 = pace * 0.22
-                                                    local easingStyle13 = quad11 or Enum.EasingStyle.Quint
-                                                    local out21 = out20 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance23, newTweenInfo11(v803, easingStyle13, out21, 0, false, (v802
-                                                        or 0) * pace), propertyTable18):Play()
+                                                    local newUDim = UDim.new
+                                                    local v719 = named and 24 or 6
+                                                    v108.PaddingRight = newUDim(0, v719)
+                                                    v108.PaddingLeft = UDim.new(0, 6)
+                                                    instance18.BackgroundTransparency = 1
+                                                    instance19.Color = v377
+                                                    instance19.Transparency = 1
                                                 end
 
                                                 do
-                                                    local propertyTable19 = {TextTransparency = 0}
-                                                    local quad12 = Enum.EasingStyle.Quad
-                                                    local out22 = Enum.EasingDirection.Out
-                                                    local v809 = v759 + 0.18
-                                                    newTweenInfo11 = TweenInfo.new
-                                                    local v810 = pace * 0.22
-                                                    local easingStyle14 = quad12 or Enum.EasingStyle.Quint
-                                                    local out23 = out22 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance24, newTweenInfo11(v810, easingStyle14, out23, 0, false, (v809
-                                                        or 0) * pace), propertyTable19):Play()
-                                                end
+                                                    local propertyTable15 = {}
 
-                                                do
-                                                    local v813 = {Scale = 1}
-                                                    local back = Enum.EasingStyle.Back
-                                                    local out24 = Enum.EasingDirection.Out
-                                                    local v816 = v759 + 0.18
-                                                    newTweenInfo11 = TweenInfo.new
-                                                    local v817 = pace * 0.35
-                                                    local easingStyle15 = back or Enum.EasingStyle.Quint
-                                                    local out25 = out24 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance25, newTweenInfo11(v817, easingStyle15, out25, 0, false, (v816
-                                                        or 0) * pace), v813):Play()
-                                                    v813 = UDim.new
-                                                    local v820 = named and 24 or 6
-                                                    v107.PaddingRight = v813(0, v820)
-                                                    v107.PaddingLeft = UDim.new(0, 6)
-                                                    instance19.BackgroundTransparency = 1
-                                                    instance20.Color = v376
-                                                    instance20.Transparency = 1
-                                                end
-
-                                                local propertyTable20 = {}
-
-                                                if v391 then
-                                                    backgroundTransparency = 0.3
-                                                else
-                                                    backgroundTransparency = 0.35
-                                                end
-
-                                                propertyTable20.BackgroundTransparency = backgroundTransparency
-                                                local quad13 = Enum.EasingStyle.Quad
-                                                local out26 = Enum.EasingDirection.Out
-
-                                                do
-                                                    local newTweenInfo12 = TweenInfo.new
-                                                    local v825 = pace * 0.3
-                                                    local easingStyle16 = quad13 or Enum.EasingStyle.Quint
-                                                    local out27 = out26 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance19, newTweenInfo12(v825, easingStyle16, out27, 0, false, (v759
-                                                        or 0) * pace), propertyTable20):Play()
-
-                                                    do
-                                                        local propertyTable21 = {}
-
-                                                        if v391 then
-                                                            transparency = 0.75
-                                                        else
-                                                            transparency = 0.55
-                                                        end
-
-                                                        propertyTable21.Transparency = transparency
-                                                        local quad14 = Enum.EasingStyle.Quad
-                                                        local out28 = Enum.EasingDirection.Out
-                                                        newTweenInfo12 = TweenInfo.new
-
-                                                        do
-                                                            local v831 = pace * 0.3
-                                                            local easingStyle17 = quad14 or Enum.EasingStyle.Quint
-                                                            local out29 = out28 or Enum.EasingDirection.Out
-                                                            tweenService:Create(instance20, newTweenInfo12(v831, easingStyle17, out29, 0, false, (v759
-                                                                or 0) * pace), propertyTable21):Play()
-                                                            instance19.Position = UDim2.fromOffset(0, v756 + 14)
-                                                            instance19.Visible = true
-                                                        end
+                                                    if v393 then
+                                                        backgroundTransparency = 0.3
+                                                    else
+                                                        backgroundTransparency = 0.35
                                                     end
 
-                                                    do
-                                                        local propertyTable22 = {Position = UDim2.fromOffset(0, v756)}
-                                                        local quint7 = Enum.EasingStyle.Quint
-                                                        local out30 = Enum.EasingDirection.Out
-                                                        newTweenInfo12 = TweenInfo.new
-                                                        local v837 = pace * 0.4
-                                                        local quint8 = quint7 or Enum.EasingStyle.Quint
-                                                        local out31 = out30 or Enum.EasingDirection.Out
-                                                        tweenService:Create(instance19, newTweenInfo12(v837, quint8, out31, 0, false, (v759
-                                                            or 0) * pace), propertyTable22):Play()
+                                                    propertyTable15.BackgroundTransparency = backgroundTransparency
+                                                    tw(instance18, 0.3, propertyTable15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700)
+                                                end
+
+                                                do
+                                                    local propertyTable16 = {}
+
+                                                    if v393 then
+                                                        transparency = 0.75
+                                                    else
+                                                        transparency = 0.55
                                                     end
+
+                                                    propertyTable16.Transparency = transparency
+                                                    tw(instance19, 0.3, propertyTable16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v700)
+                                                    instance18.Position = UDim2.fromOffset(0, v697 + 14)
+                                                    instance18.Visible = true
+                                                    tw(instance18, 0.4, {Position = UDim2.fromOffset(0, v697)}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, v700)
                                                 end
                                             end
                                         end
                                     end
                                 end
-
-                                instance16.Visible = not (v392 and compact) and (a375 == nil)
-
-                                if v392 then
-                                    v385 = v756 + 60 + 8
-                                else
-                                    local v840 = v401 / 2
-                                    local v841 = compact and not visible and 0 or 6
-                                    v385 = v840 + v841
-                                end
                             end
 
-                            local v842 = if v392 then v382 + 0.24 else v381 + 0.38
+                            parent5.Visible = not (v394 and compact) and (a376 == nil)
+
+                            if v394 then
+                                v386 = v697 + 60 + 8
+                            else
+                                local v722 = v403 / 2
+                                local v723 = compact and not visible and 0 or 6
+                                v386 = v722 + v723
+                            end
+                        end
+
+                        do
+                            local v724 = if v394 then v383 + 0.24 else v382 + 0.38
                             ui8.Scale = visible and 1.3 or 1
-                            instance16.Position = UDim2.fromOffset(0, v385 + 16)
+                            parent5.Position = UDim2.fromOffset(0, v386 + 16)
 
                             do
                                 local ally = colors.Ally
-                                instance40.Text = tostring(a370)
-                                instance40.Position = UDim2.new()
-                                instance40.TextColor3 = ally
+                                instance30.Text = tostring(a371)
+                                instance30.Position = UDim2.new()
+                                instance30.TextColor3 = ally
                             end
 
-                            instance40.TextTransparency = 0
-                            instance41.Visible = false
+                            instance30.TextTransparency = 0
+                            instance31.Visible = false
 
                             do
                                 local enemy = colors.Enemy
-                                instance43.Text = tostring(a371)
-                                instance43.Position = UDim2.new()
-                                instance43.TextColor3 = enemy
+                                instance33.Text = tostring(a372)
+                                instance33.Position = UDim2.new()
+                                instance33.TextColor3 = enemy
                             end
 
-                            instance43.TextTransparency = 0
-                            instance44.Visible = false
+                            instance33.TextTransparency = 0
+                            instance34.Visible = false
 
-                            for _, instance38 in {instance40, instance43} do
-                                instance38.TextTransparency = 1
-
-                                do
-                                    local propertyTable23 = {TextTransparency = 0}
-                                    local quad15 = Enum.EasingStyle.Quad
-                                    local out32 = Enum.EasingDirection.Out
-                                    local newTweenInfo13 = TweenInfo.new
-                                    local v851 = pace * 0.3
-                                    local easingStyle18 = quad15 or Enum.EasingStyle.Quint
-                                    local out33 = out32 or Enum.EasingDirection.Out
-                                    tweenService:Create(instance38, newTweenInfo13(v851, easingStyle18, out33, 0, false, (v842
-                                        or 0) * pace), propertyTable23):Play()
-                                end
+                            for _, instance44 in {instance30, instance33} do
+                                instance44.TextTransparency = 1
+                                tw(instance44, 0.3, {TextTransparency = 0}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v724)
                             end
 
-                            instance17.BackgroundTransparency = 1
+                            instance16.BackgroundTransparency = 1
+                            tw(instance16, 0.3, {BackgroundTransparency = 0.2}, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, v724)
+                            tw(parent5, 0.34, {Position = UDim2.fromOffset(0, v386)}, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, v724)
 
                             do
-                                local propertyTable24 = {BackgroundTransparency = 0.2}
-                                local quad16 = Enum.EasingStyle.Quad
-                                local out34 = Enum.EasingDirection.Out
-                                local newTweenInfo14 = TweenInfo.new
-                                local v858 = pace * 0.3
-                                local easingStyle19 = quad16 or Enum.EasingStyle.Quint
-                                local out35 = out34 or Enum.EasingDirection.Out
-                                tweenService:Create(instance17, newTweenInfo14(v858, easingStyle19, out35, 0, false, (v842
-                                    or 0) * pace), propertyTable24):Play()
-                            end
+                                local v729 = v724 + 0.24
 
-                            local propertyTable25 = {Position = UDim2.fromOffset(0, v385)}
-
-                            do
-                                local v862 = Enum.EasingStyle.Quint
-                                local out36 = Enum.EasingDirection.Out
-                                local newTweenInfo15 = TweenInfo.new
-                                local v865 = pace * 0.34
-                                local v866 = v862 or Enum.EasingStyle.Quint
-
-                                do
-                                    local out37 = out36 or Enum.EasingDirection.Out
-                                    tweenService:Create(instance16, newTweenInfo15(v865, v866, out37, 0, false, (v842
-                                        or 0) * pace), propertyTable25):Play()
-
-                                    do
-                                        local v868 = v842 + 0.24
-
-                                        local v869 = function()
-                                            --[[
-                                              line: 1303
-                                              upvalues:
-                                                v389 (copy, index: 1)
-                                                count (ref,  index: 2)
-                                                a368 (copy, index: 3)
-                                                a370 (copy, index: 4)
-                                                rollDigit (copy, index: 5)
-                                                v89 (copy, index: 6)
-                                                instance40 (copy, index: 7)
-                                                instance41 (copy, index: 8)
-                                                instance42 (copy, index: 9)
-                                                colors (copy, index: 10)
-                                                a369 (copy, index: 11)
-                                                a371 (copy, index: 12)
-                                                v93 (copy, index: 13)
-                                                instance43 (copy, index: 14)
-                                                instance44 (copy, index: 15)
-                                                instance45 (copy, index: 16)
-                                            ]]
-                                            if v389 ~= count then
-                                                return
-                                            end
-
-                                            if a368 ~= a370 then
-                                                rollDigit(v89, instance40, instance41, instance42, a368, colors.Ally)
-                                            end
-
-                                            if a369 ~= a371 then
-                                                rollDigit(v93, instance43, instance44, instance45, a369, colors.Enemy)
-                                            end
-                                        end
-
-                                        task.delay(v868 * pace, v869)
-                                    end
-
-                                    parent5.Visible = visible
-
-                                    if visible then
-                                        do
-                                            local v870
-                                            parent5.Position = UDim2.fromOffset(0, v385 + 116)
-
-                                            do
-                                                local v871 = state.Match
-                                                v871 = v871 and v871.teams and v871.teams[state.MyTeam()]
-
-                                                if a375 then
-                                                    v870 = a375.podium
-                                                else
-                                                    v870 = v871 and v871.members or {}
-                                                end
-                                            end
-
-                                            do
-                                                local v872 = math.min(#v870, #v99)
-
-                                                for v873, v874 in v99 do
-                                                    do
-                                                        local v875 = v870[v873]
-                                                        v874.frame.Visible = v875 ~= nil
-
-                                                        if v875 then
-                                                            local v876
-
-                                                            do
-                                                                local v877
-                                                                v874.name.Text = tostring((v875.name or "?"))
-
-                                                                do
-                                                                    local name = v874.name
-
-                                                                    if v875.id == state.MyId() then
-                                                                        v876 = theme.Lighten(colors.Accent, 0.2)
-                                                                    else
-                                                                        v876 = colors.Text
-                                                                    end
-
-                                                                    name.TextColor3 = v876
-                                                                end
-
-                                                                do
-                                                                    local stroke = v874.stroke
-
-                                                                    if a375 then
-                                                                        if v875.id == state.MyId() then
-                                                                            v877 = colors.Ally
-                                                                        else
-                                                                            v877 = if v875.id == a373 then colors.Gold else colors.Enemy
-                                                                        end
-                                                                    else
-                                                                        v877 = if v391 then colors.TextMuted else v376
-                                                                    end
-
-                                                                    stroke.Color = v877
-                                                                end
-                                                            end
-
-                                                            v874.star.Visible = a373 ~= nil
-                                                                and v875.id == a373
-                                                                and (not v391 or a375 ~= nil)
-                                                            local position = UDim2.new(0.5, (v873 - ((v872 + 1) / 2)) * 150, 0, 0)
-                                                            v874.frame.Position = position + UDim2.fromOffset(0, 60)
-                                                            ui.GetScaleObj(v874.frame).Scale = 0
-                                                            local frame = v874.frame
-                                                            local propertyTable26 = {Position = position}
-                                                            local back = Enum.EasingStyle.Back
-                                                            local out38 = Enum.EasingDirection.Out
-                                                            local v885 = v381 + 0.75 + v873 * 0.09
-
-                                                            do
-                                                                local newTweenInfo16 = TweenInfo.new
-                                                                local v887 = pace * 0.5
-                                                                local _ = back or Enum.EasingStyle.Quint
-                                                                local out39 = out38 or Enum.EasingDirection.Out
-
-                                                                do
-                                                                    local v890
-                                                                    tweenService:Create(frame, newTweenInfo16(v887, v890, out39, 0, false, (v885
-                                                                        or 0) * pace), propertyTable26):Play()
-                                                                end
-
-                                                                do
-                                                                    local instance39 = ui.GetScaleObj(v874.frame)
-                                                                    local propertyTable27 = {Scale = 1}
-                                                                    local back2 = Enum.EasingStyle.Back
-                                                                    local out40 = Enum.EasingDirection.Out
-                                                                    local v895 = v381 + 0.75 + v873 * 0.09
-                                                                    newTweenInfo16 = TweenInfo.new
-                                                                    local v896 = pace * 0.5
-                                                                    local _ = back2 or Enum.EasingStyle.Quint
-                                                                    out39 = out40 or Enum.EasingDirection.Out
-
-                                                                    do
-                                                                        local v898
-                                                                        tweenService:Create(instance39, newTweenInfo16(v896, v898, out39, 0, false, (v895
-                                                                            or 0) * pace), propertyTable27):Play()
-                                                                    end
-                                                                end
-                                                            end
-
-                                                            local img = v874.img
-                                                            local color3 = if v391 then Color3.fromRGB(170, 170, 170) else Color3.new(1, 1, 1)
-                                                            portraitWhenGrown(img, v875, color3, (v381 + 0.75 + (v873 * 0.09)) + 0.52, v389)
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        end
-
-                                        if v390 then
-                                            do
-                                                local v901 = function()
-                                                    --[[
-                                                      line: 1342
-                                                      upvalues:
-                                                        v389 (copy, index: 1)
-                                                        count (ref,  index: 2)
-                                                        burst (copy, index: 3)
-                                                        colors (copy, index: 4)
-                                                    ]]
-                                                    if v389 == count then
-                                                        burst(22, colors.Gold, 900, 120, 700, {sparkChance = 0.3, grav = 620, drag = 1.6, lifeMult = 1.5})
-                                                    end
-                                                end
-
-                                                task.delay(pace * 1.05, v901)
-                                            end
-                                        end
-                                    end
-                                end
-
-                                if v393 and options then
-                                    do
-                                        do
-                                            local v902 = options
-                                            local v903 = -v401 / 2 - 6
-                                            instance28.Text = v393.text
-                                            local newColorSequence = ColorSequence.new
-                                            local text = colors.Text
-                                            local lighten = theme.Lighten
-                                            local v907 = v390 and 0.5 or 0.7
-                                            ui13.Color = newColorSequence(text, lighten(v376, v907))
-                                            instance28.TextTransparency = 1
-                                            instance29.Transparency = 1
-
-                                            do
-                                                local propertyTable28 = {TextTransparency = 0}
-                                                local quad17 = Enum.EasingStyle.Quad
-                                                local out41 = Enum.EasingDirection.Out
-                                                local newTweenInfo17 = TweenInfo.new
-                                                local v912 = pace * 0.25
-                                                local easingStyle20 = quad17 or Enum.EasingStyle.Quint
-                                                local out42 = out41 or Enum.EasingDirection.Out
-                                                tweenService:Create(instance28, newTweenInfo17(v912, easingStyle20, out42, 0, false, 0.7 * pace), propertyTable28):Play()
-                                            end
-
-                                            do
-                                                local propertyTable29 = {Transparency = 0.4}
-                                                local quad18 = Enum.EasingStyle.Quad
-                                                local out43 = Enum.EasingDirection.Out
-                                                newTweenInfo15 = TweenInfo.new
-                                                local v918 = pace * 0.25
-                                                local easingStyle21 = quad18 or Enum.EasingStyle.Quint
-                                                local out44 = out43 or Enum.EasingDirection.Out
-                                                tweenService:Create(instance29, newTweenInfo15(v918, easingStyle21, out44, 0, false, 0.7 * pace), propertyTable29):Play()
-                                            end
-
-                                            do
-                                                local named = v393.named
-                                                instance30.Visible = named
-                                                v143.holder.Visible = named
-                                                instance31.Visible = named
-                                                local v922 = named
-                                                if v922 then
-                                                    local v923 = false
-                                                    v922 = if v902.kind == "clutch" then 2 <= v902.vs else v923
-                                                end
-
-                                                instance33.Visible = v922
-
-                                                if named then
-                                                    instance30.BackgroundColor3 = v376
-                                                    instance30.BackgroundTransparency = 1
-                                                    local propertyTable30 = {BackgroundTransparency = 0.15}
-                                                    local quad19 = Enum.EasingStyle.Quad
-                                                    local out45 = Enum.EasingDirection.Out
-                                                    local newTweenInfo18 = TweenInfo.new
-                                                    local v928 = pace * 0.25
-                                                    local easingStyle22 = quad19 or Enum.EasingStyle.Quint
-                                                    local out46 = out45 or Enum.EasingDirection.Out
-                                                    tweenService:Create(instance30, newTweenInfo18(v928, easingStyle22, out46, 0, false, 0.7799999999999999 * pace), propertyTable30):Play()
-                                                    local v931 = if v902.id then state.FindMember(v902.id) else nil
-                                                    local v932 = v931
-                                                        or {userId = false, id = v902.id or "", name = v902.name
-                                                            or ""}
-                                                    v143.stroke.Color = if v391 then v376:Lerp(colors.Void, 0.2) else v376
-                                                    v143.scale.Scale = 0
-                                                    local scale = v143.scale
-                                                    local propertyTable31 = {Scale = 1}
-                                                    local back = Enum.EasingStyle.Back
-                                                    local out47 = Enum.EasingDirection.Out
-
-                                                    local newTweenInfo19 = TweenInfo.new
-                                                    local v938 = pace * 0.4
-                                                    local easingStyle23 = back or Enum.EasingStyle.Quint
-                                                    local out48 = out47 or Enum.EasingDirection.Out
-                                                    tweenService:Create(scale, newTweenInfo19(v938, easingStyle23, out48, 0, false, 0.7999999999999999 * pace), propertyTable31):Play()
-
-                                                    do
-                                                        local img = v143.img
-                                                        local color3 = if v391 then Color3.fromRGB(200, 200, 200) else Color3.new(1, 1, 1)
-
-                                                        do
-                                                            local alpha4
-                                                            portraitWhenGrown(img, v932, color3, 1.22, v389)
-
-                                                            do
-                                                                local v944 = v902.name
-                                                                    or tostring((v932.name or ""))
-                                                                instance31.Text = v944
-                                                                instance31.TextTransparency = 1
-                                                                instance32.Transparency = 1
-                                                            end
-
-                                                            do
-                                                                local propertyTable32 = {TextTransparency = 0}
-                                                                local quad20 = Enum.EasingStyle.Quad
-                                                                local out49 = Enum.EasingDirection.Out
-                                                                newTweenInfo19 = TweenInfo.new
-                                                                local v948 = pace * 0.3
-                                                                local easingStyle24 = quad20 or Enum.EasingStyle.Quint
-                                                                local out50 = out49 or Enum.EasingDirection.Out
-                                                                tweenService:Create(instance31, newTweenInfo19(v948, easingStyle24, out50, 0, false, 0.84 * pace), propertyTable32):Play()
-                                                            end
-
-                                                            do
-                                                                local propertyTable33 = {Transparency = 0.35}
-                                                                local quad21 = Enum.EasingStyle.Quad
-                                                                local out51 = Enum.EasingDirection.Out
-                                                                newTweenInfo19 = TweenInfo.new
-                                                                local v954 = pace * 0.3
-                                                                local easingStyle25 = quad21 or Enum.EasingStyle.Quint
-                                                                local out52 = out51 or Enum.EasingDirection.Out
-                                                                tweenService:Create(instance32, newTweenInfo19(v954, easingStyle25, out52, 0, false, 0.84 * pace), propertyTable33):Play()
-                                                                instance34.Text = "1v" .. tostring(v902.vs)
-                                                            end
-
-                                                            do
-                                                                local void4 = colors.Void
-
-                                                                if v391 then
-                                                                    alpha4 = 0.45
-                                                                else
-                                                                    alpha4 = 0.15
-                                                                end
-
-                                                                instance33.BackgroundColor3 = v376:Lerp(void4, alpha4)
-                                                                instance33.BackgroundTransparency = 1
-                                                                instance34.TextTransparency = 1
-                                                                instance35.Scale = 0.6
-                                                            end
-                                                        end
-
-                                                        do
-                                                            local propertyTable34 = {BackgroundTransparency = 0.05}
-                                                            local quad22 = Enum.EasingStyle.Quad
-                                                            local out53 = Enum.EasingDirection.Out
-                                                            newTweenInfo19 = TweenInfo.new
-                                                            local v961 = pace * 0.22
-                                                            local easingStyle26 = quad22 or Enum.EasingStyle.Quint
-                                                            local out54 = out53 or Enum.EasingDirection.Out
-                                                            tweenService:Create(instance33, newTweenInfo19(v961, easingStyle26, out54, 0, false, 0.8999999999999999 * pace), propertyTable34):Play()
-                                                        end
-
-                                                        do
-                                                            local propertyTable35 = {TextTransparency = 0}
-                                                            local quad23 = Enum.EasingStyle.Quad
-                                                            local out55 = Enum.EasingDirection.Out
-                                                            newTweenInfo19 = TweenInfo.new
-                                                            local v967 = pace * 0.22
-                                                            local easingStyle27 = quad23 or Enum.EasingStyle.Quint
-                                                            local out56 = out55 or Enum.EasingDirection.Out
-                                                            tweenService:Create(instance34, newTweenInfo19(v967, easingStyle27, out56, 0, false, 0.8999999999999999 * pace), propertyTable35):Play()
-                                                        end
-
-                                                        do
-                                                            local propertyTable36 = {Scale = 1}
-                                                            local back3 = Enum.EasingStyle.Back
-                                                            local out57 = Enum.EasingDirection.Out
-                                                            local newTweenInfo20 = TweenInfo.new
-                                                            local v974 = pace * 0.35
-                                                            local easingStyle28 = back3 or Enum.EasingStyle.Quint
-
-                                                            do
-                                                                local out58 = out57 or Enum.EasingDirection.Out
-                                                                tweenService:Create(instance35, newTweenInfo20(v974, easingStyle28, out58, 0, false, 0.8999999999999999 * pace), propertyTable36):Play()
-                                                            end
-                                                        end
-                                                    end
-                                                end
-
-                                                instance27.Position = UDim2.fromOffset(0, v903 + 16)
-                                                instance27.Visible = true
-                                                v922 = {Position = UDim2.fromOffset(0, v903)}
-                                                local quint9 = Enum.EasingStyle.Quint
-                                                local out59 = Enum.EasingDirection.Out
-
-                                                do
-                                                    local newTweenInfo21 = TweenInfo.new
-                                                    local v980 = pace * 0.4
-                                                    local quint10 = quint9 or Enum.EasingStyle.Quint
-
-                                                    do
-                                                        local out60 = out59
-
-                                                        if out60 then
-                                                            v862 = v922
-                                                        else
-                                                            out60 = Enum.EasingDirection.Out
-                                                            v862 = v922
-                                                        end
-
-                                                        tweenService:Create(instance27, newTweenInfo21(v980, quint10, out60, 0, false, 0.7 * pace), v862):Play()
-
-                                                        do
-                                                            local v983 = function()
-                                                                --[[
-                                                                  line: 1392
-                                                                  upvalues:
-                                                                    v389 (copy, index: 1)
-                                                                    count (ref,  index: 2)
-                                                                    instance27 (copy, index: 3)
-                                                                    ui12 (copy, index: 4)
-                                                                    instance26 (copy, index: 5)
-                                                                    startValue (copy, index: 6)
-                                                                    v376 (copy, index: 7)
-                                                                    v903 (copy, index: 8)
-                                                                    v391 (copy, index: 9)
-                                                                    tweenService (copy, index: 10)
-                                                                    pace (ref,  index: 11)
-                                                                    v393 (copy, index: 12)
-                                                                    named (copy, index: 13)
-                                                                    burst (copy, index: 14)
-                                                                    colors (copy, index: 15)
-                                                                    theme (copy, index: 16)
-                                                                    v902 (copy, index: 17)
-                                                                    volume (copy, index: 18)
-                                                                    result (ref,  index: 19)
-                                                                ]]
-                                                                local imageTransparency
-                                                                local v985
-
-                                                                if v389 ~= count then
-                                                                    return
-                                                                end
-
-                                                                local v986 = instance27.AbsoluteSize.X / 900
-                                                                local v987 = not (0 < v986) and 420
-                                                                    or ui12.AbsoluteContentSize.X / v986
-                                                                instance26.ImageColor3 = startValue:Lerp(v376, 0.25)
-                                                                instance26.Position = UDim2.fromOffset(0, v903 - 42)
-                                                                instance26.Size = UDim2.fromOffset(v987 * 0.5, 92)
-                                                                instance26.ImageTransparency = 1
-                                                                local propertyTable = {Size = UDim2.fromOffset(v987 + 260, 92)}
-
-                                                                if v391 then
-                                                                    imageTransparency = 0.3
-                                                                    imageTransparency = v393
-                                                                else
-                                                                    imageTransparency = 0.15
-                                                                    imageTransparency = v393
-                                                                end
-
-                                                                propertyTable.ImageTransparency = imageTransparency
-                                                                tweenService:Create(instance26, TweenInfo.new(pace * 0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-                                                                local v989 = imageTransparency.width * 0.58
-                                                                local v990 = named and 260 or 0
-                                                                local x = v989 + v990
-                                                                local v992 = v391 and 6 or 16
-                                                                local v993 = if v391 then v376:Lerp(colors.Void, 0.3) else theme.Lighten(v376, 0.3)
-
-                                                                if v391 then
-                                                                    v985 = 360
-                                                                    v985 = v902
-                                                                else
-                                                                    v985 = 800
-                                                                    v985 = v902
-                                                                end
-
-                                                                burst(v992, v993, x, 50, v985, {sparkChance = 0.7})
-                                                                local kind = v985.kind
-                                                                local volume2 = volume * 0.75
-
-                                                                if kind ~= "ace" and kind ~= "teamace" then
-                                                                    if kind ~= "clutch" then
-                                                                        local v996 = {volume = volume2}
-
-                                                                        if result then
-                                                                            pcall(result.Play, "UI/Card_Reveal", nil, v996)
-                                                                        end
-                                                                    else
-                                                                        local v997 = {volume = volume2 * 0.8}
-
-                                                                        if result then
-                                                                            pcall(result.Play, "Match/Final_Round", nil, v997)
-                                                                        end
-                                                                    end
-                                                                else
-                                                                    local v998 = {volume = volume2}
-
-                                                                    if result then
-                                                                        pcall(result.Play, "Kill_Triple", nil, v998)
-                                                                    end
-                                                                end
-                                                            end
-
-                                                            task.delay(pace * 0.7, v983)
-                                                        end
-                                                    end
-                                                end
-                                            end
-                                        end
-                                    end
-                                end
-                            end
-
-                            if visible then
-                                v386 = 3.35
-                            elseif v392 then
-                                v386 = v391 and 2.95 or 2.85
-                            else
-                                v386 = v391 and 2.05 or 1.95
-                            end
-
-                            do
-                                local v999 = function()
+                                local v730 = function()
                                     --[[
-                                      line: 1421
+                                      line: 1306
                                       upvalues:
-                                        v389 (copy, index: 1)
+                                        v391 (copy, index: 1)
                                         count (ref,  index: 2)
-                                        instance6 (copy, index: 3)
-                                        v400 (copy, index: 4)
-                                        v401 (copy, index: 5)
-                                        tweenService (copy, index: 6)
-                                        pace (ref,  index: 7)
-                                        instance8 (copy, index: 8)
-                                        instance7 (copy, index: 9)
-                                        instance11 (copy, index: 10)
-                                        instance12 (copy, index: 11)
-                                        instance14 (copy, index: 12)
-                                        instance15 (copy, index: 13)
-                                        instance40 (copy, index: 14)
-                                        instance43 (copy, index: 15)
-                                        instance17 (copy, index: 16)
-                                        v392 (copy, index: 17)
-                                        instance19 (copy, index: 18)
-                                        v393 (copy, index: 19)
-                                        ceremonyFade (copy, index: 20)
-                                        visible (copy, index: 21)
-                                        v99 (copy, index: 22)
-                                        ui (copy, index: 23)
-                                        instance (copy, index: 24)
-                                        instance3 (copy, index: 25)
-                                        screenFxOut (copy, index: 26)
-                                        active (ref,  index: 27)
-                                        v191 (ref,  index: 28)
-                                        a23 (copy, index: 29)
-                                        v150 (copy, index: 30)
-                                        instance27 (copy, index: 31)
-                                        instance18 (copy, index: 32)
-                                        instance26 (copy, index: 33)
-                                        parent4 (copy, index: 34)
-                                        instance9 (copy, index: 35)
-                                        parent (copy, index: 36)
-                                        ui15 (ref,  index: 37)
-                                        ui16 (ref,  index: 38)
+                                        a369 (copy, index: 3)
+                                        a371 (copy, index: 4)
+                                        rollDigit (copy, index: 5)
+                                        v89 (copy, index: 6)
+                                        instance30 (copy, index: 7)
+                                        instance31 (copy, index: 8)
+                                        instance32 (copy, index: 9)
+                                        colors (copy, index: 10)
+                                        a370 (copy, index: 11)
+                                        a372 (copy, index: 12)
+                                        v93 (copy, index: 13)
+                                        instance33 (copy, index: 14)
+                                        instance34 (copy, index: 15)
+                                        instance35 (copy, index: 16)
                                     ]]
-                                    if v389 ~= count then
+                                    if v391 ~= count then
                                         return
                                     end
 
-                                    instance6.AnchorPoint = Vector2.new(1, 0.5)
-                                    instance6.Position = UDim2.fromOffset(v400 / 2, 0)
-                                    local propertyTable = {ImageTransparency = 0.6, Size = UDim2.fromOffset(0, v401)}
-                                    local quint = Enum.EasingStyle.Quint
-                                    local inValue = Enum.EasingDirection.In
-                                    local newTweenInfo = TweenInfo.new
-                                    local v1004 = pace * 0.28
-                                    local quint2 = quint or Enum.EasingStyle.Quint
-                                    local easingDirection = inValue or Enum.EasingDirection.Out
-                                    tweenService:Create(instance6, newTweenInfo(v1004, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
-                                    local propertyTable2 = {BackgroundTransparency = 1}
-                                    local quad = Enum.EasingStyle.Quad
-                                    local newTweenInfo2 = TweenInfo.new
-                                    local v1010 = pace * 0.2
-                                    local easingStyle = quad or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance8, newTweenInfo2(v1010, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
-                                    local propertyTable3 = {ImageTransparency = 1, Size = UDim2.fromOffset(v400 * 1.3, v401 * 1.2)}
-                                    local quad2 = Enum.EasingStyle.Quad
-                                    local newTweenInfo3 = TweenInfo.new
-                                    local v1015 = pace * 0.3
-                                    local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance7, newTweenInfo3(v1015, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
-
-                                    for _, instance2 in {instance11, instance12} do
-                                        local propertyTable4 = {TextTransparency = 1, Position = instance2.Position - UDim2.fromOffset(0, 18)}
-                                        local quint3 = Enum.EasingStyle.Quint
-                                        local inValue2 = Enum.EasingDirection.In
-                                        local newTweenInfo4 = TweenInfo.new
-                                        local v1023 = pace * 0.24
-                                        local quint4 = quint3 or Enum.EasingStyle.Quint
-                                        local easingDirection2 = inValue2 or Enum.EasingDirection.Out
-                                        tweenService:Create(instance2, newTweenInfo4(v1023, quint4, easingDirection2, 0, false, 0 * pace), propertyTable4):Play()
+                                    if a369 ~= a371 then
+                                        rollDigit(v89, instance30, instance31, instance32, a369, colors.Ally)
                                     end
 
-                                    local propertyTable5 = {TextTransparency = 1}
-                                    local quad3 = Enum.EasingStyle.Quad
-                                    local newTweenInfo5 = TweenInfo.new
-                                    local v1029 = pace * 0.2
-                                    local easingStyle3 = quad3 or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance14, newTweenInfo5(v1029, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
-                                    local propertyTable6 = {Transparency = 1}
-                                    local quad4 = Enum.EasingStyle.Quad
-                                    local newTweenInfo6 = TweenInfo.new
-                                    local v1034 = pace * 0.2
-                                    local easingStyle4 = quad4 or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance15, newTweenInfo6(v1034, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable6):Play()
-
-                                    for _, instance4 in {instance40, instance43} do
-                                        local easingStyle5
-                                        local propertyTable7 = {TextTransparency = 1}
-                                        local quad5 = Enum.EasingStyle.Quad
-                                        local newTweenInfo7 = TweenInfo.new
-                                        local v1042 = pace * 0.2
-                                        easingStyle5 = if const quad6 = quad5 then quad6 else Enum.EasingStyle.Quint
-                                        tweenService:Create(instance4, newTweenInfo7(v1042, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable7):Play()
+                                    if a370 ~= a372 then
+                                        rollDigit(v93, instance33, instance34, instance35, a370, colors.Enemy)
                                     end
-
-                                    local propertyTable8 = {BackgroundTransparency = 1}
-                                    local quad7 = Enum.EasingStyle.Quad
-                                    local newTweenInfo8 = TweenInfo.new
-                                    local v1047 = pace * 0.2
-                                    local easingStyle6 = quad7 or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance17, newTweenInfo8(v1047, easingStyle6, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable8):Play()
-
-                                    if v392 then
-                                        local propertyTable9 = {Position = instance19.Position + UDim2.fromOffset(0, -10)}
-                                        local quint5 = Enum.EasingStyle.Quint
-                                        local inValue3 = Enum.EasingDirection.In
-                                        v1047 = TweenInfo.new
-                                        local v1052 = pace * 0.25
-                                        local quint6 = quint5 or Enum.EasingStyle.Quint
-                                        local easingDirection3 = inValue3 or Enum.EasingDirection.Out
-                                        tweenService:Create(instance19, v1047(v1052, quint6, easingDirection3, 0, false, 0 * pace), propertyTable9):Play()
-                                    end
-
-                                    if v392 or v393 then
-                                        ceremonyFade(0.25)
-                                    end
-
-                                    if visible then
-                                        for _, v1056 in v99 do
-                                            local frame = v1056.frame
-                                            local propertyTable10 = {Position = v1056.frame.Position + UDim2.fromOffset(0, 40)}
-                                            local quint7 = Enum.EasingStyle.Quint
-                                            local inValue4 = Enum.EasingDirection.In
-                                            local newTweenInfo9 = TweenInfo.new
-                                            local v1062 = pace * 0.25
-                                            local _ = quint7 or Enum.EasingStyle.Quint
-                                            local easingDirection4 = inValue4 or Enum.EasingDirection.Out
-                                            local v1065
-                                            tweenService:Create(frame, newTweenInfo9(v1062, v1065, easingDirection4, 0, false, 0 * pace), propertyTable10):Play()
-                                            local instance5 = ui.GetScaleObj(v1056.frame)
-                                            local propertyTable11 = {Scale = 0}
-                                            local quint8 = Enum.EasingStyle.Quint
-                                            local inValue5 = Enum.EasingDirection.In
-                                            newTweenInfo9 = TweenInfo.new
-                                            local v1070 = pace * 0.25
-                                            local _ = quint8 or Enum.EasingStyle.Quint
-                                            local easingDirection5 = inValue5 or Enum.EasingDirection.Out
-                                            local v1073
-                                            tweenService:Create(instance5, newTweenInfo9(v1070, v1073, easingDirection5, 0, false, 0 * pace), propertyTable11):Play()
-                                        end
-
-                                        local propertyTable12 = {BackgroundTransparency = 1}
-                                        local quad8 = Enum.EasingStyle.Quad
-                                        local newTweenInfo10 = TweenInfo.new
-                                        local v1077 = pace * 0.4
-                                        local easingStyle7 = quad8 or Enum.EasingStyle.Quint
-                                        tweenService:Create(instance, newTweenInfo10(v1077, easingStyle7, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable12):Play()
-                                    end
-
-                                    local propertyTable13 = {ImageTransparency = 1}
-                                    local quad9 = Enum.EasingStyle.Quad
-                                    local newTweenInfo11 = TweenInfo.new
-                                    local v1082 = pace * 0.45
-                                    local easingStyle8 = quad9 or Enum.EasingStyle.Quint
-                                    tweenService:Create(instance3, newTweenInfo11(v1082, easingStyle8, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable13):Play()
-                                    screenFxOut(0.45)
-
-                                    local v1084 = function()
-                                        --[[
-                                          line: 1454
-                                          upvalues:
-                                            v389 (copy, index: 1)
-                                            count (ref,  index: 2)
-                                            active (ref,  index: 3)
-                                            v191 (ref,  index: 4)
-                                            a23 (copy, index: 5)
-                                            v150 (copy, index: 6)
-                                            instance19 (copy, index: 7)
-                                            instance27 (copy, index: 8)
-                                            instance18 (copy, index: 9)
-                                            instance26 (copy, index: 10)
-                                            instance11 (copy, index: 11)
-                                            instance12 (copy, index: 12)
-                                            parent4 (copy, index: 13)
-                                            instance9 (copy, index: 14)
-                                            parent (copy, index: 15)
-                                            ui15 (ref,  index: 16)
-                                            ui16 (ref,  index: 17)
-                                        ]]
-                                        if v389 == count then
-                                            active = false
-
-                                            if v191 then
-                                                a23.SetHudHidden("Celebrate", false)
-                                            end
-
-                                            v191 = false
-                                            v150:Clear()
-                                            instance19.Visible = false
-                                            instance27.Visible = false
-                                            instance18.ImageTransparency = 1
-                                            instance26.ImageTransparency = 1
-
-                                            for _, v1086 in {instance11, instance12, parent4, instance9} do
-                                                v1086.MaxVisibleGraphemes = -1
-                                            end
-
-                                            parent.Visible = false
-
-                                            if ui15 then
-                                                ui15:Destroy()
-                                                ui15 = nil
-                                            end
-
-                                            if ui16 then
-                                                ui16:Destroy()
-                                                ui16 = nil
-                                            end
-                                        end
-                                    end
-
-                                    task.delay(pace * 0.48, v1084)
                                 end
 
-                                task.delay(v386 * pace, v999)
+                                task.delay(v729 * pace, v730)
                             end
+
+                            parent6.Visible = visible
+
+                            if visible then
+                                do
+                                    local v731
+
+                                    do
+                                        parent6.Position = UDim2.fromOffset(0, v386 + 116)
+                                        local match = state.Match
+                                        local team = match and match.teams and match.teams[state.MyTeam()]
+
+                                        if a376 then
+                                            v731 = a376.podium
+                                        else
+                                            v731 = team and team.members or {}
+                                        end
+                                    end
+
+                                    do
+                                        local v734 = math.min(#v731, #v100)
+
+                                        for v735, v736 in v100 do
+                                            do
+                                                local v737 = v731[v735]
+                                                v736.frame.Visible = v737 ~= nil
+
+                                                if v737 then
+                                                    local v738
+
+                                                    do
+                                                        local v739
+                                                        v736.name.Text = tostring((v737.name or "?"))
+                                                        PlayerCard.SetTitle(v736.title, PlayerCard.TitleOf(v737))
+
+                                                        do
+                                                            local name = v736.name
+
+                                                            if v737.id == state.MyId() then
+                                                                v738 = theme.Lighten(colors.Accent, 0.2)
+                                                            else
+                                                                v738 = colors.Text
+                                                            end
+
+                                                            name.TextColor3 = v738
+                                                        end
+
+                                                        do
+                                                            local stroke = v736.stroke
+
+                                                            if a376 then
+                                                                if v737.id == state.MyId() then
+                                                                    v739 = colors.Ally
+                                                                else
+                                                                    v739 = if v737.id == a374 then colors.Gold else colors.Enemy
+                                                                end
+                                                            else
+                                                                v739 = if v393 then colors.TextMuted else v377
+                                                            end
+
+                                                            stroke.Color = v739
+                                                        end
+                                                    end
+
+                                                    v736.star.Visible = a374 ~= nil
+                                                        and v737.id == a374
+                                                        and (not v393 or a376 ~= nil)
+
+                                                    do
+                                                        local position = UDim2.new(0.5, (v735 - ((v734 + 1) / 2)) * 150, 0, 0)
+                                                        v736.frame.Position = position + UDim2.fromOffset(0, 60)
+                                                        ui.GetScaleObj(v736.frame).Scale = 0
+                                                        tw(v736.frame, 0.5, {Position = position}, Enum.EasingStyle.Back, Enum.EasingDirection.Out, v382 + 0.75 + (v735 * 0.09))
+                                                    end
+
+                                                    do
+                                                        local propertyTable17 = {Scale = 1}
+                                                        tw(ui.GetScaleObj(v736.frame), 0.5, propertyTable17, Enum.EasingStyle.Back, Enum.EasingDirection.Out, v382 + 0.75 + (v735 * 0.09))
+                                                    end
+
+                                                    local img = v736.img
+                                                    local color3 = if v393 then Color3.fromRGB(170, 170, 170) else Color3.new(1, 1, 1)
+                                                    portraitWhenGrown(img, v737, color3, (v382 + 0.75 + (v735 * 0.09)) + 0.52, v391)
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+
+                                if v392 then
+                                    do
+                                        local v746 = function()
+                                            --[[
+                                              line: 1346
+                                              upvalues:
+                                                v391 (copy, index: 1)
+                                                count (ref,  index: 2)
+                                                burst (copy, index: 3)
+                                                colors (copy, index: 4)
+                                            ]]
+                                            if v391 == count then
+                                                burst(22, colors.Gold, 900, 120, 700, {sparkChance = 0.3, grav = 620, drag = 1.6, lifeMult = 1.5})
+                                            end
+                                        end
+
+                                        task.delay(pace * 1.05, v746)
+                                    end
+                                end
+                            end
+                        end
+
+                        if v395 and a375 then
+                            do
+                                do
+                                    local v747 = a375
+                                    local v748 = -v403 / 2 - 6
+                                    instance22.Text = v395.text
+                                    local newColorSequence = ColorSequence.new
+                                    local text = colors.Text
+                                    local lighten = theme.Lighten
+                                    local v752 = v392 and 0.5 or 0.7
+                                    ui13.Color = newColorSequence(text, lighten(v377, v752))
+                                    instance22.TextTransparency = 1
+                                    instance23.Transparency = 1
+                                    local propertyTable6 = {TextTransparency = 0}
+                                    local quad3 = Enum.EasingStyle.Quad
+                                    local out = Enum.EasingDirection.Out
+
+                                    do
+                                        local newTweenInfo4 = TweenInfo.new
+                                        local v757 = pace * 0.25
+                                        local easingStyle4 = quad3 or Enum.EasingStyle.Quint
+                                        local out3 = out or Enum.EasingDirection.Out
+                                        tweenService:Create(instance22, newTweenInfo4(v757, easingStyle4, out3, 0, false, 0.7 * pace), propertyTable6):Play()
+
+                                        do
+                                            local propertyTable7 = {Transparency = 0.4}
+                                            local quad4 = Enum.EasingStyle.Quad
+                                            local out4 = Enum.EasingDirection.Out
+                                            newTweenInfo4 = TweenInfo.new
+                                            local v763 = pace * 0.25
+                                            local easingStyle5 = quad4 or Enum.EasingStyle.Quint
+                                            local out5 = out4 or Enum.EasingDirection.Out
+                                            tweenService:Create(instance23, newTweenInfo4(v763, easingStyle5, out5, 0, false, 0.7 * pace), propertyTable7):Play()
+                                        end
+                                    end
+
+                                    do
+                                        local named = v395.named
+                                        instance24.Visible = named
+                                        v144.holder.Visible = named
+                                        instance25.Visible = named
+                                        local v767 = named
+                                        if v767 then
+                                            local v768 = false
+                                            v767 = if v747.kind == "clutch" then 2 <= v747.vs else v768
+                                        end
+
+                                        instance27.Visible = v767
+
+                                        if named then
+                                            instance24.BackgroundColor3 = v377
+                                            instance24.BackgroundTransparency = 1
+                                            local propertyTable8 = {BackgroundTransparency = 0.15}
+                                            local quad5 = Enum.EasingStyle.Quad
+                                            local out6 = Enum.EasingDirection.Out
+                                            local newTweenInfo5 = TweenInfo.new
+                                            local v773 = pace * 0.25
+                                            local easingStyle6 = quad5 or Enum.EasingStyle.Quint
+                                            local out7 = out6 or Enum.EasingDirection.Out
+                                            tweenService:Create(instance24, newTweenInfo5(v773, easingStyle6, out7, 0, false, 0.7799999999999999 * pace), propertyTable8):Play()
+                                            local v776 = if v747.id then state.FindMember(v747.id) else nil
+                                            local v777 = v776
+                                                or {userId = false, id = v747.id or "", name = v747.name or ""}
+                                            v144.stroke.Color = if v393 then v377:Lerp(colors.Void, 0.2) else v377
+                                            v144.scale.Scale = 0
+                                            local scale = v144.scale
+                                            local propertyTable9 = {Scale = 1}
+                                            local back = Enum.EasingStyle.Back
+                                            local out8 = Enum.EasingDirection.Out
+
+                                            local newTweenInfo6 = TweenInfo.new
+                                            local v783 = pace * 0.4
+                                            local easingStyle7 = back or Enum.EasingStyle.Quint
+                                            local out9 = out8 or Enum.EasingDirection.Out
+                                            tweenService:Create(scale, newTweenInfo6(v783, easingStyle7, out9, 0, false, 0.7999999999999999 * pace), propertyTable9):Play()
+
+                                            do
+                                                local img = v144.img
+                                                local color3 = if v393 then Color3.fromRGB(200, 200, 200) else Color3.new(1, 1, 1)
+
+                                                do
+                                                    local alpha4
+                                                    portraitWhenGrown(img, v777, color3, 1.22, v391)
+
+                                                    do
+                                                        local v789 = v747.name or tostring((v777.name or ""))
+                                                        instance25.Text = v789
+                                                        instance25.TextTransparency = 1
+                                                        instance26.Transparency = 1
+                                                    end
+
+                                                    do
+                                                        local propertyTable10 = {TextTransparency = 0}
+                                                        local quad6 = Enum.EasingStyle.Quad
+                                                        local out10 = Enum.EasingDirection.Out
+                                                        newTweenInfo6 = TweenInfo.new
+                                                        local v793 = pace * 0.3
+                                                        local easingStyle8 = quad6 or Enum.EasingStyle.Quint
+                                                        local out11 = out10 or Enum.EasingDirection.Out
+                                                        tweenService:Create(instance25, newTweenInfo6(v793, easingStyle8, out11, 0, false, 0.84 * pace), propertyTable10):Play()
+                                                    end
+
+                                                    do
+                                                        local propertyTable11 = {Transparency = 0.35}
+                                                        local quad7 = Enum.EasingStyle.Quad
+                                                        local out12 = Enum.EasingDirection.Out
+                                                        newTweenInfo6 = TweenInfo.new
+                                                        local v799 = pace * 0.3
+                                                        local easingStyle9 = quad7 or Enum.EasingStyle.Quint
+                                                        local out13 = out12 or Enum.EasingDirection.Out
+                                                        tweenService:Create(instance26, newTweenInfo6(v799, easingStyle9, out13, 0, false, 0.84 * pace), propertyTable11):Play()
+                                                        instance28.Text = "1v" .. tostring(v747.vs)
+                                                    end
+
+                                                    do
+                                                        local void4 = colors.Void
+
+                                                        if v393 then
+                                                            alpha4 = 0.45
+                                                        else
+                                                            alpha4 = 0.15
+                                                        end
+
+                                                        instance27.BackgroundColor3 = v377:Lerp(void4, alpha4)
+                                                        instance27.BackgroundTransparency = 1
+                                                        instance28.TextTransparency = 1
+                                                        instance29.Scale = 0.6
+                                                    end
+                                                end
+
+                                                do
+                                                    local propertyTable12 = {BackgroundTransparency = 0.05}
+                                                    local quad8 = Enum.EasingStyle.Quad
+                                                    local out14 = Enum.EasingDirection.Out
+                                                    newTweenInfo6 = TweenInfo.new
+                                                    local v806 = pace * 0.22
+                                                    local easingStyle10 = quad8 or Enum.EasingStyle.Quint
+                                                    local out15 = out14 or Enum.EasingDirection.Out
+                                                    tweenService:Create(instance27, newTweenInfo6(v806, easingStyle10, out15, 0, false, 0.8999999999999999 * pace), propertyTable12):Play()
+                                                end
+
+                                                do
+                                                    local propertyTable13 = {TextTransparency = 0}
+                                                    local quad9 = Enum.EasingStyle.Quad
+                                                    local out16 = Enum.EasingDirection.Out
+                                                    newTweenInfo6 = TweenInfo.new
+                                                    local v812 = pace * 0.22
+                                                    local easingStyle11 = quad9 or Enum.EasingStyle.Quint
+                                                    local out17 = out16 or Enum.EasingDirection.Out
+                                                    tweenService:Create(instance28, newTweenInfo6(v812, easingStyle11, out17, 0, false, 0.8999999999999999 * pace), propertyTable13):Play()
+                                                end
+
+                                                do
+                                                    local propertyTable14 = {Scale = 1}
+                                                    local back2 = Enum.EasingStyle.Back
+                                                    local out18 = Enum.EasingDirection.Out
+                                                    local newTweenInfo7 = TweenInfo.new
+                                                    local v819 = pace * 0.35
+                                                    local easingStyle12 = back2 or Enum.EasingStyle.Quint
+                                                    tweenService:Create(instance29, newTweenInfo7(v819, easingStyle12, (out18
+                                                        or Enum.EasingDirection.Out), 0, false, 0.8999999999999999 * pace), propertyTable14):Play()
+                                                end
+                                            end
+                                        end
+
+                                        instance21.Position = UDim2.fromOffset(0, v748 + 16)
+                                        instance21.Visible = true
+                                        v767 = {Position = UDim2.fromOffset(0, v748)}
+                                        local quint = Enum.EasingStyle.Quint
+                                        local out19 = Enum.EasingDirection.Out
+
+                                        do
+                                            local newTweenInfo8 = TweenInfo.new
+                                            local v824 = pace * 0.4
+                                            local quint3 = quint or Enum.EasingStyle.Quint
+
+                                            do
+                                                local out20 = out19
+
+                                                if out20 then
+                                                    v387 = v767
+                                                else
+                                                    out20 = Enum.EasingDirection.Out
+                                                    v387 = v767
+                                                end
+
+                                                tweenService:Create(instance21, newTweenInfo8(v824, quint3, out20, 0, false, 0.7 * pace), v387):Play()
+
+                                                do
+                                                    local v827 = function()
+                                                        --[[
+                                                          line: 1396
+                                                          upvalues:
+                                                            v391 (copy, index: 1)
+                                                            count (ref,  index: 2)
+                                                            instance21 (copy, index: 3)
+                                                            ui12 (copy, index: 4)
+                                                            instance20 (copy, index: 5)
+                                                            startValue (copy, index: 6)
+                                                            v377 (copy, index: 7)
+                                                            v748 (copy, index: 8)
+                                                            v393 (copy, index: 9)
+                                                            tweenService (copy, index: 10)
+                                                            pace (ref,  index: 11)
+                                                            v395 (copy, index: 12)
+                                                            named (copy, index: 13)
+                                                            burst (copy, index: 14)
+                                                            colors (copy, index: 15)
+                                                            theme (copy, index: 16)
+                                                            v747 (copy, index: 17)
+                                                            volume (copy, index: 18)
+                                                            result (ref,  index: 19)
+                                                        ]]
+                                                        local imageTransparency
+                                                        local v829
+
+                                                        if v391 ~= count then
+                                                            return
+                                                        end
+
+                                                        local v830 = instance21.AbsoluteSize.X / 900
+                                                        local v831 = not (0 < v830) and 420
+                                                            or ui12.AbsoluteContentSize.X / v830
+                                                        instance20.ImageColor3 = startValue:Lerp(v377, 0.25)
+                                                        instance20.Position = UDim2.fromOffset(0, v748 - 42)
+                                                        instance20.Size = UDim2.fromOffset(v831 * 0.5, 92)
+                                                        instance20.ImageTransparency = 1
+                                                        local propertyTable = {Size = UDim2.fromOffset(v831 + 260, 92)}
+
+                                                        if v393 then
+                                                            imageTransparency = 0.3
+                                                            imageTransparency = v395
+                                                        else
+                                                            imageTransparency = 0.15
+                                                            imageTransparency = v395
+                                                        end
+
+                                                        propertyTable.ImageTransparency = imageTransparency
+                                                        tweenService:Create(instance20, TweenInfo.new(pace * 0.35, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+                                                        local v833 = imageTransparency.width * 0.58
+                                                        local v834 = named and 260 or 0
+                                                        local x = v833 + v834
+                                                        local v836 = v393 and 6 or 16
+                                                        local v837 = if v393 then v377:Lerp(colors.Void, 0.3) else theme.Lighten(v377, 0.3)
+
+                                                        if v393 then
+                                                            v829 = 360
+                                                            v829 = v747
+                                                        else
+                                                            v829 = 800
+                                                            v829 = v747
+                                                        end
+
+                                                        burst(v836, v837, x, 50, v829, {sparkChance = 0.7})
+                                                        local kind = v829.kind
+                                                        local volume2 = volume * 0.75
+
+                                                        if kind ~= "ace" and kind ~= "teamace" then
+                                                            if kind ~= "clutch" then
+                                                                local v840 = {volume = volume2}
+
+                                                                if result then
+                                                                    pcall(result.Play, "UI/Card_Reveal", nil, v840)
+                                                                end
+                                                            else
+                                                                local v841 = {volume = volume2 * 0.8}
+
+                                                                if result then
+                                                                    pcall(result.Play, "Match/Final_Round", nil, v841)
+                                                                end
+                                                            end
+                                                        else
+                                                            local v842 = {volume = volume2}
+
+                                                            if result then
+                                                                pcall(result.Play, "Kill_Triple", nil, v842)
+                                                            end
+                                                        end
+                                                    end
+
+                                                    task.delay(pace * 0.7, v827)
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+
+                        if visible then
+                            v388 = 3.35
+                        elseif v394 then
+                            v388 = v393 and 2.95 or 2.85
+                        else
+                            v388 = v393 and 2.05 or 1.95
+                        end
+
+                        do
+                            local v843 = function()
+                                --[[
+                                  line: 1425
+                                  upvalues:
+                                    v391 (copy, index: 1)
+                                    count (ref,  index: 2)
+                                    instance6 (copy, index: 3)
+                                    v402 (copy, index: 4)
+                                    v403 (copy, index: 5)
+                                    tweenService (copy, index: 6)
+                                    pace (ref,  index: 7)
+                                    instance8 (copy, index: 8)
+                                    instance7 (copy, index: 9)
+                                    instance11 (copy, index: 10)
+                                    instance12 (copy, index: 11)
+                                    instance14 (copy, index: 12)
+                                    instance15 (copy, index: 13)
+                                    instance30 (copy, index: 14)
+                                    instance33 (copy, index: 15)
+                                    instance16 (copy, index: 16)
+                                    v394 (copy, index: 17)
+                                    instance18 (copy, index: 18)
+                                    v395 (copy, index: 19)
+                                    ceremonyFade (copy, index: 20)
+                                    visible (copy, index: 21)
+                                    v100 (copy, index: 22)
+                                    ui (copy, index: 23)
+                                    instance (copy, index: 24)
+                                    instance3 (copy, index: 25)
+                                    screenFxOut (copy, index: 26)
+                                    active (ref,  index: 27)
+                                    v192 (ref,  index: 28)
+                                    a23 (copy, index: 29)
+                                    v151 (copy, index: 30)
+                                    instance21 (copy, index: 31)
+                                    instance17 (copy, index: 32)
+                                    instance20 (copy, index: 33)
+                                    parent4 (copy, index: 34)
+                                    instance9 (copy, index: 35)
+                                    parent (copy, index: 36)
+                                    ui15 (ref,  index: 37)
+                                    ui16 (ref,  index: 38)
+                                ]]
+                                if v391 ~= count then
+                                    return
+                                end
+
+                                instance6.AnchorPoint = Vector2.new(1, 0.5)
+                                instance6.Position = UDim2.fromOffset(v402 / 2, 0)
+                                local propertyTable = {ImageTransparency = 0.6, Size = UDim2.fromOffset(0, v403)}
+                                local quint = Enum.EasingStyle.Quint
+                                local inValue = Enum.EasingDirection.In
+                                local newTweenInfo = TweenInfo.new
+                                local v848 = pace * 0.28
+                                local quint2 = quint or Enum.EasingStyle.Quint
+                                local easingDirection = inValue or Enum.EasingDirection.Out
+                                tweenService:Create(instance6, newTweenInfo(v848, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+                                local propertyTable2 = {BackgroundTransparency = 1}
+                                local quad = Enum.EasingStyle.Quad
+                                local newTweenInfo2 = TweenInfo.new
+                                local v854 = pace * 0.2
+                                local easingStyle = quad or Enum.EasingStyle.Quint
+                                tweenService:Create(instance8, newTweenInfo2(v854, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+                                local propertyTable3 = {ImageTransparency = 1, Size = UDim2.fromOffset(v402 * 1.3, v403 * 1.2)}
+                                local quad2 = Enum.EasingStyle.Quad
+                                local newTweenInfo3 = TweenInfo.new
+                                local v859 = pace * 0.3
+                                local easingStyle2 = quad2 or Enum.EasingStyle.Quint
+                                tweenService:Create(instance7, newTweenInfo3(v859, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+
+                                for _, instance2 in {instance11, instance12} do
+                                    local propertyTable4 = {TextTransparency = 1, Position = instance2.Position - UDim2.fromOffset(0, 18)}
+                                    local quint3 = Enum.EasingStyle.Quint
+                                    local inValue2 = Enum.EasingDirection.In
+                                    local newTweenInfo4 = TweenInfo.new
+                                    local v867 = pace * 0.24
+                                    local quint4 = quint3 or Enum.EasingStyle.Quint
+                                    local easingDirection2 = inValue2 or Enum.EasingDirection.Out
+                                    tweenService:Create(instance2, newTweenInfo4(v867, quint4, easingDirection2, 0, false, 0 * pace), propertyTable4):Play()
+                                end
+
+                                local propertyTable5 = {TextTransparency = 1}
+                                local quad3 = Enum.EasingStyle.Quad
+                                local newTweenInfo5 = TweenInfo.new
+                                local v873 = pace * 0.2
+                                local easingStyle3 = quad3 or Enum.EasingStyle.Quint
+                                tweenService:Create(instance14, newTweenInfo5(v873, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable5):Play()
+                                local propertyTable6 = {Transparency = 1}
+                                local quad4 = Enum.EasingStyle.Quad
+                                local newTweenInfo6 = TweenInfo.new
+                                local v878 = pace * 0.2
+                                local easingStyle4 = quad4 or Enum.EasingStyle.Quint
+                                tweenService:Create(instance15, newTweenInfo6(v878, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable6):Play()
+
+                                for _, instance4 in {instance30, instance33} do
+                                    local easingStyle5
+                                    local propertyTable7 = {TextTransparency = 1}
+                                    local quad5 = Enum.EasingStyle.Quad
+                                    local newTweenInfo7 = TweenInfo.new
+                                    local v886 = pace * 0.2
+                                    easingStyle5 = if const quad6 = quad5 then quad6 else Enum.EasingStyle.Quint
+                                    tweenService:Create(instance4, newTweenInfo7(v886, easingStyle5, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable7):Play()
+                                end
+
+                                local propertyTable8 = {BackgroundTransparency = 1}
+                                local quad7 = Enum.EasingStyle.Quad
+                                local newTweenInfo8 = TweenInfo.new
+                                local v891 = pace * 0.2
+                                local easingStyle6 = quad7 or Enum.EasingStyle.Quint
+                                tweenService:Create(instance16, newTweenInfo8(v891, easingStyle6, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable8):Play()
+
+                                if v394 then
+                                    local propertyTable9 = {Position = instance18.Position + UDim2.fromOffset(0, -10)}
+                                    local quint5 = Enum.EasingStyle.Quint
+                                    local inValue3 = Enum.EasingDirection.In
+                                    v891 = TweenInfo.new
+                                    local v896 = pace * 0.25
+                                    local quint6 = quint5 or Enum.EasingStyle.Quint
+                                    local easingDirection3 = inValue3 or Enum.EasingDirection.Out
+                                    tweenService:Create(instance18, v891(v896, quint6, easingDirection3, 0, false, 0 * pace), propertyTable9):Play()
+                                end
+
+                                if v394 or v395 then
+                                    ceremonyFade(0.25)
+                                end
+
+                                if visible then
+                                    for _, v900 in v100 do
+                                        local frame = v900.frame
+                                        local propertyTable10 = {Position = v900.frame.Position + UDim2.fromOffset(0, 40)}
+                                        local quint7 = Enum.EasingStyle.Quint
+                                        local inValue4 = Enum.EasingDirection.In
+                                        local newTweenInfo9 = TweenInfo.new
+                                        local v906 = pace * 0.25
+                                        local _ = quint7 or Enum.EasingStyle.Quint
+                                        local easingDirection4 = inValue4 or Enum.EasingDirection.Out
+                                        local v909
+                                        tweenService:Create(frame, newTweenInfo9(v906, v909, easingDirection4, 0, false, 0 * pace), propertyTable10):Play()
+                                        local instance5 = ui.GetScaleObj(v900.frame)
+                                        local propertyTable11 = {Scale = 0}
+                                        local quint8 = Enum.EasingStyle.Quint
+                                        local inValue5 = Enum.EasingDirection.In
+                                        newTweenInfo9 = TweenInfo.new
+                                        local v914 = pace * 0.25
+                                        local _ = quint8 or Enum.EasingStyle.Quint
+                                        local easingDirection5 = inValue5 or Enum.EasingDirection.Out
+                                        local v917
+                                        tweenService:Create(instance5, newTweenInfo9(v914, v917, easingDirection5, 0, false, 0 * pace), propertyTable11):Play()
+                                    end
+
+                                    local propertyTable12 = {BackgroundTransparency = 1}
+                                    local quad8 = Enum.EasingStyle.Quad
+                                    local newTweenInfo10 = TweenInfo.new
+                                    local v921 = pace * 0.4
+                                    local easingStyle7 = quad8 or Enum.EasingStyle.Quint
+                                    tweenService:Create(instance, newTweenInfo10(v921, easingStyle7, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable12):Play()
+                                end
+
+                                local propertyTable13 = {ImageTransparency = 1}
+                                local quad9 = Enum.EasingStyle.Quad
+                                local newTweenInfo11 = TweenInfo.new
+                                local v926 = pace * 0.45
+                                local easingStyle8 = quad9 or Enum.EasingStyle.Quint
+                                tweenService:Create(instance3, newTweenInfo11(v926, easingStyle8, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable13):Play()
+                                screenFxOut(0.45)
+
+                                local v928 = function()
+                                    --[[
+                                      line: 1458
+                                      upvalues:
+                                        v391 (copy, index: 1)
+                                        count (ref,  index: 2)
+                                        active (ref,  index: 3)
+                                        v192 (ref,  index: 4)
+                                        a23 (copy, index: 5)
+                                        v151 (copy, index: 6)
+                                        instance18 (copy, index: 7)
+                                        instance21 (copy, index: 8)
+                                        instance17 (copy, index: 9)
+                                        instance20 (copy, index: 10)
+                                        instance11 (copy, index: 11)
+                                        instance12 (copy, index: 12)
+                                        parent4 (copy, index: 13)
+                                        instance9 (copy, index: 14)
+                                        parent (copy, index: 15)
+                                        ui15 (ref,  index: 16)
+                                        ui16 (ref,  index: 17)
+                                    ]]
+                                    if v391 == count then
+                                        active = false
+
+                                        if v192 then
+                                            a23.SetHudHidden("Celebrate", false)
+                                        end
+
+                                        v192 = false
+                                        v151:Clear()
+                                        instance18.Visible = false
+                                        instance21.Visible = false
+                                        instance17.ImageTransparency = 1
+                                        instance20.ImageTransparency = 1
+
+                                        for _, v930 in {instance11, instance12, parent4, instance9} do
+                                            v930.MaxVisibleGraphemes = -1
+                                        end
+
+                                        parent.Visible = false
+
+                                        if ui15 then
+                                            ui15:Destroy()
+                                            ui15 = nil
+                                        end
+
+                                        if ui16 then
+                                            ui16:Destroy()
+                                            ui16 = nil
+                                        end
+                                    end
+                                end
+
+                                task.delay(pace * 0.48, v928)
+                            end
+
+                            task.delay(v388 * pace, v843)
                         end
                     end
                 end
@@ -3287,9 +3036,9 @@ function v5.Init(a23)
     end
 
     a23.OnMatchEvent(
-        function(a1087, a1088)
+        function(a931, a932)
             --[[
-              line: 1471
+              line: 1475
               upvalues:
                 state (copy, index: 1)
                 GunGame (copy, index: 2)
@@ -3298,65 +3047,65 @@ function v5.Init(a23)
                 readMoment (copy, index: 5)
                 stop (copy, index: 6)
             ]]
-            local v1089
+            local v933
 
-            if type(a1088) ~= "table" then
-                v1089 = {}
+            if type(a932) ~= "table" then
+                v933 = {}
             else
-                v1089 = a1088
+                v933 = a932
             end
 
-            if a1087 == "RoundEnd" and v1089.ffa == true then
+            if a931 == "RoundEnd" and v933.ffa == true then
                 local placement
                 local match = state.Match
-                local v1092 = state.MyId()
-                local v1093 = GunGame.Standings(state.AllMembers(match))
+                local v936 = state.MyId()
+                local v937 = GunGame.Standings(state.AllMembers(match))
 
-                for v1094, v1095 in v1093 do
-                    if v1095.id == v1089.winnerId and 1 < v1094 then
-                        table.remove(v1093, v1094)
-                        table.insert(v1093, 1, v1095)
+                for v938, v939 in v937 do
+                    if v939.id == v933.winnerId and 1 < v938 then
+                        table.remove(v937, v938)
+                        table.insert(v937, 1, v939)
                         break
                     end
                 end
 
-                local length = #v1093
+                local length = #v937
                 placement = length
 
-                for v1097, v1098 in v1093 do
-                    if v1098.id == v1092 then
-                        placement = v1097
+                for v941, v942 in v937 do
+                    if v942.id == v936 then
+                        placement = v941
                     end
                 end
 
                 local podium = {}
 
-                for index = 1, math.min(3, #v1093) do
-                    podium[index] = v1093[index]
+                for index = 1, math.min(3, #v937) do
+                    podium[index] = v937[index]
                 end
 
-                local v1101 = v1089.winnerId == v1092
+                local v945 = v933.winnerId == v936
                 pace = 1
-                local v1102 = v1101 and "win" or "lose"
-                play(v1102, true, 0, 0, 0, 0, 1, v1089.winnerId, nil, {winnerName = v1089.winnerName, placement = placement, podium = podium})
+                local v946 = v945 and "win" or "lose"
+                play(v946, true, 0, 0, 0, 0, 1, v933.winnerId, nil, {winnerName = v933.winnerName, placement = placement, podium = podium})
 
                 return
             end
 
-            if a1087 ~= "RoundEnd" then
-                if a1087 == "PlayOfTheGame" or a1087 == "MatchEnd" or a1087 == "MatchStart" or a1087 == "RoundStart" then
+            if a931 ~= "RoundEnd" then
+                if a931 == "PlayOfTheGame" or a931 == "MatchEnd" or a931 == "MatchStart" or a931 == "RoundStart" then
                     stop(false)
                 end
 
                 return
             end
 
-            local v1103, v1104
-            local winnerTeam = v1089.winnerTeam
+            local v947, v948, v949, v950
+            local winnerTeam = v933.winnerTeam
             local match = state.Match
             local teamKey = state.MyTeam()
-            local v1108 = match and match.teams and match.teams[teamKey] and match.teams[teamKey].score or 0
-            local v1109 = match
+            local score = match and match.teams and match.teams[teamKey] and match.teams[teamKey].score or 0
+            local score2 = match
                 and match.teams
                 and match.teams[3 - teamKey]
                 and match.teams[3 - teamKey].score
@@ -3364,43 +3113,43 @@ function v5.Init(a23)
 
             if match and match.phase ~= "RoundEnd" and (winnerTeam == 1 or winnerTeam == 2) then
                 if winnerTeam ~= teamKey then
-                    v1109 += 1
-                    v1103, v1104 = v1108, v1109
+                    v948 = score2 + 1
+                    v947, v949, v950 = score, score, score2
                 else
-                    v1108 += 1
-                    v1103, v1104 = v1108, v1109
+                    v947 = score + 1
+                    v948, v949, v950 = score2, score, score2
                 end
             elseif winnerTeam ~= teamKey then
-                v1103, v1104 = v1108, if winnerTeam == 3 - teamKey then math.max(0, v1109 - 1) else v1109
+                v947, v948, v949, v950 = score, score2, score, if winnerTeam == 3 - teamKey then math.max(0, score2 - 1) else score2
             else
-                v1103 = math.max(0, v1108 - 1)
-                v1104 = v1109
+                v949 = math.max(0, score - 1)
+                v947, v948, v950 = score, score2, score2
             end
 
-            local v1110 = winnerTeam == 0 and "draw"
+            local v956 = winnerTeam == 0 and "draw"
                 or winnerTeam ~= nil and (winnerTeam ~= teamKey and "lose" or "win")
                 or "draw"
-            local v1111 = state.RoundsToWin()
-            local visible = v1111 <= v1108 or v1111 <= v1109
+            local v957 = state.RoundsToWin()
+            local visible = v957 <= v947 or v957 <= v948
             pace = 1
-            play(v1110, visible, v1108, v1109, v1103, v1104, (v1089.round or (match and match.round)), v1089.mvpId, (readMoment(v1089.moment)))
+            play(v956, visible, v947, v948, v949, v950, (v933.round or (match and match.round)), v933.mvpId, (readMoment(v933.moment)))
         end
     )
 
     state.PlayerStateChanged:Connect(
-        function(a1113)
+        function(a959)
             --[[
-              line: 1529
+              line: 1533
               upvalues:
                 active (ref,  index: 1)
                 count (ref,  index: 2)
-                v191 (ref,  index: 3)
+                v192 (ref,  index: 3)
                 a23 (copy, index: 4)
-                v150 (copy, index: 5)
-                instance19 (copy, index: 6)
-                instance27 (copy, index: 7)
-                instance18 (copy, index: 8)
-                instance26 (copy, index: 9)
+                v151 (copy, index: 5)
+                instance18 (copy, index: 6)
+                instance21 (copy, index: 7)
+                instance17 (copy, index: 8)
+                instance20 (copy, index: 9)
                 instance11 (copy, index: 10)
                 instance12 (copy, index: 11)
                 parent4 (copy, index: 12)
@@ -3409,7 +3158,7 @@ function v5.Init(a23)
                 ui15 (ref,  index: 15)
                 ui16 (ref,  index: 16)
             ]]
-            if a1113 ~= "Match" then
+            if a959 ~= "Match" then
                 if not active then
                     return
                 end
@@ -3417,19 +3166,19 @@ function v5.Init(a23)
                 count += 1
                 active = false
 
-                if v191 then
+                if v192 then
                     a23.SetHudHidden("Celebrate", false)
                 end
 
-                v191 = false
-                v150:Clear()
-                instance19.Visible = false
-                instance27.Visible = false
-                instance18.ImageTransparency = 1
-                instance26.ImageTransparency = 1
+                v192 = false
+                v151:Clear()
+                instance18.Visible = false
+                instance21.Visible = false
+                instance17.ImageTransparency = 1
+                instance20.ImageTransparency = 1
 
-                for _, v1115 in {instance11, instance12, parent4, instance9} do
-                    v1115.MaxVisibleGraphemes = -1
+                for _, v961 in {instance11, instance12, parent4, instance9} do
+                    v961.MaxVisibleGraphemes = -1
                 end
 
                 parent.Visible = false
@@ -3447,43 +3196,43 @@ function v5.Init(a23)
         end
     )
 
-    a23.Debug.celebrate = function(a1116, a1117, a1118, a1119, a1120)
+    a23.Debug.celebrate = function(a962, a963, a964, a965, a966)
         --[[
-          line: 1536
+          line: 1540
           upvalues:
             pace (ref,  index: 1)
             play (copy, index: 2)
             state (copy, index: 3)
         ]]
-        if type(a1120) ~= "number" or not (0 < a1120) then
+        if type(a966) ~= "number" or not (0 < a966) then
             pace = 1
         else
-            pace = a1120
+            pace = a966
         end
 
-        local v1121 = a1116 ~= "lose" and a1116 ~= "draw" and "win" or a1116
-        local v1122 = tonumber(a1118) or v1121 ~= "win" and 0 or 1
-        local v1123 = tonumber(a1119) or v1121 ~= "lose" and 0 or 1
-        local v1124 = if v1121 == "win" then math.max(0, v1122 - 1) else v1122
-        local v1125 = if v1121 == "lose" then math.max(0, v1123 - 1) else v1123
-        play(v1121, a1117 == true, v1122, v1123, v1124, v1125, 1, state.MyId())
+        local v967 = a962 ~= "lose" and a962 ~= "draw" and "win" or a962
+        local v968 = tonumber(a964) or v967 ~= "win" and 0 or 1
+        local v969 = tonumber(a965) or v967 ~= "lose" and 0 or 1
+        local v970 = if v967 == "win" then math.max(0, v968 - 1) else v968
+        local v971 = if v967 == "lose" then math.max(0, v969 - 1) else v969
+        play(v967, a963 == true, v968, v969, v970, v971, 1, state.MyId())
 
         return true
     end
 
     a23.Debug.celebrateStop = function()
         --[[
-          line: 1546
+          line: 1550
           upvalues:
             active (ref,  index: 1)
             count (ref,  index: 2)
-            v191 (ref,  index: 3)
+            v192 (ref,  index: 3)
             a23 (copy, index: 4)
-            v150 (copy, index: 5)
-            instance19 (copy, index: 6)
-            instance27 (copy, index: 7)
-            instance18 (copy, index: 8)
-            instance26 (copy, index: 9)
+            v151 (copy, index: 5)
+            instance18 (copy, index: 6)
+            instance21 (copy, index: 7)
+            instance17 (copy, index: 8)
+            instance20 (copy, index: 9)
             instance11 (copy, index: 10)
             instance12 (copy, index: 11)
             parent4 (copy, index: 12)
@@ -3496,19 +3245,19 @@ function v5.Init(a23)
             count += 1
             active = false
 
-            if v191 then
+            if v192 then
                 a23.SetHudHidden("Celebrate", false)
             end
 
-            v191 = false
-            v150:Clear()
-            instance19.Visible = false
-            instance27.Visible = false
-            instance18.ImageTransparency = 1
-            instance26.ImageTransparency = 1
+            v192 = false
+            v151:Clear()
+            instance18.Visible = false
+            instance21.Visible = false
+            instance17.ImageTransparency = 1
+            instance20.ImageTransparency = 1
 
-            for _, v1127 in {instance11, instance12, parent4, instance9} do
-                v1127.MaxVisibleGraphemes = -1
+            for _, v973 in {instance11, instance12, parent4, instance9} do
+                v973.MaxVisibleGraphemes = -1
             end
 
             parent.Visible = false
@@ -3527,9 +3276,9 @@ function v5.Init(a23)
         return true
     end
 
-    a23.Debug.ceremony = function(key, a1129, a1130, a1131)
+    a23.Debug.ceremony = function(key, a975, a976, a977)
         --[[
-          line: 1553
+          line: 1557
           upvalues:
             pace (ref,  index: 1)
             v8 (copy, index: 2)
@@ -3538,12 +3287,12 @@ function v5.Init(a23)
             play (copy, index: 5)
         ]]
         local kind
-        local v1133
+        local v979
 
-        if type(a1131) ~= "number" or not (0 < a1131) then
+        if type(a977) ~= "number" or not (0 < a977) then
             pace = 1
         else
-            pace = a1131
+            pace = a977
         end
 
         if type(key) ~= "string" or not v8[key] then
@@ -3552,63 +3301,63 @@ function v5.Init(a23)
             kind = key
         end
 
-        local v1134 = state.MyTeam()
-        local v1135 = if a1129 == "enemy" then 3 - v1134 else v1134
-        local v1136 = state.Match
-        v1136 = v1136 and v1136.teams and v1136.teams[v1135]
-        local v1137 = v1136 and v1136.members or {}
-        v1133 = nil
+        local v980 = state.MyTeam()
+        local v981 = if a975 == "enemy" then 3 - v980 else v980
+        local v982 = state.Match
+        v982 = v982 and v982.teams and v982.teams[v981]
+        local v983 = v982 and v982.members or {}
+        v979 = nil
 
-        for _, v1139 in v1137 do
-            if v1133 == nil or v1139.id == state.MyId() then
-                v1133 = v1139
+        for _, v985 in v983 do
+            if v979 == nil or v985.id == state.MyId() then
+                v979 = v985
             end
         end
 
         local match = state.Match
         local round = match and match.round or 2
-        local v1142 = state.RoundsToWin()
-        local v1143 = v1135 == v1134
-        local v1144 = if a1130 and v1143 then v1142 else 1
-        local v1145 = if a1130 and not v1143 then v1142 else 1
-        local v1146 = {kind = kind, id = if v1133 then v1133.id else false}
-        v1146.name = not v1133 and "Player" or v1133.name
-        v1146.team = v1135
-        v1146.vs = kind ~= "clutch" and 0 or 2
-        local v1147 = readMoment(v1146)
-        local v1148 = v1143 and "win" or "lose"
-        local visible = a1130 == true
-        local v1150 = if v1143 then v1144 - 1 else v1144
-        local v1151 = if v1143 then v1145 else v1145 - 1
-        play(v1148, visible, v1144, v1145, v1150, v1151, round, nil, v1147)
+        local v988 = state.RoundsToWin()
+        local v989 = v981 == v980
+        local v990 = if a976 and v989 then v988 else 1
+        local v991 = if a976 and not v989 then v988 else 1
+        local v992 = {kind = kind, id = if v979 then v979.id else false}
+        v992.name = not v979 and "Player" or v979.name
+        v992.team = v981
+        v992.vs = kind ~= "clutch" and 0 or 2
+        local v993 = readMoment(v992)
+        local v994 = v989 and "win" or "lose"
+        local visible = a976 == true
+        local v996 = if v989 then v990 - 1 else v990
+        local v997 = if v989 then v991 else v991 - 1
+        play(v994, visible, v990, v991, v996, v997, round, nil, v993)
 
         return true
     end
 
     a23.Debug.ceremonyState = function()
         --[[
-          line: 1581
+          line: 1585
           upvalues:
             active (ref,  index: 1)
             parent (copy, index: 2)
             instance11 (copy, index: 3)
             instance14 (copy, index: 4)
-            instance19 (copy, index: 5)
-            instance21 (copy, index: 6)
-            instance23 (copy, index: 7)
-            instance24 (copy, index: 8)
-            instance27 (copy, index: 9)
-            instance28 (copy, index: 10)
-            instance31 (copy, index: 11)
+            instance18 (copy, index: 5)
+            instance36 (copy, index: 6)
+            instance38 (copy, index: 7)
+            instance39 (copy, index: 8)
+            instance21 (copy, index: 9)
+            instance22 (copy, index: 10)
+            instance25 (copy, index: 11)
         ]]
-        local v1152 = {active = active, headline = if parent.Visible then instance11.Text else false, caption = if parent.Visible
+        local v998 = {active = active, headline = if parent.Visible then instance11.Text else false, caption = if parent.Visible
             and instance14.Visible then instance14.Text else false}
-        v1152.plate = instance19.Visible
-        v1152.plateName = if instance19.Visible and instance21.Visible then instance21.Text else false
-        v1152.vs = if instance19.Visible and instance23.Visible then instance24.Text else false
-        v1152.accolade = if instance27.Visible then instance28.Text else false
-        v1152.accoladeName = if instance27.Visible and instance31.Visible then instance31.Text else false
-        return v1152
+        v998.plate = instance18.Visible
+        v998.plateName = if instance18.Visible and instance36.Visible then instance36.Text else false
+        v998.vs = if instance18.Visible and instance38.Visible then instance39.Text else false
+        v998.accolade = if instance21.Visible then instance22.Text else false
+        v998.accoladeName = if instance21.Visible and instance25.Visible then instance25.Text else false
+        return v998
     end
 end
 

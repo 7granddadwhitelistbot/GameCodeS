@@ -280,18 +280,18 @@ local atomicBinding = AtomicBinding.new(
                 character = localPlayer.Character
             end
 
-            local curve = {}
+            local distanceAttenuation = {}
             local v75 = 5
 
             while v75 < 150 do
-                curve[v75] = 5 / v75
+                distanceAttenuation[v75] = 5 / v75
                 v75 *= 1.25
             end
 
-            curve[150] = 0
+            distanceAttenuation[150] = 0
             local rbxCharacterSoundsEmitter = if isUserFeatureEnabled6 then Instance.new("AudioEmitter", v72) else Instance.new("AudioEmitter", character)
             rbxCharacterSoundsEmitter.Name = "RbxCharacterSoundsEmitter"
-            rbxCharacterSoundsEmitter:SetDistanceAttenuation(curve)
+            rbxCharacterSoundsEmitter:SetDistanceAttenuation(distanceAttenuation)
 
             for name, v78 in pairs(v26) do
                 local audioPlayer = Instance.new("AudioPlayer")

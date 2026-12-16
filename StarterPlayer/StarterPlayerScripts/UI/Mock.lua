@@ -5,7 +5,7 @@ return {
     Init = (function(a3)
         --[[
           name: Init
-          line: 20
+          line: 24
           upvalues:
             players (copy, index: 1)
             workspace (copy, index: 2)
@@ -18,7 +18,7 @@ return {
         local function mockProfile()
             --[[
               name: mockProfile
-              line: 26
+              line: 30
               upvalues:
                 state (copy, index: 1)
             ]]
@@ -43,30 +43,40 @@ return {
         end
 
         local v11 = {"Grimtooth", "Ashfang", "Mossback", "Redhawk", "Stonejaw", "Quickreed", "Emberly", "Thornwick"}
+        local v12 = {}
+        v12[mvpId] = {"s1_wolf", "s1_legend"}
+        v12.b1 = {"s1_frost", "s1_nightwalker"}
+        v12.p1 = {"default", ""}
+        v12.b2 = {"s1_aurora", "s1_frostborn"}
+        v12.b3 = {"s1_diamond", "s1_diamond"}
+        v12.p2 = {"s1_longnight", "s1_longnight"}
 
         local function member(id, name: string, userId, isBot: boolean, kills: number, deaths: number, damage: number, level: number)
             --[[
               name: member
-              line: 52
+              line: 65
+              upvalues:
+                v12 (copy, index: 1)
             ]]
-            return {alive = true, connected = true, assists = 1, id = id, name = name, userId = userId, isBot = isBot, kills = kills, deaths = deaths, damage = damage, level = level, device = ({"pc", "phone", "tablet", "console"})[(#name % 4) + 1], loadout = {armor = "iron_armor", items = {"short_bow", "throwing_knives", "bronze_sword", "fire_bomb"}}}
+            local v22 = v12[id] or {"default", ""}
+            return {alive = true, connected = true, assists = 1, banner = v22[1], title = v22[2], id = id, name = name, userId = userId, isBot = isBot, kills = kills, deaths = deaths, damage = damage, level = level, device = ({"pc", "phone", "tablet", "console"})[(#name % 4) + 1], loadout = {armor = "iron_armor", items = {"short_bow", "throwing_knives", "bronze_sword", "fire_bomb"}}}
         end
 
-        local v21 = nil
+        local v23 = nil
 
         local function newSnapshot()
             --[[
               name: newSnapshot
-              line: 71
+              line: 87
               upvalues:
-                v21 (ref,  index: 1)
+                v23 (ref,  index: 1)
                 state (copy, index: 2)
                 member (copy, index: 3)
                 mvpId (copy, index: 4)
                 localPlayer (copy, index: 5)
                 v11 (copy, index: 6)
             ]]
-            v21 = {
+            v23 = {
                 matchId = "mock",
                 mapId = "SunstoneTemple",
                 mapName = "Sunstone Temple",
@@ -79,43 +89,43 @@ return {
                 phaseEndsAt = state.Now() + 4,
                 teams = {{name = "Wolf", score = 0, members = {member(mvpId, localPlayer.DisplayName, localPlayer.UserId, false, 0, 0, 0, 7), member("b1", v11[1], false, true, 0, 0, 0, 5), (member("p1", "Roblox", 1, false, 0, 0, 0, 12))}}, {name = "Raven", score = 0, members = {member("b2", v11[2], false, true, 0, 0, 0, 6), member("b3", v11[3], false, true, 0, 0, 0, 4), (member("p2", "builderman", 156, false, 0, 0, 0, 9))}}}
             }
-            return v21
+            return v23
         end
 
         local function push()
             --[[
               name: push
-              line: 106
+              line: 122
               upvalues:
                 state (copy, index: 1)
-                v21 (ref,  index: 2)
+                v23 (ref,  index: 2)
             ]]
-            state.InjectSnapshot(v21)
+            state.InjectSnapshot(v23)
         end
 
-        local function setPhase(phase, a26)
+        local function setPhase(phase, a28)
             --[[
               name: setPhase
-              line: 109
+              line: 125
               upvalues:
-                v21 (ref,  index: 1)
+                v23 (ref,  index: 1)
                 state (copy, index: 2)
             ]]
-            v21.phase = phase
-            v21.phaseEndsAt = state.Now() + a26
-            state.InjectSnapshot(v21)
+            v23.phase = phase
+            v23.phaseEndsAt = state.Now() + a28
+            state.InjectSnapshot(v23)
         end
 
-        local function find(a28)
+        local function find(a30)
             --[[
               name: find
-              line: 114
+              line: 130
               upvalues:
-                v21 (ref, index: 1)
+                v23 (ref, index: 1)
             ]]
             for teamKey = 1, 2 do
-                for _, member in v21.teams[teamKey].members do
-                    if member.id == a28 then
+                for _, member in v23.teams[teamKey].members do
+                    if member.id == a30 then
                         return member, teamKey
                     end
                 end
@@ -124,38 +134,38 @@ return {
             return nil, nil
         end
 
-        local function eliminate(a33, victimId, a35: string, a36: boolean)
+        local function eliminate(a35, victimId, a37: string, a38: boolean)
             --[[
               name: eliminate
-              line: 124
+              line: 140
               upvalues:
                 find (copy, index: 1)
                 state (copy, index: 2)
-                v21 (ref,  index: 3)
+                v23 (ref,  index: 3)
                 mvpId (copy, index: 4)
             ]]
-            local v37, victimTeam = find(victimId)
-            local v39 = if a33 then find(a33) else nil
+            local v39, victimTeam = find(victimId)
+            local v41 = if a35 then find(a35) else nil
 
-            if not v37 then
+            if not v39 then
                 return
             end
 
-            v37.alive = false
-            v37.deaths += 1
+            v39.alive = false
+            v39.deaths += 1
 
-            if v39 then
-                v39.kills += 1
-                v39.damage += 100
+            if v41 then
+                v41.kills += 1
+                v41.damage += 100
             end
 
             local injectEvent = state.InjectEvent
-            local v41 = {assistId = false, killerTeam = 0, killerId = a33 or false, victimId = victimId, weaponId = a35
-                or false, headshot = a36 == true, killerName = if v39 then v39.name else false}
-            v41.victimName = v37.name
-            v41.victimTeam = victimTeam
-            injectEvent("Elimination", v41)
-            state.InjectSnapshot(v21)
+            local v43 = {assistId = false, killerTeam = 0, killerId = a35 or false, victimId = victimId, weaponId = a37
+                or false, headshot = a38 == true, killerName = if v41 then v41.name else false}
+            v43.victimName = v39.name
+            v43.victimTeam = victimTeam
+            injectEvent("Elimination", v43)
+            state.InjectSnapshot(v23)
 
             if victimId == mvpId then
                 state.SetMockAttr("Alive", false)
@@ -165,16 +175,16 @@ return {
         local function resetAlive()
             --[[
               name: resetAlive
-              line: 152
+              line: 168
               upvalues:
-                v21 (ref,  index: 1)
+                v23 (ref,  index: 1)
                 state (copy, index: 2)
             ]]
-            for _, member in v21.teams[1].members do
+            for _, member in v23.teams[1].members do
                 member.alive = true
             end
 
-            for _, member in v21.teams[2].members do
+            for _, member in v23.teams[2].members do
                 member.alive = true
             end
 
@@ -182,65 +192,65 @@ return {
             state.SetMockAttr("SpectateMode", "none")
         end
 
-        local v47 = {
+        local v49 = {
             intro = (function()
                 --[[
-                  line: 163
+                  line: 179
                   upvalues:
                     newSnapshot (copy, index: 1)
                     state (copy, index: 2)
-                    v21 (ref,  index: 3)
+                    v23 (ref,  index: 3)
                 ]]
                 newSnapshot()
                 state.SetMockAttr("State", "Match")
                 state.SetMockAttr("MatchId", "mock")
                 state.SetMockAttr("Team", 1)
                 state.SetMockAttr("Alive", true)
-                state.InjectSnapshot(v21)
-                state.InjectEvent("MatchStart", {matchId = "mock", mapName = v21.mapName, mapThumb = v21.mapThumb, teams = v21.teams})
+                state.InjectSnapshot(v23)
+                state.InjectEvent("MatchStart", {matchId = "mock", mapName = v23.mapName, mapThumb = v23.mapThumb, teams = v23.teams})
             end)
         }
 
-        v47.preround = function()
+        v49.preround = function()
             --[[
-              line: 172
+              line: 188
               upvalues:
-                v21 (ref,  index: 1)
-                v47 (copy, index: 2)
+                v23 (ref,  index: 1)
+                v49 (copy, index: 2)
                 resetAlive (copy, index: 3)
                 state (copy, index: 4)
             ]]
-            if not v21 then
-                v47.intro()
+            if not v23 then
+                v49.intro()
             end
 
             resetAlive()
-            v21.phase = "PreRound"
-            v21.phaseEndsAt = state.Now() + 8
-            state.InjectSnapshot(v21)
-            state.InjectEvent("RoundStart", {round = v21.round})
+            v23.phase = "PreRound"
+            v23.phaseEndsAt = state.Now() + 8
+            state.InjectSnapshot(v23)
+            state.InjectEvent("RoundStart", {round = v23.round})
         end
 
-        v47.live = function()
+        v49.live = function()
             --[[
-              line: 180
+              line: 196
               upvalues:
-                v21 (ref,  index: 1)
-                v47 (copy, index: 2)
+                v23 (ref,  index: 1)
+                v49 (copy, index: 2)
                 state (copy, index: 3)
             ]]
-            if not v21 then
-                v47.intro()
+            if not v23 then
+                v49.intro()
             end
 
-            v21.phase = "Live"
-            v21.phaseEndsAt = state.Now() + 75
-            state.InjectSnapshot(v21)
+            v23.phase = "Live"
+            v23.phaseEndsAt = state.Now() + 75
+            state.InjectSnapshot(v23)
         end
 
-        v47.feed = function()
+        v49.feed = function()
             --[[
-              line: 186
+              line: 202
               upvalues:
                 eliminate (copy, index: 1)
             ]]
@@ -251,19 +261,19 @@ return {
             eliminate("p2", "p1", "war_club", false)
         end
 
-        v47.mykill = function(a48)
+        v49.mykill = function(a50)
             --[[
-              line: 193
+              line: 209
               upvalues:
                 eliminate (copy, index: 1)
                 mvpId (copy, index: 2)
             ]]
-            eliminate(mvpId, (a48 or "b2"), "short_bow", true)
+            eliminate(mvpId, (a50 or "b2"), "short_bow", true)
         end
 
-        v47.death = function()
+        v49.death = function()
             --[[
-              line: 196
+              line: 212
               upvalues:
                 eliminate (copy, index: 1)
                 mvpId (copy, index: 2)
@@ -273,9 +283,9 @@ return {
             state.SetMockAttr("SpectateMode", "death")
         end
 
-        v47.follow = function()
+        v49.follow = function()
             --[[
-              line: 200
+              line: 216
               upvalues:
                 state (copy, index: 1)
                 v11 (copy, index: 2)
@@ -285,76 +295,114 @@ return {
             state.SetMockAttr("SpectateTargetName", v11[1])
         end
 
-        v47.roundend = function(a49)
+        v49.roundend = function(a51)
             --[[
-              line: 205
+              line: 221
               upvalues:
-                v21 (ref,  index: 1)
+                v23 (ref,  index: 1)
                 state (copy, index: 2)
                 mvpId (copy, index: 3)
             ]]
-            local v50 = a49 or 1
-            local team = v21.teams[v50]
+            local v52 = a51 or 1
+            local team = v23.teams[v52]
             team.score += 1
-            v21.phase = "RoundEnd"
-            v21.phaseEndsAt = state.Now() + 4
-            state.InjectSnapshot(v21)
-            state.InjectEvent("RoundEnd", {round = v21.round, winnerTeam = v50, mvpId = mvpId})
+            v23.phase = "RoundEnd"
+            v23.phaseEndsAt = state.Now() + 4
+            state.InjectSnapshot(v23)
+            state.InjectEvent("RoundEnd", {round = v23.round, winnerTeam = v52, mvpId = mvpId})
         end
 
-        v47.overtime = function()
+        v49.overtime = function()
             --[[
-              line: 211
+              line: 227
               upvalues:
-                v21 (ref,  index: 1)
+                v23 (ref,  index: 1)
                 state (copy, index: 2)
             ]]
-            v21.phase = "Overtime"
-            v21.phaseEndsAt = state.Now() + 25
-            state.InjectSnapshot(v21)
-            v21.ringRadius = 90
+            v23.phase = "Overtime"
+            v23.phaseEndsAt = state.Now() + 25
+            state.InjectSnapshot(v23)
+            v23.ringRadius = 90
             state.InjectEvent("Overtime", {})
         end
 
-        v47.matchend = function(a52)
+        local function line(id, progress, goal, gained, a59)
             --[[
-              line: 216
+              name: line
+              line: 234
+            ]]
+            return {claimed = false, id = id, progress = progress, goal = goal, gained = gained, done = goal <= progress, justDone = a59 == true}
+        end
+
+        local function mockQuests(a61)
+            --[[
+              name: mockQuests
+              line: 237
+            ]]
+            if a61 == "none" or a61 == false then
+                return {spin = false, spins = 0, set = 0, daily = {{id = "d_play", progress = 3, goal = 3, gained = 0, done = true, justDone = false, claimed = false}, {id = "d_elims", progress = 10, goal = 10, gained = 0, done = true, justDone = false, claimed = false}, {id = "d_wins", progress = 2, goal = 2, gained = 0, done = true, justDone = false, claimed = false}}, weekly = {{id = "w_play", progress = 20, goal = 20, gained = 0, done = true, justDone = false, claimed = false}}}
+            end
+
+            if a61 == "full" then
+                return {
+                    spin = true,
+                    spins = 1,
+                    set = 1,
+                    daily = {{id = "d_play", progress = 3, goal = 3, gained = 1, done = true, justDone = true, claimed = false}, {id = "d_elims", progress = 10, goal = 10, gained = 0, done = true, justDone = false, claimed = false}, {id = "d_wins", progress = 2, goal = 2, gained = 1, done = true, justDone = true, claimed = false}},
+                    weekly = {
+                        {id = "w_play", progress = 14, goal = 20, gained = 1, done = false, justDone = false, claimed = false},
+                        {id = "w_elims", progress = 41, goal = 60, gained = 9, done = false, justDone = false, claimed = false},
+                        {id = "w_wins", progress = 7, goal = 10, gained = 1, done = false, justDone = false, claimed = false},
+                        {id = "w_mvp", progress = 3, goal = 4, gained = 1, done = false, justDone = false, claimed = false},
+                        {id = "w_sets", progress = 3, goal = 5, gained = 1, done = false, justDone = false, claimed = false}
+                    }
+                }
+            end
+
+            return {spin = true, spins = 1, set = 1, daily = {{id = "d_play", progress = 3, goal = 3, gained = 0, done = true, justDone = false, claimed = false}, {id = "d_elims", progress = 10, goal = 10, gained = 0, done = true, justDone = false, claimed = false}, {id = "d_wins", progress = 2, goal = 2, gained = 1, done = true, justDone = true, claimed = false}}, weekly = {{id = "w_wins", progress = 6, goal = 10, gained = 1, done = false, justDone = false, claimed = false}}}
+        end
+
+        v49.matchend = function(a62, a63)
+            --[[
+              line: 257
               upvalues:
-                v21 (ref,  index: 1)
-                v47 (copy, index: 2)
+                v23 (ref,  index: 1)
+                v49 (copy, index: 2)
                 find (copy, index: 3)
                 mvpId (copy, index: 4)
                 state (copy, index: 5)
+                mockQuests (copy, index: 6)
             ]]
             local state2
             local winnerTeam
             local streak
             local after
 
-            if not v21 then
-                v47.intro()
+            if not v23 then
+                v49.intro()
             end
 
-            local won = a52 ~= false
+            local won = a62 ~= false
+            local botMatch = a62 == "bots"
 
-            if const v58 = find(mvpId) then
-                v58.kills = 9
-                v58.deaths = 3
-                v58.damage = 1240
+            if const v70 = find(mvpId) then
+                v70.kills = 9
+                v70.deaths = 3
+                v70.damage = 1240
             end
 
-            if const v59 = find("b1") then
-                v59.kills = 4
-                v59.damage = 610
+            if const v71 = find("b1") then
+                v71.kills = 4
+                v71.damage = 610
             end
 
-            if const v60 = find("p2") then
-                v60.kills = 7
-                v60.damage = 980
+            if const v72 = find("p2") then
+                v72.kills = 7
+                v72.damage = 980
             end
 
-            v21.teams[1].score = won and 2 or 1
-            local team = v21.teams[2]
+            v23.teams[1].score = won and 2 or 1
+            local team = v23.teams[2]
 
             if won then
                 state2 = 1
@@ -365,11 +413,11 @@ return {
             end
 
             team.score = state2
-            v21.phase = "MatchEnd"
-            v21.phaseEndsAt = state2.Now() + 10
-            state2.InjectSnapshot(v21)
+            v23.phase = "MatchEnd"
+            v23.phaseEndsAt = state2.Now() + 10
+            state2.InjectSnapshot(v23)
             local injectEvent = state2.InjectEvent
-            local v63 = {}
+            local v75 = {}
 
             if won then
                 winnerTeam = 1
@@ -377,8 +425,8 @@ return {
                 winnerTeam = 2
             end
 
-            v63.winnerTeam = winnerTeam
-            v63.mvpId = mvpId
+            v75.winnerTeam = winnerTeam
+            v75.mvpId = mvpId
             local you = {kills = 9, deaths = 3, assists = 2, damage = 1240, xp = 420, levelBefore = 7, levelAfter = 8, xpBefore = 340, xpAfter = 255, xpToNextBefore = 505, xpToNextAfter = 605}
 
             if won then
@@ -389,6 +437,7 @@ return {
 
             you.streak = streak
             you.won = won
+            you.quests = if botMatch then nil else mockQuests(a63)
             local trophies = {before = 0, rankBefore = 1, rankAfter = 1, floor = false}
 
             if won then
@@ -403,16 +452,20 @@ return {
             you.tribe = {tag = "SURF", renown = 3, mates = 1}
             you.keys = {levelUp = 10, firstWin = 5}
             you.gunReward = {wins = 3, goal = 5, skin = "crossbow_champion", won = true, counted = true, unlocked = false}
+            you.season = not botMatch
+                and {xp = 235, before = 7900, after = 8135, levelBefore = 7, levelAfter = 8, boosted = false, perLevel = 1150, levels = 40, bonus = 200, bonusN = 3, bonusMax = 6, bonusLeft = 3}
+                or false
+            you.botMatch = botMatch
             you.lines = {{label = "Match played", xp = 40}, {label = "Victory", xp = 60}, {label = "Eliminations", xp = 120}, {label = "Assists", xp = 5}, {label = "Rounds won", xp = 45}, {label = "MVP", xp = 25}, {label = "Win streak", xp = 24}, {label = "Rookie bonus", xp = 159}}
-            v63.you = you
-            injectEvent("MatchEnd", v63)
+            v75.you = you
+            injectEvent("MatchEnd", v75)
         end
 
         local count2 = 0
 
-        v47.unqueue = function()
+        v49.unqueue = function()
             --[[
-              line: 274
+              line: 320
               upvalues:
                 count2 (ref,  index: 1)
                 state (copy, index: 2)
@@ -423,52 +476,52 @@ return {
             state.SetMockAttr("Queued", false)
         end
 
-        v47.found = function()
+        v49.found = function()
             --[[
-              line: 280
+              line: 326
               upvalues:
                 state (copy, index: 1)
             ]]
             state.SetMockAttr("QueueFound", true)
         end
 
-        v47.queue = function(a67)
+        v49.queue = function(a79)
             --[[
-              line: 283
+              line: 329
               upvalues:
                 count2 (ref,  index: 1)
                 state (copy, index: 2)
-                v47 (copy, index: 3)
+                v49 (copy, index: 3)
             ]]
             count2 += 1
-            local v68 = count2
+            local v80 = count2
             state.SetMockAttr("QueueFound", false)
             state.SetMockAttr("QueuedAt", state.Now())
             state.SetMockAttr("Queued", true)
 
-            if a67 and 0 < a67 then
+            if a79 and 0 < a79 then
                 task.delay(
-                    a67,
+                    a79,
                     function()
                         --[[
-                          line: 290
+                          line: 336
                           upvalues:
-                            v68 (copy, index: 1)
+                            v80 (copy, index: 1)
                             count2 (ref,  index: 2)
                             state (copy, index: 3)
-                            v47 (copy, index: 4)
+                            v49 (copy, index: 4)
                         ]]
-                        if v68 == count2 and state.Mock then
-                            v47.found()
+                        if v80 == count2 and state.Mock then
+                            v49.found()
                         end
                     end
                 )
             end
         end
 
-        v47.lowhp = function(a69)
+        v49.lowhp = function(a81)
             --[[
-              line: 297
+              line: 343
               upvalues:
                 localPlayer (copy, index: 1)
             ]]
@@ -476,24 +529,24 @@ return {
             instance = instance and instance:FindFirstChildOfClass("Humanoid")
 
             if instance then
-                instance.Health = a69 or 22
+                instance.Health = a81 or 22
             end
         end
 
         local function stop()
             --[[
               name: stop
-              line: 305
+              line: 351
               upvalues:
                 count (ref,  index: 1)
                 state (copy, index: 2)
                 a3 (copy, index: 3)
-                v21 (ref,  index: 4)
+                v23 (ref,  index: 4)
             ]]
             count += 1
             state.Mock = nil
             a3.Fighters.TrustAllUserIds = false
-            v21 = nil
+            v23 = nil
             state.ClearMockAttrs()
             state.InjectSnapshot(nil)
             state.Refresh()
@@ -503,20 +556,20 @@ return {
         local function run(mock)
             --[[
               name: run
-              line: 316
+              line: 362
               upvalues:
                 state (copy, index: 1)
                 count (ref,  index: 2)
                 a3 (copy, index: 3)
-                v21 (ref,  index: 4)
+                v23 (ref,  index: 4)
                 mockProfile (copy, index: 5)
                 localPlayer (copy, index: 6)
                 v11 (copy, index: 7)
-                v47 (copy, index: 8)
+                v49 (copy, index: 8)
             ]]
             if mock ~= nil and mock ~= "" then
                 count += 1
-                local v74 = count
+                local v86 = count
                 state.Mock = mock
                 a3.Fighters.TrustAllUserIds = true
                 state.ClearMockAttrs()
@@ -525,33 +578,33 @@ return {
                 if mock == "lobby" then
                     state.SetMockAttr("State", "Lobby")
 
-                    local function board(a76: number)
+                    local function board(a88: number)
                         --[[
                           name: board
-                          line: 331
+                          line: 377
                           upvalues:
                             localPlayer (copy, index: 1)
                             v11 (copy, index: 2)
                         ]]
-                        local v77 = {}
+                        local v89 = {}
 
                         for index = 1, 10 do
-                            local v79
-                            local v80 = {}
+                            local v91
+                            local v92 = {}
 
                             if index == 3 then
-                                v79 = localPlayer.UserId
+                                v91 = localPlayer.UserId
                             else
-                                v79 = index % 3 == 0 and 1 or -index
+                                v91 = index % 3 == 0 and 1 or -index
                             end
 
-                            v80.userId = v79
-                            v80.name = if index == 3 then localPlayer.DisplayName else v11[((index + a76) % #v11) + 1]
-                            v80.value = math.floor(900 / index) + a76
-                            v77[index] = v80
+                            v92.userId = v91
+                            v92.name = if index == 3 then localPlayer.DisplayName else v11[((index + a88) % #v11) + 1]
+                            v92.value = math.floor(900 / index) + a88
+                            v89[index] = v92
                         end
 
-                        return v77
+                        return v89
                     end
 
                     state.InjectLeaderboards({Wins = board(0), Kills = board(3), Level = board(5)})
@@ -563,93 +616,91 @@ return {
                     task.spawn(
                         function()
                             --[[
-                              line: 340
+                              line: 386
                               upvalues:
-                                v47 (copy, index: 1)
-                                v74 (copy, index: 2)
+                                v49 (copy, index: 1)
+                                v86 (copy, index: 2)
                                 count (ref,  index: 3)
-                                v21 (ref,  index: 4)
+                                v23 (ref,  index: 4)
                             ]]
-                            v47.intro()
+                            v49.intro()
                             task.wait(4)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.preround()
+                            v49.preround()
                             task.wait(3)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.live()
+                            v49.live()
                             task.wait(2)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.mykill("b2")
+                            v49.mykill("b2")
                             task.wait(2.5)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.feed()
+                            v49.feed()
                             task.wait(2)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.mykill("b3")
+                            v49.mykill("b3")
                             task.wait(3)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.roundend(1)
+                            v49.roundend(1)
                             task.wait(4)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            local v81 = v21
-                            v81.round += 1
-                            v47.preround()
+                            local v93 = v23
+                            v93.round += 1
+                            v49.preround()
                             task.wait(3)
 
-                            if v74 ~= count then
+                            if v86 ~= count then
                                 return
                             end
 
-                            v47.live()
+                            v49.live()
                         end
                     )
 
                     return
                 end
 
-                if mock == "matchend" then
-                    v47.intro()
+                if mock == "matchend" or mock == "matchend_noquests" or mock == "matchend_fullquests" then
+                    v49.intro()
                     a3.SetHudHidden("Intro", false)
-                    v47.live()
-                    v47.matchend(true)
+                    v49.live()
+                    v49.matchend(true, ((mock ~= "matchend_noquests"
+                        and (mock ~= "matchend_fullquests" and "some" or "full"))
+                        or "none"))
                 end
-
-                return
-            end
-
-            if state.Mock then
+            elseif state.Mock then
                 count += 1
                 state.Mock = nil
                 a3.Fighters.TrustAllUserIds = false
-                v21 = nil
+                v23 = nil
                 state.ClearMockAttrs()
                 state.InjectSnapshot(nil)
                 state.Refresh()
@@ -657,19 +708,19 @@ return {
             end
         end
 
-        a3.Debug._mockProfileAction = function(a82, activeLoadout, a84)
+        a3.Debug._mockProfileAction = function(a94, activeLoadout, a96)
             --[[
-              line: 393
+              line: 439
               upvalues:
                 state (copy, index: 1)
             ]]
             local profile = state.Profile
             local substring = nil
 
-            if a82 == "SetLoadout" then
+            if a94 == "SetLoadout" then
                 if type(activeLoadout) == "table" then
                     local ammo
-                    local v88
+                    local v100
                     local loadout = {items = table.clone((activeLoadout.items or {})), armor = activeLoadout.armor
                         or false}
 
@@ -681,21 +732,21 @@ return {
 
                     loadout.ammo = ammo
 
-                    if type(a84) ~= "number" then
-                        v88 = profile.activeLoadout or 1
+                    if type(a96) ~= "number" then
+                        v100 = profile.activeLoadout or 1
                     else
-                        v88 = a84
+                        v100 = a96
                     end
 
                     if type(profile.loadouts) == "table" then
-                        profile.loadouts[v88] = loadout
+                        profile.loadouts[v100] = loadout
                     end
 
-                    if v88 == (profile.activeLoadout or 1) then
+                    if v100 == (profile.activeLoadout or 1) then
                         profile.loadout = loadout
                     end
                 end
-            elseif a82 == "SelectLoadout" then
+            elseif a94 == "SelectLoadout" then
                 if type(profile.loadouts) ~= "table"
                     or type(activeLoadout) ~= "number"
                     or not profile.loadouts[activeLoadout]
@@ -705,19 +756,19 @@ return {
 
                 profile.activeLoadout = activeLoadout
                 profile.loadout = profile.loadouts[activeLoadout]
-            elseif a82 == "RenameLoadout" then
+            elseif a94 == "RenameLoadout" then
                 if type(profile.loadoutNames) ~= "table" or type(activeLoadout) ~= "number" then
                     return false, "Bad slot"
                 end
 
-                substring = string.sub(tostring((a84 or "")), 1, 16)
+                substring = string.sub(tostring((a96 or "")), 1, 16)
                 profile.loadoutNames[activeLoadout] = substring
             end
 
             task.defer(
                 function()
                     --[[
-                      line: 421
+                      line: 467
                       upvalues:
                         state (copy, index: 1)
                         profile (copy, index: 2)
@@ -729,42 +780,42 @@ return {
             return true, nil, substring
         end
 
-        a3.Debug._mockQueueAction = function(a90)
+        a3.Debug._mockQueueAction = function(a102)
             --[[
-              line: 428
+              line: 474
               upvalues:
-                v47 (copy, index: 1)
+                v49 (copy, index: 1)
                 count2 (ref,  index: 2)
                 state (copy, index: 3)
                 count (ref,  index: 4)
                 a3 (copy, index: 5)
                 mockProfile (copy, index: 6)
-                v21 (ref,  index: 7)
+                v23 (ref,  index: 7)
                 run (copy, index: 8)
             ]]
-            if a90 == "Queue" or a90 == "PlayAgain" then
-                v47.queue(2.5)
-                local v91 = count2
+            if a102 == "Queue" or a102 == "PlayAgain" then
+                v49.queue(2.5)
+                local v103 = count2
 
                 task.delay(
                     3.7,
                     function()
                         --[[
-                          line: 432
+                          line: 478
                           upvalues:
-                            v91 (copy, index: 1)
+                            v103 (copy, index: 1)
                             count2 (ref,  index: 2)
                             state (copy, index: 3)
-                            v47 (copy, index: 4)
+                            v49 (copy, index: 4)
                             count (ref,  index: 5)
                             a3 (copy, index: 6)
                             mockProfile (copy, index: 7)
-                            v21 (ref,  index: 8)
+                            v23 (ref,  index: 8)
                         ]]
-                        if v91 == count2 and state.Mock and state.Get("QueueFound") == true then
-                            v47.unqueue()
+                        if v103 == count2 and state.Mock and state.Get("QueueFound") == true then
+                            v49.unqueue()
                             count += 1
-                            local v92 = count
+                            local v104 = count
                             state.Mock = "match"
                             a3.Fighters.TrustAllUserIds = true
                             state.ClearMockAttrs()
@@ -773,80 +824,80 @@ return {
                             task.spawn(
                                 function()
                                     --[[
-                                      line: 340
+                                      line: 386
                                       upvalues:
-                                        v47 (copy, index: 1)
-                                        v92 (copy, index: 2)
+                                        v49 (copy, index: 1)
+                                        v104 (copy, index: 2)
                                         count (ref,  index: 3)
-                                        v21 (ref,  index: 4)
+                                        v23 (ref,  index: 4)
                                     ]]
-                                    v47.intro()
+                                    v49.intro()
                                     task.wait(4)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.preround()
+                                    v49.preround()
                                     task.wait(3)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.live()
+                                    v49.live()
                                     task.wait(2)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.mykill("b2")
+                                    v49.mykill("b2")
                                     task.wait(2.5)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.feed()
+                                    v49.feed()
                                     task.wait(2)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.mykill("b3")
+                                    v49.mykill("b3")
                                     task.wait(3)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.roundend(1)
+                                    v49.roundend(1)
                                     task.wait(4)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    local v93 = v21
-                                    v93.round += 1
-                                    v47.preround()
+                                    local v105 = v23
+                                    v105.round += 1
+                                    v49.preround()
                                     task.wait(3)
 
-                                    if v92 ~= count then
+                                    if v104 ~= count then
                                         return
                                     end
 
-                                    v47.live()
+                                    v49.live()
                                 end
                             )
                         end
                     end
                 )
-            elseif a90 == "Cancel" then
-                v47.unqueue()
-            elseif a90 == "LeaveMatch" then
+            elseif a102 == "Cancel" then
+                v49.unqueue()
+            elseif a102 == "LeaveMatch" then
                 run("lobby")
             end
 
@@ -855,7 +906,7 @@ return {
 
         a3.Debug.mock = function(mock)
             --[[
-              line: 446
+              line: 492
               upvalues:
                 run (copy, index: 1)
                 state (copy, index: 2)
@@ -866,16 +917,16 @@ return {
 
         a3.Debug.mockStep = function(key, ...)
             --[[
-              line: 450
+              line: 496
               upvalues:
-                v47 (copy, index: 1)
+                v49 (copy, index: 1)
                 state (copy, index: 2)
                 a3 (copy, index: 3)
                 mockProfile (copy, index: 4)
                 count (ref,  index: 5)
             ]]
-            local v96 = v47[key]
-            if not v96 then
+            local v108 = v49[key]
+            if not v108 then
                 return "unknown step " .. tostring(key)
             end
 
@@ -886,7 +937,7 @@ return {
             end
 
             count += 1
-            v96(...)
+            v108(...)
 
             return true
         end
@@ -894,7 +945,7 @@ return {
         local function fromAttr()
             --[[
               name: fromAttr
-              line: 465
+              line: 511
               upvalues:
                 workspace (copy, index: 1)
                 run (copy, index: 2)

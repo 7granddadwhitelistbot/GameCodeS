@@ -383,7 +383,7 @@ return {
             ui.Pop(v17.cont, 0.6)
         end
 
-        local function tap(a85)
+        local function tap(a85: boolean)
             --[[
               name: tap
               line: 358
@@ -449,12 +449,13 @@ return {
                     v63 (ref,  index: 15)
                     settle (copy, index: 16)
                     v64 (ref,  index: 17)
-                    contextActionService (copy, index: 18)
-                    v61 (ref,  index: 19)
-                    renderSteppedConnection (ref,  index: 20)
-                    ui2 (ref,  index: 21)
-                    lighting (copy, index: 22)
-                    tweenService (copy, index: 23)
+                    tap (copy, index: 18)
+                    contextActionService (copy, index: 19)
+                    v61 (ref,  index: 20)
+                    renderSteppedConnection (ref,  index: 21)
+                    ui2 (ref,  index: 22)
+                    lighting (copy, index: 23)
+                    tweenService (copy, index: 24)
                 ]]
                 local number
 
@@ -575,24 +576,9 @@ return {
                         --[[
                           line: 452
                           upvalues:
-                            v18 (ref,  index: 1)
-                            settle (copy, index: 2)
-                            a9 (copy, index: 3)
-                            finish (copy, index: 4)
+                            tap (copy, index: 1)
                         ]]
-                        if not v18 then
-                            return
-                        end
-
-                        if not v18.settled then
-                            settle(v18.token)
-                            return
-                        end
-
-                        if 0.35 < os.clock() - (v18.contAt or 0) then
-                            a9.Sounds.Play("Click")
-                            finish("done")
-                        end
+                        tap(true)
                     end
                 )
 
@@ -602,20 +588,10 @@ return {
                         --[[
                           line: 456
                           upvalues:
-                            v18 (ref,  index: 1)
-                            settle (copy, index: 2)
-                            a9 (copy, index: 3)
-                            finish (copy, index: 4)
+                            tap (copy, index: 1)
                         ]]
-                        if inputState == Enum.UserInputState.Begin and v18 then
-                            if v18.settled then
-                                if 0.35 < os.clock() - (v18.contAt or 0) then
-                                    a9.Sounds.Play("Click")
-                                    finish("done")
-                                end
-                            else
-                                settle(v18.token)
-                            end
+                        if inputState == Enum.UserInputState.Begin then
+                            tap(true)
                         end
 
                         return Enum.ContextActionResult.Sink

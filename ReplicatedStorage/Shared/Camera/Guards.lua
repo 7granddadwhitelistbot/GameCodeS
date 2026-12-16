@@ -449,6 +449,7 @@ function v5.Start(a76)
                 if userInputType2 ~= Enum.UserInputType.Keyboard then
                     return
                 end
+
                 if input.KeyCode == keyCode then
                     return
                 end

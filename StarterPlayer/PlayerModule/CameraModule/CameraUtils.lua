@@ -274,9 +274,11 @@ function v4.ConvertCameraModeEnumToStandard(a86)
     if a86 == Enum.TouchCameraMovementMode.Default then
         return Enum.ComputerCameraMovementMode.Follow
     end
+
     if a86 == Enum.ComputerCameraMovementMode.Default then
         return Enum.ComputerCameraMovementMode.Classic
     end
+
     if a86 == Enum.TouchCameraMovementMode.Classic
         or a86 == Enum.DevTouchCameraMovementMode.Classic
         or a86 == Enum.DevComputerCameraMovementMode.Classic
@@ -284,6 +286,7 @@ function v4.ConvertCameraModeEnumToStandard(a86)
     then
         return Enum.ComputerCameraMovementMode.Classic
     end
+
     if a86 == Enum.TouchCameraMovementMode.Follow
         or a86 == Enum.DevTouchCameraMovementMode.Follow
         or a86 == Enum.DevComputerCameraMovementMode.Follow
@@ -291,6 +294,7 @@ function v4.ConvertCameraModeEnumToStandard(a86)
     then
         return Enum.ComputerCameraMovementMode.Follow
     end
+
     if a86 == Enum.TouchCameraMovementMode.Orbital
         or a86 == Enum.DevTouchCameraMovementMode.Orbital
         or a86 == Enum.DevComputerCameraMovementMode.Orbital
@@ -298,9 +302,11 @@ function v4.ConvertCameraModeEnumToStandard(a86)
     then
         return Enum.ComputerCameraMovementMode.Orbital
     end
+
     if a86 == Enum.ComputerCameraMovementMode.CameraToggle or a86 == Enum.DevComputerCameraMovementMode.CameraToggle then
         return Enum.ComputerCameraMovementMode.CameraToggle
     end
+
     if a86 ~= Enum.DevTouchCameraMovementMode.UserChoice and a86 ~= Enum.DevComputerCameraMovementMode.UserChoice then
         return Enum.ComputerCameraMovementMode.Classic
     end

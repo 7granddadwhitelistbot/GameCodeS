@@ -353,6 +353,7 @@ local function whereToPosition(a80)
     if valueType == "Vector3" then
         return a80, nil
     end
+
     if valueType == "CFrame" then
         return a80.Position, nil
     end
@@ -376,6 +377,7 @@ local function whereToPosition(a80)
         if v82:IsA("BasePart") then
             return v82.Position, v82
         end
+
         if v82:IsA("Attachment") then
             return v82.WorldPosition, v82
         end
@@ -787,6 +789,7 @@ local function inTrainingZone(a154)
             if not (math.abs(objectSpacePoint.X) <= v158.X + 2) then
                 continue
             end
+
             if not (math.abs(objectSpacePoint.Z) <= v158.Z + 2) then
                 continue
             end
@@ -833,6 +836,7 @@ local function voicePosition(a164)
         if inst:IsA("BasePart") then
             return inst.Position
         end
+
         if inst:IsA("Attachment") then
             return inst.WorldPosition
         end
@@ -1240,6 +1244,7 @@ playClient = function(key, a205, options)
         if not v210 and v230 < v234 then
             return nil
         end
+
         if not admit3D(v234, v210) then
             return nil
         end

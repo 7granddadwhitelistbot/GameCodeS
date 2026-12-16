@@ -1079,10 +1079,8 @@ function Class.ParryReady(self)
 
     local cooldown = self.ctx.tool and self.ctx.tool:GetAttribute("Cooldown")
 
-    if type(cooldown) == "number" then
-        if workspace:GetServerTimeNow() < cooldown then
-            return false
-        end
+    if type(cooldown) == "number" and workspace:GetServerTimeNow() < cooldown then
+        return false
     end
 
     local canAct = false

@@ -12,7 +12,7 @@ local backgroundColor3 = color3FromRGB(245, 52, 64)
 function v5.Init(a11)
     --[[
       name: Init
-      line: 29
+      line: 34
       upvalues:
         players (copy, index: 1)
         Unlocks (copy, index: 2)
@@ -41,7 +41,7 @@ function v5.Init(a11)
     local success, DropModels = pcall(
         function()
             --[[
-              line: 41
+              line: 46
               upvalues:
                 dropModels (copy, index: 1)
             ]]
@@ -70,7 +70,7 @@ function v5.Init(a11)
     local function close()
         --[[
           name: close
-          line: 56
+          line: 61
           upvalues:
             menuManager (copy, index: 1)
         ]]
@@ -80,7 +80,7 @@ function v5.Init(a11)
     buildChest = function(parent)
         --[[
           name: buildChest
-          line: 60
+          line: 65
           upvalues:
             v13 (ref,  index: 1)
             color3FromRGB (copy, index: 2)
@@ -103,7 +103,7 @@ function v5.Init(a11)
             pcall(
                 function()
                     --[[
-                      line: 74
+                      line: 79
                       upvalues:
                         part2 (copy, index: 1)
                         part (copy, index: 2)
@@ -129,7 +129,7 @@ function v5.Init(a11)
     local function build()
         --[[
           name: build
-          line: 90
+          line: 95
           upvalues:
             v29 (ref,  index: 1)
             ui (copy, index: 2)
@@ -200,7 +200,7 @@ function v5.Init(a11)
         v30.buy.Activated:Connect(
             function()
                 --[[
-                  line: 321
+                  line: 326
                   upvalues:
                     timestamp (ref,  index: 1)
                     economy (copy, index: 2)
@@ -219,7 +219,7 @@ function v5.Init(a11)
         v30.odds.Activated:Connect(
             function()
                 --[[
-                  line: 329
+                  line: 334
                   upvalues:
                     timestamp (ref,  index: 1)
                     menuManager (copy, index: 2)
@@ -229,7 +229,7 @@ function v5.Init(a11)
                     task.defer(
                         function()
                             --[[
-                              line: 332
+                              line: 337
                               upvalues:
                                 menuManager (copy, index: 1)
                             ]]
@@ -245,7 +245,7 @@ function v5.Init(a11)
         v30.later.Activated:Connect(
             function()
                 --[[
-                  line: 338
+                  line: 343
                   upvalues:
                     timestamp (ref,  index: 1)
                     menuManager (copy, index: 2)
@@ -260,7 +260,7 @@ function v5.Init(a11)
     local function paint()
         --[[
           name: paint
-          line: 345
+          line: 350
           upvalues:
             v29 (ref,  index: 1)
             economy (copy, index: 2)
@@ -326,7 +326,7 @@ function v5.Init(a11)
     local function layout()
         --[[
           name: layout
-          line: 369
+          line: 374
           upvalues:
             ui (copy, index: 1)
             v29 (ref,  index: 2)
@@ -416,7 +416,7 @@ function v5.Init(a11)
     local function startSpin()
         --[[
           name: startSpin
-          line: 395
+          line: 400
           upvalues:
             renderSteppedConnection (ref,  index: 1)
             runService (copy, index: 2)
@@ -432,7 +432,7 @@ function v5.Init(a11)
         renderSteppedConnection = runService.RenderStepped:Connect(
             function()
                 --[[
-                  line: 400
+                  line: 405
                   upvalues:
                     timestamp (copy, index: 1)
                     v33 (copy, index: 2)
@@ -456,7 +456,7 @@ function v5.Init(a11)
     local function stopSpin()
         --[[
           name: stopSpin
-          line: 413
+          line: 418
           upvalues:
             renderSteppedConnection (ref, index: 1)
         ]]
@@ -472,7 +472,7 @@ function v5.Init(a11)
             open = (function()
                 --[[
                   name: open
-                  line: 421
+                  line: 426
                   upvalues:
                     v29 (ref,  index: 1)
                     build (copy, index: 2)
@@ -503,7 +503,7 @@ function v5.Init(a11)
                     renderSteppedConnection = runService.RenderStepped:Connect(
                         function()
                             --[[
-                              line: 400
+                              line: 405
                               upvalues:
                                 timestamp2 (copy, index: 1)
                                 v33 (copy, index: 2)
@@ -531,7 +531,7 @@ function v5.Init(a11)
                     0.2,
                     function()
                         --[[
-                          line: 433
+                          line: 438
                           upvalues:
                             v29 (ref,  index: 1)
                             ui (copy, index: 2)
@@ -546,7 +546,7 @@ function v5.Init(a11)
             close = (function(a112)
                 --[[
                   name: close
-                  line: 439
+                  line: 444
                   upvalues:
                     a11 (copy, index: 1)
                     renderSteppedConnection (ref,  index: 2)
@@ -564,7 +564,7 @@ function v5.Init(a11)
             select = (function()
                 --[[
                   name: select
-                  line: 444
+                  line: 449
                   upvalues:
                     v30 (copy, index: 1)
                 ]]
@@ -580,7 +580,7 @@ function v5.Init(a11)
     local function relayout()
         --[[
           name: relayout
-          line: 448
+          line: 453
           upvalues:
             v29 (ref,  index: 1)
             layout (copy, index: 2)
@@ -596,7 +596,7 @@ function v5.Init(a11)
     economy.Changed:Connect(
         function()
             --[[
-              line: 456
+              line: 461
               upvalues:
                 v29 (ref,  index: 1)
                 economy (copy, index: 2)
@@ -616,7 +616,7 @@ function v5.Init(a11)
     task.spawn(
         function()
             --[[
-              line: 465
+              line: 470
               upvalues:
                 v29 (ref,  index: 1)
                 economy (copy, index: 2)
@@ -644,15 +644,17 @@ function v5.Init(a11)
     local function lobbyQuiet()
         --[[
           name: lobbyQuiet
-          line: 479
+          line: 484
           upvalues:
             state (copy, index: 1)
             menuManager (copy, index: 2)
-            a11 (copy, index: 3)
-            localPlayer (copy, index: 4)
+            localPlayer (copy, index: 3)
+            a11 (copy, index: 4)
         ]]
         return not state.InMatch()
             and not menuManager.IsOpen()
+            and 8 <= time()
+            and localPlayer:GetAttribute("News") == nil
             and not a11.IsHudHiddenFor("Reveal")
             and localPlayer:GetAttribute("WelcomeCard") ~= true
             and localPlayer:GetAttribute("Teleporting") ~= true
@@ -660,16 +662,76 @@ function v5.Init(a11)
             and localPlayer.Character ~= nil
     end
 
+    local function playedOnce()
+        --[[
+          name: playedOnce
+          line: 495
+          upvalues:
+            state (copy, index: 1)
+        ]]
+        local stats
+        local profile = state.Profile
+
+        if type(profile) ~= "table" then
+            stats = nil
+        else
+            stats = profile.stats
+        end
+
+        return state.Mock ~= nil or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+    end
+
+    local function joinTaken()
+        --[[
+          name: joinTaken
+          line: 500
+          upvalues:
+            localPlayer (copy, index: 1)
+        ]]
+        local joinPopup = localPlayer:GetAttribute("JoinPopup")
+        return (joinPopup ~= nil) and (joinPopup ~= "GoldenOffer")
+    end
+
     local function wanted()
         --[[
           name: wanted
-          line: 488
+          line: 504
           upvalues:
             economy (copy, index: 1)
             shownThisSession (ref,  index: 2)
             key (copy, index: 3)
+            state (copy, index: 4)
+            localPlayer (copy, index: 5)
         ]]
-        return economy.GoldenOffer() ~= false and not shownThisSession and economy.CanBuy(key)
+        local v121 = false
+
+        if economy.GoldenOffer() ~= false then
+            v121 = not shownThisSession
+
+            if v121 then
+                v121 = economy.CanBuy(key)
+
+                if v121 then
+                    local stats
+                    local profile = state.Profile
+
+                    if type(profile) ~= "table" then
+                        stats = nil
+                    else
+                        stats = profile.stats
+                    end
+
+                    v121 = state.Mock ~= nil or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                    if v121 then
+                        local joinPopup = localPlayer:GetAttribute("JoinPopup")
+                        v121 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                    end
+                end
+            end
+        end
+
+        return v121
     end
 
     local waiting = false
@@ -677,137 +739,349 @@ function v5.Init(a11)
     local function maybeShow()
         --[[
           name: maybeShow
-          line: 493
+          line: 509
           upvalues:
             waiting (ref,  index: 1)
             economy (copy, index: 2)
             shownThisSession (ref,  index: 3)
             key (copy, index: 4)
-            lobbyQuiet (copy, index: 5)
-            menuManager (copy, index: 6)
+            state (copy, index: 5)
+            localPlayer (copy, index: 6)
+            lobbyQuiet (copy, index: 7)
+            menuManager (copy, index: 8)
         ]]
-        if waiting or economy.GoldenOffer() == false or shownThisSession or not economy.CanBuy(key) then
-            return
-        end
+        if not waiting then
+            local v127 = false
 
-        waiting = true
+            if economy.GoldenOffer() ~= false then
+                v127 = not shownThisSession
 
-        task.spawn(
-            function()
-                --[[
-                  line: 498
-                  upvalues:
-                    economy (copy, index: 1)
-                    shownThisSession (ref,  index: 2)
-                    key (copy, index: 3)
-                    lobbyQuiet (copy, index: 4)
-                    menuManager (copy, index: 5)
-                    waiting (ref,  index: 6)
-                ]]
-                local timestamp
-                local canBuy, key2, economy2
-                local timestamp2 = os.clock()
-                key2, timestamp = key, nil
+                if v127 then
+                    v127 = economy.CanBuy(key)
 
-                while true do
-                    local timestamp3
-                    canBuy = economy.GoldenOffer() ~= false and not shownThisSession and economy2.CanBuy(key2)
+                    if v127 then
+                        local stats
+                        local profile = state.Profile
 
-                    if not canBuy then
-                        break
-                    end
-                    if not (os.clock() - timestamp2 < 600) then
-                        break
-                    end
-
-                    if lobbyQuiet() then
-                        timestamp3 = timestamp or os.clock()
-
-                        if 1.5 <= os.clock() - timestamp3 then
-                            menuManager.Open("GoldenOffer")
-                            break
+                        if type(profile) ~= "table" then
+                            stats = nil
+                        else
+                            stats = profile.stats
                         end
 
-                        economy2, key2 = economy, key
-                    else
-                        economy2, key2, timestamp3 = economy, key, nil
+                        v127 = state.Mock ~= nil or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                        if v127 then
+                            local joinPopup = localPlayer:GetAttribute("JoinPopup")
+                            v127 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                        end
                     end
-
-                    task.wait(0.25)
-                    key2, timestamp = key, timestamp3
                 end
-
-                waiting = false
             end
-        )
+
+            if v127 then
+                waiting = true
+
+                task.spawn(
+                    function()
+                        --[[
+                          line: 514
+                          upvalues:
+                            economy (copy, index: 1)
+                            shownThisSession (ref,  index: 2)
+                            key (copy, index: 3)
+                            state (copy, index: 4)
+                            localPlayer (copy, index: 5)
+                            lobbyQuiet (copy, index: 6)
+                            menuManager (copy, index: 7)
+                            waiting (ref,  index: 8)
+                        ]]
+                        local timestamp
+                        local v132, v133, economy2, key2, state2, localPlayer2
+                        local timestamp2 = os.clock()
+                        economy2, key2, state2, timestamp, localPlayer2 = economy, key, state, nil, localPlayer
+
+                        while true do
+                            local timestamp3
+                            v132 = false
+
+                            if economy.GoldenOffer() ~= false then
+                                v132 = not shownThisSession
+
+                                if v132 then
+                                    local canBuy = economy2.CanBuy(key2)
+
+                                    if canBuy then
+                                        local stats
+                                        local profile = state2.Profile
+
+                                        if type(profile) == "table" then
+                                            stats = profile.stats
+                                        else
+                                            stats = nil
+                                        end
+
+                                        v132 = state2.Mock ~= nil
+                                            or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                                        if v132 then
+                                            local joinPopup = localPlayer2:GetAttribute("JoinPopup")
+                                            v132 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                                        end
+                                    else
+                                        v132 = canBuy
+                                    end
+                                end
+                            end
+
+                            if not v132 then
+                                break
+                            end
+
+                            if not (os.clock() - timestamp2 < 600) then
+                                break
+                            end
+
+                            if lobbyQuiet() then
+                                timestamp3 = timestamp or os.clock()
+
+                                if 1.5 <= os.clock() - timestamp3 then
+                                    v133 = false
+
+                                    if economy.GoldenOffer() ~= false then
+                                        v133 = not shownThisSession
+
+                                        if v133 then
+                                            v133 = economy.CanBuy(key)
+
+                                            if v133 then
+                                                local stats
+                                                local profile = state.Profile
+
+                                                if type(profile) ~= "table" then
+                                                    stats = nil
+                                                else
+                                                    stats = profile.stats
+                                                end
+
+                                                v133 = state.Mock ~= nil
+                                                    or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                                                if v133 then
+                                                    local joinPopup = localPlayer:GetAttribute("JoinPopup")
+                                                    v133 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                                                end
+                                            end
+
+                                            if v133 then
+                                                localPlayer:SetAttribute("JoinPopup", "GoldenOffer")
+                                                menuManager.Open("GoldenOffer")
+                                            end
+
+                                            waiting = false
+
+                                            return
+                                        end
+                                    end
+
+                                    if v133 then
+                                        localPlayer:SetAttribute("JoinPopup", "GoldenOffer")
+                                        menuManager.Open("GoldenOffer")
+                                    end
+
+                                    waiting = false
+
+                                    return
+                                end
+
+                                economy2, key2, state2, localPlayer2 = economy, key, state, localPlayer
+                            else
+                                economy2, key2, state2, timestamp3, localPlayer2 = economy, key, state, nil, localPlayer
+                            end
+
+                            task.wait(0.25)
+                            economy2, key2, state2, timestamp, localPlayer2 = economy, key, state, timestamp3, localPlayer
+                        end
+
+                        waiting = false
+                    end
+                )
+            end
+        end
     end
 
     economy.Changed:Connect(maybeShow)
     state.PlayerStateChanged:Connect(maybeShow)
 
-    if not waiting and economy.GoldenOffer() ~= false and not shownThisSession and economy.CanBuy(key) then
-        waiting = true
+    if not waiting then
+        local v147 = false
 
-        task.spawn(
-            function()
-                --[[
-                  line: 498
-                  upvalues:
-                    economy (copy, index: 1)
-                    shownThisSession (ref,  index: 2)
-                    key (copy, index: 3)
-                    lobbyQuiet (copy, index: 4)
-                    menuManager (copy, index: 5)
-                    waiting (ref,  index: 6)
-                ]]
-                local timestamp
-                local canBuy, key2, economy2
-                local timestamp2 = os.clock()
-                key2, timestamp = key, nil
+        if economy.GoldenOffer() ~= false then
+            v147 = not shownThisSession
 
-                while true do
-                    local timestamp3
-                    canBuy = economy.GoldenOffer() ~= false and not shownThisSession and economy2.CanBuy(key2)
+            if v147 then
+                v147 = economy.CanBuy(key)
 
-                    if not canBuy then
-                        break
-                    end
-                    if not (os.clock() - timestamp2 < 600) then
-                        break
+                if v147 then
+                    local stats
+                    local profile = state.Profile
+
+                    if type(profile) ~= "table" then
+                        stats = nil
+                    else
+                        stats = profile.stats
                     end
 
-                    if lobbyQuiet() then
-                        timestamp3 = timestamp or os.clock()
+                    v147 = state.Mock ~= nil or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
 
-                        if 1.5 <= os.clock() - timestamp3 then
-                            menuManager.Open("GoldenOffer")
+                    if v147 then
+                        local joinPopup = localPlayer:GetAttribute("JoinPopup")
+                        v147 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                    end
+                end
+            end
+        end
+
+        if v147 then
+            waiting = true
+
+            task.spawn(
+                function()
+                    --[[
+                      line: 514
+                      upvalues:
+                        economy (copy, index: 1)
+                        shownThisSession (ref,  index: 2)
+                        key (copy, index: 3)
+                        state (copy, index: 4)
+                        localPlayer (copy, index: 5)
+                        lobbyQuiet (copy, index: 6)
+                        menuManager (copy, index: 7)
+                        waiting (ref,  index: 8)
+                    ]]
+                    local timestamp
+                    local v152, v153, economy2, key2, state2, localPlayer2
+                    local timestamp2 = os.clock()
+                    economy2, key2, state2, timestamp, localPlayer2 = economy, key, state, nil, localPlayer
+
+                    while true do
+                        local timestamp3
+                        v152 = false
+
+                        if economy.GoldenOffer() ~= false then
+                            v152 = not shownThisSession
+
+                            if v152 then
+                                local canBuy = economy2.CanBuy(key2)
+
+                                if canBuy then
+                                    local stats
+                                    local profile = state2.Profile
+
+                                    if type(profile) == "table" then
+                                        stats = profile.stats
+                                    else
+                                        stats = nil
+                                    end
+
+                                    v152 = state2.Mock ~= nil
+                                        or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                                    if v152 then
+                                        local joinPopup = localPlayer2:GetAttribute("JoinPopup")
+                                        v152 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                                    end
+                                else
+                                    v152 = canBuy
+                                end
+                            end
+                        end
+
+                        if not v152 then
                             break
                         end
 
-                        economy2, key2 = economy, key
-                    else
-                        economy2, key2, timestamp3 = economy, key, nil
+                        if not (os.clock() - timestamp2 < 600) then
+                            break
+                        end
+
+                        if lobbyQuiet() then
+                            timestamp3 = timestamp or os.clock()
+
+                            if 1.5 <= os.clock() - timestamp3 then
+                                v153 = false
+
+                                if economy.GoldenOffer() ~= false then
+                                    v153 = not shownThisSession
+
+                                    if v153 then
+                                        v153 = economy.CanBuy(key)
+
+                                        if v153 then
+                                            local stats
+                                            local profile = state.Profile
+
+                                            if type(profile) ~= "table" then
+                                                stats = nil
+                                            else
+                                                stats = profile.stats
+                                            end
+
+                                            v153 = state.Mock ~= nil
+                                                or type(stats) == "table" and 0 < (tonumber(stats.matches) or 0)
+
+                                            if v153 then
+                                                local joinPopup = localPlayer:GetAttribute("JoinPopup")
+                                                v153 = not ((joinPopup ~= nil) and (joinPopup ~= "GoldenOffer"))
+                                            end
+                                        end
+
+                                        if v153 then
+                                            localPlayer:SetAttribute("JoinPopup", "GoldenOffer")
+                                            menuManager.Open("GoldenOffer")
+                                        end
+
+                                        waiting = false
+
+                                        return
+                                    end
+                                end
+
+                                if v153 then
+                                    localPlayer:SetAttribute("JoinPopup", "GoldenOffer")
+                                    menuManager.Open("GoldenOffer")
+                                end
+
+                                waiting = false
+
+                                return
+                            end
+
+                            economy2, key2, state2, localPlayer2 = economy, key, state, localPlayer
+                        else
+                            economy2, key2, state2, timestamp3, localPlayer2 = economy, key, state, nil, localPlayer
+                        end
+
+                        task.wait(0.25)
+                        economy2, key2, state2, timestamp, localPlayer2 = economy, key, state, timestamp3, localPlayer
                     end
 
-                    task.wait(0.25)
-                    key2, timestamp = key, timestamp3
+                    waiting = false
                 end
-
-                waiting = false
-            end
-        )
+            )
+        end
     end
 
-    a11.Debug.goldenOffer = function(a130)
+    a11.Debug.goldenOffer = function(a167)
         --[[
-          line: 520
+          line: 539
           upvalues:
             menuManager (copy, index: 1)
             economy (copy, index: 2)
             shownThisSession (ref,  index: 3)
             waiting (ref,  index: 4)
         ]]
-        if a130 == "open" then
+        if a167 == "open" then
             menuManager.Open("GoldenOffer")
         end
 

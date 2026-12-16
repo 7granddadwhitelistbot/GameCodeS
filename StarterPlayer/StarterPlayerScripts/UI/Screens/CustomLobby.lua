@@ -657,7 +657,7 @@ return {
             placeLock()
             parent2.AutoLocalize = false
             parent2.Text = tostring((v94.name or "Custom match"))
-            local v103 = CustomMatch.Mode(v94.mode) == "1v1"
+            local v103 = CustomMatch.Mode(v94.mode) ~= "3v3"
             local text = CustomMatch.ModeLabel(v94.mode)
 
             if ui7.Text ~= text then

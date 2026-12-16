@@ -803,15 +803,9 @@ function v3.Cost(a51)
     if type(a51.ammo) == "table" then
         for v57, v58 in a51.ammo do
             if const v59 = type(v57) == "string" and v3.AMMO[v57] or nil then
-                if type(v58) ~= "number" then
-                    continue
+                if type(v58) == "number" and 0 < v58 then
+                    v52 += v59.points * math.floor(v58)
                 end
-
-                if not (0 < v58) then
-                    continue
-                end
-
-                v52 += v59.points * math.floor(v58)
             end
         end
     end

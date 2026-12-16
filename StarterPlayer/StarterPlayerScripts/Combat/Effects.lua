@@ -3075,14 +3075,16 @@ function v15.Status(key, key2, a694: number)
     end
 
     local v701
+    local v702
+    local v703 = false
 
     if key2 ~= "Burn" then
         return
-    elseif const v702 = v691[key] then
-        v701 = v702
+    elseif const v704 = v691[key] then
+        v702 = v704
     else
-        local v703 = {}
-        v691[key] = v703
+        v701 = {}
+        v691[key] = v701
         key.Destroying:Once(
             function()
                 --[[
@@ -3094,21 +3096,20 @@ function v15.Status(key, key2, a694: number)
                 v691[key] = nil
             end
         )
-        v701 = v703
+        v702 = v701
     end
 
-    local v704 = false
-    local v705 = v701[key2]
+    local v705 = v702[key2]
 
     if v705 then
         if not v705.inst.Parent then
-            v704 = true
+            v703 = true
         end
     else
-        v704 = true
+        v703 = true
     end
 
-    if v704 then
+    if v703 then
         local v706 = template("Status_Burn")
         if not v706 then
             return
@@ -3123,7 +3124,7 @@ function v15.Status(key, key2, a694: number)
 
         inst.Parent = v698
         v705 = {token = 0, inst = inst}
-        v701[key2] = v705
+        v702[key2] = v705
     end
 
     local v708 = v705
@@ -3139,7 +3140,7 @@ function v15.Status(key, key2, a694: number)
                 v708 (copy, index: 1)
                 token (copy, index: 2)
                 debris (copy, index: 3)
-                v701 (ref,  index: 4)
+                v702 (ref,  index: 4)
                 key2 (copy, index: 5)
             ]]
             if v708.token ~= token then
@@ -3154,8 +3155,8 @@ function v15.Status(key, key2, a694: number)
 
             debris:AddItem(v708.inst, 1)
 
-            if v701[key2] == v708 then
-                v701[key2] = nil
+            if v702[key2] == v708 then
+                v702[key2] = nil
             end
         end
     )

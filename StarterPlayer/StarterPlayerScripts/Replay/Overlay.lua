@@ -903,42 +903,40 @@ local function frameTo(a261, a262: number, a263: number, a264: number, out3: Enu
         v234 (copy, index: 2)
         tweenService (copy, index: 3)
     ]]
-    local v267
-
-    for v268, instance in a261.corners do
+    for v267, instance in a261.corners do
         if not (0 < a264) then
-            local v270
-            local vector2 = v60[v268]
+            local v269
+            local vector2 = v60[v267]
             local newUDim2 = UDim2.new
             local x = vector2.X
 
             if vector2.X == 0 then
-                v270 = 1
+                v269 = 1
             else
-                v270 = -1
+                v269 = -1
             end
 
-            local v274 = v270 * v234.inX * a262
+            local v273 = v269 * v234.inX * a262
             local y = vector2.Y
-            local v276 = vector2.Y ~= 0 and -1 or 1
-            instance.Position = newUDim2(x, v274, y, (v276 * v234.inY) * a262)
+            local v275 = vector2.Y ~= 0 and -1 or 1
+            instance.Position = newUDim2(x, v273, y, (v275 * v234.inY) * a262)
         else
-            local v277
+            local v276
             local propertyTable = {}
-            local vector2 = v60[v268]
+            local vector2 = v60[v267]
             local newUDim2 = UDim2.new
             local x = vector2.X
 
             if vector2.X == 0 then
-                v277 = 1
+                v276 = 1
             else
-                v277 = -1
+                v276 = -1
             end
 
-            local v282 = v277 * v234.inX * a262
+            local v281 = v276 * v234.inX * a262
             local y = vector2.Y
-            v267 = vector2.Y ~= 0 and -1 or 1
-            propertyTable.Position = newUDim2(x, v282, y, (v267 * v234.inY) * a262)
+            local v283 = vector2.Y ~= 0 and -1 or 1
+            propertyTable.Position = newUDim2(x, v281, y, (v283 * v234.inY) * a262)
             local quint = Enum.EasingStyle.Quint
             local newTweenInfo = TweenInfo.new
             local quint2 = quint or Enum.EasingStyle.Quint
@@ -957,8 +955,8 @@ local function frameTo(a261, a262: number, a263: number, a264: number, out3: Enu
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
             local easingStyle = quad or Enum.EasingStyle.Quint
-            v267 = out3 or Enum.EasingDirection.Out
-            local tween = tweenService:Create(instance, newTweenInfo(v291, easingStyle, v267), propertyTable)
+            local out = out3 or Enum.EasingDirection.Out
+            local tween = tweenService:Create(instance, newTweenInfo(v291, easingStyle, out), propertyTable)
             tween:Play()
         end
     end
@@ -995,20 +993,20 @@ local function frameTo(a261, a262: number, a263: number, a264: number, out3: Enu
             propertyTable (copy, index: 6)
         ]]
         local recDot = a261.recDot
-        local v306 = a264 * 0.7
+        local v307 = a264 * 0.7
         local propertyTable2 = {BackgroundTransparency = 1 - a263}
         local quad = Enum.EasingStyle.Quad
         local newTweenInfo = TweenInfo.new
         local easingStyle = quad or Enum.EasingStyle.Quint
         local out = out3 or Enum.EasingDirection.Out
-        tweenService:Create(recDot, newTweenInfo(v306, easingStyle, out), propertyTable2):Play()
+        tweenService:Create(recDot, newTweenInfo(v307, easingStyle, out), propertyTable2):Play()
         local recText = a261.recText
-        local v313 = a264 * 0.7
+        local v314 = a264 * 0.7
         local quad2 = Enum.EasingStyle.Quad
         newTweenInfo = TweenInfo.new
         local easingStyle2 = quad2 or Enum.EasingStyle.Quint
         local out2 = out3 or Enum.EasingDirection.Out
-        tweenService:Create(recText, newTweenInfo(v313, easingStyle2, out2), propertyTable):Play()
+        tweenService:Create(recText, newTweenInfo(v314, easingStyle2, out2), propertyTable):Play()
     end
 
     if a266 and 0 < a266 then
@@ -1035,8 +1033,8 @@ local function ensureGrade()
         trReplayGrade = Instance.new("ColorCorrectionEffect")
         trReplayGrade.Name = "TR_ReplayGrade"
 
-        for v320, v321 in propertyTable2 do
-            trReplayGrade[v320] = v321
+        for v321, v322 in propertyTable2 do
+            trReplayGrade[v321] = v322
         end
 
         colorCorrectionEffect = trReplayGrade
@@ -1051,7 +1049,7 @@ local function ensureGrade()
     return trReplayGrade
 end
 
-local function gradeTo(a324, a325: number?)
+local function gradeTo(a325, a326: number?)
     --[[
       name: gradeTo
       line: 659
@@ -1062,13 +1060,13 @@ local function gradeTo(a324, a325: number?)
         propertyTable (copy, index: 4)
         tweenService (copy, index: 5)
     ]]
-    if not a324 then
+    if not a325 then
         if colorCorrectionEffect then
             local colorCorrectionEffect2 = colorCorrectionEffect
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
             local easingStyle = quad or Enum.EasingStyle.Quint
-            local tween = tweenService:Create(colorCorrectionEffect2, newTweenInfo(a325, easingStyle, Enum.EasingDirection.Out), propertyTable2)
+            local tween = tweenService:Create(colorCorrectionEffect2, newTweenInfo(a326, easingStyle, Enum.EasingDirection.Out), propertyTable2)
             tween:Play()
         end
 
@@ -1080,8 +1078,8 @@ local function gradeTo(a324, a325: number?)
         trReplayGrade = Instance.new("ColorCorrectionEffect")
         trReplayGrade.Name = "TR_ReplayGrade"
 
-        for v332, v333 in propertyTable2 do
-            trReplayGrade[v332] = v333
+        for v333, v334 in propertyTable2 do
+            trReplayGrade[v333] = v334
         end
 
         colorCorrectionEffect = trReplayGrade
@@ -1096,7 +1094,7 @@ local function gradeTo(a324, a325: number?)
     local quad = Enum.EasingStyle.Quad
     local newTweenInfo = TweenInfo.new
     local easingStyle = quad or Enum.EasingStyle.Quint
-    tweenService:Create(trReplayGrade, newTweenInfo(a325, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
+    tweenService:Create(trReplayGrade, newTweenInfo(a326, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
 end
 
 local function gradeClear()
@@ -1112,7 +1110,7 @@ local function gradeClear()
     end
 end
 
-local function setPortrait(portrait, a341)
+local function setPortrait(portrait, a342)
     --[[
       name: setPortrait
       line: 676
@@ -1125,11 +1123,11 @@ local function setPortrait(portrait, a341)
         end
     end
 
-    if not a341 then
+    if not a342 then
         return
     end
 
-    local head = a341:FindFirstChild("Head")
+    local head = a342:FindFirstChild("Head")
 
     if head
         and head:IsA("BasePart")
@@ -1138,31 +1136,31 @@ local function setPortrait(portrait, a341)
                 --[[
                   line: 689
                   upvalues:
-                    a341 (copy, index: 1)
+                    a342 (copy, index: 1)
                     portrait (copy, index: 2)
                 ]]
                 local vector3
                 local parent = Instance.new("WorldModel")
-                local v347 = a341:Clone()
+                local v348 = a342:Clone()
 
-                for _, descendant in v347:GetDescendants() do
+                for _, descendant in v348:GetDescendants() do
                     if descendant:IsA("Tool") or descendant:IsA("Highlight") then
                         descendant:Destroy()
                     end
                 end
 
-                local v350 = v347:FindFirstChild("HumanoidRootPart")
+                local v351 = v348:FindFirstChild("HumanoidRootPart")
 
-                if v350 and v350:IsA("BasePart") then
-                    v347.PrimaryPart = v350
+                if v351 and v351:IsA("BasePart") then
+                    v348.PrimaryPart = v351
                 end
 
-                v347:PivotTo(CFrame.new(0, 0, 0))
-                v347.Parent = parent
+                v348:PivotTo(CFrame.new(0, 0, 0))
+                v348.Parent = parent
                 parent.Parent = portrait.portrait
-                v350 = v347:FindFirstChild("Head")
-                local position = v350.Position
-                local lookVector = v350.CFrame.LookVector
+                v351 = v348:FindFirstChild("Head")
+                local position = v351.Position
+                local lookVector = v351.CFrame.LookVector
                 local vector32 = Vector3.new(lookVector.X, 0, lookVector.Z)
 
                 if not (0.2 < vector32.Magnitude) then
@@ -1184,11 +1182,11 @@ local function setPortrait(portrait, a341)
     end
 end
 
-local v356 = nil
+local v357 = nil
 local inputBeganConnection = nil
 local count = 0
 
-function v7.ShowIntro(a359)
+function v7.ShowIntro(a360)
     --[[
       name: ShowIntro
       line: 732
@@ -1203,10 +1201,10 @@ function v7.ShowIntro(a359)
         playUI (copy, index: 8)
         tweenService (copy, index: 9)
     ]]
-    local v360
+    local v361
     local textSize
-    local v362
     local v363
+    local v364
     v57 = v57 or build()
     local portrait = v57
     applyScale(portrait)
@@ -1216,9 +1214,9 @@ function v7.ShowIntro(a359)
     portrait.cover.BackgroundTransparency = 0
     portrait.card.Visible = true
     portrait.frame.Enabled = false
-    local string2 = string.upper(a359.name)
+    local string2 = string.upper(a360.name)
     local fontSize = 104
-    local success, v368 = pcall(
+    local success, v369 = pcall(
         function()
             --[[
               line: 188
@@ -1232,15 +1230,15 @@ function v7.ShowIntro(a359)
     )
 
     if success then
-        v360 = v368.X * 1.06
+        v361 = v369.X * 1.06
     else
-        v360 = #string2 * fontSize * 0.62
+        v361 = #string2 * fontSize * 0.62
     end
 
-    if not (940 < v360) then
+    if not (940 < v361) then
         textSize = fontSize
     else
-        local fontSize2 = math.max(48, (math.floor((fontSize * 940) / v360)))
+        local fontSize2 = math.max(48, (math.floor((fontSize * 940) / v361)))
         local success2, textSize2 = pcall(
             function()
                 --[[
@@ -1255,20 +1253,20 @@ function v7.ShowIntro(a359)
         )
 
         if success2 then
-            v360 = textSize2.X * 1.06
+            v361 = textSize2.X * 1.06
             textSize = fontSize2
         else
-            v360 = #string2 * fontSize2 * 0.62
+            v361 = #string2 * fontSize2 * 0.62
             textSize = fontSize2
         end
     end
 
-    local string3 = locTitle(a359.title)
+    local string3 = locTitle(a360.title)
     portrait.cardName.TextSize = textSize
     portrait.cardName.Text = string2
     portrait.cardTitle.Text = string3
     local card = portrait.card
-    v368 = UDim2.fromOffset
+    v369 = UDim2.fromOffset
     local fontSize3 = 30
     local success3, textSize3 = pcall(
         function()
@@ -1284,22 +1282,22 @@ function v7.ShowIntro(a359)
     )
 
     if success3 then
-        v362 = textSize3.X * 1.06
+        v363 = textSize3.X * 1.06
     else
-        v362 = #string3 * 30 * 0.62
+        v363 = #string3 * 30 * 0.62
     end
 
-    card.Size = v368(math.max(v360, v362 * 0.85, 440) + 222, 260)
+    card.Size = v369(math.max(v361, v363 * 0.85, 440) + 222, 260)
     local cardStripe = portrait.cardStripe
 
-    if a359.ally then
-        v363 = colors.Ally
+    if a360.ally then
+        v364 = colors.Ally
     else
-        v363 = colors.Enemy
+        v364 = colors.Enemy
     end
 
-    cardStripe.BackgroundColor3 = v363
-    setPortrait(portrait, a359.portrait)
+    cardStripe.BackgroundColor3 = v364
+    setPortrait(portrait, a360.portrait)
     portrait.cardLabel.TextTransparency = 1
     portrait.cardLabel.Position = UDim2.fromOffset(166, 8)
     portrait.cardBar.Size = UDim2.fromOffset(0, 5)
@@ -1387,9 +1385,9 @@ function v7.ShowIntro(a359)
         end
     )
 
-    portrait.tagName.Text = string.upper(a359.name)
+    portrait.tagName.Text = string.upper(a360.name)
     portrait.tagTitle.Text = string3
-    portrait.tagStripe.BackgroundColor3 = if a359.ally then colors.Ally else colors.Enemy
+    portrait.tagStripe.BackgroundColor3 = if a360.ally then colors.Ally else colors.Enemy
 end
 
 function v7.Reveal()
@@ -1411,46 +1409,46 @@ function v7.Reveal()
         playUI (copy, index: 12)
     ]]
     v57 = v57 or build()
-    local v394 = v57
-    applyScale(v394)
-    v394.frame.Enabled = true
+    local v395 = v57
+    applyScale(v395)
+    v395.frame.Enabled = true
     local _ = Enum.EasingDirection.Out
 
-    for v396, corner in v394.corners do
-        local v398
-        local vector2 = v60[v396]
+    for v397, corner in v395.corners do
+        local v399
+        local vector2 = v60[v397]
         local newUDim2 = UDim2.new
         local x = vector2.X
 
         if vector2.X == 0 then
-            v398 = 1
+            v399 = 1
         else
-            v398 = -1
+            v399 = -1
         end
 
-        local v402 = v398 * v234.inX * 0
+        local v403 = v399 * v234.inX * 0
         local y = vector2.Y
-        local v404 = vector2.Y ~= 0 and -1 or 1
-        corner.Position = newUDim2(x, v402, y, (v404 * v234.inY) * 0)
+        local v405 = vector2.Y ~= 0 and -1 or 1
+        corner.Position = newUDim2(x, v403, y, (v405 * v234.inY) * 0)
     end
 
-    for _, cornerLine in v394.cornerLines do
+    for _, cornerLine in v395.cornerLines do
         cornerLine.BackgroundTransparency = 1
     end
 
-    local v407 = {TextTransparency = 1, TextStrokeTransparency = 1}
-    v394.rec.Position = UDim2.new(1, -(v234.inX * 0 + v234.recX), 0, v234.inY * 0 + v234.recY)
-    v394.recDot.BackgroundTransparency = 1
-    v394.recText.TextTransparency = v407.TextTransparency
-    v394.recText.TextStrokeTransparency = v407.TextStrokeTransparency
-    frameTo(v394, 1, 1, 0.4, Enum.EasingDirection.Out, 0.08)
+    local v408 = {TextTransparency = 1, TextStrokeTransparency = 1}
+    v395.rec.Position = UDim2.new(1, -(v234.inX * 0 + v234.recX), 0, v234.inY * 0 + v234.recY)
+    v395.recDot.BackgroundTransparency = 1
+    v395.recText.TextTransparency = v408.TextTransparency
+    v395.recText.TextStrokeTransparency = v408.TextStrokeTransparency
+    frameTo(v395, 1, 1, 0.4, Enum.EasingDirection.Out, 0.08)
     local trReplayGrade = colorCorrectionEffect
     if not trReplayGrade then
         trReplayGrade = Instance.new("ColorCorrectionEffect")
         trReplayGrade.Name = "TR_ReplayGrade"
 
-        for v409, v410 in propertyTable2 do
-            trReplayGrade[v409] = v410
+        for v410, v411 in propertyTable2 do
+            trReplayGrade[v410] = v411
         end
 
         colorCorrectionEffect = trReplayGrade
@@ -1466,7 +1464,7 @@ function v7.Reveal()
     local newTweenInfo = TweenInfo.new
     local easingStyle = quad or Enum.EasingStyle.Quint
     tweenService:Create(trReplayGrade, newTweenInfo(0.4, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
-    local card = v394.card
+    local card = v395.card
     local propertyTable3 = {Position = UDim2.new(0.5, -60, 0.5, 0)}
     local quad2 = Enum.EasingStyle.Quad
     local inValue = Enum.EasingDirection.In
@@ -1475,25 +1473,25 @@ function v7.Reveal()
     local easingDirection = inValue or Enum.EasingDirection.Out
     tweenService:Create(card, newTweenInfo2(0.3, easingStyle2, easingDirection), propertyTable3):Play()
 
-    for _, instance in {v394.cardLabel, v394.cardName, v394.cardTitle} do
+    for _, instance in {v395.cardLabel, v395.cardName, v395.cardTitle} do
         local propertyTable4 = {TextTransparency = 1}
         local tween = tweenService:Create(instance, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable4)
         tween:Play()
     end
 
     local propertyTable5 = {ImageTransparency = 1, BackgroundTransparency = 1}
-    tweenService:Create(v394.portrait, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable5):Play()
+    tweenService:Create(v395.portrait, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable5):Play()
 
-    if const uiStroke = v394.portrait:FindFirstChildOfClass("UIStroke") then
+    if const uiStroke = v395.portrait:FindFirstChildOfClass("UIStroke") then
         local propertyTable6 = {Transparency = 1}
         tweenService:Create(uiStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable6):Play()
     end
 
     local propertyTable7 = {BackgroundTransparency = 1}
-    tweenService:Create(v394.cardBar, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable7):Play()
+    tweenService:Create(v395.cardBar, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable7):Play()
     local propertyTable8 = {BackgroundTransparency = 1}
-    tweenService:Create(v394.cardStripe, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable8):Play()
-    local cover = v394.cover
+    tweenService:Create(v395.cardStripe, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable8):Play()
+    local cover = v395.cover
     local propertyTable9 = {BackgroundTransparency = 1}
     local quad3 = Enum.EasingStyle.Quad
     local newTweenInfo3 = TweenInfo.new
@@ -1507,24 +1505,24 @@ function v7.Reveal()
             --[[
               line: 814
               upvalues:
-                v394 (copy, index: 1)
+                v395 (copy, index: 1)
             ]]
-            if 0.99 <= v394.cover.BackgroundTransparency then
-                v394.card.Visible = false
-                v394.card.Position = UDim2.fromScale(0.5, 0.5)
-                v394.cardBar.BackgroundTransparency = 0
-                v394.cardStripe.BackgroundTransparency = 0
+            if 0.99 <= v395.cover.BackgroundTransparency then
+                v395.card.Visible = false
+                v395.card.Position = UDim2.fromScale(0.5, 0.5)
+                v395.cardBar.BackgroundTransparency = 0
+                v395.cardStripe.BackgroundTransparency = 0
             end
         end
     )
 
-    v394.hud.Enabled = true
-    v394.tag.BackgroundTransparency = 1
+    v395.hud.Enabled = true
+    v395.tag.BackgroundTransparency = 1
     local propertyTable10 = {BackgroundTransparency = 0.12}
-    tweenService:Create(v394.tag, TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable10):Play()
+    tweenService:Create(v395.tag, TweenInfo.new(0.4, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable10):Play()
 end
 
-function v7.Kill(text: string, a438, a439)
+function v7.Kill(text: string, a439, a440)
     --[[
       name: Kill
       line: 828
@@ -1537,27 +1535,27 @@ function v7.Kill(text: string, a438, a439)
         tweenService (copy, index: 6)
     ]]
     v57 = v57 or build()
-    local v440 = v57
+    local v441 = v57
     count += 1
-    local v441 = count
-    local text2 = 3 <= a438 and "TRIPLE ELIMINATION" or a438 ~= 2 and "ELIMINATED" or "DOUBLE ELIMINATION"
-    v440.popTop.Text = text2
-    v440.popTop.TextColor3 = if 2 <= a438 then colors.Gold else colors.TextDim
-    local popName = v440.popName
+    local v442 = count
+    local text2 = 3 <= a439 and "TRIPLE ELIMINATION" or a439 ~= 2 and "ELIMINATED" or "DOUBLE ELIMINATION"
+    v441.popTop.Text = text2
+    v441.popTop.TextColor3 = if 2 <= a439 then colors.Gold else colors.TextDim
+    local popName = v441.popName
     local uppercaseText = string.upper(text)
-    local v445 = not a439 and "" or "  ·  " .. Loc.T("HEADSHOT")
-    popName.Text = uppercaseText .. v445
-    v440.pop.Visible = true
-    v440.pop.Position = UDim2.new(0.5, 0, 0.22, 14)
-    v440.popTop.TextTransparency = 1
-    v440.popName.TextTransparency = 1
-    local pop = v440.pop
+    local v446 = not a440 and "" or "  ·  " .. Loc.T("HEADSHOT")
+    popName.Text = uppercaseText .. v446
+    v441.pop.Visible = true
+    v441.pop.Position = UDim2.new(0.5, 0, 0.22, 14)
+    v441.popTop.TextTransparency = 1
+    v441.popName.TextTransparency = 1
+    local pop = v441.pop
     local propertyTable = {Position = UDim2.fromScale(0.5, 0.22)}
     tweenService:Create(pop, TweenInfo.new(0.18, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable):Play()
     local propertyTable2 = {TextTransparency = 0}
-    tweenService:Create(v440.popTop, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable2):Play()
+    tweenService:Create(v441.popTop, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable2):Play()
     local propertyTable3 = {TextTransparency = 0}
-    tweenService:Create(v440.popName, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable3):Play()
+    tweenService:Create(v441.popName, TweenInfo.new(0.14, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable3):Play()
 
     task.delay(
         1.5,
@@ -1565,19 +1563,19 @@ function v7.Kill(text: string, a438, a439)
             --[[
               line: 843
               upvalues:
-                v441 (copy, index: 1)
+                v442 (copy, index: 1)
                 count (ref,  index: 2)
-                v440 (copy, index: 3)
+                v441 (copy, index: 3)
                 tweenService (copy, index: 4)
             ]]
-            if v441 ~= count then
+            if v442 ~= count then
                 return
             end
 
             local propertyTable = {TextTransparency = 1}
-            tweenService:Create(v440.popTop, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable):Play()
+            tweenService:Create(v441.popTop, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable):Play()
             local propertyTable2 = {TextTransparency = 1}
-            tweenService:Create(v440.popName, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable2):Play()
+            tweenService:Create(v441.popName, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), propertyTable2):Play()
 
             task.delay(
                 0.32,
@@ -1585,12 +1583,12 @@ function v7.Kill(text: string, a438, a439)
                     --[[
                       line: 849
                       upvalues:
-                        v441 (copy, index: 1)
+                        v442 (copy, index: 1)
                         count (ref,  index: 2)
-                        v440 (copy, index: 3)
+                        v441 (copy, index: 3)
                     ]]
-                    if v441 == count then
-                        v440.pop.Visible = false
+                    if v442 == count then
+                        v441.pop.Visible = false
                     end
                 end
             )
@@ -1598,7 +1596,7 @@ function v7.Kill(text: string, a438, a439)
     )
 end
 
-function v7.Outro(a452, a453)
+function v7.Outro(a453, a454)
     --[[
       name: Outro
       line: 859
@@ -1611,70 +1609,70 @@ function v7.Outro(a452, a453)
         tweenService (copy, index: 6)
     ]]
     v57 = v57 or build()
-    local v454 = v57
-    local v455 = math.max(0.15, a453 * 0.45)
-    v454.cover.Visible = true
-    v454.card.Visible = false
-    frameTo(v454, 0, 0, v455, Enum.EasingDirection.Out)
+    local v455 = v57
+    local v456 = math.max(0.15, a454 * 0.45)
+    v455.cover.Visible = true
+    v455.card.Visible = false
+    frameTo(v455, 0, 0, v456, Enum.EasingDirection.Out)
 
     if colorCorrectionEffect then
         local colorCorrectionEffect2 = colorCorrectionEffect
         local quad = Enum.EasingStyle.Quad
         local newTweenInfo = TweenInfo.new
         local easingStyle = quad or Enum.EasingStyle.Quint
-        local tween = tweenService:Create(colorCorrectionEffect2, newTweenInfo(v455, easingStyle, Enum.EasingDirection.Out), propertyTable2)
+        local tween = tweenService:Create(colorCorrectionEffect2, newTweenInfo(v456, easingStyle, Enum.EasingDirection.Out), propertyTable2)
         tween:Play()
     end
 
-    local cover = v454.cover
+    local cover = v455.cover
     local propertyTable = {BackgroundTransparency = 0}
     local quad = Enum.EasingStyle.Quad
     local inValue = Enum.EasingDirection.In
     local newTweenInfo = TweenInfo.new
     local easingStyle = quad or Enum.EasingStyle.Quint
     local easingDirection = inValue or Enum.EasingDirection.Out
-    tweenService:Create(cover, newTweenInfo(v455, easingStyle, easingDirection), propertyTable):Play()
+    tweenService:Create(cover, newTweenInfo(v456, easingStyle, easingDirection), propertyTable):Play()
 
     task.delay(
-        v455 + 0.02,
+        v456 + 0.02,
         function()
             --[[
               line: 868
               upvalues:
-                v454 (copy, index: 1)
+                v455 (copy, index: 1)
                 colorCorrectionEffect (ref,  index: 2)
-                a452 (copy, index: 3)
-                a453 (copy, index: 4)
-                v455 (copy, index: 5)
+                a453 (copy, index: 3)
+                a454 (copy, index: 4)
+                v456 (copy, index: 5)
                 tweenService (copy, index: 6)
             ]]
-            v454.hud.Enabled = false
-            v454.frame.Enabled = false
+            v455.hud.Enabled = false
+            v455.frame.Enabled = false
 
             if colorCorrectionEffect then
                 colorCorrectionEffect:Destroy()
                 colorCorrectionEffect = nil
             end
 
-            pcall(a452)
-            local cover = v454.cover
-            local v469 = math.max(0.15, a453 - v455)
+            pcall(a453)
+            local cover = v455.cover
+            local v470 = math.max(0.15, a454 - v456)
             local propertyTable = {BackgroundTransparency = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
             local easingStyle = quad or Enum.EasingStyle.Quint
-            tweenService:Create(cover, newTweenInfo(v469, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
+            tweenService:Create(cover, newTweenInfo(v470, easingStyle, Enum.EasingDirection.Out), propertyTable):Play()
 
             task.delay(
-                math.max(0.15, a453 - v455) + 0.02,
+                math.max(0.15, a454 - v456) + 0.02,
                 function()
                     --[[
                       line: 874
                       upvalues:
-                        v454 (copy, index: 1)
+                        v455 (copy, index: 1)
                     ]]
-                    if 0.99 <= v454.cover.BackgroundTransparency then
-                        v454.gui.Enabled = false
+                    if 0.99 <= v455.cover.BackgroundTransparency then
+                        v455.gui.Enabled = false
                     end
                 end
             )
@@ -1717,24 +1715,24 @@ function v7.BindSkip(callback)
         v7 (copy, index: 1)
         v57 (ref,  index: 2)
         build (copy, index: 3)
-        v356 (ref,  index: 4)
+        v357 (ref,  index: 4)
         inputBeganConnection (ref,  index: 5)
         userInputService (copy, index: 6)
     ]]
     v7.UnbindSkip()
     v57 = v57 or build()
-    local v476 = v57
-    local v477 = os.clock() + 0.5
+    local v477 = v57
+    local v478 = os.clock() + 0.5
 
-    v356 = v476.skip.Activated:Connect(
+    v357 = v477.skip.Activated:Connect(
         function()
             --[[
               line: 902
               upvalues:
-                v477 (copy, index: 1)
+                v478 (copy, index: 1)
                 callback (copy, index: 2)
             ]]
-            if v477 <= os.clock() then
+            if v478 <= os.clock() then
                 callback()
             end
         end
@@ -1745,11 +1743,11 @@ function v7.BindSkip(callback)
             --[[
               line: 907
               upvalues:
-                v477 (copy, index: 1)
+                v478 (copy, index: 1)
                 userInputService (copy, index: 2)
                 callback (copy, index: 3)
             ]]
-            if not (os.clock() < v477)
+            if not (os.clock() < v478)
                 and not userInputService:GetFocusedTextBox()
                 and input.KeyCode == Enum.KeyCode.ButtonB
                 and not gameProcessedEvent
@@ -1765,12 +1763,12 @@ function v7.UnbindSkip()
       name: UnbindSkip
       line: 917
       upvalues:
-        v356 (ref, index: 1)
+        v357 (ref, index: 1)
         inputBeganConnection (ref, index: 2)
     ]]
-    if v356 then
-        v356:Disconnect()
-        v356 = nil
+    if v357 then
+        v357:Disconnect()
+        v357 = nil
     end
 
     if inputBeganConnection then
@@ -1779,7 +1777,7 @@ function v7.UnbindSkip()
     end
 end
 
-function v7.DebugFrame(a480)
+function v7.DebugFrame(a481)
     --[[
       name: DebugFrame
       line: 930
@@ -1787,54 +1785,26 @@ function v7.DebugFrame(a480)
         v57 (ref,  index: 1)
         build (copy, index: 2)
         applyScale (copy, index: 3)
-        v60 (copy, index: 4)
-        v234 (copy, index: 5)
-        colorCorrectionEffect (ref,  index: 6)
-        propertyTable2 (copy, index: 7)
-        workspace (copy, index: 8)
-        propertyTable (copy, index: 9)
+        frameTo (copy, index: 4)
+        colorCorrectionEffect (ref,  index: 5)
+        propertyTable2 (copy, index: 6)
+        workspace (copy, index: 7)
+        propertyTable (copy, index: 8)
+        v234 (copy, index: 9)
     ]]
     v57 = v57 or build()
-    local v481 = v57
-    local alpha = math.clamp((a480 or 1), 0, 1)
-    applyScale(v481)
-    v481.frame.Enabled = true
-    local _ = Enum.EasingDirection.Out
-
-    for v484, corner in v481.corners do
-        local v486
-        local vector2 = v60[v484]
-        local newUDim2 = UDim2.new
-        local x = vector2.X
-
-        if vector2.X == 0 then
-            v486 = 1
-        else
-            v486 = -1
-        end
-
-        local v490 = v486 * v234.inX * alpha
-        local y = vector2.Y
-        local v492 = vector2.Y ~= 0 and -1 or 1
-        corner.Position = newUDim2(x, v490, y, (v492 * v234.inY) * alpha)
-    end
-
-    for _, cornerLine in v481.cornerLines do
-        cornerLine.BackgroundTransparency = 1 - alpha
-    end
-
-    local v495 = {TextTransparency = 1 - alpha, TextStrokeTransparency = 1 - (alpha * 0.15)}
-    v481.rec.Position = UDim2.new(1, -(v234.inX * alpha + v234.recX), 0, v234.inY * alpha + v234.recY)
-    v481.recDot.BackgroundTransparency = 1 - alpha
-    v481.recText.TextTransparency = v495.TextTransparency
-    v481.recText.TextStrokeTransparency = v495.TextStrokeTransparency
+    local v482 = v57
+    local alpha = math.clamp((a481 or 1), 0, 1)
+    applyScale(v482)
+    v482.frame.Enabled = true
+    frameTo(v482, alpha, alpha, 0, Enum.EasingDirection.Out)
     local trReplayGrade = colorCorrectionEffect
     if not trReplayGrade then
         trReplayGrade = Instance.new("ColorCorrectionEffect")
         trReplayGrade.Name = "TR_ReplayGrade"
 
-        for v497, v498 in propertyTable2 do
-            trReplayGrade[v497] = v498
+        for v485, v486 in propertyTable2 do
+            trReplayGrade[v485] = v486
         end
 
         colorCorrectionEffect = trReplayGrade
@@ -1850,7 +1820,7 @@ function v7.DebugFrame(a480)
     trReplayGrade.Saturation = propertyTable.Saturation * alpha
     trReplayGrade.Contrast = propertyTable.Contrast * alpha
 
-    return {k = alpha, inX = v234.inX, inY = v234.inY, arm = v234.arm, stroke = v234.stroke, recX = v234.recX, recY = v234.recY, abs = v481.frame.AbsoluteSize}
+    return {k = alpha, inX = v234.inX, inY = v234.inY, arm = v234.arm, stroke = v234.stroke, recX = v234.recX, recY = v234.recY, abs = v482.frame.AbsoluteSize}
 end
 
 function v7.Gui()

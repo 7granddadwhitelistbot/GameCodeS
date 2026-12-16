@@ -98,7 +98,7 @@ function v6.Init(a17)
 
     local pace = 1
 
-    local function tw(instance, a39: number, propertyTable, easingStyle: Enum.EasingStyle, easingDirection: Enum.EasingDirection?, a43: number?)
+    local function tw(instance, a39: number, propertyTable, easingStyle: Enum.EasingStyle, easingDirection: Enum.EasingDirection?, a43)
         --[[
           name: tw
           line: 93
@@ -250,6 +250,7 @@ function v6.Init(a17)
         if a99 < 0 then
             return 0
         end
+
         if a99 < 0.06 then
             return a99 / 0.06
         end
@@ -509,12 +510,15 @@ function v6.Init(a17)
         if not state.SeesMatch() or type(match) ~= "table" or localPlayer:GetAttribute("ReplayPlaying") == true then
             return "off"
         end
+
         if cardUp then
             return "count"
         end
+
         if not v14[match.phase] or not isDecider(match) then
             return "off"
         end
+
         if match.phase == "PreRound" then
             return "count"
         end
@@ -1037,8 +1041,9 @@ function v6.Init(a17)
             random (copy, index: 30)
             burst (copy, index: 31)
             result (ref,  index: 32)
-            v219 (ref,  index: 33)
-            decider (copy, index: 34)
+            tw (copy, index: 33)
+            v219 (ref,  index: 34)
+            decider (copy, index: 35)
         ]]
         local stroke, v271, stroke2, v273, v274, v275, v276, v277, v278, v279, v280
         local stroke3, v282, v283
@@ -1312,7 +1317,8 @@ function v6.Init(a17)
                 v93 (ref,  index: 15)
                 ui2 (copy, index: 16)
                 result (ref,  index: 17)
-                v221 (ref,  index: 18)
+                tw (copy, index: 18)
+                v221 (ref,  index: 19)
             ]]
             if v290 ~= count2 then
                 return
@@ -1513,36 +1519,27 @@ function v6.Init(a17)
             for v453, box in v452.boxes do
                 box.box.Visible = true
                 box.scale.Scale = 0.2
-                local scale = box.scale
-                local propertyTable7 = {Scale = 1}
-                local back = Enum.EasingStyle.Back
-                local out2 = Enum.EasingDirection.Out
-                local v459 = 0.06 + v453 * 0.05
-                local newTweenInfo7 = TweenInfo.new
-                local v461 = pace * 0.34
-                local easingStyle8 = back or Enum.EasingStyle.Quint
-                local out3 = out2 or Enum.EasingDirection.Out
-                tweenService:Create(scale, newTweenInfo7(v461, easingStyle8, out3, 0, false, (v459 or 0) * pace), propertyTable7):Play()
+                tw(box.scale, 0.34, {Scale = 1}, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0.06 + (v453 * 0.05))
             end
 
             if v221 == nil then
                 v452.dash.Visible = true
                 v452.dash.BackgroundTransparency = 1
                 local dash = v452.dash
-                local propertyTable8 = {BackgroundTransparency = 0.15}
+                local propertyTable7 = {BackgroundTransparency = 0.15}
                 local quad6 = Enum.EasingStyle.Quad
-                local out4 = Enum.EasingDirection.Out
-                local newTweenInfo8 = TweenInfo.new
-                local v469 = pace * 0.25
-                local easingStyle9 = quad6 or Enum.EasingStyle.Quint
-                local out5 = out4 or Enum.EasingDirection.Out
-                tweenService:Create(dash, newTweenInfo8(v469, easingStyle9, out5, 0, false, 0.1 * pace), propertyTable8):Play()
+                local out2 = Enum.EasingDirection.Out
+                local newTweenInfo7 = TweenInfo.new
+                local v460 = pace * 0.25
+                local easingStyle8 = quad6 or Enum.EasingStyle.Quint
+                local out3 = out2 or Enum.EasingDirection.Out
+                tweenService:Create(dash, newTweenInfo7(v460, easingStyle8, out3, 0, false, 0.1 * pace), propertyTable7):Play()
             end
         end
 
         task.delay(pace * 0.3, v377)
 
-        local v472 = function()
+        local v463 = function()
             --[[
               line: 845
               upvalues:
@@ -1563,12 +1560,12 @@ function v6.Init(a17)
             local quad = Enum.EasingStyle.Quad
             local inOut = Enum.EasingDirection.InOut
             local newTweenInfo = TweenInfo.new
-            local v478 = pace * 0.55
+            local v469 = pace * 0.55
             local easingStyle = quad or Enum.EasingStyle.Quint
             local easingDirection = inOut or Enum.EasingDirection.Out
-            tweenService:Create(sweepGrad, newTweenInfo(v478, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(sweepGrad, newTweenInfo(v469, easingStyle, easingDirection, 0, false, 0 * pace), propertyTable):Play()
 
-            local v481 = function()
+            local v472 = function()
                 --[[
                   line: 852
                   upvalues:
@@ -1581,13 +1578,13 @@ function v6.Init(a17)
                 end
             end
 
-            task.delay(pace * 0.6, v481)
+            task.delay(pace * 0.6, v472)
         end
 
-        task.delay(pace * 0.58, v472)
+        task.delay(pace * 0.58, v463)
         v219 = os.clock() + (pace * 0.48)
 
-        local v482 = function()
+        local v473 = function()
             --[[
               line: 860
               upvalues:
@@ -1597,16 +1594,16 @@ function v6.Init(a17)
                 decider (copy, index: 4)
             ]]
             if v290 == count2 and v220 then
-                local v483 = v220
+                local v474 = v220
                 v220 = nil
-                decider.Digit(v483)
+                decider.Digit(v474)
             end
         end
 
-        task.delay(pace * 0.48, v482)
+        task.delay(pace * 0.48, v473)
     end
 
-    function decider.Digit(a484)
+    function decider.Digit(a475)
         --[[
           name: Digit
           line: 871
@@ -1637,164 +1634,164 @@ function v6.Init(a17)
             ui2 (copy, index: 24)
             result (ref,  index: 25)
         ]]
-        local v485 = v151
+        local v476 = v151
 
-        if not v485 or not cardUp then
+        if not v476 or not cardUp then
             return
         end
 
         local imageColor3
 
         if os.clock() < v219 then
-            v220 = a484
+            v220 = a475
             return
         end
 
-        if a484 == v221 then
+        if a475 == v221 then
             return
         end
 
-        local v487 = v221
-        v221 = a484
+        local v478 = v221
+        v221 = a475
         v222 += 1
-        local clampedValue = math.clamp(4 - a484, 1, 3)
+        local clampedValue = math.clamp(4 - a475, 1, 3)
 
-        if not (3 <= a484) then
-            imageColor3 = if a484 == 2 then color32 else color33
+        if not (3 <= a475) then
+            imageColor3 = if a475 == 2 then color32 else color33
         else
             imageColor3 = color3
         end
 
-        v485.dash.Visible = false
+        v476.dash.Visible = false
 
-        if v487 then
-            v485.digitGhost.Text = tostring(v487)
-            v485.digitGhost.TextTransparency = 0.25
-            v485.ghostScale.Scale = 1.35
-            local ghostScale = v485.ghostScale
+        if v478 then
+            v476.digitGhost.Text = tostring(v478)
+            v476.digitGhost.TextTransparency = 0.25
+            v476.ghostScale.Scale = 1.35
+            local ghostScale = v476.ghostScale
             local propertyTable = {Scale = 2}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo = TweenInfo.new
-            local v493 = pace * 0.3
+            local v484 = pace * 0.3
             local easingStyle = quad or Enum.EasingStyle.Quint
-            tweenService:Create(ghostScale, newTweenInfo(v493, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-            local digitGhost = v485.digitGhost
+            tweenService:Create(ghostScale, newTweenInfo(v484, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            local digitGhost = v476.digitGhost
             local propertyTable2 = {TextTransparency = 1}
             local quad2 = Enum.EasingStyle.Quad
             local newTweenInfo2 = TweenInfo.new
-            local v499 = pace * 0.3
+            local v490 = pace * 0.3
             local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-            local tween = tweenService:Create(digitGhost, newTweenInfo2(v499, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2)
+            local tween = tweenService:Create(digitGhost, newTweenInfo2(v490, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2)
             tween:Play()
         end
 
-        v485.digit.Text = tostring(a484)
-        v485.digitGrad.Color = ColorSequence.new(color34, imageColor3)
-        local digit = v485.digit
+        v476.digit.Text = tostring(a475)
+        v476.digitGrad.Color = ColorSequence.new(color34, imageColor3)
+        local digit = v476.digit
         digit.TextTransparency = 0
 
-        if const v503 = v52[digit] then
-            local stroke = v503.stroke
-            local v505 = v52[digit]
-            stroke.Transparency = if v505 then v505.base + (1 - v505.base) * 0 else 1
+        if const v494 = v52[digit] then
+            local stroke = v494.stroke
+            local v496 = v52[digit]
+            stroke.Transparency = if v496 then v496.base + (1 - v496.base) * 0 else 1
         end
 
-        v485.digitScale.Scale = 2.4
-        local digitScale = v485.digitScale
+        v476.digitScale.Scale = 2.4
+        local digitScale = v476.digitScale
         local propertyTable = {Scale = 1.35}
         local back = Enum.EasingStyle.Back
         local newTweenInfo = TweenInfo.new
-        local v510 = pace * 0.26
+        local v501 = pace * 0.26
         local easingStyle = back or Enum.EasingStyle.Quint
-        tweenService:Create(digitScale, newTweenInfo(v510, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
-        v485.digitRing.ImageColor3 = imageColor3
-        v485.digitRing.Size = UDim2.fromOffset(90, 90)
-        v485.digitRing.ImageTransparency = 0.3
-        local digitRing = v485.digitRing
+        tweenService:Create(digitScale, newTweenInfo(v501, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+        v476.digitRing.ImageColor3 = imageColor3
+        v476.digitRing.Size = UDim2.fromOffset(90, 90)
+        v476.digitRing.ImageTransparency = 0.3
+        local digitRing = v476.digitRing
         local propertyTable3 = {ImageTransparency = 1, Size = UDim2.fromOffset(480, 480)}
         local quart = Enum.EasingStyle.Quart
         local newTweenInfo3 = TweenInfo.new
-        local v516 = pace * 0.6
+        local v507 = pace * 0.6
         local easingStyle3 = quart or Enum.EasingStyle.Quint
-        tweenService:Create(digitRing, newTweenInfo3(v516, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+        tweenService:Create(digitRing, newTweenInfo3(v507, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
 
-        for _, box in v485.boxes do
+        for _, box in v476.boxes do
             box.scale.Scale = 1.1
             local scale = box.scale
             local propertyTable4 = {Scale = 1}
             local quad = Enum.EasingStyle.Quad
             local newTweenInfo4 = TweenInfo.new
-            local v524 = pace * 0.22
+            local v515 = pace * 0.22
             local easingStyle4 = quad or Enum.EasingStyle.Quint
-            tweenService:Create(scale, newTweenInfo4(v524, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
+            tweenService:Create(scale, newTweenInfo4(v515, easingStyle4, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable4):Play()
         end
 
-        local v526 = count2
+        local v517 = count2
 
-        local v527 = function()
+        local v518 = function()
             --[[
               line: 914
               upvalues:
-                v526 (copy, index: 1)
+                v517 (copy, index: 1)
                 count2 (ref,  index: 2)
-                v485 (copy, index: 3)
+                v476 (copy, index: 3)
                 tweenService (copy, index: 4)
                 pace (ref,  index: 5)
             ]]
-            if v526 ~= count2 then
+            if v517 ~= count2 then
                 return
             end
 
-            for _, box in v485.boxes do
+            for _, box in v476.boxes do
                 box.scale.Scale = 1.05
                 local scale = box.scale
                 local propertyTable = {Scale = 1}
                 local quad = Enum.EasingStyle.Quad
                 local newTweenInfo = TweenInfo.new
-                local v534 = pace * 0.2
+                local v525 = pace * 0.2
                 local easingStyle = quad or Enum.EasingStyle.Quint
-                local tween = tweenService:Create(scale, newTweenInfo(v534, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
+                local tween = tweenService:Create(scale, newTweenInfo(v525, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable)
                 tween:Play()
             end
         end
 
-        task.delay(pace * 0.27, v527)
-        local v537 = clampedValue * 2 + 3
-        local v538 = count2
-        local v539 = 0.2
+        task.delay(pace * 0.27, v518)
+        local v528 = clampedValue * 2 + 3
+        local v529 = count2
+        local v530 = 0.2
 
         task.spawn(
             function()
                 --[[
                   line: 621
                   upvalues:
-                    v539 (copy, index: 1)
+                    v530 (copy, index: 1)
                     pace (ref,  index: 2)
-                    v538 (copy, index: 3)
+                    v529 (copy, index: 3)
                     count2 (ref,  index: 4)
-                    v485 (copy, index: 5)
+                    v476 (copy, index: 5)
                     random (copy, index: 6)
-                    v537 (copy, index: 7)
+                    v528 (copy, index: 7)
                     runService (copy, index: 8)
                 ]]
                 local timestamp = os.clock()
 
-                while os.clock() - timestamp < v539 * pace and v538 == count2 do
-                    local v541 = 1 - (os.clock() - timestamp) / (v539 * pace)
-                    v485.shaker.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v537) * v541, (random:NextNumber(-1, 1) * v537) * v541)
+                while os.clock() - timestamp < v530 * pace and v529 == count2 do
+                    local v532 = 1 - (os.clock() - timestamp) / (v530 * pace)
+                    v476.shaker.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v528) * v532, (random:NextNumber(-1, 1) * v528) * v532)
                     runService.RenderStepped:Wait()
                 end
 
-                if v538 == count2 then
-                    v485.shaker.Position = UDim2.new()
+                if v529 == count2 then
+                    v476.shaker.Position = UDim2.new()
                 end
             end
         )
 
-        burst(v485, (clampedValue * 4) + 8, Vector2.new(0, 132), Vector2.new(90, 110), 700, {sparkChance = 0.8, colors = {imageColor3, color32}})
-        local v542 = clampedValue * 0.05 + 0.16
+        burst(v476, (clampedValue * 4) + 8, Vector2.new(0, 132), Vector2.new(90, 110), 700, {sparkChance = 0.8, colors = {imageColor3, color32}})
+        local v533 = clampedValue * 0.05 + 0.16
         timestamp = os.clock()
-        v95 = v542
+        v95 = v533
 
         if atmos ~= "off" and not renderSteppedConnection then
             renderSteppedConnection = runService.RenderStepped:Connect(
@@ -1812,31 +1809,31 @@ function v6.Init(a17)
                     ]]
                     v92 += ((v93 - v92) * (1 - math.exp(-deltaTime * 3)))
                     local timestamp2 = os.clock()
-                    local v545 = timestamp2 - timestamp
-                    local v546 = 0
+                    local v536 = timestamp2 - timestamp
+                    local v537 = 0
 
-                    if v545 < 1 then
-                        local v547
-                        local v548 = v95
-                        local v549 = v545 < 0 and 0
-                            or (if v545 < 0.06 then v545 / 0.06 else math.exp(-(v545 - 0.06) / 0.14))
-                        local v550 = v548 * v549
-                        local v551 = v95 * 0.6
-                        local v552 = v545 - 0.27
+                    if v536 < 1 then
+                        local v538
+                        local v539 = v95
+                        local v540 = v536 < 0 and 0
+                            or (if v536 < 0.06 then v536 / 0.06 else math.exp(-(v536 - 0.06) / 0.14))
+                        local v541 = v539 * v540
+                        local v542 = v95 * 0.6
+                        local v543 = v536 - 0.27
 
-                        if not (v552 < 0) then
-                            v547 = if v552 < 0.06 then v552 / 0.06 else math.exp(-(v552 - 0.06) / 0.14)
+                        if not (v543 < 0) then
+                            v538 = if v543 < 0.06 then v543 / 0.06 else math.exp(-(v543 - 0.06) / 0.14)
                         else
-                            v547 = 0
+                            v538 = 0
                         end
 
-                        v546 = v550 + v551 * v547
+                        v537 = v541 + v542 * v538
                     end
 
-                    local v553 = atmos ~= "live" and 0 or math.sin(timestamp2 * 2.4) * 0.03
-                    ui2.ImageTransparency = math.clamp((v92 - v546) + v553, math.min(v92, 0.14), 1)
+                    local v544 = atmos ~= "live" and 0 or math.sin(timestamp2 * 2.4) * 0.03
+                    ui2.ImageTransparency = math.clamp((v92 - v537) + v544, math.min(v92, 0.14), 1)
 
-                    if atmos == "off" and 0.995 < v92 and 1 < v545 then
+                    if atmos == "off" and 0.995 < v92 and 1 < v536 then
                         ui2.ImageTransparency = 1
                         ui2.Visible = false
 
@@ -1883,15 +1880,15 @@ function v6.Init(a17)
             v93 (ref,  index: 22)
             ui2 (copy, index: 23)
         ]]
-        local v554 = v151
+        local v545 = v151
 
-        if not v554 or not cardUp then
+        if not v545 or not cardUp then
             return
         end
 
-        local v555, v556
+        local v546, v547
         count2 += 1
-        local v557 = count2
+        local v548 = count2
         cardUp = false
         v220 = nil
         v221 = nil
@@ -1902,123 +1899,123 @@ function v6.Init(a17)
         end
 
         setAtmos((wanted()))
-        v554.band.AnchorPoint = Vector2.new(1, 0.5)
-        v554.band.Position = UDim2.fromOffset(750, 0)
-        local band = v554.band
+        v545.band.AnchorPoint = Vector2.new(1, 0.5)
+        v545.band.Position = UDim2.fromOffset(750, 0)
+        local band = v545.band
         local propertyTable = {ImageTransparency = 0.6, Size = UDim2.fromOffset(0, 124)}
         local quint = Enum.EasingStyle.Quint
         local inValue = Enum.EasingDirection.In
         local newTweenInfo = TweenInfo.new
-        local v563 = pace * 0.26
+        local v554 = pace * 0.26
         local quint2 = quint or Enum.EasingStyle.Quint
         local easingDirection = inValue or Enum.EasingDirection.Out
-        tweenService:Create(band, newTweenInfo(v563, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
-        local ghost = v554.ghost
+        tweenService:Create(band, newTweenInfo(v554, quint2, easingDirection, 0, false, 0 * pace), propertyTable):Play()
+        local ghost = v545.ghost
         local propertyTable2 = {ImageTransparency = 1}
         local quad = Enum.EasingStyle.Quad
         local newTweenInfo2 = TweenInfo.new
-        local v570 = pace * 0.3
+        local v561 = pace * 0.3
         local easingStyle = quad or Enum.EasingStyle.Quint
-        tweenService:Create(ghost, newTweenInfo2(v570, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
+        tweenService:Create(ghost, newTweenInfo2(v561, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable2):Play()
 
-        for _, instance in {v554.edgeTop, v554.edgeBottom} do
+        for _, instance in {v545.edgeTop, v545.edgeBottom} do
             local propertyTable3 = {BackgroundTransparency = 1}
             local quad2 = Enum.EasingStyle.Quad
             local newTweenInfo3 = TweenInfo.new
-            local v577 = pace * 0.2
+            local v568 = pace * 0.2
             local easingStyle2 = quad2 or Enum.EasingStyle.Quint
-            tweenService:Create(instance, newTweenInfo3(v577, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
+            tweenService:Create(instance, newTweenInfo3(v568, easingStyle2, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable3):Play()
         end
 
-        for _, instance in {v554.head, v554.shadow} do
+        for _, instance in {v545.head, v545.shadow} do
             textTo(instance, 0.2, 1, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
             local propertyTable4 = {Position = instance.Position - UDim2.fromOffset(0, 26)}
             local quint3 = Enum.EasingStyle.Quint
             local inValue2 = Enum.EasingDirection.In
             local newTweenInfo4 = TweenInfo.new
-            local v585 = pace * 0.2
+            local v576 = pace * 0.2
             local quint4 = quint3 or Enum.EasingStyle.Quint
             local easingDirection2 = inValue2 or Enum.EasingDirection.Out
-            tweenService:Create(instance, newTweenInfo4(v585, quint4, easingDirection2, 0, false, 0 * pace), propertyTable4):Play()
+            tweenService:Create(instance, newTweenInfo4(v576, quint4, easingDirection2, 0, false, 0 * pace), propertyTable4):Play()
         end
 
-        local sweep = v554.sweep
+        local sweep = v545.sweep
         sweep.TextTransparency = 1
 
-        if const v589 = v52[sweep] then
-            local stroke = v589.stroke
+        if const v580 = v52[sweep] then
+            local stroke = v580.stroke
             local _ = v52[sweep]
             local transparency = 1
             stroke.Transparency = transparency
-            v555, v556 = v554, v557
+            v546, v547 = v545, v548
         else
-            v555, v556 = v554, v557
+            v546, v547 = v545, v548
         end
 
-        local row = v555.row
+        local row = v546.row
         local propertyTable5 = {Position = UDim2.fromOffset(0, 172)}
         local quint5 = Enum.EasingStyle.Quint
         local inValue3 = Enum.EasingDirection.In
-        v570 = TweenInfo.new
-        local v597 = pace * 0.25
+        v561 = TweenInfo.new
+        local v588 = pace * 0.25
         local quint6 = quint5 or Enum.EasingStyle.Quint
         local easingDirection3 = inValue3 or Enum.EasingDirection.Out
-        tweenService:Create(row, v570(v597, quint6, easingDirection3, 0, false, 0 * pace), propertyTable5):Play()
+        tweenService:Create(row, v561(v588, quint6, easingDirection3, 0, false, 0 * pace), propertyTable5):Play()
 
-        for _, box in v555.boxes do
+        for _, box in v546.boxes do
             local scale = box.scale
             local propertyTable6 = {Scale = 0}
             local quint7 = Enum.EasingStyle.Quint
             local inValue4 = Enum.EasingDirection.In
             local newTweenInfo5 = TweenInfo.new
-            local v607 = pace * 0.22
+            local v598 = pace * 0.22
             local _ = quint7 or Enum.EasingStyle.Quint
             local easingDirection4 = inValue4 or Enum.EasingDirection.Out
-            local v610
-            tweenService:Create(scale, newTweenInfo5(v607, v610, easingDirection4, 0, false, 0 * pace), propertyTable6):Play()
+            local v601
+            tweenService:Create(scale, newTweenInfo5(v598, v601, easingDirection4, 0, false, 0 * pace), propertyTable6):Play()
         end
 
-        textTo(v555.digit, 0.15, 1, Enum.EasingStyle.Quad)
-        v555.dash.Visible = false
-        local dim = v555.dim
+        textTo(v546.digit, 0.15, 1, Enum.EasingStyle.Quad)
+        v546.dash.Visible = false
+        local dim = v546.dim
         local propertyTable7 = {BackgroundTransparency = 1}
         local quad3 = Enum.EasingStyle.Quad
         local newTweenInfo6 = TweenInfo.new
-        local v615 = pace * 0.35
+        local v606 = pace * 0.35
         local easingStyle3 = quad3 or Enum.EasingStyle.Quint
-        tweenService:Create(dim, newTweenInfo6(v615, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable7):Play()
-        v555.fight.Position = UDim2.fromOffset(0, 10)
-        v555.fightShadow.Position = UDim2.fromOffset(0, 17)
-        v555.fightScale.Scale = 2.52
-        v555.fightShadowScale.Scale = 2.52
-        local fightScale = v555.fightScale
+        tweenService:Create(dim, newTweenInfo6(v606, easingStyle3, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable7):Play()
+        v546.fight.Position = UDim2.fromOffset(0, 10)
+        v546.fightShadow.Position = UDim2.fromOffset(0, 17)
+        v546.fightScale.Scale = 2.52
+        v546.fightShadowScale.Scale = 2.52
+        local fightScale = v546.fightScale
         local propertyTable8 = {Scale = 1.4}
         local back = Enum.EasingStyle.Back
         local out = Enum.EasingDirection.Out
         local newTweenInfo7 = TweenInfo.new
-        local v622 = pace * 0.24
+        local v613 = pace * 0.24
         local easingStyle4 = back or Enum.EasingStyle.Quint
         local out2 = out or Enum.EasingDirection.Out
-        tweenService:Create(fightScale, newTweenInfo7(v622, easingStyle4, out2, 0, false, 0.06 * pace), propertyTable8):Play()
-        local fightShadowScale = v555.fightShadowScale
+        tweenService:Create(fightScale, newTweenInfo7(v613, easingStyle4, out2, 0, false, 0.06 * pace), propertyTable8):Play()
+        local fightShadowScale = v546.fightShadowScale
         local propertyTable9 = {Scale = 1.4}
         local back2 = Enum.EasingStyle.Back
         local out3 = Enum.EasingDirection.Out
         local newTweenInfo8 = TweenInfo.new
-        local v630 = pace * 0.24
+        local v621 = pace * 0.24
         local easingStyle5 = back2 or Enum.EasingStyle.Quint
         local out4 = out3 or Enum.EasingDirection.Out
-        tweenService:Create(fightShadowScale, newTweenInfo8(v630, easingStyle5, out4, 0, false, 0.06 * pace), propertyTable9):Play()
-        textTo(v555.fight, 0.08, 0, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0.06)
-        textTo(v555.fightShadow, 0.15, 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0.06)
+        tweenService:Create(fightShadowScale, newTweenInfo8(v621, easingStyle5, out4, 0, false, 0.06 * pace), propertyTable9):Play()
+        textTo(v546.fight, 0.08, 0, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0.06)
+        textTo(v546.fightShadow, 0.15, 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0.06)
 
-        local v633 = function()
+        local v624 = function()
             --[[
               line: 975
               upvalues:
-                v556 (copy, index: 1)
+                v547 (copy, index: 1)
                 count2 (ref,  index: 2)
-                v555 (copy, index: 3)
+                v546 (copy, index: 3)
                 pace (ref,  index: 4)
                 random (copy, index: 5)
                 runService (copy, index: 6)
@@ -2033,54 +2030,54 @@ function v6.Init(a17)
                 v93 (ref,  index: 15)
                 ui2 (copy, index: 16)
             ]]
-            if v556 ~= count2 then
+            if v547 ~= count2 then
                 return
             end
 
-            local v634 = v555
-            local v635 = count2
-            local v636 = 0.28
-            local v637 = 9
+            local v625 = v546
+            local v626 = count2
+            local v627 = 0.28
+            local v628 = 9
 
             task.spawn(
                 function()
                     --[[
                       line: 621
                       upvalues:
-                        v636 (copy, index: 1)
+                        v627 (copy, index: 1)
                         pace (ref,  index: 2)
-                        v635 (copy, index: 3)
+                        v626 (copy, index: 3)
                         count2 (ref,  index: 4)
-                        v634 (copy, index: 5)
+                        v625 (copy, index: 5)
                         random (copy, index: 6)
-                        v637 (copy, index: 7)
+                        v628 (copy, index: 7)
                         runService (copy, index: 8)
                     ]]
                     local timestamp = os.clock()
 
-                    while os.clock() - timestamp < v636 * pace and v635 == count2 do
-                        local v639 = 1 - (os.clock() - timestamp) / (v636 * pace)
-                        v634.shaker.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v637) * v639, (random:NextNumber(-1, 1) * v637) * v639)
+                    while os.clock() - timestamp < v627 * pace and v626 == count2 do
+                        local v630 = 1 - (os.clock() - timestamp) / (v627 * pace)
+                        v625.shaker.Position = UDim2.fromOffset((random:NextNumber(-1, 1) * v628) * v630, (random:NextNumber(-1, 1) * v628) * v630)
                         runService.RenderStepped:Wait()
                     end
 
-                    if v635 == count2 then
-                        v634.shaker.Position = UDim2.new()
+                    if v626 == count2 then
+                        v625.shaker.Position = UDim2.new()
                     end
                 end
             )
 
-            burst(v555, 34, Vector2.new(0, 10), Vector2.new(361.2, 112), 1150)
-            v555.ring.ImageColor3 = color32
-            v555.ring.Size = UDim2.fromOffset(120, 120)
-            v555.ring.ImageTransparency = 0.35
-            local ring = v555.ring
+            burst(v546, 34, Vector2.new(0, 10), Vector2.new(361.2, 112), 1150)
+            v546.ring.ImageColor3 = color32
+            v546.ring.Size = UDim2.fromOffset(120, 120)
+            v546.ring.ImageTransparency = 0.35
+            local ring = v546.ring
             local propertyTable = {ImageTransparency = 1, Size = UDim2.fromOffset(1300, 1300)}
             local quart = Enum.EasingStyle.Quart
             local newTweenInfo = TweenInfo.new
-            local v644 = pace * 0.55
+            local v635 = pace * 0.55
             local easingStyle = quart or Enum.EasingStyle.Quint
-            tweenService:Create(ring, newTweenInfo(v644, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
+            tweenService:Create(ring, newTweenInfo(v635, easingStyle, Enum.EasingDirection.Out, 0, false, 0 * pace), propertyTable):Play()
             timestamp = os.clock()
             v95 = 0.2
 
@@ -2100,31 +2097,31 @@ function v6.Init(a17)
                         ]]
                         v92 += ((v93 - v92) * (1 - math.exp(-deltaTime * 3)))
                         local timestamp2 = os.clock()
-                        local v648 = timestamp2 - timestamp
-                        local v649 = 0
+                        local v639 = timestamp2 - timestamp
+                        local v640 = 0
 
-                        if v648 < 1 then
-                            local v650
-                            local v651 = v95
-                            local v652 = v648 < 0 and 0
-                                or (if v648 < 0.06 then v648 / 0.06 else math.exp(-(v648 - 0.06) / 0.14))
-                            local v653 = v651 * v652
-                            local v654 = v95 * 0.6
-                            local v655 = v648 - 0.27
+                        if v639 < 1 then
+                            local v641
+                            local v642 = v95
+                            local v643 = v639 < 0 and 0
+                                or (if v639 < 0.06 then v639 / 0.06 else math.exp(-(v639 - 0.06) / 0.14))
+                            local v644 = v642 * v643
+                            local v645 = v95 * 0.6
+                            local v646 = v639 - 0.27
 
-                            if not (v655 < 0) then
-                                v650 = if v655 < 0.06 then v655 / 0.06 else math.exp(-(v655 - 0.06) / 0.14)
+                            if not (v646 < 0) then
+                                v641 = if v646 < 0.06 then v646 / 0.06 else math.exp(-(v646 - 0.06) / 0.14)
                             else
-                                v650 = 0
+                                v641 = 0
                             end
 
-                            v649 = v653 + v654 * v650
+                            v640 = v644 + v645 * v641
                         end
 
-                        local v656 = atmos ~= "live" and 0 or math.sin(timestamp2 * 2.4) * 0.03
-                        ui2.ImageTransparency = math.clamp((v92 - v649) + v656, math.min(v92, 0.14), 1)
+                        local v647 = atmos ~= "live" and 0 or math.sin(timestamp2 * 2.4) * 0.03
+                        ui2.ImageTransparency = math.clamp((v92 - v640) + v647, math.min(v92, 0.14), 1)
 
-                        if atmos == "off" and 0.995 < v92 and 1 < v648 then
+                        if atmos == "off" and 0.995 < v92 and 1 < v639 then
                             ui2.ImageTransparency = 1
                             ui2.Visible = false
 
@@ -2138,64 +2135,64 @@ function v6.Init(a17)
             end
         end
 
-        task.delay(pace * 0.26, v633)
+        task.delay(pace * 0.26, v624)
 
-        local v657 = function()
+        local v648 = function()
             --[[
               line: 987
               upvalues:
-                v557 (copy, index: 1)
+                v548 (copy, index: 1)
                 count2 (ref,  index: 2)
-                v554 (copy, index: 3)
+                v545 (copy, index: 3)
                 textTo (copy, index: 4)
                 tweenService (copy, index: 5)
                 pace (ref,  index: 6)
                 v223 (ref,  index: 7)
             ]]
-            if v557 ~= count2 then
+            if v548 ~= count2 then
                 return
             end
 
-            for _, instance in {v554.fight, v554.fightShadow} do
+            for _, instance in {v545.fight, v545.fightShadow} do
                 textTo(instance, 0.25, 1, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
                 local propertyTable = {Position = instance.Position - UDim2.fromOffset(0, 18)}
                 local quint = Enum.EasingStyle.Quint
                 local inValue = Enum.EasingDirection.In
                 local newTweenInfo = TweenInfo.new
-                local v664 = pace * 0.25
+                local v655 = pace * 0.25
                 local quint2 = quint or Enum.EasingStyle.Quint
                 local easingDirection = inValue or Enum.EasingDirection.Out
-                local tween = tweenService:Create(instance, newTweenInfo(v664, quint2, easingDirection, 0, false, 0 * pace), propertyTable)
+                local tween = tweenService:Create(instance, newTweenInfo(v655, quint2, easingDirection, 0, false, 0 * pace), propertyTable)
                 tween:Play()
             end
 
-            local v668 = function()
+            local v659 = function()
                 --[[
                   line: 995
                   upvalues:
-                    v557 (copy, index: 1)
+                    v548 (copy, index: 1)
                     count2 (ref,  index: 2)
-                    v554 (copy, index: 3)
+                    v545 (copy, index: 3)
                     v223 (ref,  index: 4)
                 ]]
-                if v557 == count2 then
-                    local v669 = v554
+                if v548 == count2 then
+                    local v660 = v545
 
                     if v223 then
                         v223()
                         v223 = nil
                     end
 
-                    v669.pool:Clear()
-                    v669.root.Visible = false
-                    v669.shaker.Position = UDim2.new()
+                    v660.pool:Clear()
+                    v660.root.Visible = false
+                    v660.shaker.Position = UDim2.new()
                 end
             end
 
-            task.delay(pace * 0.3, v668)
+            task.delay(pace * 0.3, v659)
         end
 
-        task.delay(pace * 0.95, v657)
+        task.delay(pace * 0.95, v648)
     end
 
     decider.IsDecider = isDecider
@@ -2226,7 +2223,7 @@ function v6.Init(a17)
     a17.Decider = decider
 
     a17.OnMatchEvent(
-        function(a671)
+        function(a662)
             --[[
               line: 1011
               upvalues:
@@ -2243,13 +2240,13 @@ function v6.Init(a17)
                 renderSteppedConnection (ref,  index: 11)
                 ui3 (ref,  index: 12)
             ]]
-            if a671 ~= "RoundEnd" and a671 ~= "MatchEnd" and a671 ~= "MatchStart" and a671 ~= "PlayOfTheGame" then
+            if a662 ~= "RoundEnd" and a662 ~= "MatchEnd" and a662 ~= "MatchStart" and a662 ~= "PlayOfTheGame" then
                 return
             end
 
-            decider.Stop(a671 ~= "RoundEnd")
+            decider.Stop(a662 ~= "RoundEnd")
 
-            if a671 == "MatchStart" then
+            if a662 == "MatchStart" then
                 atmos = "off"
                 count += 1
 
@@ -2298,7 +2295,7 @@ function v6.Init(a17)
     )
 
     state.PlayerStateChanged:Connect(
-        function(a673)
+        function(a664)
             --[[
               line: 1022
               upvalues:
@@ -2316,7 +2313,7 @@ function v6.Init(a17)
                 renderSteppedConnection (ref,  index: 12)
                 ui3 (ref,  index: 13)
             ]]
-            if a673 ~= "Match" and not state.Watching() then
+            if a664 ~= "Match" and not state.Watching() then
                 decider.Stop(true)
                 atmos = "off"
                 count += 1
@@ -2351,7 +2348,7 @@ function v6.Init(a17)
     )
 
     state.WatchChanged:Connect(
-        function(a675)
+        function(a666)
             --[[
               line: 1028
               upvalues:
@@ -2371,7 +2368,7 @@ function v6.Init(a17)
                 setAtmos (copy, index: 14)
                 wanted (copy, index: 15)
             ]]
-            if not a675 and not state.InMatch() then
+            if not a666 and not state.InMatch() then
                 decider.Stop(true)
                 atmos = "off"
                 count += 1
@@ -2469,7 +2466,7 @@ function v6.Init(a17)
 
     setAtmos((wanted()))
 
-    a17.Debug.finalRound = function(a678, a679)
+    a17.Debug.finalRound = function(a669, a670)
         --[[
           line: 1046
           upvalues:
@@ -2486,79 +2483,79 @@ function v6.Init(a17)
             v151 (ref,  index: 11)
             count2 (ref,  index: 12)
         ]]
-        if a678 == "stop" then
+        if a669 == "stop" then
             decider.Stop(true)
             pace = 1
 
             return true
         end
 
-        if a678 == "state" then
-            local v680 = {atmos = atmos, cardUp = cardUp}
+        if a669 == "state" then
+            local v671 = {atmos = atmos, cardUp = cardUp}
             local match = state.Match
             local active = state.SeesMatch()
                 and type(match) == "table"
                 and v14[match.phase] == true
                 and isDecider(match)
-            v680.active = active
-            v680.decider = isDecider()
-            v680.cc = if ui3 then string.format("B%.3f C%.3f S%.3f", ui3.Brightness, ui3.Contrast, ui3.Saturation) else false
-            v680.vignette = if ui2.Visible then math.floor((ui2.ImageTransparency * 100) + 0.5) / 100 else false
+            v671.active = active
+            v671.decider = isDecider()
+            v671.cc = if ui3 then string.format("B%.3f C%.3f S%.3f", ui3.Brightness, ui3.Contrast, ui3.Saturation) else false
+            v671.vignette = if ui2.Visible then math.floor((ui2.ImageTransparency * 100) + 0.5) / 100 else false
             local finalRound = localPlayer:GetAttribute("FinalRound") == true
-            v680.attr = finalRound
-            v680.cardVisible = v151 ~= nil and v151.root.Visible
+            v671.attr = finalRound
+            v671.cardVisible = v151 ~= nil and v151.root.Visible
 
-            return v680
+            return v671
         end
 
-        if type(a679) ~= "number" or not (0 < a679) then
+        if type(a670) ~= "number" or not (0 < a670) then
             pace = 1
         else
-            pace = a679
+            pace = a670
         end
 
         local intro = decider.Intro
         local round = state.Match and state.Match.round or 5
         intro(round)
-        local v686 = count2
+        local v677 = count2
         decider.Digit(3)
 
-        for v687, v688 in {2, 1} do
-            local v689 = function()
+        for v678, v679 in {2, 1} do
+            local v680 = function()
                 --[[
                   line: 1070
                   upvalues:
                     cardUp (ref,  index: 1)
                     count2 (ref,  index: 2)
-                    v686 (ref,  index: 3)
+                    v677 (ref,  index: 3)
                     decider (copy, index: 4)
-                    v688 (copy, index: 5)
+                    v679 (copy, index: 5)
                 ]]
-                if cardUp and count2 == v686 then
-                    decider.Digit(v688)
+                if cardUp and count2 == v677 then
+                    decider.Digit(v679)
                 end
             end
 
-            task.delay(v687 * pace, v689)
+            task.delay(v678 * pace, v680)
         end
 
-        local v690 = function()
+        local v681 = function()
             --[[
               line: 1076
               upvalues:
                 cardUp (ref,  index: 1)
                 count2 (ref,  index: 2)
-                v686 (ref,  index: 3)
+                v677 (ref,  index: 3)
                 decider (copy, index: 4)
             ]]
-            if cardUp and count2 == v686 then
+            if cardUp and count2 == v677 then
                 decider.Fight()
             end
         end
 
-        task.delay(pace * 3, v690)
+        task.delay(pace * 3, v681)
 
-        local v691 = function()
+        local v682 = function()
             --[[
               line: 1081
               upvalues:
@@ -2567,7 +2564,7 @@ function v6.Init(a17)
             pace = 1
         end
 
-        task.delay(pace * 4.4, v691)
+        task.delay(pace * 4.4, v682)
 
         return true
     end

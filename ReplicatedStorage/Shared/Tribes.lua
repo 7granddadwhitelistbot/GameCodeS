@@ -15,6 +15,7 @@ local v1 = {
     WEEK_EPOCH = 345600,
     WEEK_LENGTH = 604800,
     JOIN_MODES = {"open", "request", "invite"},
+    TOP_GIFT = {first = 2970, catchUp = 4, tickets = {20, 10, 5}, weeks = {[2970] = {30}}},
     ICONS = {"wolf", "bear", "raven", "eagle", "serpent", "boar", "stag", "fox", "owl", "shark", "flame", "sun", "moon", "star", "bolt", "mountain", "wave", "tree", "crown", "swords", "axe", "bow", "shield", "gem", "lion", "dragon", "scorpion", "anchor", "bull", "octopus", "trident", "skull", "ram", "griffin", "claws"}
 }
 local colors = {
@@ -50,7 +51,7 @@ v1.WHITE = 25
 function v1.Color(a3)
     --[[
       name: Color
-      line: 73
+      line: 88
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -69,7 +70,7 @@ end
 function v1.TextColor(a6)
     --[[
       name: TextColor
-      line: 78
+      line: 93
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -86,7 +87,7 @@ end
 function v1.Renown(a11, a12: number)
     --[[
       name: Renown
-      line: 84
+      line: 99
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -97,7 +98,7 @@ end
 function v1.ChestTier(a14)
     --[[
       name: ChestTier
-      line: 90
+      line: 105
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -115,7 +116,7 @@ end
 function v1.WeekOf(a18)
     --[[
       name: WeekOf
-      line: 100
+      line: 115
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -125,7 +126,7 @@ end
 function v1.WeekEndsAt(a19)
     --[[
       name: WeekEndsAt
-      line: 104
+      line: 119
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -135,7 +136,7 @@ end
 function v1.CleanTag(text: string)
     --[[
       name: CleanTag
-      line: 108
+      line: 123
     ]]
     return string.upper((string.gsub(text, "%s", "")))
 end
@@ -143,7 +144,7 @@ end
 function v1.ValidTag(text: string)
     --[[
       name: ValidTag
-      line: 112
+      line: 127
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -154,7 +155,7 @@ end
 function v1.CleanName(text: string)
     --[[
       name: CleanName
-      line: 116
+      line: 131
     ]]
     local text2 = string.gsub(text, "%s+", " ")
     return string.match(text2, "^%s*(.-)%s*$") or text2
@@ -163,7 +164,7 @@ end
 function v1.ValidName(text: string)
     --[[
       name: ValidName
-      line: 122
+      line: 137
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -207,11 +208,68 @@ local v27 = {
 function v1.Message(key)
     --[[
       name: Message
-      line: 156
+      line: 171
       upvalues:
         v27 (copy, index: 1)
     ]]
     return v27[key] or "Something went wrong. Try again."
+end
+
+local v29 = nil
+
+function v1.TopGiftTickets(weekKey)
+    --[[
+      name: TopGiftTickets
+      line: 178
+      upvalues:
+        v1 (copy, index: 1)
+        v29 (ref,  index: 2)
+    ]]
+    local topGift = v1.TOP_GIFT
+
+    if not topGift or weekKey < topGift.first then
+        return nil
+    end
+
+    if topGift.weeks[weekKey] then
+        return topGift.weeks[weekKey]
+    end
+
+    if v29 == nil then
+        local season = script.Parent:FindFirstChild("Season")
+
+        local success, Season = pcall(
+            function()
+                --[[
+                  line: 188
+                  upvalues:
+                    season (copy, index: 1)
+                ]]
+                local season2 = season
+                return require(season2)
+            end
+        )
+
+        if not success or type(Season) ~= "table" then
+            v29 = false
+        else
+            v29 = Season
+        end
+    end
+
+    if v29 and type(v29.Get) == "function" then
+        local success, result = pcall(v29.Get)
+
+        if success and type(result) == "table" and type(result.endsAt) == "number" then
+            local v38 = v1.WeekEndsAt(weekKey) - v1.WEEK_LENGTH
+
+            if result.endsAt <= v38 then
+                return nil
+            end
+        end
+    end
+
+    return topGift.tickets
 end
 
 return v1

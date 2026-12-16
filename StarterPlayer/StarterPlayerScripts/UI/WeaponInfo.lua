@@ -728,6 +728,7 @@ function v18.Validate(a125)
         if not (v18.Budget() < v146) then
             break
         end
+
         if not (0 < #v133.items) then
             break
         end

@@ -556,23 +556,26 @@ local function layout(child: Instance?, a146, a147: boolean)
       line: 393
       upvalues:
         folder (ref,  index: 1)
-        clear (copy, index: 2)
-        build (copy, index: 3)
-        v17 (copy, index: 4)
-        part (ref,  index: 5)
-        timestamp2 (ref,  index: 6)
-        v26 (ref,  index: 7)
-        sampleAll (copy, index: 8)
-        v19 (copy, index: 9)
-        styleBeams (copy, index: 10)
-        v9 (copy, index: 11)
-        v12 (copy, index: 12)
-        v18 (copy, index: 13)
-        v13 (copy, index: 14)
-        workspace (copy, index: 15)
-        v27 (ref,  index: 16)
-        localPlayer (copy, index: 17)
-        setTint (copy, index: 18)
+        part (ref,  index: 2)
+        v12 (copy, index: 3)
+        v13 (copy, index: 4)
+        v14 (copy, index: 5)
+        v15 (copy, index: 6)
+        v16 (copy, index: 7)
+        v17 (copy, index: 8)
+        v18 (copy, index: 9)
+        v19 (copy, index: 10)
+        v23 (ref,  index: 11)
+        v27 (ref,  index: 12)
+        v26 (ref,  index: 13)
+        build (copy, index: 14)
+        timestamp2 (ref,  index: 15)
+        sampleAll (copy, index: 16)
+        styleBeams (copy, index: 17)
+        v9 (copy, index: 18)
+        workspace (copy, index: 19)
+        localPlayer (copy, index: 20)
+        setTint (copy, index: 21)
     ]]
     local ringCenterX
     local ringCenterY
@@ -606,7 +609,24 @@ local function layout(child: Instance?, a146, a147: boolean)
 
     if not folder or not folder.Parent then
         local v156
-        clear()
+
+        if folder then
+            folder:Destroy()
+        end
+
+        folder = nil
+        part = nil
+        table.clear(v12)
+        table.clear(v13)
+        table.clear(v14)
+        table.clear(v15)
+        table.clear(v16)
+        table.clear(v17)
+        table.clear(v18)
+        table.clear(v19)
+        v23 = -1
+        v27 = -1
+        v26 = -1
         local ringStartRadius = child:GetAttribute("RingStartRadius")
 
         if type(ringStartRadius) ~= "number" or ringStartRadius ~= ringStartRadius then
@@ -615,7 +635,7 @@ local function layout(child: Instance?, a146, a147: boolean)
             v156 = ringStartRadius
         end
 
-        build(math.clamp(math.floor((math.tau * math.max(a146, v156) / 10) + 0.5), 16, 48), vector3)
+        build(math.clamp(math.floor(((math.tau * math.max(a146, v156)) / 10) + 0.5), 16, 48), vector3)
         v151 = true
     else
         v151 = a147
@@ -725,11 +745,22 @@ local function step()
         child (ref,  index: 1)
         currentRadius (copy, index: 2)
         v22 (ref,  index: 3)
-        clear (copy, index: 4)
-        setTint (copy, index: 5)
-        v23 (ref,  index: 6)
-        timestamp (ref,  index: 7)
-        layout (copy, index: 8)
+        folder (ref,  index: 4)
+        part (ref,  index: 5)
+        v12 (copy, index: 6)
+        v13 (copy, index: 7)
+        v14 (copy, index: 8)
+        v15 (copy, index: 9)
+        v16 (copy, index: 10)
+        v17 (copy, index: 11)
+        v18 (copy, index: 12)
+        v19 (copy, index: 13)
+        v23 (ref,  index: 14)
+        v27 (ref,  index: 15)
+        v26 (ref,  index: 16)
+        setTint (copy, index: 17)
+        timestamp (ref,  index: 18)
+        layout (copy, index: 19)
     ]]
     local child2 = child
     local v198 = if child2 and child2.Parent then currentRadius(child2) else 0
@@ -754,7 +785,24 @@ local function step()
 
     if v22 then
         v22 = false
-        clear()
+
+        if folder then
+            folder:Destroy()
+        end
+
+        folder = nil
+        part = nil
+        table.clear(v12)
+        table.clear(v13)
+        table.clear(v14)
+        table.clear(v15)
+        table.clear(v16)
+        table.clear(v17)
+        table.clear(v18)
+        table.clear(v19)
+        v23 = -1
+        v27 = -1
+        v26 = -1
         setTint(false)
     end
 end
@@ -766,11 +814,23 @@ local function bindArena()
       upvalues:
         v21 (copy, index: 1)
         child (ref,  index: 2)
-        clear (copy, index: 3)
-        v22 (ref,  index: 4)
-        setTint (copy, index: 5)
-        localPlayer (copy, index: 6)
-        workspace (copy, index: 7)
+        folder (ref,  index: 3)
+        part (ref,  index: 4)
+        v12 (copy, index: 5)
+        v13 (copy, index: 6)
+        v14 (copy, index: 7)
+        v15 (copy, index: 8)
+        v16 (copy, index: 9)
+        v17 (copy, index: 10)
+        v18 (copy, index: 11)
+        v19 (copy, index: 12)
+        v23 (ref,  index: 13)
+        v27 (ref,  index: 14)
+        v26 (ref,  index: 15)
+        v22 (ref,  index: 16)
+        setTint (copy, index: 17)
+        localPlayer (copy, index: 18)
+        workspace (copy, index: 19)
     ]]
     for _, v205 in v21 do
         v205:Disconnect()
@@ -778,19 +838,35 @@ local function bindArena()
 
     table.clear(v21)
     child = nil
-    clear()
+
+    if folder then
+        folder:Destroy()
+    end
+
+    folder = nil
+    part = nil
+    table.clear(v12)
+    table.clear(v13)
+    table.clear(v14)
+    table.clear(v15)
+    table.clear(v16)
+    table.clear(v17)
+    table.clear(v18)
+    table.clear(v19)
+    v23 = -1
+    v27 = -1
+    v26 = -1
     v22 = false
     setTint(false)
-    local v206 = localPlayer:GetAttribute("State") == "Match"
-    local v207 = if v206 then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+    local v206 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-    if type(v207) ~= "string" or v207 == "" then
+    if type(v206) ~= "string" or v206 == "" then
         return
     end
 
     local arenas = workspace:FindFirstChild("Arenas")
 
-    if const child2 = arenas and arenas:FindFirstChild(v207) then
+    if const child2 = arenas and arenas:FindFirstChild(v206) then
         child = child2
         return
     end
@@ -803,10 +879,10 @@ local function bindArena()
                     --[[
                       line: 523
                       upvalues:
-                        v207 (copy, index: 1)
+                        v206 (copy, index: 1)
                         child (ref,  index: 2)
                     ]]
-                    if child2.Name == v207 then
+                    if child2.Name == v206 then
                         child = child2
                     end
                 end
@@ -844,7 +920,7 @@ function v7.Start()
             local count = 0
 
             while v31 ~= "ok" do
-                local v212 = nil
+                local v211 = nil
                 local contentIdList = {}
 
                 for _, texture in {"rbxassetid://82559613851503", "rbxassetid://109193145976179"} do
@@ -860,32 +936,32 @@ function v7.Start()
                           upvalues:
                             contentProvider (copy, index: 1)
                             contentIdList (copy, index: 2)
-                            v212 (ref,  index: 3)
+                            v211 (ref,  index: 3)
                         ]]
                         contentProvider:PreloadAsync(
                             contentIdList,
-                            function(a217, a218)
+                            function(a216, a217)
                                 --[[
                                   line: 546
                                   upvalues:
-                                    v212 (ref, index: 1)
+                                    v211 (ref, index: 1)
                                 ]]
-                                if a217 == "rbxassetid://82559613851503" then
-                                    v212 = a218
+                                if a216 == "rbxassetid://82559613851503" then
+                                    v211 = a217
                                 end
                             end
                         )
                     end
                 )
 
-                for _, v220 in contentIdList do
-                    v220:Destroy()
+                for _, v219 in contentIdList do
+                    v219:Destroy()
                 end
 
                 count += 1
                 local success = Enum.AssetFetchStatus.Success
 
-                if v212 == success then
+                if v211 == success then
                     v31 = "ok"
                 elseif count == 3 then
                     v31 = "failed"

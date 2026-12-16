@@ -1,10 +1,10 @@
 local v1 = {}
-local v2 = {info = "Notify", success = "Select", warning = "Notify", error = "Error", keys = "Coin"}
+local v2 = {info = "Notify", success = "Select", warning = "Notify", error = "Error", keys = "Coin", tickets = "Coin", shards = "Select", cosmetic = "Select"}
 
 function v1.Init(a3)
     --[[
       name: Init
-      line: 15
+      line: 17
       upvalues:
         v2 (copy, index: 1)
     ]]
@@ -14,79 +14,86 @@ function v1.Init(a3)
     local colors = theme.Colors
     local fonts = theme.Fonts
     local SkinArt = require(script.Parent.Parent:WaitForChild("SkinArt"))
-    local v10 = {info = colors.Accent, success = colors.Success, warning = colors.Warning, error = colors.Danger, keys = SkinArt.KEY_GOLD}
-    local parent = ui.new("Frame", {Name = "Toasts", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 120), Size = UDim2.fromOffset(640, 200), (ui.List(Enum.FillDirection.Vertical, 6, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Top)), Parent = a3.Canvas.Overlay})
-    local v12 = false
-    local v13 = {}
+    local wallet = a3.Wallet
+    local v11 = {info = colors.Accent, success = colors.Success, warning = colors.Warning, error = colors.Danger, keys = SkinArt.KEY_GOLD, cosmetic = colors.Gold}
 
-    local function shown(a15)
+    if wallet then
+        v11.tickets = wallet.COLORS.tickets
+        v11.shards = wallet.COLORS.shards or colors.Accent
+    end
+
+    local parent = ui.new("Frame", {Name = "Toasts", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 120), Size = UDim2.fromOffset(640, 200), (ui.List(Enum.FillDirection.Vertical, 6, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Top)), Parent = a3.Canvas.Overlay})
+    local v13 = false
+    local v14 = {}
+
+    local function shown(a16)
         --[[
           name: shown
-          line: 32
+          line: 39
         ]]
-        local v16
-        v16 = a15
+        local v17
+        v17 = a16
 
-        while v16 and not v16:IsA("PlayerGui") do
-            if v16:IsA("GuiObject") and not v16.Visible then
+        while v17 and not v17:IsA("PlayerGui") do
+            if v17:IsA("GuiObject") and not v17.Visible then
                 return false
             end
 
-            if v16:IsA("ScreenGui") and not v16.Enabled then
+            if v17:IsA("ScreenGui") and not v17.Enabled then
                 return false
             end
 
-            v16 = v16.Parent
+            v17 = v17.Parent
         end
 
-        local v17 = v16 ~= nil
-        return v17
+        local v18 = v17 ~= nil
+        return v18
     end
 
     local function place()
         --[[
           name: place
-          line: 44
+          line: 51
           upvalues:
             ui (copy, index: 1)
-            v12 (ref,  index: 2)
+            v13 (ref,  index: 2)
             parent (copy, index: 3)
-            v13 (copy, index: 4)
+            v14 (copy, index: 4)
             shown (copy, index: 5)
         ]]
-        local v19 = ui.TopInset() + 4
+        local v20 = ui.TopInset() + 4
 
-        if not v12 then
+        if not v13 then
             local y = parent.Parent.AbsolutePosition.Y
-            local v21 = math.max(ui.Scale, 0.01)
+            local v22 = math.max(ui.Scale, 0.01)
 
-            for _, v23 in v13 do
-                if v23.Parent then
-                    if not shown(v23) then
+            for _, v24 in v14 do
+                if v24.Parent then
+                    if not shown(v24) then
                         continue
                     end
 
-                    if not (0 < v23.AbsoluteSize.Y) then
+                    if not (0 < v24.AbsoluteSize.Y) then
                         continue
                     end
 
-                    v19 = math.max(v19, math.ceil(((v23.AbsolutePosition.Y + v23.AbsoluteSize.Y) - y) / v21) + 8)
+                    v20 = math.max(v20, math.ceil(((v24.AbsolutePosition.Y + v24.AbsoluteSize.Y) - y) / v22) + 8)
                 end
             end
         end
 
-        parent.Position = UDim2.new(0.5, 0, 0, v19)
+        parent.Position = UDim2.new(0.5, 0, 0, v20)
     end
 
     a3.MenuManager.Changed:Connect(
-        function(a24)
+        function(a25)
             --[[
-              line: 57
+              line: 64
               upvalues:
-                v12 (ref,  index: 1)
+                v13 (ref,  index: 1)
                 place (copy, index: 2)
             ]]
-            v12 = a24 ~= nil
+            v13 = a25 ~= nil
             place()
         end
     )
@@ -94,31 +101,35 @@ function v1.Init(a3)
     function a3.ToastAvoid(key, value)
         --[[
           name: ToastAvoid
-          line: 61
+          line: 68
           upvalues:
-            v13 (copy, index: 1)
+            v14 (copy, index: 1)
             place (copy, index: 2)
         ]]
-        v13[key] = value
+        v14[key] = value
         place()
     end
 
     ui.LayoutChanged:Connect(place)
     ui.TopInsetChanged:Connect(place)
     place()
-    local v27 = {}
     local v28 = {}
+    local v29 = nil
+    local v30 = {}
     local count = 0
 
     local function newRow()
         --[[
           name: newRow
-          line: 74
+          line: 83
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
             fonts (copy, index: 3)
             SkinArt (copy, index: 4)
+            wallet (copy, index: 5)
+            a3 (copy, index: 6)
+            v29 (ref,  index: 7)
         ]]
         local ui2 = ui.new("Frame", {Name = "Toast", Size = UDim2.fromOffset(0, 44), AutomaticSize = Enum.AutomaticSize.X})
         local ui3 = ui.new("Frame", {Name = "Inner", Size = UDim2.fromOffset(0, 44), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.12, ui.Corner(10), ui.Stroke(colors.Stroke, 1.5, 0.7), (ui.Padding(0, 18, 0, 22)), Parent = ui2})
@@ -126,36 +137,66 @@ function v1.Init(a3)
         local label = ui.new("TextLabel", {Name = "Text", AutoLocalize = false, TextSize = 20, Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X, FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = ui3})
         ui.new("UISizeConstraint", {MaxSize = Vector2.new(620, 44), Parent = ui3})
         label.TextTruncate = Enum.TextTruncate.AtEnd
-        local icon = SkinArt.KeyIcon(22, nil, {AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Parent = ui3})
-        icon.Visible = false
+        local v37 = SkinArt.KeyIcon(22, nil, {AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Parent = ui3})
+        v37.Visible = false
+        local icons = {keys = v37}
 
-        return {text = "", count = 1, expire = 0, token = 0, holder = ui2, inner = ui3, bar = bar, label = label, icon = icon}
+        if wallet then
+            for _, v40 in {"tickets", "shards"} do
+                local v41 = wallet.Icon(v40, 24, {AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), Parent = ui3})
+                v41.Visible = false
+                icons[v40] = v41
+            end
+        end
+
+        local btn = ui.new("TextButton", {Name = "Hit", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, Visible = false, ZIndex = 5, Position = UDim2.fromOffset(-22, -2), Size = UDim2.new(1, 40, 1, 4), Parent = ui3})
+        ui.TrackPress(btn)
+        local v43 = {text = "", shown = "", suffix = "", action = nil, count = 1, expire = 0, token = 0, holder = ui2, inner = ui3, bar = bar, label = label, icon = v37, icons = icons, btn = btn}
+
+        btn.Activated:Connect(
+            function()
+                --[[
+                  line: 136
+                  upvalues:
+                    v43 (copy, index: 1)
+                    a3 (copy, index: 2)
+                    v29 (ref,  index: 3)
+                ]]
+                if const action = v43.action then
+                    v43.action = nil
+                    a3.Sounds.Play("Click")
+                    v29(v43)
+                    task.spawn(action.go)
+                end
+            end
+        )
+
+        return v43
     end
 
     local function release(target)
         --[[
           name: release
-          line: 118
+          line: 148
           upvalues:
-            v27 (copy, index: 1)
-            v28 (copy, index: 2)
+            v28 (copy, index: 1)
+            v30 (copy, index: 2)
         ]]
-        if const index = table.find(v27, target) then
-            table.remove(v27, index)
+        if const index = table.find(v28, target) then
+            table.remove(v28, index)
         end
 
         target.holder.Parent = nil
-        table.insert(v28, target)
+        table.insert(v30, target)
     end
 
-    local function dismiss(target)
+    v29 = function(target)
         --[[
-          name: dismiss
-          line: 127
+          line: 157
           upvalues:
             ui (copy, index: 1)
-            v27 (copy, index: 2)
-            v28 (copy, index: 3)
+            v28 (copy, index: 2)
+            v30 (copy, index: 3)
         ]]
         target.token += 1
         local token = target.token
@@ -165,22 +206,22 @@ function v1.Init(a3)
             0.22,
             function()
                 --[[
-                  line: 131
+                  line: 161
                   upvalues:
                     target (copy, index: 1)
                     token (copy, index: 2)
-                    v27 (copy, index: 3)
-                    v28 (copy, index: 4)
+                    v28 (copy, index: 3)
+                    v30 (copy, index: 4)
                 ]]
                 if target.token == token then
                     local target2 = target
 
-                    if const index = table.find(v27, target2) then
-                        table.remove(v27, index)
+                    if const index = table.find(v28, target2) then
+                        table.remove(v28, index)
                     end
 
                     target2.holder.Parent = nil
-                    table.insert(v28, target2)
+                    table.insert(v30, target2)
                 end
             end
         )
@@ -188,95 +229,137 @@ function v1.Init(a3)
 
     local timestamp = -math.huge
 
-    local function toast(a46, key, a48)
+    local function esc(text: string)
+        --[[
+          name: esc
+          line: 169
+        ]]
+        return (string.gsub(string.gsub(string.gsub(text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;"))
+    end
+
+    local function hex(a56)
+        --[[
+          name: hex
+          line: 172
+        ]]
+        return string.format("#%02X%02X%02X", math.floor((a56.R * 255) + 0.5), math.floor((a56.G * 255) + 0.5), (math.floor((a56.B * 255) + 0.5)))
+    end
+
+    local function toast(a58, key, a60, action)
         --[[
           name: toast
-          line: 139
+          line: 175
           upvalues:
-            v10 (copy, index: 1)
+            v11 (copy, index: 1)
             a3 (copy, index: 2)
             place (copy, index: 3)
-            v27 (copy, index: 4)
+            v28 (copy, index: 4)
             ui (copy, index: 5)
-            dismiss (copy, index: 6)
-            v28 (copy, index: 7)
+            v29 (ref,  index: 6)
+            v30 (copy, index: 7)
             newRow (copy, index: 8)
             count (ref,  index: 9)
-            parent (copy, index: 10)
-            timestamp (ref,  index: 11)
-            v2 (copy, index: 12)
+            colors (copy, index: 10)
+            parent (copy, index: 11)
+            timestamp (ref,  index: 12)
+            v2 (copy, index: 13)
         ]]
-        if type(a46) ~= "string" or a46 == "" then
+        if type(a58) ~= "string" or a58 == "" then
             return
         end
 
-        local v49 = if key and v10[key] then key else "info"
-        local text = a3.Loc.T(a46)
+        local suffix
+        local iconKey = if key and v11[key] then key else "info"
+        local text = a3.Loc.T(a58)
         place()
 
-        for _, v52 in v27 do
-            if v52.text == text then
-                v52.count += 1
-                v52.label.Text = text .. "  ×" .. v52.count
-                v52.expire = os.clock() + 3.5
-                ui.Bump(v52.label, 0.08)
+        for _, v66 in v28 do
+            if v66.text == text then
+                v66.count += 1
+
+                if action then
+                    v66.action = action
+                end
+
+                v66.label.Text = v66.shown .. "  ×" .. v66.count .. v66.suffix
+                v66.expire = os.clock() + 3.5
+                ui.Bump(v66.label, 0.08)
 
                 return
             end
         end
 
-        if 3 <= #v27 then
-            dismiss(v27[1])
-            table.remove(v27, 1)
+        if 3 <= #v28 then
+            v29(v28[1])
+            table.remove(v28, 1)
         end
 
-        local v53 = table.remove(v28) or newRow()
-        v53.token += 1
-        local token = v53.token
+        local v67 = table.remove(v30) or newRow()
+        v67.token += 1
+        local token = v67.token
         count += 1
-        v53.text = text
-        v53.count = 1
-        local v55 = os.clock()
-        local v56 = v49 ~= "error" and 3.5 or 3
-        v53.expire = v55 + v56
-        v53.label.Text = text
-        v53.bar.BackgroundColor3 = v10[v49]
-        v53.icon.Visible = v49 == "keys"
-        local label = v53.label
-        v55 = UDim2.fromOffset
-        local v58 = v49 ~= "keys" and 0 or 30
-        label.Position = v55(v58, 0)
-        v53.holder.LayoutOrder = count
-        v53.holder.Parent = parent
-        table.insert(v27, v53)
-        ui.Enter(v53.inner, Vector2.new(0, -12), 0, UDim2.new())
+        v67.text = text
+        v67.count = 1
+        local timestamp2 = os.clock()
+        v67.expire = timestamp2 + ((iconKey ~= "error" and (action and 5 or 3.5)) or 3)
+        v67.action = action
+        v67.label.RichText = action ~= nil
+        v67.shown = if action then string.gsub(string.gsub(string.gsub(text, "&", "&amp;"), "<", "&lt;"), ">", "&gt;") else text
 
-        if a48 ~= true and 1 <= os.clock() - timestamp then
+        if action then
+            local stringFormat = string.format
+            local accent = colors.Accent
+            local formattedText = string.format("#%02X%02X%02X", math.floor((accent.R * 255) + 0.5), math.floor((accent.G * 255) + 0.5), (math.floor((accent.B * 255) + 0.5)))
+            local text2 = a3.Loc.T(action.text)
+            suffix = stringFormat("   <font color=\"%s\">%s ›</font>", formattedText, (string.gsub(string.gsub(string.gsub(text2, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")))
+        else
+            suffix = ""
+        end
+
+        v67.suffix = suffix
+        v67.label.Text = v67.shown .. v67.suffix
+        v67.btn.Visible = action ~= nil
+        v67.bar.BackgroundColor3 = v11[iconKey]
+
+        for v74, icon in v67.icons do
+            icon.Visible = v74 == iconKey
+        end
+
+        local label = v67.label
+        local udim2FromOffset = UDim2.fromOffset
+        local v78 = v67.icons[iconKey] and 30 or 0
+        label.Position = udim2FromOffset(v78, 0)
+        v67.holder.LayoutOrder = count
+        v67.holder.Parent = parent
+        table.insert(v28, v67)
+        ui.Enter(v67.inner, Vector2.new(0, -12), 0, UDim2.new())
+
+        if a60 ~= true and 1 <= os.clock() - timestamp then
             timestamp = os.clock()
-            a3.Sounds.Play(v2[v49])
+            a3.Sounds.Play(v2[iconKey])
         end
 
         task.spawn(
             function()
                 --[[
-                  line: 179
+                  line: 225
                   upvalues:
-                    v53 (copy, index: 1)
+                    v67 (copy, index: 1)
                     token (copy, index: 2)
-                    dismiss (copy, index: 3)
+                    v29 (ref,  index: 3)
                 ]]
-                while v53.token == token do
+                while v67.token == token do
                     local timestamp = os.clock()
 
-                    if not (timestamp < v53.expire) then
+                    if not (timestamp < v67.expire) then
                         break
                     end
 
                     task.wait(0.25)
                 end
 
-                if v53.token == token then
-                    dismiss(v53)
+                if v67.token == token then
+                    v29(v67)
                 end
             end
         )

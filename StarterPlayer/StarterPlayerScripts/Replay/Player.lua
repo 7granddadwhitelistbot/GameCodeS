@@ -104,8 +104,8 @@ task.spawn(
 
 local v41 = nil
 local count = 0
-local partList = {}
-local cframeList = {}
+local v43 = {}
+local v44 = {}
 
 local function holdFor(a46)
     --[[
@@ -334,7 +334,7 @@ local function logAction(a81, kind, data, t, fighter2, fighter3, victim)
     end
 end
 
-local function logCamera(a97, frameT, camera: Camera?)
+local function logCamera(a97, frameT, camera)
     --[[
       name: logCamera
       line: 241
@@ -415,6 +415,7 @@ local function dispatch(a115, event)
     local fighter3
     local fighter4
     local fighter5
+    local fighter6
     local kind = event.kind
     local data = event.data
     local stats = a115.stats
@@ -433,55 +434,57 @@ local function dispatch(a115, event)
     local killer = data.killer
 
     if type(killer) == "table" and type(killer.fighter) == "number" then
-        local _ = killer.fighter
+        fighter = killer.fighter
+    else
+        fighter = nil
     end
 
     local target = data.target
 
     if type(target) ~= "table" or type(target.fighter) ~= "number" then
-        fighter = nil
+        fighter2 = nil
     else
-        fighter = target.fighter
+        fighter2 = target.fighter
     end
 
     local shooter = data.shooter
 
     if type(shooter) ~= "table" or type(shooter.fighter) ~= "number" then
-        fighter2 = nil
+        fighter3 = nil
     else
-        fighter2 = shooter.fighter
+        fighter3 = shooter.fighter
     end
 
     local attacker = data.attacker
 
     if type(attacker) == "table" and type(attacker.fighter) == "number" then
-        fighter3 = attacker.fighter
+        fighter4 = attacker.fighter
     else
-        fighter3 = nil
+        fighter4 = nil
     end
 
-    local fighter6 = data.fighter
+    local fighter7 = data.fighter
 
-    if type(fighter6) ~= "table" or type(fighter6.fighter) ~= "number" then
-        fighter4 = nil
+    if type(fighter7) ~= "table" or type(fighter7.fighter) ~= "number" then
+        fighter5 = nil
     else
-        fighter4 = fighter6.fighter
+        fighter5 = fighter7.fighter
     end
 
     local victim = data.victim
 
     if type(victim) ~= "table" or type(victim.fighter) ~= "number" then
-        fighter5 = nil
+        fighter6 = nil
     else
-        fighter5 = victim.fighter
+        fighter6 = victim.fighter
     end
 
     if v79 then
-        logAction(a115, kind, data, event.t, fighter2, fighter3, fighter5)
+        logAction(a115, kind, data, event.t, fighter3, fighter4, fighter6)
     end
 
     if kind == "Projectile"
-        and fighter2 == a115.focus
+        and fighter3 == a115.focus
         and a115.phase == "play"
         and typeof(data.origin) == "Vector3"
         and typeof(data.velocity) == "Vector3"
@@ -495,7 +498,7 @@ local function dispatch(a115, event)
     resolveRefs(a115, data)
 
     if kind == "Inv" then
-        if fighter4 == a115.focus then
+        if fighter5 == a115.focus then
             Hud.OnFighterEvent("Inv", data, event.t)
         end
 
@@ -505,9 +508,9 @@ local function dispatch(a115, event)
     if kind == "Damage" then
         local fighters = a115.clip.fighters
 
-        if fighter3 == a115.focus and fighter5 ~= a115.focus then
+        if fighter4 == a115.focus and fighter6 ~= a115.focus then
             local hitConfirm = Hud.HitConfirm
-            local v137 = if fighter5 and fighters[fighter5] then fighters[fighter5].id else nil
+            local v137 = if fighter6 and fighters[fighter6] then fighters[fighter6].id else nil
             hitConfirm(data, v137)
 
             if data.killed == true then
@@ -518,9 +521,9 @@ local function dispatch(a115, event)
             return
         end
 
-        if fighter5 == a115.focus then
+        if fighter6 == a115.focus then
             local damageTaken = Hud.DamageTaken
-            local v139 = if fighter3 then if fighters[fighter3] then fighters[fighter3].id else nil else nil
+            local v139 = if fighter4 then if fighters[fighter4] then fighters[fighter4].id else nil else nil
             damageTaken(data, v139)
 
             if data.damageType ~= "Burn" and data.damageType ~= "World" then
@@ -557,7 +560,11 @@ local function dispatch(a115, event)
         data.key = "R|" .. tostring(data.key)
     end
 
-    local v146 = (fighter2 or fighter3) == a115.focus or kind == "Heal" and fighter == a115.focus
+    if kind == "Death" and data.skinFx ~= nil then
+        data.skinFxOwn = fighter ~= nil and fighter == a115.focus
+    end
+
+    local v146 = (fighter3 or fighter4) == a115.focus or kind == "Heal" and fighter2 == a115.focus
     local controller = v24.Controller
 
     if v146 and kind == "Swing" and Director.InFirstPerson() then
@@ -603,7 +610,7 @@ end
 local function applyPreroll(a154)
     --[[
       name: applyPreroll
-      line: 370
+      line: 375
       upvalues:
         Hud (copy, index: 1)
         dispatch (copy, index: 2)
@@ -888,7 +895,7 @@ end
 local function aimSegments(result, focus)
     --[[
       name: aimSegments
-      line: 446
+      line: 451
     ]]
     local v217 = {}
     local v218 = {}
@@ -997,28 +1004,28 @@ end
 local function startFall(a239, puppet, state, frameT)
     --[[
       name: startFall
-      line: 488
+      line: 493
       upvalues:
         workspace (copy, index: 1)
     ]]
-    local vector3
+    local v243
     local v244
     local at
     local cf = state.cf
-    local vector32 = Vector3.new(state.vel.X, 0, state.vel.Z)
-    local vector33 = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
+    local vector3 = Vector3.new(state.vel.X, 0, state.vel.Z)
+    local vector32 = Vector3.new(cf.LookVector.X, 0, cf.LookVector.Z)
 
-    if not (0.05 < vector33.Magnitude) then
-        vector3 = Vector3.new(0, 0, -1)
+    if not (0.05 < vector32.Magnitude) then
+        v243 = Vector3.new(0, 0, -1)
     else
-        vector3 = vector33.Unit
+        v243 = vector32.Unit
     end
 
-    local v249 = if 3 < vector32.Magnitude then vector32.Unit else -vector3
+    local v249 = if 3 < vector3.Magnitude then vector3.Unit else -v243
     local y = puppet.hum.HipHeight + puppet.root.Size.Y / 2
-    v244 = if const raycastResult = workspace:Raycast(cf.Position + Vector3.new(0, 1, 0), Vector3.new(0, -(y + 8), 0), a239.params) then raycastResult.Position.Y else cf.Position.Y - y
-    local vector34 = Vector3.new(cf.Position.X, v244, cf.Position.Z)
-    local stand = CFrame.lookAt(vector34 + Vector3.new(0, y, 0), (vector34 + Vector3.new(0, y, 0)) + vector3)
+    v244 = if const v251 = workspace:Raycast(cf.Position + Vector3.new(0, 1, 0), Vector3.new(0, -(y + 8), 0), a239.params) then v251.Position.Y else cf.Position.Y - y
+    local vector33 = Vector3.new(cf.Position.X, v244, cf.Position.Z)
+    local stand = CFrame.lookAt(vector33 + Vector3.new(0, y, 0), (vector33 + Vector3.new(0, y, 0)) + v243)
     local fall = {}
 
     if not (frameT <= 0.05) then
@@ -1029,7 +1036,7 @@ local function startFall(a239, puppet, state, frameT)
 
     fall.at = at
     fall.stand = stand
-    fall.pivot = vector34 + Vector3.new(0, 0.550000011920929, 0)
+    fall.pivot = vector33 + Vector3.new(0, 0.550000011920929, 0)
     fall.axis = (Vector3.new(0, 1, 0)):Cross(v249).Unit
     puppet.fall = fall
 end
@@ -1037,7 +1044,7 @@ end
 local function fallPose(puppet, frameT)
     --[[
       name: fallPose
-      line: 507
+      line: 512
     ]]
     local fall = puppet.fall
     local clampedValue = math.clamp((frameT - fall.at) / 0.45, 0, 1)
@@ -1046,15 +1053,15 @@ local function fallPose(puppet, frameT)
     return CFrame.new(pivot) * CFrame.fromAxisAngle(fall.axis, ((clampedValue * clampedValue) * math.pi) / 2) * CFrame.new(-pivot) * fall.stand
 end
 
-local function applyState(a262, puppet, state, a265: number, frameT)
+local function applyState(a262, puppet, state, a265, frameT)
     --[[
       name: applyState
-      line: 514
+      line: 519
       upvalues:
         child (copy, index: 1)
         Puppets (copy, index: 2)
-        partList (copy, index: 3)
-        cframeList (copy, index: 4)
+        v43 (copy, index: 3)
+        v44 (copy, index: 4)
         fallPose (copy, index: 5)
         onPuppetDied (copy, index: 6)
         startFall (copy, index: 7)
@@ -1066,8 +1073,8 @@ local function applyState(a262, puppet, state, a265: number, frameT)
     if puppet.fall and v267 then
         Puppets.SetVisible(puppet, true)
         a265 += 1
-        partList[a265] = puppet.root
-        cframeList[a265] = fallPose(puppet, frameT)
+        v43[a265] = puppet.root
+        v44[a265] = fallPose(puppet, frameT)
 
         return a265
     end
@@ -1092,8 +1099,8 @@ local function applyState(a262, puppet, state, a265: number, frameT)
     end
 
     a265 += 1
-    partList[a265] = puppet.root
-    cframeList[a265] = if puppet.fall then fallPose(puppet, frameT) else state.cf
+    v43[a265] = puppet.root
+    v44[a265] = if puppet.fall then fallPose(puppet, frameT) else state.cf
 
     if alive then
         local v269 = if 0 < state.item then a262.clip.items[state.item] else nil
@@ -1123,7 +1130,7 @@ local clampedValue = 1
 local function clipTime(a275)
     --[[
       name: clipTime
-      line: 564
+      line: 569
       upvalues:
         clampedValue (ref, index: 1)
         v271 (ref, index: 2)
@@ -1164,7 +1171,7 @@ local v282 = nil
 local function diagInspect(a284)
     --[[
       name: diagInspect
-      line: 589
+      line: 594
       upvalues:
         Puppets (copy, index: 1)
         Diag (copy, index: 2)
@@ -1175,7 +1182,7 @@ end
 local function step(a286)
     --[[
       name: step
-      line: 593
+      line: 598
       upvalues:
         v41 (ref,  index: 1)
         clampedValue (ref,  index: 2)
@@ -1183,8 +1190,8 @@ local function step(a286)
         dispatch (copy, index: 4)
         Clip (copy, index: 5)
         applyState (copy, index: 6)
-        partList (copy, index: 7)
-        cframeList (copy, index: 8)
+        v43 (copy, index: 7)
+        v44 (copy, index: 8)
         Hud (copy, index: 9)
         workspace (copy, index: 10)
         v272 (ref,  index: 11)
@@ -1208,17 +1215,17 @@ local function step(a286)
         return
     end
 
-    a286 *= clampedValue
+    local v289 = a286 * clampedValue
     local timestamp = os.clock()
     local clip = v288.clip
-    local v291 = clipTime(v288)
+    local v292 = clipTime(v288)
 
     if v288.phase == "play" then
-        v291 = math.min(v291, clip.duration)
+        v292 = math.min(v292, clip.duration)
         local events = clip.events
 
         while v288.nextEvent <= #events do
-            if not (events[v288.nextEvent].t <= v291) then
+            if not (events[v288.nextEvent].t <= v292) then
                 break
             end
 
@@ -1238,18 +1245,18 @@ local function step(a286)
         end
     end
 
-    local v297 = 0
-    frameT = v291
+    local v298 = 0
+    frameT = v292
 
-    for v298, puppet in v288.puppets do
-        local state = v288.states[v298]
-        Clip.Sample(clip, clip.fighters[v298], frameT, state)
-        v297 = applyState(v288, puppet, state, v297, frameT)
+    for v299, puppet in v288.puppets do
+        local state = v288.states[v299]
+        Clip.Sample(clip, clip.fighters[v299], frameT, state)
+        v298 = applyState(v288, puppet, state, v298, frameT)
     end
 
-    for index = v297 + 1, #partList do
-        partList[index] = nil
-        cframeList[index] = nil
+    for index = v298 + 1, #v43 do
+        v43[index] = nil
+        v44[index] = nil
     end
 
     if v288.phase == "play" then
@@ -1257,21 +1264,21 @@ local function step(a286)
 
         if state and state.present then
             local update = Hud.Update
-            local v304 = if 0 < state.item then clip.items[state.item] else nil
-            update(frameT, v304, state.hp, state.armor, state.flags)
+            local v305 = if 0 < state.item then clip.items[state.item] else nil
+            update(frameT, v305, state.hp, state.armor, state.flags)
         end
     end
 
-    if 0 < v297 then
-        workspace:BulkMoveTo(partList, cframeList, Enum.BulkMoveMode.FireCFrameChanged)
+    if 0 < v298 then
+        workspace:BulkMoveTo(v43, v44, Enum.BulkMoveMode.FireCFrameChanged)
     end
 
     local locoAcc = v288.locoAcc
-    local v306 = v272 and 0 or a286
-    v288.locoAcc = locoAcc + v306
+    local v307 = v272 and 0 or v289
+    v288.locoAcc = locoAcc + v307
 
     if 0.03333333333333333 <= v288.locoAcc then
-        local v307 = math.min(v288.locoAcc, 0.1)
+        local v308 = math.min(v288.locoAcc, 0.1)
         v288.locoAcc = 0
         local timestamp2 = os.clock()
 
@@ -1279,14 +1286,14 @@ local function step(a286)
             local state = v288.states[stateKey]
 
             if puppet.loco and puppet.visible then
-                Locomotion.Step(puppet.loco, v307, timestamp2, state.vel, bit32.btest(state.flags, child.F_GROUNDED), bit32.btest(state.flags, child.F_SLIDING), puppet.alive)
+                Locomotion.Step(puppet.loco, v308, timestamp2, state.vel, bit32.btest(state.flags, child.F_GROUNDED), bit32.btest(state.flags, child.F_SLIDING), puppet.alive)
             end
         end
     end
 
     local holdAcc = v288.holdAcc
-    local v313 = v272 and 0 or a286
-    v288.holdAcc = holdAcc + v313
+    local v314 = v272 and 0 or v289
+    v288.holdAcc = holdAcc + v314
 
     if 0.5 <= v288.holdAcc then
         v288.holdAcc = 0
@@ -1335,17 +1342,17 @@ local function step(a286)
     end
 
     if state and state.present then
-        local v324
+        local v325
         local position = state.cf.Position
         local lookVector = state.cf.LookVector
         local vector3 = Vector3.new(lookVector.X, 0, lookVector.Z)
-        local v328 = 0
+        local v329 = 0
         local team = v288.clip.fighters[v288.focus].team
 
         if 0.1 < vector3.Magnitude then
-            local v330
+            local v331
             local unit = vector3.Unit
-            v330 = v328
+            v331 = v329
 
             for stateKey, puppet2 in v288.puppets do
                 local state2 = v288.states[stateKey]
@@ -1363,8 +1370,8 @@ local function step(a286)
                         continue
                     end
 
-                    local v335 = state2.cf.Position - position
-                    local vector32 = Vector3.new(v335.X, 0, v335.Z)
+                    local v336 = state2.cf.Position - position
+                    local vector32 = Vector3.new(v336.X, 0, v336.Z)
                     local magnitude = vector32.Magnitude
 
                     if not (0.5 < magnitude) then
@@ -1379,33 +1386,33 @@ local function step(a286)
                         continue
                     end
 
-                    v330 = math.max(v330, (math.clamp(1 - ((magnitude - 5) / 11), 0, 1)))
+                    v331 = math.max(v331, (math.clamp(1 - ((magnitude - 5) / 11), 0, 1)))
                 end
             end
 
-            v328 = v330
+            v329 = v331
         end
 
-        Director.SetAction(v328)
+        Director.SetAction(v329)
         Director.SetAimed((bit32.btest(state.flags, child.F_AIMING)))
 
         if puppet then
-            v324 = puppet.alive
+            v325 = puppet.alive
         else
-            v324 = bit32.btest(state.flags, child.F_ALIVE)
+            v325 = bit32.btest(state.flags, child.F_ALIVE)
         end
 
-        local v338 = if puppet then puppet.model else nil
-        Director.Update(camera, a286, frameT, state.cf, v324, View.Frame(a286, state, v338, v324))
+        local v339 = if puppet then puppet.model else nil
+        Director.Update(camera, v289, frameT, state.cf, v325, View.Frame(v289, state, v339, v325))
         local afterCamera = View.AfterCamera
-        local v340 = Director.InFirstPerson()
-        local v341 = if 0 < state.item then clip.items[state.item] else nil
-        afterCamera(a286, state, v338, v324, v340, v341, Hud.HeldCharges())
+        local v341 = Director.InFirstPerson()
+        local v342 = if 0 < state.item then clip.items[state.item] else nil
+        afterCamera(v289, state, v339, v325, v341, v342, Hud.HeldCharges())
     else
-        Director.Update(camera, a286, frameT, nil, false)
+        Director.Update(camera, v289, frameT, nil, false)
 
         if state then
-            View.AfterCamera(a286, state, nil, false, false, nil, nil)
+            View.AfterCamera(v289, state, nil, false, false, nil, nil)
         end
     end
 
@@ -1415,7 +1422,7 @@ local function step(a286)
             pcall(Diag.Shot, camera, diagShot)
         end
 
-        v288.diagAcc += a286
+        v288.diagAcc += v289
 
         if 0.1 <= v288.diagAcc then
             v288.diagAcc = 0
@@ -1429,23 +1436,23 @@ local function step(a286)
     then
         v288.diagStage += 1
         local check = Diag.Check
-        local v344 = v288.diagStage ~= 1 and "mid" or "early"
+        local v345 = v288.diagStage ~= 1 and "mid" or "early"
         local success, result = pcall(
             check,
-            v344,
+            v345,
             v288,
             Director.InFirstPerson(),
             diagInspect,
-            function(a347)
+            function(a348)
                 --[[
-                  line: 730
+                  line: 735
                   upvalues:
                     Clip (copy, index: 1)
                     clip (copy, index: 2)
                     frameT (ref,  index: 3)
                     v288 (copy, index: 4)
                 ]]
-                Clip.Sample(clip, clip.fighters[a347], frameT, v288.states[a347])
+                Clip.Sample(clip, clip.fighters[a348], frameT, v288.states[a348])
             end
         )
 
@@ -1470,10 +1477,10 @@ local function step(a286)
     end
 end
 
-local function cleanup(a352)
+local function cleanup(a353)
     --[[
       name: cleanup
-      line: 751
+      line: 756
       upvalues:
         v41 (ref,  index: 1)
         v272 (ref,  index: 2)
@@ -1488,7 +1495,7 @@ local function cleanup(a352)
         Hud (copy, index: 11)
         Stage (copy, index: 12)
     ]]
-    if v41 ~= a352 then
+    if v41 ~= a353 then
         return
     end
 
@@ -1497,7 +1504,7 @@ local function cleanup(a352)
     pcall(
         function()
             --[[
-              line: 757
+              line: 762
               upvalues:
                 runService (copy, index: 1)
             ]]
@@ -1521,7 +1528,7 @@ local function cleanup(a352)
                     continue
                 end
 
-                if not descendant.Part0:IsDescendantOf(a352.folder) then
+                if not descendant.Part0:IsDescendantOf(a353.folder) then
                     continue
                 end
 
@@ -1546,7 +1553,7 @@ local function cleanup(a352)
         end
     end
 
-    for _, puppet in a352.puppets do
+    for _, puppet in a353.puppets do
         if v24.Guard and puppet.blocking then
             pcall(v24.Guard.Set, puppet.model, false)
         end
@@ -1563,14 +1570,14 @@ local function cleanup(a352)
 
     pcall(View.End)
     pcall(Diag.End)
-    a352.folder:Destroy()
+    a353.folder:Destroy()
     pcall(Hud.End)
     Stage.Leave()
 end
 
-v282 = function(a364)
+v282 = function(a365)
     --[[
-      line: 805
+      line: 810
       upvalues:
         v41 (ref,  index: 1)
         clipTime (copy, index: 2)
@@ -1579,23 +1586,23 @@ v282 = function(a364)
         cleanup (copy, index: 5)
         child (copy, index: 6)
     ]]
-    if v41 ~= a364 or a364.phase == "outro" then
+    if v41 ~= a365 or a365.phase == "outro" then
         return
     end
 
-    a364.lastT = clipTime(a364)
-    a364.phase = "outro"
+    a365.lastT = clipTime(a365)
+    a365.phase = "outro"
     pcall(Diag.Flush)
     Overlay.UnbindSkip()
     Overlay.Outro(
         function()
             --[[
-              line: 813
+              line: 818
               upvalues:
                 cleanup (copy, index: 1)
-                a364 (copy, index: 2)
+                a365 (copy, index: 2)
             ]]
-            cleanup(a364)
+            cleanup(a365)
         end,
         child.OUTRO_TIME
     )
@@ -1604,38 +1611,38 @@ end
 function v21.Skip()
     --[[
       name: Skip
-      line: 818
+      line: 823
       upvalues:
         v41 (ref, index: 1)
         v282 (ref, index: 2)
     ]]
-    if const v365 = v41 then
-        v282(v365)
+    if const v366 = v41 then
+        v282(v366)
     end
 end
 
-function v21.Stop(a366)
+function v21.Stop(a367)
     --[[
       name: Stop
-      line: 825
+      line: 830
       upvalues:
         v41 (ref,  index: 1)
         Overlay (copy, index: 2)
         cleanup (copy, index: 3)
     ]]
-    local v367 = v41
-    if not v367 then
+    local v368 = v41
+    if not v368 then
         return
     end
 
     Overlay.Hide()
-    cleanup(v367)
+    cleanup(v368)
 end
 
 function v21.IsPlaying()
     --[[
       name: IsPlaying
-      line: 835
+      line: 840
       upvalues:
         v41 (ref, index: 1)
     ]]
@@ -1645,7 +1652,7 @@ end
 local function findMap(origin)
     --[[
       name: findMap
-      line: 840
+      line: 845
       upvalues:
         workspace (copy, index: 1)
         localPlayer (copy, index: 2)
@@ -1655,8 +1662,8 @@ local function findMap(origin)
         return nil
     end
 
-    local v371 = localPlayer:GetAttribute("MatchId")
-    local child2 = type(v371) == "string" and arenas:FindFirstChild(v371)
+    local v372 = localPlayer:GetAttribute("MatchId")
+    local child2 = type(v372) == "string" and arenas:FindFirstChild(v372)
 
     if const map = child2 and child2:FindFirstChild("Map") then
         return map
@@ -1682,10 +1689,10 @@ local function findMap(origin)
     return nil
 end
 
-local function outline(instance: Instance?, outlineColor: Color3)
+local function outline(a381, outlineColor)
     --[[
       name: outline
-      line: 861
+      line: 866
     ]]
     local replayOutline = Instance.new("Highlight")
     replayOutline.Name = "ReplayOutline"
@@ -1693,14 +1700,14 @@ local function outline(instance: Instance?, outlineColor: Color3)
     replayOutline.FillTransparency = 1
     replayOutline.OutlineTransparency = 0.35
     replayOutline.OutlineColor = outlineColor
-    replayOutline.Adornee = instance
-    replayOutline.Parent = instance
+    replayOutline.Adornee = a381
+    replayOutline.Parent = a381
 end
 
 function v21.Play(payload)
     --[[
       name: Play
-      line: 872
+      line: 877
       upvalues:
         v41 (ref,  index: 1)
         v21 (copy, index: 2)
@@ -1735,7 +1742,7 @@ function v21.Play(payload)
         v21.Stop("replaced")
     end
 
-    local success, result, v386 = pcall(Clip.Decode, payload.clip)
+    local success, result, v387 = pcall(Clip.Decode, payload.clip)
 
     if success and result then
         local fighter = result.fighters[result.focus]
@@ -1748,8 +1755,8 @@ function v21.Play(payload)
         local filterDescendantsInstances
         local model
         loadCombat()
-        local v390, landed, landedOn = aimSegments(result, result.focus)
-        Director.SetSegments(v390)
+        local v391, landed, landedOn = aimSegments(result, result.focus)
+        Director.SetSegments(v391)
         local replayViewLinear = runService:IsStudio() and workspace:GetAttribute("ReplayViewLinear") == true
         Clip.LinearView = replayViewLinear
         count += 1
@@ -1769,12 +1776,12 @@ function v21.Play(payload)
         params.FilterDescendantsInstances = filterDescendantsInstances
         require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("ShotPass")).Apply(params)
         local setWorld = Director.SetWorld
-        local v398 = map and {map} or {}
-        setWorld(v398)
+        local v399 = map and {map} or {}
+        setWorld(v399)
         local setGround = Locomotion.SetGround
-        local v400 = map and {map} or {}
-        setGround(v400)
-        local v401 = {
+        local v401 = map and {map} or {}
+        setGround(v401)
+        local v402 = {
             phase = "intro",
             t0 = 0,
             lastT = 0,
@@ -1800,29 +1807,29 @@ function v21.Play(payload)
             healthy = {},
             stats = {events = 0, fxErrors = 0, frames = 0, stepTime = 0, maxStep = 0, missing = 0, standIns = 0, hits = 0, hitErrSum = 0, hitErrMax = 0, kinds = {}}
         }
-        v41 = v401
+        v41 = v402
 
         for stateKey in result.fighters do
-            v401.states[stateKey] = Clip.NewState()
+            v402.states[stateKey] = Clip.NewState()
         end
 
         pcall(Diag.Begin, result)
-        local v403 = child.INTRO_TIME + result.duration + child.OUTRO_TIME
+        local v404 = child.INTRO_TIME + result.duration + child.OUTRO_TIME
         PoseTrace.Reset()
-        Stage.Enter(v403)
+        Stage.Enter(v404)
         pcall(View.Begin, params)
         replay.Parent = workspace
 
         if const effects = v24.Effects then
-            effects.ParamsOverride = function(a405)
+            effects.ParamsOverride = function(a406)
                 --[[
-                  line: 945
+                  line: 950
                   upvalues:
                     v41 (ref,  index: 1)
-                    v401 (copy, index: 2)
+                    v402 (copy, index: 2)
                 ]]
-                if a405 and a405:GetAttribute("ReplayPuppet") ~= nil and v41 == v401 then
-                    return v401.params
+                if a406 and a406:GetAttribute("ReplayPuppet") ~= nil and v41 == v402 then
+                    return v402.params
                 end
 
                 return nil
@@ -1832,13 +1839,13 @@ function v21.Play(payload)
         local team = localPlayer:GetAttribute("Team")
         local team2 = fighter.team
 
-        local function makePuppet(a409, a410: boolean?)
+        local function makePuppet(a410, a411)
             --[[
               name: makePuppet
-              line: 954
+              line: 959
               upvalues:
                 result (copy, index: 1)
-                v401 (copy, index: 2)
+                v402 (copy, index: 2)
                 Clip (copy, index: 3)
                 Puppets (copy, index: 4)
                 replay (copy, index: 5)
@@ -1850,115 +1857,115 @@ function v21.Play(payload)
                 team2 (copy, index: 11)
                 Overlay (copy, index: 12)
             ]]
-            local fighter = result.fighters[a409]
+            local fighter = result.fighters[a410]
 
-            if fighter.n == 0 or v401.puppets[a409] then
+            if fighter.n == 0 or v402.puppets[a410] then
                 return
             end
 
-            local v412
             local v413
+            local v414
             local text
-            local v415, v416
-            local state = v401.states[a409]
+            local v416, v417
+            local state = v402.states[a410]
             Clip.Sample(result, fighter, 0, state)
-            local v418 = false
-            local v419 = -1
+            local v419 = false
+            local v420 = -1
             local src
-            src, text, v413, v412, v415, v416 = nil, nil, nil, nil, nil, nil
+            src, text, v414, v413, v416, v417 = nil, nil, nil, nil, nil, nil
 
             for _ = 1, 4 do
                 local model
-                local v423, v424
-                local v425
+                local v424, v425
+                local v426
 
-                for v426, puppet in v401.puppets do
-                    if v401.healthy[v426] then
+                for v427, puppet in v402.puppets do
+                    if v402.healthy[v427] then
                         model = puppet.model
                         break
                     end
                 end
 
-                v423, v424, v419 = Puppets.Build(a409, fighter.id, fighter.name, fighter.team, replay, src, model)
-                text = text or v424
+                v424, v425, v420 = Puppets.Build(a410, fighter.id, fighter.name, fighter.team, replay, src, model)
+                text = text or v425
 
-                if not v423 then
+                if not v424 then
                     break
                 end
 
-                v423.root.CFrame = state.cf
-                Puppets.SetVisible(v423, true)
-                v423.root.CFrame = state.cf
-                local success, result2 = pcall(Puppets.Inspect, v423, Diag.FAR)
+                v424.root.CFrame = state.cf
+                Puppets.SetVisible(v424, true)
+                v424.root.CFrame = state.cf
+                local success, result2 = pcall(Puppets.Inspect, v424, Diag.FAR)
 
                 if success then
-                    v425 = Diag.Evaluate(result2)
+                    v426 = Diag.Evaluate(result2)
                 else
-                    v425 = nil
+                    v426 = nil
                 end
 
-                if v425 == nil then
-                    if v412 then
-                        Puppets.Destroy(v412)
+                if v426 == nil then
+                    if v413 then
+                        Puppets.Destroy(v413)
                     end
 
-                    v418 = true
-                    v412 = v423
+                    v419 = true
+                    v413 = v424
                     break
                 end
 
-                if v413 == nil then
-                    v413 = v425
-                    v415, v416 = v423.src, if success then result2 else nil
+                if v414 == nil then
+                    v414 = v426
+                    v416, v417 = v424.src, if success then result2 else nil
                 end
 
-                if v412 then
-                    Puppets.Destroy(v412)
+                if v413 then
+                    Puppets.Destroy(v413)
                 end
 
-                src = v423.src
-                v412 = v423
+                src = v424.src
+                v413 = v424
             end
 
-            if v413 == nil and text then
-                v413, v415 = string.match(text, "^(%w+):(%w+)$")
+            if v414 == nil and text then
+                v414, v416 = string.match(text, "^(%w+):(%w+)$")
             end
 
-            pcall(Diag.Built, a409, v412, v413, v415, v416, v419, v418, a410 == true)
+            pcall(Diag.Built, a410, v413, v414, v416, v417, v420, v419, a411 == true)
 
-            if v412 then
-                if a410 then
-                    local stats = v401.stats
+            if v413 then
+                if a411 then
+                    local stats = v402.stats
                     stats.missing -= 1
                 end
 
-                v401.healthy[a409] = v418
+                v402.healthy[a410] = v419
 
-                if v412.standIn then
-                    local stats = v401.stats
+                if v413.standIn then
+                    local stats = v402.stats
                     stats.standIns += 1
                 end
 
-                if v412.debugUnparent then
-                    v412.model.Parent = nil
+                if v413.debugUnparent then
+                    v413.model.Parent = nil
                 end
 
-                v412.loco = Locomotion.new(v412.hum, v412.root, v412.animator)
+                v413.loco = Locomotion.new(v413.hum, v413.root, v413.animator)
                 local procedural = v32.Procedural
 
                 if procedural and type(procedural.Track) == "function" then
                     pcall(
                         procedural.Track,
-                        v412.model,
+                        v413.model,
                         function()
                             --[[
-                              line: 1035
+                              line: 1040
                               upvalues:
-                                v401 (copy, index: 1)
-                                a409 (copy, index: 2)
+                                v402 (copy, index: 1)
+                                a410 (copy, index: 2)
                                 child (copy, index: 3)
                             ]]
-                            local state = v401.states[a409]
+                            local state = v402.states[a410]
                             return state.vel, bit32.btest(state.flags, child.F_GROUNDED), (bit32.btest(state.flags, child.F_SLIDING))
                         end
                     )
@@ -1967,11 +1974,11 @@ function v21.Play(payload)
                 local poses = v24.Poses
 
                 if poses and type(poses.Watch) == "function" then
-                    pcall(poses.Watch, v412.model)
+                    pcall(poses.Watch, v413.model)
                 end
 
                 if fighter.team ~= team2 then
-                    local model = v412.model
+                    local model = v413.model
                     local enemy = Overlay.Colors.Enemy
                     local replayOutline = Instance.new("Highlight")
                     replayOutline.Name = "ReplayOutline"
@@ -1983,17 +1990,17 @@ function v21.Play(payload)
                     replayOutline.Parent = model
                 end
 
-                v401.puppets[a409] = v412
-            elseif not a410 then
-                local stats = v401.stats
+                v402.puppets[a410] = v413
+            elseif not a411 then
+                local stats = v402.stats
                 stats.missing += 1
             end
         end
 
         makePuppet(result.focus)
-        local puppet = v401.puppets[result.focus]
+        local puppet = v402.puppets[result.focus]
         local showIntro = Overlay.ShowIntro
-        local v441 = {name = tostring((payload.name or fighter.name)), title = tostring((payload.title
+        local v442 = {name = tostring((payload.name or fighter.name)), title = tostring((payload.title
             or result.title))}
 
         if puppet then
@@ -2002,34 +2009,34 @@ function v21.Play(payload)
             model = nil
         end
 
-        v441.portrait = model
-        v441.ally = team == team2
-        showIntro(v441)
+        v442.portrait = model
+        v442.ally = team == team2
+        showIntro(v442)
         Overlay.BindSkip(v21.Skip)
-        Clip.Sample(result, fighter, 0, v401.states[result.focus])
+        Clip.Sample(result, fighter, 0, v402.states[result.focus])
         local setShoulderSide = Director.SetShoulderSide
-        local v443 = fighter.left and -1 or 1
-        setShoulderSide(v443)
-        Director.Begin(v401.states[result.focus].cf, result.duration)
+        local v444 = fighter.left and -1 or 1
+        setShoulderSide(v444)
+        Director.Begin(v402.states[result.focus].cf, result.duration)
         runService:BindToRenderStep("TribesReplay", Enum.RenderPriority.Camera.Value + 5, step)
 
         task.spawn(
             function()
                 --[[
-                  line: 1064
+                  line: 1069
                   upvalues:
                     result (copy, index: 1)
                     v41 (ref,  index: 2)
-                    v401 (copy, index: 3)
+                    v402 (copy, index: 3)
                     makePuppet (copy, index: 4)
                 ]]
-                for v444 in result.fighters do
-                    if v41 ~= v401 then
+                for v445 in result.fighters do
+                    if v41 ~= v402 then
                         return
                     end
 
-                    if v444 ~= result.focus then
-                        local success, result2 = pcall(makePuppet, v444)
+                    if v445 ~= result.focus then
+                        local success, result2 = pcall(makePuppet, v445)
                         if not success then
                             warn("[Replay] puppet failed:", result2)
                         end
@@ -2039,16 +2046,16 @@ function v21.Play(payload)
                 end
 
                 for puppetKey, fighter in result.fighters do
-                    if v41 ~= v401 then
+                    if v41 ~= v402 then
                         return
                     end
 
-                    if 0 < fighter.n and not v401.puppets[puppetKey] then
+                    if 0 < fighter.n and not v402.puppets[puppetKey] then
                         pcall(makePuppet, puppetKey, true)
                     end
                 end
 
-                v401.built = true
+                v402.built = true
             end
         )
 
@@ -2056,23 +2063,23 @@ function v21.Play(payload)
             child.INTRO_TIME,
             function()
                 --[[
-                  line: 1088
+                  line: 1093
                   upvalues:
                     v41 (ref,  index: 1)
-                    v401 (copy, index: 2)
+                    v402 (copy, index: 2)
                     Hud (copy, index: 3)
                     result (copy, index: 4)
                     applyPreroll (copy, index: 5)
                     Overlay (copy, index: 6)
                 ]]
-                if v41 ~= v401 or v401.phase ~= "intro" then
+                if v41 ~= v402 or v402.phase ~= "intro" then
                     return
                 end
 
-                v401.phase = "play"
-                v401.t0 = os.clock()
+                v402.phase = "play"
+                v402.t0 = os.clock()
                 pcall(Hud.Begin, result.items)
-                local success, result2 = pcall(applyPreroll, v401)
+                local success, result2 = pcall(applyPreroll, v402)
                 if not success then
                     warn("[Replay] preroll failed:", result2)
                 end
@@ -2085,76 +2092,76 @@ function v21.Play(payload)
     end
 
     local warn = warn
-    local v452 = if success then v386 else result
-    warn("[Replay] bad clip:", v452)
+    local v453 = if success then v387 else result
+    warn("[Replay] bad clip:", v453)
 end
 
-function v21.DebugFreeze(a453)
+function v21.DebugFreeze(a454)
     --[[
       name: DebugFreeze
-      line: 1104
+      line: 1109
       upvalues:
         v271 (ref, index: 1)
         v272 (ref, index: 2)
     ]]
-    v271 = a453
+    v271 = a454
     v272 = false
 end
 
-function v21.DebugRate(a454: number)
+function v21.DebugRate(a455)
     --[[
       name: DebugRate
-      line: 1110
+      line: 1115
       upvalues:
         clampedValue (ref, index: 1)
     ]]
-    if type(a454) ~= "number" or not (0 < a454) then
+    if type(a455) ~= "number" or not (0 < a455) then
         clampedValue = 1
     else
-        clampedValue = math.clamp(a454, 0.05, 4)
+        clampedValue = math.clamp(a455, 0.05, 4)
     end
 end
 
-function v21.DebugCamLog(a455)
+function v21.DebugCamLog(a456)
     --[[
       name: DebugCamLog
-      line: 1116
+      line: 1121
       upvalues:
         v79 (ref,  index: 1)
         Clip (copy, index: 2)
     ]]
-    local v456 = v79
+    local v457 = v79
 
-    if a455 == true then
+    if a456 == true then
         v79 = {t = {}, yaw = {}, pitch = {}, x = {}, y = {}, z = {}, fov = {}, shots = {}, pending = {}}
         return true
     end
 
-    if a455 == false then
+    if a456 == false then
         v79 = nil
     end
 
-    if not v456 then
+    if not v457 then
         return false
     end
 
-    return {t = v456.t, yaw = v456.yaw, pitch = v456.pitch, x = v456.x, y = v456.y, z = v456.z, fov = v456.fov, shots = v456.shots, startTime = v456.startTime, focus = v456.focus, duration = v456.duration, linear = Clip.LinearView}
+    return {t = v457.t, yaw = v457.yaw, pitch = v457.pitch, x = v457.x, y = v457.y, z = v457.z, fov = v457.fov, shots = v457.shots, startTime = v457.startTime, focus = v457.focus, duration = v457.duration, linear = Clip.LinearView}
 end
 
-function v21.DebugPuppet(a457)
+function v21.DebugPuppet(a458)
     --[[
       name: DebugPuppet
-      line: 1131
+      line: 1136
       upvalues:
         v41 (ref, index: 1)
     ]]
-    local v458 = v41
-    if not v458 then
+    local v459 = v41
+    if not v459 then
         return nil
     end
 
-    for _, puppet in v458.puppets do
-        if puppet.id == a457 then
+    for _, puppet in v459.puppets do
+        if puppet.id == a458 then
             return puppet.model
         end
     end
@@ -2165,18 +2172,18 @@ end
 function v21.DebugAnim()
     --[[
       name: DebugAnim
-      line: 1145
+      line: 1150
       upvalues:
         v41 (ref, index: 1)
     ]]
-    local v461 = v41
-    if not v461 then
+    local v462 = v41
+    if not v462 then
         return {playing = false}
     end
 
-    local v462 = {}
+    local v463 = {}
 
-    for _, puppet in v461.puppets do
+    for _, puppet in v462.puppets do
         local tracks = {}
 
         for _, playingAnimationTrack in puppet.animator:GetPlayingAnimationTracks() do
@@ -2188,69 +2195,69 @@ function v21.DebugAnim()
 
         local joints = {}
 
-        for _, v473 in {"Root", "Waist", "RightShoulder", "LeftHip"} do
-            local v474 = puppet.model:FindFirstChild(v473, true)
+        for _, v474 in {"Root", "Waist", "RightShoulder", "LeftHip"} do
+            local v475 = puppet.model:FindFirstChild(v474, true)
 
-            if v474 and v474:IsA("Motor6D") then
-                local _, v476 = v474.Transform:ToAxisAngle()
+            if v475 and v475:IsA("Motor6D") then
+                local _, v477 = v475.Transform:ToAxisAngle()
                 local stringFormat = string.format
-                local name = v474.Part0 and v474.Part0.Name or "nil"
-                local name2 = v474.Part1 and v474.Part1.Name or "nil"
-                table.insert(joints, stringFormat("%s %s->%s %.1fdeg", v473, name, name2, (math.deg(v476))))
+                local name = v475.Part0 and v475.Part0.Name or "nil"
+                local name2 = v475.Part1 and v475.Part1.Name or "nil"
+                table.insert(joints, stringFormat("%s %s->%s %.1fdeg", v474, name, name2, (math.deg(v477))))
             else
-                local v480 = not v474 and "missing" or v474.ClassName
-                table.insert(joints, v473 .. " " .. v480)
+                local v481 = not v475 and "missing" or v475.ClassName
+                table.insert(joints, v474 .. " " .. v481)
             end
         end
 
-        v462[puppet.id] = {visible = puppet.visible, alive = puppet.alive, item = puppet.itemId, hold = puppet.hold, tracks = tracks, joints = joints}
+        v463[puppet.id] = {visible = puppet.visible, alive = puppet.alive, item = puppet.itemId, hold = puppet.hold, tracks = tracks, joints = joints}
     end
 
-    return v462
+    return v463
 end
 
 function v21.DebugState()
     --[[
       name: DebugState
-      line: 1173
+      line: 1178
       upvalues:
         v41 (ref,  index: 1)
         clipTime (copy, index: 2)
         Director (copy, index: 3)
     ]]
-    local v481 = v41
-    if not v481 then
+    local v482 = v41
+    if not v482 then
         return {playing = false}
     end
 
     local puppets = {}
 
-    for v483, puppet in v481.puppets do
-        local state = v481.states[v483]
-        local v486 = {index = v483, id = puppet.id, visible = puppet.visible, alive = puppet.alive, item = puppet.itemId, hold = puppet.hold, standIn = puppet.standIn, src = puppet.src, liveParts = puppet.liveParts, pos = if state.present then state.cf.Position else nil}
-        v486.playing = #puppet.animator:GetPlayingAnimationTracks()
-        table.insert(puppets, v486)
+    for v484, puppet in v482.puppets do
+        local state = v482.states[v484]
+        local v487 = {index = v484, id = puppet.id, visible = puppet.visible, alive = puppet.alive, item = puppet.itemId, hold = puppet.hold, standIn = puppet.standIn, src = puppet.src, liveParts = puppet.liveParts, pos = if state.present then state.cf.Position else nil}
+        v487.playing = #puppet.animator:GetPlayingAnimationTracks()
+        table.insert(puppets, v487)
     end
 
-    local v487 = {
+    local v488 = {
         playing = true,
-        phase = v481.phase,
-        t = clipTime(v481),
-        duration = v481.clip.duration,
-        focus = v481.clip.fighters[v481.focus].id,
-        focusName = v481.clip.fighters[v481.focus].name,
-        startTime = v481.payload.startTime,
+        phase = v482.phase,
+        t = clipTime(v482),
+        duration = v482.clip.duration,
+        focus = v482.clip.fighters[v482.focus].id,
+        focusName = v482.clip.fighters[v482.focus].name,
+        startTime = v482.payload.startTime,
         firstPerson = Director.InFirstPerson(),
-        title = v481.clip.title,
-        events = #v481.clip.events,
-        dispatched = v481.nextEvent - 1,
-        bytes = v481.clip.bytes,
+        title = v482.clip.title,
+        events = #v482.clip.events,
+        dispatched = v482.nextEvent - 1,
+        bytes = v482.clip.bytes,
         puppets = puppets,
-        stats = v481.stats,
-        stepMsAvg = if 0 < v481.stats.frames then v481.stats.stepTime * 1000 / v481.stats.frames else 0
+        stats = v482.stats,
+        stepMsAvg = if 0 < v482.stats.frames then v482.stats.stepTime * 1000 / v482.stats.frames else 0
     }
-    v487.stepMsMax = v481.stats.maxStep * 1000
-    return v487
+    v488.stepMsMax = v482.stats.maxStep * 1000
+    return v488
 end
 
 return v21

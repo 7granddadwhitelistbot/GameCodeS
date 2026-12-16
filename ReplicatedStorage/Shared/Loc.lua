@@ -509,6 +509,7 @@ function v6.Missing(a75)
             if not descendant.Visible then
                 continue
             end
+
             if descendant.Text == "" then
                 continue
             end
@@ -549,6 +550,7 @@ function v6.Missing(a75)
                 if parent == a75 then
                     break
                 end
+
                 if parent:IsA("GuiObject") and not parent.Visible then
                     break
                 end

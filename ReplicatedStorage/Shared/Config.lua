@@ -2,10 +2,13 @@ local v1 = {
     GAME_NAME = "Tribes",
     TEAM_SIZE = 3,
     DEFAULT_MODE = "3v3",
-    MODES = {["3v3"] = {teamSize = 3, matchHumans = 6}, ["1v1"] = {teamSize = 1, matchHumans = 2}, gungame = {teamSize = 1, matchHumans = 6, ffa = true, fighters = 6}},
-    MENU_MODES = {"3v3", "1v1", "gungame"},
-    FEATURED_MODE = "gungame",
+    MODES = {["3v3"] = {teamSize = 3, matchHumans = 6}, ["1v1"] = {teamSize = 1, matchHumans = 2}, ["2v2"] = {teamSize = 2, matchHumans = 4}, gungame = {teamSize = 1, matchHumans = 6, ffa = true, fighters = 6}},
+    MENU_MODES = {"2v2", "3v3", "1v1"},
+    FEATURED_MODE = nil,
+    CLOSED_MODES = {gungame = true},
     DUEL_TROPHY_MULT = 0.65,
+    DUO_TROPHY_MULT = 0.4,
+    DUO_MMR_MULT = 0.5,
     DUEL_UNLOCK_MATCHES = 3,
     ROUNDS_TO_WIN = 3,
     INTRO_TIME = 3,
@@ -33,7 +36,10 @@ local v1 = {
     RANDOM_PICK_OFF = {OvergrownRuins = true},
     MATCH_BLOCKY = true,
     QUEUE_MIX_AFTER = 5,
-    QUEUE_NEW_PLAYER_MATCHES = 1,
+    QUEUE_NEW_PLAYER_MATCHES = 3,
+    QUEUE_MMR_WINDOW_BASE = 150,
+    QUEUE_MMR_WINDOW_GROWTH = 15,
+    QUEUE_MMR_WINDOW_MAX = 450,
     QUEUE_FRIENDS_WAIT = 30,
     QUEUE_FOUND_LEAD = 1,
     QUEUE_TICK = 0.25,
@@ -58,41 +64,26 @@ local v1 = {
     DATASTORE_NAME = "TribesProfile_v1",
     WINS_STORE_NAME = "TribesWins_v1",
     TROPHIES_STORE_NAME = "TribesTrophies_v1",
+    SEASON_TROPHIES_STORE_PREFIX = "TribesTrophies_",
+    SEASON_BADGES = {s1 = 0},
     AUTOSAVE_INTERVAL = 90,
     SAVE_CONCURRENCY = 8,
     STARTING_MMR = 1000,
-    UPDATE_COUNTDOWN = {
-        title = "RANKED UPDATE",
-        at = 1792252800,
-        skyHours = 12,
-        goldenHours = 6,
-        shipped = "Ranks",
-        OUT_FOR = 172800,
-        ranks = {
-            {name = "BRONZE", hours = 40, color = Color3.fromRGB(214, 136, 78)},
-            {name = "SILVER", hours = 34, color = Color3.fromRGB(206, 216, 232)},
-            {name = "GOLD", hours = 28, color = Color3.fromRGB(255, 204, 64)},
-            {name = "PLATINUM", hours = 22, color = Color3.fromRGB(120, 236, 214)},
-            {name = "DIAMOND", hours = 16, color = Color3.fromRGB(86, 182, 255)},
-            {name = "MASTER", hours = 10, color = Color3.fromRGB(176, 104, 255)},
-            {name = "GRANDMASTER", hours = 4, color = Color3.fromRGB(255, 72, 84)},
-            {name = "IMMORTAL", hours = 1, color = Color3.fromRGB(255, 220, 120)}
-        }
-    },
+    UPDATE_COUNTDOWN = {title = "SEASON 1: LONG NIGHT", at = 1797008400, skyHours = 36, goldenHours = 6, shipped = "Season", OUT_FOR = 172800, ranks = {}},
     TRIBES = {"Wolf", "Raven", "Bear", "Eagle", "Serpent", "Boar", "Stag", "Lynx"},
     ALLY_COLOR = Color3.fromRGB(70, 170, 255),
     ENEMY_COLOR = Color3.fromRGB(255, 72, 72)
 }
 
 if game.PlaceId == v1.STAGING_PLACE_ID then
-    v1.MENU_MODES = {"3v3", "1v1", "gungame"}
+    v1.MENU_MODES = {"2v2", "3v3", "1v1"}
     v1.DUEL_UNLOCK_MATCHES = 0
 end
 
 function v1.Mode(modeKey)
     --[[
       name: Mode
-      line: 202
+      line: 220
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -103,10 +94,57 @@ function v1.Mode(modeKey)
     return v1.DEFAULT_MODE
 end
 
+function v1.TrophyMult(a3)
+    --[[
+      name: TrophyMult
+      line: 225
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    if a3 == "1v1" then
+        return v1.DUEL_TROPHY_MULT
+    end
+
+    if a3 == "2v2" then
+        return v1.DUO_TROPHY_MULT
+    end
+
+    return nil
+end
+
+function v1.PartyMax(a4)
+    --[[
+      name: PartyMax
+      line: 235
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    if a4 == "3v3" then
+        return v1.TEAM_SIZE
+    end
+
+    if a4 == "2v2" then
+        return 2
+    end
+
+    return 1
+end
+
+function v1.TeamMode(modeKey)
+    --[[
+      name: TeamMode
+      line: 245
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    local mode = type(modeKey) == "string" and v1.MODES[modeKey]
+    return mode ~= nil and mode ~= false and 2 <= mode.teamSize and (mode.ffa ~= true)
+end
+
 function v1.IsFfa(modeKey)
     --[[
       name: IsFfa
-      line: 207
+      line: 251
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -114,25 +152,35 @@ function v1.IsFfa(modeKey)
     return mode ~= nil and mode ~= false and (mode.ffa == true)
 end
 
+function v1.Closed(closedModeKey)
+    --[[
+      name: Closed
+      line: 257
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    return type(closedModeKey) == "string" and v1.CLOSED_MODES[closedModeKey] == true
+end
+
 function v1.InMenu(target)
     --[[
       name: InMenu
-      line: 213
+      line: 262
       upvalues:
         v1 (copy, index: 1)
     ]]
     return target == v1.DEFAULT_MODE or table.find(v1.MENU_MODES, target) ~= nil
 end
 
-function v1.ArenaSlotCenter(a6)
+function v1.ArenaSlotCenter(a11)
     --[[
       name: ArenaSlotCenter
-      line: 217
+      line: 266
       upvalues:
         v1 (copy, index: 1)
     ]]
-    local v7 = a6 - 1
-    return v1.ARENA_ORIGIN + Vector3.new((v7 % v1.ARENA_COLUMNS) * v1.ARENA_SPACING, 0, (v7 // v1.ARENA_COLUMNS) * v1.ARENA_SPACING)
+    local v12 = a11 - 1
+    return v1.ARENA_ORIGIN + Vector3.new((v12 % v1.ARENA_COLUMNS) * v1.ARENA_SPACING, 0, (v12 // v1.ARENA_COLUMNS) * v1.ARENA_SPACING)
 end
 
 return v1

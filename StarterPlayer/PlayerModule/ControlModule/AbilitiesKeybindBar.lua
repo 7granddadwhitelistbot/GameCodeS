@@ -330,6 +330,19 @@ function Class.BindCharacterContext(self, characterContext)
                     end
                 )
             )
+            self.contextConnections:trackConnection(
+                a66.Name .. "_DisplayName",
+                a66:GetPropertyChangedSignal("DisplayName"):Connect(
+                    function()
+                        --[[
+                          line: 307
+                          upvalues:
+                            self (copy, index: 1)
+                        ]]
+                        self:Rebuild()
+                    end
+                )
+            )
         end
 
         for index = 1, InputSlots.GetNumAbilitySlots() do
@@ -343,7 +356,7 @@ function Class.BindCharacterContext(self, characterContext)
             characterContext.ChildAdded:Connect(
                 function(a69)
                     --[[
-                      line: 314
+                      line: 320
                       upvalues:
                         watchAction (copy, index: 1)
                         self (copy, index: 2)
@@ -361,13 +374,14 @@ function Class.BindCharacterContext(self, characterContext)
             characterContext.ChildRemoved:Connect(
                 function(a70)
                     --[[
-                      line: 323
+                      line: 329
                       upvalues:
                         self (copy, index: 1)
                     ]]
                     if a70:IsA("InputAction") and string.match(a70.Name, "^AbilityAction%d+$") then
                         self.contextConnections:disconnect(a70.Name .. "_Enabled")
                         self.contextConnections:disconnect(a70.Name .. "_AttributeChanged")
+                        self.contextConnections:disconnect(a70.Name .. "_DisplayName")
                         self:Rebuild()
                     end
                 end
@@ -381,7 +395,7 @@ end
 function Class.IsVisiblePlatform(self)
     --[[
       name: IsVisiblePlatform
-      line: 336
+      line: 343
       upvalues:
         userInputService (copy, index: 1)
     ]]
@@ -392,7 +406,7 @@ end
 function Class.Enable(self, enabled)
     --[[
       name: Enable
-      line: 341
+      line: 348
     ]]
     if self.enabled == enabled then
         return
@@ -411,7 +425,7 @@ end
 function Class.CreateEntry(self, layoutOrder: number, text: string, keyCode: Enum.KeyCode)
     --[[
       name: CreateEntry
-      line: 355
+      line: 362
       upvalues:
         createEntryFrame (copy, index: 1)
         createKeyIndicator (copy, index: 2)
@@ -425,7 +439,7 @@ end
 function Class.CreateActionEntry(self, name: string, layoutOrder: number, text: string, keyCode: Enum.KeyCode)
     --[[
       name: CreateActionEntry
-      line: 362
+      line: 369
       upvalues:
         createEntryFrame (copy, index: 1)
         createKeyIndicator (copy, index: 2)
@@ -439,7 +453,7 @@ end
 function Class.Rebuild(self)
     --[[
       name: Rebuild
-      line: 374
+      line: 381
       upvalues:
         userInputService (copy, index: 1)
         InputSlots (copy, index: 2)
@@ -504,7 +518,7 @@ end
 function Class.Create(self)
     --[[
       name: Create
-      line: 422
+      line: 429
       upvalues:
         backgroundColor3 (copy, index: 1)
         userInputService (copy, index: 2)
@@ -549,7 +563,7 @@ function Class.Create(self)
         userInputService:GetPropertyChangedSignal("PreferredInput"):Connect(
             function()
                 --[[
-                  line: 461
+                  line: 468
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -562,7 +576,7 @@ function Class.Create(self)
         InputSlots.GetSlotMapChangedSignal():Connect(
             function()
                 --[[
-                  line: 468
+                  line: 475
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -575,7 +589,7 @@ function Class.Create(self)
         self.parent.Destroying:Connect(
             function()
                 --[[
-                  line: 475
+                  line: 482
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -589,7 +603,7 @@ end
 function Class.Teardown(self)
     --[[
       name: Teardown
-      line: 483
+      line: 490
     ]]
     self.connections:disconnectAll()
     self.contextConnections:disconnectAll()

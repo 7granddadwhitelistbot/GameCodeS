@@ -113,6 +113,10 @@ return {
                         continue
                     end
 
+                    if descendant:GetAttribute("NoIcon") == true then
+                        continue
+                    end
+
                     if not armor or not string.find(string.lower(descendant.Name), "boots", 1, true) then
                         copy(descendant)
                     end
@@ -473,7 +477,7 @@ return {
                     local line = a96.line
 
                     if not (0 < v101) then
-                        text = "LOCKED  ·  FIND ITS SHARDS IN DROPS"
+                        text = "LOCKED  ·  SHARDS FROM DROPS"
                     else
                         text = string.format("LOCKED  ·  FIND %d MORE SHARDS", v106)
                     end
@@ -702,6 +706,7 @@ return {
                         if not (1 < #v57) then
                             continue
                         end
+
                         if state.InMatch() then
                             continue
                         end
@@ -733,14 +738,16 @@ return {
                     return
                 end
 
-                local hasData = not state.InMatch() and economy.HasData()
+                local v145 = not state.InMatch()
+                    and economy.HasData()
+                    and workspace:GetAttribute("TrailerOn") ~= true
                 local camera = workspace.CurrentCamera
                 local v147 = camera and camera.CFrame.Position or Vector3.new(0, 0, 0)
                 local timestamp = os.clock()
 
                 for _, v150 in v56 do
                     local anchor = v150.anchor
-                    local enabled = hasData and anchor ~= nil and anchor.Parent ~= nil
+                    local enabled = v145 and anchor ~= nil and anchor.Parent ~= nil
                     local v153 = if enabled then anchor.WorldCFrame else cFrame
 
                     if enabled and 160 < (v153.Position - v147).Magnitude then
@@ -775,7 +782,7 @@ return {
                                 pcall(
                                     function()
                                         --[[
-                                          line: 582
+                                          line: 583
                                           upvalues:
                                             item (copy, index: 1)
                                             v150 (copy, index: 2)
@@ -804,7 +811,7 @@ return {
 
         a5.Debug.podium = function()
             --[[
-              line: 591
+              line: 592
               upvalues:
                 v56 (copy, index: 1)
             ]]

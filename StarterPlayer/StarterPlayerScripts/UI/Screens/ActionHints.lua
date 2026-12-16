@@ -18,7 +18,7 @@ local function M2(label)
     return {key = "M2", action = "Aim", pad = Enum.KeyCode.ButtonL2, label = label}
 end
 
-;({key = "R", action = "Reload", pad = nil, label = "reload", reload = true}).pad = Enum.KeyCode.ButtonX
+;({key = "R", action = "Reload", label = "reload", reload = true}).pad = Enum.KeyCode.ButtonX
 local v8 = {key = "M2", action = "Aim", label = "throw", pad = Enum.KeyCode.ButtonL2, hatchet = true}
 local v9 = {
     Bow = {bit = 0, acts = {{key = "M1", action = "Attack", label = "draw", pad = Enum.KeyCode.ButtonR2}, {key = "M2", action = "Aim", label = "zoom", pad = Enum.KeyCode.ButtonL2}}},
@@ -366,20 +366,28 @@ function v3.Init(a10)
             newRow (copy, index: 4)
             parent (copy, index: 5)
         ]]
-        for _, v79 in v72 do
-            v79.group:Destroy()
+        local v78
+
+        for _, v80 in v72 do
+            v80.group:Destroy()
         end
 
         table.clear(v72)
         v73 = a77
-        local v80 = a77 and v9[a77]
-        if not v80 then
+
+        if a77 then
+            v78 = v9[a77]
+        else
+            v78 = a77
+        end
+
+        if not v78 then
             return
         end
 
-        local actCount = #v80.acts
+        local actCount = #v78.acts
 
-        for v82, act in v80.acts do
+        for v82, act in v78.acts do
             v72[v82] = newRow(parent, act, actCount - v82, false)
         end
     end
@@ -905,19 +913,53 @@ function v3.Init(a10)
 
             paintDrawHint()
             local v155 = ui.Touch and parent2.Visible and not on
+            local v156
+            local v157, v158 = false, false
 
-            if not ui.Touch or not v150 or thrown or not loaded or bit32.btest(kindsMask, 33554432) then
-                nudge = v155 and "Attack" or nil
+            if ui.Touch then
+                if v150 then
+                    if thrown then
+                        v158 = true
+                    elseif loaded then
+                        if bit32.btest(kindsMask, 33554432) then
+                            v158 = true
+                        else
+                            v156 = false
+
+                            if state.Get("CombatMode") ~= false then
+                                v156 = state.IsAlive()
+
+                                if v156 then
+                                    v156 = not a10.HudHidden
+                                    v156 = v156 and not state.Watching()
+                                end
+                            end
+
+                            v157 = true
+                        end
+                    else
+                        v158 = true
+                    end
+                else
+                    v158 = true
+                end
             else
-                local v156 = state.Get("CombatMode") ~= false
-                    and state.IsAlive()
-                    and not a10.HudHidden
-                    and not state.Watching()
+                v158 = true
+            end
 
+            if v157 then
                 if v156 then
                     nudge = "Secondary"
                 else
-                    nudge = v155 and "Attack" or nil
+                    v158 = true
+                end
+            end
+
+            if v158 then
+                if v155 then
+                    nudge = "Attack"
+                else
+                    nudge = nil
                 end
             end
 
@@ -932,11 +974,11 @@ function v3.Init(a10)
 
             local visible = not ui.Touch
             if visible then
-                local v160 = state.Get("CombatMode") ~= false
+                local v162 = state.Get("CombatMode") ~= false
                     and state.IsAlive()
                     and not a10.HudHidden
                     and not state.Watching()
-                visible = v160 and 0 < #v72 and model2 ~= nil
+                visible = v162 and 0 < #v72 and model2 ~= nil
             end
 
             parent.Visible = visible
@@ -946,44 +988,53 @@ function v3.Init(a10)
                 local ammo = model2:GetAttribute("Ammo")
                 local maxAmmo = model2:GetAttribute("MaxAmmo")
                 local reloading = model2:GetAttribute("Reloading") == true
-                local v164 = type(ammo) == "number" and type(maxAmmo) == "number" and 0 < maxAmmo and ammo <= 0
-                local v165 = os.clock() < v74
-                local v166, reloading2
+                local v166 = type(ammo) == "number" and type(maxAmmo) == "number" and 0 < maxAmmo and ammo <= 0
+                local v167 = os.clock() < v74
+                local v168, reloading2
 
-                for _, v169 in v72 do
-                    local v170
+                for _, v171 in v72 do
+                    local v172
+                    local v173 = false
 
-                    if v169.act.reload == true then
-                        v166 = v164
+                    if v171.act.reload ~= true then
+                        v173 = true
+                    else
+                        v168 = v166
 
-                        if v166 then
-                            v170 = v166
+                        if v168 then
+                            v172 = v168
                         else
                             reloading2 = reloading
 
                             if reloading2 then
-                                v170 = reloading2
+                                v172 = reloading2
                             else
-                                v170 = v169.act.hatchet == true and landed
+                                v173 = true
                             end
                         end
-                    else
-                        v170 = v169.act.hatchet == true and landed
                     end
 
-                    local groupTransparency = not v165 and not v170 and 0.45 or 0
+                    if v173 then
+                        v172 = false
+
+                        if v171.act.hatchet == true then
+                            v172 = landed
+                        end
+                    end
+
+                    local groupTransparency = not v167 and not v172 and 0.45 or 0
                     local capFade = 0
 
-                    if v169.act.key == "M1" and v73 == "Bow" then
-                        local v173 = v100 and loaded and bit32.extract(kindsMask, 26, 2) < 3
-                        v169.label.Text = v173 and "hold to draw" or v169.act.label
+                    if v171.act.key == "M1" and v73 == "Bow" then
+                        local v176 = v100 and loaded and bit32.extract(kindsMask, 26, 2) < 3
+                        v171.label.Text = v176 and "hold to draw" or v171.act.label
 
-                        if v173 then
+                        if v176 then
                             groupTransparency = 0
                         end
                     end
 
-                    if v169.act.hatchet then
+                    if v171.act.hatchet then
                         if thrown and not landed then
                             groupTransparency = 0.7
                             capFade = 0.75
@@ -993,50 +1044,92 @@ function v3.Init(a10)
                             groupTransparency = 0
                         end
 
-                        v169.label.Text = landed and "pick up" or "throw"
-                        v169.label.TextColor3 = if landed then colors.Warning else colors.Text
+                        v171.label.Text = landed and "pick up" or "throw"
+                        v171.label.TextColor3 = if landed then colors.Warning else colors.Text
                     end
 
-                    if 0.01 < math.abs(v169.group.GroupTransparency - groupTransparency) then
-                        ui.Tween(v169.group, theme.Tween.Smooth, {GroupTransparency = groupTransparency})
+                    if 0.01 < math.abs(v171.group.GroupTransparency - groupTransparency) then
+                        ui.Tween(v171.group, theme.Tween.Smooth, {GroupTransparency = groupTransparency})
                     end
 
-                    if capFade ~= v169.capFade then
-                        v169.capFade = capFade
-                        ui.SetCapFade(v169.cap, capFade)
+                    if capFade ~= v171.capFade then
+                        v171.capFade = capFade
+                        ui.SetCapFade(v171.cap, capFade)
                     end
 
-                    if v169.act.reload then
-                        v169.label.Text = reloading and "reloading" or "reload"
-                        v169.label.TextColor3 = if v170 then colors.Warning else colors.Text
+                    if v171.act.reload then
+                        v171.label.Text = reloading and "reloading" or "reload"
+                        v171.label.TextColor3 = if v172 then colors.Warning else colors.Text
                     end
                 end
             end
 
-            local v174 = loaded and (if state.InMatch() then v31 else matchesSeen < 3)
-            local v175 = planarSpeed()
-            local v176 = false
+            local v177 = loaded and (if state.InMatch() then v31 else matchesSeen < 3)
+            local v178
+            local v179
+            local v180, v181, v182, v183 = false, false, false, false
+            local v184 = planarSpeed()
+            local v185 = false
 
-            if not v174 or ui.Touch then
-                v140 = 0
-            else
-                local v177 = state.Get("CombatMode") ~= false
-                    and state.IsAlive()
-                    and not a10.HudHidden
-                    and not state.Watching()
+            if v177 then
+                if ui.Touch then
+                    v183 = true
+                else
+                    v178 = false
 
-                if v177 then
-                    local character = localPlayer.Character
-                    v140 = if 12 < v175 and character and character:GetAttribute("Sliding") ~= true then v140 + 1 else 0
+                    if state.Get("CombatMode") ~= false then
+                        v178 = state.IsAlive()
 
-                    if 3 <= v140 then
-                        timestamp3 = os.clock()
+                        if v178 then
+                            v178 = not a10.HudHidden
+                            v178 = v178 and not state.Watching()
+                        end
                     end
 
-                    v176 = os.clock() - timestamp3 < 1.5
-                else
-                    v140 = 0
+                    v180 = true
                 end
+            else
+                v183 = true
+            end
+
+            if v180 then
+                if v178 then
+                    local character = localPlayer.Character
+
+                    if not (12 < v184) then
+                        v181 = true
+                    elseif character then
+                        if character:GetAttribute("Sliding") == true then
+                            v181 = true
+                        else
+                            v179 = v140 + 1
+                            v182 = true
+                        end
+                    else
+                        v181 = true
+                    end
+                else
+                    v183 = true
+                end
+            end
+
+            if v181 then
+                v179 = 0
+                v182 = true
+            end
+
+            if v182 then
+                v140 = v179
+
+                if 3 <= v140 then
+                    timestamp3 = os.clock()
+                end
+
+                v185 = os.clock() - timestamp3 < 1.5
+            end
+
+            if v183 then
+                v140 = 0
             end
 
             ui2.Visible = not ui.Touch
@@ -1045,27 +1138,27 @@ function v3.Init(a10)
                 and not a10.HudHidden
                 and not state.Watching()
 
-            if v176 ~= v132 then
+            if v185 ~= v132 then
                 local groupTransparency
-                v132 = v176
+                v132 = v185
                 local tween = ui.Tween
                 local group = v54.group
                 local smooth = theme.Tween.Smooth
-                local v183 = {}
+                local v191 = {}
 
-                if v176 then
+                if v185 then
                     groupTransparency = 0.35
                 else
                     groupTransparency = 1
                 end
 
-                v183.GroupTransparency = groupTransparency
-                tween(group, smooth, v183)
+                v191.GroupTransparency = groupTransparency
+                tween(group, smooth, v191)
             end
         end
     )
 
-    a10.Debug.tutorial = function(a184)
+    a10.Debug.tutorial = function(a192)
         --[[
           line: 541
           upvalues:
@@ -1079,40 +1172,40 @@ function v3.Init(a10)
             parent2 (copy, index: 8)
             on (ref,  index: 9)
         ]]
-        if a184 == "reset" then
+        if a192 == "reset" then
             kindsMask = 0
             matchesSeen = 0
 
             if not state.Mock then
-                local v185 = "tutKinds"
-                local v186 = 0
+                local v193 = "tutKinds"
+                local v194 = 0
                 task.spawn(
                     function()
                         --[[
                           line: 113
                           upvalues:
                             a10 (copy, index: 1)
-                            v185 (copy, index: 2)
-                            v186 (copy, index: 3)
+                            v193 (copy, index: 2)
+                            v194 (copy, index: 3)
                         ]]
-                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v185, v186)
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v193, v194)
                     end
                 )
             end
 
             if not state.Mock then
-                local v187 = "tutMatches"
-                local v188 = 0
+                local v195 = "tutMatches"
+                local v196 = 0
                 task.spawn(
                     function()
                         --[[
                           line: 113
                           upvalues:
                             a10 (copy, index: 1)
-                            v187 (copy, index: 2)
-                            v188 (copy, index: 3)
+                            v195 (copy, index: 2)
+                            v196 (copy, index: 3)
                         ]]
-                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v187, v188)
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v195, v196)
                     end
                 )
             end
@@ -1122,28 +1215,28 @@ function v3.Init(a10)
 
         local text
 
-        if a184 == "draws" then
+        if a192 == "draws" then
             kindsMask = bit32.replace(kindsMask, 0, 26, 2)
-            local v190 = kindsMask
+            local v198 = kindsMask
 
             if not state.Mock then
-                local v191 = "tutKinds"
+                local v199 = "tutKinds"
                 task.spawn(
                     function()
                         --[[
                           line: 113
                           upvalues:
                             a10 (copy, index: 1)
-                            v191 (copy, index: 2)
-                            v190 (copy, index: 3)
+                            v199 (copy, index: 2)
+                            v198 (copy, index: 3)
                         ]]
-                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v191, v190)
+                        a10.Remotes.Invoke("ProfileAction", "SetSetting", v199, v198)
                     end
                 )
             end
         end
 
-        local v192 = {kindsMask = kindsMask, matchesSeen = matchesSeen, loaded = loaded, kind = v73, rows = #v72, draws = bit32.extract(kindsMask, 26, 2)}
+        local v200 = {kindsMask = kindsMask, matchesSeen = matchesSeen, loaded = loaded, kind = v73, rows = #v72, draws = bit32.extract(kindsMask, 26, 2)}
 
         if parent2.Visible then
             text = parent2.Text
@@ -1152,10 +1245,10 @@ function v3.Init(a10)
             text = false
         end
 
-        v192.drawHint = text
-        v192.drawing = on
+        v200.drawHint = text
+        v200.drawing = on
 
-        return v192
+        return v200
     end
 
     a10.Debug.hints = function(key)
@@ -1181,8 +1274,8 @@ function v3.Init(a10)
 
         local texts = {}
 
-        for _, v196 in v72 do
-            table.insert(texts, {key = v196.act.key, label = v196.label.Text, transparency = v196.group.GroupTransparency, capFade = v196.capFade})
+        for _, v204 in v72 do
+            table.insert(texts, {key = v204.act.key, label = v204.label.Text, transparency = v204.group.GroupTransparency, capFade = v204.capFade})
         end
 
         return {kind = v73, rows = #v72, visible = parent.Visible, slide = ui2.Visible, texts = texts, threwHatchet = bit32.btest(kindsMask, 33554432), nudge = v143

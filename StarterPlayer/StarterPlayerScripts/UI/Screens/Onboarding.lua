@@ -2670,10 +2670,28 @@ function v5.Init(a10)
         end
     end
 
+    localPlayer:GetAttributeChangedSignal("WelcomeCard"):Connect(
+        function()
+            --[[
+              name: noteWelcome
+              line: 1707
+              upvalues:
+                localPlayer (copy, index: 1)
+            ]]
+            if localPlayer:GetAttribute("WelcomeCard") == true and localPlayer:GetAttribute("JoinPopup") == nil then
+                localPlayer:SetAttribute("JoinPopup", "Welcome")
+            end
+        end
+    )
+
+    if localPlayer:GetAttribute("WelcomeCard") == true and localPlayer:GetAttribute("JoinPopup") == nil then
+        localPlayer:SetAttribute("JoinPopup", "Welcome")
+    end
+
     local function nudgeEligible()
         --[[
           name: nudgeEligible
-          line: 1705
+          line: 1715
           upvalues:
             pressed (ref,  index: 1)
             state (copy, index: 2)
@@ -2695,7 +2713,7 @@ function v5.Init(a10)
     local function playOnScreen()
         --[[
           name: playOnScreen
-          line: 1715
+          line: 1725
           upvalues:
             localPlayer (copy, index: 1)
             state (copy, index: 2)
@@ -2715,7 +2733,7 @@ function v5.Init(a10)
     playButton.Activated:Connect(
         function()
             --[[
-              line: 1718
+              line: 1728
               upvalues:
                 pressed (ref,  index: 1)
                 v501 (ref,  index: 2)
@@ -2804,7 +2822,7 @@ function v5.Init(a10)
         0.1,
         function()
             --[[
-              line: 1725
+              line: 1735
               upvalues:
                 localPlayer (copy, index: 1)
                 state (copy, index: 2)
@@ -2904,7 +2922,7 @@ function v5.Init(a10)
     local function resetSession()
         --[[
           name: resetSession
-          line: 1753
+          line: 1763
           upvalues:
             answered (ref,  index: 1)
             v49 (ref,  index: 2)
@@ -3010,7 +3028,7 @@ function v5.Init(a10)
     if runService:IsStudio() or game.PlaceId == Config.STAGING_PLACE_ID then
         a10.ReplayNewPlayer = function(a583)
             --[[
-              line: 1766
+              line: 1776
               upvalues:
                 a10 (copy, index: 1)
                 answered (ref,  index: 2)
@@ -3136,7 +3154,7 @@ function v5.Init(a10)
 
     a10.Debug.onboarding = function(a591, version)
         --[[
-          line: 1778
+          line: 1788
           upvalues:
             fight (copy, index: 1)
             explore (copy, index: 2)

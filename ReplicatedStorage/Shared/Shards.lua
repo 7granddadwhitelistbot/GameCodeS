@@ -560,6 +560,7 @@ local function forcedPick(a99, a100, a101)
                         if v110.frac ~= v107.frac then
                             continue
                         end
+
                         if not (v111 < v108) then
                             continue
                         end
@@ -657,25 +658,32 @@ function v8.Roll(a125, kindKey, options, a128)
 
     if type(v130.lead) == "table" then
         for _, v140 in v130.lead do
-            local _ = type(v140) == "table" and v140.item
-            local item
+            local v141
+            local v142 = false
 
-            if type(item) == "string" then
-                if not v8.IsKnown(item) then
+            if type(v140) == "table" then
+                v141 = v140.item
+            else
+                v141 = v142
+            end
+
+            if type(v141) == "string" then
+                if not v8.IsKnown(v141) then
                     continue
                 end
-                if v136[item] then
+
+                if v136[v141] then
                     continue
                 end
 
-                v136[item] = true
-                local shards = math.min(math.max(0, (math.floor((tonumber(v140.shards) or 0)))), v8.ToMax(a125, item))
+                v136[v141] = true
+                local shards = math.min(math.max(0, (math.floor((tonumber(v140.shards) or 0)))), v8.ToMax(a125, v141))
 
                 if not (0 < shards) then
                     continue
                 end
 
-                table.insert(v137, {item = item, shards = shards})
+                table.insert(v137, {item = v141, shards = shards})
             end
         end
     end
@@ -798,9 +806,11 @@ local function revealRank(a172)
     if a172.unlocked then
         return 3
     end
+
     if a172.levelBefore == 0 then
         return 2
     end
+
     if a172.ready then
         return 1
     end
@@ -870,27 +880,27 @@ local function inclusion(a196, kindKey, a198)
         v8 (copy, index: 1)
         forcedPick (copy, index: 2)
     ]]
-    local has, v200
     local drops = v8.DROPS
-    local v202 = drops.kinds[kindKey] or drops.kinds.drop
-    local v203 = v8.Pool(a196, a198)
-    local stacks = v202.stacks
-    local v205 = a198.mvp ~= true and 0 or 1
-    local v206 = stacks + v205
-    local size = #v203
+    local v200 = drops.kinds[kindKey] or drops.kinds.drop
+    local v201 = v8.Pool(a196, a198)
+    local stacks = v200.stacks
+    local v203 = a198.mvp ~= true and 0 or 1
+    local v204 = stacks + v203
+    local size = #v201
     local values = table.create(size, 0)
-    local v209 = 0
+    local v207 = 0
 
     if size == 0 then
         return {}, 0
     end
 
-    local v210 = v203
+    local has, v209
+    local v210 = v201
     local v211 = forcedPick(a196, v210, a198)
     local v212 = 0
 
     if v211 then
-        local v213 = v203
+        local v213 = v201
 
         for v214, v215 in v213 do
             if v215 == v211 then
@@ -900,12 +910,12 @@ local function inclusion(a196, kindKey, a198)
     end
 
     local v216 = false
-    local v217 = v203
-    v200 = v216
+    local v217 = v201
+    v209 = v216
 
     for _, v219 in v217 do
-        local v220 = v200 or v219.locked
-        v200 = v220
+        local v220 = v209 or v219.locked
+        v209 = v220
     end
 
     has = function(a221, a222)
@@ -919,19 +929,19 @@ local function inclusion(a196, kindKey, a198)
     if not (50 < size) then
         local v223 = {[0] = 1}
 
-        for index = 1, math.min(v206, size) do
+        for index = 1, math.min(v204, size) do
             local v225 = {}
             local v226, v227
 
             for v226, v227 in v223 do
-                local v228 = index == 1 and v202.lockedStack == true and v200
+                local v228 = index == 1 and v200.lockedStack == true and v209
 
                 if index ~= 1 or not (0 < v212) then
                     local v229
                     local v230 = 0
                     v229 = v230
 
-                    for v231, v232 in v203 do
+                    for v231, v232 in v201 do
                         if not has(v226, v231) then
                             if v232.locked or not v228 then
                                 v229 += v232.weight
@@ -940,7 +950,7 @@ local function inclusion(a196, kindKey, a198)
                     end
 
                     if 0 < v229 then
-                        for v233, v234 in v203 do
+                        for v233, v234 in v201 do
                             local v235, v236
                             local v237 = false
 
@@ -972,7 +982,7 @@ local function inclusion(a196, kindKey, a198)
         for v240, v241 in v223 do
             local locked = false
 
-            for valueKey, v244 in v203 do
+            for valueKey, v244 in v201 do
                 if has(v240, valueKey) then
                     values[valueKey] += v241
                     local locked2 = locked or v244.locked
@@ -981,7 +991,7 @@ local function inclusion(a196, kindKey, a198)
             end
 
             if locked then
-                v209 += v241
+                v207 += v241
             end
         end
     else
@@ -989,7 +999,7 @@ local function inclusion(a196, kindKey, a198)
         local count = 0
         local v248 = {}
 
-        for v249, v250 in v203 do
+        for v249, v250 in v201 do
             v248[v250.item] = v249
         end
 
@@ -1000,7 +1010,7 @@ local function inclusion(a196, kindKey, a198)
             for _, v255 in v252 do
                 if const valueKey = v248[v255.item] then
                     values[valueKey] += 5e-05
-                    local locked3 = locked or v203[valueKey].locked
+                    local locked3 = locked or v201[valueKey].locked
                     locked = locked3
                 end
             end
@@ -1010,12 +1020,12 @@ local function inclusion(a196, kindKey, a198)
             end
         end
 
-        v209 = count / 20000
+        v207 = count / 20000
     end
 
     local v258 = {}
 
-    for valueKey, v260 in v203 do
+    for valueKey, v260 in v201 do
         table.insert(v258, {item = v260.item, chance = math.clamp(values[valueKey], 0, 1), locked = v260.locked})
     end
 
@@ -1035,7 +1045,7 @@ local function inclusion(a196, kindKey, a198)
         end
     )
 
-    return v258, (math.clamp(v209, 0, 1))
+    return v258, (math.clamp(v207, 0, 1))
 end
 
 v8.Context = Context

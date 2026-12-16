@@ -474,19 +474,49 @@ local function build(key, a105)
       name: build
       line: 354
       upvalues:
-        destroy (copy, index: 1)
-        v15 (ref,  index: 2)
-        v16 (ref,  index: 3)
-        model (ref,  index: 4)
-        v17 (copy, index: 5)
-        add (copy, index: 6)
-        v25 (copy, index: 7)
-        v31 (copy, index: 8)
+        v25 (copy, index: 1)
+        v20 (copy, index: 2)
+        model (ref,  index: 3)
+        v15 (ref,  index: 4)
+        v16 (ref,  index: 5)
+        v17 (copy, index: 6)
+        v21 (ref,  index: 7)
+        rebuildLists (copy, index: 8)
         proxyShown (ref,  index: 9)
-        v20 (copy, index: 10)
-        v21 (ref,  index: 11)
+        bindableEvent (copy, index: 10)
+        add (copy, index: 11)
+        v31 (copy, index: 12)
     ]]
-    destroy()
+    for _, v107 in v25 do
+        v107:Disconnect()
+    end
+
+    table.clear(v25)
+
+    for v108 in v20 do
+        if v108.Parent then
+            v108.LocalTransparencyModifier = 0
+        end
+    end
+
+    table.clear(v20)
+
+    if model then
+        model:Destroy()
+    end
+
+    model = nil
+    v15 = nil
+    v16 = nil
+    table.clear(v17)
+    v21 = true
+    rebuildLists()
+
+    if proxyShown then
+        proxyShown = false
+        bindableEvent:Fire(nil)
+    end
+
     local tribesDrawnBody = Instance.new("Model")
     tribesDrawnBody.Name = "TribesDrawnBody"
     v15 = key
@@ -589,8 +619,8 @@ local function build(key, a105)
                     )
                 end
 
-                local v114 = v17[key]
-                if not v114 then
+                local v117 = v17[key]
+                if not v117 then
                     return
                 end
 
@@ -601,7 +631,7 @@ local function build(key, a105)
                     v17[descendant] = nil
                 end
 
-                v114:Destroy()
+                v117:Destroy()
             end
         )
     )
@@ -637,10 +667,10 @@ local function setShown(shown: boolean)
     ]]
     local model2
     local model3 = model
-    local v122 = v15
+    local v125 = v15
 
     if model3 then
-        if not v122 then
+        if not v125 then
             shown = false
         end
     else
@@ -657,7 +687,7 @@ local function setShown(shown: boolean)
         model3.Parent = workspace.CurrentCamera
         noCollisions(model3)
 
-        for _, descendant in v122:GetDescendants() do
+        for _, descendant in v125:GetDescendants() do
             if descendant:IsA("BasePart") or descendant:IsA("Decal") then
                 v20[descendant] = true
 
@@ -675,9 +705,9 @@ local function setShown(shown: boolean)
         if localPlayer:GetAttribute("ReplayPlaying") == true then
             table.clear(v20)
         else
-            for v125 in v20 do
-                if v125.Parent then
-                    v125.LocalTransparencyModifier = 0
+            for v128 in v20 do
+                if v128.Parent then
+                    v128.LocalTransparencyModifier = 0
                 end
             end
 
@@ -696,22 +726,22 @@ end
 
 local part = nil
 
-local function placeBubbleAnchor(a128, cFrame)
+local function placeBubbleAnchor(a131, cFrame)
     --[[
       name: placeBubbleAnchor
       line: 443
       upvalues:
         part (ref, index: 1)
     ]]
-    local v130 = if a128 then a128.Parent else nil
+    local v133 = if a131 then a131.Parent else nil
 
-    if not a128 or not cFrame or not v130 then
+    if not a131 or not cFrame or not v133 then
         return
     end
 
     local tribesBubbleAnchor = part
 
-    if not tribesBubbleAnchor or tribesBubbleAnchor.Parent ~= v130 then
+    if not tribesBubbleAnchor or tribesBubbleAnchor.Parent ~= v133 then
         if tribesBubbleAnchor then
             tribesBubbleAnchor:Destroy()
         end
@@ -728,7 +758,7 @@ local function placeBubbleAnchor(a128, cFrame)
         tribesBubbleAnchor.Transparency = 1
         tribesBubbleAnchor.Size = Vector3.new(0.20000000298023224, 0.20000000298023224, 0.20000000298023224)
         tribesBubbleAnchor.CFrame = cFrame
-        tribesBubbleAnchor.Parent = v130
+        tribesBubbleAnchor.Parent = v133
         part = tribesBubbleAnchor
     end
 
@@ -737,7 +767,7 @@ local function placeBubbleAnchor(a128, cFrame)
     end
 end
 
-function v5.Render(a132, cFrame: CFrame)
+function v5.Render(a135, cFrame: CFrame)
     --[[
       name: Render
       line: 473
@@ -747,49 +777,110 @@ function v5.Render(a132, cFrame: CFrame)
         v28 (ref,  index: 3)
         timestamp (ref,  index: 4)
         build (copy, index: 5)
-        destroy (copy, index: 6)
-        v26 (ref,  index: 7)
+        v25 (copy, index: 6)
+        v20 (copy, index: 7)
         model (ref,  index: 8)
-        localPlayer (copy, index: 9)
-        setShown (copy, index: 10)
-        proxyShown (ref,  index: 11)
-        placeBubbleAnchor (copy, index: 12)
-        workspace (copy, index: 13)
-        noCollisions (copy, index: 14)
-        v21 (ref,  index: 15)
-        rebuildLists (copy, index: 16)
-        v18 (copy, index: 17)
-        cframeList (copy, index: 18)
-        v31 (copy, index: 19)
-        v19 (copy, index: 20)
-        partList (copy, index: 21)
+        v17 (copy, index: 9)
+        v21 (ref,  index: 10)
+        rebuildLists (copy, index: 11)
+        proxyShown (ref,  index: 12)
+        bindableEvent (copy, index: 13)
+        v26 (ref,  index: 14)
+        localPlayer (copy, index: 15)
+        setShown (copy, index: 16)
+        placeBubbleAnchor (copy, index: 17)
+        workspace (copy, index: 18)
+        noCollisions (copy, index: 19)
+        v18 (copy, index: 20)
+        cframeList (copy, index: 21)
+        v31 (copy, index: 22)
+        v19 (copy, index: 23)
+        partList (copy, index: 24)
     ]]
     local timestamp2 = os.clock()
-    local v135 = if a132 then a132.Parent else nil
+    local v138 = if a135 then a135.Parent else nil
 
-    if a132
-        and v135
-        and v135:IsA("Model")
-        and (v135 ~= v15 or a132 ~= v16)
-        and (a132 ~= v28 or 5 < os.clock() - timestamp)
+    if a135
+        and v138
+        and v138:IsA("Model")
+        and (v138 ~= v15 or a135 ~= v16)
+        and (a135 ~= v28 or 5 < os.clock() - timestamp)
     then
-        local success, result = pcall(build, v135, a132)
+        local success, result = pcall(build, v138, a135)
         if not success then
             local timestamp3 = os.clock()
-            v28 = a132
+            v28 = a135
             timestamp = timestamp3
-            destroy()
+
+            for _, v143 in v25 do
+                v143:Disconnect()
+            end
+
+            table.clear(v25)
+
+            for v144 in v20 do
+                if v144.Parent then
+                    v144.LocalTransparencyModifier = 0
+                end
+            end
+
+            table.clear(v20)
+
+            if model then
+                model:Destroy()
+            end
+
+            model = nil
+            v15 = nil
+            v16 = nil
+            table.clear(v17)
+            v21 = true
+            rebuildLists()
+
+            if proxyShown then
+                proxyShown = false
+                bindableEvent:Fire(nil)
+            end
+
             warn("[BodyProxy] build failed, the real body is shown: " .. tostring(result))
         end
-    elseif not a132 and v15 then
-        destroy()
+    elseif not a135 and v15 then
+        for _, v146 in v25 do
+            v146:Disconnect()
+        end
+
+        table.clear(v25)
+
+        for v147 in v20 do
+            if v147.Parent then
+                v147.LocalTransparencyModifier = 0
+            end
+        end
+
+        table.clear(v20)
+
+        if model then
+            model:Destroy()
+        end
+
+        model = nil
+        v15 = nil
+        v16 = nil
+        table.clear(v17)
+        v21 = true
+        rebuildLists()
+
+        if proxyShown then
+            proxyShown = false
+            bindableEvent:Fire(nil)
+        end
     end
 
-    local v139 = v26 and cFrame ~= nil and model ~= nil and localPlayer:GetAttribute("ReplayPlaying") ~= true
-    setShown(v139)
+    local v148 = v26 and cFrame ~= nil and model ~= nil and localPlayer:GetAttribute("ReplayPlaying") ~= true
+    setShown(v148)
 
     if proxyShown and cFrame and v16 then
-        placeBubbleAnchor(a132, cFrame)
+        placeBubbleAnchor(a135, cFrame)
         local model2 = model
 
         if model2.Parent ~= workspace.CurrentCamera then
@@ -801,54 +892,54 @@ function v5.Render(a132, cFrame: CFrame)
             rebuildLists()
         end
 
-        local v141 = cFrame * v16.CFrame:Inverse()
+        local v150 = cFrame * v16.CFrame:Inverse()
 
-        for v142, v143 in v18 do
-            local real = v143.real
-            cframeList[v142] = v141 * real.CFrame
-            local copy = v143.copy
+        for v151, v152 in v18 do
+            local real = v152.real
+            cframeList[v151] = v150 * real.CFrame
+            local copy = v152.copy
 
             if copy.CanCollide then
                 copy.CanCollide = false
                 copy.CanQuery = false
-                local v146 = v31
-                v146.collisionResets += 1
+                local v155 = v31
+                v155.collisionResets += 1
             end
 
             local transparency = real.Transparency
 
-            if transparency ~= v143.t then
-                v143.t = transparency
-                v143.copy.Transparency = transparency
-                local v148 = v31
-                v148.props += 1
+            if transparency ~= v152.t then
+                v152.t = transparency
+                v152.copy.Transparency = transparency
+                local v157 = v31
+                v157.props += 1
             end
 
             local color = real.Color
 
-            if color ~= v143.color then
-                v143.color = color
-                v143.copy.Color = color
-                local v150 = v31
-                v150.props += 1
+            if color ~= v152.color then
+                v152.color = color
+                v152.copy.Color = color
+                local v159 = v31
+                v159.props += 1
             end
 
             local material = real.Material
 
-            if material ~= v143.mat then
-                v143.mat = material
-                v143.copy.Material = material
-                local v152 = v31
-                v152.props += 1
+            if material ~= v152.mat then
+                v152.mat = material
+                v152.copy.Material = material
+                local v161 = v31
+                v161.props += 1
             end
         end
 
-        for _, v154 in v19 do
-            local transparency = v154.real.Transparency
+        for _, v163 in v19 do
+            local transparency = v163.real.Transparency
 
-            if transparency ~= v154.t then
-                v154.t = transparency
-                v154.copy.Transparency = transparency
+            if transparency ~= v163.t then
+                v163.t = transparency
+                v163.copy.Transparency = transparency
             end
         end
 
@@ -880,8 +971,8 @@ function v5.Render(a132, cFrame: CFrame)
         return
     end
 
-    local v157 = if a132 then a132.CFrame else nil
-    placeBubbleAnchor(a132, v157)
+    local v166 = if a135 then a135.CFrame else nil
+    placeBubbleAnchor(a135, v166)
 end
 
 function v5.EnforceHidden()
@@ -897,13 +988,13 @@ function v5.EnforceHidden()
         return
     end
 
-    for v158 in v20 do
-        if v158.LocalTransparencyModifier ~= 1 then
-            if v158.Parent then
-                v158.LocalTransparencyModifier = 1
+    for v167 in v20 do
+        if v167.LocalTransparencyModifier ~= 1 then
+            if v167.Parent then
+                v167.LocalTransparencyModifier = 1
                 v31.hideWrites += 1
             else
-                v20[v158] = nil
+                v20[v167] = nil
             end
         end
     end
@@ -972,9 +1063,9 @@ function v5.Stats()
         proxyShown (ref,  index: 1)
         v31 (copy, index: 2)
     ]]
-    local v161 = {proxyShown = proxyShown, proxyBuilds = v31.builds, proxyParts = v31.parts, proxyFrames = v31.frames, proxyJointsStripped = v31.jointsStripped, proxyHideWrites = v31.hideWrites, proxyPropCopies = v31.props, proxyMaxMs = math.floor(v31.maxMs * 1000) / 1000, proxyAvgMs = if not (0 < v31.frames) then 0 else math.floor((v31.totalMs / v31.frames) * 10000) / 10000}
-    v161.proxyCollisionResets = v31.collisionResets
-    return v161
+    local v170 = {proxyShown = proxyShown, proxyBuilds = v31.builds, proxyParts = v31.parts, proxyFrames = v31.frames, proxyJointsStripped = v31.jointsStripped, proxyHideWrites = v31.hideWrites, proxyPropCopies = v31.props, proxyMaxMs = math.floor(v31.maxMs * 1000) / 1000, proxyAvgMs = if not (0 < v31.frames) then 0 else math.floor((v31.totalMs / v31.frames) * 10000) / 10000}
+    v170.proxyCollisionResets = v31.collisionResets
+    return v170
 end
 
 if isStudio then
@@ -985,21 +1076,21 @@ if isStudio then
           upvalues:
             v17 (copy, index: 1)
         ]]
-        local v162 = {parts = 0, decals = 0, attachments = 0, other = 0}
+        local v171 = {parts = 0, decals = 0, attachments = 0, other = 0}
 
-        for v163 in v17 do
-            if v163:IsA("BasePart") then
-                v162.parts += 1
-            elseif v163:IsA("Decal") then
-                v162.decals += 1
-            elseif v163:IsA("Attachment") then
-                v162.attachments += 1
+        for v172 in v17 do
+            if v172:IsA("BasePart") then
+                v171.parts += 1
+            elseif v172:IsA("Decal") then
+                v171.decals += 1
+            elseif v172:IsA("Attachment") then
+                v171.attachments += 1
             else
-                v162.other += 1
+                v171.other += 1
             end
         end
 
-        return v162
+        return v171
     end
 end
 

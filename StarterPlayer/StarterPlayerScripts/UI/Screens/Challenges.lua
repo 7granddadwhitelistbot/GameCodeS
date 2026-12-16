@@ -521,6 +521,21 @@ return {
                         v13 (copy, index: 1)
                     ]]
                     v13:Close(a131)
+                end),
+                select = (function()
+                    --[[
+                      name: select
+                      line: 233
+                      upvalues:
+                        v16 (copy, index: 1)
+                    ]]
+                    for _, v133 in v16 do
+                        if v133.btn.Instance.Visible then
+                            return v133.btn.Instance
+                        end
+                    end
+
+                    return nil
                 end)
             }
         )
@@ -528,7 +543,7 @@ return {
         if runService:IsStudio() and a2.Debug then
             a2.Debug.challenges = function()
                 --[[
-                  line: 235
+                  line: 244
                   upvalues:
                     a2 (copy, index: 1)
                 ]]

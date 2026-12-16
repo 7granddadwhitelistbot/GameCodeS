@@ -97,6 +97,7 @@ capture = function(key, rig)
     if not head or not head:IsA("BasePart") or not v28 or not v28:IsA("BasePart") then
         return nil
     end
+
     if 0.9 <= head.Transparency or 0.9 <= v28.Transparency then
         return nil
     end
@@ -153,6 +154,7 @@ capture = function(key, rig)
                 if not handle:IsA("BasePart") then
                     continue
                 end
+
                 if not ((handle.Position - head2.Position).Magnitude < 3.2) then
                     continue
                 end
@@ -343,34 +345,37 @@ local function watchCard(a74, a75, a76, a77)
                 cFrame (copy, index: 4)
                 a77 (copy, index: 5)
             ]]
-            local rigBack
+            local v79, v80, rigBack
             local timestamp = os.clock()
             local count = 0
+            v79, v80 = a75, a74
 
-            while a75.Parent == a74 and a76.Parent == a75 do
+            while v79.Parent == v80 and a76.Parent == v79 do
                 count += 1
                 local newCFrame = CFrame.new
                 local z = count % 2 ~= 0 and 4e-04 or 0
                 a76.CFrame = cFrame * newCFrame(0, 0, z)
 
-                if a77.ready and 0.5 < os.clock() - a77.readyAt and 0.5 < os.clock() - timestamp then
-                    rigBack = a74:FindFirstChild("RigBack")
+                if a77.ready and 0.5 < os.clock() - a77.readyAt then
+                    if 0.5 < os.clock() - timestamp then
+                        rigBack = v80:FindFirstChild("RigBack")
 
-                    if rigBack then
-                        rigBack:Destroy()
-                    end
-
-                    for index = 1, 4 do
-                        task.wait(0.5)
-
-                        if a75.Parent == a74 then
-                            local newCFrame2 = CFrame.new
-                            local z2 = index % 2 ~= 0 and 4e-04 or 0
-                            a76.CFrame = cFrame * newCFrame2(0, 0, z2)
+                        if rigBack then
+                            rigBack:Destroy()
                         end
-                    end
 
-                    return
+                        for index = 1, 4 do
+                            task.wait(0.5)
+
+                            if v79.Parent == v80 then
+                                local newCFrame2 = CFrame.new
+                                local z2 = index % 2 ~= 0 and 4e-04 or 0
+                                a76.CFrame = cFrame * newCFrame2(0, 0, z2)
+                            end
+                        end
+
+                        return
+                    end
                 end
 
                 if 15 < os.clock() - timestamp then
@@ -378,12 +383,13 @@ local function watchCard(a74, a75, a76, a77)
                 end
 
                 task.wait(0.2)
+                v79, v80 = a75, a74
             end
         end
     )
 end
 
-local function renderTemplate(parent, a89)
+local function renderTemplate(parent, a91)
     --[[
       name: renderTemplate
       line: 221
@@ -395,27 +401,27 @@ local function renderTemplate(parent, a89)
     clearRender(parent)
     silhouette(parent, true)
     local new = v4.new
-    local v91 = {Name = "RigHead", Size = UDim2.fromScale(1, 1), Ambient = Color3.fromRGB(150, 150, 150), LightColor = Color3.fromRGB(235, 232, 226), ZIndex = parent.ZIndex}
-    local v92 = parent:GetAttribute("PortraitTint") or Color3.new(1, 1, 1)
-    v91.ImageColor3 = v92
-    v91.ImageTransparency = parent:GetAttribute("PortraitFade") or 0
-    v91.Parent = parent
-    local parent2 = new("ViewportFrame", v91)
+    local v93 = {Name = "RigHead", Size = UDim2.fromScale(1, 1), Ambient = Color3.fromRGB(150, 150, 150), LightColor = Color3.fromRGB(235, 232, 226), ZIndex = parent.ZIndex}
+    local v94 = parent:GetAttribute("PortraitTint") or Color3.new(1, 1, 1)
+    v93.ImageColor3 = v94
+    v93.ImageTransparency = parent:GetAttribute("PortraitFade") or 0
+    v93.Parent = parent
+    local parent2 = new("ViewportFrame", v93)
 
     if const uiCorner = parent:FindFirstChildOfClass("UICorner") then
         uiCorner:Clone().Parent = parent2
     end
 
-    a89.model:Clone().Parent = parent2
-    local head = a89.head
-    local v96 = head.Position - head.UpVector * 0.15
-    local v97 = (head.Position + (head.LookVector * 3.9)) + (head.RightVector * 0.8) + head.UpVector * 0.35
+    a91.model:Clone().Parent = parent2
+    local head = a91.head
+    local v98 = head.Position - head.UpVector * 0.15
+    local v99 = (head.Position + (head.LookVector * 3.9)) + (head.RightVector * 0.8) + head.UpVector * 0.35
     local currentCamera = Instance.new("Camera")
     currentCamera.FieldOfView = 30
-    currentCamera.CFrame = CFrame.lookAt(v97, v96)
+    currentCamera.CFrame = CFrame.lookAt(v99, v98)
     currentCamera.Parent = parent2
     parent2.CurrentCamera = currentCamera
-    parent2.LightDirection = (v96 - v97).Unit + Vector3.new(0, -0.6000000238418579, 0)
+    parent2.LightDirection = (v98 - v99).Unit + Vector3.new(0, -0.6000000238418579, 0)
     local cFrame = currentCamera.CFrame
 
     task.spawn(
@@ -427,36 +433,39 @@ local function renderTemplate(parent, a89)
                 parent (copy, index: 2)
                 currentCamera (copy, index: 3)
                 cFrame (copy, index: 4)
-                a89 (copy, index: 5)
+                a91 (copy, index: 5)
             ]]
-            local rigBack
+            local v102, v103, rigBack
             local timestamp = os.clock()
             local count = 0
+            v102, v103 = parent2, parent
 
-            while parent2.Parent == parent and currentCamera.Parent == parent2 do
+            while v102.Parent == v103 and currentCamera.Parent == v102 do
                 count += 1
                 local newCFrame = CFrame.new
                 local z = count % 2 ~= 0 and 4e-04 or 0
                 currentCamera.CFrame = cFrame * newCFrame(0, 0, z)
 
-                if a89.ready and 0.5 < os.clock() - a89.readyAt and 0.5 < os.clock() - timestamp then
-                    rigBack = parent:FindFirstChild("RigBack")
+                if a91.ready and 0.5 < os.clock() - a91.readyAt then
+                    if 0.5 < os.clock() - timestamp then
+                        rigBack = v103:FindFirstChild("RigBack")
 
-                    if rigBack then
-                        rigBack:Destroy()
-                    end
-
-                    for index = 1, 4 do
-                        task.wait(0.5)
-
-                        if parent2.Parent == parent then
-                            local newCFrame2 = CFrame.new
-                            local z2 = index % 2 ~= 0 and 4e-04 or 0
-                            currentCamera.CFrame = cFrame * newCFrame2(0, 0, z2)
+                        if rigBack then
+                            rigBack:Destroy()
                         end
-                    end
 
-                    return
+                        for index = 1, 4 do
+                            task.wait(0.5)
+
+                            if v102.Parent == v103 then
+                                local newCFrame2 = CFrame.new
+                                local z2 = index % 2 ~= 0 and 4e-04 or 0
+                                currentCamera.CFrame = cFrame * newCFrame2(0, 0, z2)
+                            end
+                        end
+
+                        return
+                    end
                 end
 
                 if 15 < os.clock() - timestamp then
@@ -464,6 +473,7 @@ local function renderTemplate(parent, a89)
                 end
 
                 task.wait(0.2)
+                v102, v103 = parent2, parent
             end
         end
     )
@@ -478,16 +488,16 @@ rerender = function(key)
         texts (copy, index: 2)
         renderTemplate (ref,  index: 3)
     ]]
-    local v109 = v6[key]
-    if not v109 then
+    local v113 = v6[key]
+    if not v113 then
         return
     end
 
-    local v110 = "rig:" .. key
+    local v114 = "rig:" .. key
 
-    for parent, v112 in texts do
-        if v112 == v110 and parent.Parent then
-            renderTemplate(parent, v109)
+    for parent, v116 in texts do
+        if v116 == v114 and parent.Parent then
+            renderTemplate(parent, v113)
         end
     end
 end
@@ -497,20 +507,20 @@ local function contentIds(model)
       name: contentIds
       line: 268
     ]]
-    local v115 = {}
-    local v116 = {}
+    local v119 = {}
+    local v120 = {}
 
     local function add(key)
         --[[
           name: add
           line: 271
           upvalues:
-            v115 (copy, index: 1)
-            v116 (copy, index: 2)
+            v119 (copy, index: 1)
+            v120 (copy, index: 2)
         ]]
-        if type(key) == "string" and key ~= "" and not v115[key] then
-            v115[key] = true
-            table.insert(v116, key)
+        if type(key) == "string" and key ~= "" and not v119[key] then
+            v119[key] = true
+            table.insert(v120, key)
         end
     end
 
@@ -521,86 +531,86 @@ local function contentIds(model)
                   line: 278
                   upvalues:
                     descendant (copy, index: 1)
-                    v115 (copy, index: 2)
-                    v116 (copy, index: 3)
+                    v119 (copy, index: 2)
+                    v120 (copy, index: 3)
                 ]]
                 if descendant:IsA("MeshPart") then
                     local meshId = descendant.MeshId
 
-                    if type(meshId) == "string" and meshId ~= "" and not v115[meshId] then
-                        v115[meshId] = true
-                        table.insert(v116, meshId)
+                    if type(meshId) == "string" and meshId ~= "" and not v119[meshId] then
+                        v119[meshId] = true
+                        table.insert(v120, meshId)
                     end
 
                     local textureId = descendant.TextureID
 
-                    if type(textureId) == "string" and textureId ~= "" and not v115[textureId] then
-                        v115[textureId] = true
-                        table.insert(v116, textureId)
+                    if type(textureId) == "string" and textureId ~= "" and not v119[textureId] then
+                        v119[textureId] = true
+                        table.insert(v120, textureId)
                     end
                 elseif descendant:IsA("SpecialMesh") then
                     local meshId = descendant.MeshId
 
-                    if type(meshId) == "string" and meshId ~= "" and not v115[meshId] then
-                        v115[meshId] = true
-                        table.insert(v116, meshId)
+                    if type(meshId) == "string" and meshId ~= "" and not v119[meshId] then
+                        v119[meshId] = true
+                        table.insert(v120, meshId)
                     end
 
                     local textureId = descendant.TextureId
 
-                    if type(textureId) == "string" and textureId ~= "" and not v115[textureId] then
-                        v115[textureId] = true
-                        table.insert(v116, textureId)
+                    if type(textureId) == "string" and textureId ~= "" and not v119[textureId] then
+                        v119[textureId] = true
+                        table.insert(v120, textureId)
                     end
                 elseif descendant:IsA("Decal") then
                     local texture = descendant.Texture
 
-                    if type(texture) == "string" and texture ~= "" and not v115[texture] then
-                        v115[texture] = true
-                        table.insert(v116, texture)
+                    if type(texture) == "string" and texture ~= "" and not v119[texture] then
+                        v119[texture] = true
+                        table.insert(v120, texture)
                     end
                 elseif descendant:IsA("Shirt") then
                     local shirtTemplate = descendant.ShirtTemplate
 
-                    if type(shirtTemplate) == "string" and shirtTemplate ~= "" and not v115[shirtTemplate] then
-                        v115[shirtTemplate] = true
-                        table.insert(v116, shirtTemplate)
+                    if type(shirtTemplate) == "string" and shirtTemplate ~= "" and not v119[shirtTemplate] then
+                        v119[shirtTemplate] = true
+                        table.insert(v120, shirtTemplate)
                     end
                 elseif descendant:IsA("Pants") then
                     local pantsTemplate = descendant.PantsTemplate
 
-                    if type(pantsTemplate) == "string" and pantsTemplate ~= "" and not v115[pantsTemplate] then
-                        v115[pantsTemplate] = true
-                        table.insert(v116, pantsTemplate)
+                    if type(pantsTemplate) == "string" and pantsTemplate ~= "" and not v119[pantsTemplate] then
+                        v119[pantsTemplate] = true
+                        table.insert(v120, pantsTemplate)
                     end
                 elseif descendant:IsA("ShirtGraphic") then
                     local graphic = descendant.Graphic
 
-                    if type(graphic) == "string" and graphic ~= "" and not v115[graphic] then
-                        v115[graphic] = true
-                        table.insert(v116, graphic)
+                    if type(graphic) == "string" and graphic ~= "" and not v119[graphic] then
+                        v119[graphic] = true
+                        table.insert(v120, graphic)
                     end
                 end
             end
         )
     end
 
-    return v116
+    return v120
 end
 
-local v129 = {}
-v129[Enum.AssetFetchStatus.Success] = true
-v129[Enum.AssetFetchStatus.Failure] = true
-v129[Enum.AssetFetchStatus.TimedOut] = true
+local v133 = {}
+v133[Enum.AssetFetchStatus.Success] = true
+v133[Enum.AssetFetchStatus.Failure] = true
+v133[Enum.AssetFetchStatus.TimedOut] = true
 
-prepare = function(a130, a131)
+prepare = function(a134, a135)
     --[[
       name: prepare
       line: 302
       upvalues:
         contentIds (copy, index: 1)
         contentProvider (copy, index: 2)
-        v129 (copy, index: 3)
+        v133 (copy, index: 3)
     ]]
     task.spawn(
         function()
@@ -608,11 +618,11 @@ prepare = function(a130, a131)
               line: 303
               upvalues:
                 contentIds (copy, index: 1)
-                a131 (copy, index: 2)
+                a135 (copy, index: 2)
                 contentProvider (copy, index: 3)
-                v129 (copy, index: 4)
+                v133 (copy, index: 4)
             ]]
-            local contentIdList = contentIds(a131.model)
+            local contentIdList = contentIds(a135.model)
 
             if 0 < #contentIdList then
                 task.spawn(
@@ -639,7 +649,7 @@ prepare = function(a130, a131)
                 local timestamp = os.clock()
 
                 while os.clock() - timestamp < 8 do
-                    local v134 = true
+                    local v138 = true
 
                     for _, contentId in contentIdList do
                         local success, assetFetchStatus = pcall(
@@ -654,13 +664,13 @@ prepare = function(a130, a131)
                             end
                         )
 
-                        if success and not v129[assetFetchStatus] then
-                            v134 = false
+                        if success and not v133[assetFetchStatus] then
+                            v138 = false
                             break
                         end
                     end
 
-                    if v134 then
+                    if v138 then
                         break
                     end
 
@@ -668,8 +678,8 @@ prepare = function(a130, a131)
                 end
             end
 
-            a131.ready = true
-            a131.readyAt = os.clock()
+            a135.ready = true
+            a135.readyAt = os.clock()
         end
     )
 end
@@ -691,42 +701,42 @@ function v3.SetTint(tint, imageColor3, imageTransparency)
     end
 end
 
-function v3.ThumbFor(a143, a144)
+function v3.ThumbFor(a147, a148)
     --[[
       name: ThumbFor
       line: 348
       upvalues:
         v5 (ref, index: 1)
     ]]
-    local v145
+    local v149
 
-    if type(a143) ~= "table" then
-        v145 = a143
+    if type(a147) ~= "table" then
+        v149 = a147
     else
-        v145 = a143.userId
+        v149 = a147.userId
     end
 
-    if not v5.IsRealUserId(v145) and (not v5.TrustAllUserIds or type(v145) ~= "number" or not (0 < v145)) then
+    if not v5.IsRealUserId(v149) and (not v5.TrustAllUserIds or type(v149) ~= "number" or not (0 < v149)) then
         return ""
     end
 
-    local v146 = a144 or 150
-    local v147 = v146 <= 48 and 48 or v146 <= 60 and 60 or v146 <= 150 and 150 or 420
+    local v150 = a148 or 150
+    local v151 = v150 <= 48 and 48 or v150 <= 60 and 60 or v150 <= 150 and 150 or 420
 
-    return string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=%d&h=%d", v145, v147, v147)
+    return string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=%d&h=%d", v149, v151, v151)
 end
 
-function v3.ImageFor(a148, a149)
+function v3.ImageFor(a152, a153)
     --[[
       name: ImageFor
       line: 359
       upvalues:
         v3 (copy, index: 1)
     ]]
-    return v3.ThumbFor(a148, a149)
+    return v3.ThumbFor(a152, a153)
 end
 
-function v3.Apply(key, value, a152)
+function v3.Apply(key, value, a156)
     --[[
       name: Apply
       line: 364
@@ -741,11 +751,11 @@ function v3.Apply(key, value, a152)
         capture (ref,  index: 8)
         renderTemplate (ref,  index: 9)
     ]]
-    local image = v3.ThumbFor(value, a152)
+    local image = v3.ThumbFor(value, a156)
     local id = type(value) == "table" and value.id or nil
-    local v155 = if image ~= "" then image else "rig:" .. tostring(id)
+    local v159 = if image ~= "" then image else "rig:" .. tostring(id)
 
-    if texts[key] == v155 then
+    if texts[key] == v159 then
         if image ~= "" then
             return
         end
@@ -757,7 +767,7 @@ function v3.Apply(key, value, a152)
         end
     end
 
-    texts[key] = v155
+    texts[key] = v159
     v7[key] = nil
     key.ScaleType = Enum.ScaleType.Crop
 
@@ -775,15 +785,15 @@ function v3.Apply(key, value, a152)
         return
     end
 
-    local v156 = v6[id]
-    if not v156 then
-        if const v157 = v5.Find(id) then
-            v156 = capture(id, v157)
+    local v160 = v6[id]
+    if not v160 then
+        if const v161 = v5.Find(id) then
+            v160 = capture(id, v161)
         end
     end
 
-    if v156 then
-        renderTemplate(key, v156)
+    if v160 then
+        renderTemplate(key, v160)
         return
     end
 
@@ -799,25 +809,25 @@ function v3.Reset()
         v6 (copy, index: 1)
         texts (copy, index: 2)
     ]]
-    for _, v159 in v6 do
-        v159.model:Destroy()
+    for _, v163 in v6 do
+        v163.model:Destroy()
     end
 
     table.clear(v6)
-    local v160 = {}
+    local v164 = {}
 
-    for v161, text in texts do
+    for v165, text in texts do
         if string.sub(text, 1, 4) == "rig:" then
-            table.insert(v160, v161)
+            table.insert(v164, v165)
         end
     end
 
-    for _, v164 in v160 do
-        texts[v164] = nil
+    for _, v168 in v164 do
+        texts[v168] = nil
     end
 end
 
-function v3.Init(a165, a166)
+function v3.Init(a169, a170)
     --[[
       name: Init
       line: 423
@@ -830,8 +840,8 @@ function v3.Init(a165, a166)
         capture (ref,  index: 6)
         texts (copy, index: 7)
     ]]
-    v4 = a165
-    v5 = a166
+    v4 = a169
+    v5 = a170
 
     task.spawn(
         function()
@@ -845,17 +855,17 @@ function v3.Init(a165, a166)
                 task.wait(1)
 
                 if next(v7) then
-                    local v167 = {}
+                    local v171 = {}
 
-                    for v168, v169 in v7 do
-                        table.insert(v167, {v168, v169})
+                    for v172, v173 in v7 do
+                        table.insert(v171, {v172, v173})
                     end
 
-                    for _, v171 in v167 do
-                        if v171[1].Parent then
-                            v3.Apply(v171[1], v171[2])
+                    for _, v175 in v171 do
+                        if v175[1].Parent then
+                            v3.Apply(v175[1], v175[2])
                         else
-                            v7[v171[1]] = nil
+                            v7[v175[1]] = nil
                         end
                     end
                 end
@@ -864,7 +874,7 @@ function v3.Init(a165, a166)
     )
 
     v5.Added:Connect(
-        function(key, a173)
+        function(key, a177)
             --[[
               line: 446
               upvalues:
@@ -874,9 +884,9 @@ function v3.Init(a165, a166)
                 texts (copy, index: 4)
                 v3 (copy, index: 5)
             ]]
-            local v174 = v6[key]
+            local v178 = v6[key]
 
-            if v174 and v174.rig ~= a173 then
+            if v178 and v178.rig ~= a177 then
                 task.delay(
                     0.6,
                     function()
@@ -885,27 +895,27 @@ function v3.Init(a165, a166)
                           upvalues:
                             v6 (copy, index: 1)
                             key (copy, index: 2)
-                            v174 (copy, index: 3)
-                            a173 (copy, index: 4)
+                            v178 (copy, index: 3)
+                            a177 (copy, index: 4)
                             capture (ref,  index: 5)
                         ]]
-                        if v6[key] == v174 and a173.Parent then
-                            capture(key, a173)
+                        if v6[key] == v178 and a177.Parent then
+                            capture(key, a177)
                         end
                     end
                 )
             end
 
-            local v175 = false
+            local v179 = false
 
-            for _, v177 in v7 do
-                if type(v177) == "table" and v177.id == key then
-                    v175 = true
+            for _, v181 in v7 do
+                if type(v181) == "table" and v181.id == key then
+                    v179 = true
                     break
                 end
             end
 
-            if not v175 then
+            if not v179 then
                 return
             end
 
@@ -917,30 +927,30 @@ function v3.Init(a165, a166)
                       upvalues:
                         v6 (copy, index: 1)
                         key (copy, index: 2)
-                        a173 (copy, index: 3)
+                        a177 (copy, index: 3)
                         capture (ref,  index: 4)
                         v7 (copy, index: 5)
                         texts (copy, index: 6)
                         v3 (copy, index: 7)
                     ]]
-                    if not v6[key] and a173.Parent then
-                        capture(key, a173)
+                    if not v6[key] and a177.Parent then
+                        capture(key, a177)
                     end
 
-                    local v178 = {}
+                    local v182 = {}
 
-                    for v179, v180 in v7 do
-                        if type(v180) == "table" then
-                            if v180.id == key and v179.Parent then
-                                table.insert(v178, {v179, v180})
+                    for v183, v184 in v7 do
+                        if type(v184) == "table" then
+                            if v184.id == key and v183.Parent then
+                                table.insert(v182, {v183, v184})
                             end
                         end
                     end
 
-                    for _, v182 in v178 do
-                        v7[v182[1]] = nil
-                        texts[v182[1]] = nil
-                        v3.Apply(v182[1], v182[2])
+                    for _, v186 in v182 do
+                        v7[v186[1]] = nil
+                        texts[v186[1]] = nil
+                        v3.Apply(v186[1], v186[2])
                     end
                 end
             )

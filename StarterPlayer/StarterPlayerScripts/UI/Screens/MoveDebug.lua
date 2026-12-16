@@ -46,6 +46,7 @@ return {
                 if not stagingPlaceId then
                     break
                 end
+
                 if game.PlaceId ~= stagingPlaceId then
                     break
                 end

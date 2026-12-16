@@ -592,16 +592,21 @@ runService.Heartbeat:Connect(
         end
 
         local v95 = 1 - math.exp(-14 * deltaTime)
+        local v96
 
-        for v96 in v16 do
-            local v97 = v61[v96] or 0
-            local v98 = v17[v96] + (v97 - v17[v96]) * v95
+        for v97 in v16 do
+            v96 = v61[v97] or 0
+            local v98 = v17[v97] + (v96 - v17[v97]) * v95
 
-            if not (math.abs(v97 - v98) < 0.002) then
-                v97 = v98
+            if math.abs(v96 - v98) < 0.002 then
+                v98 = v96
             end
 
-            v17[v96] = v97 < 0.001 and 1e-04 or v97
+            if v98 < 0.001 then
+                v98 = 1e-04
+            end
+
+            v17[v97] = v98
         end
 
         v68 += deltaTime

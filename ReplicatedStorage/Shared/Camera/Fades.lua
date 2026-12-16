@@ -25,6 +25,7 @@ local function isDecor(instance: Instance)
         if instance.CanCollide then
             return false
         end
+
         if instance.CanQuery then
             return false
         end
@@ -42,6 +43,7 @@ local function isDecor(instance: Instance)
         if firstAncestorWhichIsA:HasTag("BearTrap") then
             return false
         end
+
         if firstAncestorWhichIsA:FindFirstChildOfClass("Humanoid") then
             return false
         end
@@ -89,7 +91,7 @@ local function addDecor(instance: Instance)
     local flooredValue5 = math.floor(v31.Y)
     local flooredValue6 = math.floor(v31.Z)
 
-    if 64 < ((flooredValue4 - flooredValue) + 1) * (flooredValue5 - flooredValue2 + 1) * (flooredValue6 - flooredValue3 + 1) then
+    if 64 < (((flooredValue4 - flooredValue) + 1) * ((flooredValue5 - flooredValue2) + 1)) * ((flooredValue6 - flooredValue3) + 1) then
         return
     end
 

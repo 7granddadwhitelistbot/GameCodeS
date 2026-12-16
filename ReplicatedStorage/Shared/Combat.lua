@@ -347,15 +347,19 @@ function v2.BindOffHand(a75, a76)
             if not offHandWeld then
                 continue
             end
+
             if not offHandWeld:IsA("Weld") then
                 continue
             end
+
             if not leftHand then
                 continue
             end
+
             if not leftHand:IsA("BasePart") then
                 continue
             end
+
             if not leftGripAttachment then
                 continue
             end
@@ -425,6 +429,7 @@ function v2.IsHeadPart(a91)
     if not a91 then
         return false
     end
+
     if a91.Name == "Head" then
         return true
     end
@@ -484,6 +489,7 @@ function v2.IsHeadPart(a91)
             if not child:IsA("JointInstance") then
                 continue
             end
+
             if child:IsA("Motor6D") then
                 continue
             end
@@ -567,9 +573,11 @@ function v2.Falloff(a122, a123)
     if type(falloff) ~= "table" then
         return 1
     end
+
     if a123 <= falloff.start then
         return 1
     end
+
     if falloff.finish <= a123 then
         return falloff.minMult
     end

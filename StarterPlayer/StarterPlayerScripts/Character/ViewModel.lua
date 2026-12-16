@@ -155,7 +155,7 @@ local viewModels = nil
 local function cfgFor(key)
     --[[
       name: cfgFor
-      line: 422
+      line: 427
       upvalues:
         v18 (copy, index: 1)
     ]]
@@ -165,7 +165,7 @@ end
 local function canonical(kind, act, a29, a30, a31, a32, barrel)
     --[[
       name: canonical
-      line: 439
+      line: 444
     ]]
     if kind == "Gauntlets" then
         return CFrame.identity, nil
@@ -174,7 +174,7 @@ local function canonical(kind, act, a29, a30, a31, a32, barrel)
     local function inGrip(a35)
         --[[
           name: inGrip
-          line: 443
+          line: 448
           upvalues:
             a30 (copy, index: 1)
             a29 (copy, index: 2)
@@ -185,7 +185,7 @@ local function canonical(kind, act, a29, a30, a31, a32, barrel)
     local function axisInGrip(a37)
         --[[
           name: axisInGrip
-          line: 446
+          line: 451
           upvalues:
             a30 (copy, index: 1)
         ]]
@@ -215,7 +215,7 @@ local function canonical(kind, act, a29, a30, a31, a32, barrel)
             v44,
             function(left, right)
                 --[[
-                  line: 466
+                  line: 471
                 ]]
                 local v47 = left[1]
                 return right[1] < v47
@@ -288,7 +288,7 @@ end
 local function withStock(a61)
     --[[
       name: withStock
-      line: 516
+      line: 521
     ]]
     local stock = a61.stock
     if not stock then
@@ -309,7 +309,7 @@ end
 local function hammerOf(a67, a68, a69: string?, a70: string?, a71: string?)
     --[[
       name: hammerOf
-      line: 532
+      line: 537
     ]]
     local part = a67:FindFirstChild(a69 or "Hammer", true)
     local v73 = a68:FindFirstChild(a70 or "HammerPivot")
@@ -326,7 +326,7 @@ end
 local function rodOf(a75, a76, a77)
     --[[
       name: rodOf
-      line: 549
+      line: 554
     ]]
     local ramrod = a75:FindFirstChild("Ramrod", true)
 
@@ -342,7 +342,7 @@ end
 local function evalTrack(a80, a81)
     --[[
       name: evalTrack
-      line: 568
+      line: 573
     ]]
     if a81 <= a80[1][1] then
         return a80[1][2]
@@ -374,7 +374,7 @@ end
 local function mirrorX(a89)
     --[[
       name: mirrorX
-      line: 588
+      line: 593
     ]]
     local components, v91, v92, v93, v94, v95, v96, v97, v98, v99, v100, v101 = a89:GetComponents()
     return CFrame.new(-components, v91, v92, v93, -v94, -v95, -v96, v97, v98, -v99, v100, v101)
@@ -383,7 +383,7 @@ end
 local function skinColor()
     --[[
       name: skinColor
-      line: 595
+      line: 600
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -408,7 +408,7 @@ end
 local function prepare(id, kind, skin2)
     --[[
       name: prepare
-      line: 612
+      line: 617
       upvalues:
         v21 (copy, index: 1)
         v18 (copy, index: 2)
@@ -514,15 +514,16 @@ local function prepare(id, kind, skin2)
     local drawR
     local brace3
     local v137
-    local strip3
+    local inlay
+    local strip2
     v117.PrimaryPart = v127
-    local v139 = v19[id]
+    local v140 = v19[id]
     local rightGripAttachment = v127:FindFirstChild("RightGripAttachment", true)
 
     local function gripRelNow()
         --[[
           name: gripRelNow
-          line: 671
+          line: 676
           upvalues:
             rightGripAttachment (copy, index: 1)
             v127 (copy, index: 2)
@@ -535,7 +536,7 @@ local function prepare(id, kind, skin2)
     end
 
     local strip = v117:FindFirstChild("Strip", true)
-    local v143 = if strip then strip.Parent else nil
+    local v144 = if strip then strip.Parent else nil
 
     if strip then
         strip.Parent = nil
@@ -557,10 +558,10 @@ local function prepare(id, kind, skin2)
         part.Parent = nil
     end
 
-    local boundingBox, v147 = v117:GetBoundingBox()
+    local boundingBox, v148 = v117:GetBoundingBox()
 
     if strip then
-        strip.Parent = v143
+        strip.Parent = v144
     end
 
     if part then
@@ -568,43 +569,43 @@ local function prepare(id, kind, skin2)
     end
 
     local act = cfg.act
-    local v149 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then v127.CFrame:ToObjectSpace(rightGripAttachment.WorldCFrame) else CFrame.new()
-    local v150 = v127.CFrame:ToObjectSpace(boundingBox)
-    local norm, v152 = canonical(kind, act, v127, v149, v147, v150, (v139 and v139.barrel))
+    local v150 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then v127.CFrame:ToObjectSpace(rightGripAttachment.WorldCFrame) else CFrame.new()
+    local v151 = v127.CFrame:ToObjectSpace(boundingBox)
+    local norm, v153 = canonical(kind, act, v127, v150, v148, v151, (v140 and v140.barrel))
 
-    if v152 == "stock" then
-        local v153 = cfg
+    if v153 == "stock" then
+        local v154 = cfg
 
-        if const stock = v153.stock then
-            local values = table.clone(v153)
+        if const stock = v154.stock then
+            local values = table.clone(v154)
 
-            for valueKey, v157 in stock do
-                values[valueKey] = v157
+            for valueKey, v158 in stock do
+                values[valueKey] = v158
             end
 
             values.stock = nil
             cfg = values
         else
-            cfg = v153
+            cfg = v154
         end
     end
 
-    if v139 and (v139.pos or v139.use or v139.windup) then
+    if v140 and (v140.pos or v140.use or v140.windup) then
         local values = table.clone(cfg)
-        values.pos += (v139.pos or Vector3.new(0, 0, 0))
-        values.use = v139.use or values.use
-        values.windup = v139.windup or values.windup
+        values.pos += (v140.pos or Vector3.new(0, 0, 0))
+        values.use = v140.use or values.use
+        values.windup = v140.windup or values.windup
     end
 
-    local v159 = math.max(v147.X, v147.Y, v147.Z, 0.05)
+    local v160 = math.max(v148.X, v148.Y, v148.Z, 0.05)
 
-    if v139 and v139.len then
-        len = v139.len
+    if v140 and v140.len then
+        len = v140.len
     else
         len = cfg.len
     end
 
-    v117:ScaleTo((math.clamp(len / v159, 0.005, 1)))
+    v117:ScaleTo((math.clamp(len / v160, 0.005, 1)))
 
     if part then
         local offHandGrip = part:FindFirstChild("OffHandGrip")
@@ -616,225 +617,251 @@ local function prepare(id, kind, skin2)
             end
         end
 
-        local v164 = {part = part, rel = if offHandGrip and offHandGrip:IsA("Attachment") then offHandGrip.CFrame:Inverse() else CFrame.identity}
-        v164.extra = extra
+        local v165 = {part = part, rel = if offHandGrip and offHandGrip:IsA("Attachment") then offHandGrip.CFrame:Inverse() else CFrame.identity}
+        v165.extra = extra
         part.Parent = nil
-        leftFist = v164
+        leftFist = v165
     else
         leftFist = nil
     end
 
-    local v165 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then v127.CFrame:ToObjectSpace(rightGripAttachment.WorldCFrame) else CFrame.new()
-    local v166 = if v139 and v139.rot then v139.rot else Vector3.new(0, 0, 0)
-    local styleRot = CFrame.fromEulerAnglesYXZ(cfg.rot.X * 0.017453292519943295, cfg.rot.Y * 0.017453292519943295, cfg.rot.Z * 0.017453292519943295) * CFrame.fromEulerAnglesYXZ(v166.X * 0.017453292519943295, v166.Y * 0.017453292519943295, v166.Z * 0.017453292519943295)
+    local v166 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then v127.CFrame:ToObjectSpace(rightGripAttachment.WorldCFrame) else CFrame.new()
+    local v167 = if v140 and v140.rot then v140.rot else Vector3.new(0, 0, 0)
+    local styleRot = CFrame.fromEulerAnglesYXZ(cfg.rot.X * 0.017453292519943295, cfg.rot.Y * 0.017453292519943295, cfg.rot.Z * 0.017453292519943295) * CFrame.fromEulerAnglesYXZ(v167.X * 0.017453292519943295, v167.Y * 0.017453292519943295, v167.Z * 0.017453292519943295)
     local style = styleRot * norm
     local tip = v127:FindFirstChild("Tip", true)
     local rightGripAttachment2 = v127:FindFirstChild("RightGripAttachment", true)
-    local v171 = if tip and tip:IsA("Attachment") and rightGripAttachment2 and rightGripAttachment2:IsA("Attachment") then (tip.WorldPosition - rightGripAttachment2.WorldPosition).Magnitude else cfg.len * 0.8
-    local boundingBox2, v173 = v117:GetBoundingBox()
-    local v174 = style * v165:Inverse() * v127.CFrame:ToObjectSpace(boundingBox2)
-    local v175 = 0
+    local v172 = if tip and tip:IsA("Attachment") and rightGripAttachment2 and rightGripAttachment2:IsA("Attachment") then (tip.WorldPosition - rightGripAttachment2.WorldPosition).Magnitude else cfg.len * 0.8
+    local boundingBox2, v174 = v117:GetBoundingBox()
+    local v175 = style * v166:Inverse() * v127.CFrame:ToObjectSpace(boundingBox2)
+    local v176 = 0
 
-    for _, v177 in {-0.5, 0.5} do
-        for _, v179 in {-0.5, 0.5} do
-            for _, v181 in {-0.5, 0.5} do
-                v175 = math.max(v175, -v174:PointToWorldSpace((Vector3.new(v177 * v173.X, v179 * v173.Y, v181 * v173.Z))).Z)
+    for _, v178 in {-0.5, 0.5} do
+        for _, v180 in {-0.5, 0.5} do
+            for _, v182 in {-0.5, 0.5} do
+                v176 = math.max(v176, -v175:PointToWorldSpace((Vector3.new(v178 * v174.X, v180 * v174.Y, v182 * v174.Z))).Z)
             end
         end
     end
 
-    local v182 = norm * v165:Inverse() * v127.CFrame:ToObjectSpace(boundingBox2)
+    local v183 = norm * v166:Inverse() * v127.CFrame:ToObjectSpace(boundingBox2)
     local corners = {}
 
-    for _, v185 in {-0.5, 0.5} do
-        for _, v187 in {-0.5, 0.5} do
-            for _, v189 in {-0.5, 0.5} do
-                table.insert(corners, v182:PointToWorldSpace((Vector3.new(v185 * v173.X, v187 * v173.Y, v189 * v173.Z))))
+    for _, v186 in {-0.5, 0.5} do
+        for _, v188 in {-0.5, 0.5} do
+            for _, v190 in {-0.5, 0.5} do
+                table.insert(corners, v183:PointToWorldSpace((Vector3.new(v186 * v174.X, v188 * v174.Y, v190 * v174.Z))))
             end
         end
     end
 
-    local v190 = v127:FindFirstChild("Muzzle", true)
-    local v191 = nil
+    local v191 = v127:FindFirstChild("Muzzle", true)
+    local v192 = nil
 
-    if v139 then
-        if v139.pan then
+    if v140 then
+        if v140.pan then
             local viewPan = Instance.new("Attachment")
             viewPan.Name = "ViewPan"
-            local pan = v139.pan
-            local len2 = if v139.len then v139.len else cfg.len
-            viewPan.Position = pan * (len2 / v159)
+            local pan = v140.pan
+            local len2 = if v140.len then v140.len else cfg.len
+            viewPan.Position = pan * (len2 / v160)
             viewPan.Parent = v127
             pan2 = viewPan
         else
-            pan2 = v191
+            pan2 = v192
         end
     else
-        pan2 = v191
+        pan2 = v192
     end
 
-    if v139 and v139.muzzle then
+    if v140 and v140.muzzle then
         local viewMuzzle = Instance.new("Attachment")
         viewMuzzle.Name = "ViewMuzzle"
-        local muzzle = v139.muzzle
-        local len3 = if v139.len then v139.len else cfg.len
-        viewMuzzle.Position = muzzle * (len3 / v159)
+        local muzzle = v140.muzzle
+        local len3 = if v140.len then v140.len else cfg.len
+        viewMuzzle.Position = muzzle * (len3 / v160)
         viewMuzzle.Parent = v127
-        v190 = viewMuzzle
+        v191 = viewMuzzle
     end
 
-    local v198 = -(v17.hand.Z + cfg.pos.Z)
+    local v199 = -(v17.hand.Z + cfg.pos.Z)
 
-    local function asOffsets(a200)
+    local function asOffsets(a201)
         --[[
           name: asOffsets
-          line: 777
+          line: 782
           upvalues:
             BladeClips (copy, index: 1)
             styleRot (copy, index: 2)
             v17 (copy, index: 3)
             cfg (ref,  index: 4)
         ]]
-        if type(a200) ~= "table" then
+        if type(a201) ~= "table" then
             return nil, nil
         end
 
-        local v201 = BladeClips.Frame(a200.pos, a200.tip, a200.edge)
-        local x, y, z = (v201.Rotation * styleRot:Inverse()):ToEulerAnglesYXZ()
+        local v202 = BladeClips.Frame(a201.pos, a201.tip, a201.edge)
+        local x, y, z = (v202.Rotation * styleRot:Inverse()):ToEulerAnglesYXZ()
 
-        return v201.Position - (v17.hand + cfg.pos), (Vector3.new(x, y, z))
+        return v202.Position - (v17.hand + cfg.pos), (Vector3.new(x, y, z))
     end
 
     blockP, blockR = asOffsets(cfg.blockFrame)
     drawP, drawR = asOffsets(cfg.drawFrame)
-    local v205 = 0
-    brace3 = v205
+    local v206 = 0
+    brace3 = v206
 
-    for _, v207 in corners do
-        brace3 = math.max(brace3, v207.Z)
+    for _, v208 in corners do
+        brace3 = math.max(brace3, v208.Z)
     end
 
-    local v208 = {model = v117, gripInv = v165:Inverse(), pivotRel = v127.CFrame:ToObjectSpace(v117:GetPivot()), kind = kind, cfg = cfg, id = id, key = key, style = style, styleRot = styleRot, norm = norm, bladeLen = v171, blockP = blockP, blockR = blockR, drawP = drawP, drawR = drawR, brace = brace3}
+    local v209 = {model = v117, gripInv = v166:Inverse(), pivotRel = v127.CFrame:ToObjectSpace(v117:GetPivot()), kind = kind, cfg = cfg, id = id, key = key, style = style, styleRot = styleRot, norm = norm, bladeLen = v172, blockP = blockP, blockR = blockR, drawP = drawP, drawR = drawR, brace = brace3}
     local clips = BladeClips.SETS[kind] or ItemClips.For(id, kind)
-    v208.clips = clips
+    v209.clips = clips
     local item = ItemClips.ITEMS[id]
-    v208.drawFrom = item and item.drawFrom or BladeClips.DRAW[kind] or ItemClips.DRAW[kind]
-    v208.corners = corners
+    v209.drawFrom = item and item.drawFrom or BladeClips.DRAW[kind] or ItemClips.DRAW[kind]
+    v209.corners = corners
 
-    if v190 and v190:IsA("Attachment") then
-        v137 = v190
+    if v191 and v191:IsA("Attachment") then
+        v137 = v191
     else
         v137 = if tip and tip:IsA("Attachment") then tip else nil
     end
 
-    v208.muzzle = v137
-    v208.tipAtt = if tip and tip:IsA("Attachment") then tip else nil
-    v208.gripAtt = if rightGripAttachment2 and rightGripAttachment2:IsA("Attachment") then rightGripAttachment2 else nil
-    v208.pan = pan2
-    v208.hammer = hammerOf(v117, v127)
-    v208.frizzen = hammerOf(v117, v127, "Frizzen", "FrizzenPivot", "Open")
-    local v211 = if v190 and v190:IsA("Attachment") then v190 else nil
-    v208.rod = rodOf(v117, v127, v211)
-    local v212 = if id == "longbow" then v117:FindFirstChild("Neon", true) else nil
-    v208.inlay = v212 and v212:IsA("BasePart") and {part = v212, rest = v212.Color} or nil
-    local strip2 = v117:FindFirstChild("Strip", true)
+    v209.muzzle = v137
+    v209.tipAtt = if tip and tip:IsA("Attachment") then tip else nil
+    v209.gripAtt = if rightGripAttachment2 and rightGripAttachment2:IsA("Attachment") then rightGripAttachment2 else nil
+    v209.pan = pan2
+    v209.hammer = hammerOf(v117, v127)
+    v209.frizzen = hammerOf(v117, v127, "Frizzen", "FrizzenPivot", "Open")
+    local v212 = if v191 and v191:IsA("Attachment") then v191 else nil
+    v209.rod = rodOf(v117, v127, v212)
+    local v213 = if id == "longbow" then v117:FindFirstChild("Neon", true) else nil
 
-    if strip2 and strip2:IsA("BasePart") then
-        strip2.Transparency = 0
-        strip3 = {part = strip2, size = strip2.Size, rest = v127.CFrame:ToObjectSpace(strip2.CFrame)}
+    if not v213 or not v213:IsA("BasePart") then
+        inlay = nil
     else
-        strip3 = nil
+        local surfaceAppearance = v213:FindFirstChildOfClass("SurfaceAppearance")
+
+        if surfaceAppearance
+            and pcall(
+                function()
+                    --[[
+                      line: 834
+                      upvalues:
+                        surfaceAppearance (copy, index: 1)
+                    ]]
+                    return surfaceAppearance.Color
+                end
+            )
+        then
+            inlay = {part = v213, rest = Color3.new(0.85, 0.85, 0.85), sa = surfaceAppearance}
+        else
+            inlay = {part = v213, rest = v213.Color}
+        end
     end
 
-    v208.strip = strip3
-    local stone = v117:FindFirstChild("Stone", true)
-    v208.stone = if stone and stone:IsA("BasePart") then stone else nil
+    v209.inlay = inlay
+    local v215 = v127:FindFirstChild("ArrowTip", true)
+    v209.arrowTip = if v215 and v215:IsA("Attachment") then v215 else nil
+    v215 = v117:FindFirstChild("Strip", true)
 
-    local function pt(a216)
+    if v215 and v215:IsA("BasePart") then
+        v215.Transparency = 0
+        strip2 = {part = v215, size = v215.Size, rest = v127.CFrame:ToObjectSpace(v215.CFrame)}
+    else
+        strip2 = nil
+    end
+
+    v209.strip = strip2
+    local stone = v117:FindFirstChild("Stone", true)
+    v209.stone = if stone and stone:IsA("BasePart") then stone else nil
+
+    local function pt(a218)
         --[[
           name: pt
-          line: 840
+          line: 858
           upvalues:
             v127 (copy, index: 1)
             norm (copy, index: 2)
-            v165 (copy, index: 3)
+            v166 (copy, index: 3)
         ]]
-        local v217 = v127:FindFirstChild(a216)
+        local v219 = v127:FindFirstChild(a218)
 
-        if v217 and v217:IsA("Attachment") then
-            return ((norm * v165:Inverse()):PointToWorldSpace(v217.Position))
+        if v219 and v219:IsA("Attachment") then
+            return ((norm * v166:Inverse()):PointToWorldSpace(v219.Position))
         end
 
         return nil
     end
 
     local nockTop = v127:FindFirstChild("NockTop")
-    local v219 = if nockTop and nockTop:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(nockTop.Position) else nil
+    local v221 = if nockTop and nockTop:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(nockTop.Position) else nil
     local nockBottom = v127:FindFirstChild("NockBottom")
-    local v221 = if nockBottom and nockBottom:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(nockBottom.Position) else nil
+    local v223 = if nockBottom and nockBottom:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(nockBottom.Position) else nil
     local brace = v127:FindFirstChild("Brace")
-    local v223 = if brace and brace:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(brace.Position) else nil
+    local v225 = if brace and brace:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(brace.Position) else nil
     local nockPoint = v127:FindFirstChild("NockPoint")
-    local v225 = if nockPoint and nockPoint:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(nockPoint.Position) else nil
+    local v227 = if nockPoint and nockPoint:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(nockPoint.Position) else nil
     local rest = v127:FindFirstChild("Rest")
-    local v227 = if rest and rest:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(rest.Position) else nil
-    v208.bow = v219
-        and v221
+    local v229 = if rest and rest:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(rest.Position) else nil
+    v209.bow = v221
         and v223
         and v225
         and v227
-        and {top = v219, bottom = v221, brace = v223, nock = v225, rest = v227}
+        and v229
+        and {top = v221, bottom = v223, brace = v225, nock = v227, rest = v229}
         or nil
 
-    local function pt2(a229)
+    local function pt2(a231)
         --[[
           name: pt
-          line: 850
+          line: 868
           upvalues:
             v127 (copy, index: 1)
             norm (copy, index: 2)
-            v165 (copy, index: 3)
+            v166 (copy, index: 3)
         ]]
-        local v230 = v127:FindFirstChild(a229)
+        local v232 = v127:FindFirstChild(a231)
 
-        if v230 and v230:IsA("Attachment") then
-            return ((norm * v165:Inverse()):PointToWorldSpace(v230.Position))
+        if v232 and v232:IsA("Attachment") then
+            return ((norm * v166:Inverse()):PointToWorldSpace(v232.Position))
         end
 
         return nil
     end
 
     local stringLeft = v127:FindFirstChild("StringLeft")
-    local v232 = if stringLeft and stringLeft:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(stringLeft.Position) else nil
+    local v234 = if stringLeft and stringLeft:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(stringLeft.Position) else nil
     local stringRight = v127:FindFirstChild("StringRight")
-    local v234 = if stringRight and stringRight:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(stringRight.Position) else nil
+    local v236 = if stringRight and stringRight:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(stringRight.Position) else nil
     local nut = v127:FindFirstChild("Nut")
-    local v236 = if nut and nut:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(nut.Position) else nil
+    local v238 = if nut and nut:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(nut.Position) else nil
     local brace2 = v127:FindFirstChild("Brace")
-    local v238 = if brace2 and brace2:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(brace2.Position) else nil
-    v208.xbow = kind == "Crossbow"
-        and v232
+    local v240 = if brace2 and brace2:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(brace2.Position) else nil
+    v209.xbow = kind == "Crossbow"
         and v234
         and v236
         and v238
-        and {left = v232, right = v234, nut = v236, brace = v238}
+        and v240
+        and {left = v234, right = v236, nut = v238, brace = v240}
         or nil
-    v208.tipCanon = if tip and tip:IsA("Attachment") then (norm * v165:Inverse()):PointToWorldSpace(tip.Position) else nil
-    v208.handle = v127
-    v208.leftFist = leftFist
-    v208.viewStrings = viewStrings
-    v208.viewStringBase = if viewStrings then viewStrings[1].Size else nil
-    v208.wallDist = v198 + v175 + v17.wallMargin
-    v208.wallRot = math.min(v17.wallRotMax, math.deg((math.asin((math.clamp(v175 / math.max(cfg.len, 0.05), 0, 1))))) + 12) * 0.017453292519943295
+    v209.tipCanon = if tip and tip:IsA("Attachment") then (norm * v166:Inverse()):PointToWorldSpace(tip.Position) else nil
+    v209.handle = v127
+    v209.leftFist = leftFist
+    v209.viewStrings = viewStrings
+    v209.viewStringBase = if viewStrings then viewStrings[1].Size else nil
+    v209.wallDist = v199 + v176 + v17.wallMargin
+    v209.wallRot = math.min(v17.wallRotMax, math.deg((math.asin((math.clamp(v176 / math.max(cfg.len, 0.05), 0, 1))))) + 12) * 0.017453292519943295
 
     if leftFist then
         leftFist.part.Parent = v117
     end
 
     v117.Name = "TribesViewModel_" .. id
-    v21[key] = v208
+    v21[key] = v209
 
-    return v208
+    return v209
 end
 
 local spring = Spring.new(Vector3.new(0, 0, 0), v17.poseHz, v17.poseDamp)
@@ -848,7 +875,7 @@ local spring8 = Spring.new(Vector3.new(0, 0, 0), v17.mvHz, v17.mvDamp)
 local spring9 = Spring.new(Vector3.new(0, 0, 0), v17.kickHz, v17.kickDamp)
 local spring10 = Spring.new(Vector3.new(0, 0, 0), v17.kickHz, v17.kickDamp)
 local spring11 = Spring.new(0, v17.equipHz, v17.equipDamp)
-local v250 = {
+local v252 = {
     shown = nil,
     wantId = nil,
     dropAt = nil,
@@ -961,7 +988,7 @@ local spring15 = Spring.new(Vector3.new(0, 0, 0), v17.retHz, v17.retDamp)
 local function resetState()
     --[[
       name: resetState
-      line: 980
+      line: 998
       upvalues:
         spring (copy, index: 1)
         spring2 (copy, index: 2)
@@ -976,7 +1003,7 @@ local function resetState()
         spring11 (copy, index: 11)
         spring12 (copy, index: 12)
         spring15 (copy, index: 13)
-        v250 (copy, index: 14)
+        v252 (copy, index: 14)
         BladeSmear (copy, index: 15)
         ViewFx (copy, index: 16)
     ]]
@@ -993,92 +1020,92 @@ local function resetState()
     spring11:Snap(0)
     spring12:Snap(Vector3.new(0, 0, 0))
     spring15:Snap(Vector3.new(0, 0, 0))
-    v250.action = nil
-    v250.clip = nil
-    v250.lastFrame = nil
-    v250.frame = nil
-    v250.spark = false
-    v250.rawVel = nil
-    v250.leftLast = nil
-    v250.leftFromVel = nil
-    v250.leftVel = nil
-    v250.leftFrame = nil
-    v250.leftOut = false
-    v250.leftVanishAt = nil
-    v250.leftCatchT = -10
-    v250.leftOutAt = -10
-    v250.leftSeenOut = false
-    v250.lastLungeT = nil
-    v250.lastLungeName = nil
-    v250.refreshGlintAt = nil
-    v250.refreshFF = nil
-    v250.clipName = nil
-    v250.pendingDraw = nil
-    v250.vanishAt = nil
-    v250.drawHold = 0
-    v250.drawHalf = false
-    v250.drawFull = false
-    v250.nocked = true
-    v250.nockT0 = -10
-    v250.shotN = 0
-    v250.looseAt = nil
-    v250.windHold = 0
-    v250.windK = 0
-    v250.windFull = false
-    v250.windHalf = false
-    v250.throwN = 0
-    v250.bite = 0
-    v250.stringV = 0
-    v250.stringT0 = -10
-    v250.stripV = 0.25
-    v250.useOutUntil = nil
-    v250.spinA = 0
-    v250.spinT0 = -10
-    table.clear(v250.fxQueue)
+    v252.action = nil
+    v252.clip = nil
+    v252.lastFrame = nil
+    v252.frame = nil
+    v252.spark = false
+    v252.rawVel = nil
+    v252.leftLast = nil
+    v252.leftFromVel = nil
+    v252.leftVel = nil
+    v252.leftFrame = nil
+    v252.leftOut = false
+    v252.leftVanishAt = nil
+    v252.leftCatchT = -10
+    v252.leftOutAt = -10
+    v252.leftSeenOut = false
+    v252.lastLungeT = nil
+    v252.lastLungeName = nil
+    v252.refreshGlintAt = nil
+    v252.refreshFF = nil
+    v252.clipName = nil
+    v252.pendingDraw = nil
+    v252.vanishAt = nil
+    v252.drawHold = 0
+    v252.drawHalf = false
+    v252.drawFull = false
+    v252.nocked = true
+    v252.nockT0 = -10
+    v252.shotN = 0
+    v252.looseAt = nil
+    v252.windHold = 0
+    v252.windK = 0
+    v252.windFull = false
+    v252.windHalf = false
+    v252.throwN = 0
+    v252.bite = 0
+    v252.stringV = 0
+    v252.stringT0 = -10
+    v252.stripV = 0.25
+    v252.useOutUntil = nil
+    v252.spinA = 0
+    v252.spinT0 = -10
+    table.clear(v252.fxQueue)
     BladeSmear.Hide()
     ViewFx.Hide()
-    v250.embers = false
-    v250.fuse = 0
-    v250.block = false
-    v250.parry = false
-    v250.charge = false
-    v250.draw = false
-    v250.wind = false
-    v250.use = false
-    v250.reload = false
-    v250.dropAt = nil
-    v250.hiddenUntil = 0
-    v250.lastYaw = nil
-    v250.lastPitch = nil
-    v250.lastRootY = nil
-    v250.vy = 0
-    v250.minVy = 0
-    v250.grounded = true
+    v252.embers = false
+    v252.fuse = 0
+    v252.block = false
+    v252.parry = false
+    v252.charge = false
+    v252.draw = false
+    v252.wind = false
+    v252.use = false
+    v252.reload = false
+    v252.dropAt = nil
+    v252.hiddenUntil = 0
+    v252.lastYaw = nil
+    v252.lastPitch = nil
+    v252.lastRootY = nil
+    v252.vy = 0
+    v252.minVy = 0
+    v252.grounded = true
 end
 
-local function startAction(action, a258, a259)
+local function startAction(action, a260, a261)
     --[[
       name: startAction
-      line: 1018
+      line: 1036
       upvalues:
         v20 (copy, index: 1)
-        v250 (copy, index: 2)
+        v252 (copy, index: 2)
     ]]
-    local v260 = v20[action]
-    if not v260 then
+    local v262 = v20[action]
+    if not v262 then
         return
     end
 
-    v250.action = action
-    v250.actT0 = v250.now
-    v250.actDur = a258 or v260.dur
-    v250.actMirror = a259 or 1
+    v252.action = action
+    v252.actT0 = v252.now
+    v252.actDur = a260 or v262.dur
+    v252.actMirror = a261 or 1
 end
 
 local function rise()
     --[[
       name: rise
-      line: 1029
+      line: 1047
       upvalues:
         spring11 (copy, index: 1)
     ]]
@@ -1087,32 +1114,32 @@ local function rise()
     spring11.target = 0
 end
 
-local function startClip(clipName, a264: number?, a265, a266)
+local function startClip(clipName, a266: number?, a267, a268)
     --[[
       name: startClip
-      line: 1035
+      line: 1053
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
         spring12 (copy, index: 2)
         spring15 (copy, index: 3)
     ]]
-    local clip = if const v267 = if v250.shown then v250.shown.clips else nil then v267[clipName] else nil
+    local clip = if const v269 = if v252.shown then v252.shown.clips else nil then v269[clipName] else nil
 
     if not clip then
         return false
     end
 
-    v250.clip = clip
-    v250.clipName = clipName
-    v250.clipFx = 1
-    v250.clipFrom = a265 or v250.lastFrame or v250.restFrame
-    v250.clipFromVel = if a265 then nil else v250.rawVel
-    v250.leftFrom = a265 or v250.leftLast or v250.restFrame
-    v250.leftFromVel = if a265 then nil else v250.leftVel
-    local lastFrameT = v250.lastFrameT
-    v250.clipT0 = if not a265 and v250.lastFrame and 0 <= v250.now - lastFrameT and v250.now - lastFrameT < 0.1 then lastFrameT else v250.now
-    v250.clipScale = a266
-        or (if a264 and 0 < a264 and 0 < clip.contact then math.clamp(a264 / clip.contact, 0.6, 1.8) else 1)
+    v252.clip = clip
+    v252.clipName = clipName
+    v252.clipFx = 1
+    v252.clipFrom = a267 or v252.lastFrame or v252.restFrame
+    v252.clipFromVel = if a267 then nil else v252.rawVel
+    v252.leftFrom = a267 or v252.leftLast or v252.restFrame
+    v252.leftFromVel = if a267 then nil else v252.leftVel
+    local lastFrameT = v252.lastFrameT
+    v252.clipT0 = if not a267 and v252.lastFrame and 0 <= v252.now - lastFrameT and v252.now - lastFrameT < 0.1 then lastFrameT else v252.now
+    v252.clipScale = a268
+        or (if a266 and 0 < a266 and 0 < clip.contact then math.clamp(a266 / clip.contact, 0.6, 1.8) else 1)
     spring12:Snap(Vector3.new(0, 0, 0))
     spring15:Snap(Vector3.new(0, 0, 0))
 
@@ -1122,39 +1149,39 @@ end
 local function hasClip(clipKey)
     --[[
       name: hasClip
-      line: 1060
+      line: 1078
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
     ]]
-    local shown = v250.shown
+    local shown = v252.shown
     return shown ~= nil and shown.clips ~= nil and (shown.clips[clipKey] ~= nil)
 end
 
-local function clipTime(a274)
+local function clipTime(a276)
     --[[
       name: clipTime
-      line: 1066
+      line: 1084
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
     ]]
-    return a274 - v250.clipT0
+    return a276 - v252.clipT0
 end
 
-local function smooth(a276: number)
+local function smooth(a278: number)
     --[[
       name: smooth
-      line: 1073
+      line: 1091
     ]]
-    local clampedValue = math.clamp(a276, 0, 1)
+    local clampedValue = math.clamp(a278, 0, 1)
     return clampedValue * clampedValue * (3 - (clampedValue * 2))
 end
 
-local function onEvent(a279, options)
+local function onEvent(a281, options)
     --[[
       name: onEvent
-      line: 1078
+      line: 1096
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
         BladeClips (copy, index: 2)
         ItemClips (copy, index: 3)
         startClip (copy, index: 4)
@@ -1165,270 +1192,270 @@ local function onEvent(a279, options)
         spring14 (copy, index: 9)
         v17 (copy, index: 10)
     ]]
-    local v281 = options or {}
-    local shown = v250.shown
-    local v283 = if shown then shown.kind else nil
+    local v283 = options or {}
+    local shown = v252.shown
+    local v285 = if shown then shown.kind else nil
 
-    if a279 == "Swing" then
-        local v284
-        local number = tonumber(v281.step) or 1
-        local finisher = v281.finisher == true
+    if a281 == "Swing" then
+        local v286
+        local number = tonumber(v283.step) or 1
+        local finisher = v283.finisher == true
 
-        if v283 == "Sword" then
-            v284 = BladeClips.Pick(v283, number, finisher)
-        elseif v283 == "Dagger" then
-            v284 = BladeClips.Pick(v283, number, finisher)
-        elseif v283 then
+        if v285 == "Sword" then
+            v286 = BladeClips.Pick(v285, number, finisher)
+        elseif v285 == "Dagger" then
+            v286 = BladeClips.Pick(v285, number, finisher)
+        elseif v285 then
             local pick = ItemClips.Pick
-            local v288 = v281.oneHanded == true or v250.leftOut
-            v284 = pick(v283, number, finisher, v288)
+            local v290 = v283.oneHanded == true or v252.leftOut
+            v286 = pick(v285, number, finisher, v290)
         else
-            v284 = nil
+            v286 = nil
         end
 
-        if v283 == "Shield" and v284 == "bash" then
-            v250.shotN += 1
+        if v285 == "Shield" and v286 == "bash" then
+            v252.shotN += 1
 
-            if v250.shotN % 2 == 0 then
-                local shown2 = v250.shown
+            if v252.shotN % 2 == 0 then
+                local shown2 = v252.shown
 
                 if shown2 ~= nil and shown2.clips ~= nil and shown2.clips.bash2 ~= nil then
-                    v284 = "bash2"
+                    v286 = "bash2"
                 end
             end
         end
 
-        if v284 and startClip(v284, (tonumber(v281.hitDelay))) then
+        if v286 and startClip(v286, (tonumber(v283.hitDelay))) then
             return
         end
 
-        if v283 == "Shield" then
+        if v285 == "Shield" then
             local stab = v20.stab
             if not stab then
                 return
             end
 
-            v250.action = "stab"
-            v250.actT0 = v250.now
-            v250.actDur = stab.dur
-            v250.actMirror = 1
+            v252.action = "stab"
+            v252.actT0 = v252.now
+            v252.actDur = stab.dur
+            v252.actMirror = 1
 
             return
         end
 
-        if v283 == "Axe" then
+        if v285 == "Axe" then
             local chop = v20.chop
             if not chop then
                 return
             end
 
-            v250.action = "chop"
-            v250.actT0 = v250.now
-            v250.actDur = chop.dur
-            v250.actMirror = 1
+            v252.action = "chop"
+            v252.actT0 = v252.now
+            v252.actDur = chop.dur
+            v252.actMirror = 1
 
             return
         end
 
-        if v283 == "Club" then
+        if v285 == "Club" then
             local smash = v20.smash
             if not smash then
                 return
             end
 
-            v250.action = "smash"
-            v250.actT0 = v250.now
-            v250.actDur = smash.dur
-            v250.actMirror = 1
+            v252.action = "smash"
+            v252.actT0 = v252.now
+            v252.actDur = smash.dur
+            v252.actMirror = 1
 
             return
         end
 
-        if v283 == "Spear" then
+        if v285 == "Spear" then
             local thrust = v20.thrust
             if not thrust then
                 return
             end
 
-            v250.action = "thrust"
-            v250.actT0 = v250.now
-            v250.actDur = thrust.dur
-            v250.actMirror = 1
+            v252.action = "thrust"
+            v252.actT0 = v252.now
+            v252.actDur = thrust.dur
+            v252.actMirror = 1
         end
-    elseif a279 == "Parry" then
-        local parry = v250.parry
-        v250.parry = v281.on == true
+    elseif a281 == "Parry" then
+        local parry = v252.parry
+        v252.parry = v283.on == true
 
-        if v250.parry and not parry then
+        if v252.parry and not parry then
             startClip("parry_in")
             return
         end
 
-        if parry and not v250.parry then
+        if parry and not v252.parry then
             startClip("parry_out")
         end
-    elseif a279 == "Parried" then
-        v250.parry = false
+    elseif a281 == "Parried" then
+        v252.parry = false
 
         if not startClip("parry_hit") then
             spring9:Impulse(Vector3.new(0.029999999329447746, -0.03999999910593033, 0.07999999821186066))
         end
     else
-        if a279 == "Hurl" then
-            local v295 = if shown and shown.clips then shown.clips.throw else nil
+        if a281 == "Hurl" then
+            local v297 = if shown and shown.clips then shown.clips.throw else nil
 
-            if v295 and startClip("throw") then
-                v250.leftVanishAt = v250.now + ((v295.vanishLeft or 0.06) * v250.clipScale)
+            if v297 and startClip("throw") then
+                v252.leftVanishAt = v252.now + ((v297.vanishLeft or 0.06) * v252.clipScale)
                 return
             end
 
-            v250.leftOut, v250.leftOutAt = true, v250.now
+            v252.leftOut, v252.leftOutAt = true, v252.now
 
             return
         end
 
-        if a279 == "Catch" then
-            if v250.leftOut or v250.leftVanishAt then
-                v250.leftOut = false
-                v250.leftVanishAt = nil
-                v250.leftSeenOut = false
-                v250.leftCatchT = v250.now
+        if a281 == "Catch" then
+            if v252.leftOut or v252.leftVanishAt then
+                v252.leftOut = false
+                v252.leftVanishAt = nil
+                v252.leftSeenOut = false
+                v252.leftCatchT = v252.now
             end
-        elseif a279 == "Block" then
-            local block = v250.block
-            v250.block = v281.on == true
+        elseif a281 == "Block" then
+            local block = v252.block
+            v252.block = v283.on == true
 
-            if v250.block and not block then
+            if v252.block and not block then
                 startClip("block_in")
                 return
             end
 
-            if block and not v250.block then
+            if block and not v252.block then
                 startClip("block_out")
             end
         else
-            if a279 == "Charge" then
-                v250.charge = v281.on == true
-                v250.chargeT0, v250.chargeTime = v250.now, tonumber(v281.time) or 0.6
-                v250.chargeFull = false
+            if a281 == "Charge" then
+                v252.charge = v283.on == true
+                v252.chargeT0, v252.chargeTime = v252.now, tonumber(v283.time) or 0.6
+                v252.chargeFull = false
 
                 return
             end
 
-            if a279 == "Heavy" then
-                v250.charge = false
+            if a281 == "Heavy" then
+                v252.charge = false
 
-                if not startClip("heavy", (tonumber(v281.hitDelay))) then
+                if not startClip("heavy", (tonumber(v283.hitDelay))) then
                     local heavy = v20.heavy
                     if not heavy then
                         return
                     end
 
-                    v250.action = "heavy"
-                    v250.actT0 = v250.now
-                    v250.actDur = heavy.dur
-                    v250.actMirror = 1
+                    v252.action = "heavy"
+                    v252.actT0 = v252.now
+                    v252.actDur = heavy.dur
+                    v252.actMirror = 1
                 end
-            elseif a279 == "Lunge" then
-                v250.charge = false
-                local number = tonumber(v281.time) or 0.25
-                local v299 = "lunge"
-                local shown3 = v250.shown
+            elseif a281 == "Lunge" then
+                v252.charge = false
+                local number = tonumber(v283.time) or 0.25
+                local v301 = "lunge"
+                local shown3 = v252.shown
 
                 if shown3 ~= nil and shown3.clips ~= nil and shown3.clips.lunge_b ~= nil then
-                    local v301 = v250.now - v250.clipT0
-                    local v302 = not v250.lastLungeT and math.huge or v250.now - v250.lastLungeT
+                    local v303 = v252.now - v252.clipT0
+                    local v304 = not v252.lastLungeT and math.huge or v252.now - v252.lastLungeT
 
-                    if v250.clipName == "sweep_r" and v301 < 0.45
-                        or ((v250.clipName == "lunge" or v250.clipName == "lunge_c")
-                            and 0.22 < v301
-                            and v301 < 0.34)
+                    if v252.clipName == "sweep_r" and v303 < 0.45
+                        or ((v252.clipName == "lunge" or v252.clipName == "lunge_c")
+                            and 0.22 < v303
+                            and v303 < 0.34)
                     then
-                        v299 = "lunge_b"
-                    elseif 0 <= v302 and v302 < 1.5 and v250.lastLungeName == "lunge" then
-                        local shown4 = v250.shown
+                        v301 = "lunge_b"
+                    elseif 0 <= v304 and v304 < 1.5 and v252.lastLungeName == "lunge" then
+                        local shown4 = v252.shown
 
                         if shown4 ~= nil and shown4.clips ~= nil and shown4.clips.lunge_c ~= nil then
-                            v299 = "lunge_c"
+                            v301 = "lunge_c"
                         end
                     end
                 end
 
-                v250.lastLungeT = v250.now
-                v250.lastLungeName = v299
-                local lungeRef = v250.shown
-                    and v250.shown.clips
-                    and v250.shown.clips[v299]
-                    and v250.shown.clips[v299].lungeRef
+                v252.lastLungeT = v252.now
+                v252.lastLungeName = v301
+                local lungeRef = v252.shown
+                    and v252.shown.clips
+                    and v252.shown.clips[v301]
+                    and v252.shown.clips[v301].lungeRef
                     or 0.24
 
-                if v250.refreshGlintAt or v250.refreshFF then
-                    v250.refreshGlintAt = v250.now
+                if v252.refreshGlintAt or v252.refreshFF then
+                    v252.refreshGlintAt = v252.now
                 end
 
-                v250.refreshFF = nil
+                v252.refreshFF = nil
 
-                if not startClip(v299, nil, nil, (math.clamp(number / lungeRef, 0.6, 2))) then
-                    local v305 = number + 0.3
+                if not startClip(v301, nil, nil, (math.clamp(number / lungeRef, 0.6, 2))) then
+                    local v307 = number + 0.3
                     local lunge = v20.lunge
                     if not lunge then
                         return
                     end
 
-                    v250.action = "lunge"
-                    v250.actT0 = v250.now
-                    v250.actDur = v305 or lunge.dur
-                    v250.actMirror = 1
+                    v252.action = "lunge"
+                    v252.actT0 = v252.now
+                    v252.actDur = v307 or lunge.dur
+                    v252.actMirror = 1
                 end
             else
-                if a279 == "Refresh" then
-                    local clip = v250.clip
+                if a281 == "Refresh" then
+                    local clip = v252.clip
 
                     if not clip
                         or not clip.refreshAt
-                        or not v250.clipScale
-                        or not ((v250.now - v250.clipT0) / v250.clipScale < clip.refreshAt)
+                        or not v252.clipScale
+                        or not ((v252.now - v252.clipT0) / v252.clipScale < clip.refreshAt)
                     then
-                        v250.refreshGlintAt = v250.now
+                        v252.refreshGlintAt = v252.now
                         return
                     end
 
-                    v250.refreshFF = clip.refreshAt
-                    v250.refreshGlintAt = nil
+                    v252.refreshFF = clip.refreshAt
+                    v252.refreshGlintAt = nil
 
                     return
                 end
 
-                if a279 == "Draw" then
-                    v250.draw = v281.on == true
-                    v250.drawT0, v250.drawTime = v250.now, math.max(0.1, (tonumber(v281.time) or 1))
+                if a281 == "Draw" then
+                    v252.draw = v283.on == true
+                    v252.drawT0, v252.drawTime = v252.now, math.max(0.1, (tonumber(v283.time) or 1))
 
-                    if v250.draw then
+                    if v252.draw then
                         local arrow
 
-                        if type(v281.arrow) ~= "string" then
+                        if type(v283.arrow) ~= "string" then
                             arrow = "Arrow"
                         else
-                            arrow = v281.arrow
+                            arrow = v283.arrow
                         end
 
-                        v250.arrowKind = arrow
-                        v250.drawHalf = false
-                        v250.drawFull = false
-                        v250.drawHold = 0
+                        v252.arrowKind = arrow
+                        v252.drawHalf = false
+                        v252.drawFull = false
+                        v252.drawHold = 0
 
-                        if not v250.nocked then
-                            v250.nocked, v250.nockT0 = true, v250.now
+                        if not v252.nocked then
+                            v252.nocked, v252.nockT0 = true, v252.now
                         end
 
                         startClip("nock")
                     end
-                elseif a279 == "Release" then
+                elseif a281 == "Release" then
                     local kick
-                    v250.draw = false
-                    v250.nocked = false
-                    v250.drawHold = v250.now + 0.16
-                    local clampedValue = math.clamp((tonumber(v281.charge) or 1), 0.2, 1)
+                    v252.draw = false
+                    v252.nocked = false
+                    v252.drawHold = v252.now + 0.16
+                    local clampedValue = math.clamp((tonumber(v283.charge) or 1), 0.2, 1)
 
                     if not shown or not shown.cfg.kick then
                         kick = 1
@@ -1436,69 +1463,69 @@ local function onEvent(a279, options)
                         kick = shown.cfg.kick
                     end
 
-                    local v311 = clampedValue * kick
+                    local v313 = clampedValue * kick
 
                     if not startClip("release") then
-                        spring9:Impulse(Vector3.new(0, 0.20000000298023224, 1.2000000476837158) * v311)
-                        spring10:Impulse((Vector3.new(120, 0, 0) * v311) * 0.017453292519943295)
+                        spring9:Impulse(Vector3.new(0, 0.20000000298023224, 1.2000000476837158) * v313)
+                        spring10:Impulse((Vector3.new(120, 0, 0) * v313) * 0.017453292519943295)
                     end
                 else
-                    if a279 == "Fire" then
-                        v250.boltIn = false
-                        v250.stringV, v250.stringT0 = 1, v250.now
-                        v250.hammerTarget = 1
+                    if a281 == "Fire" then
+                        v252.boltIn = false
+                        v252.stringV, v252.stringT0 = 1, v252.now
+                        v252.hammerTarget = 1
                         spring13.velocity = 30
-                        v250.frizzenTarget = 1
+                        v252.frizzenTarget = 1
                         spring14.velocity = 22
-                        local v312 = (v250.clipName == "draw" or v250.clipName == "redraw")
-                            and v250.clip ~= nil
-                            and v250.now - v250.clipT0 < (v250.clip.release * v250.clipScale) * 0.7
+                        local v314 = (v252.clipName == "draw" or v252.clipName == "redraw")
+                            and v252.clip ~= nil
+                            and v252.now - v252.clipT0 < (v252.clip.release * v252.clipScale) * 0.7
                         local kick
-                        local v314 = false
+                        local v316 = false
 
-                        if v312 then
-                            table.insert(v250.fxQueue, "muzzle")
+                        if v314 then
+                            table.insert(v252.fxQueue, "muzzle")
                         end
 
-                        local v315 = v250
-                        v315.shotN += 1
+                        local v317 = v252
+                        v317.shotN += 1
 
-                        if not v312 and startClip("fire") then
-                            local vector3 = ({Musket = Vector3.new(160, 80, 280), Blunderbuss = Vector3.new(220, 80, 260), Pistol = Vector3.new(340, 60, 220), Crossbow = Vector3.new(130, 50, 90)})[v283
+                        if not v314 and startClip("fire") then
+                            local vector3 = ({Musket = Vector3.new(160, 80, 280), Blunderbuss = Vector3.new(220, 80, 260), Pistol = Vector3.new(340, 60, 220), Crossbow = Vector3.new(130, 50, 90)})[v285
                                 or ""]
                                 or Vector3.new(150, 60, 150)
-                            local random = Random.new((v250.shotN * 7919) + 17)
+                            local random = Random.new((v252.shotN * 7919) + 17)
                             spring10:Impulse(Vector3.new(random:NextNumber(-1, 1) * vector3.X, random:NextNumber(-1, 1) * vector3.Y, random:NextNumber(-1, 1) * vector3.Z) * 0.017453292519943295)
 
                             return
                         end
 
-                        local v318 = (tonumber(v281.kick) or 2) / 3
+                        local v320 = (tonumber(v283.kick) or 2) / 3
 
                         if shown then
                             if shown.cfg.kick then
                                 kick = shown.cfg.kick
                             else
-                                v314 = true
+                                v316 = true
                             end
                         else
-                            v314 = true
+                            v316 = true
                         end
 
-                        if v314 then
+                        if v316 then
                             kick = 1
                         end
 
-                        local v319 = math.min(v318 * kick, 3.5)
-                        spring9:Impulse(Vector3.new(0, 0.5, 3) * v319)
-                        spring10:Impulse((Vector3.new(420, (math.random() - 0.5) * 40, (math.random() - 0.5) * 40) * v319) * 0.017453292519943295)
+                        local v321 = math.min(v320 * kick, 3.5)
+                        spring9:Impulse(Vector3.new(0, 0.5, 3) * v321)
+                        spring10:Impulse((Vector3.new(420, (math.random() - 0.5) * 40, (math.random() - 0.5) * 40) * v321) * 0.017453292519943295)
 
                         return
                     end
 
-                    if a279 == "Reload" then
+                    if a281 == "Reload" then
                         local reload
-                        local reloadTime = math.max(0.2, (tonumber(v281.time) or 1.2))
+                        local reloadTime = math.max(0.2, (tonumber(v283.time) or 1.2))
 
                         if shown then
                             if shown.clips then
@@ -1511,144 +1538,144 @@ local function onEvent(a279, options)
                         end
 
                         if not reload then
-                            v250.reload = true
-                            v250.reloadT0 = v250.now
-                            v250.reloadTime = reloadTime
+                            v252.reload = true
+                            v252.reloadT0 = v252.now
+                            v252.reloadTime = reloadTime
 
                             return
                         end
 
-                        local v322 = reload.span or reload.release
-                        startClip("reload", nil, nil, (math.clamp(reloadTime / v322, 0.35, 2.5)))
+                        local v324 = reload.span or reload.release
+                        startClip("reload", nil, nil, (math.clamp(reloadTime / v324, 0.35, 2.5)))
 
                         return
                     end
 
-                    if a279 == "ReloadEnd" then
-                        v250.reload = false
+                    if a281 == "ReloadEnd" then
+                        v252.reload = false
                         return
                     end
 
-                    if a279 ~= "Windup" then
-                        if a279 == "Throw" then
-                            v250.throwN += 1
+                    if a281 ~= "Windup" then
+                        if a281 == "Throw" then
+                            v252.throwN += 1
                             local clipKey = shown
                                 and shown.clips
                                 and shown.clips.throw2
-                                and v250.throwN % 2 == 0
+                                and v252.throwN % 2 == 0
                                 and "throw2"
                                 or "throw"
-                            local v324 = if shown and shown.clips then shown.clips[clipKey] else nil
+                            local v326 = if shown and shown.clips then shown.clips[clipKey] else nil
 
-                            if v250.wind then
+                            if v252.wind then
                                 local vanish
-                                local clampedValue = math.clamp((v250.now - v250.windT0) / v250.windTime, 0, 1)
-                                local clampedValue2 = math.clamp((v250.now - v250.windT0) / 0.12, 0, 1)
-                                local v328 = clampedValue2 * clampedValue2 * (3 - (clampedValue2 * 2)) * 0.75
+                                local clampedValue = math.clamp((v252.now - v252.windT0) / v252.windTime, 0, 1)
+                                local clampedValue2 = math.clamp((v252.now - v252.windT0) / 0.12, 0, 1)
+                                local v330 = clampedValue2 * clampedValue2 * (3 - (clampedValue2 * 2)) * 0.75
                                 local clampedValue3 = math.clamp(clampedValue, 0, 1)
-                                v250.windK = v328 + ((clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))) * 0.25)
-                                local now = v250.now
+                                v252.windK = v330 + ((clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))) * 0.25)
+                                local now = v252.now
 
-                                if v324 and v324.vanish then
-                                    vanish = v324.vanish
+                                if v326 and v326.vanish then
+                                    vanish = v326.vanish
                                 else
                                     vanish = 0.07
                                 end
 
-                                v250.windHold = (now + vanish) + 0.06
+                                v252.windHold = (now + vanish) + 0.06
                             end
 
-                            v250.wind = false
+                            v252.wind = false
 
-                            if v324 and startClip(clipKey) then
-                                if v324.vanish then
-                                    v250.vanishAt = v250.now + (v324.vanish * v250.clipScale)
-                                    v250.hiddenUntil = v250.vanishAt + (ItemClips.HIDE[v283 or ""] or 0.45)
+                            if v326 and startClip(clipKey) then
+                                if v326.vanish then
+                                    v252.vanishAt = v252.now + (v326.vanish * v252.clipScale)
+                                    v252.hiddenUntil = v252.vanishAt + (ItemClips.HIDE[v285 or ""] or 0.45)
 
                                     return
                                 end
 
-                                if v324.loose then
-                                    v250.looseAt = v250.now + (v324.loose * v250.clipScale)
+                                if v326.loose then
+                                    v252.looseAt = v252.now + (v326.loose * v252.clipScale)
                                 end
                             else
                                 if const throw = v20.throw then
-                                    v250.action = "throw"
-                                    v250.actT0 = v250.now
-                                    v250.actDur = throw.dur
-                                    v250.actMirror = 1
+                                    v252.action = "throw"
+                                    v252.actT0 = v252.now
+                                    v252.actDur = throw.dur
+                                    v252.actMirror = 1
                                 end
 
-                                v250.hiddenUntil = v250.now + 0.5
+                                v252.hiddenUntil = v252.now + 0.5
                             end
-                        elseif a279 ~= "Use" then
-                            if a279 == "Place" then
-                                local v332 = if shown and shown.clips then shown.clips.place else nil
+                        elseif a281 ~= "Use" then
+                            if a281 == "Place" then
+                                local v334 = if shown and shown.clips then shown.clips.place else nil
 
-                                if v332 and startClip("place") then
-                                    v250.vanishAt = v250.now + (v332.vanish or 0.2)
-                                    v250.hiddenUntil = v250.vanishAt + (ItemClips.HIDE[v283 or ""] or 0.5)
+                                if v334 and startClip("place") then
+                                    v252.vanishAt = v252.now + (v334.vanish or 0.2)
+                                    v252.hiddenUntil = v252.vanishAt + (ItemClips.HIDE[v285 or ""] or 0.5)
 
                                     return
                                 elseif const place = v20.place then
-                                    v250.action = "place"
-                                    v250.actT0 = v250.now
-                                    v250.actDur = place.dur
-                                    v250.actMirror = 1
+                                    v252.action = "place"
+                                    v252.actT0 = v252.now
+                                    v252.actDur = place.dur
+                                    v252.actMirror = 1
                                 end
 
-                                v250.hiddenUntil = v250.now + 0.6
+                                v252.hiddenUntil = v252.now + 0.6
 
                                 return
                             end
 
-                            if a279 == "Hurt" then
-                                local v334
+                            if a281 == "Hurt" then
+                                local v336
 
-                                if v281.blocked and v250.block and shown then
+                                if v283.blocked and v252.block and shown then
                                     if shown.cfg.blockFrame then
-                                        v250.spark = true
+                                        v252.spark = true
                                     else
-                                        local shown5 = v250.shown
+                                        local shown5 = v252.shown
 
                                         if shown5 ~= nil
                                             and shown5.clips ~= nil
                                             and (shown5.clips.block_hit ~= nil)
                                         then
                                             startClip("block_hit")
-                                            table.insert(v250.fxQueue, "rimspark")
+                                            table.insert(v252.fxQueue, "rimspark")
                                         end
                                     end
                                 end
 
-                                local clampedValue = math.clamp((tonumber(v281.amount) or 10) / 40, 0.2, 1.2)
+                                local clampedValue = math.clamp((tonumber(v283.amount) or 10) / 40, 0.2, 1.2)
 
-                                if v281.blocked then
-                                    v334 = 0.5
+                                if v283.blocked then
+                                    v336 = 0.5
                                 else
-                                    v334 = 1
+                                    v336 = 1
                                 end
 
-                                local v337 = clampedValue * v334
-                                spring10:Impulse(((Vector3.new((math.random() - 0.3) * 2, (math.random() - 0.5) * 2, (math.random() - 0.5) * 2.5) * v17.hurtRot) * v337) * 0.017453292519943295)
-                                spring9:Impulse(Vector3.new(0, -v17.hurtPos, v17.hurtPos * 0.6) * v337)
+                                local v339 = clampedValue * v336
+                                spring10:Impulse(((Vector3.new((math.random() - 0.3) * 2, (math.random() - 0.5) * 2, (math.random() - 0.5) * 2.5) * v17.hurtRot) * v339) * 0.017453292519943295)
+                                spring9:Impulse(Vector3.new(0, -v17.hurtPos, v17.hurtPos * 0.6) * v339)
                             end
                         else
-                            local use = v250.use
-                            v250.use = v281.on == true
-                            v250.useT0, v250.useTime = v250.now, math.max(0.2, (tonumber(v281.time) or 1))
+                            local use = v252.use
+                            v252.use = v283.on == true
+                            v252.useT0, v252.useTime = v252.now, math.max(0.2, (tonumber(v283.time) or 1))
 
-                            if v250.use and not use then
-                                v250.bite = 0
+                            if v252.use and not use then
+                                v252.bite = 0
                                 startClip("use_in")
 
                                 return
                             end
 
-                            if not v250.use and use then
-                                v250.useOutUntil = v250.now + 0.45
+                            if not v252.use and use then
+                                v252.useOutUntil = v252.now + 0.45
 
-                                if not v281.done then
+                                if not v283.done then
                                     startClip("use_out")
                                     return
                                 end
@@ -1656,18 +1683,18 @@ local function onEvent(a279, options)
                                 if not startClip("use_done") then
                                     spring9:Impulse(Vector3.new(0, 0.5, 0))
                                 end
-                            elseif v281.done then
+                            elseif v283.done then
                                 spring9:Impulse(Vector3.new(0, 0.5, 0))
                             end
                         end
                     else
-                        v250.wind = v281.on == true
-                        v250.windFull = false
-                        v250.windHalf = false
-                        v250.windHold = 0
-                        v250.windT0, v250.windTime = v250.now, math.max(0.1, (tonumber(v281.time) or 0.5))
+                        v252.wind = v283.on == true
+                        v252.windFull = false
+                        v252.windHalf = false
+                        v252.windHold = 0
+                        v252.windT0, v252.windTime = v252.now, math.max(0.1, (tonumber(v283.time) or 0.5))
 
-                        if v250.wind then
+                        if v252.wind then
                             startClip("windup")
                         end
                     end
@@ -1677,27 +1704,27 @@ local function onEvent(a279, options)
     end
 end
 
-local function evalKeys(keys, a341)
+local function evalKeys(keys, a343)
     --[[
       name: evalKeys
-      line: 1345
+      line: 1363
     ]]
     local keyKey = #keys
 
-    if a341 <= keys[1][1] then
+    if a343 <= keys[1][1] then
         return keys[1][2], keys[1][3]
     end
 
-    local key, key2, v345, v346
+    local key, key2, v347, v348
 
     for keyKey2 = 1, keyKey - 1 do
         key = keys[keyKey2]
         key2 = keys[keyKey2 + 1]
-        v345 = key[1]
-        v346 = key2[1]
+        v347 = key[1]
+        v348 = key2[1]
 
-        if a341 <= v346 then
-            local clampedValue = math.clamp((a341 - v345) / math.max(v346 - v345, 1e-04), 0, 1)
+        if a343 <= v348 then
+            local clampedValue = math.clamp((a343 - v347) / math.max(v348 - v347, 1e-04), 0, 1)
             local alpha = clampedValue * clampedValue * (3 - (clampedValue * 2))
 
             return key[2]:Lerp(key2[2], alpha), key[3]:Lerp(key2[3], alpha)
@@ -1707,20 +1734,20 @@ local function evalKeys(keys, a341)
     return keys[keyKey][2], keys[keyKey][3]
 end
 
-local function wrap(a351)
+local function wrap(a353)
     --[[
       name: wrap
-      line: 1361
+      line: 1379
     ]]
-    return ((a351 + math.pi) % math.tau) - math.pi
+    return ((a353 + math.pi) % math.tau) - math.pi
 end
 
-local function step(a353)
+local function step(a355)
     --[[
       name: step
-      line: 1367
+      line: 1385
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
         v18 (copy, index: 2)
         v17 (copy, index: 3)
         prepare (copy, index: 4)
@@ -1748,120 +1775,120 @@ local function step(a353)
     ]]
     local wantId
     local lastFrame2
-    local clampedValue = math.clamp(a353.dt, 0.004166666666666667, 0.1)
-    local now = a353.now
-    v250.now = now
+    local clampedValue = math.clamp(a355.dt, 0.004166666666666667, 0.1)
+    local now = a355.now
+    v252.now = now
 
-    if not a353.visible or not a353.id or not a353.kind or not v18[a353.kind] then
+    if not a355.visible or not a355.id or not a355.kind or not v18[a355.kind] then
         wantId = nil
     else
-        wantId = a353.id .. "@" .. (a353.skin or "")
+        wantId = a355.id .. "@" .. (a355.skin or "")
     end
 
-    if wantId ~= v250.wantId then
-        v250.wantId = wantId
+    if wantId ~= v252.wantId then
+        v252.wantId = wantId
 
-        if v250.shown and v250.shown.key ~= wantId and not v250.dropAt then
-            v250.dropAt = now
+        if v252.shown and v252.shown.key ~= wantId and not v252.dropAt then
+            v252.dropAt = now
         end
     end
 
-    if v250.dropAt and v250.shown and v250.shown.key == v250.wantId then
-        v250.dropAt = nil
+    if v252.dropAt and v252.shown and v252.shown.key == v252.wantId then
+        v252.dropAt = nil
     end
 
     do
-        local v358 = if v250.shown then v250.shown.key else nil
+        local v360 = if v252.shown then v252.shown.key else nil
 
         do
-            local v359, v360 = false, false
+            local v361, v362 = false, false
 
-            if v358 ~= v250.wantId then
-                if v250.shown == nil then
-                    v359 = true
-                elseif v250.dropAt ~= nil then
-                    local v361 = now - v250.dropAt
+            if v360 ~= v252.wantId then
+                if v252.shown == nil then
+                    v361 = true
+                elseif v252.dropAt ~= nil then
+                    local v363 = now - v252.dropAt
 
-                    if v17.dropTime <= v361 then
-                        v359 = true
+                    if v17.dropTime <= v363 then
+                        v361 = true
                     end
                 end
             end
 
-            if v359 then
+            if v361 then
                 do
                     local shown
-                    v250.dropAt = nil
+                    v252.dropAt = nil
 
-                    if v250.wantId then
-                        shown = prepare(a353.id, a353.kind, a353.skin)
+                    if v252.wantId then
+                        shown = prepare(a355.id, a355.kind, a355.skin)
                     else
                         shown = nil
                     end
 
-                    v250.shown = shown
-                    v250.action = nil
-                    v250.clip = nil
-                    v250.lastFrame = nil
-                    v250.rawVel = nil
-                    v250.clipName = nil
+                    v252.shown = shown
+                    v252.action = nil
+                    v252.clip = nil
+                    v252.lastFrame = nil
+                    v252.rawVel = nil
+                    v252.clipName = nil
                     spring12:Snap(Vector3.new(0, 0, 0))
                     spring15:Snap(Vector3.new(0, 0, 0))
-                    v250.block = false
-                    v250.parry = false
-                    v250.charge = false
-                    v250.draw = false
-                    v250.wind = false
-                    v250.use = false
-                    v250.reload = false
-                    v250.hiddenUntil = 0
-                    v250.vanishAt = nil
-                    v250.drawHold = 0
-                    v250.windHold = 0
-                    v250.looseAt = nil
-                    v250.nocked = false
-                    v250.nockT0 = -10
-                    v250.stringV = 0
-                    v250.stringT0 = -10
-                    table.clear(v250.fxQueue)
+                    v252.block = false
+                    v252.parry = false
+                    v252.charge = false
+                    v252.draw = false
+                    v252.wind = false
+                    v252.use = false
+                    v252.reload = false
+                    v252.hiddenUntil = 0
+                    v252.vanishAt = nil
+                    v252.drawHold = 0
+                    v252.windHold = 0
+                    v252.looseAt = nil
+                    v252.nocked = false
+                    v252.nockT0 = -10
+                    v252.stringV = 0
+                    v252.stringT0 = -10
+                    table.clear(v252.fxQueue)
 
-                    if v250.embers then
-                        v250.embers = false
+                    if v252.embers then
+                        v252.embers = false
                         ViewFx.Play("embers", CFrame.identity, {on = false})
                     end
                 end
 
-                if 0 < v250.fuse then
-                    v250.fuse = 0
+                if 0 < v252.fuse then
+                    v252.fuse = 0
                     ViewFx.Play("fuse", CFrame.identity, {on = false})
                 end
 
-                v250.boltIn = true
-                v250.boltT0 = -10
-                v250.hammerTarget = 0.5
+                v252.boltIn = true
+                v252.boltT0 = -10
+                v252.hammerTarget = 0.5
                 spring13:Snap(0.5)
-                v250.frizzenTarget = 0
+                v252.frizzenTarget = 0
                 spring14:Snap(0)
 
-                if v250.shown then
-                    if v250.shown.drawFrom then
-                        if v250.shown.clips then
-                            if v250.shown.clips.draw then
+                if v252.shown then
+                    if v252.shown.drawFrom then
+                        if v252.shown.clips then
+                            if v252.shown.clips.draw then
                                 spring11:Snap(0)
-                                v250.pendingDraw = "draw"
+                                v252.pendingDraw = "draw"
                             else
-                                v360 = true
+                                v362 = true
                             end
                         else
-                            v360 = true
+                            v362 = true
                         end
                     else
-                        v360 = true
+                        v362 = true
                     end
                 end
             end
 
-            if v360 then
+            if v362 then
                 spring11.value = -1
                 spring11.velocity = 0
                 spring11.target = 0
@@ -1869,240 +1896,240 @@ local function step(a353)
         end
     end
 
-    local shown = v250.shown
+    local shown = v252.shown
     if not shown then
         return Vector3.new(0, 0, 0), Vector3.new(0, 0, 0), nil
     end
 
     local cfg = shown.cfg
 
-    if v250.lastRootY and 0 < clampedValue then
-        local v365 = (a353.rootY - v250.lastRootY) / clampedValue
+    if v252.lastRootY and 0 < clampedValue then
+        local v367 = (a355.rootY - v252.lastRootY) / clampedValue
 
-        if 150 < math.abs(v365) then
-            v365 = 0
+        if 150 < math.abs(v367) then
+            v367 = 0
         end
 
         do
-            local v366 = v250
-            v366.vy += ((v365 - v250.vy) * (1 - math.exp(clampedValue * -14)))
+            local v368 = v252
+            v368.vy += ((v367 - v252.vy) * (1 - math.exp(clampedValue * -14)))
         end
     end
 
-    v250.lastRootY = a353.rootY
+    v252.lastRootY = a355.rootY
 
-    if a353.grounded then
-        if not v250.grounded then
+    if a355.grounded then
+        if not v252.grounded then
             do
-                local v367 = -v250.minVy
+                local v369 = -v252.minVy
 
-                if 6 < v367 then
-                    spring5:Impulse(-math.min(v367 * v17.landK, v17.landMax))
+                if 6 < v369 then
+                    spring5:Impulse(-math.min(v369 * v17.landK, v17.landMax))
                 end
             end
 
-            v250.minVy = 0
+            v252.minVy = 0
         end
     else
-        v250.minVy = math.min(v250.minVy, v250.vy)
+        v252.minVy = math.min(v252.minVy, v252.vy)
     end
 
-    v250.grounded = a353.grounded
-    local lookVector = a353.cam.LookVector
+    v252.grounded = a355.grounded
+    local lookVector = a355.cam.LookVector
     local lastYaw = math.atan2(-lookVector.X, -lookVector.Z)
     local lastPitch = math.asin((math.clamp(lookVector.Y, -1, 1)))
 
-    if v250.lastYaw then
-        local v371 = ((lastYaw - v250.lastYaw) + math.pi) % math.tau - math.pi
-        local v372 = lastPitch - v250.lastPitch
+    if v252.lastYaw then
+        local v373 = ((lastYaw - v252.lastYaw) + math.pi) % math.tau - math.pi
+        local v374 = lastPitch - v252.lastPitch
 
-        if math.abs(v371) < 1.2 and math.abs(v372) < 1.2 then
-            spring6.value += (Vector3.new(-v372, -v371, -v371 * 0.5) * v17.swayK)
+        if math.abs(v373) < 1.2 and math.abs(v374) < 1.2 then
+            spring6.value += (Vector3.new(-v374, -v373, -v373 * 0.5) * v17.swayK)
         end
     end
 
-    v250.lastYaw = lastYaw
-    v250.lastPitch = lastPitch
-    local v373 = a353.aiming and cfg.aimPos ~= nil
-    local v374 = v17.hand + cfg.pos
-    local v375 = if a353.touch and not v373 then v17.touchHand else Vector3.new(0, 0, 0)
-    local target = v374 + v375
+    v252.lastYaw = lastYaw
+    v252.lastPitch = lastPitch
+    local v375 = a355.aiming and cfg.aimPos ~= nil
+    local v376 = v17.hand + cfg.pos
+    local v377 = if a355.touch and not v375 then v17.touchHand else Vector3.new(0, 0, 0)
+    local target = v376 + v377
     local target2 = Vector3.new(0, 0, 0)
 
-    if v373 then
+    if v375 then
         target += cfg.aimPos
         target2 += (cfg.aimRot or Vector3.new(0, 0, 0)) * 0.017453292519943295
     end
 
-    if v250.block and shown.blockP and shown.blockR then
+    if v252.block and shown.blockP and shown.blockR then
         target += shown.blockP
         target2 += shown.blockR
-    elseif v250.block and cfg.block then
+    elseif v252.block and cfg.block then
         target += cfg.block[1] + Vector3.new(0, math.sin(now * 3) * 0.004, 0)
         target2 += cfg.block[2] * 0.017453292519943295 + Vector3.new(0, 0, (math.sin(now * 2.3) * 0.5) * 0.017453292519943295)
     end
 
-    local v378 = 0
-    local v379 = 0
+    local v380 = 0
+    local v381 = 0
 
-    if v250.charge and cfg.charge then
-        local clampedValue2 = math.clamp((now - v250.chargeT0) / v250.chargeTime, 0, 1)
+    if v252.charge and cfg.charge then
+        local clampedValue2 = math.clamp((now - v252.chargeT0) / v252.chargeTime, 0, 1)
         local clampedValue3 = math.clamp(clampedValue2, 0, 1)
-        local v382 = (clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))) * 0.15 + 0.85
+        local v384 = (clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))) * 0.15 + 0.85
 
         if cfg.chargeIn then
-            local v383 = math.clamp((now - v250.chargeT0) / cfg.chargeIn, 0, 1) - 1
-            v382 *= (((v383 * 3.6) * v383) * v383) + 1 + ((v383 * 2.6) * v383)
+            local v385 = math.clamp((now - v252.chargeT0) / cfg.chargeIn, 0, 1) - 1
+            v384 *= (((v385 * 3.6) * v385) * v385) + 1 + ((v385 * 2.6) * v385)
         end
 
-        target += cfg.charge[1] * v382
-        target2 += (cfg.charge[2] * 0.017453292519943295) * v382
-        v378 += (clampedValue2 * 0.0028) + 0.0012
+        target += cfg.charge[1] * v384
+        target2 += (cfg.charge[2] * 0.017453292519943295) * v384
+        v380 += (clampedValue2 * 0.0028) + 0.0012
 
-        if 1 <= clampedValue2 and not v250.chargeFull then
-            v250.chargeFull = true
+        if 1 <= clampedValue2 and not v252.chargeFull then
+            v252.chargeFull = true
             spring9:Impulse(Vector3.new(0, 1.5, 1.2000000476837158))
-            table.insert(v250.fxQueue, "headglint")
+            table.insert(v252.fxQueue, "headglint")
         end
     end
 
     do
-        local v384 = now - (v250.drawHold - 0.16)
-        local v385 = not v250.draw and 0 < v250.drawHold and v384 < 0.36
+        local v386 = now - (v252.drawHold - 0.16)
+        local v387 = not v252.draw and 0 < v252.drawHold and v386 < 0.36
 
-        if (v250.draw or v385) and (cfg.draw or shown.drawP) then
-            local v386
+        if (v252.draw or v387) and (cfg.draw or shown.drawP) then
+            local v388
 
             do
-                local v387 = not v250.draw and 1 or math.clamp((now - v250.drawT0) / v250.drawTime, 0, 1)
+                local v389 = not v252.draw and 1 or math.clamp((now - v252.drawT0) / v252.drawTime, 0, 1)
 
-                if v250.draw then
-                    local clampedValue4 = math.clamp((now - v250.drawT0) / 0.14, 0, 1)
-                    local v389 = clampedValue4 * clampedValue4 * (3 - (clampedValue4 * 2)) * 0.7
-                    local clampedValue5 = math.clamp(v387, 0, 1)
-                    v386 = v389 + (clampedValue5 * clampedValue5 * (3 - (clampedValue5 * 2))) * 0.3
+                if v252.draw then
+                    local clampedValue4 = math.clamp((now - v252.drawT0) / 0.14, 0, 1)
+                    local v391 = clampedValue4 * clampedValue4 * (3 - (clampedValue4 * 2)) * 0.7
+                    local clampedValue5 = math.clamp(v389, 0, 1)
+                    v388 = v391 + (clampedValue5 * clampedValue5 * (3 - (clampedValue5 * 2))) * 0.3
                 else
-                    local clampedValue6 = math.clamp((v384 - 0.16) / 0.2, 0, 1)
-                    v386 = 1 - clampedValue6 * clampedValue6 * (3 - (clampedValue6 * 2))
+                    local clampedValue6 = math.clamp((v386 - 0.16) / 0.2, 0, 1)
+                    v388 = 1 - clampedValue6 * clampedValue6 * (3 - (clampedValue6 * 2))
                 end
 
                 if shown.drawP and shown.drawR then
-                    target += shown.drawP * v386
-                    target2 += shown.drawR * v386
+                    target += shown.drawP * v388
+                    target2 += shown.drawR * v388
                 elseif cfg.draw then
-                    target += cfg.draw[1] * v386
-                    target2 += (cfg.draw[2] * 0.017453292519943295) * v386
+                    target += cfg.draw[1] * v388
+                    target2 += (cfg.draw[2] * 0.017453292519943295) * v388
                 end
 
-                if v250.draw then
-                    if 1 <= v387 then
-                        v379 = math.clamp((now - v250.drawT0 - v250.drawTime) / 0.5, 0.3, 1) * 7e-04
+                if v252.draw then
+                    if 1 <= v389 then
+                        v381 = math.clamp((now - v252.drawT0 - v252.drawTime) / 0.5, 0.3, 1) * 7e-04
                     end
 
                     do
-                        local v392 = shown.kind == "Bow" and cfg.stock == nil
+                        local v394 = shown.kind == "Bow" and cfg.stock == nil
 
-                        if v392 and 0.5 <= v387 and not v250.drawHalf then
-                            v250.drawHalf = true
+                        if v394 and 0.5 <= v389 and not v252.drawHalf then
+                            v252.drawHalf = true
                             spring9:Impulse(Vector3.new(0, -1.100000023841858, 0.8999999761581421))
                             spring10:Impulse(Vector3.new(-3.4906585216522217, 0, 0))
-                            table.insert(v250.fxQueue, "sfx:Gun_Cock")
+                            table.insert(v252.fxQueue, "sfx:Gun_Cock")
                         end
                     end
 
-                    if 1 <= v387 and not v250.drawFull then
-                        v250.drawFull = true
+                    if 1 <= v389 and not v252.drawFull then
+                        v252.drawFull = true
                         spring9:Impulse(Vector3.new(0, -0.800000011920929, 0.6000000238418579))
                         spring10:Impulse(Vector3.new(-2.268928050994873, 0, 0))
-                        table.insert(v250.fxQueue, "fullglint")
+                        table.insert(v252.fxQueue, "fullglint")
                     end
                 end
             end
         end
     end
 
-    if v250.wind and cfg.windup then
-        local clampedValue7 = math.clamp((now - v250.windT0) / v250.windTime, 0, 1)
+    if v252.wind and cfg.windup then
+        local clampedValue7 = math.clamp((now - v252.windT0) / v252.windTime, 0, 1)
 
         do
-            local clampedValue8 = math.clamp((now - v250.windT0) / 0.12, 0, 1)
-            local v395 = clampedValue8 * clampedValue8 * (3 - (clampedValue8 * 2)) * 0.75
+            local clampedValue8 = math.clamp((now - v252.windT0) / 0.12, 0, 1)
+            local v397 = clampedValue8 * clampedValue8 * (3 - (clampedValue8 * 2)) * 0.75
             local clampedValue9 = math.clamp(clampedValue7, 0, 1)
-            local v397 = v395 + (clampedValue9 * clampedValue9 * (3 - (clampedValue9 * 2))) * 0.25
-            target += cfg.windup[1] * v397
-            target2 += (cfg.windup[2] * 0.017453292519943295) * v397
+            local v399 = v397 + (clampedValue9 * clampedValue9 * (3 - (clampedValue9 * 2))) * 0.25
+            target += cfg.windup[1] * v399
+            target2 += (cfg.windup[2] * 0.017453292519943295) * v399
         end
 
-        v378 += (clampedValue7 * 0.003) + 0.001
+        v380 += (clampedValue7 * 0.003) + 0.001
 
-        if shown.id == "harpoon" and 0.5 <= clampedValue7 and not v250.windHalf then
-            v250.windHalf = true
+        if shown.id == "harpoon" and 0.5 <= clampedValue7 and not v252.windHalf then
+            v252.windHalf = true
             spring9:Impulse(Vector3.new(0, -0.5, 0.4000000059604645))
-            table.insert(v250.fxQueue, "glint")
-            table.insert(v250.fxQueue, "sfx:Crossbow_Crank")
+            table.insert(v252.fxQueue, "glint")
+            table.insert(v252.fxQueue, "sfx:Crossbow_Crank")
         end
 
-        if 1 <= clampedValue7 and not v250.windFull then
-            v250.windFull = true
+        if 1 <= clampedValue7 and not v252.windFull then
+            v252.windFull = true
             spring9:Impulse(Vector3.new(0, -1.600000023841858, 1.2000000476837158))
             spring10:Impulse(Vector3.new(-2.7925267219543457, 0, 0))
-            table.insert(v250.fxQueue, "glint")
-            table.insert(v250.fxQueue, ((shown.id ~= "harpoon"
+            table.insert(v252.fxQueue, "glint")
+            table.insert(v252.fxQueue, ((shown.id ~= "harpoon"
                 and (shown.kind ~= "Bomb" and "sfx:Knife_Ready" or "sfx:Equip_Item"))
                 or "sfx:Crossbow_Ready"))
         end
-    elseif now < v250.windHold and cfg.windup then
-        target += cfg.windup[1] * v250.windK
-        target2 += cfg.windup[2] * 0.017453292519943295 * v250.windK
-    end
-
-    local v398 = 0
-
-    if v250.use and cfg.use then
-        target += cfg.use[1]
-        target2 += cfg.use[2] * 0.017453292519943295
-
-        if 0.15 < now - v250.useT0 and (not shown.clips or not shown.clips.use_loop) then
-            v398 = 1
-        end
-
-        local v399 = now - v250.useT0
-
-        if v250.useTime + 0.3 < v399 then
-            v250.use = false
-        end
+    elseif now < v252.windHold and cfg.windup then
+        target += cfg.windup[1] * v252.windK
+        target2 += cfg.windup[2] * 0.017453292519943295 * v252.windK
     end
 
     local v400 = 0
 
-    if v250.reload then
-        local v401 = (now - v250.reloadT0) / v250.reloadTime
+    if v252.use and cfg.use then
+        target += cfg.use[1]
+        target2 += cfg.use[2] * 0.017453292519943295
 
-        if not (1.15 <= v401) then
-            do
-                local clampedValue10 = math.clamp(v401 / 0.2, 0, 1)
-                local v403 = clampedValue10 * clampedValue10 * (3 - (clampedValue10 * 2))
-                local clampedValue11 = math.clamp((v401 - 0.78) / 0.22, 0, 1)
-                local v405 = v403 * (1 - (clampedValue11 * clampedValue11 * (3 - (clampedValue11 * 2))))
-                target += Vector3.new(-0.03999999910593033, -0.10000000149011612, 0.019999999552965164) * v405
-                target2 += Vector3.new(0.48869219422340393, 0.41887903213500977, 0.593411922454834) * v405
-            end
+        if 0.15 < now - v252.useT0 and (not shown.clips or not shown.clips.use_loop) then
+            v400 = 1
+        end
 
-            if 0.25 < v401 and v401 < 0.75 then
-                v400 = 1
-            end
-        else
-            v250.reload = false
+        local v401 = now - v252.useT0
+
+        if v252.useTime + 0.3 < v401 then
+            v252.use = false
         end
     end
 
-    if a353.sliding then
+    local v402 = 0
+
+    if v252.reload then
+        local v403 = (now - v252.reloadT0) / v252.reloadTime
+
+        if not (1.15 <= v403) then
+            do
+                local clampedValue10 = math.clamp(v403 / 0.2, 0, 1)
+                local v405 = clampedValue10 * clampedValue10 * (3 - (clampedValue10 * 2))
+                local clampedValue11 = math.clamp((v403 - 0.78) / 0.22, 0, 1)
+                local v407 = v405 * (1 - (clampedValue11 * clampedValue11 * (3 - (clampedValue11 * 2))))
+                target += Vector3.new(-0.03999999910593033, -0.10000000149011612, 0.019999999552965164) * v407
+                target2 += Vector3.new(0.48869219422340393, 0.41887903213500977, 0.593411922454834) * v407
+            end
+
+            if 0.25 < v403 and v403 < 0.75 then
+                v402 = 1
+            end
+        else
+            v252.reload = false
+        end
+    end
+
+    if a355.sliding then
         target += v17.slidePos
         target2 += v17.slideRot * 0.017453292519943295
     end
 
     do
-        local wall = a353.wall
+        local wall = a355.wall
 
         if wall and wall < shown.wallDist then
             local clampedValue12 = math.clamp((shown.wallDist - wall) / math.max(shown.wallDist - v17.wallMin, 0.1), 0, 1)
@@ -2111,7 +2138,7 @@ local function step(a353)
         end
     end
 
-    spring.frequency = v250.useOutUntil and now < v250.useOutUntil and 3.2 or v17.poseHz
+    spring.frequency = v252.useOutUntil and now < v252.useOutUntil and 3.2 or v17.poseHz
     spring2.frequency = spring.frequency
     spring.target = target
     spring2.target = target2
@@ -2119,10 +2146,10 @@ local function step(a353)
     spring2:Update(clampedValue)
 
     do
-        local target3 = math.clamp(-v250.vy * v17.airK, -v17.airMax, v17.airMax)
-        local target4 = math.clamp(-v250.vy * v17.airTiltK, -v17.airTiltMax, v17.airTiltMax) * 0.017453292519943295
+        local target3 = math.clamp(-v252.vy * v17.airK, -v17.airMax, v17.airMax)
+        local target4 = math.clamp(-v252.vy * v17.airTiltK, -v17.airTiltMax, v17.airTiltMax) * 0.017453292519943295
 
-        if a353.grounded then
+        if a355.grounded then
             target3 = 0
             target4 = 0
         end
@@ -2139,9 +2166,9 @@ local function step(a353)
         local clampedValue13 = 0
         local clampedValue14 = 0
 
-        if const vel = a353.vel then
-            local rightVector = a353.cam.RightVector
-            local lookVector2 = a353.cam.LookVector
+        if const vel = a355.vel then
+            local rightVector = a355.cam.RightVector
+            local lookVector2 = a355.cam.LookVector
 
             do
                 local vector3 = Vector3.new(rightVector.X, 0, rightVector.Z)
@@ -2154,12 +2181,12 @@ local function step(a353)
             end
         end
 
-        local v417 = not a353.aiming and 1 or v17.mvAimed
+        local v419 = not a355.aiming and 1 or v17.mvAimed
 
         do
-            local v418 = v417 * v17.mvRun
-            spring7.target = Vector3.new(-clampedValue13 * v17.mvX, 0, math.abs(clampedValue14) * v17.mvZ) * v418
-            spring8.target = (Vector3.new(-clampedValue14 * v17.mvPitch, clampedValue13 * v17.mvYaw, -clampedValue13 * v17.mvRoll) * v418) * 0.017453292519943295
+            local v420 = v419 * v17.mvRun
+            spring7.target = Vector3.new(-clampedValue13 * v17.mvX, 0, math.abs(clampedValue14) * v17.mvZ) * v420
+            spring8.target = (Vector3.new(-clampedValue14 * v17.mvPitch, clampedValue13 * v17.mvYaw, -clampedValue13 * v17.mvRoll) * v420) * 0.017453292519943295
         end
 
         spring7:Update(clampedValue)
@@ -2167,10 +2194,10 @@ local function step(a353)
 
         do
             local value = spring6.value
-            local v420 = v17.swayMax * 0.017453292519943295
+            local v422 = v17.swayMax * 0.017453292519943295
 
-            if v420 < value.Magnitude then
-                spring6.value = value.Unit * v420
+            if v422 < value.Magnitude then
+                spring6.value = value.Unit * v422
             end
         end
     end
@@ -2178,120 +2205,120 @@ local function step(a353)
     spring9:Update(clampedValue)
     spring10:Update(clampedValue)
     spring11:Update(clampedValue)
-    spring13.target = v250.hammerTarget
+    spring13.target = v252.hammerTarget
     spring13:Update(clampedValue)
-    spring14.target = v250.frizzenTarget
+    spring14.target = v252.frizzenTarget
     spring14:Update(clampedValue)
     local value = spring.value
     local value2 = spring2.value
-    local v423 = (now * v17.idleHz) * 2 * math.pi
-    local v424 = value + Vector3.new((math.sin(v423 * 0.5) * v17.idlePos) * 0.6, math.sin(v423) * v17.idlePos, 0)
-    local v425 = value2 + Vector3.new(math.sin(v423 + 0.6) * v17.idleRot, 0, (math.sin(v423 * 0.5) * v17.idleRot) * 0.5) * 0.017453292519943295
+    local v425 = (now * v17.idleHz) * 2 * math.pi
+    local v426 = value + Vector3.new((math.sin(v425 * 0.5) * v17.idlePos) * 0.6, math.sin(v425) * v17.idlePos, 0)
+    local v427 = value2 + Vector3.new(math.sin(v425 + 0.6) * v17.idleRot, 0, (math.sin(v425 * 0.5) * v17.idleRot) * 0.5) * 0.017453292519943295
 
     do
-        local bobAmount = a353.bobAmount
+        local bobAmount = a355.bobAmount
 
         if 0 < bobAmount then
-            local bobPhase = a353.bobPhase
-            local v428 = math.abs((math.cos(bobPhase))) - 0.64
-            v424 += Vector3.new((math.sin(bobPhase) * v17.bobX) * bobAmount, (-v428 * v17.bobY) * bobAmount, 0)
-            v425 += Vector3.new((v428 * v17.bobPitch) * bobAmount, 0, (math.sin(bobPhase) * v17.bobRoll) * bobAmount) * 0.017453292519943295
+            local bobPhase = a355.bobPhase
+            local v430 = math.abs((math.cos(bobPhase))) - 0.64
+            v426 += Vector3.new((math.sin(bobPhase) * v17.bobX) * bobAmount, (-v430 * v17.bobY) * bobAmount, 0)
+            v427 += Vector3.new((v430 * v17.bobPitch) * bobAmount, 0, (math.sin(bobPhase) * v17.bobRoll) * bobAmount) * 0.017453292519943295
         end
     end
 
-    local v429 = v424 + Vector3.new(0, spring3.value + (spring5.value * v17.landDist), 0)
-    local v430 = v425 + Vector3.new(spring4.value + (spring5.value * 0.12), 0, 0)
+    local v431 = v426 + Vector3.new(0, spring3.value + (spring5.value * v17.landDist), 0)
+    local v432 = v427 + Vector3.new(spring4.value + (spring5.value * 0.12), 0, 0)
     local value3 = spring6.value
-    local v432 = v430 + value3
-    local v433 = v429 + Vector3.new(-value3.Y * v17.swayShift, value3.X * v17.swayShift, 0) + spring7.value
-    local v434 = v432 + spring8.value
-    local v435 = v433 + spring9.value
-    local v436 = v434 + spring10.value
+    local v434 = v432 + value3
+    local v435 = v431 + Vector3.new(-value3.Y * v17.swayShift, value3.X * v17.swayShift, 0) + spring7.value
+    local v436 = v434 + spring8.value
+    local v437 = v435 + spring9.value
+    local v438 = v436 + spring10.value
 
-    if 0 < v378 then
-        v435 += Vector3.new(math.sin(now * 84) * v378, math.sin((now * 71) + 1) * v378, 0)
+    if 0 < v380 then
+        v437 += Vector3.new(math.sin(now * 84) * v380, math.sin((now * 71) + 1) * v380, 0)
     end
 
-    if 0 < v379 then
-        v435 += Vector3.new(math.sin(now * 33) * v379, math.sin((now * 27) + 1) * v379, 0)
+    if 0 < v381 then
+        v437 += Vector3.new(math.sin(now * 33) * v381, math.sin((now * 27) + 1) * v381, 0)
     end
 
-    if a353.sliding then
+    if a355.sliding then
         do
             local slideShake = v17.slideShake
-            v435 += Vector3.new(math.sin(now * 53) * slideShake, math.sin((now * 71) + 2) * slideShake, 0)
+            v437 += Vector3.new(math.sin(now * 53) * slideShake, math.sin((now * 71) + 2) * slideShake, 0)
         end
 
-        v436 += Vector3.new(0, 0, (math.sin(now * 39) * 1.6) * 0.017453292519943295)
+        v438 += Vector3.new(0, 0, (math.sin(now * 39) * 1.6) * 0.017453292519943295)
+    end
+
+    if 0 < v402 then
+        v438 += Vector3.new(math.sin(now * 42) * 5, 0, math.sin((now * 33) + 1) * 7) * 0.017453292519943295
+        v437 += Vector3.new(0, math.abs((math.sin(now * 21))) * 0.012, 0)
     end
 
     if 0 < v400 then
-        v436 += Vector3.new(math.sin(now * 42) * 5, 0, math.sin((now * 33) + 1) * 7) * 0.017453292519943295
-        v435 += Vector3.new(0, math.abs((math.sin(now * 21))) * 0.012, 0)
-    end
-
-    if 0 < v398 then
-        local absoluteValue = math.abs((math.sin((now - v250.useT0) * 9)))
-        v435 += Vector3.new(0, absoluteValue * 0.022, -absoluteValue * 0.012)
-        v436 += Vector3.new(absoluteValue * 9, 0, 0) * 0.017453292519943295
+        local absoluteValue = math.abs((math.sin((now - v252.useT0) * 9)))
+        v437 += Vector3.new(0, absoluteValue * 0.022, -absoluteValue * 0.012)
+        v438 += Vector3.new(absoluteValue * 9, 0, 0) * 0.017453292519943295
     end
 
     do
-        local v439, v440
+        local v441, v442
 
         do
-            local v441, v442 = false, false
+            local v443, v444 = false, false
 
-            if v250.action then
-                local v443 = v20[v250.action]
-                local v444 = (now - v250.actT0) / v250.actDur
+            if v252.action then
+                local v445 = v20[v252.action]
+                local v446 = (now - v252.actT0) / v252.actDur
 
-                if v443 then
-                    if not (1 <= v444) then
-                        v439, v440 = evalKeys(v443.keys, v444)
+                if v445 then
+                    if not (1 <= v446) then
+                        v441, v442 = evalKeys(v445.keys, v446)
 
-                        if v443.mirror and v250.actMirror < 0 then
-                            v439 = Vector3.new(-v439.X, v439.Y, v439.Z)
-                            v440 = Vector3.new(v440.X, -v440.Y, -v440.Z)
+                        if v445.mirror and v252.actMirror < 0 then
+                            v441 = Vector3.new(-v441.X, v441.Y, v441.Z)
+                            v442 = Vector3.new(v442.X, -v442.Y, -v442.Z)
                         end
 
-                        v442 = true
+                        v444 = true
                     else
-                        v441 = true
+                        v443 = true
                     end
                 else
-                    v441 = true
+                    v443 = true
                 end
             end
 
-            if v441 then
-                v250.action = nil
+            if v443 then
+                v252.action = nil
             end
 
-            if v442 then
-                v435 += v439
-                v436 += v440 * 0.017453292519943295
+            if v444 then
+                v437 += v441
+                v438 += v442 * 0.017453292519943295
             end
         end
     end
 
     local value4 = spring11.value
-    local v446 = v435 + Vector3.new(0, value4 * v17.equipDrop, 0)
-    local v447 = v436 + Vector3.new((-value4 * v17.equipTilt) * 0.017453292519943295, 0, 0)
+    local v448 = v437 + Vector3.new(0, value4 * v17.equipDrop, 0)
+    local v449 = v438 + Vector3.new((-value4 * v17.equipTilt) * 0.017453292519943295, 0, 0)
 
-    if v250.dropAt then
-        local clampedValue15 = math.clamp((now - v250.dropAt) / v17.dropTime, 0, 1)
-        local v449 = clampedValue15 * clampedValue15
-        v446 += Vector3.new(0, -v17.equipDrop * v449, 0)
-        v447 += Vector3.new((-v17.equipTilt * 0.017453292519943295) * v449, 0, 0)
+    if v252.dropAt then
+        local clampedValue15 = math.clamp((now - v252.dropAt) / v17.dropTime, 0, 1)
+        local v451 = clampedValue15 * clampedValue15
+        v448 += Vector3.new(0, -v17.equipDrop * v451, 0)
+        v449 += Vector3.new((-v17.equipTilt * 0.017453292519943295) * v451, 0, 0)
     end
 
-    if 0 < v250.hiddenUntil and v250.hiddenUntil <= now then
-        v250.hiddenUntil = 0
-        v250.vanishAt = nil
+    if 0 < v252.hiddenUntil and v252.hiddenUntil <= now then
+        v252.hiddenUntil = 0
+        v252.vanishAt = nil
 
-        if v250.action == "throw" or v250.action == "place" then
-            v250.action = nil
+        if v252.action == "throw" or v252.action == "place" then
+            v252.action = nil
         end
 
         if not shown.drawFrom or not shown.clips or not shown.clips.redraw and not shown.clips.draw then
@@ -2299,158 +2326,158 @@ local function step(a353)
             spring11.velocity = 0
             spring11.target = 0
         else
-            v250.clip = nil
-            v250.clipName = nil
-            v250.pendingDraw = shown.clips.redraw and "redraw" or "draw"
+            v252.clip = nil
+            v252.clipName = nil
+            v252.pendingDraw = shown.clips.redraw and "redraw" or "draw"
         end
     end
 
-    v250.frame = nil
-    v250.wallPush = 0
+    v252.frame = nil
+    v252.wallPush = 0
     local value5 = spring.value
     local value6 = spring2.value
-    local layerPos = v446 - value5
-    local layerRot = v447 - value6
-    v250.layerPos, v250.layerRot = layerPos, layerRot
+    local layerPos = v448 - value5
+    local layerRot = v449 - value6
+    v252.layerPos, v252.layerRot = layerPos, layerRot
     local restFrame = CFrame.new(value5) * CFrame.fromEulerAnglesYXZ(value6.X, value6.Y, value6.Z) * shown.styleRot
-    v250.restFrame = restFrame
+    v252.restFrame = restFrame
 
-    if v250.pendingDraw then
-        local pendingDraw = v250.pendingDraw
-        v250.pendingDraw = nil
+    if v252.pendingDraw then
+        local pendingDraw = v252.pendingDraw
+        v252.pendingDraw = nil
 
         if shown.drawFrom then
             startClip(pendingDraw, nil, BladeClips.StartFrame(shown.drawFrom, restFrame))
-            v250.clipFromVel = {pos = Vector3.new(0, 3.5, 0), tip = Vector3.new(0, 0, 0), edge = Vector3.new(0, 0, 0)}
+            v252.clipFromVel = {pos = Vector3.new(0, 3.5, 0), tip = Vector3.new(0, 0, 0), edge = Vector3.new(0, 0, 0)}
         end
     end
 
-    if v250.refreshFF then
-        if not v250.clip or not ((now - v250.clipT0) / v250.clipScale < v250.refreshFF) then
-            v250.refreshFF = nil
-            v250.refreshGlintAt = now + 0.05
+    if v252.refreshFF then
+        if not v252.clip or not ((now - v252.clipT0) / v252.clipScale < v252.refreshFF) then
+            v252.refreshFF = nil
+            v252.refreshGlintAt = now + 0.05
         else
-            local v456 = v250
-            v456.clipT0 -= (4 * clampedValue)
+            local v458 = v252
+            v458.clipT0 -= (4 * clampedValue)
         end
     end
 
-    if v250.refreshGlintAt and v250.refreshGlintAt <= now then
-        v250.refreshGlintAt = nil
-        table.insert(v250.fxQueue, "headglint")
+    if v252.refreshGlintAt and v252.refreshGlintAt <= now then
+        v252.refreshGlintAt = nil
+        table.insert(v252.fxQueue, "headglint")
         spring9:Impulse(Vector3.new(0, 0.6000000238418579, 0))
     end
 
     do
-        local clip = v250.clip
-        v250.rodV = 0
+        local clip = v252.clip
+        v252.rodV = 0
 
         if clip then
-            local v458 = now - v250.clipT0
+            local v460 = now - v252.clipT0
 
             if clip.rod then
-                v250.rodV = evalTrack(clip.rod, v458 / v250.clipScale)
+                v252.rodV = evalTrack(clip.rod, v460 / v252.clipScale)
             end
 
             if clip.string then
-                v250.stringV = evalTrack(clip.string, v458 / v250.clipScale)
+                v252.stringV = evalTrack(clip.string, v460 / v252.clipScale)
             end
 
             if clip.strip then
-                v250.stripV = evalTrack(clip.strip, v458 / v250.clipScale)
+                v252.stripV = evalTrack(clip.strip, v460 / v252.clipScale)
             end
 
             do
                 if const fx = clip.fx then
-                    while v250.clipFx <= #fx and fx[v250.clipFx][1] * v250.clipScale <= v458 do
+                    while v252.clipFx <= #fx and fx[v252.clipFx][1] * v252.clipScale <= v460 do
                         do
-                            local v460 = fx[v250.clipFx]
-                            local v461 = v460[2]
+                            local v462 = fx[v252.clipFx]
+                            local v463 = v462[2]
 
-                            if v461 == "bolt" then
-                                v250.boltIn = true
-                                v250.boltT0 = now
-                            elseif v461 == "half" then
-                                v250.hammerTarget = 0.5
-                            elseif v461 == "prime" then
-                                v250.frizzenTarget = 0
-                            elseif v461 == "nock" then
-                                v250.nocked = true
-                                v250.nockT0 = now
-                            elseif v461 == "click" then
-                                v250.hammerTarget = 0
+                            if v463 == "bolt" then
+                                v252.boltIn = true
+                                v252.boltT0 = now
+                            elseif v463 == "half" then
+                                v252.hammerTarget = 0.5
+                            elseif v463 == "prime" then
+                                v252.frizzenTarget = 0
+                            elseif v463 == "nock" then
+                                v252.nocked = true
+                                v252.nockT0 = now
+                            elseif v463 == "click" then
+                                v252.hammerTarget = 0
                             end
 
-                            table.insert(v250.fxQueue, v461)
+                            table.insert(v252.fxQueue, v463)
 
-                            if type(v460[3]) == "string" then
-                                local v462
+                            if type(v462[3]) == "string" then
+                                local v464
 
                                 do
-                                    local fxQueue = v250.fxQueue
-                                    local v464 = v460[3]
+                                    local fxQueue = v252.fxQueue
+                                    local v466 = v462[3]
 
-                                    if type(v460[4]) == "number" then
-                                        v462 = "@" .. v460[4]
+                                    if type(v462[4]) == "number" then
+                                        v464 = "@" .. v462[4]
                                     else
-                                        v462 = ""
+                                        v464 = ""
                                     end
 
-                                    table.insert(fxQueue, "sfx:" .. v464 .. v462)
+                                    table.insert(fxQueue, "sfx:" .. v466 .. v464)
                                 end
                             end
                         end
 
                         do
-                            local v465 = v250
-                            v465.clipFx += 1
+                            local v467 = v252
+                            v467.clipFx += 1
                         end
                     end
                 end
             end
 
             do
-                local v466 = BladeClips.Eval(clip, v250.clipFrom, v458, v250.clipScale, restFrame, v250.clipFromVel)
-                local v467 = clip.release * v250.clipScale <= v458
+                local v468 = BladeClips.Eval(clip, v252.clipFrom, v460, v252.clipScale, restFrame, v252.clipFromVel)
+                local v469 = clip.release * v252.clipScale <= v460
 
-                if v467
-                    and not v250.dropAt
-                    and v250.use
-                    and (v250.clipName == "use_in" or v250.clipName == "use_loop")
-                    and startClip("use_loop", nil, v466)
+                if v469
+                    and not v252.dropAt
+                    and v252.use
+                    and (v252.clipName == "use_in" or v252.clipName == "use_loop")
+                    and startClip("use_loop", nil, v468)
                 then
-                    lastFrame2 = v466
-                elseif v467
-                    and not v250.dropAt
-                    and v250.parry
-                    and (v250.clipName == "parry_in" or v250.clipName == "parry_hold")
-                    and startClip("parry_hold", nil, v466)
+                    lastFrame2 = v468
+                elseif v469
+                    and not v252.dropAt
+                    and v252.parry
+                    and (v252.clipName == "parry_in" or v252.clipName == "parry_hold")
+                    and startClip("parry_hold", nil, v468)
                 then
-                    lastFrame2 = v466
-                elseif v467 or v250.dropAt then
-                    spring12:Snap(v466.Position - restFrame.Position)
+                    lastFrame2 = v468
+                elseif v469 or v252.dropAt then
+                    spring12:Snap(v468.Position - restFrame.Position)
                     spring12.target = Vector3.new(0, 0, 0)
 
                     do
-                        local v468, v469 = (v466.Rotation * restFrame.Rotation:Inverse()):ToAxisAngle()
-                        spring15:Snap(v468 * v469)
+                        local v470, v471 = (v468.Rotation * restFrame.Rotation:Inverse()):ToAxisAngle()
+                        spring15:Snap(v470 * v471)
                     end
 
                     spring15.target = Vector3.new(0, 0, 0)
 
-                    if not v250.dropAt then
-                        local v470 = BladeClips.Eval(clip, v250.clipFrom, math.max(0, v458 - 0.004166666666666667), v250.clipScale, restFrame, v250.clipFromVel)
-                        spring12.velocity = (v466.Position - v470.Position) / 0.004166666666666667 + (clip.vel
+                    if not v252.dropAt then
+                        local v472 = BladeClips.Eval(clip, v252.clipFrom, math.max(0, v460 - 0.004166666666666667), v252.clipScale, restFrame, v252.clipFromVel)
+                        spring12.velocity = (v468.Position - v472.Position) / 0.004166666666666667 + (clip.vel
                             or Vector3.new(0, 0, 0))
-                        local v471, v472 = (v466.Rotation * v470.Rotation:Inverse()):ToAxisAngle()
-                        spring15.velocity = v471 * math.min(v472 / 0.004166666666666667, 20)
+                        local v473, v474 = (v468.Rotation * v472.Rotation:Inverse()):ToAxisAngle()
+                        spring15.velocity = v473 * math.min(v474 / 0.004166666666666667, 20)
                     end
 
-                    v250.clip = nil
-                    v250.clipName = nil
+                    v252.clip = nil
+                    v252.clipName = nil
                     lastFrame2 = restFrame
                 else
-                    lastFrame2 = v466
+                    lastFrame2 = v468
                 end
             end
         else
@@ -2462,422 +2489,470 @@ local function step(a353)
         local value7, value8
 
         do
-            local v475 = false
+            local v477 = false
 
-            if not v250.clip then
+            if not v252.clip then
                 spring12:Update(clampedValue)
                 spring15:Update(clampedValue)
                 value7 = spring12.value
                 value8 = spring15.value
 
                 if 1e-05 < value7.Magnitude then
-                    v475 = true
+                    v477 = true
                 elseif 1e-05 < value8.Magnitude then
-                    v475 = true
+                    v477 = true
                 end
             end
 
-            if v475 then
-                local v476
+            if v477 then
+                local v478
 
                 if not (1e-06 < value8.Magnitude) then
-                    v476 = CFrame.identity
+                    v478 = CFrame.identity
                 else
-                    v476 = CFrame.fromAxisAngle(value8.Unit, value8.Magnitude)
+                    v478 = CFrame.fromAxisAngle(value8.Unit, value8.Magnitude)
                 end
 
-                lastFrame2 = CFrame.new(restFrame.Position + value7) * v476 * restFrame.Rotation
+                lastFrame2 = CFrame.new(restFrame.Position + value7) * v478 * restFrame.Rotation
             end
         end
     end
 
     do
-        local lastFrame = v250.lastFrame
+        local lastFrame = v252.lastFrame
 
         if lastFrame and 0 < clampedValue then
             do
-                local function cap(a479, a480)
+                local function cap(a481, a482)
                     --[[
                       name: cap
-                      line: 1859
+                      line: 1877
                     ]]
-                    if a480 < a479.Magnitude then
-                        return a479.Unit * a480
+                    if a482 < a481.Magnitude then
+                        return a481.Unit * a482
                     end
 
-                    return a479
+                    return a481
                 end
             end
 
             local rawVel = {}
-            local v482 = (lastFrame2.Position - lastFrame.Position) / clampedValue
-            rawVel.pos = if 25 < v482.Magnitude then v482.Unit * 25 else v482
+            local v484 = (lastFrame2.Position - lastFrame.Position) / clampedValue
+            rawVel.pos = if 25 < v484.Magnitude then v484.Unit * 25 else v484
 
             do
-                local v483 = (lastFrame2.UpVector - lastFrame.UpVector) / clampedValue
-                rawVel.tip = if 40 < v483.Magnitude then v483.Unit * 40 else v483
+                local v485 = (lastFrame2.UpVector - lastFrame.UpVector) / clampedValue
+                rawVel.tip = if 40 < v485.Magnitude then v485.Unit * 40 else v485
             end
 
             do
-                local v484 = (lastFrame2.LookVector - lastFrame.LookVector) / clampedValue
-                rawVel.edge = if 40 < v484.Magnitude then v484.Unit * 40 else v484
+                local v486 = (lastFrame2.LookVector - lastFrame.LookVector) / clampedValue
+                rawVel.edge = if 40 < v486.Magnitude then v486.Unit * 40 else v486
             end
 
-            v250.rawVel = rawVel
+            v252.rawVel = rawVel
         end
     end
 
-    v250.lastFrame = lastFrame2
-    v250.lastFrameT = now
+    v252.lastFrame = lastFrame2
+    v252.lastFrameT = now
 
     if shown.id == "bolas" then
-        if (v250.clipName == "draw" or v250.clipName == "redraw") and v250.spinT0 ~= v250.clipT0 then
-            v250.spinT0 = v250.clipT0
+        if (v252.clipName == "draw" or v252.clipName == "redraw") and v252.spinT0 ~= v252.clipT0 then
+            v252.spinT0 = v252.clipT0
         end
 
-        if v250.clipName ~= "throw" then
-            v250.spinA = 12.566370614359172 * (1 - ((function(...) return (...) ^ 3 end)(((1 - math.clamp((now - v250.spinT0) / 0.7, 0, 1))))))
+        if v252.clipName ~= "throw" then
+            v252.spinA = 12.566370614359172 * (1 - ((function(...) return (...) ^ 3 end)(((1 - math.clamp((now - v252.spinT0) / 0.7, 0, 1))))))
         else
-            v250.spinA = (v250.spinA + (((clampedValue * 2) * math.pi) * 4)) % math.tau
+            v252.spinA = (v252.spinA + (((clampedValue * 2) * math.pi) * 4)) % math.tau
         end
 
-        lastFrame2 *= CFrame.Angles(0, v250.spinA, 0)
+        lastFrame2 *= CFrame.Angles(0, v252.spinA, 0)
     end
 
     do
         local frame = CFrame.new(lastFrame2.Position + layerPos) * CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z) * lastFrame2.Rotation
 
-        if const wall = a353.wall then
-            local v487
+        if const wall = a355.wall then
+            local v489
 
             do
-                local v488 = 0
-                v487 = v488
+                local v490 = 0
+                v489 = v490
 
                 for _, corner in shown.corners do
-                    v487 = math.max(v487, -frame:PointToWorldSpace(corner).Z)
+                    v489 = math.max(v489, -frame:PointToWorldSpace(corner).Z)
                 end
             end
 
             do
-                local v491 = wall - 0.12
+                local v493 = wall - 0.12
 
-                if v491 < v487 then
-                    v250.wallPush = math.min(v487 - v491, (math.max(0, -frame.Position.Z - 0.28)))
-                    frame += Vector3.new(0, 0, v250.wallPush)
+                if v493 < v489 then
+                    v252.wallPush = math.min(v489 - v493, (math.max(0, -frame.Position.Z - 0.28)))
+                    frame += Vector3.new(0, 0, v252.wallPush)
                 end
             end
         end
 
-        v250.frame = frame
+        v252.frame = frame
 
-        if v250.leftVanishAt and v250.leftVanishAt <= now then
-            v250.leftOut = true
-            v250.leftVanishAt = nil
-            v250.leftOutAt = now
-        end
-    end
-
-    if a353.offHandOut ~= true then
-        if a353.offHandOut == false and v250.leftOut and (v250.leftSeenOut or 1 < now - v250.leftOutAt) then
-            v250.leftOut = false
-            v250.leftSeenOut = false
-            v250.leftCatchT = now
-        end
-    else
-        v250.leftSeenOut = true
-
-        if not v250.leftOut and not v250.leftVanishAt then
-            v250.leftOut = true
-            v250.leftOutAt = now
+        if v252.leftVanishAt and v252.leftVanishAt <= now then
+            v252.leftOut = true
+            v252.leftVanishAt = nil
+            v252.leftOutAt = now
         end
     end
 
-    if shown.leftFist and v250.leftOut then
-        v250.leftFrame = nil
-    elseif shown.leftFist then
-        do
-            local leftLast2 = restFrame
-
-            do
-                local clip = v250.clip
-
-                if clip and clip.left then
-                    local v494 = clip.leftClip
-                    if not v494 then
-                        v494 = {keys = clip.left, contact = clip.contact, release = clip.release, eyeRoll = clip.eyeRoll}
-                        clip.leftClip = v494
-                    end
-
-                    leftLast2 = BladeClips.Eval(v494, v250.leftFrom, now - v250.clipT0, v250.clipScale, restFrame, v250.leftFromVel)
-                end
-            end
-
-            do
-                local leftLast = v250.leftLast
-
-                if leftLast and 0 < clampedValue then
-                    do
-                        local function cap(a497, a498)
-                            --[[
-                              name: cap
-                              line: 1933
-                            ]]
-                            if a498 < a497.Magnitude then
-                                return a497.Unit * a498
-                            end
-
-                            return a497
-                        end
-                    end
-
-                    local leftVel = {}
-                    local v500 = (leftLast2.Position - leftLast.Position) / clampedValue
-                    leftVel.pos = if 25 < v500.Magnitude then v500.Unit * 25 else v500
-
-                    do
-                        local v501 = (leftLast2.UpVector - leftLast.UpVector) / clampedValue
-                        leftVel.tip = if 40 < v501.Magnitude then v501.Unit * 40 else v501
-                    end
-
-                    do
-                        local v502 = (leftLast2.LookVector - leftLast.LookVector) / clampedValue
-                        leftVel.edge = if 40 < v502.Magnitude then v502.Unit * 40 else v502
-                    end
-
-                    v250.leftVel = leftVel
-                end
-            end
-
-            v250.leftLast = leftLast2
-
-            do
-                local v503 = (now - v250.leftCatchT) / 0.3
-
-                if 0 <= v503 and v503 < 1 then
-                    local v504 = v503 - 1
-                    local v505 = 1 - ((((2.70158 * v504) * v504) * v504) + 1 + ((1.70158 * v504) * v504))
-                    leftLast2 = CFrame.new(leftLast2.Position + (Vector3.new(0.05999999865889549, -0.41999998688697815, 0.03999999910593033) * v505)) * CFrame.fromEulerAnglesYXZ(-0.8726646259971648 * v505, 0, 0.5235987755982988 * v505) * leftLast2.Rotation
-                end
-            end
-
-            do
-                local components, v507, v508, v509, v510, v511, v512, v513, v514, v515, v516, v517 = leftLast2:GetComponents()
-                local cframe = CFrame.new(-components, v507, v508, v509, -v510, -v511, -v512, v513, v514, -v515, v516, v517)
-                v250.leftFrame = CFrame.new(cframe.Position + layerPos + Vector3.new(0, 0, v250.wallPush)) * CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z) * cframe.Rotation
-            end
+    if a355.offHandOut ~= true then
+        if a355.offHandOut == false and v252.leftOut and (v252.leftSeenOut or 1 < now - v252.leftOutAt) then
+            v252.leftOut = false
+            v252.leftSeenOut = false
+            v252.leftCatchT = now
         end
     else
-        v250.leftFrame = nil
+        v252.leftSeenOut = true
+
+        if not v252.leftOut and not v252.leftVanishAt then
+            v252.leftOut = true
+            v252.leftOutAt = now
+        end
     end
 
     do
-        local v519 = if v250.vanishAt then v250.vanishAt <= now and now < v250.hiddenUntil else now < v250.hiddenUntil
-            and v250.action ~= "throw"
-            and v250.action ~= "place"
+        local v494, leftLast, leftVel, v497, v498, v499
+        local pos
+        local leftLast2
+        local v502, v503, v504, v505, v506, v507, v508, v509, v510 = false, false, false, false, false, false, false, false, false
 
-        do
-            local v520, v521, v522, v523 = false, false, false, false
-
-            if v519 then
-                return v446, v447, nil
+        if shown.leftFist then
+            if v252.leftOut then
+                v252.leftFrame = nil
+            else
+                v502 = true
             end
+        else
+            v502 = true
+        end
 
-            if a353.charges then
-                if not (a353.charges <= 0) then
-                    v521 = true
-                else
-                    v250.spent = true
+        if v502 then
+            if shown.leftFist then
+                leftLast2 = restFrame
 
-                    if v250.vanishAt then
-                        if not (now < v250.vanishAt) then
-                            v520 = true
+                if const clip = v252.clip then
+                    if clip.left then
+                        v494 = clip.leftClip
+
+                        if not v494 then
+                            v494 = {keys = clip.left, contact = clip.contact, release = clip.release, eyeRoll = clip.eyeRoll}
+                            clip.leftClip = v494
                         end
+
+                        v503 = true
                     else
-                        v520 = true
+                        v504 = true
                     end
+                else
+                    v504 = true
                 end
             else
-                v521 = true
-            end
-
-            if v520 then
-                return v446, v447, nil
-            end
-
-            if v521 and v250.spent then
-                v250.spent = false
-
-                if shown.drawFrom then
-                    if shown.clips then
-                        if shown.clips.redraw then
-                            v523 = true
-                        elseif shown.clips.draw then
-                            v523 = true
-                        else
-                            v522 = true
-                        end
-                    else
-                        v522 = true
-                    end
-                else
-                    v522 = true
-                end
-            end
-
-            if v522 then
-                spring11.value = -1
-                spring11.velocity = 0
-                spring11.target = 0
-            end
-
-            if v523 then
-                local pendingDraw
-
-                if shown.clips.redraw then
-                    pendingDraw = "redraw"
-                else
-                    pendingDraw = "draw"
-                end
-
-                v250.pendingDraw = pendingDraw
+                v252.leftFrame = nil
             end
         end
 
-        return v446, v447, shown
+        if v503 then
+            leftLast2 = BladeClips.Eval(v494, v252.leftFrom, now - v252.clipT0, v252.clipScale, restFrame, v252.leftFromVel)
+            v504 = true
+        end
+
+        if v504 then
+            leftLast = v252.leftLast
+
+            if leftLast then
+                if not (0 < clampedValue) then
+                    v506 = true
+                else
+                    do
+                        local function cap(a513, a514)
+                            --[[
+                              name: cap
+                              line: 1951
+                            ]]
+                            if a514 < a513.Magnitude then
+                                return a513.Unit * a514
+                            end
+
+                            return a513
+                        end
+                    end
+
+                    leftVel = {}
+                    v497 = (leftLast2.Position - leftLast.Position) / clampedValue
+
+                    if not (25 < v497.Magnitude) then
+                        pos = v497
+                    else
+                        pos = v497.Unit * 25
+                    end
+
+                    v505 = true
+                end
+            else
+                v506 = true
+            end
+        end
+
+        if v505 then
+            do
+                local edge
+                local tip
+                leftVel.pos = pos
+                v498 = (leftLast2.UpVector - leftLast.UpVector) / clampedValue
+
+                if not (40 < v498.Magnitude) then
+                    tip = v498
+                else
+                    tip = v498.Unit * 40
+                end
+
+                leftVel.tip = tip
+                v499 = (leftLast2.LookVector - leftLast.LookVector) / clampedValue
+
+                if not (40 < v499.Magnitude) then
+                    edge = v499
+                else
+                    edge = v499.Unit * 40
+                end
+
+                leftVel.edge = edge
+                v252.leftVel = leftVel
+            end
+
+            v506 = true
+        end
+
+        if v506 then
+            v252.leftLast = leftLast2
+
+            do
+                local v517 = (now - v252.leftCatchT) / 0.3
+
+                if 0 <= v517 and v517 < 1 then
+                    local v518 = v517 - 1
+                    local v519 = 1 - ((((2.70158 * v518) * v518) * v518) + 1 + ((1.70158 * v518) * v518))
+                    leftLast2 = CFrame.new(leftLast2.Position + (Vector3.new(0.05999999865889549, -0.41999998688697815, 0.03999999910593033) * v519)) * CFrame.fromEulerAnglesYXZ(-0.8726646259971648 * v519, 0, 0.5235987755982988 * v519) * leftLast2.Rotation
+                end
+            end
+
+            local components, v521, v522, v523, v524, v525, v526, v527, v528, v529, v530, v531 = leftLast2:GetComponents()
+            local cframe = CFrame.new(-components, v521, v522, v523, -v524, -v525, -v526, v527, v528, -v529, v530, v531)
+            v252.leftFrame = CFrame.new(cframe.Position + layerPos + Vector3.new(0, 0, v252.wallPush)) * CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z) * cframe.Rotation
+        end
+
+        do
+            local v533 = if v252.vanishAt then v252.vanishAt <= now and now < v252.hiddenUntil else now < v252.hiddenUntil
+                and v252.action ~= "throw"
+                and v252.action ~= "place"
+            if v533 then
+                return v448, v449, nil
+            end
+        end
+
+        if a355.charges then
+            if not (a355.charges <= 0) then
+                v508 = true
+            else
+                v252.spent = true
+
+                if v252.vanishAt then
+                    if not (now < v252.vanishAt) then
+                        v507 = true
+                    end
+                else
+                    v507 = true
+                end
+            end
+        else
+            v508 = true
+        end
+
+        if v507 then
+            return v448, v449, nil
+        end
+
+        if v508 and v252.spent then
+            v252.spent = false
+
+            if shown.drawFrom then
+                if shown.clips then
+                    if shown.clips.redraw then
+                        v510 = true
+                    elseif shown.clips.draw then
+                        v510 = true
+                    else
+                        v509 = true
+                    end
+                else
+                    v509 = true
+                end
+            else
+                v509 = true
+            end
+        end
+
+        if v509 then
+            spring11.value = -1
+            spring11.velocity = 0
+            spring11.target = 0
+        end
+
+        if v510 then
+            local pendingDraw
+
+            if shown.clips.redraw then
+                pendingDraw = "redraw"
+            else
+                pendingDraw = "draw"
+            end
+
+            v252.pendingDraw = pendingDraw
+        end
+
+        return v448, v449, shown
     end
 end
 
-local v525 = nil
+local v535 = nil
 local params = RaycastParams.new()
 params.FilterType = Enum.RaycastFilterType.Exclude
 params.RespectCanCollide = true
 local character = nil
-local v528 = {}
-local v529 = {}
-local v530 = {}
-local v531 = {}
-local v532 = {}
-local v533 = {}
+local v538 = {}
+local v539 = {}
+local v540 = {}
+local v541 = {}
+local v542 = {}
+local v543 = {}
 
-local function drawBlade(a535, cframe: CFrame?, a537: number, a538)
+local function drawBlade(a545, cframe: CFrame?, a547: number, a548)
     --[[
       name: drawBlade
-      line: 1999
+      line: 2017
       upvalues:
         BladeSmear (copy, index: 1)
-        v250 (copy, index: 2)
+        v252 (copy, index: 2)
         v17 (copy, index: 3)
         BladeClips (copy, index: 4)
-        v531 (copy, index: 5)
-        v532 (copy, index: 6)
-        v533 (copy, index: 7)
-        v528 (copy, index: 8)
-        v529 (copy, index: 9)
-        v530 (copy, index: 10)
+        v541 (copy, index: 5)
+        v542 (copy, index: 6)
+        v543 (copy, index: 7)
+        v538 (copy, index: 8)
+        v539 (copy, index: 9)
+        v540 (copy, index: 10)
     ]]
     BladeSmear.Follow(cframe)
-    local frame = v250.frame
+    local frame = v252.frame
 
-    if v250.spark then
-        v250.spark = false
+    if v252.spark then
+        v252.spark = false
 
         if frame then
-            BladeSmear.Spark(a535, cframe, Vector3.new(frame.X, frame.Y, frame.Z * a537) + (frame.UpVector * (a538.bladeLen * 0.55)))
+            BladeSmear.Spark(a545, cframe, Vector3.new(frame.X, frame.Y, frame.Z * a547) + (frame.UpVector * (a548.bladeLen * 0.55)))
         end
     end
 
-    local clip = v250.clip
-    local v541 = if clip then clip.smear else nil
+    local clip = v252.clip
+    local v551 = if clip then clip.smear else nil
 
-    if not clip or not v541 then
+    if not clip or not v551 then
         BladeSmear.Hide()
         return
     end
 
-    local clipScale = v250.clipScale
-    local v543 = v250.now - v250.clipT0
-    local v544 = v541[1] * clipScale
-    local v545 = v541[2] * clipScale
-    local v546 = v17.smearLen * clipScale
-    local v547 = math.min(v543, v545)
-    local v548 = math.max(v544, v543 - v546)
+    local clipScale = v252.clipScale
+    local v553 = v252.now - v252.clipT0
+    local v554 = v551[1] * clipScale
+    local v555 = v551[2] * clipScale
+    local v556 = v17.smearLen * clipScale
+    local v557 = math.min(v553, v555)
+    local v558 = math.max(v554, v553 - v556)
 
-    if v547 - v548 < 0.004 then
+    if v557 - v558 < 0.004 then
         BladeSmear.Hide()
         return
     end
 
-    local v549 = not (v545 < v543) and 1 or math.clamp(1 - ((v543 - v545) / v546), 0, 1)
+    local v559 = not (v555 < v553) and 1 or math.clamp(1 - ((v553 - v555) / v556), 0, 1)
     local segments = BladeSmear.SEGMENTS
-    local v551 = v250.layerPos + Vector3.new(0, 0, v250.wallPush)
-    local layerRot = v250.layerRot
-    local v553 = CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z)
-    local v554 = v17.smearAlong[a538.kind]
+    local v561 = v252.layerPos + Vector3.new(0, 0, v252.wallPush)
+    local layerRot = v252.layerRot
+    local v563 = CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z)
+    local v564 = v17.smearAlong[a548.kind]
 
     for index = 0, segments do
-        local v556 = BladeClips.Eval(clip, v250.clipFrom, v548 + (((v547 - v548) * index) / segments), clipScale, v250.restFrame, v250.clipFromVel)
-        local v557 = v556.Position + v551
-        v531[index + 1] = Vector3.new(v557.X, v557.Y, v557.Z * a537)
+        local v566 = BladeClips.Eval(clip, v252.clipFrom, v558 + (((v557 - v558) * index) / segments), clipScale, v252.restFrame, v252.clipFromVel)
+        local v567 = v566.Position + v561
+        v541[index + 1] = Vector3.new(v567.X, v567.Y, v567.Z * a547)
 
-        if v554 then
-            local v558 = index + 1
-            v531[v558] += (v553 * v556.UpVector * (a538.bladeLen * v554.root))
-            v532[index + 1] = v553 * v556.LookVector
+        if v564 then
+            local v568 = index + 1
+            v541[v568] += (v563 * v566.UpVector * (a548.bladeLen * v564.root))
+            v542[index + 1] = v563 * v566.LookVector
         else
-            v532[index + 1] = v553 * v556.UpVector
+            v542[index + 1] = v563 * v566.UpVector
         end
     end
 
-    local v559 = v17.smearItem[a538.id] or v17.smear[a538.kind] or v17.smear.Sword
+    local v569 = v17.smearItem[a548.id] or v17.smear[a548.kind] or v17.smear.Sword
 
-    for v560, v561 in v559 do
-        if BladeSmear.LAYERS < v560 then
+    for v570, v571 in v569 do
+        if BladeSmear.LAYERS < v570 then
             break
         end
 
-        local v562 = a538.bladeLen * v561.at
-        local v563 = a538.bladeLen * v561.width * (clip.smearWidth or 1)
+        local v572 = a548.bladeLen * v571.at
+        local v573 = a548.bladeLen * v571.width * (clip.smearWidth or 1)
 
         for index = 1, segments + 1 do
-            v533[index] = v531[index] + (v532[index] * v562)
+            v543[index] = v541[index] + (v542[index] * v572)
         end
 
         for index = 1, segments + 1 do
-            local v566 = v533[math.min(segments + 1, index + 1)] - v533[math.max(1, index - 1)]
-            local v567 = v532[index]
-            local v568 = v566 - v567 * v566:Dot(v567)
+            local v576 = v543[math.min(segments + 1, index + 1)] - v543[math.max(1, index - 1)]
+            local v577 = v542[index]
+            local v578 = v576 - v577 * v576:Dot(v577)
 
-            if v568.Magnitude < 1e-05 then
-                v568 = v567:Cross(Vector3.new(0, 0, 1))
+            if v578.Magnitude < 1e-05 then
+                v578 = v577:Cross(Vector3.new(0, 0, 1))
             end
 
-            v528[index] = CFrame.fromMatrix(v533[index], v568.Unit, v567)
-            local v569 = (index - 1) / segments
-            v529[index] = v563 * (0.3 + (0.7 * v569))
-            v530[index] = 1 - (((1 - v561.alpha) * (v569 ^ 1.4)) * v549)
+            v538[index] = CFrame.fromMatrix(v543[index], v578.Unit, v577)
+            local v579 = (index - 1) / segments
+            v539[index] = v573 * (0.3 + (0.7 * v579))
+            v540[index] = 1 - (((1 - v571.alpha) * (v579 ^ 1.4)) * v559)
         end
 
-        BladeSmear.Draw(a535, cframe, v560, v528, v529, v530, v561.color)
+        BladeSmear.Draw(a545, cframe, v570, v538, v539, v540, v571.color)
     end
 end
 
-local v570 = {}
-local v571 = nil
+local v580 = {}
+local v581 = nil
 
-local function arrowFor(childName, a574: number)
+local function arrowFor(childName, a584: number)
     --[[
       name: arrowFor
-      line: 2073
+      line: 2091
       upvalues:
-        v570 (copy, index: 1)
+        v580 (copy, index: 1)
         replicatedStorage (copy, index: 2)
         viewModels (ref,  index: 3)
     ]]
-    local v575 = childName .. ":" .. tostring((a574 or 0.36))
+    local v585 = childName .. ":" .. tostring((a584 or 0.36))
 
-    if const v576 = v570[v575] then
-        return v576
+    if const v586 = v580[v585] then
+        return v586
     end
 
     local instance
@@ -2927,401 +3002,401 @@ local function arrowFor(childName, a574: number)
         end
     end
 
-    local _, v585
-    _, v585 = instance2:GetBoundingBox()
-    instance2:ScaleTo((math.clamp((a574 or 0.36) / math.max(v585.X, v585.Y, v585.Z, 0.05), 0.005, 1)))
+    local _, v595
+    _, v595 = instance2:GetBoundingBox()
+    instance2:ScaleTo((math.clamp((a584 or 0.36) / math.max(v595.X, v595.Y, v595.Z, 0.05), 0.005, 1)))
     instance2.Name = "TribesViewArrow_" .. childName
-    v585 = instance2:GetBoundingBox()
-    local v586 = {model = instance2, centre = instance2:GetPivot():ToObjectSpace(v585)}
-    v570[v575] = v586
+    v595 = instance2:GetBoundingBox()
+    local v596 = {model = instance2, centre = instance2:GetPivot():ToObjectSpace(v595)}
+    v580[v585] = v596
 
-    return v586
+    return v596
 end
 
-local function drawBolt(parent, cframe: CFrame?, a590)
+local function drawBolt(parent, cframe: CFrame?, a600)
     --[[
       name: drawBolt
-      line: 2125
+      line: 2143
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
         arrowFor (copy, index: 2)
     ]]
-    if a590.kind ~= "Crossbow" or not v250.boltIn or not v250.frame or not a590.muzzle then
+    if a600.kind ~= "Crossbow" or not v252.boltIn or not v252.frame or not a600.muzzle then
         return nil
     end
 
-    local v591 = arrowFor("Bolt", 0.347)
-    if not v591 then
+    local v601 = arrowFor("Bolt", 0.347)
+    if not v601 then
         return nil
     end
 
-    local frame = v250.frame
+    local frame = v252.frame
     local lookVector = frame.LookVector
-    local objectSpaceWorldPosition = cframe:PointToObjectSpace(a590.muzzle.WorldPosition)
-    local clampedValue = math.clamp((v250.now - v250.boltT0) / 0.1, 0, 1)
-    local v596 = objectSpaceWorldPosition - lookVector * (0.1735 + (0.24 * (1 - (clampedValue * clampedValue * (3 - (clampedValue * 2))))))
-    v591.model:PivotTo(cframe * (CFrame.lookAt(v596, v596 + lookVector, frame.UpVector) * v591.centre:Inverse()))
+    local objectSpaceWorldPosition = cframe:PointToObjectSpace(a600.muzzle.WorldPosition)
+    local clampedValue = math.clamp((v252.now - v252.boltT0) / 0.1, 0, 1)
+    local v606 = objectSpaceWorldPosition - lookVector * (0.1735 + (0.24 * (1 - (clampedValue * clampedValue * (3 - (clampedValue * 2))))))
+    v601.model:PivotTo(cframe * (CFrame.lookAt(v606, v606 + lookVector, frame.UpVector) * v601.centre:Inverse()))
 
-    if v591.model.Parent ~= parent then
-        v591.model.Parent = parent
+    if v601.model.Parent ~= parent then
+        v601.model.Parent = parent
     end
 
-    return v591.model
+    return v601.model
 end
 
-local v597 = {thick = 0.0035, ring = 0.02, ringHz = 18, ringTime = 0.15, color = Color3.fromRGB(196, 180, 140)}
-local v598 = {}
+local v607 = {thick = 0.0035, ring = 0.02, ringHz = 18, ringTime = 0.15, color = Color3.fromRGB(196, 180, 140)}
+local v608 = {}
 
 local function stringPart(key)
     --[[
       name: stringPart
-      line: 2150
+      line: 2168
       upvalues:
-        v598 (copy, index: 1)
-        v597 (copy, index: 2)
+        v608 (copy, index: 1)
+        v607 (copy, index: 2)
     ]]
-    local v601 = v598[key]
-    if not v601 then
-        v601 = Instance.new("Part")
-        v601.Name = "TribesViewString"
-        v601.Anchored = true
-        v601.CanCollide = false
-        v601.CanQuery = false
-        v601.CanTouch = false
-        v601.CastShadow = false
-        v601.Material = Enum.Material.SmoothPlastic
-        v601.Color = v597.color
-        v601.Size = Vector3.new(v597.thick, v597.thick, 0.1)
-        v598[key] = v601
+    local v611 = v608[key]
+    if not v611 then
+        v611 = Instance.new("Part")
+        v611.Name = "TribesViewString"
+        v611.Anchored = true
+        v611.CanCollide = false
+        v611.CanQuery = false
+        v611.CanTouch = false
+        v611.CastShadow = false
+        v611.Material = Enum.Material.SmoothPlastic
+        v611.Color = v607.color
+        v611.Size = Vector3.new(v607.thick, v607.thick, 0.1)
+        v608[key] = v611
     end
 
-    return v601
+    return v611
 end
 
-local v602 = {}
+local v612 = {}
 
 local function hideStrings()
     --[[
       name: hideStrings
-      line: 2169
+      line: 2187
       upvalues:
-        v602 (copy, index: 1)
+        v612 (copy, index: 1)
     ]]
-    for v604 in v602 do
-        v604.Parent = nil
+    for v614 in v612 do
+        v614.Parent = nil
     end
 
-    table.clear(v602)
+    table.clear(v612)
 end
 
-local function drawArrow(parent, cframe: CFrame?, a608: number, a609)
+local function drawArrow(parent, cframe: CFrame?, a618: number, a619)
     --[[
       name: drawArrow
-      line: 2176
+      line: 2194
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
         arrowFor (copy, index: 2)
         viewModels (ref,  index: 3)
         drawBolt (copy, index: 4)
-        v571 (ref,  index: 5)
-        v602 (copy, index: 6)
-        v598 (copy, index: 7)
-        v597 (copy, index: 8)
+        v581 (ref,  index: 5)
+        v612 (copy, index: 6)
+        v608 (copy, index: 7)
+        v607 (copy, index: 8)
     ]]
-    local v610
-    local bow = a609.bow
-    local v612 = a609.kind == "Bow" and a609.cfg.stock ~= nil and v250.nocked and v250.frame ~= nil
+    local v620
+    local bow = a619.bow
+    local v622 = a619.kind == "Bow" and a619.cfg.stock ~= nil and v252.nocked and v252.frame ~= nil
 
-    if v612 then
-        local v613 = viewModels and viewModels:FindFirstChild("Arrow") and "ViewArrow" or v250.arrowKind
-        v610 = arrowFor(v613, 0.36)
+    if v622 then
+        local v623 = viewModels and viewModels:FindFirstChild("Arrow") and "ViewArrow" or v252.arrowKind
+        v620 = arrowFor(v623, 0.36)
     else
-        v610 = nil
+        v620 = nil
     end
 
-    local v614 = if v610 then v610.model else drawBolt(parent, cframe, a609)
+    local v624 = if v620 then v620.model else drawBolt(parent, cframe, a619)
 
-    if v614 ~= v571 then
-        if v571 then
-            v571.Parent = nil
+    if v624 ~= v581 then
+        if v581 then
+            v581.Parent = nil
         end
 
-        v571 = v614
+        v581 = v624
     end
 
-    local frame = v250.frame
+    local frame = v252.frame
     if not frame then
-        for v616 in v602 do
-            v616.Parent = nil
+        for v626 in v612 do
+            v626.Parent = nil
         end
 
-        table.clear(v602)
+        table.clear(v612)
 
         return
     end
 
-    local v617
-    local viewStrings = a609.viewStrings
-    local viewStringBase = a609.viewStringBase
-    local v620 = {}
+    local v627
+    local viewStrings = a619.viewStrings
+    local viewStringBase = a619.viewStringBase
+    local v630 = {}
 
-    local function stringHalf(viewStringKey, worldSpacePoint, worldSpacePoint2, a625: number)
+    local function stringHalf(viewStringKey, worldSpacePoint, worldSpacePoint2, a635: number)
         --[[
           name: stringHalf
-          line: 2198
+          line: 2216
           upvalues:
             cframe (copy, index: 1)
             viewStrings (copy, index: 2)
             viewStringBase (copy, index: 3)
-            v598 (copy, index: 4)
-            v597 (copy, index: 5)
+            v608 (copy, index: 4)
+            v607 (copy, index: 5)
             parent (copy, index: 6)
-            v620 (copy, index: 7)
-            v602 (copy, index: 8)
+            v630 (copy, index: 7)
+            v612 (copy, index: 8)
         ]]
-        local v626
-        local v627 = math.max((worldSpacePoint2 - worldSpacePoint).Magnitude, 0.001)
+        local v636
+        local v637 = math.max((worldSpacePoint2 - worldSpacePoint).Magnitude, 0.001)
         local cFrame = cframe * CFrame.lookAt((worldSpacePoint + worldSpacePoint2) * 0.5, worldSpacePoint2)
 
         if viewStrings and viewStringBase then
-            v626 = viewStrings[viewStringKey]
-            local v629 = a625 / math.max(viewStringBase.Y, 1e-04)
-            v626.Size = Vector3.new(v627, a625, viewStringBase.Z * v629)
-            v626.CFrame = cFrame * CFrame.Angles(0, -1.5707963267948966, 0)
+            v636 = viewStrings[viewStringKey]
+            local v639 = a635 / math.max(viewStringBase.Y, 1e-04)
+            v636.Size = Vector3.new(v637, a635, viewStringBase.Z * v639)
+            v636.CFrame = cFrame * CFrame.Angles(0, -1.5707963267948966, 0)
         else
-            v626 = v598[viewStringKey]
-
-            if not v626 then
-                v626 = Instance.new("Part")
-                v626.Name = "TribesViewString"
-                v626.Anchored = true
-                v626.CanCollide = false
-                v626.CanQuery = false
-                v626.CanTouch = false
-                v626.CastShadow = false
-                v626.Material = Enum.Material.SmoothPlastic
-                v626.Color = v597.color
-                v626.Size = Vector3.new(v597.thick, v597.thick, 0.1)
-                v598[viewStringKey] = v626
+            local v640 = v608[viewStringKey]
+            if not v640 then
+                v640 = Instance.new("Part")
+                v640.Name = "TribesViewString"
+                v640.Anchored = true
+                v640.CanCollide = false
+                v640.CanQuery = false
+                v640.CanTouch = false
+                v640.CastShadow = false
+                v640.Material = Enum.Material.SmoothPlastic
+                v640.Color = v607.color
+                v640.Size = Vector3.new(v607.thick, v607.thick, 0.1)
+                v608[viewStringKey] = v640
             end
 
-            v626.Size = Vector3.new(a625, a625, v627)
-            v626.CFrame = cFrame
+            v640.Size = Vector3.new(a635, a635, v637)
+            v640.CFrame = cFrame
+            v636 = v640
         end
 
-        if v626.Parent ~= parent then
-            v626.Parent = parent
+        if v636.Parent ~= parent then
+            v636.Parent = parent
         end
 
-        v620[v626] = true
-        v602[v626] = true
+        v630[v636] = true
+        v612[v636] = true
     end
 
-    local v630 = CFrame.new(frame.X, frame.Y, frame.Z * a608) * frame.Rotation
-    local clampedValue = math.clamp((v250.now - v250.drawT0) / v250.drawTime, 0, 1)
-    local v632 = clampedValue * clampedValue * (3 - (clampedValue * 2))
-    local v633 = nil
+    local v641 = CFrame.new(frame.X, frame.Y, frame.Z * a618) * frame.Rotation
+    local clampedValue = math.clamp((v252.now - v252.drawT0) / v252.drawTime, 0, 1)
+    local v643 = clampedValue * clampedValue * (3 - (clampedValue * 2))
+    local v644 = nil
 
     if bow then
-        if v250.draw then
-            v617 = bow.nock + Vector3.new(0, 0, 0.12 * v632)
+        if v252.draw then
+            v627 = bow.nock + Vector3.new(0, 0, 0.12 * v643)
         else
-            local v634 = v250.now - v250.drawHold + 0.16
-            local x = if 0 <= v634 and v634 < v597.ringTime then v597.ring * math.sin(((v634 * v597.ringHz) * 2) * math.pi) * (1 - (v634 / v597.ringTime)) else 0
-            v617 = bow.brace + Vector3.new(x, 0, x * 0.3)
+            local v645 = v252.now - v252.drawHold + 0.16
+            local x = if 0 <= v645 and v645 < v607.ringTime then v607.ring * math.sin(((v645 * v607.ringHz) * 2) * math.pi) * (1 - (v645 / v607.ringTime)) else 0
+            v627 = bow.brace + Vector3.new(x, 0, x * 0.3)
         end
 
-        local worldSpacePoint = v630:PointToWorldSpace(v617)
+        local worldSpacePoint = v641:PointToWorldSpace(v627)
 
-        for viewStringKey, v638 in {bow.top, bow.bottom} do
-            stringHalf(viewStringKey, v630:PointToWorldSpace(v638), worldSpacePoint, v597.thick)
+        for viewStringKey, v649 in {bow.top, bow.bottom} do
+            stringHalf(viewStringKey, v641:PointToWorldSpace(v649), worldSpacePoint, v607.thick)
         end
-    elseif a609.xbow then
-        local v639
-        local xbow = a609.xbow
-        local clampedValue2 = math.clamp(v250.stringV, 0, 1)
-        local v642 = v250.now - v250.stringT0
-        local v643 = xbow.brace - xbow.nut
-        local v644 = v643:Cross(xbow.right - xbow.left)
+    elseif a619.xbow then
+        local v650
+        local xbow = a619.xbow
+        local clampedValue2 = math.clamp(v252.stringV, 0, 1)
+        local v653 = v252.now - v252.stringT0
+        local v654 = xbow.brace - xbow.nut
+        local v655 = v654:Cross(xbow.right - xbow.left)
 
-        if not (1e-06 < v644.Magnitude) then
-            v639 = Vector3.new(0, 1, 0)
+        if not (1e-06 < v655.Magnitude) then
+            v650 = Vector3.new(0, 1, 0)
         else
-            v639 = v644.Unit
+            v650 = v655.Unit
         end
 
-        local v645 = if 0 <= v642 and v642 < 0.15 then math.cos(((v642 * 18) * 2) * math.pi) * 0.012 * (1 - (v642 / 0.15)) else 0
-        local worldSpacePoint = v630:PointToWorldSpace(xbow.nut + (v643 * clampedValue2) + (v639 * v645))
+        local v656 = if 0 <= v653 and v653 < 0.15 then math.cos(((v653 * 18) * 2) * math.pi) * 0.012 * (1 - (v653 / 0.15)) else 0
+        local worldSpacePoint = v641:PointToWorldSpace(xbow.nut + (v654 * clampedValue2) + (v650 * v656))
 
-        for viewStringKey, v648 in {xbow.left, xbow.right} do
-            stringHalf(viewStringKey, v630:PointToWorldSpace(v648), worldSpacePoint, v597.thick * 1.5)
+        for viewStringKey, v659 in {xbow.left, xbow.right} do
+            stringHalf(viewStringKey, v641:PointToWorldSpace(v659), worldSpacePoint, v607.thick * 1.5)
         end
 
-        v617 = v633
+        v627 = v644
     else
-        for v649 in v602 do
-            v649.Parent = nil
+        for v660 in v612 do
+            v660.Parent = nil
         end
 
-        table.clear(v602)
-        v617 = v633
+        table.clear(v612)
+        v627 = v644
     end
 
-    for v650 in v602 do
-        if not v620[v650] then
-            v650.Parent = nil
-            v602[v650] = nil
+    for v661 in v612 do
+        if not v630[v661] then
+            v661.Parent = nil
+            v612[v661] = nil
         end
     end
 
-    if not v610 or not v614 then
+    if not v620 or not v624 then
         return
     end
 
-    local v651, v652
-    local clampedValue3 = math.clamp((v250.now - v250.nockT0) / 0.1, 0, 1)
-    local v654 = 1 - clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))
+    local v662, v663
+    local clampedValue3 = math.clamp((v252.now - v252.nockT0) / 0.1, 0, 1)
+    local v665 = 1 - clampedValue3 * clampedValue3 * (3 - (clampedValue3 * 2))
 
-    if bow and v617 then
-        v651 = v630:PointToWorldSpace(v617 + Vector3.new(0, -0.07 * v654, 0))
-        v652 = (v630:PointToWorldSpace(bow.rest) - v651).Unit
+    if bow and v627 then
+        v662 = v641:PointToWorldSpace(v627 + Vector3.new(0, -0.07 * v665, 0))
+        v663 = (v641:PointToWorldSpace(bow.rest) - v662).Unit
     else
-        local z = a609.brace - 0.005 + 0.12 * v632
-        v651 = v630 * Vector3.new(-0.012, -0.07 * v654, z)
-        v652 = frame.LookVector
+        local z = a619.brace - 0.005 + 0.12 * v643
+        v662 = v641 * Vector3.new(-0.012, -0.07 * v665, z)
+        v663 = frame.LookVector
     end
 
-    v250.arrowTip = v651 + (v652 * 0.36)
+    v252.arrowTip = v662 + (v663 * 0.36)
 
-    if not (v610.centre.Position.Z < 0) or not viewModels or not viewModels:FindFirstChild("Arrow") then
-        local v656 = v651 + v652 * 0.18
-        v614:PivotTo(cframe * (CFrame.lookAt(v656, v656 + v652, frame.UpVector) * v610.centre:Inverse()))
+    if not (v620.centre.Position.Z < 0) or not viewModels or not viewModels:FindFirstChild("Arrow") then
+        local v667 = v662 + v663 * 0.18
+        v624:PivotTo(cframe * (CFrame.lookAt(v667, v667 + v663, frame.UpVector) * v620.centre:Inverse()))
     else
-        v614:PivotTo(cframe * CFrame.lookAt(v651, v651 + v652, frame.UpVector))
+        v624:PivotTo(cframe * CFrame.lookAt(v662, v662 + v663, frame.UpVector))
     end
 
-    if v614.Parent ~= parent then
-        v614.Parent = parent
+    if v624.Parent ~= parent then
+        v624.Parent = parent
     end
 end
 
-local v657 = {fire_bomb = true}
+local v668 = {fire_bomb = true}
 
-local function itemPoint(cframe: CFrame?, a660, a661: string)
+local function itemPoint(cframe: CFrame?, a671, a672: string)
     --[[
       name: itemPoint
-      line: 2292
+      line: 2310
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
     ]]
-    local v662
-    local v663
-    local v664 = v250.frame or CFrame.identity
+    local v673
+    local v674
+    local v675 = v252.frame or CFrame.identity
 
-    if a661 ~= "tip" then
-        v662 = a660.muzzle
+    if a672 ~= "tip" then
+        v673 = a671.muzzle
     else
-        v662 = a660.tipAtt or a660.muzzle
+        v673 = a671.tipAtt or a671.muzzle
     end
 
-    local v665 = if a660.gripAtt then a660.gripAtt.WorldPosition else a660.model:GetPivot().Position
-    local v666 = if v662 then v662.WorldPosition else v665
-    local objectSpacePoint = cframe:PointToObjectSpace(v666)
+    local v676 = if a671.gripAtt then a671.gripAtt.WorldPosition else a671.model:GetPivot().Position
+    local v677 = if v673 then v673.WorldPosition else v676
+    local objectSpacePoint = cframe:PointToObjectSpace(v677)
 
-    if a660.cfg.act == "gun" or a661 == "barrel" then
-        v663 = v664.LookVector
+    if a671.cfg.act == "gun" or a672 == "barrel" then
+        v674 = v675.LookVector
     else
-        local objectSpacePoint2 = cframe:PointToObjectSpace(v665)
-        v663 = if 0.001 < (objectSpacePoint - objectSpacePoint2).Magnitude then (objectSpacePoint - objectSpacePoint2).Unit else v664.LookVector
+        local objectSpacePoint2 = cframe:PointToObjectSpace(v676)
+        v674 = if 0.001 < (objectSpacePoint - objectSpacePoint2).Magnitude then (objectSpacePoint - objectSpacePoint2).Unit else v675.LookVector
     end
 
-    return CFrame.lookAt(objectSpacePoint, objectSpacePoint + v663)
+    return CFrame.lookAt(objectSpacePoint, objectSpacePoint + v674)
 end
 
-local v669 = {Spear = true, Gauntlets = true, Hatchets = true}
+local v680 = {Spear = true, Gauntlets = true, Hatchets = true}
 
-local function drawStreak(a671: number, a672)
+local function drawStreak(a682: number, a683)
     --[[
       name: drawStreak
-      line: 2313
+      line: 2331
       upvalues:
-        v250 (copy, index: 1)
-        v669 (copy, index: 2)
+        v252 (copy, index: 1)
+        v680 (copy, index: 2)
         ViewFx (copy, index: 3)
         BladeClips (copy, index: 4)
     ]]
-    local clip = v250.clip
-    local v674 = if clip then clip.smear else nil
+    local clip = v252.clip
+    local v685 = if clip then clip.smear else nil
 
-    if v669[a672.kind] and clip and v674 then
-        if a672.tipCanon then
-            local clipScale = v250.clipScale
-            local v676 = v250.now - v250.clipT0
+    if v680[a683.kind] and clip and v685 then
+        if a683.tipCanon then
+            local clipScale = v252.clipScale
+            local v687 = v252.now - v252.clipT0
 
-            if v676 < v674[1] * clipScale or (v674[2] * clipScale) + 0.035 < v676 then
+            if v687 < v685[1] * clipScale or (v685[2] * clipScale) + 0.035 < v687 then
                 ViewFx.Streak(nil, nil)
                 return
             end
 
-            local v677
-            local v678
-            local v679 = v250.layerPos + Vector3.new(0, 0, v250.wallPush)
-            local layerRot = v250.layerRot
-            local v681 = CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z)
+            local v688
+            local v689
+            local v690 = v252.layerPos + Vector3.new(0, 0, v252.wallPush)
+            local layerRot = v252.layerRot
+            local v692 = CFrame.fromEulerAnglesYXZ(layerRot.X, layerRot.Y, layerRot.Z)
             local leftClip = clip.leftClip
-            local v683 = clip.smearLeft == true and a672.leftFist ~= nil and leftClip ~= nil
+            local v694 = clip.smearLeft == true and a683.leftFist ~= nil and leftClip ~= nil
 
-            local function tipAt(a685: number)
+            local function tipAt(a696: number)
                 --[[
                   name: tipAt
-                  line: 2330
+                  line: 2348
                   upvalues:
-                    v683 (copy, index: 1)
+                    v694 (copy, index: 1)
                     BladeClips (copy, index: 2)
                     leftClip (copy, index: 3)
-                    v250 (copy, index: 4)
+                    v252 (copy, index: 4)
                     clipScale (copy, index: 5)
-                    v679 (copy, index: 6)
-                    a672 (copy, index: 7)
-                    a671 (copy, index: 8)
-                    v681 (copy, index: 9)
+                    v690 (copy, index: 6)
+                    a683 (copy, index: 7)
+                    a682 (copy, index: 8)
+                    v692 (copy, index: 9)
                     clip (copy, index: 10)
                 ]]
-                if v683 then
-                    local v686 = BladeClips.Eval(leftClip, v250.leftFrom, a685, clipScale, v250.restFrame, v250.leftFromVel)
-                    local components, v688, v689, v690, v691, v692, v693, v694, v695, v696, v697, v698 = v686:GetComponents()
-                    local cframe = CFrame.new(-components, v688, v689, v690, -v691, -v692, -v693, v694, v695, -v696, v697, v698)
-                    local v700 = cframe.Position + v679
-                    local tipCanon = a672.tipCanon
+                if v694 then
+                    local v697 = BladeClips.Eval(leftClip, v252.leftFrom, a696, clipScale, v252.restFrame, v252.leftFromVel)
+                    local components, v699, v700, v701, v702, v703, v704, v705, v706, v707, v708, v709 = v697:GetComponents()
+                    local cframe = CFrame.new(-components, v699, v700, v701, -v702, -v703, -v704, v705, v706, -v707, v708, v709)
+                    local v711 = cframe.Position + v690
+                    local tipCanon = a683.tipCanon
 
-                    return Vector3.new(v700.X, v700.Y, v700.Z * a671) + (v681 * cframe.Rotation):VectorToWorldSpace((Vector3.new(-tipCanon.X, tipCanon.Y, tipCanon.Z)))
+                    return Vector3.new(v711.X, v711.Y, v711.Z * a682) + (v692 * cframe.Rotation):VectorToWorldSpace((Vector3.new(-tipCanon.X, tipCanon.Y, tipCanon.Z)))
                 end
 
-                local v702 = BladeClips.Eval(clip, v250.clipFrom, a685, clipScale, v250.restFrame, v250.clipFromVel)
-                local v703 = v702.Position + v679
+                local v713 = BladeClips.Eval(clip, v252.clipFrom, a696, clipScale, v252.restFrame, v252.clipFromVel)
+                local v714 = v713.Position + v690
 
-                return Vector3.new(v703.X, v703.Y, v703.Z * a671) + (v681 * v702.Rotation):VectorToWorldSpace(a672.tipCanon)
+                return Vector3.new(v714.X, v714.Y, v714.Z * a682) + (v692 * v713.Rotation):VectorToWorldSpace(a683.tipCanon)
             end
 
-            local v704 = math.min(v676, v674[2] * clipScale)
-            local v705 = math.max(v674[1] * clipScale, v676 - 0.035)
+            local v715 = math.min(v687, v685[2] * clipScale)
+            local v716 = math.max(v685[1] * clipScale, v687 - 0.035)
             local streak = ViewFx.Streak
-            local v707 = tipAt(v705)
-            local v708 = tipAt(v704)
+            local v718 = tipAt(v716)
+            local v719 = tipAt(v715)
 
-            if v674[2] * clipScale < v676 then
-                v677 = 1 - (v676 - (v674[2] * clipScale)) / 0.035
+            if v685[2] * clipScale < v687 then
+                v688 = 1 - (v687 - (v685[2] * clipScale)) / 0.035
             else
-                v677 = 1
+                v688 = 1
             end
 
-            if a672.kind ~= "Gauntlets" then
-                v678 = if a672.kind == "Hatchets" then a672.cfg.len * 0.45 else nil
+            if a683.kind ~= "Gauntlets" then
+                v689 = if a683.kind == "Hatchets" then a683.cfg.len * 0.45 else nil
             else
-                v678 = a672.cfg.len * 0.2
+                v689 = a683.cfg.len * 0.2
             end
 
-            streak(v707, v708, v677, v678)
+            streak(v718, v719, v688, v689)
 
             return
         end
@@ -3330,21 +3405,21 @@ local function drawStreak(a671: number, a672)
     ViewFx.Streak(nil, nil)
 end
 
-local function viewEffects(a710, cframe: CFrame?, a712)
+local function viewEffects(a721, cframe: CFrame?, a723)
     --[[
       name: viewEffects
-      line: 2347
+      line: 2365
       upvalues:
         ViewFx (copy, index: 1)
-        v250 (copy, index: 2)
+        v252 (copy, index: 2)
         itemPoint (copy, index: 3)
         v17 (copy, index: 4)
-        v571 (ref,  index: 5)
+        v581 (ref,  index: 5)
         Sfx (copy, index: 6)
-        v657 (copy, index: 7)
+        v668 (copy, index: 7)
     ]]
-    ViewFx.Follow(a710, cframe)
-    local fxQueue = v250.fxQueue
+    ViewFx.Follow(a721, cframe)
+    local fxQueue = v252.fxQueue
 
     if 0 < #fxQueue then
         local _, _, _
@@ -3352,74 +3427,75 @@ local function viewEffects(a710, cframe: CFrame?, a712)
         for _, text in fxQueue do
             if text == "muzzle" then
                 local play = ViewFx.Play
-                local cframe2 = itemPoint(cframe, a712, "barrel")
-                play("muzzle", cframe2, {style = (a712.kind ~= "Blunderbuss"
-                    and (a712.kind ~= "Pistol" and "musket" or "pistol"))
+                local cframe2 = itemPoint(cframe, a723, "barrel")
+                play("muzzle", cframe2, {style = (a723.kind ~= "Blunderbuss"
+                    and (a723.kind ~= "Pistol" and "musket" or "pistol"))
                     or "blunderbuss"})
             elseif text ~= "pan" then
                 if text == "headglint" or text == "rimspark" then
-                    local v721
-                    local v722 = v250.frame or CFrame.identity
-                    local v723 = if a712.gripAtt then cframe:PointToObjectSpace(a712.gripAtt.WorldPosition) else v722.Position
-                    local upVector = v722.UpVector
-                    local v725 = if text == "headglint" then a712.bladeLen * 0.85 else a712.cfg.len * 0.8
-                    local v726 = v723 + upVector * v725
-                    local v727 = v17.smearAlong[a712.kind]
+                    local v732
+                    local v733 = v252.frame or CFrame.identity
+                    local v734 = if a723.gripAtt then cframe:PointToObjectSpace(a723.gripAtt.WorldPosition) else v733.Position
+                    local upVector = v733.UpVector
+                    local v736 = if text == "headglint" then a723.bladeLen * 0.85 else a723.cfg.len * 0.8
+                    local v737 = v734 + upVector * v736
+                    local v738 = v17.smearAlong[a723.kind]
 
-                    if text == "headglint" and v727 then
-                        v726 = v723 + (v722.UpVector * (a712.bladeLen * v727.root)) + v722.LookVector * (a712.bladeLen * 0.3)
+                    if text == "headglint" and v738 then
+                        v737 = v734 + (v733.UpVector * (a723.bladeLen * v738.root)) + v733.LookVector * (a723.bladeLen * 0.3)
                     end
 
-                    local v728 = math.tan(math.rad(a710.FieldOfView) / 2)
-                    local v729 = a710.ViewportSize.X / math.max(a710.ViewportSize.Y, 1)
-                    v721 = v726
+                    local v739 = math.tan(math.rad(a721.FieldOfView) / 2)
+                    local v740 = a721.ViewportSize.X / math.max(a721.ViewportSize.Y, 1)
+                    v732 = v737
 
                     for _ = 1, 6 do
-                        local v731 = -v721.Z
+                        local v742 = -v732.Z
 
-                        if 0.05 < v731
-                            and math.abs(v721.X / ((v731 * v728) * v729)) < 0.9
-                            and math.abs(v721.Y / (v731 * v728)) < 0.9
+                        if 0.05 < v742
+                            and math.abs(v732.X / ((v742 * v739) * v740)) < 0.9
+                            and math.abs(v732.Y / (v742 * v739)) < 0.9
                         then
                             break
                         end
 
-                        v721 = v723 + (v721 - v723) * 0.8
+                        v732 = v734 + (v732 - v734) * 0.8
                     end
 
-                    local v732 = v721.Unit * math.min(v721.Magnitude - 0.03, 0.5)
-                    ViewFx.Play(((text == "headglint" and (v727 and "flare" or "glint")) or "block_spark"), CFrame.lookAt(v732, v732 + v722.UpVector))
+                    local v743 = v732.Unit * math.min(v732.Magnitude - 0.03, 0.5)
+                    ViewFx.Play(((text == "headglint" and (v738 and "flare" or "glint")) or "block_spark"), CFrame.lookAt(v743, v743 + v733.UpVector))
                 elseif text == "fullglint" then
-                    local v733 = v250.frame or CFrame.identity
-                    local v734 = if a712.gripAtt then cframe:PointToObjectSpace(a712.gripAtt.WorldPosition) else v733.Position
-                    local lookVector = v733.LookVector
-                    local v736 = if a712.cfg.stock == nil then a712.cfg.len * 0.5 else 0.288 - a712.brace
-                    local v737 = v734 + lookVector * v736
+                    local v744 = v252.frame or CFrame.identity
+                    local v745 = if a723.gripAtt then cframe:PointToObjectSpace(a723.gripAtt.WorldPosition) else v744.Position
+                    local lookVector = v744.LookVector
+                    local v747 = if a723.cfg.stock == nil then a723.cfg.len * 0.5 else 0.288 - a723.brace
+                    local v748 = v745 + lookVector * v747
 
-                    if a712.cfg.stock == nil or not v250.arrowTip or not v571 or not v571.Parent then
-                        ViewFx.Play("glint", CFrame.lookAt(v737, v737 + v733.LookVector))
-                    else
-                        v737 = v250.arrowTip
-                        ViewFx.Play("glint", CFrame.lookAt(v737, v737 + v733.LookVector))
+                    if a723.cfg.stock ~= nil and v252.arrowTip and v581 and v581.Parent then
+                        v748 = v252.arrowTip
+                    elseif a723.cfg.stock == nil and a723.arrowTip then
+                        v748 = cframe:PointToObjectSpace(a723.arrowTip.WorldPosition)
                     end
+
+                    ViewFx.Play("glint", CFrame.lookAt(v748, v748 + v744.LookVector))
                 elseif text ~= "bolt" then
                     if string.sub(text, 1, 4) == "sfx:" then
-                        if not v250.sim then
-                            local v738
-                            local v739, v740 = string.match(text, "^sfx:([^@]+)@?(.*)$")
+                        if not v252.sim then
+                            local v749
+                            local v750, v751 = string.match(text, "^sfx:([^@]+)@?(.*)$")
                             local play = Sfx.Play
-                            local v742 = v739 or string.sub(text, 5)
+                            local v753 = v750 or string.sub(text, 5)
 
-                            if tonumber(v740) then
-                                v738 = {pitch = tonumber(v740)}
+                            if tonumber(v751) then
+                                v749 = {pitch = tonumber(v751)}
                             else
-                                v738 = nil
+                                v749 = nil
                             end
 
-                            play(v742, nil, v738)
+                            play(v753, nil, v749)
                         end
-                    elseif text == "click" and a712.pan then
-                        local objectSpaceWorldPosition = cframe:PointToObjectSpace(a712.pan.WorldPosition)
+                    elseif text == "click" and a723.pan then
+                        local objectSpaceWorldPosition = cframe:PointToObjectSpace(a723.pan.WorldPosition)
                         ViewFx.Play("click", CFrame.lookAt(objectSpaceWorldPosition, objectSpaceWorldPosition + Vector3.new(0, 1, 0)))
                     elseif text == "twang"
                         or text == "snap"
@@ -3428,77 +3504,77 @@ local function viewEffects(a710, cframe: CFrame?, a712)
                         or text == "click"
                         or text == "ring"
                     then
-                        ViewFx.Play(text, itemPoint(cframe, a712, "muzzle"))
+                        ViewFx.Play(text, itemPoint(cframe, a723, "muzzle"))
                     elseif text == "sparkle" then
                         local play = ViewFx.Play
-                        local v745 = a712.id ~= "healing_tonic" and "sparkle" or "gold"
-                        play(v745, itemPoint(cframe, a712, "tip"))
-                    elseif text == "crumbs" and a712.id == "healing_tonic" then
-                        ViewFx.Play("crumbs", itemPoint(cframe, a712, "tip"))
-                        v250.bite += 1
+                        local v756 = a723.id ~= "healing_tonic" and "sparkle" or "gold"
+                        play(v756, itemPoint(cframe, a723, "tip"))
+                    elseif text == "crumbs" and a723.id == "healing_tonic" then
+                        ViewFx.Play("crumbs", itemPoint(cframe, a723, "tip"))
+                        v252.bite += 1
 
-                        if v250.bite % 2 == 1 then
-                            ViewFx.Play("gold", itemPoint(cframe, a712, "tip"))
+                        if v252.bite % 2 == 1 then
+                            ViewFx.Play("gold", itemPoint(cframe, a723, "tip"))
                         end
                     elseif text == "knock" then
-                        local position = itemPoint(cframe, a712, "tip").Position
+                        local position = itemPoint(cframe, a723, "tip").Position
                         ViewFx.Play("flare", CFrame.new(0, position.Y, position.Z))
                     elseif text ~= "beat" then
-                        ViewFx.Play(text, itemPoint(cframe, a712, "tip"))
+                        ViewFx.Play(text, itemPoint(cframe, a723, "tip"))
                     end
                 else
-                    ViewFx.Play("glint", itemPoint(cframe, a712, "muzzle"))
+                    ViewFx.Play("glint", itemPoint(cframe, a723, "muzzle"))
                 end
             else
-                local v747 = v250.frame or CFrame.identity
-                local v748 = if a712.gripAtt then cframe:PointToObjectSpace(a712.gripAtt.WorldPosition) else v747.Position
-                local v749 = if a712.pan then cframe:PointToObjectSpace(a712.pan.WorldPosition) else v748 + (v747.UpVector * 0.035) + v747.LookVector * 0.05
-                ViewFx.Play("pan", CFrame.lookAt(v749, v749 + v747.UpVector))
+                local v758 = v252.frame or CFrame.identity
+                local v759 = if a723.gripAtt then cframe:PointToObjectSpace(a723.gripAtt.WorldPosition) else v758.Position
+                local v760 = if a723.pan then cframe:PointToObjectSpace(a723.pan.WorldPosition) else v759 + (v758.UpVector * 0.035) + v758.LookVector * 0.05
+                ViewFx.Play("pan", CFrame.lookAt(v760, v760 + v758.UpVector))
             end
         end
 
         table.clear(fxQueue)
     end
 
-    if a712.cfg.act == "gun" then
-        ViewFx.Track("muzzle", itemPoint(cframe, a712, "barrel"))
+    if a723.cfg.act == "gun" then
+        ViewFx.Track("muzzle", itemPoint(cframe, a723, "barrel"))
     end
 
-    local v750 = v657[a712.id] == true
+    local v761 = v668[a723.id] == true
 
-    if v750 ~= v250.embers then
-        v250.embers = v750
-        ViewFx.Play("embers", itemPoint(cframe, a712, "tip"), {on = v750})
+    if v761 ~= v252.embers then
+        v252.embers = v761
+        ViewFx.Play("embers", itemPoint(cframe, a723, "tip"), {on = v761})
     end
 
-    if v750 then
-        ViewFx.Track("embers", itemPoint(cframe, a712, "tip"))
+    if v761 then
+        ViewFx.Track("embers", itemPoint(cframe, a723, "tip"))
     end
 
-    local fuse = a712.id ~= "smoke_bomb" and 0 or v250.wind and 2 or 1
+    local fuse = a723.id ~= "smoke_bomb" and 0 or v252.wind and 2 or 1
 
-    if fuse ~= v250.fuse then
-        v250.fuse = fuse
+    if fuse ~= v252.fuse then
+        v252.fuse = fuse
         local play = ViewFx.Play
-        local cframe3 = itemPoint(cframe, a712, "tip")
+        local cframe3 = itemPoint(cframe, a723, "tip")
         play("fuse", cframe3, {on = 0 < fuse, rate = fuse * 18})
     end
 
     if 0 < fuse then
-        ViewFx.Track("fuse", itemPoint(cframe, a712, "tip"))
+        ViewFx.Track("fuse", itemPoint(cframe, a723, "tip"))
     end
 end
 
-local function place(parent, cframe: CFrame?, a757, a758, a759, a760)
+local function place(parent, cframe: CFrame?, a768, a769, a770, a771)
     --[[
       name: place
-      line: 2450
+      line: 2470
       upvalues:
-        v525 (ref,  index: 1)
+        v535 (ref,  index: 1)
         BladeSmear (copy, index: 2)
-        v602 (copy, index: 3)
-        v571 (ref,  index: 4)
-        v250 (copy, index: 5)
+        v612 (copy, index: 3)
+        v581 (ref,  index: 4)
+        v252 (copy, index: 5)
         ViewFx (copy, index: 6)
         v17 (copy, index: 7)
         spring13 (copy, index: 8)
@@ -3508,218 +3584,227 @@ local function place(parent, cframe: CFrame?, a757, a758, a759, a760)
         viewEffects (copy, index: 12)
         drawStreak (copy, index: 13)
     ]]
-    local v761 = if a760 then a760.model else nil
+    local v772 = if a771 then a771.model else nil
 
-    if v761 ~= v525 then
-        if v525 then
-            v525.Parent = nil
+    if v772 ~= v535 then
+        if v535 then
+            v535.Parent = nil
         end
 
-        v525 = v761
+        v535 = v772
     end
 
-    if a760 and v761 then
-        local v762
-        local v763 = math.tan((v17.fovRef * 0.5) * 0.017453292519943295) / math.tan((math.clamp(a757, 20, 110) * 0.5) * 0.017453292519943295)
-        v762 = if const frame = v250.frame then (cframe * CFrame.new(frame.X, frame.Y, frame.Z * v763)) * frame.Rotation * a760.norm else cframe * CFrame.new(a758.X, a758.Y, a758.Z * v763) * CFrame.fromEulerAnglesYXZ(a759.X, a759.Y, a759.Z) * a760.style
-        v761:PivotTo(v762 * a760.gripInv * a760.pivotRel)
+    if a771 and v772 then
+        local v773
+        local v774 = math.tan((v17.fovRef * 0.5) * 0.017453292519943295) / math.tan((math.clamp(a768, 20, 110) * 0.5) * 0.017453292519943295)
+        v773 = if const frame = v252.frame then (cframe * CFrame.new(frame.X, frame.Y, frame.Z * v774)) * frame.Rotation * a771.norm else cframe * CFrame.new(a769.X, a769.Y, a769.Z * v774) * CFrame.fromEulerAnglesYXZ(a770.X, a770.Y, a770.Z) * a771.style
+        v772:PivotTo(v773 * a771.gripInv * a771.pivotRel)
 
-        if const leftFist = a760.leftFist then
-            if const leftFrame = v250.leftFrame then
+        if const leftFist = a771.leftFist then
+            if const leftFrame = v252.leftFrame then
                 local part = leftFist.part
-                local v768 = cframe * CFrame.new(leftFrame.X, leftFrame.Y, leftFrame.Z * v763) * leftFrame.Rotation
-                local components, v770, v771, v772, v773, v774, v775, v776, v777, v778, v779, v780 = a760.norm:GetComponents()
-                part.CFrame = v768 * CFrame.new(-components, v770, v771, v772, -v773, -v774, -v775, v776, v777, -v778, v779, v780) * leftFist.rel
+                local v779 = cframe * CFrame.new(leftFrame.X, leftFrame.Y, leftFrame.Z * v774) * leftFrame.Rotation
+                local components, v781, v782, v783, v784, v785, v786, v787, v788, v789, v790, v791 = a771.norm:GetComponents()
+                part.CFrame = v779 * CFrame.new(-components, v781, v782, v783, -v784, -v785, -v786, v787, v788, -v789, v790, v791) * leftFist.rel
                 leftFist.part.LocalTransparencyModifier = 0
 
-                for _, v782 in leftFist.extra do
-                    v782.part.CFrame = leftFist.part.CFrame * v782.rel
-                    v782.part.LocalTransparencyModifier = 0
+                for _, v793 in leftFist.extra do
+                    v793.part.CFrame = leftFist.part.CFrame * v793.rel
+                    v793.part.LocalTransparencyModifier = 0
                 end
             else
                 leftFist.part.LocalTransparencyModifier = 1
 
-                for _, v784 in leftFist.extra do
-                    v784.part.LocalTransparencyModifier = 1
+                for _, v795 in leftFist.extra do
+                    v795.part.LocalTransparencyModifier = 1
                 end
             end
         end
 
-        if const inlay = a760.inlay then
-            local inlayLvl = v250.draw and (v250.drawFull and 3 or v250.drawHalf and 2 or 1) or 0
+        if const inlay = a771.inlay then
+            local inlayLvl = v252.draw and (v252.drawFull and 3 or v252.drawHalf and 2 or 1) or 0
 
-            if inlayLvl ~= v250.inlayLvl then
-                v250.inlayFrom, v250.inlayLvl, v250.inlayT0 = inlay.part.Color, inlayLvl, v250.now
+            if inlayLvl ~= v252.inlayLvl then
+                local color = if inlay.sa then inlay.sa.Color else inlay.part.Color
+                v252.inlayFrom, v252.inlayLvl, v252.inlayT0 = color, inlayLvl, v252.now
             end
 
-            local v787 = {[0] = inlay.rest, Color3.fromRGB(60, 90, 92), Color3.fromRGB(95, 150, 152), Color3.fromRGB(140, 205, 206)}
-            inlay.part.Color = v250.inlayFrom:Lerp(v787[inlayLvl], (math.clamp((v250.now - v250.inlayT0) / 0.05, 0, 1)))
+            local v799 = inlay.sa
+                and {[0] = inlay.rest, Color3.new(0.42, 0.42, 0.42), Color3.new(0.68, 0.68, 0.68), Color3.new(1, 1, 1)}
+                or {[0] = inlay.rest, Color3.fromRGB(60, 90, 92), Color3.fromRGB(95, 150, 152), Color3.fromRGB(140, 205, 206)}
+            local color = v252.inlayFrom:Lerp(v799[inlayLvl], (math.clamp((v252.now - v252.inlayT0) / 0.05, 0, 1)))
+
+            if inlay.sa then
+                inlay.sa.Color = color
+            else
+                inlay.part.Color = color
+            end
         end
 
-        if const strip = a760.strip then
-            local stripV = v250.stripV
+        if const strip = a771.strip then
+            local stripV = v252.stripV
             strip.part.Size = Vector3.new(strip.size.X, strip.size.Y * stripV, strip.size.Z)
-            strip.part.CFrame = a760.handle.CFrame * strip.rest * CFrame.new(0, (-strip.size.Y * (stripV - 1)) / 2, 0)
+            strip.part.CFrame = a771.handle.CFrame * strip.rest * CFrame.new(0, (-strip.size.Y * (stripV - 1)) / 2, 0)
         end
 
-        if a760.stone then
-            local v790 = false
+        if a771.stone then
+            local v803 = false
 
-            if v250.looseAt ~= nil then
-                v790 = false
-                local now = v250.now
+            if v252.looseAt ~= nil then
+                v803 = false
+                local now = v252.now
 
-                if v250.looseAt <= now then
-                    v790 = v250.now < v250.looseAt + 0.38
+                if v252.looseAt <= now then
+                    v803 = v252.now < v252.looseAt + 0.38
                 end
             end
 
-            a760.stone.LocalTransparencyModifier = v790 and 1 or 0
+            a771.stone.LocalTransparencyModifier = v803 and 1 or 0
         end
 
-        if const hammer = a760.hammer then
-            local v793 = math.clamp(spring13.value, -0.2, 1.25) * hammer.fired * 0.017453292519943295
-            local cFrame = a760.handle.CFrame
-            hammer.part.CFrame = (cFrame * CFrame.new(hammer.pivot)) * CFrame.fromAxisAngle(hammer.axis, v793) * CFrame.new(-hammer.pivot) * hammer.rest
+        if const hammer = a771.hammer then
+            local v806 = math.clamp(spring13.value, -0.2, 1.25) * hammer.fired * 0.017453292519943295
+            local cFrame = a771.handle.CFrame
+            hammer.part.CFrame = (cFrame * CFrame.new(hammer.pivot)) * CFrame.fromAxisAngle(hammer.axis, v806) * CFrame.new(-hammer.pivot) * hammer.rest
         end
 
-        if const frizzen = a760.frizzen then
-            local v796 = math.clamp(spring14.value, -0.1, 1.2) * frizzen.fired * 0.017453292519943295
-            local cFrame = a760.handle.CFrame
-            frizzen.part.CFrame = (cFrame * CFrame.new(frizzen.pivot)) * CFrame.fromAxisAngle(frizzen.axis, v796) * CFrame.new(-frizzen.pivot) * frizzen.rest
+        if const frizzen = a771.frizzen then
+            local v809 = math.clamp(spring14.value, -0.1, 1.2) * frizzen.fired * 0.017453292519943295
+            local cFrame = a771.handle.CFrame
+            frizzen.part.CFrame = (cFrame * CFrame.new(frizzen.pivot)) * CFrame.fromAxisAngle(frizzen.axis, v809) * CFrame.new(-frizzen.pivot) * frizzen.rest
         end
 
-        local boundingBox, v799, position
-        local v801
-        local v802
-        local v803, v804, v805, v806, v807, v808 = false, false, false, false, false, false
+        local boundingBox, v812, position
+        local v814
+        local v815
+        local v816, v817, v818, v819, v820, v821 = false, false, false, false, false, false
 
-        if const rod = a760.rod then
-            local rodV = v250.rodV
-            local cFrame = a760.handle.CFrame
+        if const rod = a771.rod then
+            local rodV = v252.rodV
+            local cFrame = a771.handle.CFrame
 
             if not (rodV <= 1.5) then
-                local v812 = (rodV - 2) * rod.len
-                rod.part.CFrame = cFrame * CFrame.fromMatrix(rod.muzzle + (rod.fwd * (v812 - (rod.len * 0.5))), -rod.fwd, rod.up)
+                local v825 = (rodV - 2) * rod.len
+                rod.part.CFrame = cFrame * CFrame.fromMatrix(rod.muzzle + (rod.fwd * (v825 - (rod.len * 0.5))), -rod.fwd, rod.up)
             else
                 rod.part.CFrame = cFrame * CFrame.new(rod.fwd * (math.min(rodV, 1) * 1.3 * rod.len)) * rod.rest
             end
         end
 
-        if v761.Parent ~= parent then
-            v761.Parent = parent
+        if v772.Parent ~= parent then
+            v772.Parent = parent
         end
 
-        if v17.smearItem[a760.id] then
-            v803 = true
-        elseif v17.smear[a760.kind] then
-            v803 = true
+        if v17.smearItem[a771.id] then
+            v816 = true
+        elseif v17.smear[a771.kind] then
+            v816 = true
         else
             BladeSmear.Hide()
         end
 
-        if v803 then
-            drawBlade(parent, cframe, v763, a760)
+        if v816 then
+            drawBlade(parent, cframe, v774, a771)
         end
 
-        drawArrow(parent, cframe, v763, a760)
-        viewEffects(parent, cframe, a760)
-        drawStreak(v763, a760)
+        drawArrow(parent, cframe, v774, a771)
+        viewEffects(parent, cframe, a771)
+        drawStreak(v774, a771)
 
-        if v250.leftVanishAt then
-            if a760.leftFist then
-                if v250.leftFrame then
-                    v802 = a760.leftFist.part.Position
+        if v252.leftVanishAt then
+            if a771.leftFist then
+                if v252.leftFrame then
+                    v815 = a771.leftFist.part.Position
                 else
-                    v804 = true
+                    v817 = true
                 end
             else
-                v804 = true
+                v817 = true
             end
         else
-            v804 = true
+            v817 = true
         end
 
-        if v804 then
-            if v571 then
-                if v571.Parent then
-                    if a760.kind ~= "Bow" then
-                        v806 = true
+        if v817 then
+            if v581 then
+                if v581.Parent then
+                    if a771.kind ~= "Bow" then
+                        v819 = true
                     else
-                        boundingBox, v799 = v571:GetBoundingBox()
+                        boundingBox, v812 = v581:GetBoundingBox()
                         position = boundingBox.Position
 
-                        if v250.frame then
-                            v801 = cframe:VectorToWorldSpace(v250.frame.LookVector)
+                        if v252.frame then
+                            v814 = cframe:VectorToWorldSpace(v252.frame.LookVector)
                         else
-                            v801 = boundingBox.LookVector
+                            v814 = boundingBox.LookVector
                         end
 
-                        v805 = true
+                        v818 = true
                     end
                 else
-                    v806 = true
+                    v819 = true
                 end
             else
-                v806 = true
+                v819 = true
             end
         end
 
-        if v805 then
-            v802 = position + v801 * (v799.Z * 0.5)
+        if v818 then
+            v815 = position + v814 * (v812.Z * 0.5)
         end
 
-        if v806 then
-            if a760.kind == "Sling" then
-                v807 = true
-            elseif a760.id ~= "bolas" then
-                v808 = true
+        if v819 then
+            if a771.kind == "Sling" then
+                v820 = true
+            elseif a771.id ~= "bolas" then
+                v821 = true
             else
-                v807 = true
+                v820 = true
             end
         end
 
-        if v807 then
-            if a760.tipAtt then
-                v802 = a760.tipAtt.WorldPosition
+        if v820 then
+            if a771.tipAtt then
+                v815 = a771.tipAtt.WorldPosition
             else
-                v808 = true
+                v821 = true
             end
         end
 
-        if v808 then
-            if a760.muzzle then
-                v802 = a760.muzzle.WorldPosition
+        if v821 then
+            if a771.muzzle then
+                v815 = a771.muzzle.WorldPosition
             else
-                v802 = v761:GetBoundingBox().Position
+                v815 = v772:GetBoundingBox().Position
             end
         end
 
-        v250.release, v250.releaseT = v802, os.clock()
+        v252.release, v252.releaseT = v815, os.clock()
 
         return
     end
 
     BladeSmear.Hide()
 
-    for v813 in v602 do
-        v813.Parent = nil
+    for v826 in v612 do
+        v826.Parent = nil
     end
 
-    table.clear(v602)
+    table.clear(v612)
 
-    if v571 then
-        v571.Parent = nil
-        v571 = nil
+    if v581 then
+        v581.Parent = nil
+        v581 = nil
     end
 
-    if v250.embers then
-        v250.embers = false
+    if v252.embers then
+        v252.embers = false
         ViewFx.Play("embers", CFrame.identity, {on = false})
     end
 
-    if 0 < v250.fuse then
-        v250.fuse = 0
+    if 0 < v252.fuse then
+        v252.fuse = 0
         ViewFx.Play("fuse", CFrame.identity, {on = false})
     end
 end
@@ -3727,52 +3812,52 @@ end
 local function hide()
     --[[
       name: hide
-      line: 2580
+      line: 2608
       upvalues:
-        v525 (ref,  index: 1)
-        v602 (copy, index: 2)
-        v571 (ref,  index: 3)
+        v535 (ref,  index: 1)
+        v612 (copy, index: 2)
+        v581 (ref,  index: 3)
         BladeSmear (copy, index: 4)
         ViewFx (copy, index: 5)
-        v250 (copy, index: 6)
+        v252 (copy, index: 6)
     ]]
-    if v525 then
-        v525.Parent = nil
-        v525 = nil
+    if v535 then
+        v535.Parent = nil
+        v535 = nil
     end
 
-    for v815 in v602 do
-        v815.Parent = nil
+    for v828 in v612 do
+        v828.Parent = nil
     end
 
-    table.clear(v602)
+    table.clear(v612)
 
-    if v571 then
-        v571.Parent = nil
-        v571 = nil
+    if v581 then
+        v581.Parent = nil
+        v581 = nil
     end
 
     BladeSmear.Hide()
     ViewFx.Hide()
-    v250.embers = false
-    v250.fuse = 0
+    v252.embers = false
+    v252.fuse = 0
 end
 
 local frozen = false
-local v817 = false
+local v830 = false
 local userInputService = game:GetService("UserInputService")
 
 local function touchPreferred()
     --[[
       name: touchPreferred
-      line: 2602
+      line: 2630
       upvalues:
         userInputService (copy, index: 1)
     ]]
     local success, preferredInput = pcall(
         function()
             --[[
-              line: 2603
+              line: 2631
               upvalues:
                 userInputService (copy, index: 1)
             ]]
@@ -3782,17 +3867,17 @@ local function touchPreferred()
     return success and typeof(preferredInput) == "EnumItem" and preferredInput.Name == "Touch"
 end
 
-local function drawnRootY(a823)
+local function drawnRootY(a836)
     --[[
       name: drawnRootY
-      line: 2609
+      line: 2637
       upvalues:
         Camera (copy, index: 1)
     ]]
     local success, result = pcall(
         function()
             --[[
-              line: 2610
+              line: 2638
               upvalues:
                 Camera (copy, index: 1)
             ]]
@@ -3808,13 +3893,13 @@ local function drawnRootY(a823)
         return result.Position.Y
     end
 
-    return a823.Position.Y
+    return a836.Position.Y
 end
 
 local function liveInput(dt: number)
     --[[
       name: liveInput
-      line: 2619
+      line: 2647
       upvalues:
         workspace (copy, index: 1)
         localPlayer (copy, index: 2)
@@ -3833,44 +3918,44 @@ local function liveInput(dt: number)
         return nil, camera
     end
 
-    local v832
+    local v845
     local weaponId
     local skinId
     local y
-    local v836 = Camera.InFirstPerson and Camera.InFirstPerson() == true
+    local v849 = Camera.InFirstPerson and Camera.InFirstPerson() == true
     local tool = character2:FindFirstChildOfClass("Tool")
     local weaponId2 = tool and tool:GetAttribute("WeaponId")
     local skinId2 = tool and tool:GetAttribute("SkinId")
-    local v840 = nil
+    local v853 = nil
 
     if type(weaponId2) == "string" then
         local kind = tool and tool:GetAttribute("Kind")
 
         if type(kind) ~= "string" then
-            v840 = Combat.Kind(weaponId2)
+            v853 = Combat.Kind(weaponId2)
         else
-            v840 = kind
+            v853 = kind
         end
     end
 
-    local v842 = nil
+    local v855 = nil
 
     if tool then
         local number = tonumber(tool:GetAttribute("MaxCharges")) or 0
 
         if not (0 < number) then
-            v832 = v842
+            v845 = v855
         else
-            v832 = tonumber(tool:GetAttribute("Charges"))
+            v845 = tonumber(tool:GetAttribute("Charges"))
         end
     else
-        v832 = v842
+        v845 = v855
     end
 
     local cFrame = camera.CFrame
-    local v845 = nil
+    local v858 = nil
 
-    if v836 then
+    if v849 then
         if character ~= character2 then
             character = character2
             local filterDescendantsInstances = {character2}
@@ -3884,7 +3969,7 @@ local function liveInput(dt: number)
             params.FilterDescendantsInstances = filterDescendantsInstances
         end
 
-        v845 = if const raycastResult = workspace:Spherecast(cFrame.Position, 0.15, cFrame.LookVector * 1.8, params) then raycastResult.Distance else nil
+        v858 = if const raycastResult = workspace:Spherecast(cFrame.Position, 0.15, cFrame.LookVector * 1.8, params) then raycastResult.Distance else nil
     end
 
     local bobPhase = 0
@@ -3894,9 +3979,9 @@ local function liveInput(dt: number)
         bobPhase, bobAmount = Camera.GetViewBob()
     end
 
-    local v853 = {dt = dt, now = os.clock()}
-    local visible = v836 and 0 < humanoid.Health and localPlayer:GetAttribute("ReplayPlaying") ~= true
-    v853.visible = visible
+    local v866 = {dt = dt, now = os.clock()}
+    local visible = v849 and 0 < humanoid.Health and localPlayer:GetAttribute("ReplayPlaying") ~= true
+    v866.visible = visible
 
     if type(weaponId2) ~= "string" then
         weaponId = nil
@@ -3904,8 +3989,8 @@ local function liveInput(dt: number)
         weaponId = weaponId2
     end
 
-    v853.id = weaponId
-    v853.kind = v840
+    v866.id = weaponId
+    v866.kind = v853
 
     if type(skinId2) ~= "string" then
         skinId = nil
@@ -3913,16 +3998,16 @@ local function liveInput(dt: number)
         skinId = skinId2
     end
 
-    v853.skin = skinId
-    v853.charges = v832
-    v853.cam = cFrame
-    v853.fov = camera.FieldOfView
-    v853.grounded = humanoid.FloorMaterial ~= Enum.Material.Air
+    v866.skin = skinId
+    v866.charges = v845
+    v866.cam = cFrame
+    v866.fov = camera.FieldOfView
+    v866.grounded = humanoid.FloorMaterial ~= Enum.Material.Air
 
     local success, result = pcall(
         function()
             --[[
-              line: 2610
+              line: 2638
               upvalues:
                 Camera (copy, index: 1)
             ]]
@@ -3940,134 +4025,134 @@ local function liveInput(dt: number)
         y = humanoidRootPart.Position.Y
     end
 
-    v853.rootY = y
+    v866.rootY = y
     local sliding = character2:GetAttribute("Sliding") == true
-    v853.sliding = sliding
+    v866.sliding = sliding
     local aiming = Camera.IsAiming and Camera.IsAiming() == true
-    v853.aiming = aiming
-    v853.offHandOut = if tool then tool:GetAttribute("Thrown") == true else nil
-    v853.bobPhase = bobPhase
-    v853.bobAmount = bobAmount
-    v853.wall = v845
+    v866.aiming = aiming
+    v866.offHandOut = if tool then tool:GetAttribute("Thrown") == true else nil
+    v866.bobPhase = bobPhase
+    v866.bobAmount = bobAmount
+    v866.wall = v858
     local success2, preferredInput = pcall(
         function()
             --[[
-              line: 2603
+              line: 2631
               upvalues:
                 userInputService (copy, index: 1)
             ]]
             return userInputService.PreferredInput
         end
     )
-    v853.touch = success2 and typeof(preferredInput) == "EnumItem" and preferredInput.Name == "Touch"
-    v853.vel = humanoidRootPart.AssemblyLinearVelocity
+    v866.touch = success2 and typeof(preferredInput) == "EnumItem" and preferredInput.Name == "Touch"
+    v866.vel = humanoidRootPart.AssemblyLinearVelocity
 
-    return v853, camera
+    return v866, camera
 end
 
 local total = 0
 local count = 0
-local v863 = 0
+local v876 = 0
 
 local function renderFrame(dt: number)
     --[[
       name: renderFrame
-      line: 2688
+      line: 2716
       upvalues:
         liveInput (copy, index: 1)
-        v525 (ref,  index: 2)
-        v602 (copy, index: 3)
-        v571 (ref,  index: 4)
+        v535 (ref,  index: 2)
+        v612 (copy, index: 3)
+        v581 (ref,  index: 4)
         BladeSmear (copy, index: 5)
         ViewFx (copy, index: 6)
-        v250 (copy, index: 7)
+        v252 (copy, index: 7)
         step (copy, index: 8)
         place (copy, index: 9)
     ]]
-    local v866, parent = liveInput(dt)
+    local v879, parent = liveInput(dt)
 
-    if v866 and parent then
-        if v866.visible then
-            local v868, v869, v870 = step(v866)
-            place(parent, v866.cam, v866.fov, v868, v869, v870)
-
-            return
-        end
-
-        if not v250.shown and not v525 then
-            v250.lastYaw = nil
-            v250.lastPitch = nil
-            v250.lastRootY = nil
+    if v879 and parent then
+        if v879.visible then
+            local v881, v882, v883 = step(v879)
+            place(parent, v879.cam, v879.fov, v881, v882, v883)
 
             return
         end
 
-        v250.shown = nil
-        v250.wantId = nil
-        v250.dropAt = nil
+        if not v252.shown and not v535 then
+            v252.lastYaw = nil
+            v252.lastPitch = nil
+            v252.lastRootY = nil
 
-        if v525 then
-            v525.Parent = nil
-            v525 = nil
+            return
         end
 
-        for v871 in v602 do
-            v871.Parent = nil
+        v252.shown = nil
+        v252.wantId = nil
+        v252.dropAt = nil
+
+        if v535 then
+            v535.Parent = nil
+            v535 = nil
         end
 
-        table.clear(v602)
+        for v884 in v612 do
+            v884.Parent = nil
+        end
 
-        if v571 then
-            v571.Parent = nil
-            v571 = nil
+        table.clear(v612)
+
+        if v581 then
+            v581.Parent = nil
+            v581 = nil
         end
 
         BladeSmear.Hide()
         ViewFx.Hide()
-        v250.embers = false
-        v250.fuse = 0
-        v250.lastYaw = nil
-        v250.lastPitch = nil
-        v250.lastRootY = nil
+        v252.embers = false
+        v252.fuse = 0
+        v252.lastYaw = nil
+        v252.lastPitch = nil
+        v252.lastRootY = nil
 
         return
     end
 
-    if v525 then
-        v525.Parent = nil
-        v525 = nil
+    if v535 then
+        v535.Parent = nil
+        v535 = nil
     end
 
-    for v872 in v602 do
-        v872.Parent = nil
+    for v885 in v612 do
+        v885.Parent = nil
     end
 
-    table.clear(v602)
+    table.clear(v612)
 
-    if v571 then
-        v571.Parent = nil
-        v571 = nil
+    if v581 then
+        v581.Parent = nil
+        v581 = nil
     end
 
     BladeSmear.Hide()
     ViewFx.Hide()
-    v250.embers = false
-    v250.fuse = 0
+    v252.embers = false
+    v252.fuse = 0
 end
 
 local function render(deltaTime: number)
     --[[
       name: render
-      line: 2707
+      line: 2735
       upvalues:
         frozen (ref,  index: 1)
-        v817 (ref,  index: 2)
+        v830 (ref,  index: 2)
         renderFrame (copy, index: 3)
         total (ref,  index: 4)
         count (ref,  index: 5)
-        v863 (ref,  index: 6)
+        v876 (ref,  index: 6)
     ]]
-    if frozen or v817 then
+    if frozen or v830 then
         return
     end
 
@@ -4076,63 +4161,63 @@ local function render(deltaTime: number)
     local elapsedTime = os.clock() - timestamp
     total += elapsedTime
     count += 1
-    v863 = math.max(v863, elapsedTime)
+    v876 = math.max(v876, elapsedTime)
 end
 
 function v15.SetExternal(external)
     --[[
       name: SetExternal
-      line: 2729
+      line: 2757
       upvalues:
-        v817 (ref,  index: 1)
+        v830 (ref,  index: 1)
         resetState (copy, index: 2)
-        v250 (copy, index: 3)
-        v525 (ref,  index: 4)
-        v602 (copy, index: 5)
-        v571 (ref,  index: 6)
+        v252 (copy, index: 3)
+        v535 (ref,  index: 4)
+        v612 (copy, index: 5)
+        v581 (ref,  index: 6)
         BladeSmear (copy, index: 7)
         ViewFx (copy, index: 8)
     ]]
-    if v817 == external then
+    if v830 == external then
         return
     end
 
-    v817 = external
+    v830 = external
     resetState()
-    v250.shown = nil
-    v250.wantId = nil
+    v252.shown = nil
+    v252.wantId = nil
 
-    if v525 then
-        v525.Parent = nil
-        v525 = nil
+    if v535 then
+        v535.Parent = nil
+        v535 = nil
     end
 
-    for v878 in v602 do
-        v878.Parent = nil
+    for v891 in v612 do
+        v891.Parent = nil
     end
 
-    table.clear(v602)
+    table.clear(v612)
 
-    if v571 then
-        v571.Parent = nil
-        v571 = nil
+    if v581 then
+        v581.Parent = nil
+        v581 = nil
     end
 
     BladeSmear.Hide()
     ViewFx.Hide()
-    v250.embers = false
-    v250.fuse = 0
+    v252.embers = false
+    v252.fuse = 0
 end
 
 function v15.ReleasePoint()
     --[[
       name: ReleasePoint
-      line: 2742
+      line: 2770
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
     ]]
-    if v250.release and os.clock() - v250.releaseT < 0.5 then
-        return v250.release
+    if v252.release and os.clock() - v252.releaseT < 0.5 then
+        return v252.release
     end
 
     return nil
@@ -4141,41 +4226,41 @@ end
 function v15.ReleaseDelay()
     --[[
       name: ReleaseDelay
-      line: 2748
+      line: 2776
       upvalues:
-        v250 (copy, index: 1)
+        v252 (copy, index: 1)
     ]]
-    return if const v879 = v250.vanishAt or v250.looseAt or v250.leftVanishAt then (math.max(0, v879 - os.clock())) else 0
+    return if const v892 = v252.vanishAt or v252.looseAt or v252.leftVanishAt then (math.max(0, v892 - os.clock())) else 0
 end
 
 function v15.IsExternal()
     --[[
       name: IsExternal
-      line: 2753
+      line: 2781
       upvalues:
-        v817 (ref, index: 1)
+        v830 (ref, index: 1)
     ]]
-    return v817
+    return v830
 end
 
-function v15.ExternalFrame(a880)
+function v15.ExternalFrame(a893)
     --[[
       name: ExternalFrame
-      line: 2758
+      line: 2786
       upvalues:
-        v817 (ref,  index: 1)
+        v830 (ref,  index: 1)
         workspace (copy, index: 2)
-        v250 (copy, index: 3)
-        v525 (ref,  index: 4)
-        v602 (copy, index: 5)
-        v571 (ref,  index: 6)
+        v252 (copy, index: 3)
+        v535 (ref,  index: 4)
+        v612 (copy, index: 5)
+        v581 (ref,  index: 6)
         BladeSmear (copy, index: 7)
         ViewFx (copy, index: 8)
         step (copy, index: 9)
         userInputService (copy, index: 10)
         place (copy, index: 11)
     ]]
-    if not v817 then
+    if not v830 then
         return
     end
 
@@ -4184,13 +4269,13 @@ function v15.ExternalFrame(a880)
         return
     end
 
-    if a880.visible then
+    if a893.visible then
         local cFrame = camera.CFrame
-        local v883 = {visible = true, dt = a880.dt, now = os.clock(), id = a880.id, kind = a880.kind, charges = a880.charges, cam = cFrame, fov = camera.FieldOfView, grounded = a880.grounded, rootY = a880.rootY, sliding = a880.sliding, aiming = a880.aiming, bobPhase = a880.bobPhase, bobAmount = a880.bobAmount, wall = a880.wall}
+        local v896 = {visible = true, dt = a893.dt, now = os.clock(), id = a893.id, kind = a893.kind, charges = a893.charges, cam = cFrame, fov = camera.FieldOfView, grounded = a893.grounded, rootY = a893.rootY, sliding = a893.sliding, aiming = a893.aiming, bobPhase = a893.bobPhase, bobAmount = a893.bobAmount, wall = a893.wall}
         local success, preferredInput = pcall(
             function()
                 --[[
-                  line: 2603
+                  line: 2631
                   upvalues:
                     userInputService (copy, index: 1)
                 ]]
@@ -4198,68 +4283,68 @@ function v15.ExternalFrame(a880)
             end
         )
         local touch = success and typeof(preferredInput) == "EnumItem" and preferredInput.Name == "Touch"
-        v883.touch = touch
-        local v887, v888, v889 = step(v883)
-        place(camera, cFrame, camera.FieldOfView, v887, v888, v889)
+        v896.touch = touch
+        local v900, v901, v902 = step(v896)
+        place(camera, cFrame, camera.FieldOfView, v900, v901, v902)
 
         return
     end
 
-    if v250.shown or v525 then
-        v250.shown = nil
-        v250.wantId = nil
-        v250.dropAt = nil
+    if v252.shown or v535 then
+        v252.shown = nil
+        v252.wantId = nil
+        v252.dropAt = nil
 
-        if v525 then
-            v525.Parent = nil
-            v525 = nil
+        if v535 then
+            v535.Parent = nil
+            v535 = nil
         end
 
-        for v890 in v602 do
-            v890.Parent = nil
+        for v903 in v612 do
+            v903.Parent = nil
         end
 
-        table.clear(v602)
+        table.clear(v612)
 
-        if v571 then
-            v571.Parent = nil
-            v571 = nil
+        if v581 then
+            v581.Parent = nil
+            v581 = nil
         end
 
         BladeSmear.Hide()
         ViewFx.Hide()
-        v250.embers = false
-        v250.fuse = 0
+        v252.embers = false
+        v252.fuse = 0
     end
 
-    v250.lastYaw = nil
-    v250.lastPitch = nil
-    v250.lastRootY = nil
+    v252.lastYaw = nil
+    v252.lastPitch = nil
+    v252.lastRootY = nil
 end
 
-function v15.ExternalEvent(a891, options)
+function v15.ExternalEvent(a904, options)
     --[[
       name: ExternalEvent
-      line: 2785
+      line: 2813
       upvalues:
-        v817 (ref,  index: 1)
-        v250 (copy, index: 2)
+        v830 (ref,  index: 1)
+        v252 (copy, index: 2)
         onEvent (copy, index: 3)
     ]]
-    if v817 then
-        v250.now = os.clock()
-        onEvent(a891, options)
+    if v830 then
+        v252.now = os.clock()
+        onEvent(a904, options)
     end
 end
 
 local function simulate(options)
     --[[
       name: simulate
-      line: 2799
+      line: 2827
       upvalues:
         workspace (copy, index: 1)
         frozen (ref,  index: 2)
-        v250 (copy, index: 3)
+        v252 (copy, index: 3)
         resetState (copy, index: 4)
         ViewFx (copy, index: 5)
         onEvent (copy, index: 6)
@@ -4267,87 +4352,87 @@ local function simulate(options)
         Combat (copy, index: 8)
         place (copy, index: 9)
     ]]
-    local v895
+    local v908
     local camera = workspace.CurrentCamera
     if not camera then
         return {err = "no camera"}
     end
 
     frozen = true
-    v250.sim = true
+    v252.sim = true
     resetState()
     ViewFx.Freeze(true)
-    v250.shown = nil
-    v250.wantId = nil
+    v252.shown = nil
+    v252.wantId = nil
     local id = options.id
     local cFrame = camera.CFrame
     local number = tonumber(options.t) or 0
-    local v900 = options.events or {}
-    local v901 = {}
+    local v913 = options.events or {}
+    local v914 = {}
     local number2 = tonumber(options.speed) or 0
     local bobPhase = 0
     local total = 0
-    local v905 = Vector3.new(0, 0, 0)
-    local v906 = Vector3.new(0, 0, 0)
-    local v907 = -0.8
-    v895 = nil
+    local v918 = Vector3.new(0, 0, 0)
+    local v919 = Vector3.new(0, 0, 0)
+    local v920 = -0.8
+    v908 = nil
 
-    while v907 <= number + 0.004166666666666667 do
+    while v920 <= number + 0.004166666666666667 do
         local grounded = true
-        local v909 = 0
-        local v910 = options.air or {}
+        local v922 = 0
+        local v923 = options.air or {}
 
-        for _, v912 in v910 do
-            if v912[1] <= v907 then
-                v909 = v912[2]
-                grounded = v912[3]
+        for _, v925 in v923 do
+            if v925[1] <= v920 then
+                v922 = v925[2]
+                grounded = v925[3]
             end
         end
 
-        total += v909 * 0.016666666666666666
+        total += v922 * 0.016666666666666666
 
-        if 0 <= v907 and grounded then
+        if 0 <= v920 and grounded then
             bobPhase = (bobPhase + ((((number2 * 0.016666666666666666) / 7) * 2) * math.pi)) % 12.566370614359172
         end
 
-        local bobAmount = if 0 <= v907 and grounded then math.clamp((number2 - 1) / 20, 0, 1.25) else 0
-        v250.now = v907 + 1000
-        local v914 = v907 + 0.016666666666666666
+        local bobAmount = if 0 <= v920 and grounded then math.clamp((number2 - 1) / 20, 0, 1.25) else 0
+        v252.now = v920 + 1000
+        local v927 = v920 + 0.016666666666666666
 
-        if number + 0.004166666666666667 < v914 then
-            table.clear(v250.fxQueue)
+        if number + 0.004166666666666667 < v927 then
+            table.clear(v252.fxQueue)
         end
 
-        for v915, v916 in v900 do
-            if not v901[v915] and v916[1] <= v907 then
-                v901[v915] = true
-                onEvent(v916[2], v916[3])
+        for v928, v929 in v913 do
+            if not v914[v928] and v929[1] <= v920 then
+                v914[v928] = true
+                onEvent(v929[2], v929[3])
             end
         end
 
         local switch = options.switch
-        local v918 = if switch and switch[1] <= v907 then switch[2] else id
+        local v931 = if switch and switch[1] <= v920 then switch[2] else id
         local slide = options.slide
-        local sliding = slide ~= nil and slide[1] <= v907 and v907 < slide[2]
-        local v921 = {dt = 0.016666666666666666, visible = true, charges = nil, now = v907 + 1000, id = v918, kind = Combat.Kind(v918), cam = cFrame}
-        local v922 = tonumber(options.fov) or camera.FieldOfView
-        v921.fov = v922
-        v921.grounded = grounded
-        v921.rootY = total
-        v921.sliding = sliding
-        v921.aiming = options.aiming == true and 0 <= v907
-        v921.bobPhase = bobPhase
-        v921.bobAmount = bobAmount
-        v921.wall = options.wall
-        local v905, v906, v923 = step(v921)
-        v907 += 0.016666666666666666
-        v895 = v923
+        local sliding = slide ~= nil and slide[1] <= v920 and v920 < slide[2]
+        local v934 = {dt = 0.016666666666666666, visible = true, charges = nil, now = v920 + 1000, id = v931, kind = Combat.Kind(v931), cam = cFrame}
+        local v935 = tonumber(options.fov) or camera.FieldOfView
+        v934.fov = v935
+        v934.grounded = grounded
+        v934.rootY = total
+        v934.sliding = sliding
+        v934.aiming = options.aiming == true and 0 <= v920
+        v934.bobPhase = bobPhase
+        v934.bobAmount = bobAmount
+        v934.wall = options.wall
+        local v918, v919, v936 = step(v934)
+        v920 += 0.016666666666666666
+        v908 = v936
     end
 
-    local v924 = tonumber(options.fov) or camera.FieldOfView
-    place(camera, cFrame, v924, v905, v906, v895)
+    local v937 = tonumber(options.fov) or camera.FieldOfView
+    place(camera, cFrame, v937, v918, v919, v908)
 
-    return {shown = v895 ~= nil, pos = {v905.X, v905.Y, v905.Z}, rot = {v906.X / 0.017453292519943295, v906.Y / 0.017453292519943295, v906.Z / 0.017453292519943295}}
+    return {shown = v908 ~= nil, pos = {v918.X, v918.Y, v918.Z}, rot = {v919.X / 0.017453292519943295, v919.Y / 0.017453292519943295, v919.Z / 0.017453292519943295}}
 end
 
 local hasRun = false
@@ -4355,7 +4440,7 @@ local hasRun = false
 function v15.Start()
     --[[
       name: Start
-      line: 2869
+      line: 2897
       upvalues:
         hasRun (ref,  index: 1)
         ViewFx (copy, index: 2)
@@ -4364,14 +4449,14 @@ function v15.Start()
         viewModels (ref,  index: 5)
         localPlayer (copy, index: 6)
         resetState (copy, index: 7)
-        v250 (copy, index: 8)
-        v525 (ref,  index: 9)
-        v602 (copy, index: 10)
-        v571 (ref,  index: 11)
+        v252 (copy, index: 8)
+        v535 (ref,  index: 9)
+        v612 (copy, index: 10)
+        v581 (ref,  index: 11)
         BladeSmear (copy, index: 12)
         v15 (copy, index: 13)
         frozen (ref,  index: 14)
-        v817 (ref,  index: 15)
+        v830 (ref,  index: 15)
         onEvent (copy, index: 16)
         runService (copy, index: 17)
         render (copy, index: 18)
@@ -4386,7 +4471,7 @@ function v15.Start()
         ItemClips (copy, index: 27)
         count (ref,  index: 28)
         total (ref,  index: 29)
-        v863 (ref,  index: 30)
+        v876 (ref,  index: 30)
     ]]
     if hasRun then
         return
@@ -4401,7 +4486,7 @@ function v15.Start()
     task.spawn(
         function()
             --[[
-              line: 2879
+              line: 2907
               upvalues:
                 viewModels (ref, index: 1)
                 weapons (ref, index: 2)
@@ -4417,7 +4502,7 @@ function v15.Start()
             pcall(
                 function()
                     --[[
-                      line: 2886
+                      line: 2914
                       upvalues:
                         contentIdList (copy, index: 1)
                     ]]
@@ -4430,53 +4515,53 @@ function v15.Start()
     localPlayer.CharacterAdded:Connect(
         function()
             --[[
-              line: 2890
+              line: 2918
               upvalues:
                 resetState (copy, index: 1)
-                v250 (copy, index: 2)
-                v525 (ref,  index: 3)
-                v602 (copy, index: 4)
-                v571 (ref,  index: 5)
+                v252 (copy, index: 2)
+                v535 (ref,  index: 3)
+                v612 (copy, index: 4)
+                v581 (ref,  index: 5)
                 BladeSmear (copy, index: 6)
                 ViewFx (copy, index: 7)
             ]]
             resetState()
-            v250.shown = nil
-            v250.wantId = nil
+            v252.shown = nil
+            v252.wantId = nil
 
-            if v525 then
-                v525.Parent = nil
-                v525 = nil
+            if v535 then
+                v535.Parent = nil
+                v535 = nil
             end
 
-            for v930 in v602 do
-                v930.Parent = nil
+            for v943 in v612 do
+                v943.Parent = nil
             end
 
-            table.clear(v602)
+            table.clear(v612)
 
-            if v571 then
-                v571.Parent = nil
-                v571 = nil
+            if v581 then
+                v581.Parent = nil
+                v581 = nil
             end
 
             BladeSmear.Hide()
             ViewFx.Hide()
-            v250.embers = false
-            v250.fuse = 0
+            v252.embers = false
+            v252.fuse = 0
         end
     )
 
     task.spawn(
         function()
             --[[
-              line: 2897
+              line: 2925
               upvalues:
                 localPlayer (copy, index: 1)
                 v15 (copy, index: 2)
                 frozen (ref,  index: 3)
-                v817 (ref,  index: 4)
-                v250 (copy, index: 5)
+                v830 (ref,  index: 4)
+                v252 (copy, index: 5)
                 onEvent (copy, index: 6)
             ]]
             local combat = localPlayer:WaitForChild("PlayerScripts"):WaitForChild("Combat", 60)
@@ -4496,18 +4581,18 @@ function v15.Start()
 
                 if success and type(result) == "table" and type(result.OnViewEvent) == "function" then
                     result.OnViewEvent(
-                        function(a938, options)
+                        function(a951, options)
                             --[[
-                              line: 2911
+                              line: 2939
                               upvalues:
                                 frozen (ref,  index: 1)
-                                v817 (ref,  index: 2)
-                                v250 (copy, index: 3)
+                                v830 (ref,  index: 2)
+                                v252 (copy, index: 3)
                                 onEvent (copy, index: 4)
                             ]]
-                            if not frozen and not v817 then
-                                v250.now = os.clock()
-                                onEvent(a938, options)
+                            if not frozen and not v830 then
+                                v252.now = os.clock()
+                                onEvent(a951, options)
                             end
                         end
                     )
@@ -4522,18 +4607,18 @@ function v15.Start()
         local viewModelDebug = Instance.new("BindableFunction")
         viewModelDebug.Name = "ViewModelDebug"
 
-        viewModelDebug.OnInvoke = function(a941, options)
+        viewModelDebug.OnInvoke = function(a954, options)
             --[[
-              line: 2924
+              line: 2952
               upvalues:
                 simulate (copy, index: 1)
                 frozen (ref,  index: 2)
-                v250 (copy, index: 3)
+                v252 (copy, index: 3)
                 ViewFx (copy, index: 4)
                 resetState (copy, index: 5)
-                v525 (ref,  index: 6)
-                v602 (copy, index: 7)
-                v571 (ref,  index: 8)
+                v535 (ref,  index: 6)
+                v612 (copy, index: 7)
+                v581 (ref,  index: 8)
                 BladeSmear (copy, index: 9)
                 v18 (copy, index: 10)
                 v19 (copy, index: 11)
@@ -4545,59 +4630,59 @@ function v15.Start()
                 ItemClips (copy, index: 17)
                 count (ref,  index: 18)
                 total (ref,  index: 19)
-                v863 (ref,  index: 20)
+                v876 (ref,  index: 20)
             ]]
-            if a941 == "Sim" then
+            if a954 == "Sim" then
                 return (simulate(options))
             end
 
-            if a941 == "Live" then
+            if a954 == "Live" then
                 frozen = false
-                v250.sim = false
+                v252.sim = false
                 ViewFx.Freeze(false)
                 resetState()
-                v250.shown = nil
-                v250.wantId = nil
+                v252.shown = nil
+                v252.wantId = nil
 
-                if v525 then
-                    v525.Parent = nil
-                    v525 = nil
+                if v535 then
+                    v535.Parent = nil
+                    v535 = nil
                 end
 
-                for v943 in v602 do
-                    v943.Parent = nil
+                for v956 in v612 do
+                    v956.Parent = nil
                 end
 
-                table.clear(v602)
+                table.clear(v612)
 
-                if v571 then
-                    v571.Parent = nil
-                    v571 = nil
+                if v581 then
+                    v581.Parent = nil
+                    v581 = nil
                 end
 
                 BladeSmear.Hide()
                 ViewFx.Hide()
-                v250.embers = false
-                v250.fuse = 0
+                v252.embers = false
+                v252.fuse = 0
 
                 return true
             end
 
-            if a941 ~= "Tune" then
-                if a941 == "Clips" then
-                    local v944 = options or {}
+            if a954 ~= "Tune" then
+                if a954 == "Clips" then
+                    local v957 = options or {}
 
                     for _, bladeClipName in {"SWORD", "DAGGER"} do
-                        if type(v944[bladeClipName]) == "table" then
-                            for v947, v948 in v944[bladeClipName] do
-                                BladeClips[bladeClipName][v947] = v948
+                        if type(v957[bladeClipName]) == "table" then
+                            for v960, v961 in v957[bladeClipName] do
+                                BladeClips[bladeClipName][v960] = v961
                             end
                         end
                     end
 
-                    if type(v944.T) == "table" then
-                        for v949, v950 in v944.T do
-                            v17[v949] = v950
+                    if type(v957.T) == "table" then
+                        for v962, v963 in v957.T do
+                            v17[v962] = v963
                         end
 
                         spring12.frequency, spring12.damping = v17.retHz, v17.retDamp
@@ -4607,15 +4692,15 @@ function v15.Start()
                     return true
                 end
 
-                if a941 ~= "ItemClip" then
+                if a954 ~= "ItemClip" then
                     local msPerFrame
 
-                    if a941 ~= "State" then
+                    if a954 ~= "State" then
                         return nil
                     end
 
-                    local v952 = {shown = v250.shown and v250.shown.id, want = v250.wantId, frozen = frozen, action = v250.action, block = v250.block, charge = v250.charge, draw = v250.draw, wind = v250.wind, use = v250.use, reload = v250.reload}
-                    v952.parent = v525 and v525.Parent and v525.Parent.Name
+                    local v965 = {shown = v252.shown and v252.shown.id, want = v252.wantId, frozen = frozen, action = v252.action, block = v252.block, charge = v252.charge, draw = v252.draw, wind = v252.wind, use = v252.use, reload = v252.reload}
+                    v965.parent = v535 and v535.Parent and v535.Parent.Name
 
                     if not (0 < count) then
                         msPerFrame = 0
@@ -4623,125 +4708,125 @@ function v15.Start()
                         msPerFrame = total / count * 1000
                     end
 
-                    v952.msPerFrame = msPerFrame
-                    v952.maxFrameMs = v863 * 1000
-                    v952.frames = count
+                    v965.msPerFrame = msPerFrame
+                    v965.maxFrameMs = v876 * 1000
+                    v965.frames = count
 
-                    return v952
+                    return v965
                 end
 
-                local v953 = options or {}
-                local set = ItemClips.SETS[v953.kind]
+                local v966 = options or {}
+                local set = ItemClips.SETS[v966.kind]
 
-                if set and type(v953.draw) == "table" then
-                    ItemClips.DRAW[v953.kind] = v953.draw
+                if set and type(v966.draw) == "table" then
+                    ItemClips.DRAW[v966.kind] = v966.draw
 
-                    for _, v956 in v21 do
-                        if v956.kind == v953.kind then
-                            v956.drawFrom = v953.draw
+                    for _, v969 in v21 do
+                        if v969.kind == v966.kind then
+                            v969.drawFrom = v966.draw
                         end
                     end
                 end
 
-                if set and type(v953.name) == "string" and type(v953.clip) == "table" then
-                    set[v953.name] = v953.clip
+                if set and type(v966.name) == "string" and type(v966.clip) == "table" then
+                    set[v966.name] = v966.clip
                     return true
                 end
 
                 return set ~= nil
             end
 
-            local v957 = options or {}
-            local v958 = v957.kind and v18[v957.kind]
-            if v958 then
-                if v957.rot then
-                    v958.rot = Vector3.new(v957.rot[1], v957.rot[2], v957.rot[3])
+            local v970 = options or {}
+            local v971 = v970.kind and v18[v970.kind]
+            if v971 then
+                if v970.rot then
+                    v971.rot = Vector3.new(v970.rot[1], v970.rot[2], v970.rot[3])
                 end
 
-                if v957.pos then
-                    v958.pos = Vector3.new(v957.pos[1], v957.pos[2], v957.pos[3])
+                if v970.pos then
+                    v971.pos = Vector3.new(v970.pos[1], v970.pos[2], v970.pos[3])
                 end
 
-                if v957.len then
-                    v958.len = v957.len
+                if v970.len then
+                    v971.len = v970.len
                 end
 
-                if v957.aimPos then
-                    v958.aimPos = Vector3.new(v957.aimPos[1], v957.aimPos[2], v957.aimPos[3])
+                if v970.aimPos then
+                    v971.aimPos = Vector3.new(v970.aimPos[1], v970.aimPos[2], v970.aimPos[3])
                 end
 
-                if v957.aimRot then
-                    v958.aimRot = Vector3.new(v957.aimRot[1], v957.aimRot[2], v957.aimRot[3])
+                if v970.aimRot then
+                    v971.aimRot = Vector3.new(v970.aimRot[1], v970.aimRot[2], v970.aimRot[3])
                 end
 
-                if type(v957.stock) == "table" then
-                    local function v3(a960)
+                if type(v970.stock) == "table" then
+                    local function v3(a973)
                         --[[
                           name: v3
-                          line: 2959
+                          line: 2987
                         ]]
-                        if type(a960) == "table" and type(a960[1]) == "number" then
-                            return (Vector3.new(a960[1], a960[2], a960[3]))
+                        if type(a973) == "table" and type(a973[1]) == "number" then
+                            return (Vector3.new(a973[1], a973[2], a973[3]))
                         end
 
-                        return a960
+                        return a973
                     end
 
-                    local v961 = v958.stock or {}
+                    local v974 = v971.stock or {}
 
-                    for v962, v963 in v957.stock do
-                        local v964
+                    for v975, v976 in v970.stock do
+                        local v977
 
-                        if type(v963) ~= "table" or type(v963[1]) ~= "table" then
-                            if type(v963) ~= "table" or type(v963[1]) ~= "number" then
-                                v964 = v963
+                        if type(v976) ~= "table" or type(v976[1]) ~= "table" then
+                            if type(v976) ~= "table" or type(v976[1]) ~= "number" then
+                                v977 = v976
                             else
-                                v964 = Vector3.new(v963[1], v963[2], v963[3])
+                                v977 = Vector3.new(v976[1], v976[2], v976[3])
                             end
                         else
-                            v964 = {}
-                            local v965 = v963[1]
+                            v977 = {}
+                            local v978 = v976[1]
 
-                            if type(v965) == "table" and type(v965[1]) == "number" then
-                                v965 = Vector3.new(v965[1], v965[2], v965[3])
+                            if type(v978) == "table" and type(v978[1]) == "number" then
+                                v978 = Vector3.new(v978[1], v978[2], v978[3])
                             end
 
-                            local v966 = v963[2]
+                            local v979 = v976[2]
 
-                            if type(v966) == "table" and type(v966[1]) == "number" then
-                                v966 = Vector3.new(v966[1], v966[2], v966[3])
+                            if type(v979) == "table" and type(v979[1]) == "number" then
+                                v979 = Vector3.new(v979[1], v979[2], v979[3])
                             end
 
-                            v964[1], v964[2] = v965, v966
+                            v977[1], v977[2] = v978, v979
                         end
 
-                        v961[v962] = v964
+                        v974[v975] = v977
                     end
 
-                    v958.stock = v961
+                    v971.stock = v974
                 end
             end
 
-            if v957.id then
-                local v967 = v19[v957.id]
-                local id = v957.id
-                local v969 = {rot = if v957.fix then Vector3.new(v957.fix[1], v957.fix[2], v957.fix[3]) else nil, pos = if v957.fixPos then Vector3.new(v957.fixPos[1], v957.fixPos[2], v957.fixPos[3]) else nil}
-                v969.len = v957.fixLen
+            if v970.id then
+                local v980 = v19[v970.id]
+                local id = v970.id
+                local v982 = {rot = if v970.fix then Vector3.new(v970.fix[1], v970.fix[2], v970.fix[3]) else nil, pos = if v970.fixPos then Vector3.new(v970.fixPos[1], v970.fixPos[2], v970.fixPos[3]) else nil}
+                v982.len = v970.fixLen
 
-                if v957.barrel then
-                    v967 = Vector3.new(v957.barrel[1], v957.barrel[2], v957.barrel[3])
+                if v970.barrel then
+                    v980 = Vector3.new(v970.barrel[1], v970.barrel[2], v970.barrel[3])
                 else
-                    v967 = v967 and v967.barrel
+                    v980 = v980 and v980.barrel
                 end
 
-                v969.barrel = v967
-                v19[id] = v969
+                v982.barrel = v980
+                v19[id] = v982
             end
 
-            for v970, v971 in v21 do
-                if v957.id and v971.id == v957.id or v958 and v971.kind == v957.kind then
-                    v971.model:Destroy()
-                    v21[v970] = nil
+            for v983, v984 in v21 do
+                if v970.id and v984.id == v970.id or v971 and v984.kind == v970.kind then
+                    v984.model:Destroy()
+                    v21[v983] = nil
                 end
             end
 

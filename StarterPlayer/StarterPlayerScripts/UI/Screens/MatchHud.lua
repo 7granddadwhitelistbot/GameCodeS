@@ -789,7 +789,7 @@ return {
         )
 
         task.spawn(hookCharacter, localPlayer.Character)
-        local udim2 = UDim2.new(0.5, 0, 0, 0)
+        local v202 = UDim2.new(0.5, 0, 0, 0)
         local v203 = 0
         local tween = nil
         local tweenInfo = TweenInfo.new(0.28, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
@@ -802,13 +802,13 @@ return {
                 ui (copy, index: 1)
                 ui2 (copy, index: 2)
                 instance (copy, index: 3)
-                udim2 (ref,  index: 4)
+                v202 (ref,  index: 4)
             ]]
             local v207 = math.max(ui.Scale, 0.01)
             local v208 = ui2.AbsoluteSize / v207
             local v209 = instance.AbsoluteSize / v207
-            local v210 = (udim2.X.Scale * v208.X) + udim2.X.Offset - instance.AnchorPoint.X * v209.X
-            local v211 = udim2.Y.Scale * v208.Y + udim2.Y.Offset
+            local v210 = (v202.X.Scale * v208.X) + v202.X.Offset - instance.AnchorPoint.X * v209.X
+            local v211 = v202.Y.Scale * v208.Y + v202.Y.Offset
 
             return Rect.new(v210, v211, v210 + v209.X, v211 + v209.Y), v208
         end
@@ -846,12 +846,12 @@ return {
             return 0
         end
 
-        local function applyBoard(a219: boolean)
+        local function applyBoard(a219)
             --[[
               name: applyBoard
               line: 680
               upvalues:
-                udim2 (ref,  index: 1)
+                v202 (ref,  index: 1)
                 v203 (ref,  index: 2)
                 tween (ref,  index: 3)
                 ui2 (copy, index: 4)
@@ -860,7 +860,7 @@ return {
                 tweenInfo (copy, index: 7)
                 a5 (copy, index: 8)
             ]]
-            local position = udim2 + UDim2.fromOffset(v203, 0)
+            local position = v202 + UDim2.fromOffset(v203, 0)
 
             if tween then
                 tween:Cancel()
@@ -879,7 +879,7 @@ return {
             end
         end
 
-        local function redodgeBoard(a222: boolean)
+        local function redodgeBoard(a222)
             --[[
               name: redodgeBoard
               line: 697
@@ -1008,11 +1008,9 @@ return {
                 v244 = v228 + v243 / 2
             end
 
-            if v238 < v244 + (v243 / 2) then
-                v244 = math.max(v228 + (v243 / 2), v238 - (v243 / 2))
-            end
+            local v245 = if v238 < v244 + (v243 / 2) then math.max(v228 + (v243 / 2), v238 - (v243 / 2)) else v244
 
-            return UDim2.fromOffset(math.floor(v244), (math.floor((math.max(2, v230))))), v242
+            return UDim2.fromOffset(math.floor(v245), (math.floor((math.max(2, v230))))), v242
         end
 
         local function layout()
@@ -1022,7 +1020,7 @@ return {
               upvalues:
                 ui (copy, index: 1)
                 phoneBoardHome (copy, index: 2)
-                udim2 (ref,  index: 3)
+                v202 (ref,  index: 3)
                 ui7 (copy, index: 4)
                 v203 (ref,  index: 5)
                 tween (ref,  index: 6)
@@ -1031,18 +1029,18 @@ return {
                 redodgeBoard (copy, index: 9)
                 ui4 (copy, index: 10)
             ]]
-            local v246 = ui.TopInset()
+            local v247 = ui.TopInset()
 
             if ui.Compact then
-                local udim22, scale = phoneBoardHome()
-                udim2 = udim22
+                local udim2, scale = phoneBoardHome()
+                v202 = udim2
                 ui7.Scale = scale
             else
-                udim2 = UDim2.new(0.5, 0, 0, v246)
+                v202 = UDim2.new(0.5, 0, 0, v247)
                 ui7.Scale = 1
             end
 
-            local position = udim2 + UDim2.fromOffset(v203, 0)
+            local position = v202 + UDim2.fromOffset(v203, 0)
 
             if tween then
                 tween:Cancel()
@@ -1056,10 +1054,10 @@ return {
             end
 
             task.defer(redodgeBoard, false)
-            local v250 = not a5.HotbarWidth and 372 or a5.HotbarWidth()
-            ui4.Size = UDim2.fromOffset(v250, 40)
-            local v251 = not a5.HotbarTop and 110 or a5.HotbarTop()
-            ui4.Position = UDim2.new(0.5, 0, 1, -(v251 + 8))
+            local v251 = not a5.HotbarWidth and 372 or a5.HotbarWidth()
+            ui4.Size = UDim2.fromOffset(v251, 40)
+            local v252 = not a5.HotbarTop and 110 or a5.HotbarTop()
+            ui4.Position = UDim2.new(0.5, 0, 1, -(v252 + 8))
         end
 
         layout()
@@ -1129,25 +1127,25 @@ return {
                 v183 (ref,  index: 10)
                 parent3 (copy, index: 11)
             ]]
-            local v256 = state.SeesMatch() and not a5.HudHidden or v194 ~= nil
+            local v257 = state.SeesMatch() and not a5.HudHidden or v194 ~= nil
 
             if state.Match == nil or state.Match.phase == "Loading" then
-                v256 = false
-                v256 = state
+                v257 = false
+                v257 = state
             else
-                v256 = state
+                v257 = state
             end
 
-            ui2.Visible = v256
-            local v257 = v256.IsAlive() and not v256.Watching()
-            ui4.Visible = v257 or v194 ~= nil
+            ui2.Visible = v257
+            local v258 = v257.IsAlive() and not v257.Watching()
+            ui4.Visible = v258 or v194 ~= nil
             instance.Visible = v194 == nil
 
             if a5.TopbarSettings then
                 a5.TopbarSettings.SetHidden("Replay", v194 ~= nil)
             end
 
-            if v256 and not heartbeatConnection then
+            if v257 and not heartbeatConnection then
                 heartbeatConnection = runService.Heartbeat:Connect(
                     function()
                         --[[
@@ -1173,7 +1171,7 @@ return {
                 return
             end
 
-            if not v256 and heartbeatConnection then
+            if not v257 and heartbeatConnection then
                 heartbeatConnection:Disconnect()
                 heartbeatConnection = nil
             end
@@ -1186,7 +1184,7 @@ return {
         end
 
         state.MatchChanged:Connect(
-            function(a258)
+            function(a259)
                 --[[
                   line: 844
                   upvalues:
@@ -1197,12 +1195,12 @@ return {
                     isBusy (ref,  index: 5)
                     layout (copy, index: 6)
                 ]]
-                paintBoard(a258)
+                paintBoard(a259)
                 refreshVisible()
-                local v259 = state.IsFfa(a258) and 6 or state.TeamSize()
+                local v260 = state.IsFfa(a259) and 6 or state.TeamSize()
 
-                if v259 ~= v6 then
-                    v6 = v259
+                if v260 ~= v6 then
+                    v6 = v260
 
                     if not isBusy then
                         isBusy = true
@@ -1241,7 +1239,7 @@ return {
         )
 
         state.AttrChanged:Connect(
-            function(a260)
+            function(a261)
                 --[[
                   line: 859
                   upvalues:
@@ -1249,7 +1247,7 @@ return {
                     paintBoard (copy, index: 2)
                     state (copy, index: 3)
                 ]]
-                if a260 == "Alive" or a260 == "Team" then
+                if a261 == "Alive" or a261 == "Team" then
                     refreshVisible()
                     paintBoard(state.Match)
                 end
@@ -1273,19 +1271,19 @@ return {
                 boardHomeRect (copy, index: 5)
             ]]
             if ui.Compact and instance.Visible then
-                local v262 = math.max(ui.Scale, 0.01)
+                local v263 = math.max(ui.Scale, 0.01)
                 local absolutePosition = ui2.AbsolutePosition
-                local v264 = (instance.AbsolutePosition.X + instance.AbsoluteSize.X - absolutePosition.X) / v262
-                local v265 = (instance.AbsolutePosition.Y + instance.AbsoluteSize.Y - absolutePosition.Y) / v262
+                local v265 = (instance.AbsolutePosition.X + instance.AbsoluteSize.X - absolutePosition.X) / v263
+                local v266 = (instance.AbsolutePosition.Y + instance.AbsoluteSize.Y - absolutePosition.Y) / v263
 
-                if not ((ui2.AbsoluteSize / v262).X - 340 < v264) then
+                if not ((ui2.AbsoluteSize / v263).X - 340 < v265) then
                     return nil
                 end
 
-                local v266 = v265 + 8
+                local v267 = v266 + 8
 
-                if ui.TopInset() < v266 then
-                    return v265 + 8
+                if ui.TopInset() < v267 then
+                    return v266 + 8
                 end
 
                 return nil
@@ -1311,8 +1309,8 @@ return {
                 refreshVisible (copy, index: 4)
             ]]
             v194 = replaySource
-            local v269 = replaySource or localPlayer.Character
-            hookCharacter(v269)
+            local v270 = replaySource or localPlayer.Character
+            hookCharacter(v270)
             refreshVisible()
         end
 

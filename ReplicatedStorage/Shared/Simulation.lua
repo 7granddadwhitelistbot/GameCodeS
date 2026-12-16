@@ -534,7 +534,7 @@ local function probeWater(a135, a136)
     return v149, v141, y2, y - 0.6
 end
 
-local function probeBank(a151, unit: Vector3, a153, a154)
+local function probeBank(a151, unit, a153, a154)
     --[[
       name: probeBank
       line: 584
@@ -606,7 +606,7 @@ local function tryStartSlide(s, humanoid, a166, assemblyLinearVelocity, isNotAir
     return true
 end
 
-local function probeGround(a171, vector3: Vector3, a173, magnitude: number, a175, a176)
+local function probeGround(a171, vector3, a173, magnitude, a175, a176)
     --[[
       name: probeGround
       line: 638
@@ -1384,7 +1384,7 @@ local function stepChar(a280, a281)
             local v325, v326, v327, v328
 
             do
-                local vector3
+                local v329
                 local v330
                 local v331
                 local v332
@@ -1495,9 +1495,9 @@ local function stepChar(a280, a281)
 
                     local v354 = humanoid.MoveDirection
 
-                    if const vector32 = if simAuditOff then nil else lookMove(a280) then
-                        humanoid:Move(vector32, false)
-                        v354 = vector32
+                    if const vector3 = if simAuditOff then nil else lookMove(a280) then
+                        humanoid:Move(vector3, false)
+                        v354 = vector3
                     elseif not a280.moveWrote or not ((v354 - a280.moveWrote).Magnitude < 1e-04) then
                         a280.moveIntent = v354
                     else
@@ -1576,10 +1576,10 @@ local function stepChar(a280, a281)
                     local v365 = v326
 
                     if v327 and not v362 and s.SSlide == nil then
-                        local vector33 = Vector3.new(v354.X, 0, v354.Z)
+                        local vector32 = Vector3.new(v354.X, 0, v354.Z)
 
-                        if 0.3 < vector33.Magnitude then
-                            local v367 = probeBank(a280, vector33.Unit, v324, v327)
+                        if 0.3 < vector32.Magnitude then
+                            local v367 = probeBank(a280, vector32.Unit, v324, v327)
 
                             if v367 and (v365 == nil or v365 < v367) then
                                 v365 = v367
@@ -1701,21 +1701,21 @@ local function stepChar(a280, a281)
                                 local v381 = (s.SCharge or 0) * 0.016666666666666666
 
                                 if (lunge.charge or 0.6) * 0.65 <= v381 then
-                                    local vector34
+                                    local vector33
 
                                     if v321 then
-                                        vector34 = Vector3.new(v321.X, 0, v321.Y)
+                                        vector33 = Vector3.new(v321.X, 0, v321.Y)
                                     else
                                         local lookVector = root.CFrame.LookVector
-                                        vector34 = Vector3.new(lookVector.X, 0, lookVector.Z)
+                                        vector33 = Vector3.new(lookVector.X, 0, lookVector.Z)
                                     end
 
-                                    if 0.05 < vector34.Magnitude then
+                                    if 0.05 < vector33.Magnitude then
                                         do
                                             local sDashB
 
                                             do
-                                                local unit = vector34.Unit
+                                                local unit = vector33.Unit
                                                 local speed = lunge.speed or 70
                                                 v379 = math.max(1, (math.floor((math.clamp((lunge.distance or 16) / speed, 0.12, 0.35) * 60) + 0.5)))
                                                 s.SDashV = Vector3.new(math.floor(((unit.X * speed) / 0.01) + 0.5) * 0.01, 0, math.floor(((unit.Z * speed) / 0.01) + 0.5) * 0.01)
@@ -1817,7 +1817,7 @@ local function stepChar(a280, a281)
 
                             s.SSpeed = v388
                             v330 = v388 * v359
-                            vector3 = nil
+                            v329 = nil
                         else
                             local v395
                             local sSlide = s.SSlide
@@ -1835,10 +1835,10 @@ local function stepChar(a280, a281)
                                 end
 
                                 do
-                                    local vector35 = Vector3.new(v354.X, 0, v354.Z)
+                                    local vector34 = Vector3.new(v354.X, 0, v354.Z)
 
-                                    if 0.3 < vector35.Magnitude then
-                                        local unit = vector35.Unit
+                                    if 0.3 < vector34.Magnitude then
+                                        local unit = vector34.Unit
                                         local v405 = math.acos((math.clamp(v401:Dot(unit), -1, 1)))
 
                                         if 0.001 < v405 and v405 < 2.0943951023931953 then
@@ -1915,7 +1915,7 @@ local function stepChar(a280, a281)
 
                                             s.SSpeed = math.max(s.SSpeed, sSpeed)
                                             s.SBoost = sBoost2
-                                            vector3 = sSlideDir
+                                            v329 = sSlideDir
                                         elseif 1 <= clampedValue
                                             or 0.2 < sSlide2 * 0.016666666666666666 and magnitude < 6
                                             or sFrozen
@@ -1928,12 +1928,12 @@ local function stepChar(a280, a281)
                                                 s.SLift = nil
                                                 s.SSlideCD = sSlideCd
                                                 s.SSpeed = math.max(s.SSpeed, 17)
-                                                vector3 = sSlideDir
+                                                v329 = sSlideDir
                                             else
-                                                vector3 = sSlideDir
+                                                v329 = sSlideDir
                                             end
                                         else
-                                            vector3 = sSlideDir
+                                            v329 = sSlideDir
                                         end
                                     end
                                 end
@@ -1996,19 +1996,19 @@ local function stepChar(a280, a281)
 
                                                     do
                                                         local v426
-                                                        local vector36 = Vector3.new(v354.X, 0, v354.Z)
+                                                        local vector35 = Vector3.new(v354.X, 0, v354.Z)
 
                                                         do
-                                                            local v428 = vector36 * v415
+                                                            local v428 = vector35 * v415
 
                                                             if v362 then
-                                                                if not (0.05 < vector36.Magnitude) then
+                                                                if not (0.05 < vector35.Magnitude) then
                                                                     v426 = 50
                                                                 else
                                                                     v426 = 160
                                                                 end
                                                             else
-                                                                v426 = vector36.Magnitude <= 0.05 and 200
+                                                                v426 = vector35.Magnitude <= 0.05 and 200
                                                                     or v428:Dot(v420) < 0 and 500
                                                                     or 300
                                                             end
@@ -2397,7 +2397,7 @@ local function stepChar(a280, a281)
                             if 0 < v379 and s.SDashV then
                                 local sDashV = s.SDashV
                                 local v472 = if v333 then v333 + sDashV else sDashV
-                                vector3 = Vector3.new(sDashV.X, 0, sDashV.Z).Unit
+                                v329 = Vector3.new(sDashV.X, 0, sDashV.Z).Unit
                                 v379 -= 1
                                 v333 = v472
                             elseif s.SDashB then
@@ -2482,26 +2482,26 @@ local function stepChar(a280, a281)
                         end
                     end
 
-                    if not vector3 and v321 and not sFrozen and humanoid.SeatPart == nil then
-                        vector3 = Vector3.new(v321.X, 0, v321.Y)
+                    if not v329 and v321 and not sFrozen and humanoid.SeatPart == nil then
+                        v329 = Vector3.new(v321.X, 0, v321.Y)
                     end
                 end
 
                 do
                     local align = a280.align
 
-                    if vector3 then
-                        local x = vector3.X
+                    if v329 then
+                        local x = v329.X
 
                         local v486 = x == x and -1e+07 < x and x < 1e+07
                         if v486 then
                             do
-                                local y = vector3.Y
+                                local y = v329.Y
                                 v486 = y == y and -1e+07 < y and y < 1e+07
                             end
 
                             if v486 then
-                                local z = vector3.Z
+                                local z = v329.Z
                                 v486 = z == z and -1e+07 < z and z < 1e+07
                             end
                         end
@@ -2516,17 +2516,17 @@ local function stepChar(a280, a281)
                                 warn((`[SimNaN] facing auth={v490} side={v491}`))
                             end
 
-                            vector3 = nil
+                            v329 = nil
                         end
                     end
 
-                    if vector3 and align and 0.1 < vector3.Magnitude then
+                    if v329 and align and 0.1 < v329.Magnitude then
                         if humanoid.AutoRotate then
                             humanoid.AutoRotate = false
                         end
 
                         do
-                            local unit = vector3.Unit
+                            local unit = v329.Unit
 
                             do
                                 local cFrame2 = CFrame.lookAt(Vector3.new(0, 0, 0), (Vector3.new(math.floor((unit.X / 1e-04) + 0.5) * 1e-04, 0, math.floor((unit.Z / 1e-04) + 0.5) * 1e-04)))

@@ -100,6 +100,7 @@ function v2.Get(childName: string, a21)
         if child then
             return child
         end
+
         if v23 <= os.clock() then
             return nil
         end

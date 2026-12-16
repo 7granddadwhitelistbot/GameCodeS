@@ -132,7 +132,6 @@ function v3.Decode(buffer2: buffer)
                     end
 
                     v5.pos = pos + ReplayCodec.SAMPLE_BYTES
-                    continue
                 end
             end
         elseif v35 == ReplayCodec.REC_EVENT then
@@ -324,29 +323,31 @@ function v3.BuildViewGrid(a94)
             local v107 = kflagKey
 
             for valueKey = 1, n do
-                local v109, v110
-                local v111 = t0 + (valueKey - 1) * 0.016666666666666666
+                local v109, v110, v111
+                local v112 = t0 + (valueKey - 1) * 0.016666666666666666
 
-                while v107 < v98 and a94.kt[v107 + 1] <= v111 do
+                while v107 < v98 and a94.kt[v107 + 1] <= v112 do
                     v107 += 1
                 end
 
-                v106, v109, v110 = rampAt(a94, v107, v111)
+                v109, v110, v111 = rampAt(a94, v107, v112)
 
                 if 1 < valueKey then
-                    v106 += (((v106 - v106) + math.pi) % math.tau) - math.pi
+                    v106 += (((v109 - v106) + math.pi) % math.tau) - math.pi
+                else
+                    v106 = v109
                 end
 
                 values[valueKey] = v106
-                values2[valueKey] = v109
-                values3[valueKey] = v110
+                values2[valueKey] = v110
+                values3[valueKey] = v111
             end
 
-            local v112 = {dt = 0.016666666666666666, t0 = t0, t1 = t1, n = n, yaw = table.create(n, 0), pitch = table.create(n, 0), fov = table.create(n, 0)}
-            smoothInto(values, n, v112.yaw)
-            smoothInto(values2, n, v112.pitch)
-            smoothInto(values3, n, v112.fov)
-            table.insert(grid, v112)
+            local v113 = {dt = 0.016666666666666666, t0 = t0, t1 = t1, n = n, yaw = table.create(n, 0), pitch = table.create(n, 0), fov = table.create(n, 0)}
+            smoothInto(values, n, v113.yaw)
+            smoothInto(values2, n, v113.pitch)
+            smoothInto(values3, n, v113.fov)
+            table.insert(grid, v113)
             kflagKey = v98 + 1
         else
             kflagKey += 1
@@ -357,20 +358,20 @@ function v3.BuildViewGrid(a94)
     a94.gcursor = 1
 end
 
-local function catmull(a114, n, clampedValue: number, clampedValue2: number)
+local function catmull(a115, n, clampedValue: number, clampedValue2: number)
     --[[
       name: catmull
       line: 386
     ]]
-    local v118 = a114[math.max(1, clampedValue - 1)]
-    local v119 = a114[clampedValue]
-    local v120 = a114[math.min(n, clampedValue + 1)]
-    local v121 = a114[math.min(n, clampedValue + 2)]
+    local v119 = a115[math.max(1, clampedValue - 1)]
+    local v120 = a115[clampedValue]
+    local v121 = a115[math.min(n, clampedValue + 1)]
+    local v122 = a115[math.min(n, clampedValue + 2)]
 
-    return (((v119 * 2) + ((v120 - v118) * clampedValue2)) + (((((v118 * 2) - (v119 * 5) + (v120 * 4)) - v121) * clampedValue2) * clampedValue2) + ((((((v119 * 3) - v118 - (v120 * 3)) + v121) * clampedValue2) * clampedValue2) * clampedValue2)) * 0.5
+    return (((v120 * 2) + ((v121 - v119) * clampedValue2)) + (((((v119 * 2) - (v120 * 5) + (v121 * 4)) - v122) * clampedValue2) * clampedValue2) + ((((((v120 * 3) - v119 - (v121 * 3)) + v122) * clampedValue2) * clampedValue2) * clampedValue2)) * 0.5
 end
 
-local function sampleView(a123, a124, a125)
+local function sampleView(a124, a125, a126)
     --[[
       name: sampleView
       line: 395
@@ -381,90 +382,91 @@ local function sampleView(a123, a124, a125)
         catmull (copy, index: 4)
         rampAt (copy, index: 5)
     ]]
-    local kflagKey = keyAt(a123, a124)
+    local kflagKey = keyAt(a124, a125)
 
     if kflagKey == 0 then
-        a125.view = false
+        a126.view = false
         return
     end
 
-    local kflag = a123.kflags[kflagKey]
-    a125.view = bit32.btest(kflag, ReplayCodec.F_VIEW)
-    a125.first = bit32.btest(kflag, ReplayCodec.F_FIRST)
-    a125.aimCam = bit32.btest(kflag, ReplayCodec.F_AIMCAM)
-    a125.bobbing = bit32.btest(kflag, 256)
-    local grid = a123.grid
+    local kflag = a124.kflags[kflagKey]
+    a126.view = bit32.btest(kflag, ReplayCodec.F_VIEW)
+    a126.first = bit32.btest(kflag, ReplayCodec.F_FIRST)
+    a126.aimCam = bit32.btest(kflag, ReplayCodec.F_AIMCAM)
+    a126.bobbing = bit32.btest(kflag, 256)
+    local grid = a124.grid
 
-    if grid and a125.view and not v3.LinearView then
-        local v129, v130
-        local v131 = false
-        local gcursor = a123.gcursor
+    if grid and a126.view and not v3.LinearView then
+        local v130, v131
+        local v132 = false
+        local gcursor = a124.gcursor
 
-        if const v133 = grid[gcursor] then
-            if not (a124 < v133.t0) then
-                v129, v130 = v133, gcursor
+        if const v134 = grid[gcursor] then
+            if not (a125 < v134.t0) then
+                v130, v131 = v134, gcursor
             else
-                v131 = true
+                v132 = true
             end
         else
-            v131 = true
+            v132 = true
         end
 
-        if v131 then
-            v130 = 1
-            v129 = grid[1]
+        if v132 then
+            v131 = 1
+            v130 = grid[1]
         end
 
-        while v129 and v129.t1 < a124 do
-            if not (v130 < #grid) then
+        while v130 and v130.t1 < a125 do
+            if not (v131 < #grid) then
                 break
             end
 
-            v130 += 1
-            v129 = grid[v130]
+            local v135 = v131 + 1
+            v130 = grid[v135]
+            v131 = v135
         end
 
-        a123.gcursor = v130
+        a124.gcursor = v131
 
-        if v129 and v129.t0 <= a124 then
-            if a124 <= v129.t1 + 0.016666666666666666 then
+        if v130 and v130.t0 <= a125 then
+            if a125 <= v130.t1 + 0.016666666666666666 then
                 local fov
-                local v135 = (a124 - v129.t0) / v129.dt
-                local clampedValue = math.clamp(math.floor(v135) + 1, 1, v129.n)
-                local clampedValue2 = math.clamp(v135 - (clampedValue - 1), 0, 1)
-                local v138 = catmull(v129.fov, v129.n, clampedValue, clampedValue2)
-                a125.viewYaw = ((catmull(v129.yaw, v129.n, clampedValue, clampedValue2) + math.pi) % math.tau) - math.pi
-                a125.viewPitch = catmull(v129.pitch, v129.n, clampedValue, clampedValue2)
+                local v137 = (a125 - v130.t0) / v130.dt
+                local clampedValue = math.clamp(math.floor(v137) + 1, 1, v130.n)
+                local clampedValue2 = math.clamp(v137 - (clampedValue - 1), 0, 1)
+                local v140 = catmull(v130.fov, v130.n, clampedValue, clampedValue2)
+                a126.viewYaw = ((catmull(v130.yaw, v130.n, clampedValue, clampedValue2) + math.pi) % math.tau) - math.pi
+                a126.viewPitch = catmull(v130.pitch, v130.n, clampedValue, clampedValue2)
 
-                if not (20 <= v138) then
+                if not (20 <= v140) then
                     fov = 70
                 else
-                    fov = v138
+                    fov = v140
                 end
 
-                a125.fov = fov
+                a126.fov = fov
 
                 return
             end
         end
     end
 
-    local viewYaw, viewPitch, v141 = rampAt(a123, kflagKey, a124)
-    local fov = not (20 <= v141) and 70 or v141
-    a125.viewYaw = viewYaw
-    a125.viewPitch = viewPitch
-    a125.fov = fov
+    local viewYaw, viewPitch, v143 = rampAt(a124, kflagKey, a125)
+    local fov = not (20 <= v143) and 70 or v143
+    a126.viewYaw = viewYaw
+    a126.viewPitch = viewPitch
+    a126.fov = fov
 end
 
-local function cfAt(a144, a145, origin)
+local function cfAt(a146, a147, origin)
     --[[
       name: cfAt
       line: 430
     ]]
-    return CFrame.new(origin.X + a144.px[a145], origin.Y + a144.py[a145], origin.Z + a144.pz[a145]) * CFrame.fromEulerAnglesYXZ(a144.rx[a145], a144.ry[a145], a144.rz[a145])
+    return CFrame.new(origin.X + a146.px[a147], origin.Y + a146.py[a147], origin.Z + a146.pz[a147]) * CFrame.fromEulerAnglesYXZ(a146.rx[a147], a146.ry[a147], a146.rz[a147])
 end
 
-function v3.Sample(a147, a148, a149, a150)
+function v3.Sample(a149, a150, a151, a152)
     --[[
       name: Sample
       line: 436
@@ -472,82 +474,82 @@ function v3.Sample(a147, a148, a149, a150)
         cfAt (copy, index: 1)
         sampleView (copy, index: 2)
     ]]
-    local v151
-    local n = a148.n
+    local v153
+    local n = a150.n
 
     if n == 0 then
-        a150.present = false
+        a152.present = false
         return
     end
 
-    local v153 = a148.t
-    local cursor = a148.cursor
+    local v155 = a150.t
+    local cursor = a150.cursor
 
     if n < cursor then
-        v151 = 1
-    elseif a149 < v153[cursor] then
-        v151 = 1
+        v153 = 1
+    elseif a151 < v155[cursor] then
+        v153 = 1
     else
-        v151 = cursor
+        v153 = cursor
     end
 
-    while v151 < n and v153[v151 + 1] <= a149 do
-        v151 += 1
+    while v153 < n and v155[v153 + 1] <= a151 do
+        v153 += 1
     end
 
-    a148.cursor = v151
-    local origin = a147.origin
+    a150.cursor = v153
+    local origin = a149.origin
 
-    if a149 < v153[1] then
-        if 0.3 < v153[1] - a149 then
-            a150.present = false
+    if a151 < v155[1] then
+        if 0.3 < v155[1] - a151 then
+            a152.present = false
             return
         end
 
-        v151 = 1
+        v153 = 1
     end
 
-    local v156 = v153[v151]
-    local v157 = v151 + 1
+    local v158 = v155[v153]
+    local v159 = v153 + 1
 
-    if not (n < v157) and not (0.3 < v153[v157] - v156) and not (a149 < v156) then
-        local v158
-        v153 = v153[v157] - v156
-        local alpha = math.clamp((a149 - v156) / v153, 0, 1)
-        local vector3 = Vector3.new(a148.px[v151], a148.py[v151], a148.pz[v151])
-        local vector32 = Vector3.new(a148.px[v157], a148.py[v157], a148.pz[v157])
-        local startValue = Vector3.new(a148.vx[v151], a148.vy[v151], a148.vz[v151])
-        local targetValue = Vector3.new(a148.vx[v157], a148.vy[v157], a148.vz[v157])
+    if not (n < v159) and not (0.3 < v155[v159] - v158) and not (a151 < v158) then
+        local v160
+        v155 = v155[v159] - v158
+        local alpha = math.clamp((a151 - v158) / v155, 0, 1)
+        local vector3 = Vector3.new(a150.px[v153], a150.py[v153], a150.pz[v153])
+        local vector32 = Vector3.new(a150.px[v159], a150.py[v159], a150.pz[v159])
+        local startValue = Vector3.new(a150.vx[v153], a150.vy[v153], a150.vz[v153])
+        local targetValue = Vector3.new(a150.vx[v159], a150.vy[v159], a150.vz[v159])
 
         if not (12 < (vector32 - vector3).Magnitude) then
-            local v164 = alpha * alpha
-            local v165 = alpha * alpha * alpha
-            local v166 = v165 * 2 - (v164 * 3) + 1
-            local v167 = v165 - (v164 * 2) + alpha
-            local v168 = v165 * -2 + v164 * 3
-            local v169 = v165 - v164
-            v158 = ((vector3 * v166) + (startValue * (v167 * v153))) + (vector32 * v168) + targetValue * (v169 * v153)
+            local v166 = alpha * alpha
+            local v167 = alpha * alpha * alpha
+            local v168 = v167 * 2 - (v166 * 3) + 1
+            local v169 = v167 - (v166 * 2) + alpha
+            local v170 = v167 * -2 + v166 * 3
+            local v171 = v167 - v166
+            v160 = ((vector3 * v168) + (startValue * (v169 * v155))) + (vector32 * v170) + targetValue * (v171 * v155)
         else
-            v158 = if alpha < 0.5 then vector3 else vector32
+            v160 = if alpha < 0.5 then vector3 else vector32
         end
 
-        local startValue2 = CFrame.fromEulerAnglesYXZ(a148.rx[v151], a148.ry[v151], a148.rz[v151])
-        local targetValue2 = CFrame.fromEulerAnglesYXZ(a148.rx[v157], a148.ry[v157], a148.rz[v157])
-        a150.present = true
-        a150.cf = CFrame.new(origin + v158) * startValue2:Lerp(targetValue2, alpha)
-        a150.vel = startValue:Lerp(targetValue, alpha)
-        local v172 = if alpha < 0.5 then v151 else v157
-        a150.item, a150.hp, a150.armor, a150.flags = a148.item[v172], a148.hp[v172], a148.armor[v172], a148.flags[v172]
-        sampleView(a148, a149, a150)
+        local startValue2 = CFrame.fromEulerAnglesYXZ(a150.rx[v153], a150.ry[v153], a150.rz[v153])
+        local targetValue2 = CFrame.fromEulerAnglesYXZ(a150.rx[v159], a150.ry[v159], a150.rz[v159])
+        a152.present = true
+        a152.cf = CFrame.new(origin + v160) * startValue2:Lerp(targetValue2, alpha)
+        a152.vel = startValue:Lerp(targetValue, alpha)
+        local v174 = if alpha < 0.5 then v153 else v159
+        a152.item, a152.hp, a152.armor, a152.flags = a150.item[v174], a150.hp[v174], a150.armor[v174], a150.flags[v174]
+        sampleView(a150, a151, a152)
 
         return
     end
 
-    a150.present = (a149 - v156) <= 0.3
-    a150.cf = cfAt(a148, v151, origin)
-    a150.vel = Vector3.new(a148.vx[v151], a148.vy[v151], a148.vz[v151])
-    a150.item, a150.hp, a150.armor, a150.flags = a148.item[v151], a148.hp[v151], a148.armor[v151], a148.flags[v151]
-    sampleView(a148, a149, a150)
+    a152.present = (a151 - v158) <= 0.3
+    a152.cf = cfAt(a150, v153, origin)
+    a152.vel = Vector3.new(a150.vx[v153], a150.vy[v153], a150.vz[v153])
+    a152.item, a152.hp, a152.armor, a152.flags = a150.item[v153], a150.hp[v153], a150.armor[v153], a150.flags[v153]
+    sampleView(a150, a151, a152)
 end
 
 return v3

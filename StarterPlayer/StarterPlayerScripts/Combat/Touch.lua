@@ -36,27 +36,35 @@ local function secondaryFor(key, a30)
     if not key then
         return nil, nil
     end
+
     if key == "Bow" or v27[key] or key == "Knives" or key == "Sling" then
         return "AIM", "toggle"
     end
+
     if key == "Javelin" or key == "Bomb" then
         return "CANCEL", "tap"
     end
+
     if a30.parry then
         return "PARRY", "hold"
     end
+
     if a30.throw then
         return "THROW", "hold"
     end
+
     if a30.block then
         return "BLOCK", "hold"
     end
+
     if a30.heavy then
         return "HEAVY", "hold"
     end
+
     if a30.lunge and (a30.lunge.charge or 0.6) <= 0 then
         return "DASH", "hold"
     end
+
     if a30.lunge then
         return "LUNGE", "hold"
     end
@@ -437,17 +445,16 @@ local function bindAttack(attack: TextButton?)
         userInputService (copy, index: 8)
         Camera (ref,  index: 9)
         players (copy, index: 10)
-        backgroundColor3 (copy, index: 11)
-        color3 (copy, index: 12)
+        setPressedLook (copy, index: 11)
     ]]
-    local inputObject = nil
+    local v122 = nil
 
     attack.InputBegan:Connect(
-        function(input: InputObject)
+        function(input)
             --[[
               line: 324
               upvalues:
-                inputObject (ref,  index: 1)
+                v122 (ref,  index: 1)
                 TouchStart (copy, index: 2)
                 attack (copy, index: 3)
                 v11 (copy, index: 4)
@@ -457,14 +464,11 @@ local function bindAttack(attack: TextButton?)
                 color (copy, index: 8)
                 v12 (ref,  index: 9)
             ]]
-            if input.UserInputType ~= Enum.UserInputType.Touch
-                or inputObject
-                or not TouchStart.BeganOn(attack, input)
-            then
+            if input.UserInputType ~= Enum.UserInputType.Touch or v122 or not TouchStart.BeganOn(attack, input) then
                 return
             end
 
-            inputObject = input
+            v122 = input
             local attack2 = attack
             local v125 = false
 
@@ -501,12 +505,12 @@ local function bindAttack(attack: TextButton?)
             --[[
               line: 336
               upvalues:
-                inputObject (ref,  index: 1)
+                v122 (ref,  index: 1)
                 Camera (ref,  index: 2)
                 userInputService (copy, index: 3)
                 players (copy, index: 4)
             ]]
-            if touch == inputObject and Camera and not userInputService.MouseEnabled then
+            if touch == v122 and Camera and not userInputService.MouseEnabled then
                 if players.LocalPlayer:GetAttribute("TouchAttackLookOff") == true then
                     return
                 end
@@ -535,44 +539,17 @@ local function bindAttack(attack: TextButton?)
             --[[
               line: 351
               upvalues:
-                inputObject (ref,  index: 1)
-                attack (copy, index: 2)
-                v11 (copy, index: 3)
-                v19 (ref,  index: 4)
-                v20 (ref,  index: 5)
-                backgroundColor3 (copy, index: 6)
-                color3 (copy, index: 7)
-                v12 (ref,  index: 8)
+                v122 (ref,  index: 1)
+                setPressedLook (copy, index: 2)
+                attack (copy, index: 3)
+                v12 (ref,  index: 4)
             ]]
-            if touch ~= inputObject then
+            if touch ~= v122 then
                 return
             end
 
-            inputObject = nil
-            local attack2 = attack
-            local v132 = false
-
-            if attack2 == v11.Secondary then
-                v132 = v19 and true
-            end
-
-            if attack2 == v11.Secondary then
-                v20 = false
-            end
-
-            attack2.BackgroundColor3 = backgroundColor3
-            attack2.BackgroundTransparency = v132 and 0.6 or 0.3
-            attack2.TextTransparency = v132 and 0.55 or 0
-
-            if const uiStroke = attack2:FindFirstChildOfClass("UIStroke") then
-                uiStroke.Color = color3
-                uiStroke.Thickness = 2
-                uiStroke.Transparency = v132 and 0.92 or 0.8
-            end
-
-            if const uiScale = attack:FindFirstChildOfClass("UIScale") then
-                uiScale.Scale = 1
-            end
+            v122 = nil
+            setPressedLook(attack, false)
 
             if v12 then
                 v12("Primary", false)
@@ -600,17 +577,15 @@ local function bindSecondary(secondary: TextButton?)
         backgroundColor32 (copy, index: 12)
         color (copy, index: 13)
         userInputService (copy, index: 14)
-        backgroundColor3 (copy, index: 15)
-        color3 (copy, index: 16)
     ]]
-    local inputObject = nil
+    local v133 = nil
 
     secondary.InputBegan:Connect(
-        function(input: InputObject)
+        function(input)
             --[[
               line: 363
               upvalues:
-                inputObject (ref,  index: 1)
+                v133 (ref,  index: 1)
                 TouchStart (copy, index: 2)
                 secondary (copy, index: 3)
                 secondaryFor (copy, index: 4)
@@ -626,22 +601,19 @@ local function bindSecondary(secondary: TextButton?)
                 backgroundColor32 (copy, index: 14)
                 color (copy, index: 15)
             ]]
-            if input.UserInputType ~= Enum.UserInputType.Touch
-                or inputObject
-                or not TouchStart.BeganOn(secondary, input)
-            then
+            if input.UserInputType ~= Enum.UserInputType.Touch or v133 or not TouchStart.BeganOn(secondary, input) then
                 return
             end
 
-            local _, v140 = secondaryFor(v13, v14)
+            local _, v136 = secondaryFor(v13, v14)
 
-            if v140 == "toggle" then
+            if v136 == "toggle" then
                 v15 = not v15
                 setPressedLook(secondary, v15)
-                local v141 = v15
+                local v137 = v15
 
                 if v12 then
-                    v12("Secondary", v141)
+                    v12("Secondary", v137)
                 end
 
                 refresh()
@@ -649,7 +621,7 @@ local function bindSecondary(secondary: TextButton?)
                 return
             end
 
-            if v140 == "tap" then
+            if v136 == "tap" then
                 if v12 then
                     v12("Secondary", true)
                 end
@@ -657,13 +629,13 @@ local function bindSecondary(secondary: TextButton?)
                 if v12 then
                     v12("Secondary", false)
                 end
-            elseif v140 == "hold" then
-                inputObject = input
+            elseif v136 == "hold" then
+                v133 = input
                 local secondary2 = secondary
-                local v143 = false
+                local v139 = false
 
                 if secondary2 == v11.Secondary then
-                    v143 = v19 and false
+                    v139 = v19 and false
                 end
 
                 if secondary2 == v11.Secondary then
@@ -672,7 +644,7 @@ local function bindSecondary(secondary: TextButton?)
 
                 secondary2.BackgroundColor3 = backgroundColor32
                 secondary2.BackgroundTransparency = 0.12
-                secondary2.TextTransparency = v143 and 0.55 or 0
+                secondary2.TextTransparency = v139 and 0.55 or 0
 
                 if const uiStroke = secondary2:FindFirstChildOfClass("UIStroke") then
                     uiStroke.Color = color
@@ -696,44 +668,17 @@ local function bindSecondary(secondary: TextButton?)
             --[[
               line: 382
               upvalues:
-                inputObject (ref,  index: 1)
-                secondary (copy, index: 2)
-                v11 (copy, index: 3)
-                v19 (ref,  index: 4)
-                v20 (ref,  index: 5)
-                backgroundColor3 (copy, index: 6)
-                color3 (copy, index: 7)
-                v12 (ref,  index: 8)
+                v133 (ref,  index: 1)
+                setPressedLook (copy, index: 2)
+                secondary (copy, index: 3)
+                v12 (ref,  index: 4)
             ]]
-            if touch ~= inputObject then
+            if touch ~= v133 then
                 return
             end
 
-            inputObject = nil
-            local secondary2 = secondary
-            local v148 = false
-
-            if secondary2 == v11.Secondary then
-                v148 = v19 and true
-            end
-
-            if secondary2 == v11.Secondary then
-                v20 = false
-            end
-
-            secondary2.BackgroundColor3 = backgroundColor3
-            secondary2.BackgroundTransparency = v148 and 0.6 or 0.3
-            secondary2.TextTransparency = v148 and 0.55 or 0
-
-            if const uiStroke = secondary2:FindFirstChildOfClass("UIStroke") then
-                uiStroke.Color = color3
-                uiStroke.Thickness = 2
-                uiStroke.Transparency = v148 and 0.92 or 0.8
-            end
-
-            if const uiScale = secondary:FindFirstChildOfClass("UIScale") then
-                uiScale.Scale = 1
-            end
+            v133 = nil
+            setPressedLook(secondary, false)
 
             if v12 then
                 v12("Secondary", false)
@@ -742,7 +687,7 @@ local function bindSecondary(secondary: TextButton?)
     )
 end
 
-function v7.SetWeapon(a151, a152)
+function v7.SetWeapon(a143, a144)
     --[[
       name: SetWeapon
       line: 393
@@ -751,41 +696,15 @@ function v7.SetWeapon(a151, a152)
         v14 (ref,  index: 2)
         v15 (ref,  index: 3)
         v11 (copy, index: 4)
-        v19 (ref,  index: 5)
-        v20 (ref,  index: 6)
-        backgroundColor3 (copy, index: 7)
-        color3 (copy, index: 8)
-        refresh (copy, index: 9)
+        setPressedLook (copy, index: 5)
+        refresh (copy, index: 6)
     ]]
-    v13 = a151
-    v14 = a152 or {}
+    v13 = a143
+    v14 = a144 or {}
     v15 = false
 
     if v11.Secondary then
-        local secondary = v11.Secondary
-        local v154 = false
-
-        if secondary == v11.Secondary then
-            v154 = v19 and true
-        end
-
-        if secondary == v11.Secondary then
-            v20 = false
-        end
-
-        secondary.BackgroundColor3 = backgroundColor3
-        secondary.BackgroundTransparency = v154 and 0.6 or 0.3
-        secondary.TextTransparency = v154 and 0.55 or 0
-
-        if const uiStroke = secondary:FindFirstChildOfClass("UIStroke") then
-            uiStroke.Color = color3
-            uiStroke.Thickness = 2
-            uiStroke.Transparency = v154 and 0.92 or 0.8
-        end
-
-        if const uiScale = secondary:FindFirstChildOfClass("UIScale") then
-            uiScale.Scale = 1
-        end
+        setPressedLook(v11.Secondary, false)
     end
 
     refresh()
@@ -848,7 +767,7 @@ local function updateActive(userInputType: Enum.UserInputType?)
         v16 (ref,  index: 2)
         refresh (copy, index: 3)
     ]]
-    local v161
+    local v149
     local userInputType2 = userInputType or userInputService:GetLastInputType()
 
     if userInputType2 ~= Enum.UserInputType.Touch then
@@ -857,21 +776,21 @@ local function updateActive(userInputType: Enum.UserInputType?)
             or userInputType2 == Enum.UserInputType.Keyboard
             or string.find(userInputType2.Name, "Gamepad")
         then
-            v161 = false
+            v149 = false
         else
-            v161 = userInputService.TouchEnabled and not userInputService.MouseEnabled
+            v149 = userInputService.TouchEnabled and not userInputService.MouseEnabled
         end
     else
-        v161 = true
+        v149 = true
     end
 
-    if v161 ~= v16 then
-        v16 = v161
+    if v149 ~= v16 then
+        v16 = v149
         refresh()
     end
 end
 
-function v7.Start(a163)
+function v7.Start(a151)
     --[[
       name: Start
       line: 442
@@ -890,19 +809,18 @@ function v7.Start(a163)
         v20 (ref,  index: 12)
         backgroundColor32 (copy, index: 13)
         color (copy, index: 14)
-        backgroundColor3 (copy, index: 15)
-        color3 (copy, index: 16)
-        refresh (copy, index: 17)
-        updateActive (copy, index: 18)
-        userInputService (copy, index: 19)
-        layout (copy, index: 20)
-        v15 (ref,  index: 21)
+        setPressedLook (copy, index: 15)
+        refresh (copy, index: 16)
+        updateActive (copy, index: 17)
+        userInputService (copy, index: 18)
+        layout (copy, index: 19)
+        v15 (ref,  index: 20)
     ]]
     if screenGui then
         return
     end
 
-    v12 = a163
+    v12 = a151
 
     task.spawn(
         function()
@@ -950,7 +868,7 @@ function v7.Start(a163)
     bindSecondary(v11.Secondary)
 
     v11.Reload.InputBegan:Connect(
-        function(input: InputObject)
+        function(a156)
             --[[
               line: 473
               upvalues:
@@ -961,15 +879,14 @@ function v7.Start(a163)
                 backgroundColor32 (copy, index: 5)
                 color (copy, index: 6)
                 v12 (ref,  index: 7)
-                backgroundColor3 (copy, index: 8)
-                color3 (copy, index: 9)
+                setPressedLook (copy, index: 8)
             ]]
-            if input.UserInputType == Enum.UserInputType.Touch and TouchStart.BeganOn(v11.Reload, input) then
+            if a156.UserInputType == Enum.UserInputType.Touch and TouchStart.BeganOn(v11.Reload, a156) then
                 local reload = v11.Reload
-                local v170 = false
+                local v158 = false
 
                 if reload == v11.Secondary then
-                    v170 = v19 and false
+                    v158 = v19 and false
                 end
 
                 if reload == v11.Secondary then
@@ -978,7 +895,7 @@ function v7.Start(a163)
 
                 reload.BackgroundColor3 = backgroundColor32
                 reload.BackgroundTransparency = 0.12
-                reload.TextTransparency = v170 and 0.55 or 0
+                reload.TextTransparency = v158 and 0.55 or 0
 
                 if const uiStroke = reload:FindFirstChildOfClass("UIStroke") then
                     uiStroke.Color = color
@@ -1004,36 +921,10 @@ function v7.Start(a163)
                         --[[
                           line: 478
                           upvalues:
-                            v11 (copy, index: 1)
-                            v19 (ref,  index: 2)
-                            v20 (ref,  index: 3)
-                            backgroundColor3 (copy, index: 4)
-                            color3 (copy, index: 5)
+                            setPressedLook (copy, index: 1)
+                            v11 (copy, index: 2)
                         ]]
-                        local reload = v11.Reload
-                        local v174 = false
-
-                        if reload == v11.Secondary then
-                            v174 = v19 and true
-                        end
-
-                        if reload == v11.Secondary then
-                            v20 = false
-                        end
-
-                        reload.BackgroundColor3 = backgroundColor3
-                        reload.BackgroundTransparency = v174 and 0.6 or 0.3
-                        reload.TextTransparency = v174 and 0.55 or 0
-
-                        if const uiStroke = reload:FindFirstChildOfClass("UIStroke") then
-                            uiStroke.Color = color3
-                            uiStroke.Thickness = 2
-                            uiStroke.Transparency = v174 and 0.92 or 0.8
-                        end
-
-                        if const uiScale = reload:FindFirstChildOfClass("UIScale") then
-                            uiScale.Scale = 1
-                        end
+                        setPressedLook(v11.Reload, false)
                     end
                 )
             end

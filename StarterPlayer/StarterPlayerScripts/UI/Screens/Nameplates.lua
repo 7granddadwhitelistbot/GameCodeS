@@ -328,10 +328,8 @@ return {
             local player = players:GetPlayerFromCharacter(a83.model)
             local streak = player and player:GetAttribute("Streak")
 
-            if type(streak) == "number" then
-                if 2 <= streak then
-                    return string.format("%s  <font color=\"#FFA24A\">🔥 %d</font>", v93, (math.floor(streak)))
-                end
+            if type(streak) == "number" and 2 <= streak then
+                return string.format("%s  <font color=\"#FFA24A\">🔥 %d</font>", v93, (math.floor(streak)))
             end
 
             return v93

@@ -263,6 +263,7 @@ local v3 = {
     ["Music/Lobby_Longships"] = {id = 130095978225539, vol = 0.55, src = "Ovani Nordic Vol. 1: Longships (Intensity 1 -> 2)", use = "audio: lobby playlist"},
     ["Music/Lobby_Freya"] = {id = 115597913040467, vol = 0.55, src = "Ovani Nordic Vol. 1: Freya (Intensity 1 -> 2)", use = "audio: lobby playlist"},
     ["Music/Lobby_ChoppyWaters"] = {id = 105685331528114, vol = 0.55, src = "Ovani Nordic Vol. 1: Choppy Waters (Intensity 1 -> Main)", use = "audio: lobby playlist"},
+    ["Music/Trailer_S1"] = {id = 1840000692, vol = 1.5, src = "APM Razorback (edit) (TRIBAL TENSION: TRAILERS, Juice Music)", use = "ui: Screens/SeasonTrailer (the season trailer)"},
     ["Music/Match_Jungle"] = {id = 1840002098, vol = 0.32, looped = true, src = "APM Forest Darkness (b) (TRIBAL TENSION: BEDS): pulsating bed, drums, distant woodwind", use = "audio: in-match bed (jungle / default)"},
     ["Music/Match_Snow"] = {id = 1840003052, vol = 0.32, looped = true, src = "APM Call of the Wild (b) (TRIBAL TENSION: BEDS): dark drone with ethnic flutes", use = "audio: in-match bed (snow)"},
     ["Music/Match_Desert"] = {id = 1840001875, vol = 0.3, looped = true, src = "APM Primal Pressure (d) (TRIBAL TENSION: BEDS): tribal drums, percussion, distant strings", use = "audio: in-match bed (desert)"},
@@ -276,7 +277,18 @@ local v3 = {
     ["Ambience/Seagulls"] = {id = 9112870701, vol = 0.8, looped = true, src = "PSE Seagulls 2 (distant flock, loop)", use = "audio: Driftwood Cove layer"},
     ["Ambience/Gust_Cold"] = {id = 128419820908856, vol = 0.6, jitter = 0.08, src = "AB Ambience/3D positional/b_Ambient_3D_M_WindGustCold_01.wav", use = "audio: Frostfang sweetener", roll = roll.ambient},
     ["Ambience/Gust_Warm"] = {id = 128419820908856, vol = 0.5, pitch = 0.8, jitter = 0.08, src = "AB b_Ambient_3D_M_WindGustCold_01.wav (lower)", use = "audio: Ember Canyon sweetener", roll = roll.ambient},
-    ["Ambience/Bird_Call"] = {id = 114048020110675, vol = 0.45, jitter = 0.12, src = "AB Ambience/3D positional/b_Ambient_3D_M_BirdLittle_Kingfisher_01.wav", use = "audio: jungle + lobby sweetener", roll = roll.ambient}
+    ["Ambience/Bird_Call"] = {id = 114048020110675, vol = 0.45, jitter = 0.12, src = "AB Ambience/3D positional/b_Ambient_3D_M_BirdLittle_Kingfisher_01.wav", use = "audio: jungle + lobby sweetener", roll = roll.ambient},
+    ["Skin/WinterWolfHowl"] = {id = 9120052193, vol = 6, jitter = 0, fade = 0.5, src = "PSE Timber Wolves Large Pack Sustained Howling 6 (SFX), one solo howl + tail", use = "SkinFx: Winter Wolf headshot kill (killer 2D, near 3D)", region = {1, 5}, roll = {12, 160}},
+    ["Skin/WinterWolfFrost"] = {id = 80067573243829, vol = 0.5, pitch = 1.15, src = "Out Alive Ice_Shatter + Cast_Frost (Creator Store)", use = "SkinFx: Winter Wolf, the frost burst at the victim", roll = roll.impact, layers = {{"Cast_Frost", 0.45}}},
+    ["Skin/FrostbiteCrack"] = {id = 9114865628, vol = 3.6, jitter = 0, fade = 0.15, src = "PSE Ice Hammer Hitting Large Chunks 10 (SFX)", use = "SkinFx: Frostbite kill (killer 2D, near 3D)", region = {0, 1.3}, roll = roll.impact},
+    ["Skin/FrostbiteShatter"] = {id = 77519143061231, vol = 0.6, src = "Out Alive Cast_Frost, then Ice_Shatter (Creator Store)", use = "SkinFx: Frostbite, the freeze and shatter at the victim", roll = roll.impact, sequence = {{"Ice_Shatter", 0.55, 1.2}}},
+    ["Skin/MoltenEruption"] = {id = 90729400777581, vol = 0.85, pitch = 0.72, jitter = 0.03, src = "BW weapons/fireball/fireball_explode.ogg (lower) + fire_enchant_apply.ogg", use = "SkinFx: Molten kill (killer 2D, near 3D at the victim)", roll = roll.boom, layers = {{"Match/Ring_Ignite", 0.6}}},
+    ["Skin/TanqrSting"] = {id = "", vol = 0.8, jitter = 0, use = "SkinFx: Tanqr kill (killer 2D, near 3D)"},
+    ["Skin/TanqrConfetti"] = {id = 89277184195679, vol = 0.45, src = "BW events/lunar/firework_crackle_2.ogg", use = "SkinFx: Tanqr, the confetti at the victim", roll = roll.impact},
+    ["Skin/YuleGoatBells"] = {id = 9114439216, vol = 0.7, jitter = 0, fade = 0.6, src = "PSE Fire Whoosh 4 (SFX), 1.0-2.9 s", use = "SkinFx: Yule Goat kill, the bonfire bursting (killer 2D, near 3D)", region = {1, 2.9}, roll = roll.boom},
+    ["Skin/YuleGoatFlare"] = {id = 116659851001368, vol = 0.6, src = "BW gameplay/enchantments/fire_enchant_apply.ogg", use = "SkinFx: Yule Goat, the straw catching fire at the victim", roll = roll.impact},
+    ["Skin/SkyStagCall"] = {id = 9119072154, vol = 3.7, pitch = 0.85, jitter = 0, src = "PSE Shell Horn By Doppler Effect 5 (SFX), a fourth lower", use = "SkinFx: Sky Stag kill (killer 2D, near 3D)", roll = {12, 160}, layers = {"Skin/SkyStagShimmer"}},
+    ["Skin/SkyStagShimmer"] = {id = 9116395085, vol = 3.5, jitter = 0, fade = 0.4, src = "PSE Magic Glows Soft Clusters Of Chiming Hits 5 (SFX), its first 1.95 s", use = "SkinFx: Sky Stag call, the chime layer", region = {0, 1.95}, roll = {12, 160}}
 }
 v1.MAP_THEMES = {SunstoneTemple = "Jungle", FrostfangPass = "Snow", EmberCanyon = "Desert", DriftwoodCove = "Beach", IcefallFjord = "Snow", HarvestHollow = "Default", AuroraGlacier = "Snow", MangroveMarsh = "Jungle", TitansAmphitheatre = "Default", GiantwoodGrove = "Default", OvergrownRuins = "Jungle", DevArena = "Default"}
 v1.THEME_KEYWORDS = {{"sun", "Jungle"}, {"temple", "Jungle"}, {"jungle", "Jungle"}, {"forest", "Jungle"}, {"frost", "Snow"}, {"snow", "Snow"}, {"ice", "Snow"}, {"winter", "Snow"}, {"ember", "Desert"}, {"canyon", "Desert"}, {"desert", "Desert"}, {"dune", "Desert"}, {"drift", "Beach"}, {"cove", "Beach"}, {"beach", "Beach"}, {"isle", "Beach"}, {"island", "Beach"}}
@@ -294,7 +306,7 @@ local v4 = {UI = "UI", Music = "Music", Ambience = "Ambient"}
 function v1.Get(key)
     --[[
       name: Get
-      line: 623
+      line: 673
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -304,7 +316,7 @@ end
 function v1.All()
     --[[
       name: All
-      line: 627
+      line: 677
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -314,7 +326,7 @@ end
 function v1.groupOf(text: string)
     --[[
       name: groupOf
-      line: 632
+      line: 682
       upvalues:
         v3 (copy, index: 1)
         v4 (copy, index: 2)

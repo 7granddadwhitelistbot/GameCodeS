@@ -68,6 +68,7 @@ local function stepSoundName(a15)
         if character:FindFirstChild("Footstep_" .. a15) then
             return "Footstep_" .. a15
         end
+
         if character:FindFirstChild("Footstep_Stone") then
             return "Footstep_Stone"
         end
@@ -251,7 +252,7 @@ local function update(deltaTime: number)
     v57 += deltaTime
     local v61 = v57
     local v62 = 1 / budget.remoteHz <= v61
-    local v63 = v61
+    local v63 = v57
 
     if v62 then
         v57 = 0

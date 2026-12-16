@@ -29,6 +29,7 @@ function v11.Camera()
     if result then
         return result
     end
+
     if os.clock() - timestamp < 3 then
         return nil
     end
@@ -303,6 +304,7 @@ local function usable(a56)
         if v57:IsA("GuiObject") and not v57.Visible then
             return false
         end
+
         if v57:IsA("ScreenGui") and not v57.Enabled then
             return false
         end
@@ -330,6 +332,7 @@ local function selectOwner(a59: boolean?)
     if not UI.Gamepad then
         return
     end
+
     if a59 and usable(guiService.SelectedObject) then
         return
     end
@@ -722,24 +725,39 @@ function v11.SetLoader(loader)
     v105 = loader
 end
 
-function v11.IsOpen(a107)
+function v11.Has(key)
+    --[[
+      name: Has
+      line: 394
+      upvalues:
+        v12 (copy, index: 1)
+        v105 (ref,  index: 2)
+    ]]
+    if v12[key] == nil and v105 then
+        pcall(v105, key)
+    end
+
+    return v12[key] ~= nil
+end
+
+function v11.IsOpen(a108)
     --[[
       name: IsOpen
-      line: 392
+      line: 401
       upvalues:
         v13 (ref, index: 1)
     ]]
-    if a107 == nil then
+    if a108 == nil then
         return v13 ~= nil
     end
 
-    return v13 == a107
+    return v13 == a108
 end
 
 function v11.Current()
     --[[
       name: Current
-      line: 399
+      line: 408
       upvalues:
         v13 (ref, index: 1)
     ]]
@@ -748,21 +766,21 @@ end
 
 local timestamp2 = -math.huge
 
-function v11.RecentlyOpen(a109)
+function v11.RecentlyOpen(a110)
     --[[
       name: RecentlyOpen
-      line: 405
+      line: 414
       upvalues:
         v13 (ref, index: 1)
         timestamp2 (ref, index: 2)
     ]]
-    return v13 ~= nil or os.clock() - timestamp2 < (a109 or 0.2)
+    return v13 ~= nil or os.clock() - timestamp2 < (a110 or 0.2)
 end
 
-function v11.Close(a110, a111)
+function v11.Close(a111, a112)
     --[[
       name: Close
-      line: 409
+      line: 418
       upvalues:
         v13 (ref,  index: 1)
         v12 (copy, index: 2)
@@ -775,20 +793,20 @@ function v11.Close(a110, a111)
         selectOwner (copy, index: 9)
         refreshPadBlock (copy, index: 10)
     ]]
-    local v112 = a110 or v13
+    local v113 = a111 or v13
 
-    if not v112 or v112 ~= v13 then
+    if not v113 or v113 ~= v13 then
         return
     end
 
-    local v113 = v12[v112]
+    local v114 = v12[v113]
     v13 = nil
     timestamp2 = os.clock()
 
-    if v113 then
-        local success, result = pcall(v113.close, a111)
+    if v114 then
+        local success, result = pcall(v114.close, a112)
         if not success then
-            warn("[UI] menu " .. v112 .. " failed to close: " .. tostring(result))
+            warn("[UI] menu " .. v113 .. " failed to close: " .. tostring(result))
         end
     end
 
@@ -805,7 +823,7 @@ end
 function v11.Open(key, ...)
     --[[
       name: Open
-      line: 436
+      line: 445
       upvalues:
         v12 (copy, index: 1)
         v105 (ref,  index: 2)
@@ -819,31 +837,31 @@ function v11.Open(key, ...)
         applyMouse (copy, index: 10)
         selectOwner (copy, index: 11)
     ]]
-    local v117 = v12[key]
+    local v118 = v12[key]
 
-    if not v117 and v105 then
+    if not v118 and v105 then
         v105(key)
-        v117 = v12[key]
+        v118 = v12[key]
     end
 
-    if not v117 then
+    if not v118 then
         warn("[UI] unknown menu " .. key)
         return
     end
 
     if v13 == key then
-        v117.open(...)
+        v118.open(...)
         return
     end
 
     v11.HoldChat("menu", true)
 
     if v13 then
-        local v118 = v12[v13]
+        local v119 = v12[v13]
         v13 = nil
 
-        if v118 then
-            v118.close(true)
+        if v119 then
+            v119.close(true)
         end
     end
 
@@ -856,8 +874,8 @@ function v11.Open(key, ...)
     end
 
     guiService.SelectedObject = nil
-    v117.open(...)
-    setBlur(v117.blur ~= false)
+    v118.open(...)
+    setBlur(v118.blur ~= false)
     v14.Menu = true
     applyMouse()
     selectOwner(true)
@@ -865,39 +883,39 @@ function v11.Open(key, ...)
     v11.Changed:Fire(key)
 end
 
-function v11.Toggle(a119, ...)
+function v11.Toggle(a120, ...)
     --[[
       name: Toggle
-      line: 471
+      line: 480
       upvalues:
         v13 (ref,  index: 1)
         v11 (copy, index: 2)
     ]]
-    if v13 == a119 then
-        v11.Close(a119)
+    if v13 == a120 then
+        v11.Close(a120)
         return
     end
 
-    v11.Open(a119, ...)
+    v11.Open(a120, ...)
 end
 
-function v11.CloseAll(a120)
+function v11.CloseAll(a121)
     --[[
       name: CloseAll
-      line: 479
+      line: 488
       upvalues:
         v13 (ref,  index: 1)
         v11 (copy, index: 2)
     ]]
     if v13 then
-        v11.Close(v13, a120)
+        v11.Close(v13, a121)
     end
 end
 
 function v11.Back()
     --[[
       name: Back
-      line: 487
+      line: 496
       upvalues:
         v13 (ref,  index: 1)
         v12 (copy, index: 2)
@@ -908,10 +926,10 @@ function v11.Back()
         refreshPadBlock (copy, index: 7)
     ]]
     if v13 then
-        local v121 = v12[v13]
+        local v122 = v12[v13]
 
-        if v121 and v121.back then
-            local success, result = pcall(v121.back)
+        if v122 and v122.back then
+            local success, result = pcall(v122.back)
 
             if success and result then
                 return true
@@ -921,9 +939,9 @@ function v11.Back()
         v11.Close(v13)
 
         return true
-    elseif const v124 = v52[#v52] then
-        if v124.back then
-            local success, result = pcall(v124.back)
+    elseif const v125 = v52[#v52] then
+        if v125.back then
+            local success, result = pcall(v125.back)
             return success and (result == true)
         end
 
@@ -946,14 +964,14 @@ end
 
 Keybinds.OnInput(
     "Began",
-    function(a127)
+    function(a128)
         --[[
-          line: 514
+          line: 523
           upvalues:
             v67 (copy, index: 1)
             v11 (copy, index: 2)
         ]]
-        local keyCode = a127.KeyCode
+        local keyCode = a128.KeyCode
 
         if keyCode == Enum.KeyCode.ButtonA or keyCode == Enum.KeyCode.ButtonB then
             v67[keyCode] = true
@@ -967,13 +985,13 @@ Keybinds.OnInput(
 
 Keybinds.OnInput(
     "Ended",
-    function(a129)
+    function(a130)
         --[[
-          line: 523
+          line: 532
           upvalues:
             v67 (copy, index: 1)
         ]]
-        local keyCode = a129.KeyCode
+        local keyCode = a130.KeyCode
 
         if keyCode == Enum.KeyCode.ButtonA or keyCode == Enum.KeyCode.ButtonB then
             v67[keyCode] = nil
@@ -983,16 +1001,16 @@ Keybinds.OnInput(
 
 Keybinds.OnInput(
     "Changed",
-    function(a131)
+    function(a132)
         --[[
-          line: 530
+          line: 539
           upvalues:
             v53 (ref,  index: 1)
             guiService (copy, index: 2)
             refreshPadBlock (copy, index: 3)
             v11 (copy, index: 4)
         ]]
-        if v53 and a131.KeyCode == Enum.KeyCode.Thumbstick1 and 0.6 < a131.Position.Magnitude and v53 then
+        if v53 and a132.KeyCode == Enum.KeyCode.Thumbstick1 and 0.6 < a132.Position.Magnitude and v53 then
             v53 = false
             guiService.SelectedObject = nil
             refreshPadBlock()
@@ -1004,7 +1022,7 @@ Keybinds.OnInput(
 guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
     function()
         --[[
-          line: 536
+          line: 545
           upvalues:
             guiService (copy, index: 1)
             v53 (ref,  index: 2)
@@ -1036,12 +1054,12 @@ guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
     end
 )
 
-local v132 = 0
+local v133 = 0
 
 task.spawn(
     function()
         --[[
-          line: 550
+          line: 559
           upvalues:
             v53 (ref,  index: 1)
             usable (copy, index: 2)
@@ -1051,24 +1069,24 @@ task.spawn(
             v11 (copy, index: 6)
             v13 (ref,  index: 7)
             v52 (copy, index: 8)
-            v132 (ref,  index: 9)
+            v133 (ref,  index: 9)
         ]]
         while true do
-            local v133
-            local v134, v135 = false, false
+            local v134
+            local v135, v136 = false, false
             task.wait(0.5)
 
             if v53 then
                 if usable(guiService.SelectedObject) then
                     if players.LocalPlayer:GetAttribute("State") == "Match" then
-                        v134 = true
+                        v135 = true
                     end
                 else
-                    v134 = true
+                    v135 = true
                 end
             end
 
-            if v134 and v53 then
+            if v135 and v53 then
                 v53 = false
                 guiService.SelectedObject = nil
                 refreshPadBlock()
@@ -1076,33 +1094,33 @@ task.spawn(
             end
 
             if v13 then
-                v133 = nil
+                v134 = nil
             else
-                v133 = v52[#v52]
+                v134 = v52[#v52]
             end
 
-            if v133 then
-                local success, result = pcall(v133.select)
+            if v134 then
+                local success, result = pcall(v134.select)
 
                 if success then
                     if usable(result) then
-                        v132 = 0
+                        v133 = 0
                     else
-                        v135 = true
+                        v136 = true
                     end
                 else
-                    v135 = true
+                    v136 = true
                 end
             else
-                v132 = 0
+                v133 = 0
             end
 
-            if v135 then
-                v132 += 1
+            if v136 then
+                v133 += 1
 
-                if 4 <= v132 then
-                    v132 = 0
-                    v11.PopFocus(v133.key)
+                if 4 <= v133 then
+                    v133 = 0
+                    v11.PopFocus(v134.key)
                 end
             end
         end
@@ -1110,16 +1128,16 @@ task.spawn(
 )
 
 UI.GamepadChanged:Connect(
-    function(a138)
+    function(a139)
         --[[
-          line: 575
+          line: 584
           upvalues:
             selectOwner (copy, index: 1)
             v53 (ref,  index: 2)
             guiService (copy, index: 3)
             refreshPadBlock (copy, index: 4)
         ]]
-        if a138 then
+        if a139 then
             selectOwner(true)
         else
             v53 = false
@@ -1133,19 +1151,19 @@ UI.GamepadChanged:Connect(
 function v11.Reasons()
     --[[
       name: Reasons
-      line: 586
+      line: 595
       upvalues:
         v14 (copy, index: 1)
     ]]
-    local v139 = {}
+    local v140 = {}
 
-    for v140 in v14 do
-        table.insert(v139, v140)
+    for v141 in v14 do
+        table.insert(v140, v141)
     end
 
-    table.sort(v139)
+    table.sort(v140)
 
-    return v139
+    return v140
 end
 
 runService:BindToRenderStep(
@@ -1153,7 +1171,7 @@ runService:BindToRenderStep(
     Enum.RenderPriority.Camera.Value + 5,
     function()
         --[[
-          line: 597
+          line: 606
           upvalues:
             v14 (copy, index: 1)
             v13 (ref,  index: 2)

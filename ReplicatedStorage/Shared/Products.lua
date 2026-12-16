@@ -39,6 +39,11 @@ return {
         keys_250 = 3723429626,
         keys_550 = 3723429630,
         keys_1200 = 3723429635,
-        tribe_found = 3718000546
+        crate_longnight = 3743213258,
+        crate_longnight_x3 = 3743213266,
+        crate_hearthfire = 3743213273,
+        crate_hearthfire_x3 = 3743213283,
+        tribe_found = 3718000546,
+        pass_s1 = 3743216758
     }
 }

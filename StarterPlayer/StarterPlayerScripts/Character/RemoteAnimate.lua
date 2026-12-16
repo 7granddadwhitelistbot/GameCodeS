@@ -175,6 +175,7 @@ local function muteReplicated(a49)
                 if not v19[animation.AnimationId] then
                     continue
                 end
+
                 if not (0.5 < playingAnimationTrack.WeightTarget) then
                     continue
                 end

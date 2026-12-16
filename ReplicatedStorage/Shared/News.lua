@@ -1,1 +1,1 @@
-return {CURRENT = "rankskins-2026-12", SINCE = 1795929166}
+return {CURRENT = "season1-2026-12", SINCE = 1797008400}

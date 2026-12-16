@@ -131,6 +131,7 @@ function v5.Start()
                     if combatantId == "" then
                         continue
                     end
+
                     if instance:GetAttribute("ReplayPuppet") ~= nil then
                         continue
                     end

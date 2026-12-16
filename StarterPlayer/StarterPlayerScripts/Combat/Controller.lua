@@ -9,6 +9,7 @@ local Weapons = require(shared.Weapons)
 local Combat = require(shared.Combat)
 local Keybinds = require(shared:WaitForChild("Keybinds"))
 local Loc = require(shared:WaitForChild("Loc"))
+local SkinFx = require(shared:WaitForChild("SkinFx"))
 local Util = require(script.Parent.Util)
 local Hud = require(script.Parent.Hud)
 local Effects = require(script.Parent.Effects)
@@ -19,28 +20,29 @@ local Metrics = require(script.Parent.Metrics)
 local Touch = require(script.Parent.Touch)
 local Quality = require(script.Parent.Quality)
 local World = require(script.Parent.World)
+local Slosh = require(script.Parent.Slosh)
 local RankFx = require(script.Parent.RankFx)
-local v23 = {Melee = require(script.Parent.Handlers.Melee), Bow = require(script.Parent.Handlers.Bow), Gun = require(script.Parent.Handlers.Gun), Throw = require(script.Parent.Handlers.Throw), Use = require(script.Parent.Handlers.Use)}
-local v24 = {Fists = "Melee", Sword = "Melee", Axe = "Melee", Spear = "Melee", Dagger = "Melee", Club = "Melee", Shield = "Melee", Gauntlets = "Melee", Scythe = "Melee", Katana = "Melee", Hatchets = "Melee", Bow = "Bow", Crossbow = "Gun", Musket = "Gun", Pistol = "Gun", Blunderbuss = "Gun", Knives = "Throw", Javelin = "Throw", Sling = "Throw", Bomb = "Throw", Herbs = "Use", Trap = "Use", Horn = "Use"}
-local v25 = {}
+local v25 = {Melee = require(script.Parent.Handlers.Melee), Bow = require(script.Parent.Handlers.Bow), Gun = require(script.Parent.Handlers.Gun), Throw = require(script.Parent.Handlers.Throw), Use = require(script.Parent.Handlers.Use)}
+local v26 = {Fists = "Melee", Sword = "Melee", Axe = "Melee", Spear = "Melee", Dagger = "Melee", Club = "Melee", Shield = "Melee", Gauntlets = "Melee", Scythe = "Melee", Katana = "Melee", Hatchets = "Melee", Bow = "Bow", Crossbow = "Gun", Musket = "Gun", Pistol = "Gun", Blunderbuss = "Gun", Knives = "Throw", Javelin = "Throw", Sling = "Throw", Bomb = "Throw", Herbs = "Use", Trap = "Use", Horn = "Use"}
+local v27 = {}
 local localPlayer = players.LocalPlayer
-local v27 = nil
-local v28 = {char = nil, hum = nil, root = nil, animator = nil, handler = nil, tool = nil, kind = nil, baseSpeed = 1, shotId = 0, lastSpeed = -1, killStreak = 0, lastKillAt = 0, pressed = {}, speed = {}, conns = {}}
+local v29 = nil
+local v30 = {char = nil, hum = nil, root = nil, animator = nil, handler = nil, tool = nil, kind = nil, baseSpeed = 1, shotId = 0, lastSpeed = -1, killStreak = 0, lastKillAt = 0, pressed = {}, speed = {}, conns = {}}
 
 local function alive()
     --[[
       name: alive
-      line: 112
+      line: 114
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
     ]]
-    return v28.hum ~= nil and 0 < v28.hum.Health and v28.char ~= nil and (v28.char.Parent ~= nil)
+    return v30.hum ~= nil and 0 < v30.hum.Health and v30.char ~= nil and (v30.char.Parent ~= nil)
 end
 
 local function combatMode()
     --[[
       name: combatMode
-      line: 118
+      line: 120
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -52,12 +54,12 @@ local function combatMode()
     return combatMode == true
 end
 
-local v32 = nil
+local v34 = nil
 local count = 0
 local timestamp = 0
 local timestamp2 = 0
-local v36 = setmetatable({}, {__mode = "k"})
-local v37 = {requests = 0, stale = 0, adopted = 0, resent = 0, reasked = 0, denied = 0}
+local v38 = setmetatable({}, {__mode = "k"})
+local v39 = {requests = 0, stale = 0, adopted = 0, resent = 0, reasked = 0, denied = 0}
 local timestamp3 = -math.huge
 local InputStats = nil
 
@@ -67,256 +69,256 @@ local _ = setmetatable(
         __index = (function(self, key)
             --[[
               name: __index
-              line: 154
+              line: 156
               upvalues:
                 InputStats (ref,  index: 1)
-                v28 (copy, index: 2)
+                v30 (copy, index: 2)
             ]]
             if InputStats then
                 InputStats.Note(128)
             end
 
-            return v28[key]
+            return v30[key]
         end),
         __newindex = (function(self, key, value)
             --[[
               name: __newindex
-              line: 160
+              line: 162
               upvalues:
                 InputStats (ref,  index: 1)
-                v28 (copy, index: 2)
+                v30 (copy, index: 2)
             ]]
             if InputStats then
                 InputStats.Note(128)
             end
 
-            v28[key] = value
+            v30[key] = value
         end)
     }
 )
 
-local v46 = {}
-local v47 = {}
-local v48 = {shotId = 0, speed = {[v47] = true}}
-local v49 = {shotId = 0, speed = {[v47] = true}}
-local v50 = {shotId = 0, speed = {[v47] = true}}
-local v51 = {shotId = 0, speed = {[v47] = true}}
-local v52 = {shotId = 0, speed = {[v47] = true}}
-local v53 = {shotId = 0, speed = {[v47] = true}}
-local v54 = {shotId = 0, speed = {[v47] = true}}
-local v55 = {shotId = 0, speed = {[v47] = true}}
-local v56 = {shotId = 0, speed = {[v47] = true}}
-local v57 = {shotId = 0, speed = {[v47] = true}}
-local v58 = {shotId = 0, speed = {[v47] = true}}
-local v59 = {v56, v51, v58, v54, v48, v52, v55, v57, v49, v53, v50}
-local v60 = {shotId = 0}
+local v48 = {}
+local v49 = {}
+local v50 = {shotId = 0, speed = {[v49] = true}}
+local v51 = {shotId = 0, speed = {[v49] = true}}
+local v52 = {shotId = 0, speed = {[v49] = true}}
+local v53 = {shotId = 0, speed = {[v49] = true}}
+local v54 = {shotId = 0, speed = {[v49] = true}}
+local v55 = {shotId = 0, speed = {[v49] = true}}
+local v56 = {shotId = 0, speed = {[v49] = true}}
+local v57 = {shotId = 0, speed = {[v49] = true}}
+local v58 = {shotId = 0, speed = {[v49] = true}}
+local v59 = {shotId = 0, speed = {[v49] = true}}
+local v60 = {shotId = 0, speed = {[v49] = true}}
+local v61 = {v58, v53, v60, v56, v50, v54, v57, v59, v51, v55, v52}
+local v62 = {shotId = 0}
 
 local function copyDecoy()
     --[[
       name: copyDecoy
-      line: 195
+      line: 197
       upvalues:
-        v46 (copy, index: 1)
-        v60 (copy, index: 2)
-        v28 (copy, index: 3)
-        v59 (copy, index: 4)
-        v47 (copy, index: 5)
+        v48 (copy, index: 1)
+        v62 (copy, index: 2)
+        v30 (copy, index: 3)
+        v61 (copy, index: 4)
+        v49 (copy, index: 5)
         InputStats (ref,  index: 6)
     ]]
-    local v62 = v46.lastSwing ~= v60.lastSwing or v46.holding ~= v60.holding
-    local handler = v28.handler
-    v46.lastSwing = if handler then rawget(handler, "lastSwing") else nil
-    v46.holding = if handler then rawget(handler, "holding") else nil
+    local v64 = v48.lastSwing ~= v62.lastSwing or v48.holding ~= v62.holding
+    local handler = v30.handler
+    v48.lastSwing = if handler then rawget(handler, "lastSwing") else nil
+    v48.holding = if handler then rawget(handler, "holding") else nil
 
-    for _, v65 in v59 do
-        if v65.handler ~= v60.handler or v65.shotId ~= v60.shotId or v65.speed[v47] ~= true then
-            v62 = true
-            v65.speed[v47] = true
+    for _, v67 in v61 do
+        if v67.handler ~= v62.handler or v67.shotId ~= v62.shotId or v67.speed[v49] ~= true then
+            v64 = true
+            v67.speed[v49] = true
         end
 
-        v65.handler = if handler then v46 else nil
-        v65.shotId = v28.shotId
+        v67.handler = if handler then v48 else nil
+        v67.shotId = v30.shotId
     end
 
-    if v62 and InputStats then
+    if v64 and InputStats then
         InputStats.Note(256)
     end
 
-    v60.handler = if handler then v46 else nil
-    v60.shotId = v28.shotId
-    v60.lastSwing = v46.lastSwing
-    v60.holding = v46.holding
+    v62.handler = if handler then v48 else nil
+    v62.shotId = v30.shotId
+    v62.lastSwing = v48.lastSwing
+    v62.holding = v48.holding
 end
 
-local function send(a67, a68)
+local function send(a69, a70)
     --[[
       name: send
-      line: 217
+      line: 219
       upvalues:
         InputStats (ref,  index: 1)
-        v36 (copy, index: 2)
-        v27 (ref,  index: 3)
+        v38 (copy, index: 2)
+        v29 (ref,  index: 3)
     ]]
     if InputStats then
         InputStats.Caller(8192)
     end
 
-    local tool = a68.tool
+    local tool = a70.tool
 
-    if tool and v36[tool] then
-        a68.eq = v36[tool]
+    if tool and v38[tool] then
+        a70.eq = v38[tool]
     end
 
-    a68.ct = os.clock()
-    local dir = a68.dir
+    a70.ct = os.clock()
+    local dir = a70.dir
 
     if typeof(dir) == "Vector3" then
-        a68.q = (dir.X * 3) + (dir.Y * 5) + (dir.Z * 7)
+        a70.q = (dir.X * 3) + (dir.Y * 5) + (dir.Z * 7)
     end
 
-    v27:FireServer(a67, a68)
+    v29:FireServer(a69, a70)
 end
 
 local function nextId()
     --[[
       name: nextId
-      line: 237
+      line: 239
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
     ]]
-    v28.shotId += 1
-    return v28.shotId
+    v30.shotId += 1
+    return v30.shotId
 end
 
-local v72 = {Aim = "Aim", Draw = "Charge", Throw = "Charge", Charge = "Charge", Block = "Block", Reload = "Reload", Use = "Use"}
+local v74 = {Aim = "Aim", Draw = "Charge", Throw = "Charge", Charge = "Charge", Block = "Block", Reload = "Reload", Use = "Use"}
 
 local function applySpeed()
     --[[
       name: applySpeed
-      line: 248
+      line: 250
       upvalues:
-        v28 (copy, index: 1)
-        v72 (copy, index: 2)
+        v30 (copy, index: 1)
+        v74 (copy, index: 2)
         Simulation (copy, index: 3)
     ]]
-    local v74 = {Aim = false, Charge = false, Block = false, Reload = false, Use = false}
+    local v76 = {Aim = false, Charge = false, Block = false, Reload = false, Use = false}
 
-    for v75 in v28.speed do
-        if const v76 = v72[v75] then
-            v74[v76] = true
+    for v77 in v30.speed do
+        if const v78 = v74[v77] then
+            v76[v78] = true
         end
     end
 
-    for v77, v78 in v74 do
-        Simulation.SetInput(v77, v78)
+    for v79, v80 in v76 do
+        Simulation.SetInput(v79, v80)
     end
 end
 
 local function setSpeed(key, value)
     --[[
       name: setSpeed
-      line: 261
+      line: 263
       upvalues:
         Util (copy, index: 1)
-        v28 (copy, index: 2)
+        v30 (copy, index: 2)
         applySpeed (copy, index: 3)
     ]]
-    local v82 = Util.Probe(key, value)
-    if v82 ~= nil then
-        return v82
+    local v84 = Util.Probe(key, value)
+    if v84 ~= nil then
+        return v84
     end
 
-    v28.speed[key] = value
+    v30.speed[key] = value
     applySpeed()
-    return if const v83 = Util.ProbeValues() then v83.k * (value or 1) else nil
+    return if const v85 = Util.ProbeValues() then v85.k * (value or 1) else nil
 end
 
-local v84 = {}
+local v86 = {}
 
-local function emitView(a86, a87)
+local function emitView(a88, a89)
     --[[
       name: emitView
-      line: 277
+      line: 279
       upvalues:
-        v84 (copy, index: 1)
+        v86 (copy, index: 1)
     ]]
-    for _, v89 in v84 do
-        local success, result = pcall(v89, a86, a87)
+    for _, v91 in v86 do
+        local success, result = pcall(v91, a88, a89)
         if not success then
             warn("[Combat] view event listener error:", result)
         end
     end
 end
 
-function v25.OnViewEvent(target)
+function v27.OnViewEvent(target)
     --[[
       name: OnViewEvent
-      line: 287
+      line: 289
       upvalues:
-        v84 (copy, index: 1)
+        v86 (copy, index: 1)
     ]]
-    table.insert(v84, target)
+    table.insert(v86, target)
     return function()
         --[[
-          line: 289
+          line: 291
           upvalues:
-            v84 (copy, index: 1)
+            v86 (copy, index: 1)
             target (copy, index: 2)
         ]]
-        if const index = table.find(v84, target) then
-            table.remove(v84, index)
+        if const index = table.find(v86, target) then
+            table.remove(v86, index)
         end
     end
 end
 
-local function presetFor(a95, a96)
+local function presetFor(a97, a98)
     --[[
       name: presetFor
-      line: 297
+      line: 299
       upvalues:
         Presentation (copy, index: 1)
     ]]
-    return Presentation.For(a96, a95)
+    return Presentation.For(a98, a97)
 end
 
-local function modelOf(a98)
+local function modelOf(a100)
     --[[
       name: modelOf
-      line: 301
+      line: 303
     ]]
-    if typeof(a98) ~= "Instance" then
+    if typeof(a100) ~= "Instance" then
         return nil
     end
 
-    if a98:IsA("Player") then
-        return a98.Character
+    if a100:IsA("Player") then
+        return a100.Character
     end
 
-    if a98:IsA("Model") then
-        return a98
+    if a100:IsA("Model") then
+        return a100
     end
 
     return nil
 end
 
-local function rootOf(a100)
+local function rootOf(a102)
     --[[
       name: rootOf
-      line: 314
+      line: 316
     ]]
-    local v101
+    local v103
 
-    if typeof(a100) == "Instance" then
-        if a100:IsA("Player") then
-            v101 = a100.Character
+    if typeof(a102) == "Instance" then
+        if a102:IsA("Player") then
+            v103 = a102.Character
         else
-            v101 = if a100:IsA("Model") then a100 else nil
+            v103 = if a102:IsA("Model") then a102 else nil
         end
     else
-        v101 = nil
+        v103 = nil
     end
 
-    local humanoidRootPart = v101 and v101:FindFirstChild("HumanoidRootPart")
+    local humanoidRootPart = v103 and v103:FindFirstChild("HumanoidRootPart")
 
     if humanoidRootPart and humanoidRootPart:IsA("BasePart") then
         return humanoidRootPart
@@ -325,28 +327,28 @@ local function rootOf(a100)
     return nil
 end
 
-local function toolOf(a104)
+local function toolOf(a106)
     --[[
       name: toolOf
-      line: 320
+      line: 322
     ]]
-    return a104 and a104:FindFirstChildOfClass("Tool") or nil
+    return a106 and a106:FindFirstChildOfClass("Tool") or nil
 end
 
-local function isFar(a106)
+local function isFar(a108)
     --[[
       name: isFar
-      line: 324
+      line: 326
       upvalues:
         Effects (copy, index: 1)
     ]]
-    return a106 ~= nil and Effects.NEAR < Effects.CamDistance(a106)
+    return a108 ~= nil and Effects.NEAR < Effects.CamDistance(a108)
 end
 
 local function nameOf(character)
     --[[
       name: nameOf
-      line: 328
+      line: 330
       upvalues:
         players (copy, index: 1)
     ]]
@@ -362,17 +364,17 @@ end
 local function dropHandler()
     --[[
       name: dropHandler
-      line: 345
+      line: 347
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         applySpeed (copy, index: 2)
     ]]
-    if const handler = v28.handler then
-        v28.handler = nil
+    if const handler = v30.handler then
+        v30.handler = nil
         pcall(
             function()
                 --[[
-                  line: 349
+                  line: 351
                   upvalues:
                     handler (copy, index: 1)
                 ]]
@@ -381,128 +383,156 @@ local function dropHandler()
         )
     end
 
-    table.clear(v28.pressed)
-    table.clear(v28.speed)
+    table.clear(v30.pressed)
+    table.clear(v30.speed)
     applySpeed()
 end
 
 local function refreshEquipped()
     --[[
       name: refreshEquipped
-      line: 358
+      line: 360
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         localPlayer (copy, index: 2)
-        dropHandler (copy, index: 3)
+        applySpeed (copy, index: 3)
         Hud (copy, index: 4)
         Touch (copy, index: 5)
-        v32 (ref,  index: 6)
+        v34 (ref,  index: 6)
         Combat (copy, index: 7)
         Weapons (copy, index: 8)
-        applySpeed (copy, index: 9)
-        v23 (copy, index: 10)
-        v24 (copy, index: 11)
-        Presentation (copy, index: 12)
-        send (copy, index: 13)
-        nextId (copy, index: 14)
-        setSpeed (copy, index: 15)
-        alive (copy, index: 16)
-        emitView (copy, index: 17)
-        Util (copy, index: 18)
+        v25 (copy, index: 9)
+        v26 (copy, index: 10)
+        Presentation (copy, index: 11)
+        send (copy, index: 12)
+        nextId (copy, index: 13)
+        setSpeed (copy, index: 14)
+        alive (copy, index: 15)
+        emitView (copy, index: 16)
+        Util (copy, index: 17)
     ]]
-    local char = v28.char
+    local char = v30.char
 
-    if char and v28.hum ~= nil and 0 < v28.hum.Health and v28.char ~= nil and v28.char.Parent ~= nil then
+    if char and v30.hum ~= nil and 0 < v30.hum.Health and v30.char ~= nil and (v30.char.Parent ~= nil) then
         local combatMode = localPlayer:GetAttribute("CombatMode")
-        local v116 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
-        if v116 then
-            local v117 = if v32 and v32.Parent == char then v32 else char:FindFirstChildOfClass("Tool")
+        local v118 = if combatMode == nil then localPlayer:GetAttribute("State") == "Match" else combatMode == true
+        if v118 then
+            local v119 = if v34 and v34.Parent == char then v34 else char:FindFirstChildOfClass("Tool")
 
-            if v117 == v28.tool then
-                if v28.handler then
-                    return
-                end
+            if v119 == v30.tool and v30.handler then
+                return
+            elseif const handler = v30.handler then
+                v30.handler = nil
+                pcall(
+                    function()
+                        --[[
+                          line: 351
+                          upvalues:
+                            handler (copy, index: 1)
+                        ]]
+                        handler:Unequip()
+                    end
+                )
             end
 
-            dropHandler()
-            v28.tool = v117
-            local v118 = Combat.FISTS_ID
+            table.clear(v30.pressed)
+            table.clear(v30.speed)
+            applySpeed()
+            v30.tool = v119
+            local v121 = Combat.FISTS_ID
 
-            if v117 then
-                v118 = v117:GetAttribute("WeaponId")
+            if v119 then
+                v121 = v119:GetAttribute("WeaponId")
 
-                if type(v118) ~= "string" or not Weapons.Get(v118) then
+                if type(v121) ~= "string" or not Weapons.Get(v121) then
                     Hud.SetStyle("Dot")
                     return
                 end
             end
 
-            local def = Weapons.Get(v118)
-            local tuning = Combat.Tuning(v118)
-            local kind = Combat.Kind(v118) or "Fists"
-            v28.kind = kind
-            v28.baseSpeed = tuning.speedMult or 1
+            local def = Weapons.Get(v121)
+            local tuning = Combat.Tuning(v121)
+            local kind = Combat.Kind(v121) or "Fists"
+            v30.kind = kind
+            v30.baseSpeed = tuning.speedMult or 1
             applySpeed()
-            local v122 = v23[v24[kind] or ""]
-            if not v122 then
+            local v125 = v25[v26[kind] or ""]
+            if not v125 then
                 Hud.SetStyle("Dot")
                 return
             end
 
-            local v123 = {player = localPlayer, char = char, hum = v28.hum, root = v28.root, animator = v28.animator, tool = v117, weaponId = v118, def = def, tuning = tuning, kind = kind, preset = Presentation.For(v118, kind), send = send, nextId = nextId, setSpeed = setSpeed, alive = alive, emit = emitView}
-            local handler = v122.new(v123)
-            v28.handler = handler
+            local v126 = {player = localPlayer, char = char, hum = v30.hum, root = v30.root, animator = v30.animator, tool = v119, weaponId = v121, def = def, tuning = tuning, kind = kind, preset = Presentation.For(v121, kind), send = send, nextId = nextId, setSpeed = setSpeed, alive = alive, emit = emitView}
+            local handler2 = v125.new(v126)
+            v30.handler = handler2
             Hud.SetPips(0, 0)
             Hud.SetArc(nil)
             local setWeapon = Touch.SetWeapon
-            local v126 = if v117 then kind else nil
-            setWeapon(v126, tuning)
+            local v129 = if v119 then kind else nil
+            setWeapon(v129, tuning)
             local success, result = pcall(
                 function()
                     --[[
-                      line: 420
+                      line: 422
                       upvalues:
-                        handler (copy, index: 1)
+                        handler2 (copy, index: 1)
                     ]]
-                    handler:Equip()
+                    handler2:Equip()
                 end
             )
             if not success then
                 warn("[Combat] equip error:", result)
             end
 
-            local v129 = Util.GuardRecovery(v117)
+            local v132 = Util.GuardRecovery(v119)
 
-            if 0 < v129 then
-                Hud.SetArc(v129, Color3.fromRGB(150, 196, 236))
+            if 0 < v132 then
+                Hud.SetArc(v132, Color3.fromRGB(150, 196, 236))
             end
 
             return
         end
     end
 
-    v28.baseSpeed = 1
-    dropHandler()
-    v28.tool = nil
-    v28.kind = nil
+    v30.baseSpeed = 1
+
+    if const handler = v30.handler then
+        v30.handler = nil
+        pcall(
+            function()
+                --[[
+                  line: 351
+                  upvalues:
+                    handler (copy, index: 1)
+                ]]
+                handler:Unequip()
+            end
+        )
+    end
+
+    table.clear(v30.pressed)
+    table.clear(v30.speed)
+    applySpeed()
+    v30.tool = nil
+    v30.kind = nil
     Hud.SetStyle("Dot")
     Hud.SetPips(0, 0)
     Hud.SetArc(nil)
     Touch.SetWeapon(nil)
 end
 
-local function isWeaponTool(a131)
+local function isWeaponTool(a135)
     --[[
       name: isWeaponTool
-      line: 435
+      line: 437
     ]]
-    return a131 ~= nil and a131:IsA("Tool") and type(a131:GetAttribute("WeaponId")) == "string"
+    return a135 ~= nil and a135:IsA("Tool") and type(a135:GetAttribute("WeaponId")) == "string"
 end
 
 local function backpack()
     --[[
       name: backpack
-      line: 442
+      line: 444
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -527,7 +557,7 @@ end
 local function acked()
     --[[
       name: acked
-      line: 458
+      line: 460
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -543,7 +573,7 @@ end
 local function equipPending()
     --[[
       name: equipPending
-      line: 464
+      line: 466
       upvalues:
         localPlayer (copy, index: 1)
         count (ref,  index: 2)
@@ -564,19 +594,19 @@ end
 local function toolInSlot(equipSlot)
     --[[
       name: toolInSlot
-      line: 468
+      line: 470
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         backpack (copy, index: 2)
     ]]
-    local v146 = {v28.char, (backpack())}
+    local v150 = {v30.char, (backpack())}
 
-    for _, v148 in v146 do
-        if v148 then
-            for _, child in v148:GetChildren() do
-                local v151 = child ~= nil and child:IsA("Tool") and type(child:GetAttribute("WeaponId")) == "string"
+    for _, v152 in v150 do
+        if v152 then
+            for _, child in v152:GetChildren() do
+                local v155 = child ~= nil and child:IsA("Tool") and type(child:GetAttribute("WeaponId")) == "string"
 
-                if v151 and child:GetAttribute("SlotIndex") == equipSlot then
+                if v155 and child:GetAttribute("SlotIndex") == equipSlot then
                     return child
                 end
             end
@@ -589,36 +619,36 @@ end
 local function enforceWant()
     --[[
       name: enforceWant
-      line: 482
+      line: 484
       upvalues:
-        v28 (copy, index: 1)
-        v32 (ref,  index: 2)
+        v30 (copy, index: 1)
+        v34 (ref,  index: 2)
         backpack (copy, index: 3)
     ]]
-    local char = v28.char
-    local hum = v28.hum
-    local v155 = v32
+    local char = v30.char
+    local hum = v30.hum
+    local v159 = v34
 
-    if not char or not hum or hum.Health <= 0 or not v155 then
+    if not char or not hum or hum.Health <= 0 or not v159 then
         return
     end
 
     local parent = backpack()
 
-    if v155.Parent ~= char and v155.Parent ~= parent then
-        v32 = nil
+    if v159.Parent ~= char and v159.Parent ~= parent then
+        v34 = nil
         return
     end
 
-    if v155.Parent ~= char then
-        hum:EquipTool(v155)
+    if v159.Parent ~= char then
+        hum:EquipTool(v159)
     end
 
     if parent then
         for _, child in char:GetChildren() do
-            if child ~= v155 then
-                local v159 = child ~= nil and child:IsA("Tool") and type(child:GetAttribute("WeaponId")) == "string"
-                if not v159 then
+            if child ~= v159 then
+                local v163 = child ~= nil and child:IsA("Tool") and type(child:GetAttribute("WeaponId")) == "string"
+                if not v163 then
                     continue
                 end
 
@@ -631,84 +661,84 @@ end
 local function sendEquip()
     --[[
       name: sendEquip
-      line: 504
+      line: 506
       upvalues:
-        v32 (ref,  index: 1)
-        v27 (ref,  index: 2)
+        v34 (ref,  index: 1)
+        v29 (ref,  index: 2)
         timestamp2 (ref,  index: 3)
         send (copy, index: 4)
         count (ref,  index: 5)
     ]]
-    local v161 = v32
+    local v165 = v34
 
-    if v161 and v27 then
+    if v165 and v29 then
         timestamp2 = os.clock()
-        send("Equip", {tool = v161, seq = count})
+        send("Equip", {tool = v165, seq = count})
     end
 end
 
 local function requestEquip(key)
     --[[
       name: requestEquip
-      line: 513
+      line: 515
       upvalues:
-        v32 (ref,  index: 1)
+        v34 (ref,  index: 1)
         count (ref,  index: 2)
-        v36 (copy, index: 3)
+        v38 (copy, index: 3)
         timestamp (ref,  index: 4)
-        v37 (copy, index: 5)
+        v39 (copy, index: 5)
         enforceWant (copy, index: 6)
-        v27 (ref,  index: 7)
+        v29 (ref,  index: 7)
         timestamp2 (ref,  index: 8)
         send (copy, index: 9)
     ]]
-    v32 = key
+    v34 = key
     count += 1
-    v36[key] = count
+    v38[key] = count
     timestamp = os.clock()
-    v37.requests += 1
+    v39.requests += 1
     enforceWant()
-    local v164 = v32
+    local v168 = v34
 
-    if v164 and v27 then
+    if v168 and v29 then
         timestamp2 = os.clock()
-        send("Equip", {tool = v164, seq = count})
+        send("Equip", {tool = v168, seq = count})
     end
 end
 
 local function reconcileEquip()
     --[[
       name: reconcileEquip
-      line: 524
+      line: 526
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         backpack (copy, index: 2)
-        v32 (ref,  index: 3)
+        v34 (ref,  index: 3)
         localPlayer (copy, index: 4)
         count (ref,  index: 5)
         timestamp (ref,  index: 6)
         enforceWant (copy, index: 7)
         toolInSlot (copy, index: 8)
-        v37 (copy, index: 9)
-        v36 (copy, index: 10)
+        v39 (copy, index: 9)
+        v38 (copy, index: 10)
         timestamp3 (ref,  index: 11)
-        v27 (ref,  index: 12)
+        v29 (ref,  index: 12)
         timestamp2 (ref,  index: 13)
         send (copy, index: 14)
     ]]
-    local char = v28.char
-    local hum = v28.hum
+    local char = v30.char
+    local hum = v30.hum
 
     if not char or not hum or hum.Health <= 0 then
         return
     end
 
     local equipAck
-    local v169
+    local v173
     local instance = backpack()
 
-    if v32 and v32.Parent ~= char and v32.Parent ~= instance then
-        v32 = nil
+    if v34 and v34.Parent ~= char and v34.Parent ~= instance then
+        v34 = nil
     end
 
     local equipAck2 = localPlayer:GetAttribute("EquipAck")
@@ -727,20 +757,20 @@ local function reconcileEquip()
     local equipSlot = localPlayer:GetAttribute("EquipSlot")
 
     if type(equipSlot) == "number" and 0 < equipSlot then
-        v169 = toolInSlot(equipSlot)
+        v173 = toolInSlot(equipSlot)
     else
-        v169 = nil
+        v173 = nil
     end
 
-    if v169 then
-        if v32 ~= v169 then
-            if v32 ~= nil then
-                v37.adopted += 1
+    if v173 then
+        if v34 ~= v173 then
+            if v34 ~= nil then
+                v39.adopted += 1
             end
 
-            v32 = v169
-            local v173 = v36[v169] or count
-            v36[v169] = v173
+            v34 = v173
+            local v177 = v38[v173] or count
+            v38[v173] = v177
         end
 
         enforceWant()
@@ -748,21 +778,21 @@ local function reconcileEquip()
         return
     end
 
-    if v32 and 2 < os.clock() - timestamp3 then
+    if v34 and 2 < os.clock() - timestamp3 then
         timestamp3 = os.clock()
-        v37.reasked += 1
-        local v174 = v32
-        v32 = v174
+        v39.reasked += 1
+        local v178 = v34
+        v34 = v178
         count += 1
-        v36[v174] = count
+        v38[v178] = count
         timestamp = os.clock()
-        v37.requests += 1
+        v39.requests += 1
         enforceWant()
-        local v175 = v32
+        local v179 = v34
 
-        if v175 and v27 then
+        if v179 and v29 then
             timestamp2 = os.clock()
-            send("Equip", {tool = v175, seq = count})
+            send("Equip", {tool = v179, seq = count})
         end
     end
 end
@@ -772,7 +802,7 @@ local isBusy = false
 local function queueReconcile()
     --[[
       name: queueReconcile
-      line: 558
+      line: 560
       upvalues:
         isBusy (ref,  index: 1)
         reconcileEquip (copy, index: 2)
@@ -787,7 +817,7 @@ local function queueReconcile()
     task.defer(
         function()
             --[[
-              line: 563
+              line: 565
               upvalues:
                 isBusy (ref,  index: 1)
                 reconcileEquip (copy, index: 2)
@@ -800,22 +830,22 @@ local function queueReconcile()
     )
 end
 
-local function onToolAdded(a179)
+local function onToolAdded(a183)
     --[[
       name: onToolAdded
-      line: 574
+      line: 576
       upvalues:
-        v32 (ref,  index: 1)
-        v28 (copy, index: 2)
-        v37 (copy, index: 3)
+        v34 (ref,  index: 1)
+        v30 (copy, index: 2)
+        v39 (copy, index: 3)
         isBusy (ref,  index: 4)
         reconcileEquip (copy, index: 5)
         refreshEquipped (copy, index: 6)
     ]]
-    if a179 ~= v32 and a179.Parent == v28.char then
-        local v180 = a179 ~= nil and a179:IsA("Tool") and type(a179:GetAttribute("WeaponId")) == "string"
-        if v180 then
-            v37.stale += 1
+    if a183 ~= v34 and a183.Parent == v30.char then
+        local v184 = a183 ~= nil and a183:IsA("Tool") and type(a183:GetAttribute("WeaponId")) == "string"
+        if v184 then
+            v39.stale += 1
 
             if not isBusy then
                 isBusy = true
@@ -823,7 +853,7 @@ local function onToolAdded(a179)
                 task.defer(
                     function()
                         --[[
-                          line: 563
+                          line: 565
                           upvalues:
                             isBusy (ref,  index: 1)
                             reconcileEquip (copy, index: 2)
@@ -839,53 +869,53 @@ local function onToolAdded(a179)
     end
 end
 
-function v25.Equip(key)
+function v27.Equip(key)
     --[[
       name: Equip
-      line: 584
+      line: 586
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         backpack (copy, index: 2)
-        v32 (ref,  index: 3)
+        v34 (ref,  index: 3)
         count (ref,  index: 4)
-        v36 (copy, index: 5)
+        v38 (copy, index: 5)
         timestamp (ref,  index: 6)
-        v37 (copy, index: 7)
+        v39 (copy, index: 7)
         enforceWant (copy, index: 8)
-        v27 (ref,  index: 9)
+        v29 (ref,  index: 9)
         timestamp2 (ref,  index: 10)
         send (copy, index: 11)
         refreshEquipped (copy, index: 12)
     ]]
-    local char = v28.char
-    local hum = v28.hum
+    local char = v30.char
+    local hum = v30.hum
 
     if key and char and hum and not (hum.Health <= 0) then
-        local v184 = key ~= nil and key:IsA("Tool") and type(key:GetAttribute("WeaponId")) == "string"
-        if v184 then
+        local v188 = key ~= nil and key:IsA("Tool") and type(key:GetAttribute("WeaponId")) == "string"
+        if v188 then
             local instance = backpack()
 
             if key.Parent ~= char and key.Parent ~= instance then
                 return false
             end
 
-            if key == v32 then
+            if key == v34 then
                 if key.Parent == char then
                     return true
                 end
             end
 
-            v32 = key
+            v34 = key
             count += 1
-            v36[key] = count
+            v38[key] = count
             timestamp = os.clock()
-            v37.requests += 1
+            v39.requests += 1
             enforceWant()
-            local v186 = v32
+            local v190 = v34
 
-            if v186 and v27 then
+            if v190 and v29 then
                 timestamp2 = os.clock()
-                send("Equip", {tool = v186, seq = count})
+                send("Equip", {tool = v190, seq = count})
             end
 
             refreshEquipped()
@@ -897,46 +927,62 @@ function v25.Equip(key)
     return false
 end
 
-function v25.Wanted()
+function v27.Wanted()
     --[[
       name: Wanted
-      line: 602
+      line: 604
       upvalues:
-        v32 (ref, index: 1)
+        v34 (ref, index: 1)
     ]]
-    return v32
+    return v34
 end
 
 local function onCharacter(char: Model?)
     --[[
       name: onCharacter
-      line: 606
+      line: 608
       upvalues:
-        v28 (copy, index: 1)
-        dropHandler (copy, index: 2)
-        v32 (ref,  index: 3)
+        v30 (copy, index: 1)
+        applySpeed (copy, index: 2)
+        v34 (ref,  index: 3)
         Util (copy, index: 4)
         Combat (copy, index: 5)
-        v27 (ref,  index: 6)
-        v37 (copy, index: 7)
+        v29 (ref,  index: 6)
+        v39 (copy, index: 7)
         isBusy (ref,  index: 8)
         reconcileEquip (copy, index: 9)
         refreshEquipped (copy, index: 10)
         Hud (copy, index: 11)
         Touch (copy, index: 12)
-        applySpeed (copy, index: 13)
     ]]
-    for _, conn in v28.conns do
+    for _, conn in v30.conns do
         conn:Disconnect()
     end
 
-    table.clear(v28.conns)
-    dropHandler()
-    v28.char = char
-    v32 = nil
-    v28.tool = nil
-    v28.lastSpeed = -1
-    v28.killStreak = 0
+    table.clear(v30.conns)
+
+    if const handler = v30.handler then
+        v30.handler = nil
+        pcall(
+            function()
+                --[[
+                  line: 351
+                  upvalues:
+                    handler (copy, index: 1)
+                ]]
+                handler:Unequip()
+            end
+        )
+    end
+
+    table.clear(v30.pressed)
+    table.clear(v30.speed)
+    applySpeed()
+    v30.char = char
+    v34 = nil
+    v30.tool = nil
+    v30.lastSpeed = -1
+    v30.killStreak = 0
     local humanoid = char:WaitForChild("Humanoid", 10)
     local instance = char:WaitForChild("HumanoidRootPart", 10)
 
@@ -944,28 +990,28 @@ local function onCharacter(char: Model?)
         return
     end
 
-    v28.hum = humanoid
-    v28.root = instance
+    v30.hum = humanoid
+    v30.root = instance
     local animator = humanoid:FindFirstChildOfClass("Animator") or humanoid:WaitForChild("Animator", 5)
-    v28.animator = if animator and animator:IsA("Animator") then animator else nil
+    v30.animator = if animator and animator:IsA("Animator") then animator else nil
 
-    if v28.animator then
-        task.spawn(Util.Preload, v28.animator)
+    if v30.animator then
+        task.spawn(Util.Preload, v30.animator)
     end
 
     table.insert(
-        v28.conns,
+        v30.conns,
         char.ChildAdded:Connect(
             function(child: Instance)
                 --[[
-                  line: 632
+                  line: 634
                   upvalues:
                     Combat (copy, index: 1)
                     char (copy, index: 2)
-                    v27 (ref,  index: 3)
-                    v32 (ref,  index: 4)
-                    v28 (copy, index: 5)
-                    v37 (copy, index: 6)
+                    v29 (ref,  index: 3)
+                    v34 (ref,  index: 4)
+                    v30 (copy, index: 5)
+                    v39 (copy, index: 6)
                     isBusy (ref,  index: 7)
                     reconcileEquip (copy, index: 8)
                     refreshEquipped (copy, index: 9)
@@ -973,17 +1019,17 @@ local function onCharacter(char: Model?)
                 if child:IsA("Tool") then
                     Combat.BindOffHand(child, char)
 
-                    if v27 then
-                        local v195 = child ~= nil
+                    if v29 then
+                        local v200 = child ~= nil
                             and child:IsA("Tool")
                             and type(child:GetAttribute("WeaponId")) == "string"
 
-                        if v195 and child ~= v32 and child.Parent == v28.char then
-                            local v196 = child ~= nil
+                        if v200 and child ~= v34 and child.Parent == v30.char then
+                            local v201 = child ~= nil
                                 and child:IsA("Tool")
                                 and type(child:GetAttribute("WeaponId")) == "string"
-                            if v196 then
-                                v37.stale += 1
+                            if v201 then
+                                v39.stale += 1
 
                                 if not isBusy then
                                     isBusy = true
@@ -991,7 +1037,7 @@ local function onCharacter(char: Model?)
                                     task.defer(
                                         function()
                                             --[[
-                                              line: 563
+                                              line: 565
                                               upvalues:
                                                 isBusy (ref,  index: 1)
                                                 reconcileEquip (copy, index: 2)
@@ -1014,25 +1060,25 @@ local function onCharacter(char: Model?)
     )
 
     table.insert(
-        v28.conns,
+        v30.conns,
         char.ChildRemoved:Connect(
             function(child: Instance)
                 --[[
-                  line: 641
+                  line: 643
                   upvalues:
-                    v32 (ref,  index: 1)
+                    v34 (ref,  index: 1)
                     isBusy (ref,  index: 2)
                     reconcileEquip (copy, index: 3)
                     refreshEquipped (copy, index: 4)
                 ]]
                 if child:IsA("Tool") then
-                    if child == v32 and not isBusy then
+                    if child == v34 and not isBusy then
                         isBusy = true
 
                         task.defer(
                             function()
                                 --[[
-                                  line: 563
+                                  line: 565
                                   upvalues:
                                     isBusy (ref,  index: 1)
                                     reconcileEquip (copy, index: 2)
@@ -1052,17 +1098,34 @@ local function onCharacter(char: Model?)
     )
 
     table.insert(
-        v28.conns,
+        v30.conns,
         humanoid.Died:Connect(
             function()
                 --[[
-                  line: 649
+                  line: 651
                   upvalues:
-                    dropHandler (copy, index: 1)
-                    Hud (copy, index: 2)
-                    Touch (copy, index: 3)
+                    v30 (copy, index: 1)
+                    applySpeed (copy, index: 2)
+                    Hud (copy, index: 3)
+                    Touch (copy, index: 4)
                 ]]
-                dropHandler()
+                if const handler = v30.handler then
+                    v30.handler = nil
+                    pcall(
+                        function()
+                            --[[
+                              line: 351
+                              upvalues:
+                                handler (copy, index: 1)
+                            ]]
+                            handler:Unequip()
+                        end
+                    )
+                end
+
+                table.clear(v30.pressed)
+                table.clear(v30.speed)
+                applySpeed()
                 Hud.SetStyle("Dot")
                 Hud.SetPips(0, 0)
                 Hud.SetArc(nil)
@@ -1074,15 +1137,15 @@ local function onCharacter(char: Model?)
     applySpeed()
     instance = char:FindFirstChildOfClass("Tool")
 
-    if instance and v27 then
-        local v198 = instance ~= nil and instance:IsA("Tool") and type(instance:GetAttribute("WeaponId")) == "string"
+    if instance and v29 then
+        local v204 = instance ~= nil and instance:IsA("Tool") and type(instance:GetAttribute("WeaponId")) == "string"
 
-        if v198 and instance ~= v32 and instance.Parent == v28.char then
-            local v199 = instance ~= nil
+        if v204 and instance ~= v34 and instance.Parent == v30.char then
+            local v205 = instance ~= nil
                 and instance:IsA("Tool")
                 and type(instance:GetAttribute("WeaponId")) == "string"
-            if v199 then
-                v37.stale += 1
+            if v205 then
+                v39.stale += 1
 
                 if not isBusy then
                     isBusy = true
@@ -1090,7 +1153,7 @@ local function onCharacter(char: Model?)
                     task.defer(
                         function()
                             --[[
-                              line: 563
+                              line: 565
                               upvalues:
                                 isBusy (ref,  index: 1)
                                 reconcileEquip (copy, index: 2)
@@ -1114,55 +1177,63 @@ local combatDrawToken = nil
 local function drawTool(combatDrawSlot, combatDrawToken)
     --[[
       name: drawTool
-      line: 671
+      line: 673
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         backpack (copy, index: 2)
     ]]
     local child
-    local v205 = {v28.char, (backpack())}
+    local v211 = {v30.char, (backpack())}
 
-    for _, v207 in v205 do
-        if v207 then
-            for _, child2 in v207:GetChildren() do
-                local v210 = child2 ~= nil and child2:IsA("Tool") and type(child2:GetAttribute("WeaponId")) == "string"
-                if v210 then
-                    if child2:GetAttribute("DrawToken") ~= combatDrawToken then
-                        continue
+    for _, v213 in v211 do
+        if v213 then
+            for _, child2 in v213:GetChildren() do
+                local v216 = child2 ~= nil and child2:IsA("Tool") and type(child2:GetAttribute("WeaponId")) == "string"
+                local slotIndex, v218
+                local child3
+                local v220, v221, v222, v223 = false, false, false, false
+
+                if v216 and child2:GetAttribute("DrawToken") == combatDrawToken then
+                    if type(combatDrawSlot) ~= "string" then
+                        v220 = true
+                    elseif child2:GetAttribute("Slot") == combatDrawSlot then
+                        v221 = true
+                    else
+                        v220 = true
                     end
+                end
 
-                    if type(combatDrawSlot) == "string" then
-                        if child2:GetAttribute("Slot") == combatDrawSlot then
-                            return child2
-                        end
+                if v220 then
+                    if type(combatDrawSlot) ~= "number" then
+                        child3 = child2
+                        v222 = true
+                    elseif child2:GetAttribute("SlotIndex") ~= combatDrawSlot then
+                        child3 = child2
+                        v222 = true
+                    else
+                        v221 = true
                     end
+                end
 
-                    if type(combatDrawSlot) == "number" then
-                        if child2:GetAttribute("SlotIndex") == combatDrawSlot then
-                            return child2
-                        end
-                    end
+                if v221 then
+                    return child2
+                end
 
-                    local slotIndex = child2:GetAttribute("SlotIndex")
-                    local slotIndex2 = child and child:GetAttribute("SlotIndex")
+                if v222 then
+                    slotIndex = child3:GetAttribute("SlotIndex")
+                    v218 = child
+                    v218 = v218 and child:GetAttribute("SlotIndex")
 
                     if child then
-                        if type(slotIndex) ~= "number" then
-                            continue
+                        if type(slotIndex) == "number" and type(v218) == "number" and slotIndex < v218 then
+                            v223 = true
                         end
-
-                        if type(slotIndex2) ~= "number" then
-                            continue
-                        end
-
-                        if slotIndex < slotIndex2 then
-                            child = child2
-                            continue
-                        end
-
-                        continue
+                    else
+                        v223 = true
                     end
+                end
 
+                if v223 then
                     child = child2
                 end
             end
@@ -1175,22 +1246,22 @@ end
 local function autoDraw()
     --[[
       name: autoDraw
-      line: 696
+      line: 698
       upvalues:
         localPlayer (copy, index: 1)
         combatDrawToken (ref,  index: 2)
-        v28 (copy, index: 3)
+        v30 (copy, index: 3)
         count (ref,  index: 4)
         timestamp (ref,  index: 5)
-        v32 (ref,  index: 6)
-        v36 (copy, index: 7)
-        v37 (copy, index: 8)
+        v34 (ref,  index: 6)
+        v38 (copy, index: 7)
+        v39 (copy, index: 8)
         enforceWant (copy, index: 9)
-        v27 (ref,  index: 10)
+        v29 (ref,  index: 10)
         timestamp2 (ref,  index: 11)
         send (copy, index: 12)
         drawTool (copy, index: 13)
-        v25 (copy, index: 14)
+        v27 (copy, index: 14)
     ]]
     local combatDrawToken2 = localPlayer:GetAttribute("CombatDrawToken")
 
@@ -1203,22 +1274,22 @@ local function autoDraw()
     task.spawn(
         function()
             --[[
-              line: 702
+              line: 704
               upvalues:
                 localPlayer (copy, index: 1)
                 combatDrawToken2 (copy, index: 2)
-                v28 (copy, index: 3)
+                v30 (copy, index: 3)
                 count (ref,  index: 4)
                 timestamp (ref,  index: 5)
-                v32 (ref,  index: 6)
-                v36 (copy, index: 7)
-                v37 (copy, index: 8)
+                v34 (ref,  index: 6)
+                v38 (copy, index: 7)
+                v39 (copy, index: 8)
                 enforceWant (copy, index: 9)
-                v27 (ref,  index: 10)
+                v29 (ref,  index: 10)
                 timestamp2 (ref,  index: 11)
                 send (copy, index: 12)
                 drawTool (copy, index: 13)
-                v25 (copy, index: 14)
+                v27 (copy, index: 14)
             ]]
             local timestamp3 = os.clock()
             local timestamp4 = -math.huge
@@ -1234,8 +1305,8 @@ local function autoDraw()
                     return
                 end
 
-                local char = v28.char
-                local hum = v28.hum
+                local char = v30.char
+                local hum = v30.hum
 
                 if char
                     and hum
@@ -1244,15 +1315,15 @@ local function autoDraw()
                     and char:IsDescendantOf(workspace)
                 then
                     local tool = char:FindFirstChildOfClass("Tool")
-                    local v221 = false
+                    local v232 = false
 
                     if tool ~= nil then
-                        v221 = tool ~= nil and tool:IsA("Tool") and type(tool:GetAttribute("WeaponId")) == "string"
-                        v221 = v221 and tool:GetAttribute("DrawToken") == combatDrawToken2
+                        v232 = tool ~= nil and tool:IsA("Tool") and type(tool:GetAttribute("WeaponId")) == "string"
+                        v232 = v232 and tool:GetAttribute("DrawToken") == combatDrawToken2
                     end
 
-                    if v221 then
-                        local v222 = false
+                    if v232 then
+                        local v233 = false
                         local equipAck = localPlayer:GetAttribute("EquipAck")
 
                         if type(equipAck) ~= "number" then
@@ -1260,10 +1331,10 @@ local function autoDraw()
                         end
 
                         if equipAck < count then
-                            v222 = os.clock() - timestamp < 4
+                            v233 = os.clock() - timestamp < 4
                         end
 
-                        if not v222 then
+                        if not v233 then
                             local equipSlot = localPlayer:GetAttribute("EquipSlot")
 
                             if type(equipSlot) == "number" then
@@ -1274,17 +1345,17 @@ local function autoDraw()
 
                             if 0.5 < os.clock() - timestamp4 then
                                 local timestamp5 = os.clock()
-                                v32 = tool
+                                v34 = tool
                                 count += 1
-                                v36[tool] = count
+                                v38[tool] = count
                                 timestamp = os.clock()
-                                v37.requests += 1
+                                v39.requests += 1
                                 enforceWant()
 
-                                if const v226 = v32 then
-                                    if v27 then
+                                if const v237 = v34 then
+                                    if v29 then
                                         timestamp2 = os.clock()
-                                        send("Equip", {tool = v226, seq = count})
+                                        send("Equip", {tool = v237, seq = count})
                                         timestamp4 = timestamp5
                                     else
                                         timestamp4 = timestamp5
@@ -1296,13 +1367,13 @@ local function autoDraw()
                         end
                     end
 
-                    if not v221 then
+                    if not v232 then
                         if type(combatDrawSlot) ~= "number" and type(combatDrawSlot) ~= "string" then
                             combatDrawSlot = 1
                         end
 
-                        if const v227 = drawTool(combatDrawSlot, combatDrawToken2) then
-                            v25.Equip(v227)
+                        if const v238 = drawTool(combatDrawSlot, combatDrawToken2) then
+                            v27.Equip(v238)
                         end
                     end
                 end
@@ -1313,27 +1384,27 @@ local function autoDraw()
     )
 end
 
-local v228 = {Attack = "Primary", Aim = "Secondary", Reload = "Reload"}
+local v239 = {Attack = "Primary", Aim = "Secondary", Reload = "Reload"}
 
-local function mapInput(a230)
+local function mapInput(a241)
     --[[
       name: mapInput
-      line: 744
+      line: 746
       upvalues:
         Keybinds (copy, index: 1)
-        v228 (copy, index: 2)
+        v239 (copy, index: 2)
     ]]
-    local v231
+    local v242
 
-    for _, v233 in Keybinds.PadActionsOf(a230) do
-        v231 = v228[v233]
+    for _, v244 in Keybinds.PadActionsOf(a241) do
+        v242 = v239[v244]
 
-        if v231 then
-            return v231
+        if v242 then
+            return v242
         end
     end
 
-    local userInputType = a230.UserInputType
+    local userInputType = a241.UserInputType
 
     if userInputType ~= Enum.UserInputType.Keyboard
         and userInputType ~= Enum.UserInputType.MouseButton1
@@ -1344,37 +1415,37 @@ local function mapInput(a230)
         end
     end
 
-    return if const v235 = Keybinds.ActionOf(a230) then v228[v235] else nil
+    return if const v246 = Keybinds.ActionOf(a241) then v239[v246] else nil
 end
 
-local v236 = {n = 0, last = ""}
+local v247 = {n = 0, last = ""}
 
-local function handlerInput(a238, a239)
+local function handlerInput(a249, a250)
     --[[
       name: handlerInput
-      line: 765
+      line: 767
       upvalues:
-        v28 (copy, index: 1)
-        v236 (copy, index: 2)
+        v30 (copy, index: 1)
+        v247 (copy, index: 2)
     ]]
-    local handler = v28.handler
+    local handler = v30.handler
     if not handler then
         return
     end
 
-    v236.n += 1
-    local v241 = a239 and "+" or "-"
-    v236.last = a238 .. v241
+    v247.n += 1
+    local v252 = a250 and "+" or "-"
+    v247.last = a249 .. v252
     local success, result = pcall(
         function()
             --[[
-              line: 772
+              line: 774
               upvalues:
                 handler (copy, index: 1)
-                a238 (copy, index: 2)
-                a239 (copy, index: 3)
+                a249 (copy, index: 2)
+                a250 (copy, index: 3)
             ]]
-            handler:Input(a238, a239)
+            handler:Input(a249, a250)
         end
     )
     if not success then
@@ -1382,124 +1453,124 @@ local function handlerInput(a238, a239)
     end
 end
 
-local function onInputBegan(a245, a246)
+local function onInputBegan(a256, a257)
     --[[
       name: onInputBegan
-      line: 780
+      line: 782
       upvalues:
         mapInput (copy, index: 1)
-        v28 (copy, index: 2)
+        v30 (copy, index: 2)
         Util (copy, index: 3)
         Keybinds (copy, index: 4)
         handlerInput (copy, index: 5)
     ]]
-    if a246 then
+    if a257 then
         return
     end
 
-    local v247 = mapInput(a245)
+    local v258 = mapInput(a256)
 
-    if v247
-        and v28.handler
-        and v28.hum ~= nil
-        and 0 < v28.hum.Health
-        and v28.char ~= nil
-        and (v28.char.Parent ~= nil)
+    if v258
+        and v30.handler
+        and v30.hum ~= nil
+        and 0 < v30.hum.Health
+        and v30.char ~= nil
+        and (v30.char.Parent ~= nil)
         and not Util.IsMouseUnlocked()
-        and (not Keybinds.PadBlocked() or not (0 < #Keybinds.PadActionsOf(a245)))
+        and (not Keybinds.PadBlocked() or not (0 < #Keybinds.PadActionsOf(a256)))
     then
-        v28.pressed[v247] = true
-        handlerInput(v247, true)
+        v30.pressed[v258] = true
+        handlerInput(v258, true)
     end
 end
 
-local function onInputEnded(a249, a250)
+local function onInputEnded(a260, a261)
     --[[
       name: onInputEnded
-      line: 795
+      line: 797
       upvalues:
         mapInput (copy, index: 1)
-        v28 (copy, index: 2)
+        v30 (copy, index: 2)
         handlerInput (copy, index: 3)
     ]]
-    local v251 = mapInput(a249)
+    local v262 = mapInput(a260)
 
-    if not v251 or not v28.pressed[v251] then
+    if not v262 or not v30.pressed[v262] then
         return
     end
 
-    v28.pressed[v251] = nil
-    handlerInput(v251, false)
+    v30.pressed[v262] = nil
+    handlerInput(v262, false)
 end
 
-local function dispatch(key, a254)
+local function dispatch(key, a265)
     --[[
       name: dispatch
-      line: 805
+      line: 807
       upvalues:
         InputStats (ref,  index: 1)
-        v28 (copy, index: 2)
+        v30 (copy, index: 2)
         Util (copy, index: 3)
         handlerInput (copy, index: 4)
     ]]
-    local v255 = false
+    local v266 = false
 
     if InputStats then
         InputStats.Caller(8192)
     end
 
-    if a254 then
-        if v28.handler then
-            if v28.hum ~= nil
-                and 0 < v28.hum.Health
-                and v28.char ~= nil
-                and (v28.char.Parent ~= nil)
+    if a265 then
+        if v30.handler then
+            if v30.hum ~= nil
+                and 0 < v30.hum.Health
+                and v30.char ~= nil
+                and (v30.char.Parent ~= nil)
                 and not Util.IsMouseUnlocked()
             then
-                v28.pressed[key] = true
+                v30.pressed[key] = true
             else
-                v255 = true
+                v266 = true
             end
         else
-            v255 = true
+            v266 = true
         end
     else
-        if not v28.pressed[key] then
+        if not v30.pressed[key] then
             return
         end
 
-        v28.pressed[key] = nil
+        v30.pressed[key] = nil
     end
 
-    if v255 then
+    if v266 then
         return
     end
 
-    handlerInput(key, a254)
+    handlerInput(key, a265)
 end
 
-v25.Dispatch = dispatch
-local v256 = false
+v27.Dispatch = dispatch
+local v267 = false
 
 local function interrupt()
     --[[
       name: interrupt
-      line: 828
+      line: 830
       upvalues:
-        v256 (ref,  index: 1)
-        v28 (copy, index: 2)
+        v267 (ref,  index: 1)
+        v30 (copy, index: 2)
     ]]
-    if v256 then
+    if v267 then
         return
     end
 
-    local handler = v28.handler
+    local handler = v30.handler
 
     if handler and type(handler.Interrupt) == "function" then
         pcall(
             function()
                 --[[
-                  line: 834
+                  line: 836
                   upvalues:
                     handler (copy, index: 1)
                 ]]
@@ -1512,24 +1583,24 @@ end
 local function releaseHeld()
     --[[
       name: releaseHeld
-      line: 847
+      line: 849
       upvalues:
-        v28 (copy, index: 1)
-        v256 (ref,  index: 2)
+        v30 (copy, index: 1)
+        v267 (ref,  index: 2)
         handlerInput (copy, index: 3)
     ]]
-    if next(v28.pressed) == nil then
+    if next(v30.pressed) == nil then
         return
     end
 
-    if not v256 then
-        local handler = v28.handler
+    if not v267 then
+        local handler = v30.handler
 
         if handler and type(handler.Interrupt) == "function" then
             pcall(
                 function()
                     --[[
-                      line: 834
+                      line: 836
                       upvalues:
                         handler (copy, index: 1)
                     ]]
@@ -1539,178 +1610,178 @@ local function releaseHeld()
         end
     end
 
-    for _, v262 in {"Primary", "Secondary", "Reload"} do
-        if v28.pressed[v262] then
-            v28.pressed[v262] = nil
-            handlerInput(v262, false)
+    for _, v273 in {"Primary", "Secondary", "Reload"} do
+        if v30.pressed[v273] then
+            v30.pressed[v273] = nil
+            handlerInput(v273, false)
         end
     end
 
-    table.clear(v28.pressed)
+    table.clear(v30.pressed)
 end
 
 local timestamp4 = 0
 
-local function onHitConfirm(a265)
+local function onHitConfirm(a276)
     --[[
       name: onHitConfirm
-      line: 865
+      line: 867
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
         Effects (copy, index: 3)
         Combat (copy, index: 4)
-        v28 (copy, index: 5)
+        v30 (copy, index: 5)
         nameOf (copy, index: 6)
         Loc (copy, index: 7)
         Presentation (copy, index: 8)
         timestamp4 (ref,  index: 9)
     ]]
-    if type(a265) ~= "table" then
+    if type(a276) ~= "table" then
         return
     end
 
     local position
 
-    if typeof(a265.position) ~= "Vector3" then
+    if typeof(a276.position) ~= "Vector3" then
         position = nil
     else
-        position = a265.position
+        position = a276.position
     end
 
-    local number = tonumber(a265.amount) or 0
-    local v268 = a265.headshot == true or a265.crit == true
-    local victim = a265.victim
-    local number2 = tonumber(a265.armor) or 0
+    local number = tonumber(a276.amount) or 0
+    local v279 = a276.headshot == true or a276.crit == true
+    local victim = a276.victim
+    local number2 = tonumber(a276.armor) or 0
 
-    if a265.armorBroken then
+    if a276.armorBroken then
         Util.Sound("Shield_Break")
     end
 
     if position and 0 < number then
-        local v271 = a265.dot and "dot"
-            or a265.killed and "kill"
-            or v268 and "crit"
-            or a265.blocked and "blocked"
+        local v282 = a276.dot and "dot"
+            or a276.killed and "kill"
+            or v279 and "crit"
+            or a276.blocked and "blocked"
             or 0 < number2 and (number - number2 < 0.5 and "armor" or "health")
             or "health"
-        local v272 = if a265.dot then nil else a265.headshot and "HEADSHOT"
-            or a265.crit and "BACKSTAB"
-            or a265.blocked and "BLOCKED"
-            or a265.armorBroken and "ARMOR BROKEN"
+        local v283 = if a276.dot then nil else a276.headshot and "HEADSHOT"
+            or a276.crit and "BACKSTAB"
+            or a276.blocked and "BLOCKED"
+            or a276.armorBroken and "ARMOR BROKEN"
             or nil
-        Hud.DamageNumber(position, number, v271, victim, v272)
+        Hud.DamageNumber(position, number, v282, victim, v283)
     end
 
-    if a265.dot then
+    if a276.dot then
         return
     end
 
-    local v273 = Effects.ConsumePrediction(victim)
+    local v284 = Effects.ConsumePrediction(victim)
     local timestamp = os.clock()
-    local v275 = Combat.Kind(a265.weaponId)
-    local isMelee = Combat.IsMelee(v275)
+    local v286 = Combat.Kind(a276.weaponId)
+    local isMelee = Combat.IsMelee(v286)
 
-    if a265.killed then
+    if a276.killed then
         Hud.Hitmarker("kill")
         local sound = Util.Sound
-        local v278 = a265.headshot and "Kill_Confirm_Headshot" or "Kill_Confirm"
-        sound(v278)
-        v28.killStreak = not (timestamp - v28.lastKillAt <= 4) and 1 or v28.killStreak + 1
-        v28.lastKillAt = timestamp
-        local v280 = if const text = nameOf(victim) then string.upper(text) else nil
+        local v289 = a276.headshot and "Kill_Confirm_Headshot" or "Kill_Confirm"
+        sound(v289)
+        v30.killStreak = not (timestamp - v30.lastKillAt <= 4) and 1 or v30.killStreak + 1
+        v30.lastKillAt = timestamp
+        local v291 = if const text = nameOf(victim) then string.upper(text) else nil
 
-        if not (2 <= v28.killStreak) then
+        if not (2 <= v30.killStreak) then
             local killBanner = Hud.KillBanner
-            local v282 = not v280 and "ELIMINATED" or `ELIMINATED {v280}`
-            local v283 = if a265.headshot then Loc.T("HEADSHOT") else nil
-            killBanner(v282, v283)
+            local v293 = not v291 and "ELIMINATED" or `ELIMINATED {v291}`
+            local v294 = if a276.headshot then Loc.T("HEADSHOT") else nil
+            killBanner(v293, v294)
         else
-            local v284
-            local v285 = v28.killStreak ~= 2 and "TRIPLE ELIMINATION" or "DOUBLE ELIMINATION"
+            local v295
+            local v296 = v30.killStreak ~= 2 and "TRIPLE ELIMINATION" or "DOUBLE ELIMINATION"
 
-            if v280 and a265.headshot then
-                v284 = `{v280} · {(Loc.T("HEADSHOT"))}`
+            if v291 and a276.headshot then
+                v295 = `{v291} · {(Loc.T("HEADSHOT"))}`
             else
-                v284 = v280 or (if a265.headshot then Loc.T("HEADSHOT") else nil)
+                v295 = v291 or (if a276.headshot then Loc.T("HEADSHOT") else nil)
             end
 
-            Hud.KillBanner(v285, v284)
+            Hud.KillBanner(v296, v295)
         end
 
         Util.Shake(0.35, 0.18)
     else
         local hitmarker = Hud.Hitmarker
-        local v287 = v268 and "crit" or "hit"
-        hitmarker(v287)
+        local v298 = v279 and "crit" or "hit"
+        hitmarker(v298)
 
-        if a265.headshot then
+        if a276.headshot then
             Util.Sound("Hitmarker_Headshot")
-        elseif a265.crit then
+        elseif a276.crit then
             local sound = Util.Sound
-            local weaponId = a265.weaponId
-            sound((Presentation.For(weaponId, v275).critSound or "Hitmarker_Crit"))
+            local weaponId = a276.weaponId
+            sound((Presentation.For(weaponId, v286).critSound or "Hitmarker_Crit"))
         elseif 0.06 < timestamp - timestamp4 then
             timestamp4 = timestamp
             local sound = Util.Sound
-            local v291 = isMelee and "Hitmarker" or "Hitmarker_Ranged"
-            sound(v291)
+            local v302 = isMelee and "Hitmarker" or "Hitmarker_Ranged"
+            sound(v302)
         end
     end
 
-    if position and isMelee and not v273 then
-        local weaponId = a265.weaponId
-        local v293 = Presentation.For(weaponId, v275)
+    if position and isMelee and not v284 then
+        local weaponId = a276.weaponId
+        local v304 = Presentation.For(weaponId, v286)
         local sound = Util.Sound
-        local hitSound = v293.hitSound or "Hit_Melee"
+        local hitSound = v304.hitSound or "Hit_Melee"
         sound(hitSound, position)
     end
 end
 
-local function onDamageTaken(a297)
+local function onDamageTaken(a308)
     --[[
       name: onDamageTaken
-      line: 936
+      line: 938
       upvalues:
         Hud (copy, index: 1)
         RankFx (copy, index: 2)
         Util (copy, index: 3)
-        v256 (ref,  index: 4)
-        v28 (copy, index: 5)
+        v267 (ref,  index: 4)
+        v30 (copy, index: 5)
         emitView (copy, index: 6)
         Guard (copy, index: 7)
     ]]
-    if type(a297) ~= "table" then
+    if type(a308) ~= "table" then
         return
     end
 
-    local number = tonumber(a297.amount) or 0
-    local fromPosition = a297.fromPosition
+    local number = tonumber(a308.amount) or 0
+    local fromPosition = a308.fromPosition
 
-    if a297.damageType == "Burn" then
+    if a308.damageType == "Burn" then
         Hud.Hurt(0.2, Color3.fromRGB(255, 120, 40))
         return
     end
 
-    if a297.damageType == "World" or a297.weaponId == "ring" then
+    if a308.damageType == "World" or a308.weaponId == "ring" then
         Hud.Hurt(0.25, Color3.fromRGB(255, 110, 40))
         return
     end
 
-    if a297.damageType == "Sting" then
+    if a308.damageType == "Sting" then
         Hud.Hurt(0.18, Color3.fromRGB(220, 160, 40))
         RankFx.Stung()
         Util.Sound("Damage_Receive", nil, {Volume = 0.6, PlaybackSpeed = 1.18})
 
-        if a297.interrupted then
-            if not v256 then
-                local handler = v28.handler
+        if a308.interrupted then
+            if not v267 then
+                local handler = v30.handler
 
                 if handler and type(handler.Interrupt) == "function" then
                     pcall(
                         function()
                             --[[
-                              line: 834
+                              line: 836
                               upvalues:
                                 handler (copy, index: 1)
                             ]]
@@ -1730,21 +1801,21 @@ local function onDamageTaken(a297)
         Hud.DamageFrom(fromPosition, 40 <= number)
     end
 
-    local number2 = tonumber(a297.armor) or 0
+    local number2 = tonumber(a308.armor) or 0
 
-    if not v256 then
-        emitView("Hurt", {amount = number, blocked = a297.blocked == true})
+    if not v267 then
+        emitView("Hurt", {amount = number, blocked = a308.blocked == true})
     end
 
-    if a297.interrupted then
-        if not v256 then
-            local handler = v28.handler
+    if a308.interrupted then
+        if not v267 then
+            local handler = v30.handler
 
             if handler and type(handler.Interrupt) == "function" then
                 pcall(
                     function()
                         --[[
-                          line: 834
+                          line: 836
                           upvalues:
                             handler (copy, index: 1)
                         ]]
@@ -1757,20 +1828,20 @@ local function onDamageTaken(a297)
         Hud.Toast("INTERRUPTED", Color3.fromRGB(255, 150, 90), 0.9)
     end
 
-    if a297.armorBroken then
+    if a308.armorBroken then
         Util.Sound("Shield_Break")
         Hud.Toast("ARMOR BROKEN", Color3.fromRGB(200, 210, 225), 1.1)
     end
 
-    if a297.guardBroken then
-        if not v256 then
-            local handler = v28.handler
+    if a308.guardBroken then
+        if not v267 then
+            local handler = v30.handler
 
             if handler and type(handler.Interrupt) == "function" then
                 pcall(
                     function()
                         --[[
-                          line: 834
+                          line: 836
                           upvalues:
                             handler (copy, index: 1)
                         ]]
@@ -1784,42 +1855,42 @@ local function onDamageTaken(a297)
         Hud.Toast("SHIELD BROKEN", Color3.fromRGB(110, 190, 255), 1.3)
     end
 
-    if a297.blocked then
+    if a308.blocked then
         Hud.Hurt(math.min(0.35, number / 60), Color3.fromRGB(110, 190, 255))
         Hud.BlockPulse()
 
-        if not v256 then
-            Guard.Impact(v28.char, true)
+        if not v267 then
+            Guard.Impact(v30.char, true)
         end
     elseif 0 < number2 and number - number2 < 0.5 then
         Hud.Hurt(math.min(0.3, number / 70), Color3.fromRGB(170, 185, 205))
         Util.Shake(math.clamp(number / 70, 0.15, 0.6), 0.2)
         Util.Sound("Impact_Metal")
     else
-        local v304
+        local v315
         Hud.Hurt(number / 35, nil)
         Util.Shake(math.clamp(number / 45, 0.2, 1.1), 0.28)
         Util.Recoil(math.clamp(number / 12, 0.5, 4), (math.random() - 0.5) * 3)
         local sound = Util.Sound
 
         if not (30 <= number) then
-            v304 = "Damage_Receive"
+            v315 = "Damage_Receive"
         else
-            v304 = "Damage_Receive_Heavy"
+            v315 = "Damage_Receive_Heavy"
         end
 
-        sound(v304)
+        sound(v315)
     end
 
-    if type(a297.stagger) == "number" and 0 < a297.stagger then
-        if not v256 then
-            local handler = v28.handler
+    if type(a308.stagger) == "number" and 0 < a308.stagger then
+        if not v267 then
+            local handler = v30.handler
 
             if handler and type(handler.Interrupt) == "function" then
                 pcall(
                     function()
                         --[[
-                          line: 834
+                          line: 836
                           upvalues:
                             handler (copy, index: 1)
                         ]]
@@ -1829,18 +1900,18 @@ local function onDamageTaken(a297)
             end
         end
 
-        Hud.Toast("STAGGERED", Color3.fromRGB(255, 170, 90), a297.stagger + 0.2)
+        Hud.Toast("STAGGERED", Color3.fromRGB(255, 170, 90), a308.stagger + 0.2)
     end
 
-    if a297.damageType == "Trap" then
-        if not v256 then
-            local handler = v28.handler
+    if a308.damageType == "Trap" then
+        if not v267 then
+            local handler = v30.handler
 
             if handler and type(handler.Interrupt) == "function" then
                 pcall(
                     function()
                         --[[
-                          line: 834
+                          line: 836
                           upvalues:
                             handler (copy, index: 1)
                         ]]
@@ -1854,302 +1925,303 @@ local function onDamageTaken(a297)
     end
 end
 
-local v308 = {}
-local v309 = {}
+local v319 = {}
+local v320 = {}
 
 task.spawn(
     function()
         --[[
-          line: 1013
+          line: 1015
           upvalues:
-            v308 (copy, index: 1)
-            v309 (copy, index: 2)
+            v319 (copy, index: 1)
+            v320 (copy, index: 2)
         ]]
         while true do
             task.wait(10)
 
-            for v310 in v308 do
-                if not v310.Parent then
-                    v308[v310] = nil
+            for v321 in v319 do
+                if not v321.Parent then
+                    v319[v321] = nil
                 end
             end
 
-            for v311 in v309 do
-                if not v311.Parent then
-                    v309[v311] = nil
+            for v322 in v320 do
+                if not v322.Parent then
+                    v320[v322] = nil
                 end
             end
         end
     end
 )
 
-local function onCombatFX(a313, a314)
+local function onCombatFX(a324, a325)
     --[[
       name: onCombatFX
-      line: 1029
+      line: 1031
       upvalues:
-        v28 (copy, index: 1)
+        v30 (copy, index: 1)
         Effects (copy, index: 2)
         Combat (copy, index: 3)
         Presentation (copy, index: 4)
         Util (copy, index: 5)
         Quality (copy, index: 6)
         Poses (copy, index: 7)
-        v308 (copy, index: 8)
+        v319 (copy, index: 8)
         Hud (copy, index: 9)
         RankFx (copy, index: 10)
-        v256 (ref,  index: 11)
+        v267 (ref,  index: 11)
         emitView (copy, index: 12)
         Guard (copy, index: 13)
-        v309 (copy, index: 14)
-        v37 (copy, index: 15)
-        v32 (ref,  index: 16)
-        localPlayer (copy, index: 17)
-        count (ref,  index: 18)
-        timestamp (ref,  index: 19)
-        v36 (copy, index: 20)
-        enforceWant (copy, index: 21)
-        v27 (ref,  index: 22)
-        timestamp2 (ref,  index: 23)
-        send (copy, index: 24)
+        SkinFx (copy, index: 14)
+        v320 (copy, index: 15)
+        v39 (copy, index: 16)
+        v34 (ref,  index: 17)
+        localPlayer (copy, index: 18)
+        count (ref,  index: 19)
+        timestamp (ref,  index: 20)
+        v38 (copy, index: 21)
+        enforceWant (copy, index: 22)
+        v29 (ref,  index: 23)
+        timestamp2 (ref,  index: 24)
+        send (copy, index: 25)
     ]]
     repeat
-        if type(a313) ~= "string" or type(a314) ~= "table" then
+        if type(a324) ~= "string" or type(a325) ~= "table" then
             return
         end
 
         do
-            local char = v28.char
+            local char = v30.char
 
-            if a313 == "Swing" then
+            if a324 == "Swing" then
                 do
-                    local v316
+                    local v327
 
                     do
-                        local attacker = a314.attacker
+                        local attacker = a325.attacker
 
                         if typeof(attacker) == "Instance" then
                             if attacker:IsA("Player") then
-                                v316 = attacker.Character
+                                v327 = attacker.Character
                             else
-                                v316 = if attacker:IsA("Model") then attacker else nil
+                                v327 = if attacker:IsA("Model") then attacker else nil
                             end
                         else
-                            v316 = nil
+                            v327 = nil
                         end
                     end
 
-                    if not v316 or v316 == char then
+                    if not v327 or v327 == char then
                         return
                     end
 
                     do
-                        local v318
-                        local v319
+                        local v329
+                        local v330
 
-                        if typeof(v316) == "Instance" then
-                            if v316:IsA("Player") then
-                                v318 = v316.Character
+                        if typeof(v327) == "Instance" then
+                            if v327:IsA("Player") then
+                                v329 = v327.Character
                             else
-                                v318 = if v316:IsA("Model") then v316 else nil
+                                v329 = if v327:IsA("Model") then v327 else nil
                             end
                         else
-                            v318 = nil
+                            v329 = nil
                         end
 
-                        local humanoidRootPart = v318 and v318:FindFirstChild("HumanoidRootPart")
-                        local v321 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                        local humanoidRootPart = v329 and v329:FindFirstChild("HumanoidRootPart")
+                        local v332 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
 
                         do
-                            local v322
+                            local v333
 
                             do
-                                local v323, v324 = false, false
+                                local v334, v335 = false, false
 
-                                if v321 then
+                                if v332 then
                                     do
-                                        local position = v321.Position
-                                        v322 = false
+                                        local position = v332.Position
+                                        v333 = false
 
                                         if position ~= nil then
-                                            local v326 = Effects.CamDistance(position)
-                                            v322 = Effects.NEAR < v326
+                                            local v337 = Effects.CamDistance(position)
+                                            v333 = Effects.NEAR < v337
                                         end
                                     end
 
-                                    v323 = true
+                                    v334 = true
                                 else
-                                    v324 = true
+                                    v335 = true
                                 end
 
-                                if v323 and v322 then
-                                    v324 = true
+                                if v334 and v333 then
+                                    v335 = true
                                 end
 
-                                if v324 then
+                                if v335 then
                                     return
                                 end
                             end
                         end
 
-                        local v327 = Combat.Kind(a314.weaponId) or "Fists"
-                        local weaponId = a314.weaponId
+                        local v338 = Combat.Kind(a325.weaponId) or "Fists"
+                        local weaponId = a325.weaponId
 
                         do
-                            local v329 = Presentation.For(weaponId, v327)
+                            local v340 = Presentation.For(weaponId, v338)
 
-                            if a314.heavy ~= true then
-                                if a314.lunge ~= true then
-                                    v319 = v329.swingSound
+                            if a325.heavy ~= true then
+                                if a325.lunge ~= true then
+                                    v330 = v340.swingSound
                                 else
-                                    v319 = v329.lungeSound or v329.swingSound
+                                    v330 = v340.lungeSound or v340.swingSound
                                 end
                             else
-                                v319 = v329.heavySound or v329.swingSound
+                                v330 = v340.heavySound or v340.swingSound
                             end
 
-                            Util.Sound(v319 or "Swing_Sword", v321)
+                            Util.Sound(v330 or "Swing_Sword", v332)
 
-                            if v329.trail and 0 < v329.trail and Quality.layers then
+                            if v340.trail and 0 < v340.trail and Quality.layers then
                                 do
                                     do
                                         local trail = Effects.Trail
-                                        local tool = v316 and v316:FindFirstChildOfClass("Tool") or nil
-                                        trail(tool, v329.trail)
+                                        local tool = v327 and v327:FindFirstChildOfClass("Tool") or nil
+                                        trail(tool, v340.trail)
                                     end
                                 end
                             end
 
-                            if not v329.noSlash then
-                                Effects.Slash(v316, (tonumber(a314.step) or 1), a314.heavy == true, v329.slashColor)
+                            if not v340.noSlash then
+                                Effects.Slash(v327, (tonumber(a325.step) or 1), a325.heavy == true, v340.slashColor)
 
-                                if a314.heavy == true then
-                                    Effects.GroundScuff(v321.Position + (v321.CFrame.LookVector * 4) - Vector3.new(0, 2.799999952316284, 0))
+                                if a325.heavy == true then
+                                    Effects.GroundScuff(v332.Position + (v332.CFrame.LookVector * 4) - Vector3.new(0, 2.799999952316284, 0))
                                     return
                                 end
                             end
                         end
                     end
                 end
-            elseif a313 == "Projectile" then
+            elseif a324 == "Projectile" then
                 do
-                    local v332
+                    local v343
 
                     do
-                        local shooter = a314.shooter
+                        local shooter = a325.shooter
 
                         if typeof(shooter) == "Instance" then
                             if shooter:IsA("Player") then
-                                v332 = shooter.Character
+                                v343 = shooter.Character
                             else
-                                v332 = if shooter:IsA("Model") then shooter else nil
+                                v343 = if shooter:IsA("Model") then shooter else nil
                             end
                         else
-                            v332 = nil
+                            v343 = nil
                         end
                     end
 
                     do
                         do
-                            local v334
+                            local v345
 
                             do
-                                local v335, v336, v337, v338 = false, false, false, false
+                                local v346, v347, v348, v349 = false, false, false, false
 
-                                if v332 and v332 == char and a314.deflected ~= true then
+                                if v343 and v343 == char and a325.deflected ~= true then
                                     return
                                 end
 
-                                if typeof(a314.origin) ~= "Vector3"
-                                    or typeof(a314.velocity) ~= "Vector3"
-                                    or type(a314.key) ~= "string"
+                                if typeof(a325.origin) ~= "Vector3"
+                                    or typeof(a325.velocity) ~= "Vector3"
+                                    or type(a325.key) ~= "string"
                                 then
                                     return
                                 end
 
                                 do
-                                    local number = tonumber(a314.gravity) or 0
+                                    local number = tonumber(a325.gravity) or 0
 
-                                    if const number2 = tonumber(a314.pellets) then
+                                    if const number2 = tonumber(a325.pellets) then
                                         if not (1 < number2) then
-                                            v335 = true
+                                            v346 = true
                                         else
-                                            local velocity = a314.velocity
-                                            Effects.Pellets(a314.key, a314.kind, a314.origin, velocity.Unit, velocity.Magnitude, number, number2, (tonumber(a314.spread)
-                                                or 6), (tonumber(a314.seed) or 0), v332)
+                                            local velocity = a325.velocity
+                                            Effects.Pellets(a325.key, a325.kind, a325.origin, velocity.Unit, velocity.Magnitude, number, number2, (tonumber(a325.spread)
+                                                or 6), (tonumber(a325.seed) or 0), v343)
                                         end
                                     else
-                                        v335 = true
+                                        v346 = true
                                     end
 
-                                    if v335 then
-                                        Effects.Projectile(a314.key, a314.kind, a314.origin, a314.velocity, number, v332)
+                                    if v346 then
+                                        Effects.Projectile(a325.key, a325.kind, a325.origin, a325.velocity, number, v343)
                                     end
                                 end
 
-                                local v342 = Combat.Kind(a314.weaponId)
-                                local weaponId = a314.weaponId
+                                local v353 = Combat.Kind(a325.weaponId)
+                                local weaponId = a325.weaponId
 
                                 do
-                                    local v344 = Presentation.For(weaponId, v342 or "Bow")
-                                    local origin = a314.origin
-                                    local v346 = false
+                                    local v355 = Presentation.For(weaponId, v353 or "Bow")
+                                    local origin = a325.origin
+                                    local v357 = false
 
                                     if origin ~= nil then
-                                        local v347 = Effects.CamDistance(origin)
-                                        v346 = Effects.NEAR < v347
+                                        local v358 = Effects.CamDistance(origin)
+                                        v357 = Effects.NEAR < v358
                                     end
 
                                     do
-                                        local v348 = not v346
-                                        if v348 then
-                                            if v344.flash then
-                                                v336 = true
-                                            elseif v344.puff then
-                                                v336 = true
+                                        local v359 = not v357
+                                        if v359 then
+                                            if v355.flash then
+                                                v347 = true
+                                            elseif v355.puff then
+                                                v347 = true
                                             end
                                         end
 
-                                        if v336 then
+                                        if v347 then
                                             local muzzle = Effects.Muzzle
-                                            local cframe = CFrame.lookAt(a314.origin, a314.origin + a314.velocity)
-                                            local v351 = v342 ~= "Pistol"
-                                            muzzle(cframe, v351, v344.puff ~= false)
+                                            local cframe = CFrame.lookAt(a325.origin, a325.origin + a325.velocity)
+                                            local v362 = v353 ~= "Pistol"
+                                            muzzle(cframe, v362, v355.puff ~= false)
                                         end
 
-                                        if v332 and v344.kick then
-                                            Poses.Kick(v332, v344.kick * 5)
+                                        if v343 and v355.kick then
+                                            Poses.Kick(v343, v355.kick * 5)
                                         end
 
                                         do
                                             local timestamp3 = os.clock()
-                                            local v353 = v332 or workspace
+                                            local v364 = v343 or workspace
 
-                                            if 0.08 < timestamp3 - (v308[v353] or 0) then
-                                                v308[v353] = timestamp3
-                                                v334 = v344.fireSound
+                                            if 0.08 < timestamp3 - (v319[v364] or 0) then
+                                                v319[v364] = timestamp3
+                                                v345 = v355.fireSound
 
-                                                if not v334 then
-                                                    v334 = v344.throwSound
-                                                    v334 = v334 or "Bow_Release"
+                                                if not v345 then
+                                                    v345 = v355.throwSound
+                                                    v345 = v345 or "Bow_Release"
                                                 end
 
-                                                v337 = true
+                                                v348 = true
                                             end
                                         end
 
-                                        if v337 then
-                                            if v348 then
-                                                v338 = true
-                                            elseif v344.flash then
-                                                v338 = true
+                                        if v348 then
+                                            if v359 then
+                                                v349 = true
+                                            elseif v355.flash then
+                                                v349 = true
                                             end
                                         end
                                     end
                                 end
 
-                                if v338 then
-                                    Util.Sound(v334, a314.origin)
+                                if v349 then
+                                    Util.Sound(v345, a325.origin)
                                     return
                                 end
                             end
@@ -2157,23 +2229,23 @@ local function onCombatFX(a313, a314)
                     end
                 end
             else
-                if a313 == "ProjectileHit" then
-                    Effects.ResolveProjectile(a314)
+                if a324 == "ProjectileHit" then
+                    Effects.ResolveProjectile(a325)
                     return
                 end
 
-                if a313 == "Explosion" then
-                    if typeof(a314.position) == "Vector3" then
-                        Effects.Explosion(a314.position, (tonumber(a314.radius) or 10), tonumber(a314.zoneRadius), (tonumber(a314.zoneTime)))
+                if a324 == "Explosion" then
+                    if typeof(a325.position) == "Vector3" then
+                        Effects.Explosion(a325.position, (tonumber(a325.radius) or 10), tonumber(a325.zoneRadius), (tonumber(a325.zoneTime)))
                         return
                     end
-                elseif a313 == "Smoke" then
-                    if typeof(a314.position) == "Vector3" then
+                elseif a324 == "Smoke" then
+                    if typeof(a325.position) == "Vector3" then
                         do
-                            local number = tonumber(a314.duration) or 7
-                            Effects.SmokeCloud(a314.position, (tonumber(a314.radius) or 13), number)
+                            local number = tonumber(a325.duration) or 7
+                            Effects.SmokeCloud(a325.position, (tonumber(a325.radius) or 13), number)
 
-                            if a314.hiss == true then
+                            if a325.hiss == true then
                                 do
                                     local smokeHiss = Instance.new("Part")
                                     smokeHiss.Name = "SmokeHiss"
@@ -2183,25 +2255,25 @@ local function onCombatFX(a313, a314)
                                     smokeHiss.CanTouch = false
                                     smokeHiss.Transparency = 1
                                     smokeHiss.Size = Vector3.new(1, 1, 1)
-                                    smokeHiss.CFrame = CFrame.new(a314.position)
+                                    smokeHiss.CFrame = CFrame.new(a325.position)
                                     smokeHiss.Parent = workspace
-                                    local v356 = Util.Loop("Smoke_Hiss_Loop", smokeHiss)
+                                    local v367 = Util.Loop("Smoke_Hiss_Loop", smokeHiss)
 
                                     task.delay(
                                         number,
                                         function()
                                             --[[
-                                              line: 1114
+                                              line: 1116
                                               upvalues:
-                                                v356 (copy, index: 1)
+                                                v367 (copy, index: 1)
                                                 smokeHiss (copy, index: 2)
                                             ]]
-                                            pcall(v356, 1)
+                                            pcall(v367, 1)
                                             task.delay(
                                                 1.2,
                                                 function()
                                                     --[[
-                                                      line: 1116
+                                                      line: 1118
                                                       upvalues:
                                                         smokeHiss (copy, index: 1)
                                                     ]]
@@ -2216,29 +2288,29 @@ local function onCombatFX(a313, a314)
                             end
                         end
                     end
-                elseif a313 == "Horn" then
+                elseif a324 == "Horn" then
                     do
-                        local v357
+                        local v368
                         local position
 
                         do
-                            local attacker = a314.attacker
+                            local attacker = a325.attacker
 
                             if typeof(attacker) == "Instance" then
                                 if attacker:IsA("Player") then
-                                    v357 = attacker.Character
+                                    v368 = attacker.Character
                                 else
-                                    v357 = if attacker:IsA("Model") then attacker else nil
+                                    v368 = if attacker:IsA("Model") then attacker else nil
                                 end
                             else
-                                v357 = nil
+                                v368 = nil
                             end
                         end
 
-                        if typeof(a314.position) ~= "Vector3" then
+                        if typeof(a325.position) ~= "Vector3" then
                             position = nil
                         else
-                            position = a314.position
+                            position = a325.position
                         end
 
                         if not position then
@@ -2248,24 +2320,24 @@ local function onCombatFX(a313, a314)
                         Util.Sound("War_Horn", position)
                         Effects.HornBlast(position)
 
-                        if v357 ~= nil and (v357 == char or Util.IsTeammate(v357)) then
-                            if type(a314.enemies) == "table" then
-                                for _, enemy in a314.enemies do
+                        if v368 ~= nil and (v368 == char or Util.IsTeammate(v368)) then
+                            if type(a325.enemies) == "table" then
+                                for _, enemy in a325.enemies do
                                     do
-                                        local v362
+                                        local v373
 
                                         if typeof(enemy) == "Instance" then
                                             if enemy:IsA("Player") then
-                                                v362 = enemy.Character
+                                                v373 = enemy.Character
                                             else
-                                                v362 = if enemy:IsA("Model") then enemy else nil
+                                                v373 = if enemy:IsA("Model") then enemy else nil
                                             end
                                         else
-                                            v362 = nil
+                                            v373 = nil
                                         end
 
-                                        if v362 then
-                                            Effects.Reveal(v362, (tonumber(a314.reveal) or 3))
+                                        if v373 then
+                                            Effects.Reveal(v373, (tonumber(a325.reveal) or 3))
                                         end
                                     end
                                 end
@@ -2279,69 +2351,69 @@ local function onCombatFX(a313, a314)
                             return
                         end
 
-                        if v357 ~= nil and char ~= nil and Util.IsEnemy(v357) then
-                            Hud.DamageFrom(position, true, Color3.fromRGB(240, 180, 70), (tonumber(a314.reveal) or 3))
+                        if v368 ~= nil and char ~= nil and Util.IsEnemy(v368) then
+                            Hud.DamageFrom(position, true, Color3.fromRGB(240, 180, 70), (tonumber(a325.reveal) or 3))
                             Hud.Toast("ENEMY HORN", Color3.fromRGB(240, 180, 70), 1.6)
 
                             return
                         end
                     end
-                elseif a313 == "Chakram" then
+                elseif a324 == "Chakram" then
                     do
-                        local v363
+                        local v374
 
                         do
-                            local shooter = a314.shooter
+                            local shooter = a325.shooter
 
                             if typeof(shooter) == "Instance" then
                                 if shooter:IsA("Player") then
-                                    v363 = shooter.Character
+                                    v374 = shooter.Character
                                 else
-                                    v363 = if shooter:IsA("Model") then shooter else nil
+                                    v374 = if shooter:IsA("Model") then shooter else nil
                                 end
                             else
-                                v363 = nil
+                                v374 = nil
                             end
                         end
 
-                        if v363 == char
-                            or typeof(a314.origin) ~= "Vector3"
-                            or typeof(a314.dir) ~= "Vector3"
-                            or type(a314.key) ~= "string"
+                        if v374 == char
+                            or typeof(a325.origin) ~= "Vector3"
+                            or typeof(a325.dir) ~= "Vector3"
+                            or type(a325.key) ~= "string"
                         then
                             return
                         end
 
                         do
-                            Effects.Chakram(a314.key, a314.origin, a314.dir, (tonumber(a314.speed) or 110), (tonumber(a314.range)
-                                or 45), (tonumber(a314.catch) or 4.5), v363)
-                            local origin = a314.origin
-                            local v366 = origin ~= nil and Effects.NEAR < Effects.CamDistance(origin)
-                            if not v366 then
-                                Util.Sound("Knife_Throw", a314.origin)
+                            Effects.Chakram(a325.key, a325.origin, a325.dir, (tonumber(a325.speed) or 110), (tonumber(a325.range)
+                                or 45), (tonumber(a325.catch) or 4.5), v374)
+                            local origin = a325.origin
+                            local v377 = origin ~= nil and Effects.NEAR < Effects.CamDistance(origin)
+                            if not v377 then
+                                Util.Sound("Knife_Throw", a325.origin)
                                 return
                             end
                         end
                     end
-                elseif a313 == "ChakramTurn" then
-                    if type(a314.key) == "string" and typeof(a314.position) == "Vector3" then
-                        Effects.ChakramTurn(a314.key, a314.position)
+                elseif a324 == "ChakramTurn" then
+                    if type(a325.key) == "string" and typeof(a325.position) == "Vector3" then
+                        Effects.ChakramTurn(a325.key, a325.position)
                         return
                     end
-                elseif a313 == "ChakramEnd" then
-                    if type(a314.key) == "string" then
+                elseif a324 == "ChakramEnd" then
+                    if type(a325.key) == "string" then
                         do
                             local position
 
                             do
                                 local chakramEnd = Effects.ChakramEnd
-                                local key = a314.key
-                                local caught = a314.caught == true
+                                local key = a325.key
+                                local caught = a325.caught == true
 
-                                if typeof(a314.position) ~= "Vector3" then
+                                if typeof(a325.position) ~= "Vector3" then
                                     position = nil
                                 else
-                                    position = a314.position
+                                    position = a325.position
                                 end
 
                                 chakramEnd(key, caught, position)
@@ -2350,115 +2422,115 @@ local function onCombatFX(a313, a314)
                             end
                         end
                     end
-                elseif a313 == "FirePatch" then
-                    if typeof(a314.position) == "Vector3" then
-                        Effects.FirePatch(a314.position, (tonumber(a314.radius) or 3.5), (tonumber(a314.duration)
+                elseif a324 == "FirePatch" then
+                    if typeof(a325.position) == "Vector3" then
+                        Effects.FirePatch(a325.position, (tonumber(a325.radius) or 3.5), (tonumber(a325.duration)
                             or 1.5))
                         return
                     end
-                elseif a313 == "Wall" then
-                    if typeof(a314.position) == "Vector3" then
-                        Effects.Wall(a314.position, tostring(a314.op), (tonumber(a314.width) or 6), (tonumber(a314.height)
+                elseif a324 == "Wall" then
+                    if typeof(a325.position) == "Vector3" then
+                        Effects.Wall(a325.position, tostring(a325.op), (tonumber(a325.width) or 6), (tonumber(a325.height)
                             or 5))
                         return
                     end
-                elseif a313 == "HealPool" then
-                    if typeof(a314.position) == "Vector3" then
-                        Effects.HealPool(a314.position, (tonumber(a314.radius) or 10), (tonumber(a314.duration) or 3))
+                elseif a324 == "HealPool" then
+                    if typeof(a325.position) == "Vector3" then
+                        Effects.HealPool(a325.position, (tonumber(a325.radius) or 10), (tonumber(a325.duration) or 3))
                         return
                     end
                 else
-                    if a313 == "Caltrops" then
-                        Effects.Caltrops(a314)
+                    if a324 == "Caltrops" then
+                        Effects.Caltrops(a325)
                         return
                     end
 
-                    if a313 ~= "CaltropsEnd" then
-                        if a313 == "Swarm" then
-                            RankFx.Swarm(a314)
+                    if a324 ~= "CaltropsEnd" then
+                        if a324 == "Swarm" then
+                            RankFx.Swarm(a325)
                             return
                         end
 
-                        if a313 == "SwarmTarget" then
-                            RankFx.SwarmTarget(a314)
+                        if a324 == "SwarmTarget" then
+                            RankFx.SwarmTarget(a325)
                             return
                         end
 
-                        if a313 == "SwarmSync" then
-                            RankFx.SwarmSync(a314)
+                        if a324 == "SwarmSync" then
+                            RankFx.SwarmSync(a325)
                             return
                         end
 
-                        if a313 == "SwarmEnd" then
-                            RankFx.SwarmEnd(a314)
+                        if a324 == "SwarmEnd" then
+                            RankFx.SwarmEnd(a325)
                             return
                         end
 
-                        if a313 == "HatchetDrop" then
-                            RankFx.HatchetDrop(a314)
+                        if a324 == "HatchetDrop" then
+                            RankFx.HatchetDrop(a325)
                             return
                         end
 
-                        if a313 == "HatchetEnd" then
-                            RankFx.HatchetEnd(a314)
+                        if a324 == "HatchetEnd" then
+                            RankFx.HatchetEnd(a325)
                             return
                         end
 
-                        if a313 == "ParryStart" then
-                            RankFx.ParryStart(a314)
+                        if a324 == "ParryStart" then
+                            RankFx.ParryStart(a325)
                             return
                         end
 
-                        if a313 == "Parry" then
-                            local v371
+                        if a324 == "Parry" then
+                            local v382
 
                             do
-                                local v372
-                                RankFx.Parried(a314)
+                                local v383
+                                RankFx.Parried(a325)
 
                                 do
-                                    local target = a314.target
+                                    local target = a325.target
 
                                     if typeof(target) == "Instance" then
                                         if target:IsA("Player") then
-                                            v371 = target.Character
+                                            v382 = target.Character
                                         else
-                                            v371 = if target:IsA("Model") then target else nil
+                                            v382 = if target:IsA("Model") then target else nil
                                         end
                                     else
-                                        v371 = nil
+                                        v382 = nil
                                     end
                                 end
 
                                 do
-                                    local attacker = a314.attacker
+                                    local attacker = a325.attacker
 
                                     if typeof(attacker) == "Instance" then
                                         if attacker:IsA("Player") then
-                                            v372 = attacker.Character
+                                            v383 = attacker.Character
                                         else
-                                            v372 = if attacker:IsA("Model") then attacker else nil
+                                            v383 = if attacker:IsA("Model") then attacker else nil
                                         end
                                     else
-                                        v372 = nil
+                                        v383 = nil
                                     end
                                 end
 
-                                if v371 ~= nil and v371 == char and not v256 then
+                                if v382 ~= nil and v382 == char and not v267 then
                                     do
                                         Hud.Flash(Color3.fromRGB(150, 196, 236), 0.5, 0.25)
 
                                         do
                                             local toast = Hud.Toast
-                                            local v376 = a314.ranged and "DEFLECTED" or "PARRIED"
-                                            toast(v376, Color3.fromRGB(170, 214, 245), 0.9)
+                                            local v387 = a325.ranged and "DEFLECTED" or "PARRIED"
+                                            toast(v387, Color3.fromRGB(170, 214, 245), 0.9)
                                             Util.Shake(0.25, 0.12)
                                         end
 
-                                        emitView("Parried", {ranged = a314.ranged == true})
+                                        emitView("Parried", {ranged = a325.ranged == true})
 
                                         do
-                                            local handler = v28.handler
+                                            local handler = v30.handler
 
                                             if not handler or type(handler.ParryUsed) ~= "function" then
                                                 return
@@ -2467,7 +2539,7 @@ local function onCombatFX(a313, a314)
                                             pcall(
                                                 function()
                                                     --[[
-                                                      line: 1215
+                                                      line: 1217
                                                       upvalues:
                                                         handler (copy, index: 1)
                                                     ]]
@@ -2480,21 +2552,21 @@ local function onCombatFX(a313, a314)
                                     end
                                 end
 
-                                if v372 ~= nil and v372 == char and not v256 then
-                                    if not a314.staggered then
+                                if v383 ~= nil and v383 == char and not v267 then
+                                    if not a325.staggered then
                                         Hud.Toast("PARRIED", Color3.fromRGB(255, 170, 90), 0.9)
                                         return
                                     end
 
-                                    if not v256 then
+                                    if not v267 then
                                         do
-                                            local handler = v28.handler
+                                            local handler = v30.handler
 
                                             if handler and type(handler.Interrupt) == "function" then
                                                 pcall(
                                                     function()
                                                         --[[
-                                                          line: 834
+                                                          line: 836
                                                           upvalues:
                                                             handler (copy, index: 1)
                                                         ]]
@@ -2505,478 +2577,399 @@ local function onCombatFX(a313, a314)
                                         end
                                     end
 
-                                    Hud.Toast("PARRIED · STAGGERED", Color3.fromRGB(255, 170, 90), (tonumber(a314.stagger)
+                                    Hud.Toast("PARRIED · STAGGERED", Color3.fromRGB(255, 170, 90), (tonumber(a325.stagger)
                                         or 0.5) + 0.3)
                                     Util.Shake(0.4, 0.18)
 
                                     return
                                 end
                             end
-                        elseif a313 == "TrapSnap" then
-                            if typeof(a314.position) == "Vector3" then
-                                Effects.TrapSnap(a314.position)
+                        elseif a324 == "TrapSnap" then
+                            if typeof(a325.position) == "Vector3" then
+                                Effects.TrapSnap(a325.position)
                                 return
                             end
-                        elseif a313 == "Hit" then
+                        elseif a324 == "Hit" then
                             do
-                                local v379
+                                local v390
                                 local position
-                                local v381
+                                local v392
 
                                 do
-                                    local target = a314.target
+                                    local target = a325.target
 
                                     if typeof(target) == "Instance" then
                                         if target:IsA("Player") then
-                                            v379 = target.Character
+                                            v390 = target.Character
                                         else
-                                            v379 = if target:IsA("Model") then target else nil
+                                            v390 = if target:IsA("Model") then target else nil
                                         end
                                     else
-                                        v379 = nil
+                                        v390 = nil
                                     end
                                 end
 
-                                if typeof(a314.position) ~= "Vector3" then
+                                if typeof(a325.position) ~= "Vector3" then
                                     position = nil
                                 else
-                                    position = a314.position
+                                    position = a325.position
                                 end
 
                                 do
-                                    local attacker = a314.attacker
+                                    local attacker = a325.attacker
 
                                     if typeof(attacker) == "Instance" then
                                         if attacker:IsA("Player") then
-                                            v381 = attacker.Character
+                                            v392 = attacker.Character
                                         else
-                                            v381 = if attacker:IsA("Model") then attacker else nil
+                                            v392 = if attacker:IsA("Model") then attacker else nil
                                         end
                                     else
-                                        v381 = nil
+                                        v392 = nil
                                     end
                                 end
 
-                                if (v381 == nil or v381 ~= char) and (v379 == nil or v379 ~= char) then
+                                if (v392 == nil or v392 ~= char) and (v390 == nil or v390 ~= char) then
                                     do
-                                        local v384 = position ~= nil
+                                        local v395 = position ~= nil
                                             and Effects.NEAR < Effects.CamDistance(position)
-                                        if v384 then
+                                        if v395 then
                                             return
                                         end
                                     end
                                 end
 
-                                if a314.damageType ~= "Burn" and v379 ~= char then
+                                if a325.damageType ~= "Burn" and v390 ~= char then
                                     do
                                         do
                                             local hitFlash = Effects.HitFlash
-                                            local color3 = if a314.blocked then Color3.fromRGB(110, 190, 255) else nil
-                                            hitFlash(v379, color3)
+                                            local v397 = if a325.blocked then Color3.fromRGB(110, 190, 255) else nil
+                                            hitFlash(v390, v397)
                                         end
                                     end
                                 end
 
-                                if position and a314.damageType ~= "Burn" then
+                                if position and a325.damageType ~= "Burn" then
                                     local unit
 
-                                    if typeof(a314.source) ~= "Vector3"
-                                        or not (0.1 < (position - a314.source).Magnitude)
+                                    if typeof(a325.source) ~= "Vector3"
+                                        or not (0.1 < (position - a325.source).Magnitude)
                                     then
                                         unit = nil
                                     else
-                                        unit = (position - a314.source).Unit
+                                        unit = (position - a325.source).Unit
                                     end
 
                                     do
-                                        local v388 = a314.blocked and "blocked"
-                                            or a314.headshot and "headshot"
-                                            or a314.crit and "headshot"
+                                        local v399 = a325.blocked and "blocked"
+                                            or a325.headshot and "headshot"
+                                            or a325.crit and "headshot"
                                             or "health"
-                                        Effects.CharacterImpact(position, unit, ((a314.headshot == true)
-                                            or (a314.killed == true)), v388)
+                                        Effects.CharacterImpact(position, unit, ((a325.headshot == true)
+                                            or (a325.killed == true)), v399)
                                     end
                                 end
 
-                                if a314.blocked and v379 and v379 ~= char then
-                                    Guard.Impact(v379, false)
+                                if a325.blocked and v390 and v390 ~= char then
+                                    Guard.Impact(v390, false)
 
-                                    if a314.guardBroken and position then
+                                    if a325.guardBroken and position then
                                         Util.Sound("Shield_Break", position)
                                     end
                                 end
 
-                                if position and a314.armor then
-                                    Effects.ArmorHit(position, a314.armorBroken == true)
+                                if position and a325.armor then
+                                    Effects.ArmorHit(position, a325.armorBroken == true)
                                 end
 
-                                if position and v381 ~= char and v379 ~= char and a314.damageType == "Melee" then
+                                if position and v392 ~= char and v390 ~= char and a325.damageType == "Melee" then
                                     do
-                                        local v389 = Combat.Kind(a314.weaponId) or "Sword"
-                                        local weaponId = a314.weaponId
-                                        local v391 = Presentation.For(weaponId, v389)
-                                        Util.Sound((v391.hitSound or "Hit_Melee"), position)
+                                        local v400 = Combat.Kind(a325.weaponId) or "Sword"
+                                        local weaponId = a325.weaponId
+                                        local v402 = Presentation.For(weaponId, v400)
+                                        Util.Sound((v402.hitSound or "Hit_Melee"), position)
                                     end
 
                                     return
                                 end
                             end
-                        elseif a313 == "Death" then
-                            if typeof(a314.position) == "Vector3" then
-                                local v392
-
+                        elseif a324 == "Death" then
+                            if typeof(a325.position) == "Vector3" then
                                 do
+                                    local v403
                                     local weaponId
 
                                     do
-                                        local death = Effects.Death
-                                        local position = a314.position
-                                        local killer = a314.killer
+                                        local killer = a325.killer
 
                                         if typeof(killer) == "Instance" then
                                             if killer:IsA("Player") then
-                                                v392 = killer.Character
+                                                v403 = killer.Character
                                             else
-                                                v392 = if killer:IsA("Model") then killer else nil
+                                                v403 = if killer:IsA("Model") then killer else nil
                                             end
                                         else
-                                            v392 = nil
+                                            v403 = nil
+                                        end
+                                    end
+
+                                    do
+                                        local death = Effects.Death
+                                        local position = a325.position
+                                        local v408 = v403 == char and char ~= nil
+
+                                        if type(a325.weaponId) ~= "string" then
+                                            weaponId = nil
+                                        else
+                                            weaponId = a325.weaponId
                                         end
 
-                                        do
-                                            local v397 = v392 == char and char ~= nil
+                                        death(position, v408, weaponId, a325.headshot == true)
 
-                                            if type(a314.weaponId) ~= "string" then
-                                                weaponId = nil
-                                            else
-                                                weaponId = a314.weaponId
+                                        if type(a325.skinFx) == "string" then
+                                            do
+                                                local v409
+
+                                                do
+                                                    local v410 = if v267 then a325.skinFxOwn == true else char ~= nil
+                                                        and v403 == char
+
+                                                    do
+                                                        local play = SkinFx.Play
+                                                        local skinFx = a325.skinFx
+                                                        local v413 = {position = a325.position}
+                                                        local target = a325.target
+
+                                                        if typeof(target) == "Instance" then
+                                                            if target:IsA("Player") then
+                                                                v409 = target.Character
+                                                            else
+                                                                v409 = if target:IsA("Model") then target else nil
+                                                            end
+                                                        else
+                                                            v409 = nil
+                                                        end
+
+                                                        v413.victim = v409
+                                                        v413.killer = v403
+                                                        v413.own = v410
+                                                        play(skinFx, v413)
+
+                                                        return
+                                                    end
+                                                end
                                             end
-
-                                            death(position, v397, weaponId, a314.headshot == true)
-
-                                            return
                                         end
                                     end
                                 end
                             end
                         else
-                            if a313 == "Heal" then
-                                do
-                                    local v398
-                                    local v399
-
-                                    do
-                                        local target = a314.target
-
-                                        if typeof(target) == "Instance" then
-                                            if target:IsA("Player") then
-                                                v398 = target.Character
-                                            else
-                                                v398 = if target:IsA("Model") then target else nil
-                                            end
-                                        else
-                                            v398 = nil
-                                        end
-                                    end
-
-                                    if typeof(v398) == "Instance" then
-                                        if v398:IsA("Player") then
-                                            v399 = v398.Character
-                                        else
-                                            v399 = if v398:IsA("Model") then v398 else nil
-                                        end
-                                    else
-                                        v399 = nil
-                                    end
-
-                                    do
-                                        local humanoidRootPart = v399 and v399:FindFirstChild("HumanoidRootPart")
-                                        local v402 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                        local v403
-
-                                        do
-                                            local v404, v405 = false, false
-
-                                            if v398 ~= char then
-                                                if v402 then
-                                                    do
-                                                        local position = v402.Position
-                                                        v403 = false
-
-                                                        if position ~= nil then
-                                                            local v407 = Effects.CamDistance(position)
-                                                            v403 = Effects.NEAR < v407
-                                                        end
-                                                    end
-
-                                                    v404 = true
-                                                else
-                                                    v405 = true
-                                                end
-                                            end
-
-                                            if v404 and v403 then
-                                                v405 = true
-                                            end
-
-                                            if v405 then
-                                                return
-                                            end
-                                        end
-                                    end
-
-                                    Effects.Heal(v398, (tonumber(a314.duration) or 3))
-
-                                    return
-                                end
-                            end
-
-                            if a313 == "Status" then
-                                do
-                                    local v408
-                                    local v409
-
-                                    do
-                                        local target = a314.target
-
-                                        if typeof(target) == "Instance" then
-                                            if target:IsA("Player") then
-                                                v408 = target.Character
-                                            else
-                                                v408 = if target:IsA("Model") then target else nil
-                                            end
-                                        else
-                                            v408 = nil
-                                        end
-                                    end
-
-                                    if typeof(v408) == "Instance" then
-                                        if v408:IsA("Player") then
-                                            v409 = v408.Character
-                                        else
-                                            v409 = if v408:IsA("Model") then v408 else nil
-                                        end
-                                    else
-                                        v409 = nil
-                                    end
-
-                                    do
-                                        local humanoidRootPart = v409 and v409:FindFirstChild("HumanoidRootPart")
-                                        local v412 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-
-                                        if v408 ~= char then
-                                            if not v412 then
-                                                break
-                                            end
-
-                                            do
-                                                local position = v412.Position
-                                                local v414 = position ~= nil
-                                                    and Effects.NEAR < Effects.CamDistance(position)
-                                                if v414 then
-                                                    break
-                                                end
-                                            end
-                                        end
-                                    end
-
-                                    if a314.status == "Caltrops" then
-                                        if v408 and v408:IsA("Model") then
-                                            Effects.CaltropStep(v408)
-                                        end
-
-                                        if v408 == char then
-                                            Hud.Toast("CALTROPS", Color3.fromRGB(214, 180, 140), 0.9)
-                                        end
-
-                                        return
-                                    end
-
-                                    Effects.Status(v408, a314.status, (tonumber(a314.duration) or 1))
-
-                                    if v408 == char and a314.status == "Burn" then
-                                        Hud.Toast("BURNING", Color3.fromRGB(255, 140, 60), 1)
-                                        return
-                                    end
-
-                                    if v408 == char and a314.status == "Snare" then
-                                        Hud.Toast("SNARED", Color3.fromRGB(226, 196, 140), 1.2)
-                                        return
-                                    end
-                                end
-                            elseif a313 == "Charge" then
+                            if a324 == "Heal" then
                                 do
                                     local v415
+                                    local v416
 
                                     do
-                                        local attacker = a314.attacker
+                                        local target = a325.target
 
-                                        if typeof(attacker) == "Instance" then
-                                            if attacker:IsA("Player") then
-                                                v415 = attacker.Character
+                                        if typeof(target) == "Instance" then
+                                            if target:IsA("Player") then
+                                                v415 = target.Character
                                             else
-                                                v415 = if attacker:IsA("Model") then attacker else nil
+                                                v415 = if target:IsA("Model") then target else nil
                                             end
                                         else
                                             v415 = nil
                                         end
                                     end
 
-                                    if v415 and v415 ~= char and a314.on then
-                                        local v417
-
-                                        if typeof(v415) == "Instance" then
-                                            if v415:IsA("Player") then
-                                                v417 = v415.Character
-                                            else
-                                                v417 = if v415:IsA("Model") then v415 else nil
-                                            end
+                                    if typeof(v415) == "Instance" then
+                                        if v415:IsA("Player") then
+                                            v416 = v415.Character
                                         else
-                                            v417 = nil
+                                            v416 = if v415:IsA("Model") then v415 else nil
                                         end
-
-                                        local humanoidRootPart = v417 and v417:FindFirstChild("HumanoidRootPart")
-                                        local v419 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                        local v420 = Combat.Kind(a314.weaponId)
-                                        local weaponId = a314.weaponId
-
-                                        do
-                                            local v422 = Presentation.For(weaponId, v420)
-
-                                            if a314.kind == "Draw" then
-                                                Util.Sound((v422.drawSound or "Bow_Draw"), v419)
-                                                return
-                                            end
-
-                                            if a314.kind == "Heavy" or a314.kind == "Lunge" then
-                                                Util.Sound((v422.chargeSound or "Charge_Up"), v419)
-                                                return
-                                            end
-
-                                            if a314.kind == "Throw" then
-                                                Util.Sound((v422.windupSound or "Throw_Windup"), v419)
-                                                return
-                                            end
-                                        end
+                                    else
+                                        v416 = nil
                                     end
-                                end
-                            elseif a313 == "Reload" then
-                                do
-                                    local v423
 
                                     do
-                                        local attacker = a314.attacker
+                                        local humanoidRootPart = v416 and v416:FindFirstChild("HumanoidRootPart")
+                                        local v419 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                        local v420
 
-                                        if typeof(attacker) == "Instance" then
-                                            if attacker:IsA("Player") then
-                                                v423 = attacker.Character
-                                            else
-                                                v423 = if attacker:IsA("Model") then attacker else nil
+                                        do
+                                            local v421, v422 = false, false
+
+                                            if v415 ~= char then
+                                                if v419 then
+                                                    do
+                                                        local position = v419.Position
+                                                        v420 = false
+
+                                                        if position ~= nil then
+                                                            local v424 = Effects.CamDistance(position)
+                                                            v420 = Effects.NEAR < v424
+                                                        end
+                                                    end
+
+                                                    v421 = true
+                                                else
+                                                    v422 = true
+                                                end
                                             end
-                                        else
-                                            v423 = nil
+
+                                            if v421 and v420 then
+                                                v422 = true
+                                            end
+
+                                            if v422 then
+                                                return
+                                            end
                                         end
                                     end
 
-                                    if v423 and v423 ~= char then
-                                        do
-                                            local v425 = Combat.Kind(a314.weaponId) or "Crossbow"
-                                            local weaponId = a314.weaponId
-                                            local v427 = Presentation.For(weaponId, v425)
+                                    Effects.Heal(v415, (tonumber(a325.duration) or 3))
 
-                                            task.delay(
-                                                0.5,
-                                                function()
-                                                    --[[
-                                                      line: 1314
-                                                      upvalues:
-                                                        Util (copy, index: 1)
-                                                        v427 (copy, index: 2)
-                                                        v423 (copy, index: 3)
-                                                    ]]
-                                                    local v428
-                                                    local sound = Util.Sound
-                                                    local reloadSound = v427.reloadSound or "Crossbow_Reload"
+                                    return
+                                end
+                            end
 
-                                                    if typeof(v423) == "Instance" then
-                                                        if v423:IsA("Player") then
-                                                            v428 = v423.Character
-                                                        else
-                                                            v428 = if v423:IsA("Model") then v423 else nil
-                                                        end
-                                                    else
-                                                        v428 = nil
-                                                    end
+                            if a324 == "Status" then
+                                do
+                                    local v425
+                                    local v426
 
-                                                    local humanoidRootPart = v428
-                                                        and v428:FindFirstChild("HumanoidRootPart")
-                                                    local v432 = if humanoidRootPart
-                                                        and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                                    sound(reloadSound, v432)
+                                    do
+                                        local target = a325.target
+
+                                        if typeof(target) == "Instance" then
+                                            if target:IsA("Player") then
+                                                v425 = target.Character
+                                            else
+                                                v425 = if target:IsA("Model") then target else nil
+                                            end
+                                        else
+                                            v425 = nil
+                                        end
+                                    end
+
+                                    if typeof(v425) == "Instance" then
+                                        if v425:IsA("Player") then
+                                            v426 = v425.Character
+                                        else
+                                            v426 = if v425:IsA("Model") then v425 else nil
+                                        end
+                                    else
+                                        v426 = nil
+                                    end
+
+                                    do
+                                        local humanoidRootPart = v426 and v426:FindFirstChild("HumanoidRootPart")
+                                        local v429 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+
+                                        if v425 ~= char then
+                                            if not v429 then
+                                                break
+                                            end
+
+                                            do
+                                                local position = v429.Position
+                                                local v431 = position ~= nil
+                                                    and Effects.NEAR < Effects.CamDistance(position)
+                                                if v431 then
+                                                    break
                                                 end
-                                            )
+                                            end
+                                        end
+                                    end
+
+                                    if a325.status == "Caltrops" then
+                                        if v425 and v425:IsA("Model") then
+                                            Effects.CaltropStep(v425)
+                                        end
+
+                                        if v425 == char then
+                                            Hud.Toast("CALTROPS", Color3.fromRGB(214, 180, 140), 0.9)
                                         end
 
                                         return
                                     end
+
+                                    Effects.Status(v425, a325.status, (tonumber(a325.duration) or 1))
+
+                                    if v425 == char and a325.status == "Burn" then
+                                        Hud.Toast("BURNING", Color3.fromRGB(255, 140, 60), 1)
+                                        return
+                                    end
+
+                                    if v425 == char and a325.status == "Snare" then
+                                        Hud.Toast("SNARED", Color3.fromRGB(226, 196, 140), 1.2)
+                                        return
+                                    end
                                 end
-                            elseif a313 == "Block" then
+                            elseif a324 == "Charge" then
                                 do
-                                    local v433
+                                    local v432
 
                                     do
-                                        local attacker = a314.attacker
+                                        local attacker = a325.attacker
 
                                         if typeof(attacker) == "Instance" then
                                             if attacker:IsA("Player") then
-                                                v433 = attacker.Character
+                                                v432 = attacker.Character
                                             else
-                                                v433 = if attacker:IsA("Model") then attacker else nil
+                                                v432 = if attacker:IsA("Model") then attacker else nil
                                             end
                                         else
-                                            v433 = nil
+                                            v432 = nil
                                         end
                                     end
 
-                                    if v433 and v433 ~= char and a314.on then
+                                    if v432 and v432 ~= char and a325.on then
+                                        local v434
+
+                                        if typeof(v432) == "Instance" then
+                                            if v432:IsA("Player") then
+                                                v434 = v432.Character
+                                            else
+                                                v434 = if v432:IsA("Model") then v432 else nil
+                                            end
+                                        else
+                                            v434 = nil
+                                        end
+
+                                        local humanoidRootPart = v434 and v434:FindFirstChild("HumanoidRootPart")
+                                        local v436 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                        local v437 = Combat.Kind(a325.weaponId)
+                                        local weaponId = a325.weaponId
+
                                         do
-                                            local timestamp4 = os.clock()
+                                            local v439 = Presentation.For(weaponId, v437)
 
-                                            if 0.5 <= timestamp4 - (v309[v433] or -math.huge) then
-                                                local v436
-                                                v309[v433] = timestamp4
+                                            if a325.kind == "Draw" then
+                                                Util.Sound((v439.drawSound or "Bow_Draw"), v436)
+                                                return
+                                            end
 
-                                                do
-                                                    local sound = Util.Sound
+                                            if a325.kind == "Heavy" or a325.kind == "Lunge" then
+                                                Util.Sound((v439.chargeSound or "Charge_Up"), v436)
+                                                return
+                                            end
 
-                                                    if typeof(v433) == "Instance" then
-                                                        if v433:IsA("Player") then
-                                                            v436 = v433.Character
-                                                        else
-                                                            v436 = if v433:IsA("Model") then v433 else nil
-                                                        end
-                                                    else
-                                                        v436 = nil
-                                                    end
-
-                                                    local humanoidRootPart = v436
-                                                        and v436:FindFirstChild("HumanoidRootPart")
-                                                    local v439 = if humanoidRootPart
-                                                        and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                                    sound("Block_Up", v439)
-
-                                                    return
-                                                end
+                                            if a325.kind == "Throw" then
+                                                Util.Sound((v439.windupSound or "Throw_Windup"), v436)
+                                                return
                                             end
                                         end
                                     end
                                 end
-                            elseif a313 == "Use" then
+                            elseif a324 == "Reload" then
                                 do
                                     local v440
 
                                     do
-                                        local attacker = a314.attacker
+                                        local attacker = a325.attacker
 
                                         if typeof(attacker) == "Instance" then
                                             if attacker:IsA("Player") then
@@ -2991,54 +2984,52 @@ local function onCombatFX(a313, a314)
 
                                     if v440 and v440 ~= char then
                                         do
-                                            local v442
-                                            local v443 = Combat.Kind(a314.weaponId) or "Herbs"
-                                            local weaponId = a314.weaponId
-                                            local v445 = Presentation.For(weaponId, v443)
+                                            local v442 = Combat.Kind(a325.weaponId) or "Crossbow"
+                                            local weaponId = a325.weaponId
+                                            local v444 = Presentation.For(weaponId, v442)
 
-                                            if v443 == "Trap" and not Util.IsTeammate(v440) then
-                                                return
-                                            end
-
-                                            do
-                                                local sound = Util.Sound
-                                                local useSound = v445.useSound or "Bandage_Wrap"
-
-                                                if typeof(a314.position) ~= "Vector3" then
-                                                    local v448
+                                            task.delay(
+                                                0.5,
+                                                function()
+                                                    --[[
+                                                      line: 1324
+                                                      upvalues:
+                                                        Util (copy, index: 1)
+                                                        v444 (copy, index: 2)
+                                                        v440 (copy, index: 3)
+                                                    ]]
+                                                    local v445
+                                                    local sound = Util.Sound
+                                                    local reloadSound = v444.reloadSound or "Crossbow_Reload"
 
                                                     if typeof(v440) == "Instance" then
                                                         if v440:IsA("Player") then
-                                                            v448 = v440.Character
+                                                            v445 = v440.Character
                                                         else
-                                                            v448 = if v440:IsA("Model") then v440 else nil
+                                                            v445 = if v440:IsA("Model") then v440 else nil
                                                         end
                                                     else
-                                                        v448 = nil
+                                                        v445 = nil
                                                     end
 
-                                                    do
-                                                        local humanoidRootPart = v448
-                                                            and v448:FindFirstChild("HumanoidRootPart")
-                                                        v442 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                                    end
-                                                else
-                                                    v442 = a314.position
+                                                    local humanoidRootPart = v445
+                                                        and v445:FindFirstChild("HumanoidRootPart")
+                                                    local v449 = if humanoidRootPart
+                                                        and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                                    sound(reloadSound, v449)
                                                 end
-
-                                                sound(useSound, v442)
-
-                                                return
-                                            end
+                                            )
                                         end
+
+                                        return
                                     end
                                 end
-                            elseif a313 == "Equip" then
+                            elseif a324 == "Block" then
                                 do
                                     local v450
 
                                     do
-                                        local attacker = a314.attacker
+                                        local attacker = a325.attacker
 
                                         if typeof(attacker) == "Instance" then
                                             if attacker:IsA("Player") then
@@ -3051,42 +3042,155 @@ local function onCombatFX(a313, a314)
                                         end
                                     end
 
-                                    if v450 and v450 ~= char then
-                                        local v452
-                                        local v453 = Combat.Kind(a314.weaponId) or "Sword"
-                                        local weaponId = a314.weaponId
-                                        local v455 = Presentation.For(weaponId, v453)
+                                    if v450 and v450 ~= char and a325.on then
+                                        do
+                                            local timestamp4 = os.clock()
+
+                                            if 0.5 <= timestamp4 - (v320[v450] or -math.huge) then
+                                                local v453
+                                                v320[v450] = timestamp4
+
+                                                do
+                                                    local sound = Util.Sound
+
+                                                    if typeof(v450) == "Instance" then
+                                                        if v450:IsA("Player") then
+                                                            v453 = v450.Character
+                                                        else
+                                                            v453 = if v450:IsA("Model") then v450 else nil
+                                                        end
+                                                    else
+                                                        v453 = nil
+                                                    end
+
+                                                    local humanoidRootPart = v453
+                                                        and v453:FindFirstChild("HumanoidRootPart")
+                                                    local v456 = if humanoidRootPart
+                                                        and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                                    sound("Block_Up", v456)
+
+                                                    return
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+                            elseif a324 == "Use" then
+                                do
+                                    local v457
+
+                                    do
+                                        local attacker = a325.attacker
+
+                                        if typeof(attacker) == "Instance" then
+                                            if attacker:IsA("Player") then
+                                                v457 = attacker.Character
+                                            else
+                                                v457 = if attacker:IsA("Model") then attacker else nil
+                                            end
+                                        else
+                                            v457 = nil
+                                        end
+                                    end
+
+                                    if v457 and v457 ~= char then
+                                        do
+                                            local v459
+                                            local v460 = Combat.Kind(a325.weaponId) or "Herbs"
+                                            local weaponId = a325.weaponId
+                                            local v462 = Presentation.For(weaponId, v460)
+
+                                            if v460 == "Trap" and not Util.IsTeammate(v457) then
+                                                return
+                                            end
+
+                                            do
+                                                local sound = Util.Sound
+                                                local useSound = v462.useSound or "Bandage_Wrap"
+
+                                                if typeof(a325.position) ~= "Vector3" then
+                                                    local v465
+
+                                                    if typeof(v457) == "Instance" then
+                                                        if v457:IsA("Player") then
+                                                            v465 = v457.Character
+                                                        else
+                                                            v465 = if v457:IsA("Model") then v457 else nil
+                                                        end
+                                                    else
+                                                        v465 = nil
+                                                    end
+
+                                                    do
+                                                        local humanoidRootPart = v465
+                                                            and v465:FindFirstChild("HumanoidRootPart")
+                                                        v459 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                                    end
+                                                else
+                                                    v459 = a325.position
+                                                end
+
+                                                sound(useSound, v459)
+
+                                                return
+                                            end
+                                        end
+                                    end
+                                end
+                            elseif a324 == "Equip" then
+                                do
+                                    local v467
+
+                                    do
+                                        local attacker = a325.attacker
+
+                                        if typeof(attacker) == "Instance" then
+                                            if attacker:IsA("Player") then
+                                                v467 = attacker.Character
+                                            else
+                                                v467 = if attacker:IsA("Model") then attacker else nil
+                                            end
+                                        else
+                                            v467 = nil
+                                        end
+                                    end
+
+                                    if v467 and v467 ~= char then
+                                        local v469
+                                        local v470 = Combat.Kind(a325.weaponId) or "Sword"
+                                        local weaponId = a325.weaponId
+                                        local v472 = Presentation.For(weaponId, v470)
 
                                         do
                                             local sound = Util.Sound
-                                            local equip = v455.equip or "Equip_Item"
+                                            local equip = v472.equip or "Equip_Item"
 
-                                            if typeof(v450) == "Instance" then
-                                                if v450:IsA("Player") then
-                                                    v452 = v450.Character
+                                            if typeof(v467) == "Instance" then
+                                                if v467:IsA("Player") then
+                                                    v469 = v467.Character
                                                 else
-                                                    v452 = if v450:IsA("Model") then v450 else nil
+                                                    v469 = if v467:IsA("Model") then v467 else nil
                                                 end
                                             else
-                                                v452 = nil
+                                                v469 = nil
                                             end
 
-                                            local humanoidRootPart = v452 and v452:FindFirstChild("HumanoidRootPart")
-                                            local v459 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
-                                            sound(equip, v459, {Volume = 0.7})
+                                            local humanoidRootPart = v469 and v469:FindFirstChild("HumanoidRootPart")
+                                            local v476 = if humanoidRootPart and humanoidRootPart:IsA("BasePart") then humanoidRootPart else nil
+                                            sound(equip, v476, {Volume = 0.7})
 
                                             return
                                         end
                                     end
                                 end
-                            elseif a313 == "Denied" then
-                                if a314.reason == "NotEquipped" then
-                                    v37.denied += 1
+                            elseif a324 == "Denied" then
+                                if a325.reason == "NotEquipped" then
+                                    v39.denied += 1
 
                                     do
-                                        local v460 = v32
+                                        local v477 = v34
 
-                                        if v460 and v460.Parent == v28.char then
+                                        if v477 and v477.Parent == v30.char then
                                             local equipAck
 
                                             do
@@ -3100,18 +3204,18 @@ local function onCombatFX(a313, a314)
                                             end
 
                                             if not (equipAck < count) or not (os.clock() - timestamp < 4) then
-                                                v32 = v460
+                                                v34 = v477
                                                 count += 1
-                                                v36[v460] = count
+                                                v38[v477] = count
                                                 timestamp = os.clock()
-                                                v37.requests += 1
+                                                v39.requests += 1
                                                 enforceWant()
 
-                                                local v463 = v32
+                                                local v480 = v34
 
-                                                if v463 and v27 then
+                                                if v480 and v29 then
                                                     timestamp2 = os.clock()
-                                                    send("Equip", {tool = v463, seq = count})
+                                                    send("Equip", {tool = v480, seq = count})
                                                 end
                                             end
                                         end
@@ -3121,22 +3225,22 @@ local function onCombatFX(a313, a314)
                                 end
 
                                 do
-                                    local handler = v28.handler
+                                    local handler = v30.handler
 
                                     if handler and type(handler.OnDenied) == "function" then
-                                        handler:OnDenied(a314.reason)
+                                        handler:OnDenied(a325.reason)
                                         return
                                     end
                                 end
 
-                                if a314.reason == "NoCharges" then
+                                if a325.reason == "NoCharges" then
                                     Hud.Toast("NONE LEFT THIS ROUND", Color3.fromRGB(255, 120, 90))
                                 end
                             end
                         end
                     else
                         do
-                            if const number = tonumber(a314.id) then
+                            if const number = tonumber(a325.id) then
                                 Effects.CaltropsEnd(number)
                                 return
                             end
@@ -3150,205 +3254,219 @@ local function onCombatFX(a313, a314)
     until true
 end
 
-function v25.Start()
+function v27.Start()
     --[[
       name: Start
-      line: 1364
+      line: 1374
       upvalues:
-        Net (copy, index: 1)
-        v27 (ref,  index: 2)
-        v28 (copy, index: 3)
-        Hud (copy, index: 4)
-        Guard (copy, index: 5)
-        Poses (copy, index: 6)
-        World (copy, index: 7)
-        Quality (copy, index: 8)
-        Touch (copy, index: 9)
-        dispatch (copy, index: 10)
-        onHitConfirm (copy, index: 11)
-        onDamageTaken (copy, index: 12)
-        onCombatFX (copy, index: 13)
-        Metrics (copy, index: 14)
-        Util (copy, index: 15)
-        players (copy, index: 16)
-        localPlayer (copy, index: 17)
-        Combat (copy, index: 18)
-        Presentation (copy, index: 19)
-        Keybinds (copy, index: 20)
-        onInputBegan (copy, index: 21)
-        onInputEnded (copy, index: 22)
-        userInputService (copy, index: 23)
-        releaseHeld (copy, index: 24)
-        runService (copy, index: 25)
-        count (ref,  index: 26)
-        timestamp (ref,  index: 27)
-        isBusy (ref,  index: 28)
-        reconcileEquip (copy, index: 29)
-        refreshEquipped (copy, index: 30)
-        timestamp2 (ref,  index: 31)
-        v32 (ref,  index: 32)
-        v37 (copy, index: 33)
-        send (copy, index: 34)
-        queueReconcile (copy, index: 35)
-        copyDecoy (copy, index: 36)
-        v256 (ref,  index: 37)
-        onCharacter (copy, index: 38)
-        autoDraw (copy, index: 39)
-        combatDrawToken (ref,  index: 40)
-        v36 (copy, index: 41)
-        enforceWant (copy, index: 42)
-        drawTool (copy, index: 43)
-        v25 (copy, index: 44)
-        InputStats (ref,  index: 45)
-        v23 (copy, index: 46)
-        setSpeed (copy, index: 47)
+        SkinFx (copy, index: 1)
+        Net (copy, index: 2)
+        v29 (ref,  index: 3)
+        v30 (copy, index: 4)
+        Hud (copy, index: 5)
+        Guard (copy, index: 6)
+        Poses (copy, index: 7)
+        World (copy, index: 8)
+        Slosh (copy, index: 9)
+        Quality (copy, index: 10)
+        Touch (copy, index: 11)
+        dispatch (copy, index: 12)
+        onHitConfirm (copy, index: 13)
+        onDamageTaken (copy, index: 14)
+        onCombatFX (copy, index: 15)
+        Metrics (copy, index: 16)
+        Util (copy, index: 17)
+        players (copy, index: 18)
+        localPlayer (copy, index: 19)
+        Combat (copy, index: 20)
+        Presentation (copy, index: 21)
+        Keybinds (copy, index: 22)
+        onInputBegan (copy, index: 23)
+        onInputEnded (copy, index: 24)
+        userInputService (copy, index: 25)
+        releaseHeld (copy, index: 26)
+        runService (copy, index: 27)
+        count (ref,  index: 28)
+        timestamp (ref,  index: 29)
+        isBusy (ref,  index: 30)
+        reconcileEquip (copy, index: 31)
+        refreshEquipped (copy, index: 32)
+        timestamp2 (ref,  index: 33)
+        v34 (ref,  index: 34)
+        v39 (copy, index: 35)
+        send (copy, index: 36)
+        queueReconcile (copy, index: 37)
+        copyDecoy (copy, index: 38)
+        v267 (ref,  index: 39)
+        onCharacter (copy, index: 40)
+        autoDraw (copy, index: 41)
+        combatDrawToken (ref,  index: 42)
+        v38 (copy, index: 43)
+        enforceWant (copy, index: 44)
+        drawTool (copy, index: 45)
+        v27 (copy, index: 46)
+        InputStats (ref,  index: 47)
+        v25 (copy, index: 48)
+        setSpeed (copy, index: 49)
     ]]
-    local v466 = false
-    local fx2 = nil
-    local v468 = Net.UnreliableEvent("CombatFXU")
-
-    v468.OnClientEvent:Connect(
-        function(a469, a470)
+    task.delay(
+        6,
+        function()
             --[[
-              line: 1370
+              line: 1376
               upvalues:
-                v466 (ref, index: 1)
+                SkinFx (copy, index: 1)
+            ]]
+            SkinFx.Preload(nil)
+        end
+    )
+    local v483 = false
+    local fx2 = nil
+    local v485 = Net.UnreliableEvent("CombatFXU")
+
+    v485.OnClientEvent:Connect(
+        function(a486, a487)
+            --[[
+              line: 1384
+              upvalues:
+                v483 (ref, index: 1)
                 fx2 (ref, index: 2)
             ]]
-            if v466 and fx2 then
-                fx2(a469, a470)
+            if v483 and fx2 then
+                fx2(a486, a487)
             end
         end
     )
 
-    v27 = Net.Event("WeaponAction")
-    local v471 = Net.Event("HitConfirm")
-    local v472 = Net.Event("DamageTaken")
-    local v473 = Net.Event("CombatFX")
-    v28.shotId = math.floor((workspace:GetServerTimeNow() % 1e+05) * 10)
+    v29 = Net.Event("WeaponAction")
+    local v488 = Net.Event("HitConfirm")
+    local v489 = Net.Event("DamageTaken")
+    local v490 = Net.Event("CombatFX")
+    v30.shotId = math.floor((workspace:GetServerTimeNow() % 1e+05) * 10)
     Hud.Init()
     Guard.Init()
     Poses.Init()
     World.Init()
+    Slosh.Init()
     Quality.Start()
     Touch.Start(dispatch)
 
-    v471.OnClientEvent:Connect(
-        function(a474)
+    v488.OnClientEvent:Connect(
+        function(a491)
             --[[
-              line: 1389
+              line: 1404
               upvalues:
                 onHitConfirm (copy, index: 1)
             ]]
-            local success, result = pcall(onHitConfirm, a474)
+            local success, result = pcall(onHitConfirm, a491)
             if not success then
                 warn("[Combat] HitConfirm error:", result)
             end
         end
     )
 
-    v472.OnClientEvent:Connect(
-        function(a477)
+    v489.OnClientEvent:Connect(
+        function(a494)
             --[[
-              line: 1395
+              line: 1410
               upvalues:
                 onDamageTaken (copy, index: 1)
             ]]
-            local success, result = pcall(onDamageTaken, a477)
+            local success, result = pcall(onDamageTaken, a494)
             if not success then
                 warn("[Combat] DamageTaken error:", result)
             end
         end
     )
 
-    local function fx(a481, a482)
+    local function fx(a498, a499)
         --[[
           name: fx
-          line: 1401
+          line: 1416
           upvalues:
             onCombatFX (copy, index: 1)
             Metrics (copy, index: 2)
         ]]
-        local v483
+        local v500
         local timestamp = os.clock()
-        local success, result = pcall(onCombatFX, a481, a482)
+        local success, result = pcall(onCombatFX, a498, a499)
         local addFx = Metrics.AddFx
         local elapsedTime = os.clock() - timestamp
 
-        if type(a481) ~= "string" then
-            v483 = nil
+        if type(a498) ~= "string" then
+            v500 = nil
         else
-            v483 = a481
+            v500 = a498
         end
 
-        addFx(elapsedTime, v483)
+        addFx(elapsedTime, v500)
 
         if not success then
-            warn("[Combat] CombatFX error:", a481, result)
+            warn("[Combat] CombatFX error:", a498, result)
         end
     end
 
-    v473.OnClientEvent:Connect(fx)
+    v490.OnClientEvent:Connect(fx)
     fx2 = fx
-    v466 = true
-    local v489 = Net.Event("AnimRelay")
-    Util.SetAnimRelay(v489)
+    v483 = true
+    local v506 = Net.Event("AnimRelay")
+    Util.SetAnimRelay(v506)
 
-    v489.OnClientEvent:Connect(
-        function(a490, a491, a492, a493, a494, a495)
+    v506.OnClientEvent:Connect(
+        function(a507, a508, a509, a510, a511, a512)
             --[[
-              line: 1417
+              line: 1432
               upvalues:
-                v28 (copy, index: 1)
+                v30 (copy, index: 1)
                 Util (copy, index: 2)
             ]]
-            if typeof(a490) ~= "Instance" or not a490:IsA("Model") or a490 == v28.char or type(a492) ~= "string" then
+            if typeof(a507) ~= "Instance" or not a507:IsA("Model") or a507 == v30.char or type(a509) ~= "string" then
                 return
             end
 
-            local humanoid = a490:FindFirstChildOfClass("Humanoid")
+            local humanoid = a507:FindFirstChildOfClass("Humanoid")
             local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
 
-            if not animator or not a490:IsDescendantOf(workspace) then
+            if not animator or not a507:IsDescendantOf(workspace) then
                 return
             end
 
-            local v498
+            local v515
 
-            if type(a493) ~= "number" then
-                v498 = 1
+            if type(a510) ~= "number" then
+                v515 = 1
             else
-                v498 = a493
+                v515 = a510
             end
 
-            if a491 == "Play" then
-                Util.PlayAnim(animator, a492, v498, tonumber(a494), (tonumber(a495)))
+            if a508 == "Play" then
+                Util.PlayAnim(animator, a509, v515, tonumber(a511), (tonumber(a512)))
                 return
             end
 
-            if a491 == "Hold" then
-                Util.PlayHold(animator, a492, v498)
+            if a508 == "Hold" then
+                Util.PlayHold(animator, a509, v515)
                 return
             end
 
-            if a491 == "Stop" then
-                Util.StopAnim(animator, a492, (tonumber(a494)))
+            if a508 == "Stop" then
+                Util.StopAnim(animator, a509, (tonumber(a511)))
             end
         end
     )
 
-    local v499 = {}
+    local v516 = {}
 
     task.spawn(
         function()
             --[[
-              line: 1438
+              line: 1453
               upvalues:
                 players (copy, index: 1)
                 localPlayer (copy, index: 2)
                 Combat (copy, index: 3)
                 Presentation (copy, index: 4)
-                v499 (copy, index: 5)
+                v516 (copy, index: 5)
                 Util (copy, index: 6)
             ]]
             local vector3
@@ -3407,19 +3525,19 @@ function v25.Start()
                             if not (0 < humanoid.Health) then
                                 hold = nil
                             else
-                                local v512 = Combat.Kind(weaponId)
-                                hold = Presentation.For(weaponId, v512).hold
+                                local v529 = Combat.Kind(weaponId)
+                                hold = Presentation.For(weaponId, v529).hold
                             end
                         else
                             hold = nil
                         end
 
-                        local v513 = false
-                        local v514 = v499[character]
+                        local v530 = false
+                        local v531 = v516[character]
 
-                        if v514 and v514 ~= hold then
-                            Util.StopAnim(instance, v514, 0.15)
-                            v499[character] = nil
+                        if v531 and v531 ~= hold then
+                            Util.StopAnim(instance, v531, 0.15)
+                            v516[character] = nil
                         end
 
                         if hold then
@@ -3429,18 +3547,18 @@ function v25.Start()
                                 Util.PlayAnim(instance, hold, 1, 0.2)
                             end
 
-                            v513 = true
+                            v530 = true
                         end
 
-                        if v513 then
-                            v499[character] = hold
+                        if v530 then
+                            v516[character] = hold
                         end
                     end
                 end
 
-                for v516 in v499 do
-                    if not v516.Parent then
-                        v499[v516] = nil
+                for v533 in v516 do
+                    if not v533.Parent then
+                        v516[v533] = nil
                     end
                 end
             end
@@ -3450,25 +3568,25 @@ function v25.Start()
     Keybinds.OnInput("Began", onInputBegan)
     Keybinds.OnInput("Ended", onInputEnded)
     userInputService.WindowFocusReleased:Connect(releaseHeld)
-    local v517 = 0
+    local v534 = 0
 
     runService.Heartbeat:Connect(
         function()
             --[[
-              line: 1484
+              line: 1499
               upvalues:
                 count (ref,  index: 1)
                 localPlayer (copy, index: 2)
-                v517 (ref,  index: 3)
+                v534 (ref,  index: 3)
                 timestamp (ref,  index: 4)
                 isBusy (ref,  index: 5)
                 reconcileEquip (copy, index: 6)
                 refreshEquipped (copy, index: 7)
                 timestamp2 (ref,  index: 8)
-                v32 (ref,  index: 9)
-                v28 (copy, index: 10)
-                v37 (copy, index: 11)
-                v27 (ref,  index: 12)
+                v34 (ref,  index: 9)
+                v30 (copy, index: 10)
+                v39 (copy, index: 11)
+                v29 (ref,  index: 12)
                 send (copy, index: 13)
             ]]
             if count ~= 0 then
@@ -3481,27 +3599,27 @@ function v25.Start()
                     equipAck = equipAck2
                 end
 
-                if not (count <= equipAck) and v517 ~= count then
+                if not (count <= equipAck) and v534 ~= count then
                     local timestamp3 = os.clock()
 
                     if not (4 <= timestamp3 - timestamp) then
                         if 1 <= timestamp3 - timestamp2
-                            and v32
-                            and v28.hum ~= nil
-                            and 0 < v28.hum.Health
-                            and v28.char ~= nil
-                            and (v28.char.Parent ~= nil)
+                            and v34
+                            and v30.hum ~= nil
+                            and 0 < v30.hum.Health
+                            and v30.char ~= nil
+                            and (v30.char.Parent ~= nil)
                         then
-                            v37.resent += 1
-                            local v521 = v32
+                            v39.resent += 1
+                            local v538 = v34
 
-                            if v521 and v27 then
+                            if v538 and v29 then
                                 timestamp2 = os.clock()
-                                send("Equip", {tool = v521, seq = count})
+                                send("Equip", {tool = v538, seq = count})
                             end
                         end
                     else
-                        v517 = count
+                        v534 = count
 
                         if not isBusy then
                             isBusy = true
@@ -3509,7 +3627,7 @@ function v25.Start()
                             task.defer(
                                 function()
                                     --[[
-                                      line: 563
+                                      line: 565
                                       upvalues:
                                         isBusy (ref,  index: 1)
                                         reconcileEquip (copy, index: 2)
@@ -3531,41 +3649,41 @@ function v25.Start()
         localPlayer:GetAttributeChangedSignal(attribute):Connect(queueReconcile)
     end
 
-    local v524 = false
+    local v541 = false
 
     runService.RenderStepped:Connect(
         function(deltaTime: number)
             --[[
-              line: 1502
+              line: 1517
               upvalues:
                 copyDecoy (copy, index: 1)
-                v256 (ref,  index: 2)
-                v28 (copy, index: 3)
+                v267 (ref,  index: 2)
+                v30 (copy, index: 3)
                 Util (copy, index: 4)
-                v524 (ref,  index: 5)
+                v541 (ref,  index: 5)
                 Hud (copy, index: 6)
                 localPlayer (copy, index: 7)
                 Touch (copy, index: 8)
             ]]
-            local v526
+            local v543
             copyDecoy()
 
-            if v256 then
+            if v267 then
                 return
             end
 
-            local handler = v28.handler
+            local handler = v30.handler
 
             if handler
-                and v28.hum ~= nil
-                and 0 < v28.hum.Health
-                and v28.char ~= nil
-                and v28.char.Parent ~= nil
+                and v30.hum ~= nil
+                and 0 < v30.hum.Health
+                and v30.char ~= nil
+                and v30.char.Parent ~= nil
             then
                 local success, result = pcall(
                     function()
                         --[[
-                          line: 1511
+                          line: 1526
                           upvalues:
                             handler (copy, index: 1)
                             deltaTime (copy, index: 2)
@@ -3578,20 +3696,20 @@ function v25.Start()
                 end
             end
 
-            local v530 = not Util.CanAct()
+            local v547 = not Util.CanAct()
 
-            if v530 ~= v524 then
-                v524 = v530
-                Hud.SetFrozen(v530)
+            if v547 ~= v541 then
+                v541 = v547
+                Hud.SetFrozen(v547)
 
-                if v530 and not v256 then
-                    local handler2 = v28.handler
+                if v547 and not v267 then
+                    local handler2 = v30.handler
 
                     if handler2 and type(handler2.Interrupt) == "function" then
                         pcall(
                             function()
                                 --[[
-                                  line: 834
+                                  line: 836
                                   upvalues:
                                     handler2 (copy, index: 1)
                                 ]]
@@ -3605,21 +3723,21 @@ function v25.Start()
             local combatMode = localPlayer:GetAttribute("CombatMode")
 
             if combatMode ~= nil then
-                v526 = combatMode == true
+                v543 = combatMode == true
             else
-                v526 = localPlayer:GetAttribute("State") == "Match"
+                v543 = localPlayer:GetAttribute("State") == "Match"
             end
 
-            local v533 = not Util.IsMouseUnlocked() and localPlayer:GetAttribute("MenuOpen") ~= true
+            local v550 = not Util.IsMouseUnlocked() and localPlayer:GetAttribute("MenuOpen") ~= true
             local setVisible = Hud.SetVisible
-            local v535 = v533
-                and v28.hum ~= nil
-                and 0 < v28.hum.Health
-                and v28.char ~= nil
-                and v28.char.Parent ~= nil
-                and v526
-            setVisible(v535)
-            Touch.SetVisible(v533 and v526)
+            local v552 = v550
+                and v30.hum ~= nil
+                and 0 < v30.hum.Health
+                and v30.char ~= nil
+                and v30.char.Parent ~= nil
+                and v543
+            setVisible(v552)
+            Touch.SetVisible(v550 and v543)
         end
     )
 
@@ -3638,22 +3756,22 @@ function v25.Start()
         task.spawn(
             function()
                 --[[
-                  line: 702
+                  line: 704
                   upvalues:
                     localPlayer (copy, index: 1)
                     combatDrawToken2 (copy, index: 2)
-                    v28 (copy, index: 3)
+                    v30 (copy, index: 3)
                     count (ref,  index: 4)
                     timestamp (ref,  index: 5)
-                    v32 (ref,  index: 6)
-                    v36 (copy, index: 7)
-                    v37 (copy, index: 8)
+                    v34 (ref,  index: 6)
+                    v38 (copy, index: 7)
+                    v39 (copy, index: 8)
                     enforceWant (copy, index: 9)
-                    v27 (ref,  index: 10)
+                    v29 (ref,  index: 10)
                     timestamp2 (ref,  index: 11)
                     send (copy, index: 12)
                     drawTool (copy, index: 13)
-                    v25 (copy, index: 14)
+                    v27 (copy, index: 14)
                 ]]
                 local timestamp3 = os.clock()
                 local timestamp4 = -math.huge
@@ -3669,8 +3787,8 @@ function v25.Start()
                         return
                     end
 
-                    local char = v28.char
-                    local hum = v28.hum
+                    local char = v30.char
+                    local hum = v30.hum
 
                     if char
                         and hum
@@ -3679,15 +3797,15 @@ function v25.Start()
                         and char:IsDescendantOf(workspace)
                     then
                         local tool = char:FindFirstChildOfClass("Tool")
-                        local v543 = false
+                        local v560 = false
 
                         if tool ~= nil then
-                            v543 = tool ~= nil and tool:IsA("Tool") and type(tool:GetAttribute("WeaponId")) == "string"
-                            v543 = v543 and tool:GetAttribute("DrawToken") == combatDrawToken2
+                            v560 = tool ~= nil and tool:IsA("Tool") and type(tool:GetAttribute("WeaponId")) == "string"
+                            v560 = v560 and tool:GetAttribute("DrawToken") == combatDrawToken2
                         end
 
-                        if v543 then
-                            local v544 = false
+                        if v560 then
+                            local v561 = false
                             local equipAck = localPlayer:GetAttribute("EquipAck")
 
                             if type(equipAck) ~= "number" then
@@ -3695,10 +3813,10 @@ function v25.Start()
                             end
 
                             if equipAck < count then
-                                v544 = os.clock() - timestamp < 4
+                                v561 = os.clock() - timestamp < 4
                             end
 
-                            if not v544 then
+                            if not v561 then
                                 local equipSlot = localPlayer:GetAttribute("EquipSlot")
 
                                 if type(equipSlot) == "number" then
@@ -3709,17 +3827,17 @@ function v25.Start()
 
                                 if 0.5 < os.clock() - timestamp4 then
                                     local timestamp5 = os.clock()
-                                    v32 = tool
+                                    v34 = tool
                                     count += 1
-                                    v36[tool] = count
+                                    v38[tool] = count
                                     timestamp = os.clock()
-                                    v37.requests += 1
+                                    v39.requests += 1
                                     enforceWant()
 
-                                    if const v548 = v32 then
-                                        if v27 then
+                                    if const v565 = v34 then
+                                        if v29 then
                                             timestamp2 = os.clock()
-                                            send("Equip", {tool = v548, seq = count})
+                                            send("Equip", {tool = v565, seq = count})
                                             timestamp4 = timestamp5
                                         else
                                             timestamp4 = timestamp5
@@ -3731,13 +3849,13 @@ function v25.Start()
                             end
                         end
 
-                        if not v543 then
+                        if not v560 then
                             if type(combatDrawSlot) ~= "number" and type(combatDrawSlot) ~= "string" then
                                 combatDrawSlot = 1
                             end
 
-                            if const v549 = drawTool(combatDrawSlot, combatDrawToken2) then
-                                v25.Equip(v549)
+                            if const v566 = drawTool(combatDrawSlot, combatDrawToken2) then
+                                v27.Equip(v566)
                             end
                         end
                     end
@@ -3752,7 +3870,7 @@ function v25.Start()
         localPlayer:GetAttributeChangedSignal(attribute):Connect(
             function()
                 --[[
-                  line: 1541
+                  line: 1556
                   upvalues:
                     refreshEquipped (copy, index: 1)
                 ]]
@@ -3764,13 +3882,13 @@ function v25.Start()
     task.spawn(
         function()
             --[[
-              line: 1547
+              line: 1562
               upvalues:
                 localPlayer (copy, index: 1)
                 InputStats (ref,  index: 2)
                 Util (copy, index: 3)
-                v25 (copy, index: 4)
-                v23 (copy, index: 5)
+                v27 (copy, index: 4)
+                v25 (copy, index: 5)
                 setSpeed (copy, index: 6)
             ]]
             local core = localPlayer:WaitForChild("PlayerScripts"):WaitForChild("Core", 30)
@@ -3781,55 +3899,55 @@ function v25.Start()
                 local InputStats2 = require(inputStats2)
                 InputStats = InputStats2
                 InputStats2.Watch(Util, 512)
-                InputStats2.Watch(v25, 1024)
+                InputStats2.Watch(v27, 1024)
 
-                for _, v557 in v23 do
-                    InputStats2.Watch(v557, 1024)
+                for _, v574 in v25 do
+                    InputStats2.Watch(v574, 1024)
                 end
 
                 local probe = InputStats2.PROBE
                 InputStats2.Hooked(Util.Recoil, probe.n, 1)
-                InputStats2.Hooked(v23.Melee.Detect, probe.t, 1, 2, 3)
+                InputStats2.Hooked(v25.Melee.Detect, probe.t, 1, 2, 3)
                 InputStats2.Hooked(Util.AimDirection, probe.v)
                 InputStats2.Hooked(setSpeed, probe.s, 1)
                 InputStats2.Hooked(Util.RecoilSlow, probe.n, 1)
                 InputStats2.Hooked(Util.Shake, probe.n, 1)
-                probe.m = setmetatable({lastSwing = os.clock()}, v23.Melee)
+                probe.m = setmetatable({lastSwing = os.clock()}, v25.Melee)
                 probe.ml = rawget(probe.m, "lastSwing")
             end
         end
     )
 end
 
-function v25.PlayFX(a559, a560)
+function v27.PlayFX(a576, a577)
     --[[
       name: PlayFX
-      line: 1575
+      line: 1590
       upvalues:
         onCombatFX (copy, index: 1)
     ]]
-    local success, result = pcall(onCombatFX, a559, a560)
+    local success, result = pcall(onCombatFX, a576, a577)
     if not success then
-        warn("[Combat] replay FX error:", a559, result)
+        warn("[Combat] replay FX error:", a576, result)
     end
 end
 
-function v25.SetReplayHud(replayHud)
+function v27.SetReplayHud(replayHud)
     --[[
       name: SetReplayHud
-      line: 1585
+      line: 1600
       upvalues:
-        v256 (ref,  index: 1)
+        v267 (ref,  index: 1)
         Touch (copy, index: 2)
         dropHandler (copy, index: 3)
-        v28 (copy, index: 4)
+        v30 (copy, index: 4)
         refreshEquipped (copy, index: 5)
     ]]
-    if v256 == replayHud then
+    if v267 == replayHud then
         return
     end
 
-    v256 = replayHud
+    v267 = replayHud
 
     if replayHud then
         Touch.SetVisible(false)
@@ -3837,58 +3955,58 @@ function v25.SetReplayHud(replayHud)
     end
 
     pcall(dropHandler)
-    v28.tool = nil
+    v30.tool = nil
     pcall(refreshEquipped)
 end
 
-function v25.ReplayHitConfirm(a564)
+function v27.ReplayHitConfirm(a581)
     --[[
       name: ReplayHitConfirm
-      line: 1599
+      line: 1614
       upvalues:
         onHitConfirm (copy, index: 1)
     ]]
-    local success, result = pcall(onHitConfirm, a564)
+    local success, result = pcall(onHitConfirm, a581)
     if not success then
         warn("[Combat] replay HitConfirm error:", result)
     end
 end
 
-function v25.ReplayDamageTaken(a567)
+function v27.ReplayDamageTaken(a584)
     --[[
       name: ReplayDamageTaken
-      line: 1606
+      line: 1621
       upvalues:
         onDamageTaken (copy, index: 1)
     ]]
-    local success, result = pcall(onDamageTaken, a567)
+    local success, result = pcall(onDamageTaken, a584)
     if not success then
         warn("[Combat] replay DamageTaken error:", result)
     end
 end
 
-function v25.State()
+function v27.State()
     --[[
       name: State
-      line: 1614
+      line: 1629
       upvalues:
-        v32 (ref,  index: 13)
-        v28 (copy, index: 14)
+        v34 (ref,  index: 13)
+        v30 (copy, index: 14)
         count (ref,  index: 15)
         localPlayer (copy, index: 16)
         timestamp (ref,  index: 17)
-        v37 (copy, index: 18)
-        v236 (copy, index: 19)
+        v39 (copy, index: 18)
+        v247 (copy, index: 19)
     ]]
     local equipAck
     local equipAck2
-    local v572 = v32
-    local v573 = v28
-    local v574 = {kind = v573.kind, speed = if v573.hum then v573.hum.WalkSpeed else nil}
-    v574.shotId = v573.shotId
-    v574.tool = v573.tool and v573.tool.Name or nil
-    v574.wantSlot = not v572 and 0 or v572:GetAttribute("SlotIndex")
-    v574.equipSeq = count
+    local v589 = v34
+    local v590 = v30
+    local v591 = {kind = v590.kind, speed = if v590.hum then v590.hum.WalkSpeed else nil}
+    v591.shotId = v590.shotId
+    v591.tool = v590.tool and v590.tool.Name or nil
+    v591.wantSlot = not v589 and 0 or v589:GetAttribute("SlotIndex")
+    v591.equipSeq = count
     local equipAck3 = localPlayer:GetAttribute("EquipAck")
 
     if type(equipAck3) ~= "number" then
@@ -3897,7 +4015,7 @@ function v25.State()
         equipAck = equipAck3
     end
 
-    v574.equipAck = equipAck
+    v591.equipAck = equipAck
     local equipAck4 = localPlayer:GetAttribute("EquipAck")
 
     if type(equipAck4) ~= "number" then
@@ -3907,12 +4025,12 @@ function v25.State()
     end
 
     local equipPending = equipAck2 < count and os.clock() - timestamp < 4
-    v574.equipPending = equipPending
-    v574.equipStats = table.clone(v37)
-    v574.inputs = v236.n
-    v574.lastInput = v236.last
+    v591.equipPending = equipPending
+    v591.equipStats = table.clone(v39)
+    v591.inputs = v247.n
+    v591.lastInput = v247.last
 
-    return v574
+    return v591
 end
 
-return v25
+return v27

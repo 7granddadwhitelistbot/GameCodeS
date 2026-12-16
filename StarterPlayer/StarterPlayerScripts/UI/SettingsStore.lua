@@ -6,7 +6,7 @@ local v5 = {
     Changed = Signal.new(),
     DEFAULTS = {sensitivity = 1, padSensitivity = 1, padInvertY = 0, fov = 70, aimZoom = 1, aimSensitivity = 1, music = 0.6, sfx = 1, firstPerson = 0, viewBobbing = 1, friendsOnlyInvites = 0, aimAssist = 1, attackAim = 1, crosshair = 1, crosshairColor = 0, outlineColor = 0, mmNoBots = 0, mmAutoRegion = 1, mmRegions = 0, mmPremium = 0, mmRanked = 1, modeSel = 0, shopSeen = 0},
     MEMORY = {modeSel = true, shopSeen = true},
-    RANGES = {sensitivity = {0.05, 3}, padSensitivity = {0.2, 3}, padInvertY = {0, 1}, fov = {60, 100}, aimZoom = {0, 1}, aimSensitivity = {0.2, 3}, music = {0, 1}, sfx = {0, 1}, firstPerson = {0, 1}, viewBobbing = {0, 1}, friendsOnlyInvites = {0, 1}, aimAssist = {0, 1}, attackAim = {0, 1}, crosshair = {0, 1}, crosshairColor = {0, 5}, outlineColor = {0, 7}, mmNoBots = {0, 1}, mmAutoRegion = {0, 1}, mmRegions = {0, 63}, mmPremium = {0, 1}, mmRanked = {0, 1}, modeSel = {0, 15}, shopSeen = {0, 1}}
+    RANGES = {sensitivity = {0.05, 3}, padSensitivity = {0.2, 3}, padInvertY = {0, 1}, fov = {60, 100}, aimZoom = {0, 1}, aimSensitivity = {0.2, 3}, music = {0, 1}, sfx = {0, 1}, firstPerson = {0, 1}, viewBobbing = {0, 1}, friendsOnlyInvites = {0, 1}, aimAssist = {0, 1}, attackAim = {0, 1}, crosshair = {0, 1}, crosshairColor = {0, 5}, outlineColor = {0, 7}, mmNoBots = {0, 1}, mmAutoRegion = {0, 1}, mmRegions = {0, 63}, mmPremium = {0, 1}, mmRanked = {0, 1}, modeSel = {0, 63}, shopSeen = {0, 1}}
 }
 local values = table.clone(v5.DEFAULTS)
 local v7 = false
@@ -15,7 +15,7 @@ local v8 = nil
 local function shared(childName: string)
     --[[
       name: shared
-      line: 57
+      line: 58
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -37,7 +37,7 @@ local v14 = {}
 local function setGroup(childName: string, a17)
     --[[
       name: setGroup
-      line: 69
+      line: 70
       upvalues:
         soundService (copy, index: 1)
         v14 (copy, index: 2)
@@ -56,7 +56,7 @@ end
 local function apply(valueKey)
     --[[
       name: apply
-      line: 79
+      line: 80
       upvalues:
         values (copy, index: 1)
         replicatedStorage (copy, index: 2)
@@ -246,7 +246,7 @@ end
 function v5.Get(defaultKey)
     --[[
       name: Get
-      line: 133
+      line: 134
       upvalues:
         values (copy, index: 1)
         v5 (copy, index: 2)
@@ -259,7 +259,7 @@ local v51 = {}
 function v5.Set(rangeKey, a53, a54)
     --[[
       name: Set
-      line: 140
+      line: 141
       upvalues:
         v5 (copy, index: 1)
         values (copy, index: 2)
@@ -282,7 +282,7 @@ function v5.Set(rangeKey, a53, a54)
         local function send()
             --[[
               name: send
-              line: 151
+              line: 152
               upvalues:
                 v51 (copy, index: 1)
                 rangeKey (copy, index: 2)
@@ -310,7 +310,7 @@ local timestamp = -math.huge
 local function flushKeybinds()
     --[[
       name: flushKeybinds
-      line: 168
+      line: 169
       upvalues:
         v59 (ref,  index: 1)
         v8 (ref,  index: 2)
@@ -376,7 +376,7 @@ local timestamp2 = -math.huge
 local function queueKeys(a74, a75)
     --[[
       name: queueKeys
-      line: 210
+      line: 211
       upvalues:
         timestamp2 (ref,  index: 1)
         v58 (copy, index: 2)
@@ -398,7 +398,7 @@ end
 function v5.SaveKeybinds(a78)
     --[[
       name: SaveKeybinds
-      line: 220
+      line: 221
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
@@ -422,7 +422,7 @@ end
 function v5.SavePadBinds(a82)
     --[[
       name: SavePadBinds
-      line: 224
+      line: 225
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
@@ -446,7 +446,7 @@ end
 function v5.PendingKeys()
     --[[
       name: PendingKeys
-      line: 228
+      line: 229
       upvalues:
         v58 (copy, index: 1)
     ]]
@@ -464,7 +464,7 @@ end
 function v5.Init(a88)
     --[[
       name: Init
-      line: 237
+      line: 238
       upvalues:
         v8 (ref,  index: 1)
         v7 (ref,  index: 2)
@@ -483,7 +483,7 @@ function v5.Init(a88)
     local function fromProfile(a91)
         --[[
           name: fromProfile
-          line: 239
+          line: 240
           upvalues:
             v7 (ref,  index: 1)
             Keybinds (copy, index: 2)
@@ -521,7 +521,7 @@ function v5.Init(a88)
     a88.State.ProfileChanged:Connect(
         function(a95)
             --[[
-              line: 262
+              line: 263
               upvalues:
                 v7 (ref,  index: 1)
                 v58 (copy, index: 2)
@@ -559,7 +559,7 @@ function v5.Init(a88)
         result.FirstPersonChanged:Connect(
             function(a99)
                 --[[
-                  line: 272
+                  line: 273
                   upvalues:
                     v5 (copy, index: 1)
                 ]]
@@ -578,7 +578,7 @@ function v5.Init(a88)
         3,
         function()
             --[[
-              line: 279
+              line: 280
               upvalues:
                 v5 (copy, index: 1)
                 apply (copy, index: 2)

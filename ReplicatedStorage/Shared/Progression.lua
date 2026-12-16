@@ -16,26 +16,25 @@ local v1 = {
     end)
 }
 
-function v1.AddXp(a4, xp, a6: number)
+function v1.AddXp(level, a5: number, a6: number)
     --[[
       name: AddXp
       line: 46
       upvalues:
         v1 (copy, index: 1)
     ]]
-    local level
-    a4 = math.clamp(math.floor(a4), 1, v1.MAX_LEVEL)
-    xp = math.max(0, (math.floor(xp))) + math.max(0, (math.floor(a6)))
+    level = math.clamp(math.floor(level), 1, v1.MAX_LEVEL)
+    local xp = math.max(0, (math.floor(a5))) + math.max(0, (math.floor(a6)))
     local count = 0
 
-    while a4 < v1.MAX_LEVEL and v1.XpToNext(a4) <= xp do
-        xp -= v1.XpToNext(a4)
-        a4 += 1
+    while level < v1.MAX_LEVEL and v1.XpToNext(level) <= xp do
+        xp -= v1.XpToNext(level)
+        level += 1
         count += 1
     end
 
-    if v1.MAX_LEVEL <= a4 then
-        xp = math.min(xp, v1.XpToNext(a4))
+    if v1.MAX_LEVEL <= level then
+        xp = math.min(xp, v1.XpToNext(level))
     end
 
     return {level = level, xp = xp, levelsGained = count}
@@ -118,8 +117,7 @@ function v1.MatchRewards(a9)
     if a9.matchesPlayed < v1.ROOKIE_MATCHES then
         local xp2 = math.floor(v10 * (v1.ROOKIE_XP_MULT - 1))
         table.insert(lines, {label = "Rookie bonus", xp = xp2})
-        v10 += xp2
-        xp = v10
+        xp = v10 + xp2
     else
         xp = v10
     end
@@ -177,8 +175,7 @@ function v1.GunGameRewards(a33: number, a34: number, a35)
     if a35 < v1.ROOKIE_MATCHES then
         local xp3 = math.floor(v36 * (v1.ROOKIE_XP_MULT - 1))
         table.insert(lines, {label = "Rookie bonus", xp = xp3})
-        v36 += xp3
-        xp = v36
+        xp = v36 + xp3
     else
         xp = v36
     end
@@ -188,84 +185,113 @@ end
 
 v1.MMR_MIN = 0
 v1.MMR_MAX = 4000
+v1.ELO_K = 40
+v1.ELO_SCALE = 400
+v1.ELO_PERF = 0.25
 
-function v1.MmrDelta(a49, a50, a51, a52, a53)
+function v1.MmrDelta(a49, a50, a51, a52, a53, a54, a55)
     --[[
       name: MmrDelta
-      line: 148
+      line: 158
+      upvalues:
+        v1 (copy, index: 1)
     ]]
-    local v54
-    local v55
     local clampedValue = math.clamp((a53 or 0), 0, 1)
-    local clampedValue2 = math.clamp((a51 - a52) * 2, -10, 10)
+
+    if 1 <= clampedValue then
+        return 0
+    end
+
+    local v57
+    local v58 = if a54 then (a50 + a54) / 2 else a50
+    local v59 = 1 / (1 + (10 ^ (((a55 or v58) - v58) / v1.ELO_SCALE)))
+    local eloK = v1.ELO_K
+    local v61 = a49 and 1 or 0
+    local v62 = eloK * (v61 - v59)
+    local clampedValue2 = math.clamp((a51 - a52) / 10, -v1.ELO_PERF, v1.ELO_PERF)
 
     if a49 then
-        v54 = (1 - (clampedValue * 0.35)) * 22 + clampedValue2
+        v57 = clampedValue2
     else
-        v54 = clampedValue2 * 0.5 + -18
+        v57 = -clampedValue2
     end
 
-    local clampedValue3 = math.clamp((a50 - 1000) / 1500, -0.5, 0.5)
+    v62 = v62 * (v57 + 1) * (1 - clampedValue)
 
-    if not (0 < v54) then
-        v55 = v54 * (clampedValue3 + 1)
-    else
-        v55 = v54 * (1 - clampedValue3)
+    if 0 <= v62 then
+        return (math.floor(v62 + 0.5))
     end
 
-    return (math.floor(v55 + 0.5))
+    return -math.floor(-v62 + 0.5)
 end
 
-function v1.GunMmrDelta(a59: number, a60: number, a61, a62)
+v1.MMR_SQUEEZE_FROM = 1500
+v1.MMR_SQUEEZE = 0.45
+
+function v1.MmrSqueeze(a64)
+    --[[
+      name: MmrSqueeze
+      line: 177
+      upvalues:
+        v1 (copy, index: 1)
+    ]]
+    if a64 <= v1.MMR_SQUEEZE_FROM then
+        return a64
+    end
+
+    return (math.floor((v1.MMR_SQUEEZE_FROM + ((a64 - v1.MMR_SQUEEZE_FROM) * v1.MMR_SQUEEZE)) + 0.5))
+end
+
+function v1.GunMmrDelta(a65: number, a66: number, a67, a68)
     --[[
       name: GunMmrDelta
-      line: 170
+      line: 187
     ]]
-    local v63
-    local maxValue = math.max(2, (math.floor(a60)))
-    local v65 = (1 - ((math.clamp(math.floor(a59), 1, maxValue) - 1) * 2 / (maxValue - 1))) * 20
+    local v69
+    local maxValue = math.max(2, (math.floor(a66)))
+    local v71 = (1 - ((math.clamp(math.floor(a65), 1, maxValue) - 1) * 2 / (maxValue - 1))) * 20
 
-    if 0 < v65 then
-        v65 *= 1 - (math.clamp((a62 or 0), 0, 1) * 0.35)
+    if 0 < v71 then
+        v71 *= 1 - (math.clamp((a68 or 0), 0, 1) * 0.35)
     end
 
-    local clampedValue = math.clamp((a61 - 1000) / 1500, -0.5, 0.5)
+    local clampedValue = math.clamp((a67 - 1000) / 1500, -0.5, 0.5)
 
-    if not (0 < v65) then
-        v63 = v65 * (clampedValue + 1)
+    if not (0 < v71) then
+        v69 = v71 * (clampedValue + 1)
     else
-        v63 = v65 * (1 - clampedValue)
+        v69 = v71 * (1 - clampedValue)
     end
 
-    return (math.floor(v63 + 0.5))
+    return (math.floor(v69 + 0.5))
 end
 
 v1.FIRST_MATCH_BOT_DIFFICULTY = 0.03
 
-function v1.BotDifficulty(a67, a68)
+function v1.BotDifficulty(a73, a74)
     --[[
       name: BotDifficulty
-      line: 194
+      line: 211
       upvalues:
         v1 (copy, index: 1)
     ]]
-    local v69 = a68 or 99
+    local v75 = a74 or 99
 
-    if v69 < 1 then
+    if v75 < 1 then
         return v1.FIRST_MATCH_BOT_DIFFICULTY
     end
 
-    if v69 < 3 then
+    if v75 < 3 then
         return 0.1
     end
 
-    local v70 = math.clamp(((a67 - 1000) / 1400) + 0.3, 0.1, 0.95)
+    local v76 = math.clamp(((a73 - 1000) / 1400) + 0.3, 0.1, 0.95)
 
-    if v69 < 6 then
-        v70 = math.min(v70, 0.16)
+    if v75 < 6 then
+        v76 = math.min(v76, 0.16)
     end
 
-    return v70
+    return v76
 end
 
 return v1

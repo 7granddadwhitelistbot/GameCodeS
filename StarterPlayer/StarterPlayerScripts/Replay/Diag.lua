@@ -30,15 +30,19 @@ local function num(a17)
     if a17 < 0 then
         return "-"
     end
+
     if a17 == 0 then
         return "0"
     end
+
     if a17 < 5 then
         return "1+"
     end
+
     if a17 < 10 then
         return "5+"
     end
+
     if a17 < 20 then
         return "10+"
     end
@@ -54,9 +58,11 @@ local function rel(a19, a20)
     if a19 <= 0 then
         return "0"
     end
+
     if a20 <= a19 then
         return "all"
     end
+
     if a20 <= a19 * 2 then
         return "most"
     end
@@ -96,6 +102,7 @@ function v3.Evaluate(a25)
     if not a25.parented then
         return "unparented"
     end
+
     if a25.parts == 0 then
         return "noparts"
     end
@@ -111,6 +118,7 @@ function v3.Evaluate(a25)
     if a25.parts <= v27 then
         return "loose"
     end
+
     if not (a25.vis * 3 < a25.parts) then
         return nil
     end
@@ -349,6 +357,7 @@ function v3.Check(at, a71, a72, callback, callback2)
             if not state then
                 continue
             end
+
             if not state.present then
                 continue
             end
@@ -444,6 +453,7 @@ function v3.Frame(a91, a92)
             if not state then
                 continue
             end
+
             if not state.present then
                 continue
             end

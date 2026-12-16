@@ -235,6 +235,7 @@ local function step(deltaTimeSim: number)
             if not success then
                 continue
             end
+
             if typeof(result) ~= "Vector3" then
                 continue
             end

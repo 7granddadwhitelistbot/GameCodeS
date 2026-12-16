@@ -7,17 +7,19 @@ local userInputService = game:GetService("UserInputService")
 local Keybinds = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Keybinds"))
 local v8 = {}
 local color3FromRGB = Color3.fromRGB
-local v10 = {
+local imageColor3 = color3FromRGB(90, 206, 192)
+local v11 = {
     ["3v3"] = {id = "3v3", name = "3V3", kicker = "TEAM BATTLE", desc = "Team up with two allies. Last team standing takes the round.", play = "PLAY 3V3", key = "1", keyCode = Enum.KeyCode.One},
+    ["2v2"] = {id = "2v2", name = "2V2", kicker = "DUO", desc = "You and one friend against two rivals.", play = "PLAY 2V2", key = "2", keyCode = Enum.KeyCode.Two},
     ["1v1"] = {id = "1v1", name = "1V1", kicker = "DUEL", desc = "Just you and one rival. No teammates, no excuses.", play = "PLAY 1V1", key = "2", keyCode = Enum.KeyCode.Two},
     gungame = {id = "gungame", name = "GUN GAME", kicker = "12 WEAPONS  ·  1 WINNER", desc = "Every kill hands you the next weapon. A kill with the last one wins.", play = "PLAY GUN GAME", key = "2", nameScale = 0.74, keyCode = Enum.KeyCode.Two}
 }
-local v11 = {{"1", Enum.KeyCode.One, Enum.KeyCode.KeypadOne}, {"2", Enum.KeyCode.Two, Enum.KeyCode.KeypadTwo}, {"3", Enum.KeyCode.Three, Enum.KeyCode.KeypadThree}}
-local v12 = {}
+local v12 = {{"1", Enum.KeyCode.One, Enum.KeyCode.KeypadOne}, {"2", Enum.KeyCode.Two, Enum.KeyCode.KeypadTwo}, {"3", Enum.KeyCode.Three, Enum.KeyCode.KeypadThree}, {"4", Enum.KeyCode.Four, Enum.KeyCode.KeypadFour}}
+local v13 = {}
 local success, Config = pcall(
     function()
         --[[
-          line: 63
+          line: 74
           upvalues:
             replicatedStorage (copy, index: 1)
         ]]
@@ -31,44 +33,45 @@ else
     v1 = Config.MENU_MODES
 end
 
-for _, v16 in v1 do
-    local v17 = v10[v16]
+for _, v17 in v1 do
+    local v18 = v11[v17]
 
-    if v17 and #v12 < #v11 then
-        local values = table.clone(v17)
-        local v19 = v11[#v12 + 1]
-        values.key, values.keyCode = v19[1], v19[2]
-        table.insert(v12, values)
+    if v18 and #v13 < #v12 then
+        local values = table.clone(v18)
+        local v20 = v12[#v13 + 1]
+        values.key, values.keyCode = v20[1], v20[2]
+        table.insert(v13, values)
     end
 end
 
-if #v12 == 0 then
-    table.insert(v12, v10["3v3"])
+if #v13 == 0 then
+    table.insert(v13, v11["3v3"])
 end
 
-function v8.Init(a20)
+function v8.Init(a21)
     --[[
       name: Init
-      line: 81
+      line: 92
       upvalues:
         players (copy, index: 1)
         replicatedStorage (copy, index: 2)
-        v12 (copy, index: 3)
+        v13 (copy, index: 3)
         color3FromRGB (copy, index: 4)
-        guiService (copy, index: 5)
-        Keybinds (copy, index: 6)
-        userInputService (copy, index: 7)
-        v11 (copy, index: 8)
-        runService (copy, index: 9)
+        imageColor3 (copy, index: 5)
+        guiService (copy, index: 6)
+        Keybinds (copy, index: 7)
+        userInputService (copy, index: 8)
+        v12 (copy, index: 9)
+        runService (copy, index: 10)
     ]]
     local makeCard
     local featuredMode
-    local ui = a20.UI
-    local theme = a20.Theme
-    local state = a20.State
+    local ui = a21.UI
+    local theme = a21.Theme
+    local state = a21.State
     local colors = theme.Colors
     local fonts = theme.Fonts
-    local menuManager = a20.MenuManager
+    local menuManager = a21.MenuManager
     local udim2FromOffset = UDim2.fromOffset
     local localPlayer = players.LocalPlayer
     local SettingsStore = require(script.Parent.Parent:WaitForChild("SettingsStore"))
@@ -78,7 +81,7 @@ function v8.Init(a20)
     pcall(
         function()
             --[[
-              line: 93
+              line: 104
               upvalues:
                 Config (ref,  index: 1)
                 replicatedStorage (copy, index: 2)
@@ -90,7 +93,7 @@ function v8.Init(a20)
     local function modeConfig(modeKey)
         --[[
           name: modeConfig
-          line: 96
+          line: 107
           upvalues:
             Config (ref, index: 1)
         ]]
@@ -119,7 +122,7 @@ function v8.Init(a20)
     local function roundsToWin(modeKey)
         --[[
           name: roundsToWin
-          line: 101
+          line: 112
           upvalues:
             Config (ref,  index: 1)
             state (copy, index: 2)
@@ -146,15 +149,15 @@ function v8.Init(a20)
             mode2 = mode
         end
 
-        local v44 = tonumber((mode2 and mode2.roundsToWin)) or state.DEFAULT_ROUNDS_TO_WIN
+        local v45 = tonumber((mode2 and mode2.roundsToWin)) or state.DEFAULT_ROUNDS_TO_WIN
 
-        return (math.clamp(math.floor(v44), 1, 9))
+        return (math.clamp(math.floor(v45), 1, 9))
     end
 
     local function ranked()
         --[[
           name: ranked
-          line: 105
+          line: 116
           upvalues:
             SettingsStore (copy, index: 1)
         ]]
@@ -164,7 +167,7 @@ function v8.Init(a20)
     local function memBits()
         --[[
           name: memBits
-          line: 112
+          line: 123
           upvalues:
             SettingsStore (copy, index: 1)
         ]]
@@ -174,7 +177,7 @@ function v8.Init(a20)
     local function setBits(bits)
         --[[
           name: setBits
-          line: 115
+          line: 126
           upvalues:
             SettingsStore (copy, index: 1)
         ]]
@@ -183,15 +186,15 @@ function v8.Init(a20)
         end
     end
 
-    local function onMenu(a50)
+    local function onMenu(a51)
         --[[
           name: onMenu
-          line: 120
+          line: 131
           upvalues:
-            v12 (copy, index: 1)
+            v13 (copy, index: 1)
         ]]
-        for _, v52 in v12 do
-            if v52.id == a50 then
+        for _, v53 in v13 do
+            if v53.id == a51 then
                 return true
             end
         end
@@ -202,24 +205,27 @@ function v8.Init(a20)
     local function lastMode()
         --[[
           name: lastMode
-          line: 128
+          line: 139
           upvalues:
             SettingsStore (copy, index: 1)
-            v12 (copy, index: 2)
+            v13 (copy, index: 2)
         ]]
         local flooredValue = math.floor((SettingsStore.Get("modeSel")))
-        local v55 = bit32.btest(flooredValue, 8) and "gungame" or bit32.btest(flooredValue, 1) and "1v1" or "3v3"
-        local v56 = false
+        local v56 = bit32.btest(flooredValue, 8) and "gungame"
+            or bit32.btest(flooredValue, 16) and "2v2"
+            or bit32.btest(flooredValue, 1) and "1v1"
+            or "3v3"
+        local v57 = false
 
-        for _, v58 in v12 do
-            if v58.id == v55 then
-                v56 = true
+        for _, v59 in v13 do
+            if v59.id == v56 then
+                v57 = true
                 break
             end
         end
 
-        if v56 then
-            return v55
+        if v57 then
+            return v56
         end
 
         return "3v3"
@@ -231,15 +237,63 @@ function v8.Init(a20)
         featuredMode = nil
     end
 
-    local function lockReason(a60)
+    local v60 = nil
+
+    local function partySize()
+        --[[
+          name: partySize
+          line: 148
+          upvalues:
+            v60 (ref,  index: 1)
+            a21 (copy, index: 2)
+        ]]
+        if v60 then
+            return v60
+        end
+
+        if a21.Party and a21.Party.Size then
+            return (a21.Party.Size())
+        end
+
+        return 1
+    end
+
+    local function duoMax()
+        --[[
+          name: duoMax
+          line: 155
+          upvalues:
+            Config (ref, index: 1)
+        ]]
+        local success, result = pcall(
+            function()
+                --[[
+                  line: 156
+                  upvalues:
+                    Config (ref, index: 1)
+                ]]
+                return Config.PartyMax("2v2")
+            end
+        )
+
+        if success and type(result) == "number" then
+            return result
+        end
+
+        return 2
+    end
+
+    local function lockReason(a66)
         --[[
           name: lockReason
-          line: 136
+          line: 163
           upvalues:
             state (copy, index: 1)
-            a20 (copy, index: 2)
+            v60 (ref,  index: 2)
+            a21 (copy, index: 3)
+            Config (ref,  index: 4)
         ]]
-        if a60 ~= "1v1" and a60 ~= "gungame" then
+        if a66 ~= "1v1" and a66 ~= "gungame" and a66 ~= "2v2" then
             return nil
         end
 
@@ -247,23 +301,49 @@ function v8.Init(a20)
             return "PLAY 3 MATCHES FIRST"
         end
 
-        local v61 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
+        local v67 = v60 or (if a21.Party and a21.Party.Size then a21.Party.Size() else 1)
 
-        if not (2 <= v61) then
-            return nil
+        if a66 ~= "2v2" then
+            if not (2 <= v67) then
+                return nil
+            end
+
+            if a66 == "gungame" then
+                return "LEAVE YOUR PARTY TO PLAY GUN GAME"
+            end
+
+            return "LEAVE YOUR PARTY TO PLAY 1V1"
         end
 
-        if a60 == "gungame" then
-            return "LEAVE YOUR PARTY TO PLAY GUN GAME"
+        local result
+        local success, result2 = pcall(
+            function()
+                --[[
+                  line: 156
+                  upvalues:
+                    Config (ref, index: 1)
+                ]]
+                return Config.PartyMax("2v2")
+            end
+        )
+
+        if not success or type(result2) ~= "number" then
+            result = 2
+        else
+            result = result2
         end
 
-        return "LEAVE YOUR PARTY TO PLAY 1V1"
+        if result < v67 then
+            return "2V2 IS FOR PARTIES OF 2"
+        end
+
+        return nil
     end
 
     local function geo()
         --[[
           name: geo
-          line: 152
+          line: 182
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -283,141 +363,153 @@ function v8.Init(a20)
     local close2 = nil
     local ui6 = nil
     local ui7 = nil
-    local v72 = nil
-    local v73 = nil
+    local v81 = nil
+    local v82 = nil
     local selectionImageObject = nil
-    local v75 = {}
+    local v84 = {}
     local focus = 1
-    local v77 = false
+    local v86 = false
     local open2 = false
     local timestamp = 0
-    local v80 = false
+    local v89 = false
     local buttonStyles = ui.ButtonStyles
 
-    local function chip(parent, layoutOrder: number, a85, text: string, a87)
+    local function chip(parent, layoutOrder: number, a94, text: string, a96)
         --[[
           name: chip
-          line: 231
+          line: 261
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
             theme (copy, index: 3)
             fonts (copy, index: 4)
         ]]
-        local parent2 = ui.new("Frame", {Name = "Chip" .. layoutOrder, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, a87.chipH), BackgroundColor3 = colors.Inset, BackgroundTransparency = 0.25, LayoutOrder = layoutOrder, ui.Corner(theme.Radius.Pill), ui.Stroke(colors.Stroke, 1, 0.88), ui.Padding(0, 13, 0, 9), (ui.List(Enum.FillDirection.Horizontal, 7, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent})
-        a85.LayoutOrder, a85.Parent = 1, parent2
+        local parent2 = ui.new("Frame", {Name = "Chip" .. layoutOrder, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, a96.chipH), BackgroundColor3 = colors.Inset, BackgroundTransparency = 0.25, LayoutOrder = layoutOrder, ui.Corner(theme.Radius.Pill), ui.Stroke(colors.Stroke, 1, 0.88), ui.Padding(0, 13, 0, 9), (ui.List(Enum.FillDirection.Horizontal, 7, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent})
+        a94.LayoutOrder, a94.Parent = 1, parent2
 
-        return parent2, (ui.new("TextLabel", {Name = "Text", LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), Text = text, FontFace = fonts.Heavy, TextSize = a87.chipText, TextColor3 = colors.TextDim, Parent = parent2}))
+        return parent2, (ui.new("TextLabel", {Name = "Text", LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), Text = text, FontFace = fonts.Heavy, TextSize = a96.chipText, TextColor3 = colors.TextDim, Parent = parent2}))
     end
 
     makeCard = function(def, index, parent)
         --[[
           name: makeCard
-          line: 261
+          line: 291
           upvalues:
             geo (copy, index: 1)
             ui (copy, index: 2)
             udim2FromOffset (copy, index: 3)
             selectionImageObject (ref,  index: 4)
             color3FromRGB (copy, index: 5)
-            colors (copy, index: 6)
-            fonts (copy, index: 7)
-            featuredMode (copy, index: 8)
-            theme (copy, index: 9)
-            Skins (copy, index: 10)
-            chip (copy, index: 11)
-            buttonStyles (copy, index: 12)
+            imageColor3 (copy, index: 6)
+            colors (copy, index: 7)
+            fonts (copy, index: 8)
+            featuredMode (copy, index: 9)
+            theme (copy, index: 10)
+            Skins (copy, index: 11)
+            chip (copy, index: 12)
+            buttonStyles (copy, index: 13)
         ]]
-        local v92
+        local v101
         local colors2
         local textColor3
-        local ui2
-        local v96 = geo()
-        local v97 = def.id == "1v1"
-        local v98 = def.id == "gungame"
-        local ui3 = ui.new("TextButton", {Selectable = true, Name = "Mode_" .. def.id, Size = udim2FromOffset(v96.W, v96.H), SelectionImageObject = selectionImageObject, Parent = parent})
+        local ui2, rewardText
+        local v106 = geo()
+        local v107 = def.id == "1v1"
+        local v108 = def.id == "gungame"
+        local v109 = def.id == "2v2"
+        local ui3 = ui.new("TextButton", {Selectable = true, Name = "Mode_" .. def.id, Size = udim2FromOffset(v106.W, v106.H), SelectionImageObject = selectionImageObject, Parent = parent})
         local ui4 = ui.new("Frame", {Name = "Lift", Size = UDim2.fromScale(1, 1), Parent = ui3})
         local image = ui.Image
         local glow = ui.Assets.Icons.Glow
-        local v103 = {Name = "Glow", ImageTransparency = 1, ZIndex = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.56), Size = UDim2.fromScale(1.45, 1.3)}
+        local v114 = {Name = "Glow", ImageTransparency = 1, ZIndex = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.56), Size = UDim2.fromScale(1.45, 1.3)}
 
-        if v98 then
-            v92 = color3FromRGB(255, 170, 70)
+        if v108 then
+            v101 = color3FromRGB(255, 170, 70)
+        elseif v107 then
+            v101 = color3FromRGB(255, 120, 110)
         else
-            v92 = if v97 then color3FromRGB(255, 120, 110) else colors.Accent
+            v101 = if v109 then imageColor3 else colors.Accent
         end
 
-        v103.ImageColor3 = v92
-        v103.ScaleType = Enum.ScaleType.Stretch
-        v103.Parent = ui4
-        local glow6 = image(glow, v103)
+        v114.ImageColor3 = v101
+        v114.ScaleType = Enum.ScaleType.Stretch
+        v114.Parent = ui4
+        local glow6 = image(glow, v114)
         ui.DropShadow(ui4, 20, 10, 0.55)
-        local v105 = ui.Panel({Name = "Body", BackgroundTransparency = 0.03, StrokeTransparency = 0.86, ZIndex = 2, Size = UDim2.fromScale(1, 1), TopColor = colors.PanelHi, BottomColor = colors.Panel, Radius = UDim.new(0, 20), Parent = ui4})
-        local ui5 = ui.new("Frame", {Name = "Art", Position = udim2FromOffset(v96.pad, v96.pad), Size = UDim2.new(1, v96.pad * -2, 0, v96.art), BackgroundColor3 = Color3.new(1, 1, 1), ClipsDescendants = true, (ui.Corner(14)), Parent = v105})
+        local v116 = ui.Panel({Name = "Body", BackgroundTransparency = 0.03, StrokeTransparency = 0.86, ZIndex = 2, Size = UDim2.fromScale(1, 1), TopColor = colors.PanelHi, BottomColor = colors.Panel, Radius = UDim.new(0, 20), Parent = ui4})
+        local ui5 = ui.new("Frame", {Name = "Art", Position = udim2FromOffset(v106.pad, v106.pad), Size = UDim2.new(1, v106.pad * -2, 0, v106.art), BackgroundColor3 = Color3.new(1, 1, 1), ClipsDescendants = true, (ui.Corner(14)), Parent = v116})
         local bg = ui.Gradient(ColorSequence.new(colors.Panel), nil, 90)
         bg.Parent = ui5
         local deco = {}
 
-        if v98 then
+        if v108 then
             bg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, color3FromRGB(150, 66, 22)), ColorSequenceKeypoint.new(0.45, color3FromRGB(86, 30, 18)), ColorSequenceKeypoint.new(1, color3FromRGB(22, 12, 14))})
             bg.Rotation = 90
             table.insert(deco, ui.Image(ui.Assets.Fx.Rays, {Name = "Rays", ImageTransparency = 0.8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromOffset(560, 560), ImageColor3 = color3FromRGB(255, 196, 110), Parent = ui5}))
             local image2 = ui.Image
             local glow2 = ui.Assets.Icons.Glow
-            local v111 = {Name = "GlowC", ImageTransparency = 0.6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(1.1, 1.2), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 150, 60), Parent = ui5}
-            table.insert(deco, image2(glow2, v111))
+            local v122 = {Name = "GlowC", ImageTransparency = 0.6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(1.1, 1.2), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 150, 60), Parent = ui5}
+            table.insert(deco, image2(glow2, v122))
             local image3 = ui.Image
             local glow3 = ui.Assets.Icons.Glow
-            local v114 = {Name = "Floor", ImageTransparency = 0.7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.86), Size = UDim2.fromScale(1.3, 0.5), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 120, 50), Parent = ui5}
-            table.insert(deco, image3(glow3, v114))
-        elseif v97 then
+            local v125 = {Name = "Floor", ImageTransparency = 0.7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.86), Size = UDim2.fromScale(1.3, 0.5), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 120, 50), Parent = ui5}
+            table.insert(deco, image3(glow3, v125))
+        elseif v107 then
             bg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, color3FromRGB(14, 52, 112)), ColorSequenceKeypoint.new(0.47, color3FromRGB(28, 92, 178)), ColorSequenceKeypoint.new(0.5, color3FromRGB(18, 22, 34)), ColorSequenceKeypoint.new(0.53, color3FromRGB(170, 36, 48)), ColorSequenceKeypoint.new(1, color3FromRGB(92, 16, 26))})
             bg.Rotation = 14
             local image4 = ui.Image
             local glow4 = ui.Assets.Icons.Glow
-            local v117 = {Name = "GlowL", ImageTransparency = 0.6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.25, 0.42), Size = UDim2.fromScale(0.75, 1.1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(90, 170, 255), Parent = ui5}
-            table.insert(deco, image4(glow4, v117))
+            local v128 = {Name = "GlowL", ImageTransparency = 0.6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.25, 0.42), Size = UDim2.fromScale(0.75, 1.1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(90, 170, 255), Parent = ui5}
+            table.insert(deco, image4(glow4, v128))
             local image5 = ui.Image
             local glow5 = ui.Assets.Icons.Glow
-            local v120 = {Name = "GlowR", ImageTransparency = 0.62, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.75, 0.42), Size = UDim2.fromScale(0.75, 1.1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 96, 90), Parent = ui5}
-            table.insert(deco, image5(glow5, v120))
+            local v131 = {Name = "GlowR", ImageTransparency = 0.62, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.75, 0.42), Size = UDim2.fromScale(0.75, 1.1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(255, 96, 90), Parent = ui5}
+            table.insert(deco, image5(glow5, v131))
             local image6 = ui.Image
             local flare = ui.Assets.Fx.Flare
-            local v123 = {Name = "Streak", Rotation = 104, ImageTransparency = 0.45, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.new(0, 560, 0, 52), ImageColor3 = color3FromRGB(255, 214, 170), Parent = ui5}
-            table.insert(deco, image6(flare, v123))
+            local v134 = {Name = "Streak", Rotation = 104, ImageTransparency = 0.45, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.new(0, 560, 0, 52), ImageColor3 = color3FromRGB(255, 214, 170), Parent = ui5}
+            table.insert(deco, image6(flare, v134))
+        elseif v109 then
+            bg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, color3FromRGB(22, 98, 104)), ColorSequenceKeypoint.new(0.55, color3FromRGB(14, 56, 66)), ColorSequenceKeypoint.new(1, color3FromRGB(10, 28, 38))})
+            bg.Rotation = 90
+            table.insert(deco, ui.Image(ui.Assets.Icons.Glow, {Name = "GlowC", ImageTransparency = 0.62, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromScale(1, 1.1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = imageColor3, Parent = ui5}))
+
+            for v135, v136 in {0.36, 0.64} do
+                table.insert(deco, ui.Image(ui.Assets.Fx.Beam, {Rotation = 180, ImageTransparency = 0.8, Name = "Beam" .. v135, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(v136, 0), Size = UDim2.new(0, 130, 1, 0), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(160, 236, 226), Parent = ui5}))
+            end
         else
             bg.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, color3FromRGB(30, 104, 196)), ColorSequenceKeypoint.new(0.55, color3FromRGB(16, 58, 124)), ColorSequenceKeypoint.new(1, color3FromRGB(10, 30, 70))})
             bg.Rotation = 90
             table.insert(deco, ui.Image(ui.Assets.Icons.Glow, {Name = "GlowC", ImageTransparency = 0.55, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.38), Size = UDim2.fromScale(1.05, 1.15), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = color3FromRGB(110, 190, 255), Parent = ui5}))
 
-            for v124, v125 in {0.22, 0.5, 0.78} do
+            for v137, v138 in {0.22, 0.5, 0.78} do
                 local image7 = ui.Image
                 local beam = ui.Assets.Fx.Beam
-                local v128 = {Rotation = 180, Name = "Beam" .. v124, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(v125, 0)}
+                local v141 = {Rotation = 180, Name = "Beam" .. v137, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(v138, 0)}
                 local newUDim2 = UDim2.new
-                local v130 = v124 ~= 2 and 120 or 150
-                v128.Size = newUDim2(0, v130, 1, 0)
-                v128.ScaleType = Enum.ScaleType.Stretch
-                v128.ImageColor3 = color3FromRGB(160, 210, 255)
-                v128.ImageTransparency = v124 ~= 2 and 0.8 or 0.72
-                v128.Parent = ui5
-                table.insert(deco, image7(beam, v128))
+                local v143 = v137 ~= 2 and 120 or 150
+                v141.Size = newUDim2(0, v143, 1, 0)
+                v141.ScaleType = Enum.ScaleType.Stretch
+                v141.ImageColor3 = color3FromRGB(160, 210, 255)
+                v141.ImageTransparency = v137 ~= 2 and 0.8 or 0.72
+                v141.Parent = ui5
+                table.insert(deco, image7(beam, v141))
             end
         end
 
-        for _, v132 in deco do
-            if v132:IsA("ImageLabel") then
-                v132:SetAttribute("Tint", v132.ImageColor3)
-                v132:SetAttribute("BaseT", v132.ImageTransparency)
+        for _, v145 in deco do
+            if v145:IsA("ImageLabel") then
+                v145:SetAttribute("Tint", v145.ImageColor3)
+                v145:SetAttribute("BaseT", v145.ImageTransparency)
             end
         end
 
         local vpf = ui.new("ViewportFrame", {Name = "Scene", Size = UDim2.fromScale(1, 1), Ambient = color3FromRGB(140, 146, 160), LightColor = color3FromRGB(255, 246, 232), LightDirection = Vector3.new(-0.550000011920929, -0.699999988079071, 0.44999998807907104), ZIndex = 2, (ui.Corner(14)), Parent = ui5})
         local veil = ui.new("Frame", {Name = "Veil", Size = UDim2.fromScale(1, 1), BackgroundColor3 = color3FromRGB(16, 18, 24), BackgroundTransparency = 0.3, Visible = false, ZIndex = 3, (ui.Corner(14)), Parent = ui5})
         local scrim = ui.new("Frame", {Name = "Scrim", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.62), BackgroundColor3 = colors.Void, ZIndex = 3, (ui.Gradient(colors.Void, colors.Void, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.55, 0.55), NumberSequenceKeypoint.new(1, 0.12)}))), Parent = ui5})
-        local textSize = math.floor(v96.nameSize * (def.nameScale or 1))
+        local textSize = math.floor(v106.nameSize * (def.nameScale or 1))
         local newUi = ui.new
-        local v138 = {Name = "ModeName", ZIndex = 4, AnchorPoint = Vector2.new(0, 1)}
+        local v151 = {Name = "ModeName", ZIndex = 4, AnchorPoint = Vector2.new(0, 1)}
         local newUDim2 = UDim2.new
 
         if def.nameScale then
@@ -428,30 +520,32 @@ function v8.Init(a20)
             colors2 = colors
         end
 
-        v138.Position = newUDim2(0, 22, 1, colors2)
-        v138.Size = UDim2.new(1, -44, 0, textSize)
-        v138.Text = def.name
-        v138.FontFace = fonts.Display
-        v138.TextSize = textSize
-        v138.TextColor3 = colors2.Text
-        v138.TextXAlignment = Enum.TextXAlignment.Left
-        v138.TextYAlignment = Enum.TextYAlignment.Bottom
-        v138.Parent = ui5
-        local ui6 = newUi("TextLabel", v138)
+        v151.Position = newUDim2(0, 22, 1, colors2)
+        v151.Size = UDim2.new(1, -44, 0, textSize)
+        v151.Text = def.name
+        v151.FontFace = fonts.Display
+        v151.TextSize = textSize
+        v151.TextColor3 = colors2.Text
+        v151.TextXAlignment = Enum.TextXAlignment.Left
+        v151.TextYAlignment = Enum.TextYAlignment.Bottom
+        v151.Parent = ui5
+        local ui6 = newUi("TextLabel", v151)
         ui.TextStroke(colors2.Void, 2, 0.55).Parent = ui6
         local newUi2 = ui.new
-        local v142 = {Name = "Kicker", ZIndex = 4, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 25, 1, -textSize + 8), Size = UDim2.new(1, -50, 0, v96.kickerSize + 4), Text = def.kicker, FontFace = fonts.Heavy, TextSize = v96.kickerSize}
+        local v155 = {Name = "Kicker", ZIndex = 4, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 25, 1, -textSize + 8), Size = UDim2.new(1, -50, 0, v106.kickerSize + 4), Text = def.kicker, FontFace = fonts.Heavy, TextSize = v106.kickerSize}
 
-        if v98 then
+        if v108 then
             textColor3 = color3FromRGB(255, 206, 120)
+        elseif v107 then
+            textColor3 = color3FromRGB(255, 178, 170)
         else
-            textColor3 = if v97 then color3FromRGB(255, 178, 170) else color3FromRGB(150, 206, 255)
+            textColor3 = if v109 then color3FromRGB(150, 226, 216) else color3FromRGB(150, 206, 255)
         end
 
-        v142.TextColor3 = textColor3
-        v142.TextXAlignment = Enum.TextXAlignment.Left
-        v142.Parent = ui5
-        local ui7 = newUi2("TextLabel", v142)
+        v155.TextColor3 = textColor3
+        v155.TextXAlignment = Enum.TextXAlignment.Left
+        v155.Parent = ui5
+        local ui7 = newUi2("TextLabel", v155)
         ui.TextStroke(colors2.Void, 1.5, 0.5).Parent = ui7
         local newPill = ui.Pill("NEW", colors2.Gold, {Name = "New", Height = 26, TextSize = 15, ZIndex = 5, TextColor = colors2.TextDark, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 12), Parent = ui5})
         newPill.Visible = false
@@ -465,10 +559,8 @@ function v8.Init(a20)
             ui.new("TextLabel", {Name = "Text", Text = "LIMITED TIME", TextSize = 14, LayoutOrder = 2, ZIndex = 5, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, TextColor3 = colors.TextDark, Parent = parent2})
         end
 
-        local rewardText = nil
-
         if def.id ~= "gungame" then
-            ui2 = nil
+            ui2, rewardText = nil, nil
         else
             local color = Skins.Rarity("exclusive").color
             ui2 = ui.new("Frame", {Name = "Reward", Position = UDim2.fromOffset(12, 12), Size = udim2FromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, BackgroundColor3 = color:Lerp(colors2.Void, 0.35), ZIndex = 5, ui.Corner(theme.Radius.Pill), ui.Stroke(color:Lerp(Color3.new(1, 1, 1), 0.35), 1.5, 0.15), ui.Padding(0, 12, 0, 10), (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = ui5})
@@ -485,11 +577,11 @@ function v8.Init(a20)
             ui.new("TextLabel", {Name = "Text", Text = "RECOMMENDED", TextSize = 14, LayoutOrder = 2, ZIndex = 5, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = parent3})
         end
 
-        local v149 = v96.pad + v96.art + 16
-        local desc = ui.new("TextLabel", {Name = "Desc", TextWrapped = true, Position = udim2FromOffset(24, v149), Size = UDim2.new(1, -48, 0, (v96.descSize * 2) + 6), Text = def.desc, FontFace = fonts.SemiBold, TextSize = v96.descSize, TextColor3 = colors2.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = v105})
-        local chips = ui.new("Frame", {Name = "Chips", Position = udim2FromOffset(22, (v149 + (v96.descSize * 2)) + 16), Size = UDim2.new(1, -44, 0, v96.chipH), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = v105})
-        local _, roundsText = chip(chips, 1, ui.Image(ui.Assets.Icons.CrossedArrows, {Size = udim2FromOffset(18, 17), ImageColor3 = colors2.TextDim}), "", v96)
-        local ui8 = ui.new("Frame", {Name = "Play", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -v96.pad), Size = UDim2.new(1, v96.pad * -2, 0, v96.cta), Parent = v105})
+        local v161 = v106.pad + v106.art + 16
+        local desc = ui.new("TextLabel", {Name = "Desc", TextWrapped = true, Position = udim2FromOffset(24, v161), Size = UDim2.new(1, -48, 0, (v106.descSize * 2) + 6), Text = def.desc, FontFace = fonts.SemiBold, TextSize = v106.descSize, TextColor3 = colors2.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Parent = v116})
+        local chips = ui.new("Frame", {Name = "Chips", Position = udim2FromOffset(22, (v161 + (v106.descSize * 2)) + 16), Size = UDim2.new(1, -44, 0, v106.chipH), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = v116})
+        local _, roundsText = chip(chips, 1, ui.Image(ui.Assets.Icons.CrossedArrows, {Size = udim2FromOffset(18, 17), ImageColor3 = colors2.TextDim}), "", v106)
+        local ui8 = ui.new("Frame", {Name = "Play", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -v106.pad), Size = UDim2.new(1, v106.pad * -2, 0, v106.cta), Parent = v116})
         local ctaLip = ui.new("Frame", {Name = "Lip", Position = udim2FromOffset(0, 3), Size = UDim2.new(1, 0, 1, -3), BackgroundColor3 = buttonStyles.Dark.lip, (ui.Corner(14)), Parent = ui8})
         local parent4 = ui.new("Frame", {Name = "Face", Size = UDim2.new(1, 0, 1, -3), BackgroundColor3 = Color3.new(1, 1, 1), (ui.Corner(14)), Parent = ui8})
         local ctaGrad = ui.Gradient(buttonStyles.Dark.top, buttonStyles.Dark.bottom, 90)
@@ -498,7 +590,7 @@ function v8.Init(a20)
         local ctaStroke = ui.Stroke(buttonStyles.Dark.stroke, 1, 0.6)
         ctaStroke.Parent = parent4
         local ctaGlow = ui.new("Frame", {Name = "Glow", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, ZIndex = 3, (ui.Corner(14)), Parent = parent4})
-        local ctaLabel = ui.new("TextLabel", {Name = "Label", ZIndex = 2, Size = UDim2.fromScale(1, 1), Text = def.play, FontFace = fonts.Display, TextSize = v96.ctaText, TextColor3 = colors2.Text, Parent = parent4})
+        local ctaLabel = ui.new("TextLabel", {Name = "Label", ZIndex = 2, Size = UDim2.fromScale(1, 1), Text = def.play, FontFace = fonts.Display, TextSize = v106.ctaText, TextColor3 = colors2.Text, Parent = parent4})
         local ctaKey = ui.KeyCap(def.key, {Height = 28, TextSize = 17, Managed = true, ZIndex = 2, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Parent = parent4})
         local ui9 = ui.new("Frame", {Name = "Pad", ZIndex = 2, Visible = false, Size = UDim2.fromScale(1, 1), Parent = parent4})
         ui.PadCap(Enum.KeyCode.ButtonA, {Height = 30, ZIndex = 2, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -14, 0.5, 0), Parent = ui9})
@@ -517,7 +609,7 @@ function v8.Init(a20)
             index = index,
             btn = ui3,
             lift = ui4,
-            body = v105,
+            body = v116,
             glow = glow6,
             ring = ring,
             art = ui5,
@@ -553,15 +645,15 @@ function v8.Init(a20)
         }
     end
 
-    local v168 = {ForceField = true, Sound = true, BillboardGui = true, SurfaceGui = true, ProximityPrompt = true, Highlight = true, SelectionBox = true, ClickDetector = true, Fire = true, Smoke = true, Sparkles = true, BodyGyro = true, BodyPosition = true, BodyVelocity = true, AlignPosition = true, AlignOrientation = true, LinearVelocity = true, AngularVelocity = true, VectorForce = true}
+    local v180 = {ForceField = true, Sound = true, BillboardGui = true, SurfaceGui = true, ProximityPrompt = true, Highlight = true, SelectionBox = true, ClickDetector = true, Fire = true, Smoke = true, Sparkles = true, BodyGyro = true, BodyPosition = true, BodyVelocity = true, AlignPosition = true, AlignOrientation = true, LinearVelocity = true, AngularVelocity = true, VectorForce = true}
 
     local function snapshotCharacter()
         --[[
           name: snapshotCharacter
-          line: 651
+          line: 694
           upvalues:
             localPlayer (copy, index: 1)
-            v168 (copy, index: 2)
+            v180 (copy, index: 2)
         ]]
         local character = localPlayer.Character
 
@@ -579,7 +671,7 @@ function v8.Init(a20)
         local success, fighter = pcall(
             function()
                 --[[
-                  line: 658
+                  line: 701
                   upvalues:
                     character (copy, index: 1)
                 ]]
@@ -596,25 +688,33 @@ function v8.Init(a20)
             fighter:RemoveTag(tag)
         end
 
-        for v176 in fighter:GetAttributes() do
-            fighter:SetAttribute(v176, nil)
+        for v188 in fighter:GetAttributes() do
+            fighter:SetAttribute(v188, nil)
         end
 
         for _, descendant in fighter:GetDescendants() do
-            local v179
+            local v191
+            local v192 = false
 
             if descendant:IsA("ParticleEmitter") then
-                v179 = descendant:FindFirstAncestorOfClass("Accessory") == nil
+                v192 = true
             elseif descendant:IsA("Trail") then
-                v179 = descendant:FindFirstAncestorOfClass("Accessory") == nil
+                v192 = true
             elseif descendant:IsA("Beam") then
-                v179 = descendant:FindFirstAncestorOfClass("Accessory") == nil
+                v192 = true
             else
-                v179 = descendant:IsA("Light")
-                v179 = v179 and descendant:FindFirstAncestorOfClass("Accessory") == nil
+                v191 = descendant:IsA("Light")
+
+                if v191 then
+                    v192 = true
+                end
             end
 
-            if descendant:IsA("LuaSourceContainer") or descendant:IsA("Tool") or v168[descendant.ClassName] or v179 then
+            if v192 then
+                v191 = descendant:FindFirstAncestorOfClass("Accessory") == nil
+            end
+
+            if descendant:IsA("LuaSourceContainer") or descendant:IsA("Tool") or v180[descendant.ClassName] or v191 then
                 descendant:Destroy()
             else
                 for _, tag in descendant:GetTags() do
@@ -699,7 +799,7 @@ function v8.Init(a20)
         pcall(
             function()
                 --[[
-                  line: 708
+                  line: 751
                   upvalues:
                     humanoid (copy, index: 1)
                 ]]
@@ -709,13 +809,13 @@ function v8.Init(a20)
         humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
         humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
         humanoid.BreakJointsOnDeath = false
-        local v193 = fighter:FindFirstChild("HumanoidRootPart")
-        v193.Anchored = true
-        v193.Transparency = 1
-        v193 = fighter:FindFirstChild("TribesHull")
+        local v206 = fighter:FindFirstChild("HumanoidRootPart")
+        v206.Anchored = true
+        v206.Transparency = 1
+        v206 = fighter:FindFirstChild("TribesHull")
 
-        if v193 then
-            v193:Destroy()
+        if v206 then
+            v206:Destroy()
         end
 
         fighter.Name = "Fighter"
@@ -726,7 +826,7 @@ function v8.Init(a20)
     local function silhouette(parent, color)
         --[[
           name: silhouette
-          line: 725
+          line: 768
         ]]
         for _, descendant in parent:GetDescendants() do
             if descendant:IsA("Accessory")
@@ -750,7 +850,7 @@ function v8.Init(a20)
                     pcall(
                         function()
                             --[[
-                              line: 736
+                              line: 779
                               upvalues:
                                 descendant (copy, index: 1)
                             ]]
@@ -767,7 +867,7 @@ function v8.Init(a20)
     local function weapon(parent, childName, color, skin)
         --[[
           name: weapon
-          line: 746
+          line: 789
           upvalues:
             replicatedStorage (copy, index: 1)
             Skins (copy, index: 2)
@@ -775,9 +875,9 @@ function v8.Init(a20)
         local instance = replicatedStorage:FindFirstChild("Assets")
         instance = instance and instance:FindFirstChild("Weapons")
         local child = instance and instance:FindFirstChild(childName)
-        local v208 = parent:FindFirstChild("RightHand") or parent:FindFirstChild("Right Arm")
+        local v221 = parent:FindFirstChild("RightHand") or parent:FindFirstChild("Right Arm")
 
-        if not child or not v208 or not v208:IsA("BasePart") then
+        if not child or not v221 or not v221:IsA("BasePart") then
             return
         end
 
@@ -826,7 +926,7 @@ function v8.Init(a20)
                     pcall(
                         function()
                             --[[
-                              line: 778
+                              line: 821
                               upvalues:
                                 descendant (copy, index: 1)
                             ]]
@@ -864,11 +964,11 @@ function v8.Init(a20)
 
         local grip = Instance.new("Weld")
         grip.Name = "Grip"
-        grip.Part0 = v208
+        grip.Part0 = v221
         grip.Part1 = handle
-        local rightGripAttachment = v208:FindFirstChild("RightGripAttachment")
+        local rightGripAttachment = v221:FindFirstChild("RightGripAttachment")
         local rightGripAttachment2 = handle:FindFirstChild("RightGripAttachment")
-        grip.C0 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then rightGripAttachment.CFrame else CFrame.new(0, -v208.Size.Y / 2, 0) * CFrame.Angles(-1.5707963267948966, 0, 0)
+        grip.C0 = if rightGripAttachment and rightGripAttachment:IsA("Attachment") then rightGripAttachment.CFrame else CFrame.new(0, -v221.Size.Y / 2, 0) * CFrame.Angles(-1.5707963267948966, 0, 0)
         grip.C1 = if rightGripAttachment2 and rightGripAttachment2:IsA("Attachment") then rightGripAttachment2.CFrame else CFrame.identity
         grip.Parent = handle
         weapon.Name = "Weapon"
@@ -878,7 +978,7 @@ function v8.Init(a20)
     local function hold(parent, childName, tracks)
         --[[
           name: hold
-          line: 818
+          line: 861
           upvalues:
             replicatedStorage (copy, index: 1)
         ]]
@@ -897,21 +997,21 @@ function v8.Init(a20)
         pcall(
             function()
                 --[[
-                  line: 827
+                  line: 870
                   upvalues:
                     animator (copy, index: 1)
                     child (copy, index: 2)
                     tracks (copy, index: 3)
                 ]]
-                local v231 = animator:LoadAnimation(child)
-                v231.Looped = true
-                v231:Play(0)
-                table.insert(tracks, v231)
+                local v244 = animator:LoadAnimation(child)
+                v244.Looped = true
+                v244:Play(0)
+                table.insert(tracks, v244)
             end
         )
     end
 
-    local v232 = {
+    local v245 = {
         ["3v3"] = {
             eye = Vector3.new(0.800000011920929, 3.0999999046325684, -15.5),
             target = Vector3.new(0, 3.75, 1.399999976158142),
@@ -919,6 +1019,7 @@ function v8.Init(a20)
             fighters = {{at = Vector3.new(3.9000000953674316, 3, 3.4000000953674316), yaw = -24, item = "spear", anim = "Hold_Spear", look = color3FromRGB(38, 86, 160)}, {at = Vector3.new(-3.9000000953674316, 3, 3.200000047683716), yaw = 28, item = "battle_axe", anim = "Hold_Heavy", look = color3FromRGB(38, 86, 160)}, {look = "you", at = Vector3.new(0, 3, 0), yaw = 12, item = "bronze_sword", anim = "Hold_Sword"}}
         },
         ["1v1"] = {eye = Vector3.new(0, 3.299999952316284, -15.600000381469727), target = Vector3.new(0, 3.799999952316284, 0.5), fov = 30, fighters = {{at = Vector3.new(-2.549999952316284, 3, 1), yaw = -32, item = "battle_axe", anim = "Hold_Heavy", look = color3FromRGB(84, 18, 28)}, {look = "you", at = Vector3.new(2.700000047683716, 3, 0), yaw = 40, item = "bronze_sword", anim = "Hold_Sword"}}},
+        ["2v2"] = {eye = Vector3.new(0.4000000059604645, 3.200000047683716, -15.199999809265137), target = Vector3.new(-0.30000001192092896, 3.75, 1), fov = 30, fighters = {{at = Vector3.new(-2.299999952316284, 3, 2), yaw = 22, item = "spear", anim = "Hold_Spear", look = color3FromRGB(38, 86, 160)}, {look = "you", at = Vector3.new(1.5, 3, 0), yaw = 16, item = "bronze_sword", anim = "Hold_Sword"}}},
         gungame = {
             eye = Vector3.new(0.20000000298023224, 4.599999904632568, -17),
             target = Vector3.new(0, 4, 3.4000000953674316),
@@ -936,17 +1037,17 @@ function v8.Init(a20)
     local character = nil
     local hasAppearanceLoaded = false
 
-    local function clearScene(a236)
+    local function clearScene(a249)
         --[[
           name: clearScene
-          line: 881
+          line: 935
         ]]
-        if const scene = a236.scene then
+        if const scene = a249.scene then
             for _, track in scene.tracks do
                 pcall(
                     function()
                         --[[
-                          line: 885
+                          line: 939
                           upvalues:
                             track (copy, index: 1)
                         ]]
@@ -957,37 +1058,37 @@ function v8.Init(a20)
 
             scene.wm:Destroy()
             scene.cam:Destroy()
-            a236.scene = nil
+            a249.scene = nil
         end
     end
 
-    local function buildScene(a241)
+    local function buildScene(a254)
         --[[
           name: buildScene
-          line: 894
+          line: 948
           upvalues:
             clearScene (copy, index: 1)
-            v232 (copy, index: 2)
+            v245 (copy, index: 2)
             snapshotCharacter (copy, index: 3)
             silhouette (copy, index: 4)
             weapon (copy, index: 5)
             theme (copy, index: 6)
             hold (copy, index: 7)
         ]]
-        clearScene(a241)
-        local v242 = v232[a241.def.id]
-        if not v242 then
+        clearScene(a254)
+        local v255 = v245[a254.def.id]
+        if not v255 then
             return false
         end
 
         local worldModel = Instance.new("WorldModel")
-        worldModel.Parent = a241.vpf
+        worldModel.Parent = a254.vpf
         local tracks = {}
-        local v245 = false
+        local v258 = false
 
-        for _, fighter in v242.fighters do
+        for _, fighter in v255.fighters do
             if const parent = snapshotCharacter() then
-                v245 = true
+                v258 = true
 
                 if fighter.look ~= "you" then
                     silhouette(parent, fighter.look)
@@ -1003,33 +1104,33 @@ function v8.Init(a20)
         end
 
         local camera = Instance.new("Camera")
-        camera.FieldOfView = v242.fov
-        camera.CFrame = CFrame.lookAt(v242.eye, v242.target)
-        camera.Parent = a241.vpf
-        a241.vpf.CurrentCamera = camera
-        a241.scene = {built = true, vpf = a241.vpf, wm = worldModel, cam = camera, target = v242.target, eye = v242.eye, phase = a241.index * 1.7, tracks = tracks}
+        camera.FieldOfView = v255.fov
+        camera.CFrame = CFrame.lookAt(v255.eye, v255.target)
+        camera.Parent = a254.vpf
+        a254.vpf.CurrentCamera = camera
+        a254.scene = {built = true, vpf = a254.vpf, wm = worldModel, cam = camera, target = v255.target, eye = v255.eye, phase = a254.index * 1.7, tracks = tracks}
 
-        return v245
+        return v258
     end
 
     local function ensureScenes()
         --[[
           name: ensureScenes
-          line: 926
+          line: 980
           upvalues:
             localPlayer (copy, index: 1)
             character (ref,  index: 2)
             hasAppearanceLoaded (ref,  index: 3)
-            v75 (copy, index: 4)
+            v84 (copy, index: 4)
             buildScene (copy, index: 5)
         ]]
         local character2 = localPlayer.Character
         local hasAppearanceLoaded2 = localPlayer:HasAppearanceLoaded()
 
-        if character2 == character and (hasAppearanceLoaded or not hasAppearanceLoaded2) and v75[1] and v75[1].scene then
-            for _, v256 in v75 do
-                if v256.scene then
-                    for _, track in v256.scene.tracks do
+        if character2 == character and (hasAppearanceLoaded or not hasAppearanceLoaded2) and v84[1] and v84[1].scene then
+            for _, v269 in v84 do
+                if v269.scene then
+                    for _, track in v269.scene.tracks do
                         if not track.IsPlaying then
                             track:Play(0)
                         end
@@ -1047,15 +1148,15 @@ function v8.Init(a20)
         character = character2
         hasAppearanceLoaded = hasAppearanceLoaded2
 
-        for _, v260 in v75 do
-            buildScene(v260)
+        for _, v273 in v84 do
+            buildScene(v273)
         end
     end
 
     localPlayer.CharacterAdded:Connect(
         function()
             --[[
-              line: 950
+              line: 1004
               upvalues:
                 character (ref, index: 1)
             ]]
@@ -1063,92 +1164,84 @@ function v8.Init(a20)
         end
     )
 
-    local function paintCta(a262, a263: boolean, visible: boolean)
+    local function paintCta(a275, a276: boolean, visible: boolean)
         --[[
           name: paintCta
-          line: 955
+          line: 1009
           upvalues:
             buttonStyles (copy, index: 1)
             ui (copy, index: 2)
         ]]
-        local v265
+        local v278
 
         if visible then
-            v265 = buttonStyles.Disabled
+            v278 = buttonStyles.Disabled
         else
-            v265 = if a263 then buttonStyles.Primary else buttonStyles.Dark
+            v278 = if a276 then buttonStyles.Primary else buttonStyles.Dark
         end
 
-        a262.ctaGrad.Color = ColorSequence.new(v265.top, v265.bottom)
-        a262.ctaLip.BackgroundColor3 = v265.lip
-        a262.ctaStroke.Color = v265.stroke
-        a262.ctaLabel.TextColor3 = v265.text
-        a262.ctaLabel.Visible = not visible
-        a262.ctaKey.Visible = not visible and not ui.Touch and not ui.Gamepad
-        a262.ctaPad.Visible = a263 and not visible
-        a262.lockRow.Visible = visible
+        a275.ctaGrad.Color = ColorSequence.new(v278.top, v278.bottom)
+        a275.ctaLip.BackgroundColor3 = v278.lip
+        a275.ctaStroke.Color = v278.stroke
+        a275.ctaLabel.TextColor3 = v278.text
+        a275.ctaLabel.Visible = not visible
+        a275.ctaKey.Visible = not visible and not ui.Touch and not ui.Gamepad
+        a275.ctaPad.Visible = a276 and not visible
+        a275.lockRow.Visible = visible
     end
 
     local function paint()
         --[[
           name: paint
-          line: 967
+          line: 1021
           upvalues:
             ui2 (ref,  index: 1)
             SettingsStore (copy, index: 2)
-            v12 (copy, index: 3)
-            v75 (copy, index: 4)
-            state (copy, index: 5)
-            a20 (copy, index: 6)
-            focus (ref,  index: 7)
-            Config (ref,  index: 8)
+            v13 (copy, index: 3)
+            v84 (copy, index: 4)
+            lockReason (copy, index: 5)
+            focus (ref,  index: 6)
+            Config (ref,  index: 7)
+            state (copy, index: 8)
             paintCta (copy, index: 9)
             color3FromRGB (copy, index: 10)
             colors (copy, index: 11)
             Skins (copy, index: 12)
-            ui6 (ref,  index: 13)
-            ui7 (ref,  index: 14)
-            v72 (ref,  index: 15)
-            v73 (ref,  index: 16)
+            a21 (copy, index: 13)
+            ui6 (ref,  index: 14)
+            ui7 (ref,  index: 15)
+            v81 (ref,  index: 16)
+            v82 (ref,  index: 17)
         ]]
         if not ui2 then
             return
         end
 
         local flooredValue = math.floor((SettingsStore.Get("modeSel")))
-        local v268 = bit32.btest(flooredValue, 8) and "gungame" or bit32.btest(flooredValue, 1) and "1v1" or "3v3"
-        local v269 = false
+        local v281 = bit32.btest(flooredValue, 8) and "gungame"
+            or bit32.btest(flooredValue, 16) and "2v2"
+            or bit32.btest(flooredValue, 1) and "1v1"
+            or "3v3"
+        local v282 = false
 
-        for _, v271 in v12 do
-            if v271.id == v268 then
-                v269 = true
+        for _, v284 in v13 do
+            if v284.id == v281 then
+                v282 = true
                 break
             end
         end
 
-        local v272 = not v269 and "3v3" or v268
-        local v273 = bit32.btest(math.floor((SettingsStore.Get("modeSel"))), 4)
+        local v285 = not v282 and "3v3" or v281
+        local v286 = bit32.btest(math.floor((SettingsStore.Get("modeSel"))), 32)
         local number
 
-        for _, v276 in v75 do
-            local v277
+        for _, v289 in v84 do
             local text
-            local id = v276.def.id
-
-            if id ~= "1v1" and id ~= "gungame" then
-                v277 = nil
-            elseif state.Get("Duel") == true then
-                local v280 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                v277 = 2 <= v280
-                    and (id ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1" or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                    or nil
-            else
-                v277 = "PLAY 3 MATCHES FIRST"
-            end
-
-            local visible = v277 ~= nil
-            local v282 = v276.index == focus
-            local roundsText = v276.roundsText
+            local id = v289.def.id
+            local v292 = lockReason(id)
+            local visible = v292 ~= nil
+            local v294 = v289.index == focus
+            local roundsText = v289.roundsText
 
             if id == "gungame" then
                 text = "FREE FOR ALL  ·  6 PLAYERS"
@@ -1156,7 +1249,7 @@ function v8.Init(a20)
                 local modes
                 local mode
                 local mode2
-                local v287
+                local v299
                 local stringFormat = string.format
 
                 if type(Config) == "table" then
@@ -1180,42 +1273,42 @@ function v8.Init(a20)
                 number = tonumber((mode2 and mode2.roundsToWin))
 
                 if number then
-                    v287 = number
+                    v299 = number
                 else
-                    v287 = state.DEFAULT_ROUNDS_TO_WIN
+                    v299 = state.DEFAULT_ROUNDS_TO_WIN
                 end
 
-                text = stringFormat("FIRST TO %d", (math.clamp(math.floor(v287), 1, 9)))
+                text = stringFormat("FIRST TO %d", (math.clamp(math.floor(v299), 1, 9)))
             end
 
             roundsText.Text = text
-            v276.lockText.Text = v277 or ""
-            paintCta(v276, v282, visible)
-            v276.vpf.ImageColor3 = if visible then color3FromRGB(150, 154, 164) else Color3.new(1, 1, 1)
-            v276.veil.Visible = visible
+            v289.lockText.Text = v292 or ""
+            paintCta(v289, v294, visible)
+            v289.vpf.ImageColor3 = if visible then color3FromRGB(150, 154, 164) else Color3.new(1, 1, 1)
+            v289.veil.Visible = visible
 
-            for _, v290 in v276.deco do
-                if v290:IsA("ImageLabel") then
-                    local v291
+            for _, v302 in v289.deco do
+                if v302:IsA("ImageLabel") then
+                    local v303
 
                     if visible then
-                        v291 = color3FromRGB(120, 124, 136)
+                        v303 = color3FromRGB(120, 124, 136)
                     else
-                        v291 = v290:GetAttribute("Tint") or v290.ImageColor3
+                        v303 = v302:GetAttribute("Tint") or v302.ImageColor3
                     end
 
-                    v290.ImageColor3 = v291
+                    v302.ImageColor3 = v303
                 end
             end
 
-            v276.name.TextColor3 = if visible then colors.TextDim else colors.Text
-            v276.topPill.Visible = id == v272 and not visible
-            v276.newPill.Visible = id == "1v1" and not v273 and not visible
-            v276.ring.Color = if visible then colors.TextMuted else colors.Accent
+            v289.name.TextColor3 = if visible then colors.TextDim else colors.Text
+            v289.topPill.Visible = id == v285 and not visible
+            v289.newPill.Visible = id == "2v2" and not v286 and not visible
+            v289.ring.Color = if visible then colors.TextMuted else colors.Accent
 
-            if const rewardText = v276.rewardText then
+            if const rewardText = v289.rewardText then
                 local wins = Skins.GUNGAME_REWARD.wins
-                local skins = a20.Skins
+                local skins = a21.Skins
                 local skins2 = skins
                 local _
 
@@ -1223,60 +1316,60 @@ function v8.Init(a20)
                     _ = skins.Owns(Skins.GUNGAME_REWARD.skin)
                 end
 
-                local v297 = not skins and 0 or math.min(skins.GunWins(), wins)
+                local v309 = not skins and 0 or math.min(skins.GunWins(), wins)
                 rewardText.Text = id and "CHAMPION SKIN UNLOCKED"
-                    or string.format("WIN %d GAMES  ·  LIMITED SKIN  <font color=\"#FFE28C\">%d/%d</font>", wins, v297, wins)
+                    or string.format("WIN %d GAMES  ·  LIMITED SKIN  <font color=\"#FFE28C\">%d/%d</font>", wins, v309, wins)
             end
         end
 
-        if ui6 and ui7 and v72 then
-            local v298 = 0.5 < SettingsStore.Get("mmRanked")
-            ui7.Text = v298 and "RANKED" or "UNRANKED"
-            ui7.TextColor3 = if v298 then colors.Text else colors.TextDim
-            v72:Set(v298)
+        if ui6 and ui7 and v81 then
+            local v310 = 0.5 < SettingsStore.Get("mmRanked")
+            ui7.Text = v310 and "RANKED" or "UNRANKED"
+            ui7.TextColor3 = if v310 then colors.Text else colors.TextDim
+            v81:Set(v310)
 
-            if v73 and v73:IsA("ImageLabel") then
-                v73.ImageTransparency = v298 and 0 or 0.6
+            if v82 and v82:IsA("ImageLabel") then
+                v82.ImageTransparency = v310 and 0 or 0.6
             end
 
             if const uiStroke = ui6:FindFirstChildOfClass("UIStroke") then
-                uiStroke.Color = if v298 then colors.Accent else colors.Stroke
-                uiStroke.Transparency = v298 and 0.55 or 0.86
+                uiStroke.Color = if v310 then colors.Accent else colors.Stroke
+                uiStroke.Transparency = v310 and 0.55 or 0.86
             end
         end
     end
 
-    local function setFocus(a301, a302: boolean?)
+    local function setFocus(a313, a314: boolean?)
         --[[
           name: setFocus
-          line: 1019
+          line: 1073
           upvalues:
-            v75 (copy, index: 1)
+            v84 (copy, index: 1)
             focus (ref,  index: 2)
             ui (copy, index: 3)
-            a20 (copy, index: 4)
+            a21 (copy, index: 4)
             paint (copy, index: 5)
             open2 (ref,  index: 6)
             guiService (copy, index: 7)
         ]]
-        local clampedValue = math.clamp(a301, 1, #v75)
+        local clampedValue = math.clamp(a313, 1, #v84)
 
         if clampedValue ~= focus then
             focus = clampedValue
 
             if not ui.Touch then
-                a20.Sounds.Play("Hover")
+                a21.Sounds.Play("Hover")
             end
 
             paint()
 
             if ui.Gamepad
-                and not a302
+                and not a314
                 and open2
-                and v75[clampedValue]
-                and guiService.SelectedObject ~= v75[clampedValue].btn
+                and v84[clampedValue]
+                and guiService.SelectedObject ~= v84[clampedValue].btn
             then
-                guiService.SelectedObject = v75[clampedValue].btn
+                guiService.SelectedObject = v84[clampedValue].btn
             end
         end
     end
@@ -1284,143 +1377,133 @@ function v8.Init(a20)
     local function layout()
         --[[
           name: layout
-          line: 1036
+          line: 1090
           upvalues:
             ui2 (ref,  index: 1)
             ui4 (ref,  index: 2)
             ui5 (ref,  index: 3)
             scaleObj (ref,  index: 4)
             geo (copy, index: 5)
-            v12 (copy, index: 6)
+            v13 (copy, index: 6)
             udim2FromOffset (copy, index: 7)
             ui (copy, index: 8)
             parent (ref,  index: 9)
-            v75 (copy, index: 10)
+            v84 (copy, index: 10)
         ]]
         if not ui2 or not ui4 or not ui5 or not scaleObj then
             return
         end
 
-        local v305 = geo()
-        local v306 = #v12 * v305.W + (#v12 - 1) * v305.gap
-        local v307 = v305.headH + v305.headGap + v305.H
-        ui4.Size = udim2FromOffset(v306, v307)
-        local v308 = ui.CanvasSize()
-        local v309 = ui.TopInset()
-        local scale = math.min(1, (v308.X - 32) / v306, ((v308.Y - v309) - 16) / (v307 + 14))
+        local v317 = geo()
+        local v318 = #v13 * v317.W + (#v13 - 1) * v317.gap
+        local v319 = v317.headH + v317.headGap + v317.H
+        ui4.Size = udim2FromOffset(v318, v319)
+        local v320 = ui.CanvasSize()
+        local v321 = ui.TopInset()
+        local scale = math.min(1, (v320.X - 32) / v318, ((v320.Y - v321) - 16) / (v319 + 14))
         scaleObj.Scale = scale
-        local v311 = math.max(v308.Y / 2, (v309 + 8) + ((v307 * scale) / 2))
-        ui4.Position = UDim2.new(0.5, 0, 0, (math.floor(v311)))
-        ui5.Size = UDim2.new(1, 0, 0, v305.headH)
+        local v323 = math.max(v320.Y / 2, (v321 + 8) + ((v319 * scale) / 2))
+        ui4.Position = UDim2.new(0.5, 0, 0, (math.floor(v323)))
+        ui5.Size = UDim2.new(1, 0, 0, v317.headH)
 
         if parent then
-            parent.TextSize = v305.titleSize
+            parent.TextSize = v317.titleSize
         end
 
-        for v312, v313 in v75 do
-            v313.btn.Size = udim2FromOffset(v305.W, v305.H)
-            v313.btn.Position = udim2FromOffset((v312 - 1) * (v305.W + v305.gap), v305.headH + v305.headGap)
+        for v324, v325 in v84 do
+            v325.btn.Size = udim2FromOffset(v317.W, v317.H)
+            v325.btn.Position = udim2FromOffset((v324 - 1) * (v317.W + v317.gap), v317.headH + v317.headGap)
         end
     end
 
     local function close()
         --[[
           name: close
-          line: 1061
+          line: 1115
           upvalues:
             menuManager (copy, index: 1)
         ]]
         menuManager.Close("Mode")
     end
 
-    local function pick(a316: number)
+    local function pick(a328: number)
         --[[
           name: pick
-          line: 1065
+          line: 1119
           upvalues:
-            v75 (copy, index: 1)
-            v80 (ref,  index: 2)
+            v84 (copy, index: 1)
+            v89 (ref,  index: 2)
             open2 (ref,  index: 3)
-            state (copy, index: 4)
-            a20 (copy, index: 5)
+            lockReason (copy, index: 4)
+            a21 (copy, index: 5)
             ui (copy, index: 6)
             setFocus (copy, index: 7)
             SettingsStore (copy, index: 8)
             udim2FromOffset (copy, index: 9)
             menuManager (copy, index: 10)
         ]]
-        local v317 = v75[a316]
+        local v329 = v84[a328]
 
-        if not v317 or v80 or not open2 then
+        if not v329 or v89 or not open2 then
             return
         end
 
-        local v318
-        local id = v317.def.id
+        local id = v329.def.id
 
-        if id ~= "1v1" and id ~= "gungame" then
-            v318 = nil
-        elseif state.Get("Duel") == true then
-            local v320 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-            v318 = 2 <= v320
-                and (id ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1" or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                or nil
-        else
-            v318 = "PLAY 3 MATCHES FIRST"
-        end
-
-        if v318 then
-            a20.Sounds.Play("Error")
-            ui.Shake(v317.lift, 7)
-            ui.Bump(v317.lockRow, 0.08)
+        if lockReason(id) then
+            a21.Sounds.Play("Error")
+            ui.Shake(v329.lift, 7)
+            ui.Bump(v329.lockRow, 0.08)
 
             return
         end
 
-        if not a20.LobbyHud or not a20.LobbyHud.Queue then
+        if not a21.LobbyHud or not a21.LobbyHud.Queue then
             return
         end
 
-        v80 = true
-        setFocus(a316)
-        local v321 = bit32.band(math.floor((SettingsStore.Get("modeSel"))), 4294967286)
+        v89 = true
+        setFocus(a328)
+        local v331 = bit32.band(math.floor((SettingsStore.Get("modeSel"))), 4294967270)
 
         if id == "1v1" then
-            v321 = bit32.bor(v321, 1, 4)
+            v331 = bit32.bor(v331, 1, 4)
+        elseif id == "2v2" then
+            v331 = bit32.bor(v331, 16, 32)
         elseif id == "gungame" then
-            v321 = bit32.bor(v321, 8)
+            v331 = bit32.bor(v331, 8)
         end
 
-        if v321 ~= math.floor((SettingsStore.Get("modeSel"))) then
-            SettingsStore.Set("modeSel", v321, true)
+        if v331 ~= math.floor((SettingsStore.Get("modeSel"))) then
+            SettingsStore.Set("modeSel", v331, true)
         end
 
         local udim2 = UDim2.new()
-        ui.Tween(v317.lift, TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = udim2 + udim2FromOffset(0, 5)})
-        v317.ctaGlow.BackgroundTransparency = 0.55
-        local v323 = {BackgroundTransparency = 1}
-        ui.Tween(v317.ctaGlow, TweenInfo.new(0.3, Enum.EasingStyle.Quad), v323)
+        ui.Tween(v329.lift, TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = udim2 + udim2FromOffset(0, 5)})
+        v329.ctaGlow.BackgroundTransparency = 0.55
+        local v333 = {BackgroundTransparency = 1}
+        ui.Tween(v329.ctaGlow, TweenInfo.new(0.3, Enum.EasingStyle.Quad), v333)
 
         task.delay(
             0.11,
             function()
                 --[[
-                  line: 1095
+                  line: 1151
                   upvalues:
-                    v80 (ref,  index: 1)
+                    v89 (ref,  index: 1)
                     open2 (ref,  index: 2)
                     menuManager (copy, index: 3)
-                    a20 (copy, index: 4)
+                    a21 (copy, index: 4)
                     id (copy, index: 5)
                 ]]
-                v80 = false
+                v89 = false
 
                 if open2 then
                     menuManager.Close("Mode")
                 end
 
-                if a20.LobbyHud.CanPlay == nil or a20.LobbyHud.CanPlay() then
-                    a20.LobbyHud.Queue(id)
+                if a21.LobbyHud.CanPlay == nil or a21.LobbyHud.CanPlay() then
+                    a21.LobbyHud.Queue(id)
                 end
             end
         )
@@ -1429,18 +1512,18 @@ function v8.Init(a20)
     local function build()
         --[[
           name: build
-          line: 1107
+          line: 1163
           upvalues:
             geo (copy, index: 1)
             ui2 (ref,  index: 2)
             ui (copy, index: 3)
-            a20 (copy, index: 4)
+            a21 (copy, index: 4)
             ui3 (ref,  index: 5)
             colors (copy, index: 6)
             selectionImageObject (ref,  index: 7)
             ui4 (ref,  index: 8)
             udim2FromOffset (copy, index: 9)
-            v12 (copy, index: 10)
+            v13 (copy, index: 10)
             scaleObj (ref,  index: 11)
             ui5 (ref,  index: 12)
             parent (ref,  index: 13)
@@ -1449,38 +1532,38 @@ function v8.Init(a20)
             close2 (ref,  index: 16)
             ui6 (ref,  index: 17)
             theme (copy, index: 18)
-            v73 (ref,  index: 19)
+            v82 (ref,  index: 19)
             RankArt (copy, index: 20)
             ui7 (ref,  index: 21)
-            v72 (ref,  index: 22)
+            v81 (ref,  index: 22)
             SettingsStore (copy, index: 23)
             paint (copy, index: 24)
             makeCard (copy, index: 25)
-            v75 (copy, index: 26)
+            v84 (copy, index: 26)
             setFocus (copy, index: 27)
-            v80 (ref,  index: 28)
-            state (copy, index: 29)
+            v89 (ref,  index: 28)
+            lockReason (copy, index: 29)
             pick (copy, index: 30)
             timestamp (ref,  index: 31)
             menuManager (copy, index: 32)
             guiService (copy, index: 33)
-            v77 (ref,  index: 34)
+            v86 (ref,  index: 34)
             layout (copy, index: 35)
         ]]
-        local v325 = geo()
-        ui2 = ui.new("Frame", {Name = "ModeSelect", Visible = false, Size = UDim2.fromScale(1, 1), Parent = a20.Canvas.Menus})
+        local v335 = geo()
+        ui2 = ui.new("Frame", {Name = "ModeSelect", Visible = false, Size = UDim2.fromScale(1, 1), Parent = a21.Canvas.Menus})
         local parent2 = ui2
         ui3 = ui.new("TextButton", {Name = "ModeSelectBackdrop", BackgroundTransparency = 1, Modal = true, Selectable = false, Visible = false, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = ui.BackdropCanvas
             or parent2})
         selectionImageObject = ui.new("Frame", {Name = "NoRing", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1)})
-        ui4 = ui.new("Frame", {Name = "Holder", Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset((#v12 * v325.W) + ((#v12 - 1) * v325.gap), v325.headH + v325.headGap + v325.H), Parent = parent2})
+        ui4 = ui.new("Frame", {Name = "Holder", Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset((#v13 * v335.W) + ((#v13 - 1) * v335.gap), v335.headH + v335.headGap + v335.H), Parent = parent2})
         local parent3 = ui4
         scaleObj = ui.GetScaleObj(parent3, "FitScale")
 
         pcall(
             function()
                 --[[
-                  line: 1132
+                  line: 1188
                   upvalues:
                     parent3 (copy, index: 1)
                 ]]
@@ -1490,25 +1573,25 @@ function v8.Init(a20)
             end
         )
 
-        ui5 = ui.new("Frame", {Name = "Header", Size = UDim2.new(1, 0, 0, v325.headH), Parent = parent3})
+        ui5 = ui.new("Frame", {Name = "Header", Size = UDim2.new(1, 0, 0, v335.headH), Parent = parent3})
         local parent4 = ui5
-        parent = ui.new("TextLabel", {Name = "Title", Text = "SELECT MODE", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 4, 0.5, 0), Size = UDim2.new(0.5, 0, 1, 0), FontFace = fonts.Display, TextSize = v325.titleSize, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent4})
+        parent = ui.new("TextLabel", {Name = "Title", Text = "SELECT MODE", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 4, 0.5, 0), Size = UDim2.new(0.5, 0, 1, 0), FontFace = fonts.Display, TextSize = v335.titleSize, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent4})
         ui.TextStroke(colors.Void, 1.5, 0.5).Parent = parent
-        local v329 = ui.WindowCloseSize()
+        local v339 = ui.WindowCloseSize()
 
         local function makeClose()
             --[[
               name: makeClose
-              line: 1155
+              line: 1211
               upvalues:
                 ui (copy, index: 1)
                 udim2FromOffset (copy, index: 2)
-                v329 (ref,  index: 3)
+                v339 (ref,  index: 3)
                 colors (copy, index: 4)
                 parent4 (copy, index: 5)
                 close (copy, index: 6)
             ]]
-            return ui.IconButton({Name = "Close", IconName = "cross", Sound = "Close", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = udim2FromOffset(v329, v329), Color = colors.Raised, HoverColor = colors.Danger, Parent = parent4, OnClick = close})
+            return ui.IconButton({Name = "Close", IconName = "cross", Sound = "Close", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = udim2FromOffset(v339, v339), Color = colors.Raised, HoverColor = colors.Danger, Parent = parent4, OnClick = close})
         end
 
         close2 = makeClose()
@@ -1516,10 +1599,10 @@ function v8.Init(a20)
         ui.TouchChanged:Connect(
             function()
                 --[[
-                  line: 1170
+                  line: 1226
                   upvalues:
                     close2 (ref,  index: 1)
-                    v329 (ref,  index: 2)
+                    v339 (ref,  index: 2)
                     ui (copy, index: 3)
                     makeClose (copy, index: 4)
                 ]]
@@ -1527,7 +1610,7 @@ function v8.Init(a20)
                     close2:Destroy()
                 end
 
-                v329 = ui.WindowCloseSize()
+                v339 = ui.WindowCloseSize()
                 close2 = makeClose()
             end
         )
@@ -1537,8 +1620,8 @@ function v8.Init(a20)
             {
                 Name = "Ranked",
                 AnchorPoint = Vector2.new(1, 0.5),
-                Position = UDim2.new(1, -(v329 + 14), 0.5, 0),
-                Size = udim2FromOffset(0, (math.min(v329, 52))),
+                Position = UDim2.new(1, -(v339 + 14), 0.5, 0),
+                Size = udim2FromOffset(0, (math.min(v339, 52))),
                 AutomaticSize = Enum.AutomaticSize.X,
                 BackgroundColor3 = colors.Panel,
                 BackgroundTransparency = 0.15,
@@ -1551,35 +1634,35 @@ function v8.Init(a20)
             }
         )
         local parent5 = ui6
-        v73 = RankArt.Trophy(24, {LayoutOrder = 1, Parent = parent5})
+        v82 = RankArt.Trophy(24, {LayoutOrder = 1, Parent = parent5})
         ui7 = ui.new("TextLabel", {Name = "Title", Text = "RANKED", TextSize = 18, LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, TextColor3 = colors.Text, Parent = parent5})
-        v72 = ui.Switch({Width = 50, LayoutOrder = 3, Parent = parent5})
+        v81 = ui.Switch({Width = 50, LayoutOrder = 3, Parent = parent5})
 
         parent5.Activated:Connect(
             function()
                 --[[
-                  line: 1207
+                  line: 1263
                   upvalues:
-                    a20 (copy, index: 1)
+                    a21 (copy, index: 1)
                     SettingsStore (copy, index: 2)
                     paint (copy, index: 3)
                 ]]
-                a20.Sounds.Play("Click")
+                a21.Sounds.Play("Click")
                 local set = SettingsStore.Set
-                local v333 = 0.5 < SettingsStore.Get("mmRanked") and 0 or 1
-                set("mmRanked", v333, "now")
+                local v343 = 0.5 < SettingsStore.Get("mmRanked") and 0 or 1
+                set("mmRanked", v343, "now")
                 paint()
             end
         )
 
-        for index, def in v12 do
+        for index, def in v13 do
             local card = makeCard(def, index, parent3)
-            v75[index] = card
+            v84[index] = card
 
             card.btn.MouseEnter:Connect(
                 function()
                     --[[
-                      line: 1216
+                      line: 1272
                       upvalues:
                         card (copy, index: 1)
                         ui (copy, index: 2)
@@ -1597,7 +1680,7 @@ function v8.Init(a20)
             card.btn.MouseLeave:Connect(
                 function()
                     --[[
-                      line: 1222
+                      line: 1278
                       upvalues:
                         card (copy, index: 1)
                     ]]
@@ -1608,35 +1691,17 @@ function v8.Init(a20)
             card.btn.MouseButton1Down:Connect(
                 function()
                     --[[
-                      line: 1225
+                      line: 1281
                       upvalues:
-                        v80 (ref,  index: 1)
-                        def (copy, index: 2)
-                        state (copy, index: 3)
-                        a20 (copy, index: 4)
-                        ui (copy, index: 5)
-                        card (copy, index: 6)
-                        udim2FromOffset (copy, index: 7)
+                        v89 (ref,  index: 1)
+                        lockReason (copy, index: 2)
+                        def (copy, index: 3)
+                        ui (copy, index: 4)
+                        card (copy, index: 5)
+                        udim2FromOffset (copy, index: 6)
                     ]]
-                    if not v80 then
-                        local v337
-                        local id = def.id
-
-                        if id ~= "1v1" and id ~= "gungame" then
-                            v337 = nil
-                        elseif state.Get("Duel") == true then
-                            local v339 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                            v337 = 2 <= v339
-                                and (id ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1"
-                                    or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                                or nil
-                        else
-                            v337 = "PLAY 3 MATCHES FIRST"
-                        end
-
-                        if not v337 then
-                            ui.Tween(card.lift, TweenInfo.new(0.06, Enum.EasingStyle.Quad), {Position = udim2FromOffset(0, 3)})
-                        end
+                    if not v89 and not lockReason(def.id) then
+                        ui.Tween(card.lift, TweenInfo.new(0.06, Enum.EasingStyle.Quad), {Position = udim2FromOffset(0, 3)})
                     end
                 end
             )
@@ -1644,14 +1709,14 @@ function v8.Init(a20)
             card.btn.MouseButton1Up:Connect(
                 function()
                     --[[
-                      line: 1230
+                      line: 1286
                       upvalues:
-                        v80 (ref,  index: 1)
+                        v89 (ref,  index: 1)
                         ui (copy, index: 2)
                         card (copy, index: 3)
                         theme (copy, index: 4)
                     ]]
-                    if not v80 then
+                    if not v89 then
                         ui.Tween(card.lift, theme.Tween.PopSmall, {Position = UDim2.new()})
                     end
                 end
@@ -1660,7 +1725,7 @@ function v8.Init(a20)
             card.btn.Activated:Connect(
                 function()
                     --[[
-                      line: 1235
+                      line: 1291
                       upvalues:
                         pick (copy, index: 1)
                         index (copy, index: 2)
@@ -1670,20 +1735,20 @@ function v8.Init(a20)
             )
         end
 
-        local v340 = false
+        local v347 = false
         local ui8 = ui3
 
         ui8.InputBegan:Connect(
-            function(a342)
+            function(a349)
                 --[[
-                  line: 1242
+                  line: 1298
                   upvalues:
-                    v340 (ref, index: 1)
+                    v347 (ref, index: 1)
                 ]]
-                local userInputType = a342.UserInputType
+                local userInputType = a349.UserInputType
 
                 if userInputType == Enum.UserInputType.MouseButton1 or userInputType == Enum.UserInputType.Touch then
-                    v340 = true
+                    v347 = true
                 end
             end
         )
@@ -1691,18 +1756,18 @@ function v8.Init(a20)
         ui8.Activated:Connect(
             function()
                 --[[
-                  line: 1248
+                  line: 1304
                   upvalues:
                     timestamp (ref,  index: 1)
-                    v340 (ref,  index: 2)
-                    a20 (copy, index: 3)
+                    v347 (ref,  index: 2)
+                    a21 (copy, index: 3)
                     menuManager (copy, index: 4)
                 ]]
-                if os.clock() - timestamp < 0.4 or not v340 then
+                if os.clock() - timestamp < 0.4 or not v347 then
                     return
                 end
 
-                a20.Sounds.Play("Close")
+                a21.Sounds.Play("Close")
                 menuManager.Close("Mode")
             end
         )
@@ -1710,19 +1775,19 @@ function v8.Init(a20)
         guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
             function()
                 --[[
-                  line: 1256
+                  line: 1312
                   upvalues:
                     guiService (copy, index: 1)
-                    v75 (copy, index: 2)
-                    v77 (ref,  index: 3)
+                    v84 (copy, index: 2)
+                    v86 (ref,  index: 3)
                     setFocus (copy, index: 4)
                 ]]
                 local selectedObject = guiService.SelectedObject
 
-                for v345, v346 in v75 do
-                    if selectedObject == v346.btn then
-                        v77 = true
-                        setFocus(v345, true)
+                for v352, v353 in v84 do
+                    if selectedObject == v353.btn then
+                        v86 = true
+                        setFocus(v352, true)
                     end
                 end
             end
@@ -1731,46 +1796,46 @@ function v8.Init(a20)
         layout()
     end
 
-    local v347 = {TR_Menus = true, TR_Backdrop = true, TR_TopbarSettings = true, TR_Loading = true, TR_Teleport = true, TR_Reveal = true, TR_RevealSafe = true, TR_RankUp = true, TR_Replay = true, TR_ReplayFrame = true, TR_ReplayHud = true, CombatHUD = true, CombatTouch = true, CharacterTouch = true, TouchGui = true, Chat = true, BubbleChat = true}
-    local v348 = {}
-    local v349 = {}
-    local v350 = false
+    local v354 = {TR_Menus = true, TR_Backdrop = true, TR_TopbarSettings = true, TR_Loading = true, TR_Teleport = true, TR_Reveal = true, TR_RevealSafe = true, TR_RankUp = true, TR_Replay = true, TR_ReplayFrame = true, TR_ReplayHud = true, CombatHUD = true, CombatTouch = true, CharacterTouch = true, TouchGui = true, Chat = true, BubbleChat = true}
+    local v355 = {}
+    local v356 = {}
+    local v357 = false
 
     local function hideOne(descendant)
         --[[
           name: hideOne
-          line: 1285
+          line: 1341
           upvalues:
-            v347 (copy, index: 1)
-            a20 (copy, index: 2)
-            v348 (copy, index: 3)
-            v349 (copy, index: 4)
+            v354 (copy, index: 1)
+            a21 (copy, index: 2)
+            v355 (copy, index: 3)
+            v356 (copy, index: 4)
         ]]
-        if v347[descendant.Name] then
+        if v354[descendant.Name] then
             return
         end
 
         local firstAncestorWhichIsA = descendant:FindFirstAncestorWhichIsA("ScreenGui")
 
-        if firstAncestorWhichIsA and v347[firstAncestorWhichIsA.Name] then
+        if firstAncestorWhichIsA and v354[firstAncestorWhichIsA.Name] then
             return
         end
 
         if descendant:IsA("ScreenGui") then
-            if descendant.Parent == a20.PlayerGui and descendant.Enabled then
+            if descendant.Parent == a21.PlayerGui and descendant.Enabled then
                 descendant.Enabled = false
-                v348[descendant] = true
+                v355[descendant] = true
             end
-        elseif (descendant:IsA("BillboardGui") or descendant:IsA("SurfaceGui")) and v349[descendant] == nil then
+        elseif (descendant:IsA("BillboardGui") or descendant:IsA("SurfaceGui")) and v356[descendant] == nil then
             pcall(
                 function()
                     --[[
-                      line: 1299
+                      line: 1355
                       upvalues:
                         descendant (copy, index: 1)
-                        v349 (copy, index: 2)
+                        v356 (copy, index: 2)
                     ]]
-                    descendant.MaxDistance, v349[descendant] = 0.001, descendant.MaxDistance
+                    descendant.MaxDistance, v356[descendant] = 0.001, descendant.MaxDistance
                 end
             )
         end
@@ -1779,12 +1844,12 @@ function v8.Init(a20)
     local function sweepOthers()
         --[[
           name: sweepOthers
-          line: 1306
+          line: 1362
           upvalues:
-            a20 (copy, index: 1)
+            a21 (copy, index: 1)
             hideOne (copy, index: 2)
         ]]
-        for _, descendant in a20.PlayerGui:GetDescendants() do
+        for _, descendant in a21.PlayerGui:GetDescendants() do
             if descendant:IsA("LayerCollector") then
                 hideOne(descendant)
             end
@@ -1799,170 +1864,170 @@ function v8.Init(a20)
         end
     end
 
-    local function hideOthers(a361: boolean)
+    local function hideOthers(a368: boolean)
         --[[
           name: hideOthers
-          line: 1321
+          line: 1377
           upvalues:
-            v350 (ref,  index: 1)
-            a20 (copy, index: 2)
+            v357 (ref,  index: 1)
+            a21 (copy, index: 2)
             sweepOthers (copy, index: 3)
-            v348 (copy, index: 4)
-            v349 (copy, index: 5)
+            v355 (copy, index: 4)
+            v356 (copy, index: 5)
         ]]
-        if v350 == a361 then
+        if v357 == a368 then
             return
         end
 
-        v350 = a361
-        a20.SetHudHidden("ModeSelect", a361)
+        v357 = a368
+        a21.SetHudHidden("ModeSelect", a368)
 
-        if a20.TopbarSettings and type(a20.TopbarSettings.SetHidden) == "function" then
-            pcall(a20.TopbarSettings.SetHidden, "ModeSelect", a361)
+        if a21.TopbarSettings and type(a21.TopbarSettings.SetHidden) == "function" then
+            pcall(a21.TopbarSettings.SetHidden, "ModeSelect", a368)
         end
 
-        if a361 then
+        if a368 then
             sweepOthers()
             return
         end
 
-        for v362 in v348 do
-            if v362.Parent then
-                v362.Enabled = true
+        for v369 in v355 do
+            if v369.Parent then
+                v369.Enabled = true
             end
         end
 
-        table.clear(v348)
+        table.clear(v355)
 
-        for v363, maxDistance in v349 do
-            if v363.Parent then
+        for v370, maxDistance in v356 do
+            if v370.Parent then
                 pcall(
                     function()
                         --[[
-                          line: 1342
+                          line: 1398
                           upvalues:
-                            v363 (copy, index: 1)
+                            v370 (copy, index: 1)
                             maxDistance (copy, index: 2)
                         ]]
-                        v363.MaxDistance = maxDistance
+                        v370.MaxDistance = maxDistance
                     end
                 )
             end
         end
 
-        table.clear(v349)
+        table.clear(v356)
     end
 
     local timestamp2 = 0
     local renderSteppedConnection = nil
-    local v367 = false
+    local v374 = false
     local timestamp3 = 0
 
-    local function quintOut(a370)
+    local function quintOut(a377)
         --[[
           name: quintOut
-          line: 1358
+          line: 1414
         ]]
-        return 1 - ((1 - a370) ^ 5)
+        return 1 - ((1 - a377) ^ 5)
     end
 
-    local function cardDelay(a372)
+    local function cardDelay(a379)
         --[[
           name: cardDelay
-          line: 1361
+          line: 1417
         ]]
-        return ((a372 - 1) * 0.07) + 0.05
+        return ((a379 - 1) * 0.07) + 0.05
     end
 
     local function step(deltaTime: number)
         --[[
           name: step
-          line: 1364
+          line: 1420
           upvalues:
-            v350 (ref,  index: 1)
+            v357 (ref,  index: 1)
             timestamp2 (ref,  index: 2)
             sweepOthers (copy, index: 3)
             timestamp (ref,  index: 4)
-            v367 (ref,  index: 5)
+            v374 (ref,  index: 5)
             timestamp3 (ref,  index: 6)
-            v75 (copy, index: 7)
+            v84 (copy, index: 7)
             focus (ref,  index: 8)
-            v77 (ref,  index: 9)
+            v86 (ref,  index: 9)
             ui (copy, index: 10)
-            v80 (ref,  index: 11)
+            v89 (ref,  index: 11)
         ]]
         local clampedValue
         local timestamp4 = os.clock()
 
-        if v350 and 0.5 < timestamp4 - timestamp2 then
+        if v357 and 0.5 < timestamp4 - timestamp2 then
             timestamp2 = timestamp4
             sweepOthers()
         end
 
-        local v377 = timestamp4 - timestamp
-        local v378 = 1 - (1 - ((1 - math.clamp(v377 / 0.9, 0, 1)) ^ 5))
+        local v384 = timestamp4 - timestamp
+        local v385 = 1 - (1 - ((1 - math.clamp(v384 / 0.9, 0, 1)) ^ 5))
 
-        if v367 then
+        if v374 then
             clampedValue = math.clamp((timestamp4 - timestamp3) / 0.12, 0, 1)
         else
             clampedValue = 0
         end
 
-        for _, v380 in v75 do
-            local v381
-            local v382 = math.clamp((v377 - (((v380.index - 1) * 0.07) + 0.05)) / 0.24, 0, 1) * (1 - clampedValue)
-            local v383 = v380.index == focus and not v367 and 1 or 0
-            v380.foc += ((v383 - v380.foc) * math.min(1, deltaTime * 14))
-            local foc = v380.foc
+        for _, v387 in v84 do
+            local v388
+            local v389 = math.clamp((v384 - (((v387.index - 1) * 0.07) + 0.05)) / 0.24, 0, 1) * (1 - clampedValue)
+            local v390 = v387.index == focus and not v374 and 1 or 0
+            v387.foc += ((v390 - v387.foc) * math.min(1, deltaTime * 14))
+            local foc = v387.foc
 
-            if v380.index ~= focus or v367 then
-                v381 = 0
-            elseif v380.hover or v77 or ui.Gamepad then
-                v381 = 1
+            if v387.index ~= focus or v374 then
+                v388 = 0
+            elseif v387.hover or v86 or ui.Gamepad then
+                v388 = 1
             else
-                v381 = 0
+                v388 = 0
             end
 
-            v380.up += ((v381 - v380.up) * math.min(1, deltaTime * 16))
+            v387.up += ((v388 - v387.up) * math.min(1, deltaTime * 16))
 
-            if not v80 and not v367 then
-                v380.lift.Position = UDim2.fromOffset(0, v380.up * -7)
+            if not v89 and not v374 then
+                v387.lift.Position = UDim2.fromOffset(0, v387.up * -7)
             end
 
-            v380.glow.ImageTransparency = 1 - ((foc * 0.42) * v382)
-            v380.ring.Transparency = 1 - (foc * v382)
+            v387.glow.ImageTransparency = 1 - ((foc * 0.42) * v389)
+            v387.ring.Transparency = 1 - (foc * v389)
 
-            if const scene = v380.scene then
+            if const scene = v387.scene then
                 local rotationY = math.sin((timestamp4 * 0.45) + scene.phase) * 0.045
                 local y = math.sin((timestamp4 * 0.7) + scene.phase) * 0.06
-                local v388 = (v378 * 0.16) + 1 - foc * 0.045
-                local v389 = (scene.eye - scene.target) * v388
-                local v390 = scene.target + CFrame.Angles(0, rotationY, 0):VectorToWorldSpace(v389) + Vector3.new(0, y, 0)
-                scene.cam.CFrame = CFrame.lookAt(v390, scene.target)
+                local v395 = (v385 * 0.16) + 1 - foc * 0.045
+                local v396 = (scene.eye - scene.target) * v395
+                local v397 = scene.target + CFrame.Angles(0, rotationY, 0):VectorToWorldSpace(v396) + Vector3.new(0, y, 0)
+                scene.cam.CFrame = CFrame.lookAt(v397, scene.target)
             end
 
-            for v391, v392 in v380.deco do
-                if v392:IsA("ImageLabel") then
-                    local v393
-                    local baseT = v392:GetAttribute("BaseT")
+            for v398, v399 in v387.deco do
+                if v399:IsA("ImageLabel") then
+                    local v400
+                    local baseT = v399:GetAttribute("BaseT")
 
                     if type(baseT) ~= "number" then
                         baseT = 0.5
                     end
 
-                    if string.sub(v392.Name, 1, 4) == "Beam" then
-                        v392.Rotation = (math.sin((timestamp4 * 0.55) + (v391 * 1.9)) * 5) + 180
-                        v393 = baseT + math.sin((timestamp4 * 0.9) + v391) * 0.05
-                    elseif v392.Name == "Streak" then
-                        v393 = baseT + math.sin(timestamp4 * 1.6) * 0.08
-                    elseif v392.Name ~= "Rays" then
-                        v393 = baseT
+                    if string.sub(v399.Name, 1, 4) == "Beam" then
+                        v399.Rotation = (math.sin((timestamp4 * 0.55) + (v398 * 1.9)) * 5) + 180
+                        v400 = baseT + math.sin((timestamp4 * 0.9) + v398) * 0.05
+                    elseif v399.Name == "Streak" then
+                        v400 = baseT + math.sin(timestamp4 * 1.6) * 0.08
+                    elseif v399.Name ~= "Rays" then
+                        v400 = baseT
                     else
-                        v392.Rotation = (timestamp4 * 5) % 360
-                        v393 = baseT + math.sin(timestamp4 * 1.1) * 0.04
+                        v399.Rotation = (timestamp4 * 5) % 360
+                        v400 = baseT + math.sin(timestamp4 * 1.1) * 0.04
                     end
 
-                    v392.ImageTransparency = 1 - ((1 - v393) * v382)
+                    v399.ImageTransparency = 1 - ((1 - v400) * v389)
                 end
             end
         end
@@ -1970,44 +2035,44 @@ function v8.Init(a20)
 
     Keybinds.OnInput(
         "Began",
-        function(a395, a396)
+        function(a402, a403)
             --[[
-              line: 1417
+              line: 1473
               upvalues:
                 open2 (ref,  index: 1)
                 userInputService (copy, index: 2)
-                v12 (copy, index: 3)
-                v11 (copy, index: 4)
+                v13 (copy, index: 3)
+                v12 (copy, index: 4)
                 pick (copy, index: 5)
-                v77 (ref,  index: 6)
+                v86 (ref,  index: 6)
                 setFocus (copy, index: 7)
                 focus (ref,  index: 8)
             ]]
-            if not open2 or a396 or userInputService:GetFocusedTextBox() then
+            if not open2 or a403 or userInputService:GetFocusedTextBox() then
                 return
             end
 
-            local keyCode = a395.KeyCode
+            local keyCode = a402.KeyCode
 
-            for v398, v399 in v12 do
-                if keyCode ~= v399.keyCode and (not v11[v398] or keyCode ~= v11[v398][3]) then
+            for v405, v406 in v13 do
+                if keyCode ~= v406.keyCode and (not v12[v405] or keyCode ~= v12[v405][3]) then
                     continue
                 end
 
-                pick(v398)
+                pick(v405)
 
                 return
             end
 
             if keyCode == Enum.KeyCode.Left then
-                v77 = true
+                v86 = true
                 setFocus(focus - 1)
 
                 return
             end
 
             if keyCode == Enum.KeyCode.Right then
-                v77 = true
+                v86 = true
                 setFocus(focus + 1)
 
                 return
@@ -2024,25 +2089,25 @@ function v8.Init(a20)
     local function open()
         --[[
           name: open
-          line: 1441
+          line: 1497
           upvalues:
             ui2 (ref,  index: 1)
             build (copy, index: 2)
             count (ref,  index: 3)
             open2 (ref,  index: 4)
-            v367 (ref,  index: 5)
-            v80 (ref,  index: 6)
+            v374 (ref,  index: 5)
+            v89 (ref,  index: 6)
             timestamp (ref,  index: 7)
             SettingsStore (copy, index: 8)
-            v12 (copy, index: 9)
+            v13 (copy, index: 9)
             focus (ref,  index: 10)
-            state (copy, index: 11)
-            a20 (copy, index: 12)
-            v77 (ref,  index: 13)
-            v75 (copy, index: 14)
-            ui (copy, index: 15)
-            ui5 (ref,  index: 16)
-            v350 (ref,  index: 17)
+            lockReason (copy, index: 11)
+            v86 (ref,  index: 12)
+            v84 (copy, index: 13)
+            ui (copy, index: 14)
+            ui5 (ref,  index: 15)
+            v357 (ref,  index: 16)
+            a21 (copy, index: 17)
             sweepOthers (copy, index: 18)
             layout (copy, index: 19)
             paint (copy, index: 20)
@@ -2061,63 +2126,55 @@ function v8.Init(a20)
         local ui4 = ui2
         count += 1
         open2 = true
-        v367 = false
-        v80 = false
+        v374 = false
+        v89 = false
         timestamp = os.clock()
         local flooredValue = math.floor((SettingsStore.Get("modeSel")))
-        local v404 = bit32.btest(flooredValue, 8) and "gungame" or bit32.btest(flooredValue, 1) and "1v1" or "3v3"
-        local v405 = false
+        local v411 = bit32.btest(flooredValue, 8) and "gungame"
+            or bit32.btest(flooredValue, 16) and "2v2"
+            or bit32.btest(flooredValue, 1) and "1v1"
+            or "3v3"
+        local v412 = false
 
-        for _, v407 in v12 do
-            if v407.id == v404 then
-                v405 = true
+        for _, v414 in v13 do
+            if v414.id == v411 then
+                v412 = true
                 break
             end
         end
 
-        local v408 = not v405 and "3v3" or v404
+        local v415 = not v412 and "3v3" or v411
         focus = 1
 
-        for v409, v410 in v12 do
-            if v410.id == v408 then
-                local v411
-
-                if v408 ~= "1v1" and v408 ~= "gungame" then
-                    v411 = nil
-                elseif state.Get("Duel") == true then
-                    local v412 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                    v411 = 2 <= v412
-                        and (v408 ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1" or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                        or nil
-                else
-                    v411 = "PLAY 3 MATCHES FIRST"
-                end
-
-                if v411 then
-                    continue
-                end
-
-                focus = v409
+        for v416, v417 in v13 do
+            if v417.id == "3v3" then
+                focus = v416
             end
         end
 
-        v77 = false
+        for v418, v419 in v13 do
+            if v419.id == v415 and not lockReason(v415) then
+                focus = v418
+            end
+        end
 
-        for _, v414 in v75 do
-            ui.Unfade(v414.body)
-            v414.foc = v414.index ~= focus and 0 or 1
-            v414.up = 0
-            v414.hover = false
+        v86 = false
+
+        for _, v421 in v84 do
+            ui.Unfade(v421.body)
+            v421.foc = v421.index ~= focus and 0 or 1
+            v421.up = 0
+            v421.hover = false
         end
 
         ui.Unfade(ui5)
 
-        if v350 ~= true then
-            v350 = true
-            a20.SetHudHidden("ModeSelect", true)
+        if v357 ~= true then
+            v357 = true
+            a21.SetHudHidden("ModeSelect", true)
 
-            if a20.TopbarSettings and type(a20.TopbarSettings.SetHidden) == "function" then
-                pcall(a20.TopbarSettings.SetHidden, "ModeSelect", true)
+            if a21.TopbarSettings and type(a21.TopbarSettings.SetHidden) == "function" then
+                pcall(a21.TopbarSettings.SetHidden, "ModeSelect", true)
             end
 
             sweepOthers()
@@ -2134,132 +2191,98 @@ function v8.Init(a20)
         ui.ResetFade(ui5)
         ui.Enter(ui5, Vector2.new(0, -18), 0, UDim2.new())
 
-        for v416, v417 in v75 do
-            local v418
-            local v419 = (v416 - 1) * 0.07 + 0.05
-            v417.glow.ImageTransparency = 1
-            v417.ring.Transparency = 1
+        for v423, v424 in v84 do
+            local v425
+            local v426 = (v423 - 1) * 0.07 + 0.05
+            v424.glow.ImageTransparency = 1
+            v424.ring.Transparency = 1
 
-            for _, v421 in v417.deco do
-                if v421:IsA("ImageLabel") then
-                    v421.ImageTransparency = 1
+            for _, v428 in v424.deco do
+                if v428:IsA("ImageLabel") then
+                    v428.ImageTransparency = 1
                 end
             end
 
-            v417.lift.Position = UDim2.new()
-            ui.ResetFade(v417.body)
-            ui.FadeIn(v417.body, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, v419))
-            local position = v417.btn.Position
-            v417.btn.Position = position + udim2FromOffset(0, 56)
-            ui.Tween(v417.btn, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v419), {Position = position})
+            v424.lift.Position = UDim2.new()
+            ui.ResetFade(v424.body)
+            ui.FadeIn(v424.body, TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, v426))
+            local position = v424.btn.Position
+            v424.btn.Position = position + udim2FromOffset(0, 56)
+            ui.Tween(v424.btn, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v426), {Position = position})
 
-            for _, child in v417.lift:GetChildren() do
+            for _, child in v424.lift:GetChildren() do
                 if child:IsA("Frame") then
                     if string.sub(child.Name, 1, 6) ~= "Shadow" then
                         continue
                     end
 
-                    local v425 = child:GetAttribute("BaseT")
-                    if v425 == nil then
+                    local v432 = child:GetAttribute("BaseT")
+                    if v432 == nil then
                         child:SetAttribute("BaseT", child.BackgroundTransparency)
-                        v425 = child.BackgroundTransparency
+                        v432 = child.BackgroundTransparency
                     end
 
                     child.BackgroundTransparency = 1
-                    ui.Tween(child, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, v419), {BackgroundTransparency = v425})
+                    ui.Tween(child, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, v426), {BackgroundTransparency = v432})
                 end
             end
 
-            v417.topPill.Visible = false
-            local id = v417.def.id
+            v424.topPill.Visible = false
+            local id = v424.def.id
             local flooredValue2 = math.floor((SettingsStore.Get("modeSel")))
-            local v428 = bit32.btest(flooredValue2, 8) and "gungame" or bit32.btest(flooredValue2, 1) and "1v1" or "3v3"
-            v418 = false
+            local v435 = bit32.btest(flooredValue2, 8) and "gungame"
+                or bit32.btest(flooredValue2, 16) and "2v2"
+                or bit32.btest(flooredValue2, 1) and "1v1"
+                or "3v3"
+            v425 = false
 
-            for _, v430 in v12 do
-                if v430.id == v428 then
-                    v418 = true
+            for _, v437 in v13 do
+                if v437.id == v435 then
+                    v425 = true
                     break
                 end
             end
 
-            if not v418 then
-                v428 = "3v3"
-            end
+            local v438 = not v425 and "3v3" or v435
 
-            if id == v428 then
-                local v431
-                local id2 = v417.def.id
-
-                if id2 ~= "1v1" and id2 ~= "gungame" then
-                    v431 = nil
-                elseif state.Get("Duel") == true then
-                    local v433 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                    v431 = 2 <= v433
-                        and (id2 ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1" or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                        or nil
-                else
-                    v431 = "PLAY 3 MATCHES FIRST"
-                end
-
-                if v431 then
-                    continue
-                end
-
-                local v434 = count
+            if id == v438 and not lockReason(v424.def.id) then
+                local v439 = count
 
                 task.delay(
-                    v419 + 0.32,
+                    v426 + 0.32,
                     function()
                         --[[
-                          line: 1509
+                          line: 1571
                           upvalues:
                             open2 (ref,  index: 1)
-                            v434 (copy, index: 2)
+                            v439 (copy, index: 2)
                             count (ref,  index: 3)
                             SettingsStore (copy, index: 4)
-                            v12 (copy, index: 5)
-                            v417 (copy, index: 6)
-                            state (copy, index: 7)
-                            a20 (copy, index: 8)
-                            ui (copy, index: 9)
+                            v13 (copy, index: 5)
+                            v424 (copy, index: 6)
+                            lockReason (copy, index: 7)
+                            ui (copy, index: 8)
                         ]]
-                        if open2 and v434 == count then
+                        if open2 and v439 == count then
                             local flooredValue = math.floor((SettingsStore.Get("modeSel")))
-                            local v436 = bit32.btest(flooredValue, 8) and "gungame"
+                            local v441 = bit32.btest(flooredValue, 8) and "gungame"
+                                or bit32.btest(flooredValue, 16) and "2v2"
                                 or bit32.btest(flooredValue, 1) and "1v1"
                                 or "3v3"
-                            local v437 = false
+                            local v442 = false
 
-                            for _, v439 in v12 do
-                                if v439.id == v436 then
-                                    v437 = true
+                            for _, v444 in v13 do
+                                if v444.id == v441 then
+                                    v442 = true
                                     break
                                 end
                             end
 
-                            local v440 = not v437 and "3v3" or v436
+                            local v445 = not v442 and "3v3" or v441
 
-                            if v440 == v417.def.id then
-                                local v441
-                                local id = v417.def.id
-
-                                if id ~= "1v1" and id ~= "gungame" then
-                                    v441 = nil
-                                elseif state.Get("Duel") == true then
-                                    local v443 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                                    v441 = 2 <= v443
-                                        and (id ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1"
-                                            or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                                        or nil
-                                else
-                                    v441 = "PLAY 3 MATCHES FIRST"
-                                end
-
-                                if not v441 then
-                                    v417.topPill.Visible = true
-                                    ui.Pop(v417.topPill, 0.6)
-                                end
+                            if v445 == v424.def.id and not lockReason(v424.def.id) then
+                                v424.topPill.Visible = true
+                                ui.Pop(v424.topPill, 0.6)
                             end
                         end
                     end
@@ -2268,23 +2291,23 @@ function v8.Init(a20)
         end
 
         renderSteppedConnection = renderSteppedConnection or runService.RenderStepped:Connect(step)
-        a20.Sounds.Play("Open")
+        a21.Sounds.Play("Open")
     end
 
-    local function closeMenu(a445)
+    local function closeMenu(a447)
         --[[
           name: closeMenu
-          line: 1523
+          line: 1585
           upvalues:
             open2 (ref,  index: 1)
-            v367 (ref,  index: 2)
+            v374 (ref,  index: 2)
             timestamp3 (ref,  index: 3)
             hideOthers (copy, index: 4)
             count (ref,  index: 5)
             ui2 (ref,  index: 6)
             ui3 (ref,  index: 7)
             renderSteppedConnection (ref,  index: 8)
-            v75 (copy, index: 9)
+            v84 (copy, index: 9)
             ui (copy, index: 10)
             ui5 (ref,  index: 11)
             layout (copy, index: 12)
@@ -2297,35 +2320,35 @@ function v8.Init(a20)
 
         open2 = false
         local timestamp = os.clock()
-        v367 = true
+        v374 = true
         timestamp3 = timestamp
         hideOthers(false)
         count += 1
-        local v447 = count
+        local v449 = count
         local ui4 = ui2
         local ui6 = ui3
 
         local function done()
             --[[
               name: done
-              line: 1534
+              line: 1596
               upvalues:
-                v447 (copy, index: 1)
+                v449 (copy, index: 1)
                 count (ref,  index: 2)
-                v367 (ref,  index: 3)
+                v374 (ref,  index: 3)
                 ui4 (copy, index: 4)
                 ui6 (copy, index: 5)
                 renderSteppedConnection (ref,  index: 6)
-                v75 (copy, index: 7)
+                v84 (copy, index: 7)
                 ui (copy, index: 8)
                 ui5 (ref,  index: 9)
                 layout (copy, index: 10)
             ]]
-            if v447 ~= count then
+            if v449 ~= count then
                 return
             end
 
-            v367 = false
+            v374 = false
             ui4.Visible = false
             ui6.Visible = false
 
@@ -2334,15 +2357,15 @@ function v8.Init(a20)
                 renderSteppedConnection = nil
             end
 
-            for _, v452 in v75 do
-                ui.Unfade(v452.body)
+            for _, v454 in v84 do
+                ui.Unfade(v454.body)
 
-                if v452.scene then
-                    for _, track in v452.scene.tracks do
+                if v454.scene then
+                    for _, track in v454.scene.tracks do
                         pcall(
                             function()
                                 --[[
-                                  line: 1549
+                                  line: 1611
                                   upvalues:
                                     track (copy, index: 1)
                                 ]]
@@ -2357,7 +2380,7 @@ function v8.Init(a20)
             layout()
         end
 
-        if a445 then
+        if a447 then
             done()
             return
         end
@@ -2365,17 +2388,17 @@ function v8.Init(a20)
         ui.Tween(ui6, theme.Tween.Close, {BackgroundTransparency = 1})
         ui.FadeOut(ui5, theme.Tween.Close)
 
-        for _, v456 in v75 do
-            ui.FadeOut(v456.body, theme.Tween.Close)
-            ui.Tween(v456.btn, theme.Tween.Close, {Position = v456.btn.Position + udim2FromOffset(0, 26)})
+        for _, v458 in v84 do
+            ui.FadeOut(v458.body, theme.Tween.Close)
+            ui.Tween(v458.btn, theme.Tween.Close, {Position = v458.btn.Position + udim2FromOffset(0, 26)})
 
-            for _, child in v456.lift:GetChildren() do
+            for _, child in v458.lift:GetChildren() do
                 if child:IsA("Frame") and string.sub(child.Name, 1, 6) == "Shadow" then
                     ui.Tween(child, theme.Tween.Close, {BackgroundTransparency = 1})
                 end
             end
 
-            v456.topPill.Visible = false
+            v458.topPill.Visible = false
         end
 
         task.delay(0.16, done)
@@ -2389,12 +2412,12 @@ function v8.Init(a20)
             select = (function()
                 --[[
                   name: select
-                  line: 1580
+                  line: 1642
                   upvalues:
-                    v75 (copy, index: 1)
+                    v84 (copy, index: 1)
                     focus (ref,  index: 2)
                 ]]
-                return if const v459 = v75[focus] then v459.btn else nil
+                return if const v461 = v84[focus] then v461.btn else nil
             end)
         }
     )
@@ -2402,7 +2425,7 @@ function v8.Init(a20)
     local function repaint()
         --[[
           name: repaint
-          line: 1587
+          line: 1649
           upvalues:
             open2 (ref,  index: 1)
             paint (copy, index: 2)
@@ -2413,35 +2436,35 @@ function v8.Init(a20)
     end
 
     state.AttrChanged:Connect(
-        function(a461)
+        function(a463)
             --[[
-              line: 1592
+              line: 1654
               upvalues:
                 open2 (ref,  index: 1)
                 paint (copy, index: 2)
             ]]
-            if a461 == "Duel" and open2 then
+            if a463 == "Duel" and open2 then
                 paint()
             end
         end
     )
 
     SettingsStore.Changed:Connect(
-        function(a462)
+        function(a464)
             --[[
-              line: 1597
+              line: 1659
               upvalues:
                 open2 (ref,  index: 1)
                 paint (copy, index: 2)
             ]]
-            if (a462 == "mmRanked" or a462 == "modeSel") and open2 then
+            if (a464 == "mmRanked" or a464 == "modeSel") and open2 then
                 paint()
             end
         end
     )
 
-    if a20.Party and a20.Party.Changed then
-        a20.Party.Changed:Connect(repaint)
+    if a21.Party and a21.Party.Changed then
+        a21.Party.Changed:Connect(repaint)
     end
 
     ui.GamepadChanged:Connect(repaint)
@@ -2449,7 +2472,7 @@ function v8.Init(a20)
     local function relayout()
         --[[
           name: relayout
-          line: 1606
+          line: 1668
           upvalues:
             ui2 (ref,  index: 1)
             layout (copy, index: 2)
@@ -2462,12 +2485,12 @@ function v8.Init(a20)
     ui.LayoutChanged:Connect(
         function()
             --[[
-              line: 1611
+              line: 1673
               upvalues:
                 ui2 (ref,  index: 1)
                 open2 (ref,  index: 2)
                 menuManager (copy, index: 3)
-                v75 (copy, index: 4)
+                v84 (copy, index: 4)
                 clearScene (copy, index: 5)
                 ui3 (ref,  index: 6)
                 ui4 (ref,  index: 7)
@@ -2479,12 +2502,12 @@ function v8.Init(a20)
                     menuManager.Close("Mode", true)
                 end
 
-                for _, v465 in v75 do
-                    clearScene(v465)
-                    v465.btn:Destroy()
+                for _, v467 in v84 do
+                    clearScene(v467)
+                    v467.btn:Destroy()
                 end
 
-                table.clear(v75)
+                table.clear(v84)
                 ui2:Destroy()
 
                 if ui3 then
@@ -2502,42 +2525,54 @@ function v8.Init(a20)
 
     ui.OnResize(relayout)
 
-    a20.Debug.modeSelect = function(a466, key: number, a468)
+    a21.Debug.modeSelect = function(a468, key: number, a470)
         --[[
-          line: 1634
+          line: 1697
           upvalues:
             menuManager (copy, index: 1)
             setFocus (copy, index: 2)
-            v12 (copy, index: 3)
+            v13 (copy, index: 3)
             pick (copy, index: 4)
-            v232 (copy, index: 5)
-            character (ref,  index: 6)
-            open2 (ref,  index: 7)
-            ensureScenes (copy, index: 8)
-            v75 (copy, index: 9)
-            focus (ref,  index: 10)
-            SettingsStore (copy, index: 11)
-            state (copy, index: 12)
-            a20 (copy, index: 13)
+            v60 (ref,  index: 5)
+            open2 (ref,  index: 6)
+            paint (copy, index: 7)
+            v245 (copy, index: 8)
+            character (ref,  index: 9)
+            ensureScenes (copy, index: 10)
+            v84 (copy, index: 11)
+            focus (ref,  index: 12)
+            SettingsStore (copy, index: 13)
+            a21 (copy, index: 14)
+            lockReason (copy, index: 15)
         ]]
-        local v469
-        local v470
+        local id
+        local party
 
-        if a466 == "open" then
+        if a468 == "open" then
             menuManager.Open("Mode")
-        elseif a466 == "focus" and type(key) == "number" then
+        elseif a468 == "focus" and type(key) == "number" then
             setFocus(key)
-        elseif a466 == "pick" then
-            for v471, v472 in v12 do
-                if v472.id == key then
-                    pick(v471)
+        elseif a468 == "pick" then
+            for v473, v474 in v13 do
+                if v474.id == key then
+                    pick(v473)
                 end
             end
-        elseif a466 == "hover" and type(key) == "number" then
+        elseif a468 == "hover" and type(key) == "number" then
             setFocus(key)
-        elseif a466 == "scene" and type(key) == "string" and v232[key] and type(a468) == "table" then
-            for v473, v474 in a468 do
-                v232[key][v473] = v474
+        elseif a468 == "party" then
+            if type(key) ~= "number" then
+                v60 = nil
+            else
+                v60 = math.max(1, (math.floor(key)))
+            end
+
+            if open2 then
+                paint()
+            end
+        elseif a468 == "scene" and type(key) == "string" and v245[key] and type(a470) == "table" then
+            for v475, v476 in a470 do
+                v245[key][v475] = v476
             end
 
             character = nil
@@ -2545,71 +2580,64 @@ function v8.Init(a20)
             if open2 then
                 ensureScenes()
             end
-        elseif a466 == "light" and type(key) == "table" then
-            for _, v476 in v75 do
-                v476.vpf.Ambient = key.ambient or v476.vpf.Ambient
-                v476.vpf.LightColor = key.color or v476.vpf.LightColor
-                v476.vpf.LightDirection = key.dir or v476.vpf.LightDirection
+        elseif a468 == "light" and type(key) == "table" then
+            for _, v478 in v84 do
+                v478.vpf.Ambient = key.ambient or v478.vpf.Ambient
+                v478.vpf.LightColor = key.color or v478.vpf.LightColor
+                v478.vpf.LightDirection = key.dir or v478.vpf.LightDirection
             end
         end
 
-        local v477 = {last = nil, bits = nil, ranked = nil, open = open2, focus = focus}
-        local flooredValue = math.floor((SettingsStore.Get("modeSel")))
+        local v479 = {last = nil, bits = nil, ranked = nil, party = nil, open = open2, focus = focus}
 
-        if bit32.btest(flooredValue, 8) then
-            v469 = "gungame"
-        elseif bit32.btest(flooredValue, 1) then
-            v469 = "1v1"
+        if v84[focus] then
+            id = v84[focus].def.id
         else
-            v469 = "3v3"
+            id = nil
         end
 
-        local v479 = false
+        v479.focusMode = id
+        local flooredValue = math.floor((SettingsStore.Get("modeSel")))
+        local v481 = bit32.btest(flooredValue, 8) and "gungame"
+            or bit32.btest(flooredValue, 16) and "2v2"
+            or bit32.btest(flooredValue, 1) and "1v1"
+            or "3v3"
+        local v482 = false
 
-        for _, v481 in v12 do
-            if v481.id == v469 then
-                v479 = true
+        for _, v484 in v13 do
+            if v484.id == v481 then
+                v482 = true
                 break
             end
         end
 
-        if v479 then
-            v470, v470 = v469, SettingsStore
+        v479.last = not v482 and "3v3" or v481
+        v479.bits = math.floor((SettingsStore.Get("modeSel")))
+        local ranked = 0.5 < SettingsStore.Get("mmRanked")
+        v479.ranked = ranked
+
+        if v60 then
+            party = v60
+            party = v84
+        elseif a21.Party and a21.Party.Size then
+            party = a21.Party.Size()
+            party = v84
         else
-            v470 = "3v3"
-            v470 = SettingsStore
+            party = 1
+            party = v84
         end
 
-        v477.last = v470
-        v477.bits = math.floor((v470.Get("modeSel")))
-        local ranked = 0.5 < v470.Get("mmRanked")
-        v477.ranked = ranked
+        v479.party = party
 
-        for _, v484 in v75 do
-            local v485
-            local id = v484.def.id
-            local v487 = {}
-            local id2 = v484.def.id
-
-            if id2 ~= "1v1" and id2 ~= "gungame" then
-                v485 = nil
-            elseif state.Get("Duel") == true then
-                local v489 = if a20.Party and a20.Party.Size then a20.Party.Size() else 1
-                v485 = 2 <= v489
-                    and (id2 ~= "gungame" and "LEAVE YOUR PARTY TO PLAY 1V1" or "LEAVE YOUR PARTY TO PLAY GUN GAME")
-                    or nil
-            else
-                v485 = "PLAY 3 MATCHES FIRST"
-            end
-
-            v487.locked = v485 or false
-            v487.scene = v484.scene ~= nil
-            v487.fighters = not v484.scene and 0 or #v484.scene.wm:GetChildren()
-            v487.tracks = not v484.scene and 0 or #v484.scene.tracks
-            v477[id] = v487
+        for _, v487 in party do
+            local id2 = v487.def.id
+            local v489 = {locked = lockReason(v487.def.id) or false, scene = v487.scene ~= nil}
+            v489.fighters = not v487.scene and 0 or #v487.scene.wm:GetChildren()
+            v489.tracks = not v487.scene and 0 or #v487.scene.tracks
+            v479[id2] = v489
         end
 
-        return v477
+        return v479
     end
 end
 

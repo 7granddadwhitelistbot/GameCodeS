@@ -175,12 +175,15 @@ function v4.CapFor(key)
     if not key then
         return nil
     end
+
     if key == "MouseButton1" then
         return "M1"
     end
+
     if key == "MouseButton2" then
         return "M2"
     end
+
     if key == "MouseButton3" then
         return "M3"
     end
@@ -201,9 +204,11 @@ function v4.Parse(key, text: string)
     if not v30 or type(text) ~= "string" or 64 < #text then
         return nil
     end
+
     if text == "-" then
         return {}
     end
+
     if text == "" then
         return nil
     end
@@ -221,9 +226,11 @@ function v4.Parse(key, text: string)
         if #part == 0 then
             return nil
         end
+
         if 16 < #part then
             return nil
         end
+
         if not v18[part] or v33[part] then
             return nil
         end
@@ -710,6 +717,7 @@ function v4.ActionOf(a134)
     if userInputType == Enum.UserInputType.Keyboard then
         return v53[a134.KeyCode.Name]
     end
+
     if userInputType ~= Enum.UserInputType.MouseButton1
         and userInputType ~= Enum.UserInputType.MouseButton2
         and userInputType ~= Enum.UserInputType.MouseButton3
@@ -777,6 +785,7 @@ function v4.NameOf(a145)
     if userInputType == Enum.UserInputType.Keyboard then
         return a145.KeyCode.Name
     end
+
     if userInputType ~= Enum.UserInputType.MouseButton1
         and userInputType ~= Enum.UserInputType.MouseButton2
         and userInputType ~= Enum.UserInputType.MouseButton3
@@ -894,9 +903,11 @@ function v4.PadParse(key, text: string)
     if not v173 or type(text) ~= "string" or 64 < #text then
         return nil
     end
+
     if text == "-" then
         return {}
     end
+
     if text == "" then
         return nil
     end
@@ -914,9 +925,11 @@ function v4.PadParse(key, text: string)
         if #part == 0 then
             return nil
         end
+
         if 16 < #part then
             return nil
         end
+
         if not padAllowed[part] or v176[part] then
             return nil
         end
@@ -953,6 +966,7 @@ v4.PadOverlap = function(key, key2)
     if v185 == nil then
         return false
     end
+
     if v186 == nil then
         return false
     end
@@ -1796,6 +1810,7 @@ local function applyInputActions()
                     if child2.Name == "Script" then
                         continue
                     end
+
                     if child2.Type == Enum.InputBindingType.Scriptable then
                         continue
                     end
@@ -1853,14 +1868,19 @@ if runService:IsClient() then
         --[[
           name: onIds
           line: 986
+          upvalues:
+            applyInputActions (copy, index: 1)
         ]]
         for _, v380 in a378 do
-            if v380 == "Slide" then
-                break
+            if v380 ~= "Slide" then
+                if v380 ~= "Jump" then
+                    continue
+                end
             end
-            if v380 == "Jump" then
-                break
-            end
+
+            applyInputActions()
+
+            return
         end
     end
 

@@ -1,459 +1,411 @@
 local runService = game:GetService("RunService")
 local userInputService = game:GetService("UserInputService")
-game:GetService("GuiService")
 local Ranks = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Ranks"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local SkinArt = require(script.Parent.Parent:WaitForChild("SkinArt"))
-local v6 = {}
-local color3 = Color3.fromRGB(120, 132, 156)
+local Cards = require(script.Parent.Parent:WaitForChild("Cards"))
+local v7 = {}
+local backgroundColor3 = Color3.fromRGB(100, 104, 112)
 
-function v6.Init(a8)
+function v7.Init(a9)
     --[[
       name: Init
-      line: 29
+      line: 32
       upvalues:
         Fx (copy, index: 1)
-        color3 (copy, index: 2)
+        backgroundColor3 (copy, index: 2)
         runService (copy, index: 3)
         userInputService (copy, index: 4)
-        SkinArt (copy, index: 5)
-        Ranks (copy, index: 6)
+        Cards (copy, index: 5)
+        SkinArt (copy, index: 6)
+        Ranks (copy, index: 7)
     ]]
-    local ui = a8.UI
-    local theme = a8.Theme
-    local weaponInfo = a8.WeaponInfo
-    local weaponIcon = a8.WeaponIcon
-    local skins = a8.Skins
+    local v10 = function()
+        --[[
+          line: 486
+        ]]
+    end
+
+    local v11 = function()
+        --[[
+          line: 203
+        ]]
+    end
+
+    local _ = function()
+        --[[
+          line: 196
+        ]]
+    end
+
+    local ui = a9.UI
+    local theme = a9.Theme
+    local weaponInfo = a9.WeaponInfo
+    local weaponIcon = a9.WeaponIcon
+    local skins = a9.Skins
     local data = skins.Data
     local colors = theme.Colors
     local fonts = theme.Fonts
     local udim2FromOffset = UDim2.fromOffset
-    local v18 = ui.Window(
+
+    local function titleCase(text: string)
+        --[[
+          name: titleCase
+          line: 39
+        ]]
+        return (string.gsub(
+            string.lower(text),
+            "(%a)([%w']*)",
+            function(capture: string, capture2: string)
+                --[[
+                  line: 40
+                ]]
+                return string.upper(capture) .. capture2
+            end
+        ))
+    end
+
+    local v26 = ui.Window(
         {
             Name = "SkinLocker",
             Title = "SKINS",
-            Subtitle = "Cosmetic only: a skin never changes a weapon's stats",
+            Subtitle = "Cosmetic only",
             HeaderHeight = 80,
             OpenSound = "Armory_Open",
-            Size = udim2FromOffset(1360, 800),
-            Parent = a8.Canvas.Menus,
+            Size = udim2FromOffset(1280, 720),
+            Parent = a9.Canvas.Menus,
             OnCloseRequested = (function()
                 --[[
                   name: OnCloseRequested
-                  line: 44
+                  line: 53
                   upvalues:
-                    a8 (copy, index: 1)
+                    a9 (copy, index: 1)
                 ]]
-                a8.MenuManager.Close("Skins")
+                a9.MenuManager.Close("Skins")
             end)
         }
     )
-    local content = v18.Content
-    local flooredValue = 840
-    local v21 = 684
-    local parent = ui.new("Frame", {Name = "Stage", Position = udim2FromOffset(18, 6), Size = udim2FromOffset(840, v21), BackgroundColor3 = Color3.fromRGB(8, 9, 13), ClipsDescendants = true, (ui.Corner(16)), Parent = content})
-    local v23 = ui.Stroke(colors.Stroke, 1.5, 0.85)
-    v23.Parent = parent
+    local content = v26.Content
+    local parent = ui.Panel({Name = "StagePanel", BackgroundTransparency = 0.06, Size = udim2FromOffset(440, 608), Radius = UDim.new(0, 14), Parent = content})
+    local v29 = 408
+    local v30 = 400
+    local parent2 = ui.new("Frame", {Name = "Stage", Position = udim2FromOffset(16, 16), Size = udim2FromOffset(v29, v30), BackgroundColor3 = Color3.new(1, 1, 1), ClipsDescendants = true, (ui.Corner(12)), Parent = parent})
+    local v32 = ui.Stroke(colors.Stroke, 1.5, 0.85)
+    v32.Parent = parent2
 
-    local v24 = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 90)
-    v24.Parent = parent
-    local v25 = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.5, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = udim2FromOffset(980, 760), Parent = parent})
-    local v26 = ui.Image(ui.Assets.Fx.Rays, {Name = "Rays", ImageTransparency = 0.86, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = udim2FromOffset(1100, 1100), Parent = parent})
-    local v27 = ui.Image(ui.Assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 0.9, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = udim2FromOffset(900, 900), Parent = parent})
-    local v28 = ui.Image(ui.Assets.Fx.Beam, {Name = "Beam", ImageTransparency = 0.86, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1.08, 0), Size = udim2FromOffset(460, 760), Parent = parent})
-    local v29 = ui.Image(ui.Assets.Icons.Glow, {Name = "Floor", ImageTransparency = 0.6, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.62), Size = udim2FromOffset(720, 90), Parent = parent})
-    local ui2 = ui.new("Frame", {Name = "Sparkles", ZIndex = 4, Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(0, 0), Parent = parent})
-    local v31 = Fx.Pool(ui2, 40, 4)
-    local parent2 = ui.new("ViewportFrame", {Name = "Model", BackgroundTransparency = 1, LightDirection = Vector3.new(-0.550000011920929, -0.800000011920929, -0.3499999940395355), ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = udim2FromOffset(840, v21 * 0.78), Ambient = Color3.fromRGB(178, 176, 190), LightColor = Color3.fromRGB(255, 250, 240), Parent = parent})
+    local v33 = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 90)
+    v33.Parent = parent2
+    local v34 = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.5, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(600, 500), Parent = parent2})
+    local v35 = ui.Image(ui.Assets.Fx.Rays, {Name = "Rays", ImageTransparency = 0.92, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(800, 800), Parent = parent2})
+    local v36 = ui.Image(ui.Assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 0.95, ZIndex = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(660, 660), Parent = parent2})
+    local v37 = ui.Image(ui.Assets.Icons.Glow, {Name = "Floor", ImageTransparency = 0.6, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.8), Size = udim2FromOffset(340, 44), Parent = parent2})
+    local ui2 = ui.new("Frame", {Name = "Sparkles", ZIndex = 4, Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(0, 0), Parent = parent2})
+    local v39 = Fx.Pool(ui2, 40, 4)
+    local parent3 = ui.new("ViewportFrame", {Name = "Model", BackgroundTransparency = 1, LightDirection = Vector3.new(-0.550000011920929, -0.800000011920929, -0.3499999940395355), ZIndex = 3, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(v29, v30), Ambient = Color3.fromRGB(178, 176, 190), LightColor = Color3.fromRGB(255, 250, 240), Parent = parent2})
     local currentCamera = Instance.new("Camera")
     currentCamera.FieldOfView = 26
-    currentCamera.Parent = parent2
-    parent2.CurrentCamera = currentCamera
+    currentCamera.Parent = parent3
+    parent3.CurrentCamera = currentCamera
 
     for _, rotation in {0, 90} do
-        local parent3 = ui.new("Frame", {Name = "Shade", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0, ZIndex = 5, (ui.Corner(16)), Parent = parent})
+        local parent4 = ui.new("Frame", {Name = "Shade", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0, ZIndex = 5, (ui.Corner(12)), Parent = parent2})
         local uiGradient = Instance.new("UIGradient")
         uiGradient.Rotation = rotation
-        uiGradient.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(0.22, 1), NumberSequenceKeypoint.new(0.78, 1), NumberSequenceKeypoint.new(1, 0.25)})
-        uiGradient.Parent = parent3
+        uiGradient.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(0.2, 1), NumberSequenceKeypoint.new(0.8, 1), NumberSequenceKeypoint.new(1, 0.4)})
+        uiGradient.Parent = parent4
     end
 
-    local ui3 = ui.new("TextButton", {Name = "Turn", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 6, Size = UDim2.fromScale(1, 1), Parent = parent})
-    local ui4 = ui.new("TextLabel", {Name = "DragHint", Text = "DRAG TO ROTATE", TextSize = 13, ZIndex = 7, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -18, 0, 14), Size = udim2FromOffset(240, 20), FontFace = fonts.Heavy, TextColor3 = colors.TextMuted, TextXAlignment = Enum.TextXAlignment.Right, Parent = parent})
-    local parent4 = ui.new("Frame", {Name = "Info", ZIndex = 8, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 30, 1, -26), Size = udim2FromOffset(780, 210), Parent = parent})
-    local parent5 = ui.new("Frame", {Name = "PillHolder", ZIndex = 8, Size = udim2FromOffset(400, 28), Parent = parent4})
-    local parent6 = ui.new("TextLabel", {Name = "SkinName", AutoLocalize = false, Text = "", TextSize = 68, ZIndex = 8, Position = udim2FromOffset(0, 30), Size = udim2FromOffset(780, 72), FontFace = fonts.Display, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent4})
-    ui.TextStroke(colors.Void, 2, 0.4).Parent = parent6
-    local ui5 = ui.new("TextLabel", {Name = "Sub", Text = "", TextSize = 18, ZIndex = 8, Position = udim2FromOffset(2, 100), Size = udim2FromOffset(780, 22), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent4})
-    local parent7 = ui.new("Frame", {Name = "Action", ZIndex = 8, Position = udim2FromOffset(0, 138), Size = udim2FromOffset(780, 66), Parent = parent4})
+    local ui3 = ui.new("TextButton", {Name = "Turn", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 6, Size = UDim2.fromScale(1, 1), Parent = parent2})
+    local parent5 = ui.new("Frame", {Name = "PillHolder", Position = udim2FromOffset(12, 12), Size = udim2FromOffset(380, 28), ZIndex = 8, (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
+    local ui4 = ui.new("TextLabel", {Name = "SkinName", AutoLocalize = false, Text = "", TextSize = 40, Size = udim2FromOffset(408, 48), FontFace = fonts.Display, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent})
+    local ui5 = ui.new("TextLabel", {Name = "Meta", AutoLocalize = false, Text = "", TextSize = 15, Size = udim2FromOffset(408, 20), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent})
     local icon = ui.Icon("check", 22, colors.Text, {LayoutOrder = 0, ZIndex = 10})
     icon.Visible = false
-    local v46 = ui.Button({Name = "Equip", Text = "EQUIP", TextSize = 24, Style = "Primary", ZIndex = 9, Size = udim2FromOffset(260, 62), Icon = icon, Parent = parent7})
-    local parent8 = ui.new("Frame", {Name = "Goal", Size = udim2FromOffset(520, 62), BackgroundColor3 = Color3.fromRGB(12, 12, 18), BackgroundTransparency = 0.15, Visible = false, ZIndex = 8, (ui.Corner(14)), Parent = parent7})
-    local v48 = ui.Stroke(colors.Stroke, 1.5, 0.6)
-    v48.Parent = parent8
-    ui.Image(ui.Assets.Icons.Lock, {ZIndex = 9, Position = udim2FromOffset(16, 19), Size = udim2FromOffset(22, 22), ImageColor3 = colors.TextDim, Parent = parent8})
-    local ui6 = ui.new("TextLabel", {Name = "Text", Text = "", TextSize = 17, ZIndex = 9, Position = udim2FromOffset(50, 9), Size = udim2FromOffset(330, 22), FontFace = fonts.Heavy, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent8})
-    local parent9 = ui.new("Frame", {Name = "Bar", Position = udim2FromOffset(50, 36), Size = udim2FromOffset(280, 12), BackgroundColor3 = Color3.fromRGB(34, 34, 46), ZIndex = 9, (ui.Corner(6)), Parent = parent8})
-    local ui7 = ui.new("Frame", {Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 10, (ui.Corner(6)), Parent = parent9})
-    local ui8 = ui.new("TextLabel", {Name = "Count", Text = "", TextSize = 18, ZIndex = 9, Position = udim2FromOffset(338, 30), Size = udim2FromOffset(60, 24), FontFace = fonts.Display, TextColor3 = colors.Text, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent8})
-    local v53 = ui.Button({Name = "Play", Text = "PLAY", TextSize = 18, Style = "Success", ZIndex = 10, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = udim2FromOffset(104, 44), Parent = parent8})
-    local parent10 = ui.new("Frame", {Name = "Column", Position = udim2FromOffset(878, 6), Size = udim2FromOffset(464, v21), Parent = content})
-    local parent11 = ui.new("Frame", {Name = "Weapon", Size = udim2FromOffset(464, 56), Parent = parent10})
-    local v56 = ui.IconButton({Name = "Prev", IconName = "chevLeft", Size = udim2FromOffset(44, 44), Position = udim2FromOffset(0, 6), Parent = parent11})
-    local v57 = ui.IconButton({Name = "Next", IconName = "chevRight", Size = udim2FromOffset(44, 44), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 6), Parent = parent11})
-    local ui9 = ui.new("TextLabel", {Name = "Name", Text = "", TextSize = 28, ZIndex = 2, Position = udim2FromOffset(54, 4), Size = udim2FromOffset(356, 30), FontFace = fonts.Display, TextColor3 = colors.Text, Parent = parent11})
-    local ui10 = ui.new("TextLabel", {Name = "Owned", Text = "", TextSize = 14, ZIndex = 2, Position = udim2FromOffset(54, 34), Size = udim2FromOffset(356, 18), FontFace = fonts.Heavy, TextColor3 = colors.TextMuted, Parent = parent11})
-    local parent12 = ui.new("ScrollingFrame", {Name = "Cards", BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, Position = udim2FromOffset(0, 70), Size = udim2FromOffset(464, v21 - 70), VerticalScrollBarInset = Enum.ScrollBarInset.Always, ScrollBarImageColor3 = colors.TextMuted, CanvasSize = udim2FromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y, Parent = parent10})
-    local ui11 = ui.new("UIGridLayout", {CellSize = udim2FromOffset(212, 270), CellPadding = udim2FromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent12})
-
-    local function layoutCards(a63)
-        --[[
-          name: layoutCards
-          line: 161
-        ]]
-    end
-
-    ui.Padding(6, 6, 10, 6).Parent = parent12
-    local v64 = 270
-
-    local function layout()
-        --[[
-          name: layout
-          line: 169
-          upvalues:
-            ui (copy, index: 1)
-            v18 (copy, index: 2)
-            udim2FromOffset (copy, index: 3)
-            v21 (ref,  index: 4)
-            flooredValue (ref,  index: 5)
-            parent (copy, index: 6)
-            parent2 (copy, index: 7)
-            v28 (copy, index: 8)
-            v26 (copy, index: 9)
-            v27 (copy, index: 10)
-            v25 (copy, index: 11)
-            v29 (copy, index: 12)
-            parent4 (copy, index: 13)
-            parent5 (copy, index: 14)
-            parent6 (copy, index: 15)
-            ui5 (copy, index: 16)
-            parent7 (copy, index: 17)
-            v46 (copy, index: 18)
-            parent8 (copy, index: 19)
-            ui6 (copy, index: 20)
-            parent9 (copy, index: 21)
-            ui8 (copy, index: 22)
-            v53 (copy, index: 23)
-            ui4 (copy, index: 24)
-            parent10 (copy, index: 25)
-            parent11 (copy, index: 26)
-            ui9 (copy, index: 27)
-            ui10 (copy, index: 28)
-            parent12 (copy, index: 29)
-            v64 (ref,  index: 30)
-            ui11 (copy, index: 31)
-        ]]
-        local flooredValue2, flooredValue3
-        local v68
-        local v69
-        local v70
-        local textSize
-        local v72
-        local v73
-        local v74 = ui.CanvasSize()
-        local v75 = ui.TopInset()
-        local compact = ui.Compact
-
-        if compact then
-            flooredValue2 = math.floor((math.clamp(v74.X - 24, 640, 1360)))
-            flooredValue3 = math.floor((math.clamp((v74.Y - v75) - 12, 360, 800)))
-        else
-            flooredValue2 = math.floor((math.clamp(v74.X - 160, 1100, 1360)))
-            flooredValue3 = math.floor((math.clamp((v74.Y - v75) - 40, 640, 800)))
-        end
-
-        v18.Holder.Size = udim2FromOffset(flooredValue2, flooredValue3)
-        v18.Subtitle.Visible = not compact
-        local v77 = flooredValue2 - 44
-        local v78 = v77 - 36
-        local v79 = flooredValue3 - 80 - 32
-        local v80 = compact and 16 or 8
-        v21 = v79 - v80
-        local v81 = compact and 0.6 or 0.64
-        flooredValue = math.floor(v78 * v81)
-        parent.Size = udim2FromOffset(flooredValue, v21)
-        local flooredValue4 = flooredValue
-        local v83 = v21
-
-        if compact then
-            v68 = 0.62
-        else
-            v68 = 0.78
-        end
-
-        parent2.Size = udim2FromOffset(flooredValue4, (math.floor(v83 * v68)))
-        local udim2FromScale = UDim2.fromScale
-
-        if compact then
-            v69 = 0.31
-            v69 = udim2FromOffset
-        else
-            v69 = 0.42
-            v69 = udim2FromOffset
-        end
-
-        parent2.Position = udim2FromScale(0.5, v69)
-        v28.Visible = not compact
-        local v85 = math.max(flooredValue, v21) * 1.45
-        v26.Size = v69(v85, v85)
-        v27.Size = v69(v85 * 0.82, v85 * 0.82)
-        v25.Size = v69(flooredValue * 1.2, v21 * 1.05)
-        v28.Size = v69(flooredValue * 0.55, v21 * 1.1)
-        v29.Size = v69(flooredValue * 0.85, v21 * 0.13)
-
-        if compact then
-            v70 = 0.86
-        else
-            v70 = 1
-        end
-
-        parent4.Position = UDim2.new(0, math.floor(v70 * 30), 1, -math.floor(v70 * 24))
-        parent4.Size = v69(flooredValue - 40, (math.floor(v70 * 210)))
-        parent5.Size = v69(400, (math.floor(v70 * 28)))
-        parent6.Position = v69(0, (math.floor(v70 * 30)))
-        parent6.Size = v69(flooredValue - 40, (math.floor(v70 * 72)))
-        parent6.TextSize = math.floor(v70 * 68)
-        ui5.Position = v69(2, (math.floor(v70 * 100)))
-
-        if compact then
-            textSize = 15
-        else
-            textSize = 18
-        end
-
-        ui5.TextSize = textSize
-        parent7.Position = v69(0, (math.floor(v70 * 138)))
-        parent7.Size = v69(flooredValue - 40, (math.floor(v70 * 66)))
-        v46.Instance.Size = v69(math.floor(v70 * 260), (math.floor(v70 * 62)))
-        local v86 = flooredValue - 60
-
-        if compact then
-            v72 = 600
-        else
-            v72 = 520
-        end
-
-        local v87 = math.min(v86, v72)
-
-        if compact then
-            v73 = 72
-        else
-            v73 = 62
-        end
-
-        local v88 = compact and 132 or 104
-        parent8.Size = udim2FromOffset(v87, v73)
-        parent7.Size = udim2FromOffset(flooredValue - 40, v73 + 4)
-        ui6.TextSize = compact and 18 or 17
-        local v89 = compact and 10 or 9
-        ui6.Position = udim2FromOffset(50, v89)
-        ui6.Size = udim2FromOffset(((v87 - 50) - v88) - 20, 24)
-        local v90 = compact and 44 or 36
-        parent9.Position = udim2FromOffset(50, v90)
-        parent9.Size = udim2FromOffset((((v87 - 50) - v88) - 20) - 56, 12)
-        local v91 = ((((v87 - 50) - v88) - 20) - 56) + 50 + 8
-        local v92 = compact and 36 or 30
-        ui8.Position = udim2FromOffset(v91, v92)
-        ui8.TextSize = compact and 20 or 18
-        local instance = v53.Instance
-        local v94 = compact and 56 or 44
-        instance.Size = udim2FromOffset(v88, v94)
-        v53.Label.TextSize = compact and 22 or 18
-        ui4.Visible = ui4.Visible and not compact
-        local v95 = compact and 14 or 20
-        local v96 = flooredValue + 18 + v95
-        local v97 = v77 - v96
-        parent10.Position = udim2FromOffset(v96, 6)
-        parent10.Size = udim2FromOffset(v97, v21)
-        parent11.Size = udim2FromOffset(v97, 56)
-        ui9.Size = udim2FromOffset(v97 - 108, 30)
-        ui9.TextSize = compact and 24 or 28
-        ui10.Size = udim2FromOffset(v97 - 108, 18)
-        local v98 = compact and 62 or 70
-        parent12.Position = udim2FromOffset(0, v98)
-        local v99 = v21
-        local v100 = compact and 62 or 70
-        parent12.Size = udim2FromOffset(v97, v99 - v100)
-        v64 = compact and 200 or 270
-        ui11.CellSize = udim2FromOffset(math.floor(((v97 - 28) - 12) / 2), v64)
-    end
-
-    ui.LayoutChanged:Connect(
+    local v51 = ui.Button({Name = "Action", Text = "EQUIP", TextSize = 21, Style = "Primary", Size = udim2FromOffset(408, 60), Icon = icon, Parent = parent})
+    local v52 = "equip"
+    local crate = nil
+    local SkinFx = nil
+    pcall(
         function()
             --[[
-              line: 245
+              line: 134
               upvalues:
-                v18 (copy, index: 1)
-                layout (copy, index: 2)
+                SkinFx (ref, index: 1)
             ]]
-            if v18.Root.Visible then
-                layout()
-            end
+            SkinFx = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("SkinFx"))
         end
     )
+    local v55 = ui.Button({Name = "PreviewEffect", Text = "PREVIEW EFFECT", TextSize = 14, Style = "Dark", ZIndex = 9, Size = udim2FromOffset(176, 40), AnchorPoint = Vector2.new(1, 1), Parent = parent2})
+    v55.Instance.Visible = false
+    local v56 = nil
+    local parent6 = ui.new("Frame", {Name = "Column", Position = udim2FromOffset(460, 0), Size = udim2FromOffset(776, 608), Parent = content})
+    local parent7 = ui.new("ScrollingFrame", {Name = "Weapons", Size = udim2FromOffset(776, 92), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 0, CanvasSize = udim2FromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X, ScrollingDirection = Enum.ScrollingDirection.X, ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center), (ui.Padding(4, 4, 4, 4)), Parent = parent6})
+    local parent8 = ui.new("Frame", {Name = "Fade", ZIndex = 5, Visible = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = udim2FromOffset(96, 92), BackgroundColor3 = colors.Panel, Parent = parent6})
+    local uiGradient = Instance.new("UIGradient")
+    uiGradient.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5833333333333334, 0), NumberSequenceKeypoint.new(1, 0)})
+    uiGradient.Parent = parent8
 
-    local v101 = nil
-    local v102 = false
-    local v103 = {}
-
-    local function colorOf(a105)
+    local function paintStripFade()
         --[[
-          name: colorOf
-          line: 257
+          name: paintStripFade
+          line: 164
           upvalues:
-            color3 (copy, index: 1)
-            data (copy, index: 2)
+            parent7 (copy, index: 1)
+            parent8 (copy, index: 2)
         ]]
-        return if a105 == false then color3 elseif const v106 = data.Get(a105) then data.Rarity(v106.rarity).color else color3
+        parent8.Visible = 4 < (parent7.AbsoluteCanvasSize.X - parent7.AbsoluteWindowSize.X - parent7.CanvasPosition.X)
     end
 
-    local function weaponLabel(a108)
+    parent7:GetPropertyChangedSignal("CanvasPosition"):Connect(paintStripFade)
+    parent7:GetPropertyChangedSignal("AbsoluteCanvasSize"):Connect(paintStripFade)
+    local parent9 = ui.new("Frame", {Name = "Title", Position = udim2FromOffset(0, 106), Size = udim2FromOffset(776, 28), Parent = parent6})
+    local text = ui.SectionTitle("", {TextSize = 18, Parent = parent9, Size = UDim2.new(1, -160, 0, 24), TextColor = colors.Text}):FindFirstChild("Text")
+    text.AutoLocalize = false
+    text.TextTruncate = Enum.TextTruncate.AtEnd
+    local ui6 = ui.new("TextLabel", {Name = "Owned", AutoLocalize = false, Text = "", TextSize = 14, AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = udim2FromOffset(160, 24), FontFace = fonts.Heavy, TextColor3 = colors.TextMuted, TextXAlignment = Enum.TextXAlignment.Right, Parent = parent9})
+    local parent10 = ui.new("ScrollingFrame", {Name = "Cards", BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, Position = udim2FromOffset(0, 146), Size = udim2FromOffset(776, 462), VerticalScrollBarInset = Enum.ScrollBarInset.Always, ScrollBarImageColor3 = colors.TextMuted, CanvasSize = udim2FromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y, Parent = parent6})
+    local ui7 = ui.new("UIGridLayout", {CellSize = udim2FromOffset(182, 212), CellPadding = udim2FromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent10})
+    ui.Padding(4, 4, 10, 4).Parent = parent10
+    local v67 = 1
+    local v68 = nil
+    local v69 = false
+    local v70 = {}
+    local v71 = v11
+    local v72 = 776
+
+    local function colorOf(a74)
+        --[[
+          name: colorOf
+          line: 206
+          upvalues:
+            backgroundColor3 (copy, index: 1)
+            data (copy, index: 2)
+        ]]
+        return if a74 == false then backgroundColor3 elseif const v75 = data.Get(a74) then data.Rarity(v75.rarity).color else backgroundColor3
+    end
+
+    local function weaponLabel(a77)
         --[[
           name: weaponLabel
-          line: 264
+          line: 213
           upvalues:
             weaponInfo (copy, index: 1)
         ]]
-        local v109 = weaponInfo.Get(a108)
+        local v78 = weaponInfo.Get(a77)
         local stringUpper = string.upper
-        local v111 = if v109 and v109.name then v109.name else a108
+        local v80 = if v78 and v78.name then v78.name else a77
 
-        return stringUpper(v111)
+        return stringUpper(v80)
+    end
+
+    local function weaponTitle(a82)
+        --[[
+          name: weaponTitle
+          line: 218
+          upvalues:
+            weaponInfo (copy, index: 1)
+        ]]
+        local v83 = weaponInfo.Get(a82)
+
+        if v83 and v83.name then
+            return v83.name
+        end
+
+        return a82
+    end
+
+    local function sourceText(a85)
+        --[[
+          name: sourceText
+          line: 224
+          upvalues:
+            skins (copy, index: 1)
+        ]]
+        if not a85 then
+            return nil
+        end
+
+        local v86 = skins.SourceOf(a85)
+
+        if v86 == "crate" then
+            return "CRATE"
+        end
+
+        if v86 == "rank" then
+            return "RANK"
+        end
+
+        if v86 == "challenge" then
+            return "CHALLENGE"
+        end
+
+        if a85.reward == "gungame" then
+            return "GUN GAME"
+        end
+
+        if a85.reward == "season" then
+            return "PASS"
+        end
+
+        return nil
+    end
+
+    local function repeatsBand(a88, a89)
+        --[[
+          name: repeatsBand
+          line: 243
+          upvalues:
+            data (copy, index: 1)
+        ]]
+        return data.Rarity(a88.rarity).name == a89 or a89 == "CHALLENGE" and a88.rarity == "exclusive"
+    end
+
+    local function sourceChip(a91, textSize: number, a93)
+        --[[
+          name: sourceChip
+          line: 247
+          upvalues:
+            ui (copy, index: 1)
+            colors (copy, index: 2)
+        ]]
+        local parent = ui.Pill(a91, colors.Void, {Name = "Source", PadX = 8, Transparency = 0.3, Height = textSize + 9, TextSize = textSize, TextColor = colors.TextDim, Position = a93.Position, LayoutOrder = a93.LayoutOrder, ZIndex = a93.ZIndex, Parent = a93.Parent})
+        ui.Stroke(colors.Stroke, 1, 0.82).Parent = parent
+
+        return parent
     end
 
     local function weaponsWithSkins()
         --[[
           name: weaponsWithSkins
-          line: 268
+          line: 252
           upvalues:
             weaponInfo (copy, index: 1)
             skins (copy, index: 2)
         ]]
-        local v113 = {}
+        local v96 = {}
 
-        for _, v115 in weaponInfo.AllItems() do
-            if 0 < #skins.Listed(v115.id) then
-                table.insert(v113, v115.id)
+        for _, v98 in weaponInfo.AllItems() do
+            if 0 < #skins.Listed(v98.id) then
+                table.insert(v96, v98.id)
             end
         end
 
-        return v113
+        return v96
     end
 
-    local v116 = nil
+    local v99 = nil
     local count = 0
-    local v118 = CFrame.new()
-    local v119 = 2
+    local v101 = CFrame.new()
+    local v102 = 2
+    local v103 = 1
+    local v104 = 2
     local rotationY = 0
-    local v121 = 0
-    local v122 = false
+    local v106 = 0
+    local v107 = false
     local x = 0
     local timestamp = -100
     local timestamp2 = os.clock()
 
-    local function frameCamera()
+    local v111 = function()
         --[[
-          name: frameCamera
-          line: 288
+          line: 273
           upvalues:
-            v119 (ref,  index: 1)
-            currentCamera (copy, index: 2)
+            currentCamera (copy, index: 1)
+            v67 (ref,  index: 2)
+            v104 (ref,  index: 3)
+            v103 (ref,  index: 4)
+            v102 (ref,  index: 5)
         ]]
-        local v127 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-        currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v127, Vector3.new(0, 0, 0))
+        local v112 = math.tan((math.rad(currentCamera.FieldOfView / 2)))
+        local v113 = math.max((v104 / math.sin((math.atan(v112 * v67)))) * 1.1, ((v103 / v112) * 1.25) + (v104 * 0.35), v102 * 1.4)
+        currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v113, Vector3.new(0, 0, 0))
     end
 
-    local function showModel(a129, a130)
+    local function showModel(a115, a116)
         --[[
           name: showModel
-          line: 295
+          line: 286
           upvalues:
             count (ref,  index: 1)
             weaponIcon (copy, index: 2)
             data (copy, index: 3)
-            v118 (ref,  index: 4)
-            v119 (ref,  index: 5)
-            v116 (ref,  index: 6)
-            rotationY (ref,  index: 7)
-            v121 (ref,  index: 8)
-            parent2 (copy, index: 9)
-            currentCamera (copy, index: 10)
-            ui (copy, index: 11)
+            v101 (ref,  index: 4)
+            v102 (ref,  index: 5)
+            v103 (ref,  index: 6)
+            v104 (ref,  index: 7)
+            v99 (ref,  index: 8)
+            rotationY (ref,  index: 9)
+            v106 (ref,  index: 10)
+            parent3 (copy, index: 11)
+            v111 (ref,  index: 12)
+            ui (copy, index: 13)
         ]]
         count += 1
-        local v131 = count
-        local v132 = if a130 == false then nil else a130
+        local v117 = count
+        local v118 = if a116 == false then nil else a116
 
         task.spawn(
             function()
                 --[[
-                  line: 299
+                  line: 290
                   upvalues:
-                    v132 (copy, index: 1)
+                    v118 (copy, index: 1)
                     weaponIcon (copy, index: 2)
-                    a129 (copy, index: 3)
-                    v131 (copy, index: 4)
+                    a115 (copy, index: 3)
+                    v117 (copy, index: 4)
                     count (ref,  index: 5)
                     data (copy, index: 6)
-                    v118 (ref,  index: 7)
-                    v119 (ref,  index: 8)
-                    v116 (ref,  index: 9)
-                    rotationY (ref,  index: 10)
-                    v121 (ref,  index: 11)
-                    parent2 (copy, index: 12)
-                    currentCamera (copy, index: 13)
-                    ui (copy, index: 14)
+                    v101 (ref,  index: 7)
+                    v102 (ref,  index: 8)
+                    v103 (ref,  index: 9)
+                    v104 (ref,  index: 10)
+                    v99 (ref,  index: 11)
+                    rotationY (ref,  index: 12)
+                    v106 (ref,  index: 13)
+                    parent3 (copy, index: 14)
+                    v111 (ref,  index: 15)
+                    ui (copy, index: 16)
                 ]]
                 local parent
-                local v134
+                local v120
+                local v121
 
-                if v132 then
-                    weaponIcon.Preload(a129, v132, 6)
+                if v118 then
+                    weaponIcon.Preload(a115, v118, 6)
                 end
 
-                if v131 ~= count then
+                if v117 ~= count then
                     return
                 end
 
-                local v135 = data.Source(a129, v132, false)
-                if not v135 then
+                local v122 = data.Source(a115, v118, false)
+                if not v122 then
                     return
                 end
 
-                local v136 = v135:Clone()
+                local v123 = v122:Clone()
 
-                if v132 then
-                    data.Apply(v136, v132, false)
+                if v118 then
+                    data.Apply(v123, v118, false)
                 end
 
-                if v136:IsA("Model") then
-                    parent = v136
+                if v123:IsA("Model") then
+                    parent = v123
                 else
                     parent = Instance.new("Model")
 
-                    for _, child in v136:GetChildren() do
+                    for _, child in v123:GetChildren() do
                         child.Parent = parent
                     end
 
-                    v136:Destroy()
+                    v123:Destroy()
                 end
 
                 for _, descendant in parent:GetDescendants() do
                     if descendant:IsA("BasePart") then
                         descendant.Anchored = true
-                        local v141 = descendant.Name == "Handle" and 1 <= descendant.Transparency
-                        if v141 then
+                        local v128 = descendant.Name == "Handle" and 1 <= descendant.Transparency
+                        if v128 then
                             descendant.Transparency = 1
                         end
                     elseif descendant:IsA("Script")
@@ -467,79 +419,87 @@ function v6.Init(a8)
                     end
                 end
 
-                local parent3 = Instance.new("Model")
-                local v143 = {}
+                local parent2 = Instance.new("Model")
+                local v130 = {}
 
                 for _, descendant in parent:GetDescendants() do
                     if descendant:IsA("BasePart") and descendant.Transparency < 1 then
-                        table.insert(v143, {descendant, descendant.Parent})
-                        descendant.Parent = parent3
+                        table.insert(v130, {descendant, descendant.Parent})
+                        descendant.Parent = parent2
                     end
                 end
 
-                local boundingBox, vector3 = parent3:GetBoundingBox()
+                local boundingBox, vector3 = parent2:GetBoundingBox()
 
-                for _, v149 in v143 do
-                    v149[1].Parent = v149[2]
+                for _, v136 in v130 do
+                    v136[1].Parent = v136[2]
                 end
 
-                parent3:Destroy()
-                local v150 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
-                local v151 = v150[1]
-                v134 = v151
+                parent2:Destroy()
+                local v137 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
+                local v138 = v137[1]
+                v120 = v138
 
-                for _, v153 in v150 do
-                    local v154 = v153[2]
+                for _, v140 in v137 do
+                    local v141 = v140[2]
 
-                    if v134[2] < v154 then
-                        v134 = v153
+                    if v120[2] < v141 then
+                        v120 = v140
                     end
                 end
 
-                local v155 = v134[1]
+                local v142 = v120[1]
 
-                if 0.8 < math.abs((v155:Dot(Vector3.new(0, 1, 0)))) then
-                    local v156
+                if 0.8 < math.abs((v142:Dot(Vector3.new(0, 1, 0)))) then
+                    local v143
 
-                    for _, v158 in v150 do
-                        if v158 ~= v134 then
-                            if v156 then
-                                local v159 = v158[2]
+                    for _, v145 in v137 do
+                        if v145 ~= v120 then
+                            if v143 then
+                                local v146 = v145[2]
 
-                                if not (v156[2] < v159) then
+                                if not (v143[2] < v146) then
                                     continue
                                 end
                             end
 
-                            v156 = v158
+                            v143 = v145
                         end
                     end
 
-                    v155 = v156[1]
+                    v142 = v143[1]
                 end
 
-                local vector32 = Vector3.new(v155.X, 0, v155.Z)
+                local vector32 = Vector3.new(v142.X, 0, v142.Z)
 
                 if vector32.Magnitude < 0.01 then
                     vector32 = Vector3.new(1, 0, 0)
                 end
 
                 local unit = vector32.Unit
-                v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                v101 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
+                v102 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                local v149 = 0
+                v121 = v149
 
-                if v116 then
-                    v116:Destroy()
+                for _, v151 in v137 do
+                    v121 += math.abs((v151[1]:Dot(Vector3.new(0, 1, 0)))) * v151[2]
                 end
 
-                v116 = parent
+                v103 = v121 * 0.5
+                v104 = math.sqrt((math.max(0.01, ((vector3.X * vector3.X) + (vector3.Y * vector3.Y) + (vector3.Z * vector3.Z)) - (v121 * v121)))) * 0.5
+
+                if v99 then
+                    v99:Destroy()
+                end
+
+                v99 = parent
                 rotationY = 0
-                v121 = 0
-                parent:PivotTo(v118)
-                parent.Parent = parent2
-                local v162 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v162, Vector3.new(0, 0, 0))
-                ui.Pop(parent2, 0.9)
+                v106 = 0
+                parent:PivotTo(v101)
+                parent.Parent = parent3
+                v111()
+                ui.Pop(parent3, 0.9)
             end
         )
     end
@@ -547,66 +507,167 @@ function v6.Init(a8)
     local function stepModel(deltaTime: number)
         --[[
           name: stepModel
-          line: 390
+          line: 388
           upvalues:
-            v116 (ref,  index: 1)
-            v18 (copy, index: 2)
+            v99 (ref,  index: 1)
+            v26 (copy, index: 2)
             timestamp2 (copy, index: 3)
-            v122 (ref,  index: 4)
+            v107 (ref,  index: 4)
             rotationY (ref,  index: 5)
-            v121 (ref,  index: 6)
+            v106 (ref,  index: 6)
             timestamp (ref,  index: 7)
-            v119 (ref,  index: 8)
-            v118 (ref,  index: 9)
-            v26 (copy, index: 10)
-            v27 (copy, index: 11)
+            v102 (ref,  index: 8)
+            v101 (ref,  index: 9)
+            v35 (copy, index: 10)
+            v36 (copy, index: 11)
         ]]
-        local v165 = v116
+        local v154 = v99
 
-        if not v165 or not v18.Root.Visible then
+        if not v154 or not v26.Root.Visible then
             return
         end
 
         local elapsedTime = os.clock() - timestamp2
 
-        if not v122 then
-            rotationY += (v121 * deltaTime)
-            v121 *= math.exp(-deltaTime * 3)
-            local v167 = os.clock() - timestamp
-            local v168 = math.sin(elapsedTime * 0.55) * 0.4886921905584123 + -0.4188790204786391
-            local clampedValue = math.clamp((v167 - 0.8) / 1.5, 0, 1)
+        if not v107 then
+            rotationY += (v106 * deltaTime)
+            v106 *= math.exp(-deltaTime * 3)
+            local v156 = os.clock() - timestamp
+            local v157 = math.sin(elapsedTime * 0.55) * 0.4886921905584123 + -0.4188790204786391
+            local clampedValue = math.clamp((v156 - 0.8) / 1.5, 0, 1)
 
-            if math.abs(v121) < 0.3 and 0 < clampedValue then
-                local v170 = ((v168 - rotationY) + math.pi) % math.tau - math.pi
-                rotationY += (v170 * math.min(1, (deltaTime * 2.2) * clampedValue))
+            if math.abs(v106) < 0.3 and 0 < clampedValue then
+                local v159 = ((v157 - rotationY) + math.pi) % math.tau - math.pi
+                rotationY += (v159 * math.min(1, (deltaTime * 2.2) * clampedValue))
             end
         end
 
-        local y = math.sin(elapsedTime * 1.3) * v119 * 0.03
-        v165:PivotTo(CFrame.new(0, y, 0) * CFrame.Angles(0, rotationY, 0) * v118)
-        v26.Rotation += (deltaTime * 6)
-        v27.Rotation -= (deltaTime * 3.5)
+        local y = math.sin(elapsedTime * 1.3) * v102 * 0.03
+        v154:PivotTo(CFrame.new(0, y, 0) * CFrame.Angles(0, rotationY, 0) * v101)
+        v35.Rotation += (deltaTime * 6)
+        v36.Rotation -= (deltaTime * 3.5)
     end
 
     runService.RenderStepped:Connect(stepModel)
 
-    ui3.InputBegan:Connect(
-        function(a172)
+    local function stopFx()
+        --[[
+          name: stopFx
+          line: 416
+          upvalues:
+            v56 (ref,  index: 1)
+            v55 (copy, index: 2)
+        ]]
+        local v162 = v56
+        v56 = nil
+
+        if v162 then
+            pcall(
+                function()
+                    --[[
+                      line: 420
+                      upvalues:
+                        v162 (copy, index: 1)
+                    ]]
+                    v162:Stop()
+                end
+            )
+        end
+
+        v55:SetText("PREVIEW EFFECT")
+    end
+
+    local function startFx()
+        --[[
+          name: startFx
+          line: 426
+          upvalues:
+            v56 (ref,  index: 1)
+            v55 (copy, index: 2)
+            v99 (ref,  index: 3)
+            SkinFx (ref,  index: 4)
+            v69 (ref,  index: 5)
+            a9 (copy, index: 6)
+        ]]
+        local v164 = v56
+        v56 = nil
+
+        if v164 then
+            pcall(
+                function()
+                    --[[
+                      line: 420
+                      upvalues:
+                        v164 (copy, index: 1)
+                    ]]
+                    v164:Stop()
+                end
+            )
+        end
+
+        v55:SetText("PREVIEW EFFECT")
+
+        if SkinFx and v99 and v69 ~= false then
+            local SkinFxShowcase = require(script.Parent.Parent:WaitForChild("SkinFxShowcase"))
+            local success, result = pcall(SkinFxShowcase.Open, a9, v69)
+            if not success then
+                warn("[SkinLocker] SkinFxShowcase failed: " .. tostring(result))
+            end
+        end
+    end
+
+    v55.Activated:Connect(
+        function()
             --[[
-              line: 418
+              line: 439
               upvalues:
-                v122 (ref,  index: 1)
-                x (ref,  index: 2)
-                v121 (ref,  index: 3)
-                ui4 (copy, index: 4)
+                a9 (copy, index: 1)
+                v56 (ref,  index: 2)
+                v55 (copy, index: 3)
+                startFx (copy, index: 4)
             ]]
-            if a172.UserInputType == Enum.UserInputType.MouseButton1
-                or a172.UserInputType == Enum.UserInputType.Touch
+            a9.Sounds.Play("Click")
+
+            if not v56 then
+                startFx()
+                return
+            end
+
+            local v168 = v56
+            v56 = nil
+
+            if v168 then
+                pcall(
+                    function()
+                        --[[
+                          line: 420
+                          upvalues:
+                            v168 (copy, index: 1)
+                        ]]
+                        v168:Stop()
+                    end
+                )
+            end
+
+            v55:SetText("PREVIEW EFFECT")
+        end
+    )
+
+    ui3.InputBegan:Connect(
+        function(a169)
+            --[[
+              line: 448
+              upvalues:
+                v107 (ref, index: 1)
+                x (ref, index: 2)
+                v106 (ref, index: 3)
+            ]]
+            if a169.UserInputType == Enum.UserInputType.MouseButton1
+                or a169.UserInputType == Enum.UserInputType.Touch
             then
-                v122 = true
-                x = a172.Position.X
-                v121 = 0
-                ui4.Visible = false
+                v107 = true
+                x = a169.Position.X
+                v106 = 0
             end
         end
     )
@@ -614,22 +675,22 @@ function v6.Init(a8)
     userInputService.InputChanged:Connect(
         function(input: InputObject)
             --[[
-              line: 426
+              line: 455
               upvalues:
-                v122 (ref, index: 1)
+                v107 (ref, index: 1)
                 x (ref, index: 2)
                 rotationY (ref, index: 3)
-                v121 (ref, index: 4)
+                v106 (ref, index: 4)
             ]]
-            if v122
+            if v107
                 and (input.UserInputType == Enum.UserInputType.MouseMovement
                     or input.UserInputType == Enum.UserInputType.Touch)
             then
-                local v174 = input.Position.X - x
+                local v171 = input.Position.X - x
                 x = input.Position.X
-                local v175 = math.rad(v174 * 0.45)
-                rotationY += v175
-                v121 = (v175 / 0.016666666666666666) * 0.6
+                local v172 = math.rad(v171 * 0.45)
+                rotationY += v172
+                v106 = (v172 / 0.016666666666666666) * 0.6
             end
         end
     )
@@ -637,309 +698,595 @@ function v6.Init(a8)
     userInputService.InputEnded:Connect(
         function(input: InputObject)
             --[[
-              line: 435
+              line: 464
               upvalues:
-                v122 (ref, index: 1)
+                v107 (ref, index: 1)
                 timestamp (ref, index: 2)
             ]]
-            if v122
+            if v107
                 and (input.UserInputType == Enum.UserInputType.MouseButton1
                     or input.UserInputType == Enum.UserInputType.Touch)
             then
-                v122 = false
+                v107 = false
                 timestamp = os.clock()
             end
         end
     )
 
-    local v177 = nil
+    local function layoutCards()
+        --[[
+          name: layoutCards
+          line: 473
+          upvalues:
+            ui (copy, index: 1)
+            v72 (ref,  index: 2)
+            ui7 (copy, index: 3)
+            udim2FromOffset (copy, index: 4)
+            v70 (copy, index: 5)
+        ]]
+        local clampedValue
+        local v176 = ui.Compact and 3 or 4
+        local flooredValue = math.floor(((v72 - 8) - 8 - ((v176 - 1) * 12)) / v176)
+
+        if ui.Compact then
+            clampedValue = math.clamp(math.floor(flooredValue * 0.66), 150, 190)
+        else
+            clampedValue = math.clamp(math.floor(flooredValue * 1.165), 190, 260)
+        end
+
+        ui7.CellSize = udim2FromOffset(flooredValue, clampedValue)
+
+        for _, v179 in v70 do
+            v179.item:Layout(flooredValue, clampedValue)
+            v179.item.Name.TextSize = ui.Compact and 18 or 17
+        end
+    end
+
+    local v180 = {}
+    local v181 = v10
+
+    local function layout()
+        --[[
+          name: layout
+          line: 487
+          upvalues:
+            ui (copy, index: 1)
+            Cards (copy, index: 2)
+            v26 (copy, index: 3)
+            parent (copy, index: 4)
+            udim2FromOffset (copy, index: 5)
+            v29 (ref,  index: 6)
+            v30 (ref,  index: 7)
+            parent2 (copy, index: 8)
+            v55 (copy, index: 9)
+            parent3 (copy, index: 10)
+            v34 (copy, index: 11)
+            v35 (copy, index: 12)
+            v36 (copy, index: 13)
+            ui2 (copy, index: 14)
+            v37 (copy, index: 15)
+            parent5 (copy, index: 16)
+            ui4 (copy, index: 17)
+            ui5 (copy, index: 18)
+            v51 (copy, index: 19)
+            parent6 (copy, index: 20)
+            parent7 (copy, index: 21)
+            parent8 (copy, index: 22)
+            parent9 (copy, index: 23)
+            parent10 (copy, index: 24)
+            v72 (ref,  index: 25)
+            layoutCards (copy, index: 26)
+            v180 (copy, index: 27)
+            v181 (ref,  index: 28)
+            paintStripFade (copy, index: 29)
+            v67 (ref,  index: 30)
+            v111 (ref,  index: 31)
+        ]]
+        local size
+        local ui3
+        local textSize
+        local compact = ui.Compact
+        local v187, v188 = Cards.LargeWindow(v26, 1280, 720)
+        v26.Subtitle.Visible = true
+        v26.Subtitle.TextSize = compact and 15 or 17
+        v26.Refit()
+        local v189 = v187 - 44
+        local v190 = v188 - 80 - 32
+        local v191 = compact and 340 or math.clamp(math.floor(v189 * 0.34), 420, 500)
+        local v192 = compact and 14 or 20
+        parent.Size = udim2FromOffset(v191, v190)
+        local v193 = compact and 12 or 16
+        local v194 = v191 - v193 * 2
+        local v195 = compact and 56 or 60
+        local v196 = compact and 34 or 48
+        v29 = v194
+        v30 = math.max(140, ((((((v190 - v193) - 12) - v196) - 20) - 16) - v195) - v193)
+        parent2.Position = udim2FromOffset(v193, v193)
+        parent2.Size = udim2FromOffset(v29, v30)
+        v55.Instance.Position = udim2FromOffset(v29 - 10, v30 - 10)
+        local instance = v55.Instance
+
+        if compact then
+            size = udim2FromOffset(150, 34)
+        else
+            size = udim2FromOffset(176, 40)
+        end
+
+        instance.Size = size
+        v55.Label.TextSize = compact and 12 or 14
+        local v198 = compact and 30 or 36
+        local v199 = v30 - v198 - 8
+        parent3.AnchorPoint = Vector2.new(0.5, 0)
+        parent3.Position = UDim2.new(0.5, 0, 0, v198)
+        parent3.Size = udim2FromOffset(v29, v199)
+        local v200 = v198 + v199 / 2
+        v34.Position = UDim2.new(0.5, 0, 0, v200)
+        v35.Position = UDim2.new(0.5, 0, 0, v200)
+        v36.Position = UDim2.new(0.5, 0, 0, v200)
+        ui2.Position = UDim2.new(0.5, 0, 0, v200)
+        v37.Position = UDim2.new(0.5, 0, 0, v198 + (v199 * 0.86))
+        local v201 = math.max(v29, v30) * 1.6
+        v35.Size = udim2FromOffset(v201, v201)
+        v36.Size = udim2FromOffset(v201 * 0.82, v201 * 0.82)
+        v34.Size = udim2FromOffset(v29 * 1.2, v199 * 1.1)
+        v37.Size = udim2FromOffset(v29 * 0.85, (math.max(30, v30 * 0.11)))
+        local v202 = v29 - 24
+
+        if compact then
+            ui3 = 26
+            ui3 = ui4
+        else
+            ui3 = 28
+            ui3 = ui4
+        end
+
+        parent5.Size = udim2FromOffset(v202, ui3)
+        local v203 = v193 + v30 + 12
+        ui3.Position = udim2FromOffset(v193, v203)
+        ui3.Size = udim2FromOffset(v194, v196)
+        ui3.TextSize = compact and 28 or 40
+        ui5.Position = udim2FromOffset(v193, v203 + v196)
+        ui5.Size = udim2FromOffset(v194, 20)
+
+        if compact then
+            textSize = 14
+            textSize = v51
+        else
+            textSize = 15
+            textSize = v51
+        end
+
+        ui5.TextSize = textSize
+        textSize.Instance.Position = udim2FromOffset(v193, (v190 - v193) - v195)
+        textSize.Instance.Size = udim2FromOffset(v194, v195)
+        textSize.Label.TextSize = compact and 19 or 21
+        local v204 = v191 + v192
+        local v205 = v189 - v204
+        parent6.Position = udim2FromOffset(v204, 0)
+        parent6.Size = udim2FromOffset(v205, v190)
+        local v206 = compact and 72 or 84
+        local v207 = v206 + 8
+        parent7.Size = udim2FromOffset(v205, v207)
+        parent8.Size = udim2FromOffset(96, v207)
+        local v208 = compact and 8 or 14
+        local v209 = v207 + v208
+        parent9.Position = udim2FromOffset(0, v209)
+        parent9.Size = udim2FromOffset(v205, 28)
+        local v210 = v209 + 28
+        local v211 = compact and 6 or 12
+        local v212 = v210 + v211
+        parent10.Position = udim2FromOffset(0, v212)
+        parent10.Size = udim2FromOffset(v205, v190 - v212)
+        v72 = v205
+        layoutCards()
+
+        for _, v214 in v180 do
+            v181(v214)
+        end
+
+        task.defer(paintStripFade)
+        v67 = v29 / math.max(1, v199)
+        v111()
+    end
+
+    ui.LayoutChanged:Connect(
+        function()
+            --[[
+              line: 562
+              upvalues:
+                v26 (copy, index: 1)
+                layout (copy, index: 2)
+                v71 (ref,  index: 3)
+            ]]
+            if v26.Root.Visible then
+                layout()
+                v71()
+            end
+        end
+    )
+
+    local v215 = nil
 
     local function paintStage()
         --[[
           name: paintStage
-          line: 444
+          line: 571
           upvalues:
-            v101 (ref,  index: 1)
-            v102 (ref,  index: 2)
-            color3 (copy, index: 3)
+            v68 (ref,  index: 1)
+            v69 (ref,  index: 2)
+            backgroundColor3 (copy, index: 3)
             data (copy, index: 4)
-            v24 (copy, index: 5)
-            ui (copy, index: 6)
-            v25 (copy, index: 7)
-            v26 (copy, index: 8)
-            v27 (copy, index: 9)
-            v28 (copy, index: 10)
-            v29 (copy, index: 11)
-            v23 (copy, index: 12)
-            v177 (ref,  index: 13)
-            v31 (copy, index: 14)
-            flooredValue (ref,  index: 15)
-            v21 (ref,  index: 16)
+            v33 (copy, index: 5)
+            colors (copy, index: 6)
+            ui (copy, index: 7)
+            v34 (copy, index: 8)
+            v35 (copy, index: 9)
+            v36 (copy, index: 10)
+            v37 (copy, index: 11)
+            v32 (copy, index: 12)
+            v215 (ref,  index: 13)
+            v39 (copy, index: 14)
+            v29 (ref,  index: 15)
+            v30 (ref,  index: 16)
             parent5 (copy, index: 17)
             SkinArt (copy, index: 18)
-            parent6 (copy, index: 19)
-            ui5 (copy, index: 20)
-            weaponInfo (copy, index: 21)
-            skins (copy, index: 22)
-            v46 (copy, index: 23)
-            parent8 (copy, index: 24)
-            icon (copy, index: 25)
-            ui6 (copy, index: 26)
-            ui8 (copy, index: 27)
-            ui7 (copy, index: 28)
-            v48 (copy, index: 29)
-            v53 (copy, index: 30)
-            Ranks (copy, index: 31)
-            a8 (copy, index: 32)
+            skins (copy, index: 19)
+            sourceChip (copy, index: 20)
+            v55 (copy, index: 21)
+            SkinFx (ref,  index: 22)
+            ui4 (copy, index: 23)
+            a9 (copy, index: 24)
+            weaponInfo (copy, index: 25)
+            icon (copy, index: 26)
+            crate (ref,  index: 27)
+            v52 (ref,  index: 28)
+            Ranks (copy, index: 29)
+            ui5 (copy, index: 30)
+            v51 (copy, index: 31)
         ]]
-        local v179
-        local v180 = v101
-        if not v180 then
+        local v217
+        local text
+        local v219 = v68
+        if not v219 then
             return
         end
 
-        local v181 = v102
+        local v220 = v69
 
-        if v181 ~= false then
-            v179 = if const v182 = data.Get(v181) then data.Rarity(v182.rarity).color else color3
+        if v220 ~= false then
+            v217 = if const v221 = data.Get(v220) then data.Rarity(v221.rarity).color else backgroundColor3
         else
-            v179 = color3
+            v217 = backgroundColor3
         end
 
-        local v183 = if v102 then data.Get(v102) else nil
-        local v184 = if v183 then data.Rarity(v183.rarity) else nil
-        v24.Color = ColorSequence.new(v179:Lerp(Color3.fromRGB(8, 9, 13), 0.72), Color3.fromRGB(6, 7, 10))
-        ui.Tween(v25, TweenInfo.new(0.4), {ImageColor3 = v179})
-        v26.ImageColor3 = v179
-        v27.ImageColor3 = v179
-        v28.ImageColor3 = v179
-        v29.ImageColor3 = v179
-        local v185 = not v184 and 0 or v184.rank
-        v26.ImageTransparency = not (3 <= v185) and 0.88 or 0.8
-        v27.ImageTransparency = not (3 <= v185) and 0.92 or 0.84
-        v23.Color = v179
-        v23.Transparency = v183 and 0.55 or 0.85
+        local v222 = if v69 then data.Get(v69) else nil
+        local v223 = if v222 then data.Rarity(v222.rarity) else nil
+        v33.Color = ColorSequence.new(v217:Lerp(colors.Inset, 0.72), colors.Inset)
+        ui.Tween(v34, TweenInfo.new(0.4), {ImageColor3 = v217})
+        v35.ImageColor3 = v217
+        v36.ImageColor3 = v217
+        v37.ImageColor3 = v217
+        local v224 = not v223 and 0 or v223.rank
+        v35.ImageTransparency = not (3 <= v224) and 0.92 or 0.88
+        v36.ImageTransparency = not (3 <= v224) and 0.95 or 0.92
+        v32.Color = v217
+        v32.Transparency = v222 and 0.55 or 0.85
 
-        if v177 then
-            v177()
-            v177 = nil
+        if v215 then
+            v215()
+            v215 = nil
         end
 
-        if v183 then
-            local v186 = not (3 <= v185) and 6 or 10
-            v177 = v31:Emit(v186, {mode = "box", kind = "sparkle", size = 26, speed = 22, grav = -26, drag = 0.4, lifeMin = 1.4, lifeMax = 2.6, box = Vector2.new(flooredValue * 0.7, v21 * 0.55), at = Vector2.new(0, -v21 * 0.08), color = v179, white = v179:Lerp(Color3.new(1, 1, 1), 0.6)})
+        if v222 then
+            local v225 = not (3 <= v224) and 5 or 8
+            v215 = v39:Emit(v225, {mode = "box", kind = "sparkle", size = 24, speed = 22, grav = -26, drag = 0.4, lifeMin = 1.4, lifeMax = 2.6, box = Vector2.new(v29 * 0.7, v30 * 0.45), at = Vector2.new(0, 0), color = v217, white = v217:Lerp(Color3.new(1, 1, 1), 0.6)})
         end
 
         for _, child in parent5:GetChildren() do
-            child:Destroy()
+            if child:IsA("GuiObject") then
+                child:Destroy()
+            end
         end
 
-        if v183 then
-            SkinArt.RarityPill(v183.rarity, {Height = 26, TextSize = 14, PadX = 12, Parent = parent5})
+        if v222 then
+            local v228
+            SkinArt.RarityPill(v222.rarity, {Height = 26, TextSize = 14, PadX = 12, LayoutOrder = 1, ZIndex = 8, Parent = parent5})
+
+            if v222 then
+                local v229 = skins.SourceOf(v222)
+                v228 = v229 == "crate" and "CRATE"
+                    or v229 == "rank" and "RANK"
+                    or v229 == "challenge" and "CHALLENGE"
+                    or v222.reward == "gungame" and "GUN GAME"
+                    or v222.reward == "season" and "PASS"
+                    or nil
+            else
+                v228 = nil
+            end
+
+            if v228
+                and data.Rarity(v222.rarity).name ~= v228
+                and (v228 ~= "CHALLENGE" or v222.rarity ~= "exclusive")
+            then
+                sourceChip(v228, 13, {LayoutOrder = 2, ZIndex = 8, Parent = parent5})
+            end
         else
-            ui.Pill("STANDARD", color3, {Height = 26, TextSize = 14, PadX = 12, Transparency = 0, Parent = parent5})
+            ui.Pill("STANDARD", backgroundColor3, {Height = 26, TextSize = 14, PadX = 12, Transparency = 0, LayoutOrder = 1, ZIndex = 8, Parent = parent5})
         end
 
-        parent6.Text = not v183 and "DEFAULT" or string.upper(v183.name)
-        local v189 = weaponInfo.Get(v180)
-        local stringUpper = string.upper
-        local v191 = if v189 and v189.name then v189.name else v180
-        ui5.Text = stringUpper(v191) .. "  SKIN"
-        local visible = v102 == false or skins.Owns(v102)
-        local v193 = skins.Equipped(v180)
-        local visible2 = not (v102 ~= false or v193 ~= nil) or v102 ~= false and v102 == v193
-        v46.Instance.Visible = visible
-        parent8.Visible = not visible
+        local instance = v55.Instance
+        local visible = SkinFx ~= nil and v222 ~= nil and SkinFx.Has(v222.id)
+        instance.Visible = visible
+        ui4.Text = if v222 then string.upper(v222.name) else a9.Loc.T("DEFAULT")
+        local stringFormat = string.format
+        local t = a9.Loc.T
+        local v234 = weaponInfo.Get(v219)
+        local v235 = if v234 and v234.name then v234.name else v219
+        local v236 = t(v235)
+        local t2 = a9.Loc.T
+        local v238 = not v223 and "STANDARD" or v223.name
+        local text2 = stringFormat(
+            "%s  ·  %s",
+            v236,
+            t2(
+                (string.gsub(
+                    string.lower(v238),
+                    "(%a)([%w']*)",
+                    function(capture: string, capture2: string)
+                        --[[
+                          line: 40
+                        ]]
+                        return string.upper(capture) .. capture2
+                    end
+                ))
+            )
+        )
+        local v242 = v69 == false or skins.Owns(v69)
+        local v243 = skins.Equipped(v219)
+        local visible2 = not (v69 ~= false or v243 ~= nil) or v69 ~= false and v69 == v243
+        local style = "Primary"
+        local enabled = true
+        icon.Visible = false
+        crate = nil
 
-        if visible then
-            local text = visible2 and "EQUIPPED" or "EQUIP"
-            v46:SetText(text)
-            local style = visible2 and "Dark" or "Primary"
-            v46:SetStyle(style)
+        if v242 then
+            v52 = visible2 and "equipped" or "equip"
+            text = visible2 and "EQUIPPED" or "EQUIP"
+            style = visible2 and "Dark" or "Primary"
             icon.Visible = visible2
+        elseif v222 and data.CHALLENGES_ON ~= false and data.ChallengeFor(v222.id) then
+            local v247 = data.ChallengeFor(v222.id)
+            local v248 = skins.ChallengeValue(v247.id)
+            text2 ..= string.format("  ·  %d / %d", math.min(v248, v247.goal), v247.goal)
+            v52 = "challenges"
+            text = string.upper(string.format(v247.title, v247.goal)) .. "  ›"
+        elseif v222 and v222.reward == "rank" and v222.rank then
+            local number
+            local trophies = Ranks.Get(v222.rank).trophies
+            local v251 = a9.State.Profile or {}
+            number = if const number2 = tonumber(v251.trophies) then number2 elseif const number3 = tonumber(a9.State.Get("Trophies")) then number3 else 0
+            local v254 = math.max(0, (math.floor(number)))
+            text2 ..= string.format("  ·  %s / %s", ui.FormatNumber((math.min(v254, trophies))), ui.FormatNumber(trophies))
+            v52 = "mode"
+            text = string.format("REACH %s  ›", string.upper(Ranks.Get(v222.rank).name))
+        elseif v222 and v222.crate then
+            local v255 = skins.CrateLook(v222.crate)
+            local v256, v257 = skins.CrateState(v222.crate)
 
-            return
+            if v256 ~= "open" and v257 then
+                local v258
+                local v259 = math.max(0, v257 - skins.Now())
+                local flooredValue = math.floor(v259 / 86400)
+                v52 = "none"
+                local stringFormat2 = string.format
+                local name = v255.name
+                local v263 = a9.Loc.T("OPENS IN")
+
+                if not (1 <= flooredValue) then
+                    v258 = ui.FormatTime(v259)
+                else
+                    v258 = a9.Loc.T(flooredValue .. "D")
+                end
+
+                text = stringFormat2("%s  ·  %s %s", name, v263, v258)
+                style = "Dark"
+                enabled = false
+            elseif skins.ShopOn() and v256 == "open" then
+                local crate2 = v222.crate
+                v52 = "shop"
+                crate = crate2
+                text = string.format("FIND IN %s  ›", v255.name)
+            elseif v256 ~= "off" then
+                v52 = "none"
+                text = "FOUND IN THE " .. v255.name
+                style = "Dark"
+                enabled = false
+            else
+                v52 = "none"
+                text = "NO LONGER AVAILABLE"
+                style = "Dark"
+                enabled = false
+            end
+        elseif not v222 or v222.reward ~= "season" then
+            v52 = "none"
+            text = "NOT AVAILABLE YET"
+            style = "Dark"
+            enabled = false
+        else
+            v52 = "season"
+            text = "SEASON PASS REWARD  ›"
         end
 
-        if v183 and data.ChallengeFor(v183.id) then
-            local v197 = data.ChallengeFor(v183.id)
-            local v198 = skins.ChallengeValue(v197.id)
-            ui6.Text = string.format(v197.title, v197.goal)
-            ui8.Text = string.format("%d/%d", v198, v197.goal)
-            ui7.BackgroundColor3 = v179
-            ui.Tween(ui7, TweenInfo.new(0.5, Enum.EasingStyle.Quint), {Size = UDim2.fromScale(v198 / v197.goal, 1)})
-            v48.Color = v179
-            v53.Instance.Visible = true
-
-            return
-        end
-
-        if not v183 or v183.reward ~= "rank" or not v183.rank then
-            ui6.Text = "NOT AVAILABLE YET"
-            ui8.Text = ""
-            ui7.Size = UDim2.fromScale(0, 1)
-            v53.Instance.Visible = false
-
-            return
-        end
-
-        local trophies = Ranks.Get(v183.rank).trophies
-        local v200 = a8.State.Profile or {}
-        local number = tonumber(v200.trophies)
-        if not number then
-            number = tonumber(a8.State.Get("Trophies"))
-            number = number or 0
-        end
-
-        local v202 = math.max(0, (math.floor(number)))
-        ui6.Text = string.format("REACH %s RANK", string.upper(Ranks.Get(v183.rank).name))
-        ui8.Text = string.format("%s/%s", ui.FormatNumber((math.min(v202, trophies))), ui.FormatNumber(trophies))
-        ui7.BackgroundColor3 = v179
-        ui.Tween(ui7, TweenInfo.new(0.5, Enum.EasingStyle.Quint), {Size = UDim2.fromScale(math.clamp(v202 / math.max(1, trophies), 0, 1), 1)})
-        v48.Color = v179
-        v53.Instance.Visible = true
+        ui5.Text = text2
+        v51:SetText(text)
+        v51:SetStyle(style)
+        v51:SetEnabled(enabled)
     end
 
     local function paintCards()
         --[[
           name: paintCards
-          line: 530
+          line: 691
           upvalues:
-            v101 (ref,  index: 1)
+            v68 (ref,  index: 1)
             skins (copy, index: 2)
-            v103 (copy, index: 3)
-            v102 (ref,  index: 4)
-            weaponIcon (copy, index: 5)
-            ui (copy, index: 6)
-            theme (copy, index: 7)
-            ui10 (copy, index: 8)
+            v70 (copy, index: 3)
+            weaponIcon (copy, index: 4)
+            v69 (ref,  index: 5)
+            ui6 (copy, index: 6)
+            a9 (copy, index: 7)
         ]]
-        local v204 = v101
-        if not v204 then
+        local v266 = v68
+        if not v266 then
             return
         end
 
-        local v205 = skins.Equipped(v204)
-        local count = 0
-        local count2 = 0
+        local v267 = skins.Equipped(v266)
+        local v268 = 1
+        local v269 = 1
 
-        for _, v209 in v103 do
-            local v210 = v209.id == false or skins.Owns(v209.id)
-            count2 += 1
+        for _, v271 in skins.Listed(v266) do
+            v269 += 1
 
-            if v210 then
-                count += 1
+            if skins.Owns(v271.id) then
+                v268 += 1
             end
-
-            local visible = not (v209.id ~= false or v205 ~= nil) or v209.id ~= false and v209.id == v205
-            local v212 = v209.id == v102
-            v209.check.Visible = visible
-            v209.lock.Visible = not v210
-            weaponIcon.SetDim(v209.icon, not v210)
-            v209.stroke.Color = v209.color
-            v209.stroke.Thickness = v212 and 3 or 1.5
-            v209.stroke.Transparency = v212 and 0 or v210 and 0.6 or 0.8
-            v209.glow.ImageTransparency = v212 and 0.35 or 0.62
-            ui.Tween(v209.scale, theme.Tween.PopSmall, {Scale = v209.rest()})
         end
 
-        ui10.Text = string.format("%d / %d OWNED", count, count2)
+        for _, v273 in v70 do
+            local v274 = v273.id == false or skins.Owns(v273.id)
+            local visible = v273.id == false and v267 == nil or v273.id ~= false and v273.id == v267
+            v273.check.Visible = visible
+            v273.lock.Visible = not v274
+            weaponIcon.SetDim(v273.icon, not v274)
+            local item = v273.item
+            item:SetSelected(v273.id == v69)
+        end
+
+        ui6.Text = a9.Loc.T(string.format("%d / %d OWNED", v268, v269))
     end
 
-    local function select(a214, a215)
+    local function select(a278, a279: nil)
         --[[
           name: select
-          line: 558
+          line: 716
           upvalues:
-            v101 (ref,  index: 1)
-            v102 (ref,  index: 2)
-            v116 (ref,  index: 3)
-            count (ref,  index: 4)
-            weaponIcon (copy, index: 5)
-            data (copy, index: 6)
-            v118 (ref,  index: 7)
-            v119 (ref,  index: 8)
-            rotationY (ref,  index: 9)
-            v121 (ref,  index: 10)
-            parent2 (copy, index: 11)
-            currentCamera (copy, index: 12)
-            ui (copy, index: 13)
-            paintStage (copy, index: 14)
-            paintCards (copy, index: 15)
-            a8 (copy, index: 16)
+            v68 (ref,  index: 1)
+            v69 (ref,  index: 2)
+            v56 (ref,  index: 3)
+            v55 (copy, index: 4)
+            v99 (ref,  index: 5)
+            count (ref,  index: 6)
+            weaponIcon (copy, index: 7)
+            data (copy, index: 8)
+            v101 (ref,  index: 9)
+            v102 (ref,  index: 10)
+            v103 (ref,  index: 11)
+            v104 (ref,  index: 12)
+            rotationY (ref,  index: 13)
+            v106 (ref,  index: 14)
+            parent3 (copy, index: 15)
+            v111 (ref,  index: 16)
+            ui (copy, index: 17)
+            paintStage (copy, index: 18)
+            paintCards (copy, index: 19)
+            a9 (copy, index: 20)
         ]]
-        if not v101 then
+        if not v68 then
             return
         end
 
-        local v216 = a214 ~= v102
-        v102 = a214
+        local v280 = a278 ~= v69
+        v69 = a278
 
-        if v216 or not v116 then
-            local v217 = v101
+        if v280 then
+            local v281 = v56
+            v56 = nil
+
+            if v281 then
+                pcall(
+                    function()
+                        --[[
+                          line: 420
+                          upvalues:
+                            v281 (copy, index: 1)
+                        ]]
+                        v281:Stop()
+                    end
+                )
+            end
+
+            v55:SetText("PREVIEW EFFECT")
+        end
+
+        if v280 or not v99 then
+            local v282 = v68
             count += 1
-            local v218 = count
-            local v219 = if a214 == false then nil else a214
+            local v283 = count
+            local v284 = if a278 == false then nil else a278
 
             task.spawn(
                 function()
                     --[[
-                      line: 299
+                      line: 290
                       upvalues:
-                        v219 (copy, index: 1)
+                        v284 (copy, index: 1)
                         weaponIcon (copy, index: 2)
-                        v217 (copy, index: 3)
-                        v218 (copy, index: 4)
+                        v282 (copy, index: 3)
+                        v283 (copy, index: 4)
                         count (ref,  index: 5)
                         data (copy, index: 6)
-                        v118 (ref,  index: 7)
-                        v119 (ref,  index: 8)
-                        v116 (ref,  index: 9)
-                        rotationY (ref,  index: 10)
-                        v121 (ref,  index: 11)
-                        parent2 (copy, index: 12)
-                        currentCamera (copy, index: 13)
-                        ui (copy, index: 14)
+                        v101 (ref,  index: 7)
+                        v102 (ref,  index: 8)
+                        v103 (ref,  index: 9)
+                        v104 (ref,  index: 10)
+                        v99 (ref,  index: 11)
+                        rotationY (ref,  index: 12)
+                        v106 (ref,  index: 13)
+                        parent3 (copy, index: 14)
+                        v111 (ref,  index: 15)
+                        ui (copy, index: 16)
                     ]]
                     local parent
-                    local v221
+                    local v286
+                    local v287
 
-                    if v219 then
-                        weaponIcon.Preload(v217, v219, 6)
+                    if v284 then
+                        weaponIcon.Preload(v282, v284, 6)
                     end
 
-                    if v218 ~= count then
+                    if v283 ~= count then
                         return
                     end
 
-                    local v222 = data.Source(v217, v219, false)
-                    if not v222 then
+                    local v288 = data.Source(v282, v284, false)
+                    if not v288 then
                         return
                     end
 
-                    local v223 = v222:Clone()
+                    local v289 = v288:Clone()
 
-                    if v219 then
-                        data.Apply(v223, v219, false)
+                    if v284 then
+                        data.Apply(v289, v284, false)
                     end
 
-                    if v223:IsA("Model") then
-                        parent = v223
+                    if v289:IsA("Model") then
+                        parent = v289
                     else
                         parent = Instance.new("Model")
 
-                        for _, child in v223:GetChildren() do
+                        for _, child in v289:GetChildren() do
                             child.Parent = parent
                         end
 
-                        v223:Destroy()
+                        v289:Destroy()
                     end
 
                     for _, descendant in parent:GetDescendants() do
                         if descendant:IsA("BasePart") then
                             descendant.Anchored = true
-                            local v228 = descendant.Name == "Handle" and 1 <= descendant.Transparency
-                            if v228 then
+                            local v294 = descendant.Name == "Handle" and 1 <= descendant.Transparency
+                            if v294 then
                                 descendant.Transparency = 1
                             end
                         elseif descendant:IsA("Script")
@@ -953,79 +1300,87 @@ function v6.Init(a8)
                         end
                     end
 
-                    local parent3 = Instance.new("Model")
-                    local v230 = {}
+                    local parent2 = Instance.new("Model")
+                    local v296 = {}
 
                     for _, descendant in parent:GetDescendants() do
                         if descendant:IsA("BasePart") and descendant.Transparency < 1 then
-                            table.insert(v230, {descendant, descendant.Parent})
-                            descendant.Parent = parent3
+                            table.insert(v296, {descendant, descendant.Parent})
+                            descendant.Parent = parent2
                         end
                     end
 
-                    local boundingBox, vector3 = parent3:GetBoundingBox()
+                    local boundingBox, vector3 = parent2:GetBoundingBox()
 
-                    for _, v236 in v230 do
-                        v236[1].Parent = v236[2]
+                    for _, v302 in v296 do
+                        v302[1].Parent = v302[2]
                     end
 
-                    parent3:Destroy()
-                    local v237 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
-                    local v238 = v237[1]
-                    v221 = v238
+                    parent2:Destroy()
+                    local v303 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
+                    local v304 = v303[1]
+                    v286 = v304
 
-                    for _, v240 in v237 do
-                        local v241 = v240[2]
+                    for _, v306 in v303 do
+                        local v307 = v306[2]
 
-                        if v221[2] < v241 then
-                            v221 = v240
+                        if v286[2] < v307 then
+                            v286 = v306
                         end
                     end
 
-                    local v242 = v221[1]
+                    local v308 = v286[1]
 
-                    if 0.8 < math.abs((v242:Dot(Vector3.new(0, 1, 0)))) then
-                        local v243
+                    if 0.8 < math.abs((v308:Dot(Vector3.new(0, 1, 0)))) then
+                        local v309
 
-                        for _, v245 in v237 do
-                            if v245 ~= v221 then
-                                if v243 then
-                                    local v246 = v245[2]
+                        for _, v311 in v303 do
+                            if v311 ~= v286 then
+                                if v309 then
+                                    local v312 = v311[2]
 
-                                    if not (v243[2] < v246) then
+                                    if not (v309[2] < v312) then
                                         continue
                                     end
                                 end
 
-                                v243 = v245
+                                v309 = v311
                             end
                         end
 
-                        v242 = v243[1]
+                        v308 = v309[1]
                     end
 
-                    local vector32 = Vector3.new(v242.X, 0, v242.Z)
+                    local vector32 = Vector3.new(v308.X, 0, v308.Z)
 
                     if vector32.Magnitude < 0.01 then
                         vector32 = Vector3.new(1, 0, 0)
                     end
 
                     local unit = vector32.Unit
-                    v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                    v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                    v101 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
+                    v102 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                    local v315 = 0
+                    v287 = v315
 
-                    if v116 then
-                        v116:Destroy()
+                    for _, v317 in v303 do
+                        v287 += math.abs((v317[1]:Dot(Vector3.new(0, 1, 0)))) * v317[2]
                     end
 
-                    v116 = parent
+                    v103 = v287 * 0.5
+                    v104 = math.sqrt((math.max(0.01, ((vector3.X * vector3.X) + (vector3.Y * vector3.Y) + (vector3.Z * vector3.Z)) - (v287 * v287)))) * 0.5
+
+                    if v99 then
+                        v99:Destroy()
+                    end
+
+                    v99 = parent
                     rotationY = 0
-                    v121 = 0
-                    parent:PivotTo(v118)
-                    parent.Parent = parent2
-                    local v249 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                    currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v249, Vector3.new(0, 0, 0))
-                    ui.Pop(parent2, 0.9)
+                    v106 = 0
+                    parent:PivotTo(v101)
+                    parent.Parent = parent3
+                    v111()
+                    ui.Pop(parent3, 0.9)
                 end
             )
         end
@@ -1033,110 +1388,521 @@ function v6.Init(a8)
         paintStage()
         paintCards()
 
-        if not a215 and v216 then
-            a8.Sounds.Play("Click")
+        if not a279 and v280 then
+            a9.Sounds.Play("Click")
         end
     end
 
     local function makeCard(id, layoutOrder)
         --[[
           name: makeCard
-          line: 574
+          line: 736
           upvalues:
             data (copy, index: 1)
-            color3 (copy, index: 2)
-            ui (copy, index: 3)
-            parent12 (copy, index: 4)
-            weaponIcon (copy, index: 5)
-            v101 (ref,  index: 6)
-            fonts (copy, index: 7)
-            colors (copy, index: 8)
-            udim2FromOffset (copy, index: 9)
-            SkinArt (copy, index: 10)
-            theme (copy, index: 11)
-            v102 (ref,  index: 12)
-            a8 (copy, index: 13)
-            v116 (ref,  index: 14)
-            count (ref,  index: 15)
-            v118 (ref,  index: 16)
-            v119 (ref,  index: 17)
-            rotationY (ref,  index: 18)
-            v121 (ref,  index: 19)
-            parent2 (copy, index: 20)
-            currentCamera (copy, index: 21)
-            paintStage (copy, index: 22)
-            paintCards (copy, index: 23)
+            backgroundColor3 (copy, index: 2)
+            Cards (copy, index: 3)
+            parent10 (copy, index: 4)
+            a9 (copy, index: 5)
+            colors (copy, index: 6)
+            ui (copy, index: 7)
+            theme (copy, index: 8)
+            weaponIcon (copy, index: 9)
+            v68 (ref,  index: 10)
+            udim2FromOffset (copy, index: 11)
+            select (copy, index: 12)
         ]]
-        local v253
-        local v254
-        local v255 = if id then data.Get(id) else nil
+        local v321
+        local v322 = if id then data.Get(id) else nil
 
         if id ~= false then
-            v253 = if const v256 = data.Get(id) then data.Rarity(v256.rarity).color else color3
+            v321 = if const v323 = data.Get(id) then data.Rarity(v323.rarity).color else backgroundColor3
         else
-            v253 = color3
+            v321 = backgroundColor3
         end
 
-        local ui2 = ui.new("TextButton", {Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Name = id
-            or "default", LayoutOrder = layoutOrder, Parent = parent12})
-        local ui3 = ui.new("Frame", {Name = "Body", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), Parent = ui2})
-        local ui4 = ui.new("Frame", {Name = "Inner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 1, -10), BackgroundColor3 = Color3.new(1, 1, 1), (ui.Corner(14)), Parent = ui3})
-        local scale = ui.GetScaleObj(ui3, "Sel")
-        local grad = ui.Gradient(v253:Lerp(Color3.fromRGB(14, 15, 20), 0.55), Color3.fromRGB(14, 15, 20), 90)
-        grad.Parent = ui4
-        local parent = ui.new("Frame", {Name = "Ring", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -10, 1, -10), BackgroundTransparency = 1, ZIndex = 3, (ui.Corner(14)), Parent = ui3})
-        local stroke = ui.Stroke(v253, 1.5, 0.6)
-        stroke.Parent = parent
-        local glow = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.62, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.98, 0.72), ImageColor3 = v253, Parent = ui4})
-        local icon = ui.new("Frame", {Name = "Icon", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 30), Size = UDim2.new(1, -8, 1, -100), Parent = ui4})
-        weaponIcon.Set(icon, v101, {outline = false, glow = false, skin = id or nil})
+        local item = Cards.Item
+        local v325 = {Name = id or "default", Parent = parent10, Color = v321, LayoutOrder = layoutOrder}
+        v325.Text = if v322
+            then string.gsub(
+                string.lower(v322.name),
+                "(%a)([%w']*)",
+                function(capture: string, capture2: string)
+                    --[[
+                      line: 40
+                    ]]
+                    return string.upper(capture) .. capture2
+                end
+            )
+            else a9.Loc.T("Default")
+        local item2 = item(v325)
+        item2.Name.AutoLocalize = false
+        item2.Level.Visible = false
+        item2.Price.Visible = false
+        item2.Meta.Visible = false
+        item2:SetBar(nil)
+        item2.Name.Position = UDim2.new(0, 12, 1, -46)
+        item2.Name.Size = UDim2.new(1, -24, 0, 22)
+        item2.Sub.Position = UDim2.new(0, 12, 1, -24)
+        item2.Sub.Size = UDim2.new(1, -24, 0, 15)
+        item2.Sub.Text = not v322 and "STANDARD" or data.Rarity(v322.rarity).name
+        item2.Sub.TextColor3 = if v322 then v321:Lerp(Color3.new(1, 1, 1), 0.15) else colors.TextMuted
+        item2.Art.Size = UDim2.new(1, -28, 1, -64)
+        ui.new("Frame", {Name = "RarityLine", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -3), Size = UDim2.new(1, -28, 0, 3), BackgroundColor3 = v321, ZIndex = 3, (ui.Corner(theme.Radius.Pill)), Parent = item2.Inner})
+        weaponIcon.Set(item2.Art, v68, {outline = false, glow = false, skin = id or nil})
+        local lock = item2.Lock
+        lock.AnchorPoint = Vector2.new(1, 0)
+        lock.Position = UDim2.new(1, -8, 0, 8)
+        local lockGold = ui.Assets.Icons.LockGold or ""
+        local imageLabel = lock:FindFirstChildWhichIsA("ImageLabel")
+
+        if imageLabel and lockGold ~= "" then
+            imageLabel.Image = lockGold
+            imageLabel.ImageColor3 = Color3.new(1, 1, 1)
+            imageLabel.Size = udim2FromOffset(20, 20)
+        end
+
+        local ui2 = ui.new("Frame", {Name = "Equipped", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 8), Size = udim2FromOffset(26, 26), BackgroundColor3 = colors.Accent, ZIndex = 4, (ui.Corner(theme.Radius.Pill)), Parent = item2.Inner})
+        ui.Icon("check", 15, colors.Text, {ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui2})
+        local v333 = {id = id, item = item2, icon = item2.Art, lock = lock, check = ui2, color = v321}
+        item2.Activated:Connect(
+            function()
+                --[[
+                  line: 771
+                  upvalues:
+                    select (copy, index: 1)
+                    id (copy, index: 2)
+                ]]
+                select(id)
+            end
+        )
+
+        return v333
+    end
+
+    local function sortedSkins(a335)
+        --[[
+          name: sortedSkins
+          line: 778
+          upvalues:
+            skins (copy, index: 1)
+            data (copy, index: 2)
+        ]]
+        local values = table.clone(skins.Listed(a335))
+        local v337 = {}
+
+        for v338, value in values do
+            v337[value] = v338
+        end
+
+        table.sort(
+            values,
+            function(left, right)
+                --[[
+                  line: 784
+                  upvalues:
+                    skins (copy, index: 1)
+                    data (copy, index: 2)
+                    v337 (copy, index: 3)
+                ]]
+                local v342 = skins.Owns(left.id)
+
+                if v342 ~= skins.Owns(right.id) then
+                    return v342
+                end
+
+                local rank = data.Rarity(left.rarity).rank or 0
+                local rank2 = data.Rarity(right.rarity).rank or 0
+
+                if rank ~= rank2 then
+                    return rank2 < rank
+                end
+
+                return v337[left] < v337[right]
+            end
+        )
+
+        return values
+    end
+
+    local v345 = ""
+
+    local function ownKey(a347)
+        --[[
+          name: ownKey
+          line: 798
+          upvalues:
+            skins (copy, index: 1)
+        ]]
+        local v348
+        v348 = a347
+
+        for _, v350 in skins.Listed(a347) do
+            local v351 = skins.Owns(v350.id) and "1" or "0"
+            v348 ..= v351
+        end
+
+        return v348
+    end
+
+    local function buildCards()
+        --[[
+          name: buildCards
+          line: 806
+          upvalues:
+            v70 (copy, index: 1)
+            v68 (ref,  index: 2)
+            v345 (ref,  index: 3)
+            ownKey (copy, index: 4)
+            makeCard (copy, index: 5)
+            sortedSkins (copy, index: 6)
+            layoutCards (copy, index: 7)
+            ui (copy, index: 8)
+            text (copy, index: 9)
+            a9 (copy, index: 10)
+            weaponLabel (copy, index: 11)
+        ]]
+        for _, v354 in v70 do
+            v354.item.Holder:Destroy()
+        end
+
+        table.clear(v70)
+        local v355 = v68
+        v345 = ownKey(v355)
+        table.insert(v70, (makeCard(false, 0)))
+
+        for layoutOrder, v357 in sortedSkins(v355) do
+            table.insert(v70, (makeCard(v357.id, layoutOrder)))
+        end
+
+        layoutCards()
+
+        for v358, v359 in v70 do
+            v359.item.Scale.Scale = 0.94
+            local v360 = math.min((v358 - 1) * 0.04, 0.3)
+            local v361 = {Scale = 1}
+            ui.Tween(v359.item.Scale, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v360), v361)
+        end
+
+        text.Text = a9.Loc.T(weaponLabel(v355))
+    end
+
+    local function setWeapon(a363, a364)
+        --[[
+          name: setWeapon
+          line: 826
+          upvalues:
+            v68 (ref,  index: 1)
+            buildCards (copy, index: 2)
+            parent10 (copy, index: 3)
+            skins (copy, index: 4)
+            v69 (ref,  index: 5)
+            v56 (ref,  index: 6)
+            v55 (copy, index: 7)
+            v99 (ref,  index: 8)
+            count (ref,  index: 9)
+            weaponIcon (copy, index: 10)
+            data (copy, index: 11)
+            v101 (ref,  index: 12)
+            v102 (ref,  index: 13)
+            v103 (ref,  index: 14)
+            v104 (ref,  index: 15)
+            rotationY (ref,  index: 16)
+            v106 (ref,  index: 17)
+            parent3 (copy, index: 18)
+            v111 (ref,  index: 19)
+            ui (copy, index: 20)
+            paintStage (copy, index: 21)
+            paintCards (copy, index: 22)
+            v71 (ref,  index: 23)
+        ]]
+        v68 = a363
+        buildCards()
+        parent10.CanvasPosition = Vector2.zero
+        local v365 = if a364 ~= nil then a364 else skins.Equipped(a363) or false
+        v69 = not v365
+
+        if v68 then
+            local v366 = v365 ~= v69
+            v69 = v365
+
+            if v366 then
+                local v367 = v56
+                v56 = nil
+
+                if v367 then
+                    pcall(
+                        function()
+                            --[[
+                              line: 420
+                              upvalues:
+                                v367 (copy, index: 1)
+                            ]]
+                            v367:Stop()
+                        end
+                    )
+                end
+
+                v55:SetText("PREVIEW EFFECT")
+            end
+
+            if v366 or not v99 then
+                local v368 = v68
+                count += 1
+                local v369 = count
+                local v370 = if v365 == false then nil else v365
+
+                task.spawn(
+                    function()
+                        --[[
+                          line: 290
+                          upvalues:
+                            v370 (copy, index: 1)
+                            weaponIcon (copy, index: 2)
+                            v368 (copy, index: 3)
+                            v369 (copy, index: 4)
+                            count (ref,  index: 5)
+                            data (copy, index: 6)
+                            v101 (ref,  index: 7)
+                            v102 (ref,  index: 8)
+                            v103 (ref,  index: 9)
+                            v104 (ref,  index: 10)
+                            v99 (ref,  index: 11)
+                            rotationY (ref,  index: 12)
+                            v106 (ref,  index: 13)
+                            parent3 (copy, index: 14)
+                            v111 (ref,  index: 15)
+                            ui (copy, index: 16)
+                        ]]
+                        local parent
+                        local v372
+                        local v373
+
+                        if v370 then
+                            weaponIcon.Preload(v368, v370, 6)
+                        end
+
+                        if v369 ~= count then
+                            return
+                        end
+
+                        local v374 = data.Source(v368, v370, false)
+                        if not v374 then
+                            return
+                        end
+
+                        local v375 = v374:Clone()
+
+                        if v370 then
+                            data.Apply(v375, v370, false)
+                        end
+
+                        if v375:IsA("Model") then
+                            parent = v375
+                        else
+                            parent = Instance.new("Model")
+
+                            for _, child in v375:GetChildren() do
+                                child.Parent = parent
+                            end
+
+                            v375:Destroy()
+                        end
+
+                        for _, descendant in parent:GetDescendants() do
+                            if descendant:IsA("BasePart") then
+                                descendant.Anchored = true
+                                local v380 = descendant.Name == "Handle" and 1 <= descendant.Transparency
+                                if v380 then
+                                    descendant.Transparency = 1
+                                end
+                            elseif descendant:IsA("Script")
+                                or descendant:IsA("LocalScript")
+                                or descendant:IsA("Sound")
+                                or descendant:IsA("ParticleEmitter")
+                                or descendant:IsA("Trail")
+                                or descendant:IsA("Beam")
+                            then
+                                descendant:Destroy()
+                            end
+                        end
+
+                        local parent2 = Instance.new("Model")
+                        local v382 = {}
+
+                        for _, descendant in parent:GetDescendants() do
+                            if descendant:IsA("BasePart") and descendant.Transparency < 1 then
+                                table.insert(v382, {descendant, descendant.Parent})
+                                descendant.Parent = parent2
+                            end
+                        end
+
+                        local boundingBox, vector3 = parent2:GetBoundingBox()
+
+                        for _, v388 in v382 do
+                            v388[1].Parent = v388[2]
+                        end
+
+                        parent2:Destroy()
+                        local v389 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
+                        local v390 = v389[1]
+                        v372 = v390
+
+                        for _, v392 in v389 do
+                            local v393 = v392[2]
+
+                            if v372[2] < v393 then
+                                v372 = v392
+                            end
+                        end
+
+                        local v394 = v372[1]
+
+                        if 0.8 < math.abs((v394:Dot(Vector3.new(0, 1, 0)))) then
+                            local v395
+
+                            for _, v397 in v389 do
+                                if v397 ~= v372 then
+                                    if v395 then
+                                        local v398 = v397[2]
+
+                                        if not (v395[2] < v398) then
+                                            continue
+                                        end
+                                    end
+
+                                    v395 = v397
+                                end
+                            end
+
+                            v394 = v395[1]
+                        end
+
+                        local vector32 = Vector3.new(v394.X, 0, v394.Z)
+
+                        if vector32.Magnitude < 0.01 then
+                            vector32 = Vector3.new(1, 0, 0)
+                        end
+
+                        local unit = vector32.Unit
+                        v101 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
+                        v102 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                        local v401 = 0
+                        v373 = v401
+
+                        for _, v403 in v389 do
+                            v373 += math.abs((v403[1]:Dot(Vector3.new(0, 1, 0)))) * v403[2]
+                        end
+
+                        v103 = v373 * 0.5
+                        v104 = math.sqrt((math.max(0.01, ((vector3.X * vector3.X) + (vector3.Y * vector3.Y) + (vector3.Z * vector3.Z)) - (v373 * v373)))) * 0.5
+
+                        if v99 then
+                            v99:Destroy()
+                        end
+
+                        v99 = parent
+                        rotationY = 0
+                        v106 = 0
+                        parent:PivotTo(v101)
+                        parent.Parent = parent3
+                        v111()
+                        ui.Pop(parent3, 0.9)
+                    end
+                )
+            end
+
+            paintStage()
+            paintCards()
+        end
+
+        v71()
+    end
+
+    v181 = function(a404)
+        --[[
+          line: 839
+          upvalues:
+            ui (copy, index: 1)
+            udim2FromOffset (copy, index: 2)
+        ]]
+        local compact = ui.Compact
+        a404.button.Size = if compact then udim2FromOffset(96, 72) else udim2FromOffset(120, 84)
+        a404.icon.Size = UDim2.new(1, -16, 0.7, -4)
+        a404.name.TextSize = 13
+    end
+
+    local function makeTile(a407, layoutOrder)
+        --[[
+          name: makeTile
+          line: 845
+          upvalues:
+            ui (copy, index: 1)
+            udim2FromOffset (copy, index: 2)
+            parent7 (copy, index: 3)
+            colors (copy, index: 4)
+            weaponInfo (copy, index: 5)
+            fonts (copy, index: 6)
+            backgroundColor3 (copy, index: 7)
+            theme (copy, index: 8)
+            v68 (ref,  index: 9)
+            a9 (copy, index: 10)
+            buildCards (copy, index: 11)
+            parent10 (copy, index: 12)
+            skins (copy, index: 13)
+            v69 (ref,  index: 14)
+            v56 (ref,  index: 15)
+            v55 (copy, index: 16)
+            v99 (ref,  index: 17)
+            count (ref,  index: 18)
+            weaponIcon (copy, index: 19)
+            data (copy, index: 20)
+            v101 (ref,  index: 21)
+            v102 (ref,  index: 22)
+            v103 (ref,  index: 23)
+            v104 (ref,  index: 24)
+            rotationY (ref,  index: 25)
+            v106 (ref,  index: 26)
+            parent3 (copy, index: 27)
+            v111 (ref,  index: 28)
+            paintStage (copy, index: 29)
+            paintCards (copy, index: 30)
+            v71 (ref,  index: 31)
+            v181 (ref,  index: 32)
+        ]]
+        local ui2 = ui.new("TextButton", {Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Name = a407, LayoutOrder = layoutOrder, Size = udim2FromOffset(120, 84), Parent = parent7})
+        local ui3 = ui.new("Frame", {Name = "Inner", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), (ui.Corner(12)), Parent = ui2})
+        ui.Gradient(colors.PanelHi, colors.PanelLo, 90).Parent = ui3
+        local scale = ui.CenterScale(ui3, "Sel")
+        local stroke = ui.Stroke(colors.Stroke, 1, 0.88)
+        stroke.Parent = ui3
+        local icon = ui.new("Frame", {Name = "Icon", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 5), Parent = ui3})
         local newUi = ui.new
-        local v267 = {Name = "SkinName", AutoLocalize = false, TextSize = 19, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 14, 1, -36), Size = UDim2.new(1, -28, 0, 24)}
+        local v415 = {Name = "WeaponName", TextSize = 13, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.new(1, -10, 0, 15)}
+        local v416 = weaponInfo.Get(a407)
+        v415.Text = if v416 and v416.name then v416.name else a407
+        v415.FontFace = fonts.Heavy
+        v415.TextTruncate = Enum.TextTruncate.AtEnd
+        v415.TextColor3 = colors.TextDim
+        v415.Parent = ui3
+        local name = newUi("TextLabel", v415)
+        local line = ui.new("Frame", {Name = "Rarity", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -3), Size = UDim2.new(1, -24, 0, 3), BackgroundColor3 = backgroundColor3, (ui.Corner(theme.Radius.Pill)), Parent = ui3})
+        local v419 = {shown = nil, hover = false, id = a407, button = ui2, inner = ui3, scale = scale, stroke = stroke, icon = icon, name = name, line = line}
 
-        if v255 then
-            v254 = string.upper(v255.name)
-            v254 = udim2FromOffset
-        else
-            v254 = "DEFAULT"
-            v254 = udim2FromOffset
-        end
-
-        v267.Text = v254
-        v267.FontFace = fonts.Display
-        v267.TextColor3 = colors.Text
-        v267.TextXAlignment = Enum.TextXAlignment.Left
-        v267.TextTruncate = Enum.TextTruncate.AtEnd
-        v267.Parent = ui4
-        local name = newUi("TextLabel", v267)
-        local parent3 = ui.new("Frame", {Name = "Strip", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, 28), BackgroundColor3 = v253, (ui.Corner(14)), Parent = ui4})
-        ui.new("Frame", {Name = "Cap", BorderSizePixel = 0, Size = UDim2.new(1, 0, 0, 14), BackgroundColor3 = v253, Parent = parent3})
-        local newUi2 = ui.new
-        local v271 = {Name = "Rarity", ZIndex = 2, TextSize = 13, Position = v254(14, 0), Size = UDim2.new(1, -28, 1, 0), Text = if v255 then data.Rarity(v255.rarity).name else "STANDARD"}
-        v271.FontFace = fonts.Heavy
-        v271.TextColor3 = SkinArt.TextOn(v253)
-        v271.TextXAlignment = Enum.TextXAlignment.Left
-        v271.Parent = parent3
-        local tag = newUi2("TextLabel", v271)
-        local ui5 = ui.new("Frame", {Name = "Lock", Position = v254(10, 10), Size = v254(30, 30), BackgroundColor3 = Color3.fromRGB(10, 10, 14), BackgroundTransparency = 0.25, (ui.Corner(theme.Radius.Pill)), Parent = ui4})
-        ui.Image(ui.Assets.Icons.Lock, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(16, 16), ImageColor3 = colors.TextDim, Parent = ui5})
-        local ui6 = ui.new("Frame", {Name = "Equipped", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 10), Size = v254(30, 30), BackgroundColor3 = colors.Success, ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.Void, 2, 0.2)), Parent = ui4})
-        ui.Icon("check", 16, colors.TextDark, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui6})
-        local v275 = {hover = false, id = id, button = ui2, inner = ui4, scale = scale, stroke = stroke, grad = grad, glow = glow, icon = icon, lock = ui5, check = ui6, name = name, tag = tag, color = v253, body = ui3}
-
-        function v275.rest()
+        local function rest()
             --[[
               name: rest
-              line: 605
+              line: 857
               upvalues:
-                v275 (copy, index: 1)
-                v102 (ref,  index: 2)
+                v419 (copy, index: 1)
+                a407 (copy, index: 2)
+                v68 (ref,  index: 3)
             ]]
-            if v275.hover then
+            if v419.hover then
                 return 1.04
             end
 
-            if v275.id == v102 then
-                return 1.025
+            if a407 == v68 then
+                return 1.03
             end
 
             return 1
@@ -1145,979 +1911,197 @@ function v6.Init(a8)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 609
+                  line: 860
                   upvalues:
                     ui (copy, index: 1)
-                    v275 (copy, index: 2)
-                    a8 (copy, index: 3)
+                    v419 (copy, index: 2)
+                    a9 (copy, index: 3)
                     scale (copy, index: 4)
                     theme (copy, index: 5)
-                    v102 (ref,  index: 6)
-                    glow (copy, index: 7)
-                    icon (copy, index: 8)
+                    a407 (copy, index: 6)
+                    v68 (ref,  index: 7)
                 ]]
                 if ui.Touch then
                     return
                 end
 
-                v275.hover = true
-                a8.Sounds.Play("Hover")
+                v419.hover = true
+                a9.Sounds.Play("Hover")
                 local tween = ui.Tween
                 local popSmall = theme.Tween.PopSmall
-                local v278 = {}
-                v278.Scale = v275.hover and 1.04 or v275.id ~= v102 and 1 or 1.025
-                tween(scale, popSmall, v278)
-                local v279 = {ImageTransparency = 0.3}
-                ui.Tween(glow, TweenInfo.new(0.15), v279)
-                ui.Tween(icon, TweenInfo.new(0.25, Enum.EasingStyle.Back), {Position = UDim2.new(0.5, 0, 0, 24)})
+                local v423 = {}
+                v423.Scale = v419.hover and 1.04 or a407 ~= v68 and 1 or 1.03
+                tween(scale, popSmall, v423)
             end
         )
 
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 619
+                  line: 868
                   upvalues:
-                    v275 (copy, index: 1)
+                    v419 (copy, index: 1)
                     ui (copy, index: 2)
                     scale (copy, index: 3)
                     theme (copy, index: 4)
-                    v102 (ref,  index: 5)
-                    glow (copy, index: 6)
-                    icon (copy, index: 7)
+                    a407 (copy, index: 5)
+                    v68 (ref,  index: 6)
                 ]]
-                local imageTransparency
-                v275.hover = false
+                v419.hover = false
                 local tween = ui.Tween
                 local fast = theme.Tween.Fast
-                local v283 = {}
-                local scale2 = v275.hover and 1.04 or v275.id ~= v102 and 1 or 1.025
-                v283.Scale = scale2
-                tween(scale, fast, v283)
-                local tween2 = ui.Tween
-                local tweenInfo = TweenInfo.new(0.2)
-                local v287 = {}
-
-                if v275.id ~= v102 then
-                    imageTransparency = 0.62
-                else
-                    imageTransparency = 0.35
-                end
-
-                v287.ImageTransparency = imageTransparency
-                tween2(glow, tweenInfo, v287)
-                ui.Tween(icon, TweenInfo.new(0.25, Enum.EasingStyle.Quint), {Position = UDim2.new(0.5, 0, 0, 30)})
+                local v426 = {}
+                v426.Scale = v419.hover and 1.04 or a407 ~= v68 and 1 or 1.03
+                tween(scale, fast, v426)
             end
         )
 
         ui2.MouseButton1Down:Connect(
             function()
                 --[[
-                  line: 625
+                  line: 872
                   upvalues:
                     ui (copy, index: 1)
                     scale (copy, index: 2)
                     theme (copy, index: 3)
                 ]]
-                ui.Tween(scale, theme.Tween.Instant, {Scale = 0.96})
+                ui.Tween(scale, theme.Tween.Instant, {Scale = 0.95})
             end
         )
 
         ui2.MouseButton1Up:Connect(
             function()
                 --[[
-                  line: 628
+                  line: 875
                   upvalues:
                     ui (copy, index: 1)
                     scale (copy, index: 2)
                     theme (copy, index: 3)
-                    v275 (copy, index: 4)
-                    v102 (ref,  index: 5)
+                    v419 (copy, index: 4)
+                    a407 (copy, index: 5)
+                    v68 (ref,  index: 6)
                 ]]
                 local tween = ui.Tween
                 local popSmall = theme.Tween.PopSmall
-                local v290 = {}
-                v290.Scale = v275.hover and 1.04 or v275.id ~= v102 and 1 or 1.025
-                tween(scale, popSmall, v290)
+                local v429 = {}
+                v429.Scale = v419.hover and 1.04 or a407 ~= v68 and 1 or 1.03
+                tween(scale, popSmall, v429)
             end
         )
 
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 631
+                  line: 878
                   upvalues:
-                    id (copy, index: 1)
-                    v101 (ref,  index: 2)
-                    v102 (ref,  index: 3)
-                    v116 (ref,  index: 4)
-                    count (ref,  index: 5)
-                    weaponIcon (copy, index: 6)
-                    data (copy, index: 7)
-                    v118 (ref,  index: 8)
-                    v119 (ref,  index: 9)
-                    rotationY (ref,  index: 10)
-                    v121 (ref,  index: 11)
-                    parent2 (copy, index: 12)
-                    currentCamera (copy, index: 13)
-                    ui (copy, index: 14)
-                    paintStage (copy, index: 15)
-                    paintCards (copy, index: 16)
-                    a8 (copy, index: 17)
-                ]]
-                local id2 = id
-
-                if not v101 then
-                    return
-                end
-
-                local v292 = id2 ~= v102
-                v102 = id2
-
-                if v292 or not v116 then
-                    local v293 = v101
-                    count += 1
-                    local v294 = count
-                    local v295 = if id2 == false then nil else id2
-
-                    task.spawn(
-                        function()
-                            --[[
-                              line: 299
-                              upvalues:
-                                v295 (copy, index: 1)
-                                weaponIcon (copy, index: 2)
-                                v293 (copy, index: 3)
-                                v294 (copy, index: 4)
-                                count (ref,  index: 5)
-                                data (copy, index: 6)
-                                v118 (ref,  index: 7)
-                                v119 (ref,  index: 8)
-                                v116 (ref,  index: 9)
-                                rotationY (ref,  index: 10)
-                                v121 (ref,  index: 11)
-                                parent2 (copy, index: 12)
-                                currentCamera (copy, index: 13)
-                                ui (copy, index: 14)
-                            ]]
-                            local parent
-                            local v297
-
-                            if v295 then
-                                weaponIcon.Preload(v293, v295, 6)
-                            end
-
-                            if v294 ~= count then
-                                return
-                            end
-
-                            local v298 = data.Source(v293, v295, false)
-                            if not v298 then
-                                return
-                            end
-
-                            local v299 = v298:Clone()
-
-                            if v295 then
-                                data.Apply(v299, v295, false)
-                            end
-
-                            if v299:IsA("Model") then
-                                parent = v299
-                            else
-                                parent = Instance.new("Model")
-
-                                for _, child in v299:GetChildren() do
-                                    child.Parent = parent
-                                end
-
-                                v299:Destroy()
-                            end
-
-                            for _, descendant in parent:GetDescendants() do
-                                if descendant:IsA("BasePart") then
-                                    descendant.Anchored = true
-                                    local v304 = descendant.Name == "Handle" and 1 <= descendant.Transparency
-                                    if v304 then
-                                        descendant.Transparency = 1
-                                    end
-                                elseif descendant:IsA("Script")
-                                    or descendant:IsA("LocalScript")
-                                    or descendant:IsA("Sound")
-                                    or descendant:IsA("ParticleEmitter")
-                                    or descendant:IsA("Trail")
-                                    or descendant:IsA("Beam")
-                                then
-                                    descendant:Destroy()
-                                end
-                            end
-
-                            local parent3 = Instance.new("Model")
-                            local v306 = {}
-
-                            for _, descendant in parent:GetDescendants() do
-                                if descendant:IsA("BasePart") and descendant.Transparency < 1 then
-                                    table.insert(v306, {descendant, descendant.Parent})
-                                    descendant.Parent = parent3
-                                end
-                            end
-
-                            local boundingBox, vector3 = parent3:GetBoundingBox()
-
-                            for _, v312 in v306 do
-                                v312[1].Parent = v312[2]
-                            end
-
-                            parent3:Destroy()
-                            local v313 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
-                            local v314 = v313[1]
-                            v297 = v314
-
-                            for _, v316 in v313 do
-                                local v317 = v316[2]
-
-                                if v297[2] < v317 then
-                                    v297 = v316
-                                end
-                            end
-
-                            local v318 = v297[1]
-
-                            if 0.8 < math.abs((v318:Dot(Vector3.new(0, 1, 0)))) then
-                                local v319
-
-                                for _, v321 in v313 do
-                                    if v321 ~= v297 then
-                                        if v319 then
-                                            local v322 = v321[2]
-
-                                            if not (v319[2] < v322) then
-                                                continue
-                                            end
-                                        end
-
-                                        v319 = v321
-                                    end
-                                end
-
-                                v318 = v319[1]
-                            end
-
-                            local vector32 = Vector3.new(v318.X, 0, v318.Z)
-
-                            if vector32.Magnitude < 0.01 then
-                                vector32 = Vector3.new(1, 0, 0)
-                            end
-
-                            local unit = vector32.Unit
-                            v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                            v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
-
-                            if v116 then
-                                v116:Destroy()
-                            end
-
-                            v116 = parent
-                            rotationY = 0
-                            v121 = 0
-                            parent:PivotTo(v118)
-                            parent.Parent = parent2
-                            local v325 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                            currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v325, Vector3.new(0, 0, 0))
-                            ui.Pop(parent2, 0.9)
-                        end
-                    )
-                end
-
-                paintStage()
-                paintCards()
-
-                if v292 then
-                    a8.Sounds.Play("Click")
-                end
-            end
-        )
-
-        return v275
-    end
-
-    local function buildCards()
-        --[[
-          name: buildCards
-          line: 637
-          upvalues:
-            v103 (copy, index: 1)
-            v101 (ref,  index: 2)
-            makeCard (copy, index: 3)
-            skins (copy, index: 4)
-            ui (copy, index: 5)
-            ui9 (copy, index: 6)
-            weaponInfo (copy, index: 7)
-            weaponsWithSkins (copy, index: 8)
-            v56 (copy, index: 9)
-            v57 (copy, index: 10)
-        ]]
-        for _, v328 in v103 do
-            v328.button:Destroy()
-        end
-
-        table.clear(v103)
-        local v329 = v101
-        table.insert(v103, (makeCard(false, 0)))
-
-        for layoutOrder, v331 in skins.Listed(v329) do
-            table.insert(v103, (makeCard(v331.id, layoutOrder)))
-        end
-
-        local _ = #v103
-
-        for v333, v334 in v103 do
-            local body = v334.body
-            body.Position = UDim2.new(0.5, 0, 0.5, 18)
-            v334.scale.Scale = 0.94
-            local v336 = math.min((v333 - 1) * 0.05, 0.3)
-            ui.Tween(body, TweenInfo.new(0.34, Enum.EasingStyle.Quint, Enum.EasingDirection.Out, 0, false, v336), {Position = UDim2.fromScale(0.5, 0.5)})
-            ui.Tween(v334.scale, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v336), {Scale = v334.rest()})
-        end
-
-        local v337 = weaponInfo.Get(v329)
-        local stringUpper = string.upper
-        local v339 = if v337 and v337.name then v337.name else v329
-        ui9.Text = stringUpper(v339)
-        local v340 = weaponsWithSkins()
-        v56.Visible = 1 < #v340
-        v57.Visible = 1 < #v340
-    end
-
-    local function setWeapon(a342, a343)
-        --[[
-          name: setWeapon
-          line: 662
-          upvalues:
-            v101 (ref,  index: 1)
-            buildCards (copy, index: 2)
-            skins (copy, index: 3)
-            v102 (ref,  index: 4)
-            v116 (ref,  index: 5)
-            count (ref,  index: 6)
-            weaponIcon (copy, index: 7)
-            data (copy, index: 8)
-            v118 (ref,  index: 9)
-            v119 (ref,  index: 10)
-            rotationY (ref,  index: 11)
-            v121 (ref,  index: 12)
-            parent2 (copy, index: 13)
-            currentCamera (copy, index: 14)
-            ui (copy, index: 15)
-            paintStage (copy, index: 16)
-            paintCards (copy, index: 17)
-        ]]
-        v101 = a342
-        buildCards()
-        local v344 = if a343 ~= nil then a343 else skins.Equipped(a342) or false
-        v102 = not v344
-
-        if not v101 then
-            return
-        end
-
-        local v345 = v344 ~= v102
-        v102 = v344
-
-        if v345 or not v116 then
-            local v346 = v101
-            count += 1
-            local v347 = count
-            local v348 = if v344 == false then nil else v344
-
-            task.spawn(
-                function()
-                    --[[
-                      line: 299
-                      upvalues:
-                        v348 (copy, index: 1)
-                        weaponIcon (copy, index: 2)
-                        v346 (copy, index: 3)
-                        v347 (copy, index: 4)
-                        count (ref,  index: 5)
-                        data (copy, index: 6)
-                        v118 (ref,  index: 7)
-                        v119 (ref,  index: 8)
-                        v116 (ref,  index: 9)
-                        rotationY (ref,  index: 10)
-                        v121 (ref,  index: 11)
-                        parent2 (copy, index: 12)
-                        currentCamera (copy, index: 13)
-                        ui (copy, index: 14)
-                    ]]
-                    local parent
-                    local v350
-
-                    if v348 then
-                        weaponIcon.Preload(v346, v348, 6)
-                    end
-
-                    if v347 ~= count then
-                        return
-                    end
-
-                    local v351 = data.Source(v346, v348, false)
-                    if not v351 then
-                        return
-                    end
-
-                    local v352 = v351:Clone()
-
-                    if v348 then
-                        data.Apply(v352, v348, false)
-                    end
-
-                    if v352:IsA("Model") then
-                        parent = v352
-                    else
-                        parent = Instance.new("Model")
-
-                        for _, child in v352:GetChildren() do
-                            child.Parent = parent
-                        end
-
-                        v352:Destroy()
-                    end
-
-                    for _, descendant in parent:GetDescendants() do
-                        if descendant:IsA("BasePart") then
-                            descendant.Anchored = true
-                            local v357 = descendant.Name == "Handle" and 1 <= descendant.Transparency
-                            if v357 then
-                                descendant.Transparency = 1
-                            end
-                        elseif descendant:IsA("Script")
-                            or descendant:IsA("LocalScript")
-                            or descendant:IsA("Sound")
-                            or descendant:IsA("ParticleEmitter")
-                            or descendant:IsA("Trail")
-                            or descendant:IsA("Beam")
-                        then
-                            descendant:Destroy()
-                        end
-                    end
-
-                    local parent3 = Instance.new("Model")
-                    local v359 = {}
-
-                    for _, descendant in parent:GetDescendants() do
-                        if descendant:IsA("BasePart") and descendant.Transparency < 1 then
-                            table.insert(v359, {descendant, descendant.Parent})
-                            descendant.Parent = parent3
-                        end
-                    end
-
-                    local boundingBox, vector3 = parent3:GetBoundingBox()
-
-                    for _, v365 in v359 do
-                        v365[1].Parent = v365[2]
-                    end
-
-                    parent3:Destroy()
-                    local v366 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
-                    local v367 = v366[1]
-                    v350 = v367
-
-                    for _, v369 in v366 do
-                        local v370 = v369[2]
-
-                        if v350[2] < v370 then
-                            v350 = v369
-                        end
-                    end
-
-                    local v371 = v350[1]
-
-                    if 0.8 < math.abs((v371:Dot(Vector3.new(0, 1, 0)))) then
-                        local v372
-
-                        for _, v374 in v366 do
-                            if v374 ~= v350 then
-                                if v372 then
-                                    local v375 = v374[2]
-
-                                    if not (v372[2] < v375) then
-                                        continue
-                                    end
-                                end
-
-                                v372 = v374
-                            end
-                        end
-
-                        v371 = v372[1]
-                    end
-
-                    local vector32 = Vector3.new(v371.X, 0, v371.Z)
-
-                    if vector32.Magnitude < 0.01 then
-                        vector32 = Vector3.new(1, 0, 0)
-                    end
-
-                    local unit = vector32.Unit
-                    v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                    v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
-
-                    if v116 then
-                        v116:Destroy()
-                    end
-
-                    v116 = parent
-                    rotationY = 0
-                    v121 = 0
-                    parent:PivotTo(v118)
-                    parent.Parent = parent2
-                    local v378 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                    currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v378, Vector3.new(0, 0, 0))
-                    ui.Pop(parent2, 0.9)
-                end
-            )
-        end
-
-        paintStage()
-        paintCards()
-    end
-
-    local function cycle(a380: number)
-        --[[
-          name: cycle
-          line: 670
-          upvalues:
-            weaponsWithSkins (copy, index: 1)
-            v101 (ref,  index: 2)
-            a8 (copy, index: 3)
-            buildCards (copy, index: 4)
-            skins (copy, index: 5)
-            v102 (ref,  index: 6)
-            v116 (ref,  index: 7)
-            count (ref,  index: 8)
-            weaponIcon (copy, index: 9)
-            data (copy, index: 10)
-            v118 (ref,  index: 11)
-            v119 (ref,  index: 12)
-            rotationY (ref,  index: 13)
-            v121 (ref,  index: 14)
-            parent2 (copy, index: 15)
-            currentCamera (copy, index: 16)
-            ui (copy, index: 17)
-            paintStage (copy, index: 18)
-            paintCards (copy, index: 19)
-        ]]
-        local v381 = weaponsWithSkins()
-
-        if #v381 < 2 or not v101 then
-            return
-        end
-
-        local v382 = (((table.find(v381, v101) or 1) - 1) + a380) % #v381 + 1
-        a8.Sounds.Play("Click")
-        local v383 = v381[v382]
-        v101 = v383
-        buildCards()
-        local v384 = skins.Equipped(v383) or false
-        v102 = not v384
-
-        if not v101 then
-            return
-        end
-
-        local v385 = v384 ~= v102
-        v102 = v384
-
-        if v385 or not v116 then
-            local v386 = v101
-            count += 1
-            local v387 = count
-            local v388 = if v384 == false then nil else v384
-
-            task.spawn(
-                function()
-                    --[[
-                      line: 299
-                      upvalues:
-                        v388 (copy, index: 1)
-                        weaponIcon (copy, index: 2)
-                        v386 (copy, index: 3)
-                        v387 (copy, index: 4)
-                        count (ref,  index: 5)
-                        data (copy, index: 6)
-                        v118 (ref,  index: 7)
-                        v119 (ref,  index: 8)
-                        v116 (ref,  index: 9)
-                        rotationY (ref,  index: 10)
-                        v121 (ref,  index: 11)
-                        parent2 (copy, index: 12)
-                        currentCamera (copy, index: 13)
-                        ui (copy, index: 14)
-                    ]]
-                    local parent
-                    local v390
-
-                    if v388 then
-                        weaponIcon.Preload(v386, v388, 6)
-                    end
-
-                    if v387 ~= count then
-                        return
-                    end
-
-                    local v391 = data.Source(v386, v388, false)
-                    if not v391 then
-                        return
-                    end
-
-                    local v392 = v391:Clone()
-
-                    if v388 then
-                        data.Apply(v392, v388, false)
-                    end
-
-                    if v392:IsA("Model") then
-                        parent = v392
-                    else
-                        parent = Instance.new("Model")
-
-                        for _, child in v392:GetChildren() do
-                            child.Parent = parent
-                        end
-
-                        v392:Destroy()
-                    end
-
-                    for _, descendant in parent:GetDescendants() do
-                        if descendant:IsA("BasePart") then
-                            descendant.Anchored = true
-                            local v397 = descendant.Name == "Handle" and 1 <= descendant.Transparency
-                            if v397 then
-                                descendant.Transparency = 1
-                            end
-                        elseif descendant:IsA("Script")
-                            or descendant:IsA("LocalScript")
-                            or descendant:IsA("Sound")
-                            or descendant:IsA("ParticleEmitter")
-                            or descendant:IsA("Trail")
-                            or descendant:IsA("Beam")
-                        then
-                            descendant:Destroy()
-                        end
-                    end
-
-                    local parent3 = Instance.new("Model")
-                    local v399 = {}
-
-                    for _, descendant in parent:GetDescendants() do
-                        if descendant:IsA("BasePart") and descendant.Transparency < 1 then
-                            table.insert(v399, {descendant, descendant.Parent})
-                            descendant.Parent = parent3
-                        end
-                    end
-
-                    local boundingBox, vector3 = parent3:GetBoundingBox()
-
-                    for _, v405 in v399 do
-                        v405[1].Parent = v405[2]
-                    end
-
-                    parent3:Destroy()
-                    local v406 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
-                    local v407 = v406[1]
-                    v390 = v407
-
-                    for _, v409 in v406 do
-                        local v410 = v409[2]
-
-                        if v390[2] < v410 then
-                            v390 = v409
-                        end
-                    end
-
-                    local v411 = v390[1]
-
-                    if 0.8 < math.abs((v411:Dot(Vector3.new(0, 1, 0)))) then
-                        local v412
-
-                        for _, v414 in v406 do
-                            if v414 ~= v390 then
-                                if v412 then
-                                    local v415 = v414[2]
-
-                                    if not (v412[2] < v415) then
-                                        continue
-                                    end
-                                end
-
-                                v412 = v414
-                            end
-                        end
-
-                        v411 = v412[1]
-                    end
-
-                    local vector32 = Vector3.new(v411.X, 0, v411.Z)
-
-                    if vector32.Magnitude < 0.01 then
-                        vector32 = Vector3.new(1, 0, 0)
-                    end
-
-                    local unit = vector32.Unit
-                    v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                    v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
-
-                    if v116 then
-                        v116:Destroy()
-                    end
-
-                    v116 = parent
-                    rotationY = 0
-                    v121 = 0
-                    parent:PivotTo(v118)
-                    parent.Parent = parent2
-                    local v418 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                    currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v418, Vector3.new(0, 0, 0))
-                    ui.Pop(parent2, 0.9)
-                end
-            )
-        end
-
-        paintStage()
-        paintCards()
-    end
-
-    v56.Activated:Connect(
-        function()
-            --[[
-              line: 680
-              upvalues:
-                cycle (copy, index: 1)
-            ]]
-            cycle(-1)
-        end
-    )
-    v57.Activated:Connect(
-        function()
-            --[[
-              line: 683
-              upvalues:
-                cycle (copy, index: 1)
-            ]]
-            cycle(1)
-        end
-    )
-
-    v46.Instance.Activated:Connect(
-        function()
-            --[[
-              line: 687
-              upvalues:
-                v101 (ref,  index: 1)
-                skins (copy, index: 2)
-                v102 (ref,  index: 3)
-                a8 (copy, index: 4)
-                paintStage (copy, index: 5)
-                paintCards (copy, index: 6)
-                ui (copy, index: 7)
-                v46 (copy, index: 8)
-                v31 (copy, index: 9)
-                color3 (copy, index: 10)
-                data (copy, index: 11)
-            ]]
-            local v419 = v101
-            if not v419 then
-                return
-            end
-
-            local v420 = skins.Equipped(v419)
-            local v421 = v102
-
-            if v421 == false and v420 == nil or v421 == v420 then
-                return
-            end
-
-            local v422
-            local v423
-            a8.Sounds.Play("Click")
-
-            task.spawn(
-                function()
-                    --[[
-                      line: 698
-                      upvalues:
-                        skins (copy, index: 1)
-                        v419 (copy, index: 2)
-                        v421 (copy, index: 3)
-                        a8 (copy, index: 4)
-                    ]]
-                    local v424, v425 = skins.Equip(v419, v421)
-
-                    if not v424 and v425 then
-                        a8.Toast(tostring(v425), "error")
-                    end
-                end
-            )
-
-            paintStage()
-            paintCards()
-            ui.Bump(v46.Instance, 0.08)
-            local v426 = {mode = "point", kind = "sparkle", size = 22, speed = 260, grav = 60, at = Vector2.new(0, 0)}
-
-            if v421 ~= false then
-                v422 = if const v427 = data.Get(v421) then data.Rarity(v427.rarity).color else color3
-            else
-                v422 = color3
-            end
-
-            v426.color = v422
-
-            if v421 ~= false then
-                v423 = if const v428 = data.Get(v421) then data.Rarity(v428.rarity).color else color3
-            else
-                v423 = color3
-            end
-
-            v426.white = v423:Lerp(Color3.new(1, 1, 1), 0.6)
-            v31:Burst(18, v426)
-        end
-    )
-
-    v53.Instance.Activated:Connect(
-        function()
-            --[[
-              line: 709
-              upvalues:
-                a8 (copy, index: 1)
-            ]]
-            a8.MenuManager.Close("Skins")
-            task.delay(
-                0.1,
-                function()
-                    --[[
-                      line: 711
-                      upvalues:
-                        a8 (copy, index: 1)
-                    ]]
-                    a8.MenuManager.Open("Mode")
-                end
-            )
-        end
-    )
-
-    skins.Changed:Connect(
-        function()
-            --[[
-              line: 716
-              upvalues:
-                v18 (copy, index: 1)
-                v101 (ref,  index: 2)
-                paintStage (copy, index: 3)
-                paintCards (copy, index: 4)
-            ]]
-            if v18.Root.Visible and v101 then
-                paintStage()
-                paintCards()
-            end
-        end
-    )
-
-    a8.MenuManager.Register(
-        "Skins",
-        {
-            open = (function(a429)
-                --[[
-                  name: open
-                  line: 724
-                  upvalues:
-                    weaponsWithSkins (copy, index: 1)
-                    layout (copy, index: 2)
-                    v18 (copy, index: 3)
-                    v101 (ref,  index: 4)
-                    buildCards (copy, index: 5)
+                    a407 (copy, index: 1)
+                    v68 (ref,  index: 2)
+                    a9 (copy, index: 3)
+                    buildCards (copy, index: 4)
+                    parent10 (copy, index: 5)
                     skins (copy, index: 6)
-                    v102 (ref,  index: 7)
-                    v116 (ref,  index: 8)
-                    count (ref,  index: 9)
-                    weaponIcon (copy, index: 10)
-                    data (copy, index: 11)
-                    v118 (ref,  index: 12)
-                    v119 (ref,  index: 13)
-                    rotationY (ref,  index: 14)
-                    v121 (ref,  index: 15)
-                    parent2 (copy, index: 16)
-                    currentCamera (copy, index: 17)
-                    ui (copy, index: 18)
-                    paintStage (copy, index: 19)
-                    paintCards (copy, index: 20)
-                    ui4 (copy, index: 21)
+                    v69 (ref,  index: 7)
+                    v56 (ref,  index: 8)
+                    v55 (copy, index: 9)
+                    v99 (ref,  index: 10)
+                    count (ref,  index: 11)
+                    weaponIcon (copy, index: 12)
+                    data (copy, index: 13)
+                    v101 (ref,  index: 14)
+                    v102 (ref,  index: 15)
+                    v103 (ref,  index: 16)
+                    v104 (ref,  index: 17)
+                    rotationY (ref,  index: 18)
+                    v106 (ref,  index: 19)
+                    parent3 (copy, index: 20)
+                    v111 (ref,  index: 21)
+                    ui (copy, index: 22)
+                    paintStage (copy, index: 23)
+                    paintCards (copy, index: 24)
+                    v71 (ref,  index: 25)
                 ]]
-                local v430 = type(a429) == "table" and type(a429.weapon) == "string" and a429.weapon or nil
-                v430 = v430 or weaponsWithSkins()[1]
-                layout()
-                v18:Open()
-
-                if v430 then
-                    local skin
-
-                    skin = if type(a429) ~= "table" or type(a429.skin) ~= "string" and a429.skin ~= false then nil elseif const skin2 = a429.skin then skin2 else nil
-
-                    v101 = v430
+                if a407 ~= v68 then
+                    a9.Sounds.Play("Click")
+                    local v430 = a407
+                    v68 = v430
                     buildCards()
-                    local v433 = if skin ~= nil then skin else skins.Equipped(v430) or false
-                    v102 = not v433
+                    parent10.CanvasPosition = Vector2.zero
+                    local v431 = skins.Equipped(v430) or false
+                    v69 = not v431
 
-                    if v101 then
-                        local v434 = v433 ~= v102
-                        v102 = v433
+                    if v68 then
+                        local v432 = v431 ~= v69
+                        v69 = v431
 
-                        if v434 or not v116 then
-                            local v435 = v101
+                        if v432 then
+                            local v433 = v56
+                            v56 = nil
+
+                            if v433 then
+                                pcall(
+                                    function()
+                                        --[[
+                                          line: 420
+                                          upvalues:
+                                            v433 (copy, index: 1)
+                                        ]]
+                                        v433:Stop()
+                                    end
+                                )
+                            end
+
+                            v55:SetText("PREVIEW EFFECT")
+                        end
+
+                        if v432 or not v99 then
+                            local v434 = v68
                             count += 1
-                            local v436 = count
-                            local v437 = if v433 == false then nil else v433
+                            local v435 = count
+                            local v436 = if v431 == false then nil else v431
 
                             task.spawn(
                                 function()
                                     --[[
-                                      line: 299
+                                      line: 290
                                       upvalues:
-                                        v437 (copy, index: 1)
+                                        v436 (copy, index: 1)
                                         weaponIcon (copy, index: 2)
-                                        v435 (copy, index: 3)
-                                        v436 (copy, index: 4)
+                                        v434 (copy, index: 3)
+                                        v435 (copy, index: 4)
                                         count (ref,  index: 5)
                                         data (copy, index: 6)
-                                        v118 (ref,  index: 7)
-                                        v119 (ref,  index: 8)
-                                        v116 (ref,  index: 9)
-                                        rotationY (ref,  index: 10)
-                                        v121 (ref,  index: 11)
-                                        parent2 (copy, index: 12)
-                                        currentCamera (copy, index: 13)
-                                        ui (copy, index: 14)
+                                        v101 (ref,  index: 7)
+                                        v102 (ref,  index: 8)
+                                        v103 (ref,  index: 9)
+                                        v104 (ref,  index: 10)
+                                        v99 (ref,  index: 11)
+                                        rotationY (ref,  index: 12)
+                                        v106 (ref,  index: 13)
+                                        parent3 (copy, index: 14)
+                                        v111 (ref,  index: 15)
+                                        ui (copy, index: 16)
                                     ]]
                                     local parent
+                                    local v438
                                     local v439
 
-                                    if v437 then
-                                        weaponIcon.Preload(v435, v437, 6)
+                                    if v436 then
+                                        weaponIcon.Preload(v434, v436, 6)
                                     end
 
-                                    if v436 ~= count then
+                                    if v435 ~= count then
                                         return
                                     end
 
-                                    local v440 = data.Source(v435, v437, false)
+                                    local v440 = data.Source(v434, v436, false)
                                     if not v440 then
                                         return
                                     end
 
                                     local v441 = v440:Clone()
 
-                                    if v437 then
-                                        data.Apply(v441, v437, false)
+                                    if v436 then
+                                        data.Apply(v441, v436, false)
                                     end
 
                                     if v441:IsA("Model") then
@@ -2151,42 +2135,42 @@ function v6.Init(a8)
                                         end
                                     end
 
-                                    local parent3 = Instance.new("Model")
+                                    local parent2 = Instance.new("Model")
                                     local v448 = {}
 
                                     for _, descendant in parent:GetDescendants() do
                                         if descendant:IsA("BasePart") and descendant.Transparency < 1 then
                                             table.insert(v448, {descendant, descendant.Parent})
-                                            descendant.Parent = parent3
+                                            descendant.Parent = parent2
                                         end
                                     end
 
-                                    local boundingBox, vector3 = parent3:GetBoundingBox()
+                                    local boundingBox, v452 = parent2:GetBoundingBox()
 
                                     for _, v454 in v448 do
                                         v454[1].Parent = v454[2]
                                     end
 
-                                    parent3:Destroy()
-                                    local v455 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
+                                    parent2:Destroy()
+                                    local v455 = {{boundingBox.RightVector, v452.X}, {boundingBox.UpVector, v452.Y}, {boundingBox.LookVector, v452.Z}}
                                     local v456 = v455[1]
-                                    v439 = v456
+                                    v438 = v456
 
                                     for _, v458 in v455 do
                                         local v459 = v458[2]
 
-                                        if v439[2] < v459 then
-                                            v439 = v458
+                                        if v438[2] < v459 then
+                                            v438 = v458
                                         end
                                     end
 
-                                    local v460 = v439[1]
+                                    local v460 = v438[1]
 
                                     if 0.8 < math.abs((v460:Dot(Vector3.new(0, 1, 0)))) then
                                         local v461
 
                                         for _, v463 in v455 do
-                                            if v463 ~= v439 then
+                                            if v463 ~= v438 then
                                                 if v461 then
                                                     local v464 = v463[2]
 
@@ -2202,28 +2186,36 @@ function v6.Init(a8)
                                         v460 = v461[1]
                                     end
 
-                                    local vector32 = Vector3.new(v460.X, 0, v460.Z)
+                                    local v465 = Vector3.new(v460.X, 0, v460.Z)
 
-                                    if vector32.Magnitude < 0.01 then
-                                        vector32 = Vector3.new(1, 0, 0)
+                                    if v465.Magnitude < 0.01 then
+                                        v465 = Vector3.new(1, 0, 0)
                                     end
 
-                                    local unit = vector32.Unit
-                                    v118 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
-                                    v119 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                                    local unit = v465.Unit
+                                    v101 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
+                                    v102 = math.max(v452.X, v452.Y, v452.Z) * 0.5
+                                    local v467 = 0
+                                    v439 = v467
 
-                                    if v116 then
-                                        v116:Destroy()
+                                    for _, v469 in v455 do
+                                        v439 += math.abs((v469[1]:Dot(Vector3.new(0, 1, 0)))) * v469[2]
                                     end
 
-                                    v116 = parent
+                                    v103 = v439 * 0.5
+                                    v104 = math.sqrt((math.max(0.01, ((v452.X * v452.X) + (v452.Y * v452.Y) + (v452.Z * v452.Z)) - (v439 * v439)))) * 0.5
+
+                                    if v99 then
+                                        v99:Destroy()
+                                    end
+
+                                    v99 = parent
                                     rotationY = 0
-                                    v121 = 0
-                                    parent:PivotTo(v118)
-                                    parent.Parent = parent2
-                                    local v467 = v119 / math.sin((math.rad(currentCamera.FieldOfView / 2))) * 0.95
-                                    currentCamera.CFrame = CFrame.lookAt(Vector3.new(0, 0.24192190170288086, 0.9702957272529602) * v467, Vector3.new(0, 0, 0))
-                                    ui.Pop(parent2, 0.9)
+                                    v106 = 0
+                                    parent:PivotTo(v101)
+                                    parent.Parent = parent3
+                                    v111()
+                                    ui.Pop(parent3, 0.9)
                                 end
                             )
                         end
@@ -2231,41 +2223,764 @@ function v6.Init(a8)
                         paintStage()
                         paintCards()
                     end
+
+                    v71()
+                end
+            end
+        )
+
+        v181(v419)
+
+        return v419
+    end
+
+    local function buildTiles()
+        --[[
+          name: buildTiles
+          line: 888
+          upvalues:
+            weaponsWithSkins (copy, index: 1)
+            v180 (copy, index: 2)
+            makeTile (copy, index: 3)
+            v181 (ref,  index: 4)
+            weaponIcon (copy, index: 5)
+        ]]
+        local v471 = weaponsWithSkins()
+        local v472 = {}
+
+        for layoutOrder, v474 in v471 do
+            local v475
+            v472[v474] = true
+
+            if const v476 = v180[v474] then
+                v475 = v476
+            else
+                v475 = makeTile(v474, layoutOrder)
+                v180[v474] = v475
+            end
+
+            v475.button.LayoutOrder = layoutOrder
+            v181(v475)
+        end
+
+        for v477, v478 in v180 do
+            if not v472[v477] then
+                weaponIcon.Set(v478.icon, nil)
+                v478.button:Destroy()
+                v180[v477] = nil
+            end
+        end
+    end
+
+    v71 = function()
+        --[[
+          line: 909
+          upvalues:
+            v180 (copy, index: 1)
+            skins (copy, index: 2)
+            weaponIcon (copy, index: 3)
+            v68 (ref,  index: 4)
+            backgroundColor3 (copy, index: 5)
+            data (copy, index: 6)
+            colors (copy, index: 7)
+            ui (copy, index: 8)
+            theme (copy, index: 9)
+        ]]
+        for v479, v480 in v180 do
+            local v481
+            local skin = skins.Equipped(v479)
+            local shown = skin or false
+
+            if v480.shown ~= shown then
+                v480.shown = shown
+                weaponIcon.Set(v480.icon, v479, {outline = false, glow = false, skin = skin})
+            end
+
+            local v484 = v479 == v68
+            local line = v480.line
+
+            if shown == false then
+                v481 = backgroundColor3
+            else
+                v481 = if const v486 = data.Get(shown) then data.Rarity(v486.rarity).color else backgroundColor3
+            end
+
+            line.BackgroundColor3 = v481
+            v480.line.Visible = skin ~= nil
+            v480.stroke.Color = if v484 then colors.Accent else colors.Stroke
+            v480.stroke.Thickness = v484 and 2.5 or 1
+            v480.stroke.Transparency = v484 and 0 or 0.88
+            v480.name.TextColor3 = if v484 then colors.Text else colors.TextDim
+            ui.Tween(v480.scale, theme.Tween.PopSmall, {Scale = v480.hover and 1.04 or v484 and 1.03 or 1})
+        end
+    end
+
+    local function revealTile(key)
+        --[[
+          name: revealTile
+          line: 929
+          upvalues:
+            v180 (copy, index: 1)
+            parent7 (copy, index: 2)
+        ]]
+        local v489 = v180[key]
+        if not v489 then
+            return
+        end
+
+        task.defer(
+            function()
+                --[[
+                  line: 934
+                  upvalues:
+                    parent7 (copy, index: 1)
+                    v489 (copy, index: 2)
+                ]]
+                local v490 = false
+                local absolutePosition = parent7.AbsolutePosition
+                local absoluteSize = parent7.AbsoluteSize
+                local absolutePosition2 = v489.button.AbsolutePosition
+                local absoluteSize2 = v489.button.AbsoluteSize
+                local canvasPosition = parent7.CanvasPosition
+                local v496 = absolutePosition2.X - absolutePosition.X
+
+                if v496 < 0 then
+                    v490 = true
+                else
+                    local v497 = v496 + absoluteSize2.X
+
+                    if absoluteSize.X < v497 then
+                        v490 = true
+                    end
                 end
 
-                ui4.Visible = not ui.Compact
+                if v490 then
+                    parent7.CanvasPosition = Vector2.new(math.max(0, canvasPosition.X + v496 - ((absoluteSize.X - absoluteSize2.X) / 2)), 0)
+                end
+            end
+        )
+    end
+
+    v51.Activated:Connect(
+        function()
+            --[[
+              line: 945
+              upvalues:
+                v68 (ref,  index: 1)
+                v52 (ref,  index: 2)
+                v69 (ref,  index: 3)
+                a9 (copy, index: 4)
+                skins (copy, index: 5)
+                paintStage (copy, index: 6)
+                paintCards (copy, index: 7)
+                v71 (ref,  index: 8)
+                ui (copy, index: 9)
+                v51 (copy, index: 10)
+                v39 (copy, index: 11)
+                backgroundColor3 (copy, index: 12)
+                data (copy, index: 13)
+                crate (ref,  index: 14)
+            ]]
+            local v498 = v68
+            if not v498 then
+                return
+            end
+
+            local v499 = v52
+
+            if v499 ~= "equip" then
+                if v499 == "shop" or v499 == "challenges" or v499 == "season" or v499 == "mode" then
+                    local v500
+                    local crate2 = crate
+
+                    if type(v69) ~= "string" then
+                        v500 = nil
+                    else
+                        v500 = v69
+                    end
+
+                    a9.MenuManager.Close("Skins")
+
+                    task.delay(
+                        0.1,
+                        function()
+                            --[[
+                              line: 969
+                              upvalues:
+                                v499 (copy, index: 1)
+                                a9 (copy, index: 2)
+                                crate2 (copy, index: 3)
+                                v500 (copy, index: 4)
+                            ]]
+                            if v499 == "shop" then
+                                a9.MenuManager.Open("Shop", {crate = crate2, skin = v500})
+                                return
+                            end
+
+                            if v499 == "challenges" then
+                                a9.MenuManager.Open("Challenges")
+                                return
+                            end
+
+                            if v499 == "season" then
+                                a9.MenuManager.Open("Season")
+                                return
+                            end
+
+                            a9.MenuManager.Open("Mode")
+                        end
+                    )
+                end
+
+                return
+            end
+
+            local v502
+            local v503
+            local v504 = v69
+            a9.Sounds.Play("Click")
+
+            task.spawn(
+                function()
+                    --[[
+                      line: 954
+                      upvalues:
+                        skins (copy, index: 1)
+                        v498 (copy, index: 2)
+                        v504 (copy, index: 3)
+                        a9 (copy, index: 4)
+                    ]]
+                    local v505, v506 = skins.Equip(v498, v504)
+
+                    if not v505 and v506 then
+                        a9.Toast(tostring(v506), "error")
+                    end
+                end
+            )
+
+            paintStage()
+            paintCards()
+            v71()
+            ui.Bump(v51.Instance, 0.08)
+            local v507 = {mode = "point", kind = "sparkle", size = 22, speed = 260, grav = 60, at = Vector2.new(0, 0)}
+
+            if v504 ~= false then
+                v502 = if const v508 = data.Get(v504) then data.Rarity(v508.rarity).color else backgroundColor3
+            else
+                v502 = backgroundColor3
+            end
+
+            v507.color = v502
+
+            if v504 ~= false then
+                v503 = if const v509 = data.Get(v504) then data.Rarity(v509.rarity).color else backgroundColor3
+            else
+                v503 = backgroundColor3
+            end
+
+            v507.white = v503:Lerp(Color3.new(1, 1, 1), 0.6)
+            v39:Burst(18, v507)
+        end
+    )
+
+    skins.Changed:Connect(
+        function()
+            --[[
+              line: 983
+              upvalues:
+                v26 (copy, index: 1)
+                v68 (ref,  index: 2)
+                ownKey (copy, index: 3)
+                v345 (ref,  index: 4)
+                buildCards (copy, index: 5)
+                paintStage (copy, index: 6)
+                paintCards (copy, index: 7)
+                v71 (ref,  index: 8)
+            ]]
+            if v26.Root.Visible and v68 then
+                if ownKey(v68) ~= v345 then
+                    buildCards()
+                end
+
+                paintStage()
+                paintCards()
+                v71()
+            end
+        end
+    )
+
+    a9.MenuManager.Register(
+        "Skins",
+        {
+            open = (function(a510)
+                --[[
+                  name: open
+                  line: 996
+                  upvalues:
+                    weaponsWithSkins (copy, index: 1)
+                    layout (copy, index: 2)
+                    buildTiles (copy, index: 3)
+                    v26 (copy, index: 4)
+                    v68 (ref,  index: 5)
+                    buildCards (copy, index: 6)
+                    parent10 (copy, index: 7)
+                    skins (copy, index: 8)
+                    v69 (ref,  index: 9)
+                    v56 (ref,  index: 10)
+                    v55 (copy, index: 11)
+                    v99 (ref,  index: 12)
+                    count (ref,  index: 13)
+                    weaponIcon (copy, index: 14)
+                    data (copy, index: 15)
+                    v101 (ref,  index: 16)
+                    v102 (ref,  index: 17)
+                    v103 (ref,  index: 18)
+                    v104 (ref,  index: 19)
+                    rotationY (ref,  index: 20)
+                    v106 (ref,  index: 21)
+                    parent3 (copy, index: 22)
+                    v111 (ref,  index: 23)
+                    ui (copy, index: 24)
+                    paintStage (copy, index: 25)
+                    paintCards (copy, index: 26)
+                    v71 (ref,  index: 27)
+                    v180 (copy, index: 28)
+                    parent7 (copy, index: 29)
+                ]]
+                local v511 = type(a510) == "table" and type(a510.weapon) == "string" and a510.weapon or nil
+                v511 = v511 or weaponsWithSkins()[1]
+                layout()
+                buildTiles()
+                v26:Open()
+
+                if v511 then
+                    local skin
+
+                    if type(a510) ~= "table" then
+                        skin = nil
+                    elseif type(a510.skin) == "string" or a510.skin == false then
+                        skin = if const skin2 = a510.skin then skin2 else nil
+                    else
+                        skin = nil
+                    end
+
+                    v68 = v511
+                    buildCards()
+                    parent10.CanvasPosition = Vector2.zero
+                    local v514 = if skin ~= nil then skin else skins.Equipped(v511) or false
+                    v69 = not v514
+
+                    if v68 then
+                        local v515 = v514 ~= v69
+                        v69 = v514
+
+                        if v515 then
+                            local v516 = v56
+                            v56 = nil
+
+                            if v516 then
+                                pcall(
+                                    function()
+                                        --[[
+                                          line: 420
+                                          upvalues:
+                                            v516 (copy, index: 1)
+                                        ]]
+                                        v516:Stop()
+                                    end
+                                )
+                            end
+
+                            v55:SetText("PREVIEW EFFECT")
+                        end
+
+                        if v515 or not v99 then
+                            local v517 = v68
+                            count += 1
+                            local v518 = count
+                            local v519 = if v514 == false then nil else v514
+
+                            task.spawn(
+                                function()
+                                    --[[
+                                      line: 290
+                                      upvalues:
+                                        v519 (copy, index: 1)
+                                        weaponIcon (copy, index: 2)
+                                        v517 (copy, index: 3)
+                                        v518 (copy, index: 4)
+                                        count (ref,  index: 5)
+                                        data (copy, index: 6)
+                                        v101 (ref,  index: 7)
+                                        v102 (ref,  index: 8)
+                                        v103 (ref,  index: 9)
+                                        v104 (ref,  index: 10)
+                                        v99 (ref,  index: 11)
+                                        rotationY (ref,  index: 12)
+                                        v106 (ref,  index: 13)
+                                        parent3 (copy, index: 14)
+                                        v111 (ref,  index: 15)
+                                        ui (copy, index: 16)
+                                    ]]
+                                    local parent
+                                    local v521
+                                    local v522
+
+                                    if v519 then
+                                        weaponIcon.Preload(v517, v519, 6)
+                                    end
+
+                                    if v518 ~= count then
+                                        return
+                                    end
+
+                                    local v523 = data.Source(v517, v519, false)
+                                    if not v523 then
+                                        return
+                                    end
+
+                                    local v524 = v523:Clone()
+
+                                    if v519 then
+                                        data.Apply(v524, v519, false)
+                                    end
+
+                                    if v524:IsA("Model") then
+                                        parent = v524
+                                    else
+                                        parent = Instance.new("Model")
+
+                                        for _, child in v524:GetChildren() do
+                                            child.Parent = parent
+                                        end
+
+                                        v524:Destroy()
+                                    end
+
+                                    for _, descendant in parent:GetDescendants() do
+                                        if descendant:IsA("BasePart") then
+                                            descendant.Anchored = true
+                                            local v529 = descendant.Name == "Handle"
+                                                and 1 <= descendant.Transparency
+                                            if v529 then
+                                                descendant.Transparency = 1
+                                            end
+                                        elseif descendant:IsA("Script")
+                                            or descendant:IsA("LocalScript")
+                                            or descendant:IsA("Sound")
+                                            or descendant:IsA("ParticleEmitter")
+                                            or descendant:IsA("Trail")
+                                            or descendant:IsA("Beam")
+                                        then
+                                            descendant:Destroy()
+                                        end
+                                    end
+
+                                    local parent2 = Instance.new("Model")
+                                    local v531 = {}
+
+                                    for _, descendant in parent:GetDescendants() do
+                                        if descendant:IsA("BasePart") and descendant.Transparency < 1 then
+                                            table.insert(v531, {descendant, descendant.Parent})
+                                            descendant.Parent = parent2
+                                        end
+                                    end
+
+                                    local boundingBox, vector3 = parent2:GetBoundingBox()
+
+                                    for _, v537 in v531 do
+                                        v537[1].Parent = v537[2]
+                                    end
+
+                                    parent2:Destroy()
+                                    local v538 = {{boundingBox.RightVector, vector3.X}, {boundingBox.UpVector, vector3.Y}, {boundingBox.LookVector, vector3.Z}}
+                                    local v539 = v538[1]
+                                    v521 = v539
+
+                                    for _, v541 in v538 do
+                                        local v542 = v541[2]
+
+                                        if v521[2] < v542 then
+                                            v521 = v541
+                                        end
+                                    end
+
+                                    local v543 = v521[1]
+
+                                    if 0.8 < math.abs((v543:Dot(Vector3.new(0, 1, 0)))) then
+                                        local v544
+
+                                        for _, v546 in v538 do
+                                            if v546 ~= v521 then
+                                                if v544 then
+                                                    local v547 = v546[2]
+
+                                                    if not (v544[2] < v547) then
+                                                        continue
+                                                    end
+                                                end
+
+                                                v544 = v546
+                                            end
+                                        end
+
+                                        v543 = v544[1]
+                                    end
+
+                                    local vector32 = Vector3.new(v543.X, 0, v543.Z)
+
+                                    if vector32.Magnitude < 0.01 then
+                                        vector32 = Vector3.new(1, 0, 0)
+                                    end
+
+                                    local unit = vector32.Unit
+                                    v101 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit, Vector3.new(0, 1, 0)):Inverse() * (CFrame.new(-boundingBox.Position) * parent:GetPivot())
+                                    v102 = math.max(vector3.X, vector3.Y, vector3.Z) * 0.5
+                                    local v550 = 0
+                                    v522 = v550
+
+                                    for _, v552 in v538 do
+                                        v522 += math.abs((v552[1]:Dot(Vector3.new(0, 1, 0)))) * v552[2]
+                                    end
+
+                                    v103 = v522 * 0.5
+                                    v104 = math.sqrt((math.max(0.01, ((vector3.X * vector3.X) + (vector3.Y * vector3.Y) + (vector3.Z * vector3.Z)) - (v522 * v522)))) * 0.5
+
+                                    if v99 then
+                                        v99:Destroy()
+                                    end
+
+                                    v99 = parent
+                                    rotationY = 0
+                                    v106 = 0
+                                    parent:PivotTo(v101)
+                                    parent.Parent = parent3
+                                    v111()
+                                    ui.Pop(parent3, 0.9)
+                                end
+                            )
+                        end
+
+                        paintStage()
+                        paintCards()
+                    end
+
+                    v71()
+                    local v553 = v180[v511]
+                    if not v553 then
+                        return
+                    end
+
+                    task.defer(
+                        function()
+                            --[[
+                              line: 934
+                              upvalues:
+                                parent7 (copy, index: 1)
+                                v553 (copy, index: 2)
+                            ]]
+                            local v554 = false
+                            local absolutePosition = parent7.AbsolutePosition
+                            local absoluteSize = parent7.AbsoluteSize
+                            local absolutePosition2 = v553.button.AbsolutePosition
+                            local absoluteSize2 = v553.button.AbsoluteSize
+                            local canvasPosition = parent7.CanvasPosition
+                            local v560 = absolutePosition2.X - absolutePosition.X
+
+                            if v560 < 0 then
+                                v554 = true
+                            else
+                                local v561 = v560 + absoluteSize2.X
+
+                                if absoluteSize.X < v561 then
+                                    v554 = true
+                                end
+                            end
+
+                            if v554 then
+                                parent7.CanvasPosition = Vector2.new(math.max(0, canvasPosition.X + v560 - ((absoluteSize.X - absoluteSize2.X) / 2)), 0)
+                            end
+                        end
+                    )
+                end
             end),
-            close = (function(a468)
+            close = (function(a562)
                 --[[
                   name: close
-                  line: 737
+                  line: 1010
                   upvalues:
-                    v177 (ref,  index: 1)
-                    v31 (copy, index: 2)
-                    v18 (copy, index: 3)
+                    v56 (ref,  index: 1)
+                    v55 (copy, index: 2)
+                    v215 (ref,  index: 3)
+                    v39 (copy, index: 4)
+                    v26 (copy, index: 5)
                 ]]
-                if v177 then
-                    v177()
-                    v177 = nil
+                local v563 = v56
+                v56 = nil
+
+                if v563 then
+                    pcall(
+                        function()
+                            --[[
+                              line: 420
+                              upvalues:
+                                v563 (copy, index: 1)
+                            ]]
+                            v563:Stop()
+                        end
+                    )
                 end
 
-                v31:Clear()
-                v18:Close(a468)
+                v55:SetText("PREVIEW EFFECT")
+
+                if v215 then
+                    v215()
+                    v215 = nil
+                end
+
+                v39:Clear()
+                v26:Close(a562)
+            end),
+            select = (function()
+                --[[
+                  name: select
+                  line: 1019
+                  upvalues:
+                    v51 (copy, index: 1)
+                ]]
+                return v51.Instance
             end)
         }
     )
 
-    if runService:IsStudio() and a8.Debug then
-        a8.Debug.skinLocker = function(weapon, skin)
+    if runService:IsStudio() and a9.Debug then
+        a9.Debug.skinFxPreview = function(a564)
             --[[
-              line: 749
+              line: 1028
               upvalues:
-                a8 (copy, index: 1)
+                v56 (ref,  index: 1)
+                v55 (copy, index: 2)
+                data (copy, index: 3)
+                SkinFx (ref,  index: 4)
+                a9 (copy, index: 5)
+                v99 (ref,  index: 6)
+                startFx (copy, index: 7)
             ]]
-            a8.MenuManager.Open("Skins", {weapon = weapon, skin = skin})
-            return true
+            if a564 == false then
+                local v565 = v56
+                v56 = nil
+
+                if v565 then
+                    pcall(
+                        function()
+                            --[[
+                              line: 420
+                              upvalues:
+                                v565 (copy, index: 1)
+                            ]]
+                            v565:Stop()
+                        end
+                    )
+                end
+
+                v55:SetText("PREVIEW EFFECT")
+
+                return {playing = false}
+            end
+
+            local v566 = data.Get(a564)
+            if not v566 then
+                return "unknown skin " .. tostring(a564)
+            end
+
+            if not SkinFx or not SkinFx.Has(a564) then
+                return "no kill effect for " .. tostring(a564)
+            end
+
+            a9.MenuManager.Open("Skins", {weapon = v566.weapon, skin = v566.id})
+
+            for _ = 1, 60 do
+                if v99 then
+                    break
+                end
+
+                task.wait(0.05)
+            end
+
+            startFx()
+            local v568 = {}
+            local playing = v56 ~= nil
+            v568.playing = playing
+            v568.skin = v566.id
+            v568.weapon = v566.weapon
+            v568.button = v55.Instance.Visible
+
+            return v568
+        end
+
+        a9.Debug.skinLocker = function(weapon, skin)
+            --[[
+              line: 1051
+              upvalues:
+                a9 (copy, index: 1)
+                v180 (copy, index: 2)
+                v70 (copy, index: 3)
+                v26 (copy, index: 4)
+                v68 (ref,  index: 5)
+                v69 (ref,  index: 6)
+                ui7 (copy, index: 7)
+                ui6 (copy, index: 8)
+                ui5 (copy, index: 9)
+                v52 (ref,  index: 10)
+                v51 (copy, index: 11)
+            ]]
+            local viewports
+
+            if weapon ~= "state" then
+                a9.MenuManager.Open("Skins", {weapon = weapon, skin = skin})
+            end
+
+            local parts = {}
+
+            for v574 in v180 do
+                table.insert(parts, v574)
+            end
+
+            table.sort(parts)
+            local parts2 = {}
+
+            for _, v577 in v70 do
+                local v578 = not v577.id and "default" or v577.id
+                table.insert(parts2, v578)
+            end
+
+            local v579 = 0
+            viewports = v579
+
+            for _, descendant in v26.Root:GetDescendants() do
+                if descendant:IsA("ViewportFrame") then
+                    viewports += 1
+                end
+            end
+
+            local v582 = {
+                open = v26.Root.Visible,
+                weapon = v68 or false,
+                selected = v69,
+                cards = #v70,
+                order = table.concat(parts2, ", "),
+                cell = string.format("%dx%d", ui7.CellSize.X.Offset, ui7.CellSize.Y.Offset),
+                window = string.format("%dx%d", v26.Holder.Size.X.Offset, v26.Holder.Size.Y.Offset),
+                owned = ui6.Text,
+                tiles = table.concat(parts, ", "),
+                meta = ui5.Text,
+                action = v52 .. " [" .. v51.Label.Text .. "]",
+                goal = if v52 ~= "equip" and v52 ~= "equipped" then v51.Label.Text else false
+            }
+            v582.viewports = viewports
+            return v582
         end
     end
 end
 
-return v6
+return v7

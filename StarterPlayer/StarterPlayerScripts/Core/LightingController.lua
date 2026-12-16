@@ -4,16 +4,18 @@ local replicatedStorage = game:GetService("ReplicatedStorage")
 local tweenService = game:GetService("TweenService")
 local workspace = game:GetService("Workspace")
 local Config = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
-local v7 = {}
+local LobbyTheme = require(replicatedStorage.Shared:WaitForChild("LobbyTheme"))
+local v8 = {}
 local localPlayer = players.LocalPlayer
 local attributeNames = {"ClockTime", "Brightness", "Ambient", "OutdoorAmbient", "ExposureCompensation", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ShadowSoftness", "GeographicLatitude", "ColorShift_Top", "ColorShift_Bottom", "FogColor", "FogStart", "FogEnd"}
-local v10 = {Atmosphere = true, Sky = true, BloomEffect = true, ColorCorrectionEffect = true, SunRaysEffect = true, DepthOfFieldEffect = true, BlurEffect = true}
-local v11 = {}
+local v11 = {Atmosphere = true, Sky = true, BloomEffect = true, ColorCorrectionEffect = true, SunRaysEffect = true, DepthOfFieldEffect = true, BlurEffect = true}
 local v12 = {}
 local v13 = {}
 local v14 = {}
-local v15 = nil
+local v15 = {}
+local v16 = nil
 local instance = nil
+local v18 = ""
 local count = 0
 local coreLightingStash = Instance.new("Folder")
 coreLightingStash.Name = "CoreLightingStash"
@@ -25,7 +27,7 @@ coreTransition.Enabled = false
 local function presetsFolder()
     --[[
       name: presetsFolder
-      line: 66
+      line: 71
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -35,7 +37,7 @@ end
 local function getPreset(childName: string)
     --[[
       name: getPreset
-      line: 70
+      line: 75
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -51,7 +53,7 @@ end
 local function arenaOf(childName: string)
     --[[
       name: arenaOf
-      line: 75
+      line: 80
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -67,91 +69,85 @@ end
 local function seenMatch()
     --[[
       name: seenMatch
-      line: 84
+      line: 89
       upvalues:
         localPlayer (copy, index: 1)
     ]]
-    local v28 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+    local v30 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-    if type(v28) ~= "string" then
+    if type(v30) ~= "string" then
         return ""
     end
 
-    return v28
+    return v30
 end
 
 local function wantedName()
     --[[
       name: wantedName
-      line: 90
+      line: 95
       upvalues:
         localPlayer (copy, index: 1)
         workspace (copy, index: 2)
         replicatedStorage (copy, index: 3)
-        v15 (ref,  index: 4)
+        v16 (ref,  index: 4)
     ]]
-    local v30
-    local v31
+    local v32
+    local v33
     local child
-    local v33 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+    local v35 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-    if type(v33) ~= "string" then
-        v30 = ""
+    if type(v35) ~= "string" then
+        v32 = ""
     else
-        v30 = v33
+        v32 = v35
     end
 
-    if v30 == "" then
+    if v32 == "" then
         return "Lobby"
     end
 
-    local v34 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+    local v36 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-    if type(v34) ~= "string" then
-        v31 = ""
+    if type(v36) ~= "string" then
+        v33 = ""
     else
-        v31 = v34
+        v33 = v36
     end
 
-    if type(v31) ~= "string" or v31 == "" then
+    if type(v33) ~= "string" or v33 == "" then
         child = nil
     else
         local arenas = workspace:FindFirstChild("Arenas")
-        child = arenas and arenas:FindFirstChild(v31)
+        child = arenas and arenas:FindFirstChild(v33)
     end
 
     if not child then
-        return v15 or "Lobby"
+        return v16 or "Lobby"
     end
 
-    local v36 = child:GetAttribute("LightingPreset")
+    local v38 = child:GetAttribute("LightingPreset")
 
-    if type(v36) ~= "string" then
-        v30 = child
-    elseif v36 == "" then
-        v30 = child
-    else
+    if type(v38) == "string" and v38 ~= "" then
         local lighting = replicatedStorage:FindFirstChild("Lighting")
-        local instance = if lighting and v36 then lighting:FindFirstChild(v36) else nil
+        local instance = if lighting and v38 then lighting:FindFirstChild(v38) else nil
         if instance then
-            return v36
-        end
-
-        v30 = child
-    end
-
-    local v39 = v30:GetAttribute("MapId")
-
-    if type(v39) == "string" then
-        local lighting = replicatedStorage:FindFirstChild("Lighting")
-        local instance = if lighting and v39 then lighting:FindFirstChild(v39) else nil
-        if instance then
-            return v39
+            return v38
         end
     end
 
-    if type(v36) == "string" and v36 ~= "" then
-        return v36
+    local v41 = child:GetAttribute("MapId")
+
+    if type(v41) == "string" then
+        local lighting = replicatedStorage:FindFirstChild("Lighting")
+        local instance = if lighting and v41 then lighting:FindFirstChild(v41) else nil
+        if instance then
+            return v41
+        end
+    end
+
+    if type(v38) == "string" and v38 ~= "" then
+        return v38
     end
 
     return "Lobby"
@@ -160,55 +156,57 @@ end
 local function restoreDefaults()
     --[[
       name: restoreDefaults
-      line: 109
+      line: 114
       upvalues:
-        v11 (copy, index: 1)
+        v12 (copy, index: 1)
         lighting (copy, index: 2)
-        v13 (copy, index: 3)
-        v14 (copy, index: 4)
+        v14 (copy, index: 3)
+        v15 (copy, index: 4)
     ]]
-    for v43, v44 in v11 do
+    for v45, v46 in v12 do
         pcall(
             function()
                 --[[
-                  line: 111
+                  line: 116
                   upvalues:
                     lighting (copy, index: 1)
-                    v43 (copy, index: 2)
-                    v44 (copy, index: 3)
+                    v45 (copy, index: 2)
+                    v46 (copy, index: 3)
                 ]]
-                lighting[v43] = v44
+                lighting[v45] = v46
             end
         )
     end
 
-    for _, v46 in v13 do
-        v46:Destroy()
-    end
-
-    table.clear(v13)
-
     for _, v48 in v14 do
-        v48.Parent = lighting
+        v48:Destroy()
     end
 
     table.clear(v14)
+
+    for _, v50 in v15 do
+        v50.Parent = lighting
+    end
+
+    table.clear(v15)
 end
 
 local function applyNow(instance2: Instance?)
     --[[
       name: applyNow
-      line: 125
+      line: 130
       upvalues:
         restoreDefaults (copy, index: 1)
         instance (ref,  index: 2)
         attributeNames (copy, index: 3)
         lighting (copy, index: 4)
-        v10 (copy, index: 5)
-        v12 (copy, index: 6)
+        v11 (copy, index: 5)
+        v13 (copy, index: 6)
         coreLightingStash (copy, index: 7)
-        v14 (copy, index: 8)
-        v13 (copy, index: 9)
+        v15 (copy, index: 8)
+        v14 (copy, index: 9)
+        LobbyTheme (copy, index: 10)
+        replicatedStorage (copy, index: 11)
     ]]
     restoreDefaults()
     instance = instance2
@@ -218,43 +216,115 @@ local function applyNow(instance2: Instance?)
     end
 
     for _, attributeName in attributeNames do
-        local v53 = instance2:GetAttribute(attributeName)
-        if v53 ~= nil then
+        local v55 = instance2:GetAttribute(attributeName)
+        if v55 ~= nil then
             pcall(
                 function()
                     --[[
-                      line: 134
+                      line: 139
                       upvalues:
                         lighting (copy, index: 1)
                         attributeName (copy, index: 2)
-                        v53 (copy, index: 3)
+                        v55 (copy, index: 3)
                     ]]
-                    lighting[attributeName] = v53
+                    lighting[attributeName] = v55
                 end
             )
         end
     end
 
-    local v54 = {}
+    local v56 = {}
 
     for _, child in instance2:GetChildren() do
-        if v10[child.ClassName] then
-            v54[child.ClassName] = true
+        if v11[child.ClassName] then
+            v56[child.ClassName] = true
         end
     end
 
     for _, child in lighting:GetChildren() do
-        if v12[child] and v54[child.ClassName] then
+        if v13[child] and v56[child.ClassName] then
             child.Parent = coreLightingStash
-            table.insert(v14, child)
+            table.insert(v15, child)
         end
     end
 
     for _, child in instance2:GetChildren() do
-        if v10[child.ClassName] then
+        if v11[child.ClassName] then
             local child2 = child:Clone()
             child2.Parent = lighting
-            table.insert(v13, child2)
+            table.insert(v14, child2)
+        end
+    end
+
+    if const v64 = if instance2.Name == "Lobby" then LobbyTheme.Get() else nil then
+        local instance3
+
+        for v66, v67 in v64.lighting do
+            pcall(
+                function()
+                    --[[
+                      line: 167
+                      upvalues:
+                        lighting (copy, index: 1)
+                        v66 (copy, index: 2)
+                        v67 (copy, index: 3)
+                    ]]
+                    lighting[v66] = v67
+                end
+            )
+        end
+
+        if v64.sky then
+            local v68 = v64.sky
+            local lighting2 = replicatedStorage:FindFirstChild("Lighting")
+            instance3 = if lighting2 and v68 then lighting2:FindFirstChild(v68) else nil
+        else
+            instance3 = nil
+        end
+
+        if const sky = instance3 and instance3:FindFirstChildOfClass("Sky") then
+            for index = #v14, 1, -1 do
+                if v14[index]:IsA("Sky") then
+                    v14[index]:Destroy()
+                    table.remove(v14, index)
+                end
+            end
+
+            for _, child in lighting:GetChildren() do
+                if v13[child] and child:IsA("Sky") then
+                    child.Parent = coreLightingStash
+                    table.insert(v15, child)
+                end
+            end
+
+            local sky2 = sky:Clone()
+
+            if const skyMoon = v64.skyMoon then
+                local sunDirection = lighting:GetSunDirection()
+                sky2.SkyboxOrientation = Vector3.new(0, math.deg(math.atan2(skyMoon.Z, skyMoon.X) - math.atan2(sunDirection.Z, sunDirection.X)), 0)
+            end
+
+            sky2.Parent = lighting
+            table.insert(v14, sky2)
+        end
+
+        for _, v78 in v14 do
+            if const effect = v64.effects[v78.ClassName] then
+                for v80, v81 in effect do
+                    pcall(
+                        function()
+                            --[[
+                              line: 203
+                              upvalues:
+                                v78 (copy, index: 1)
+                                v80 (copy, index: 2)
+                                v81 (copy, index: 3)
+                            ]]
+                            v78[v80] = v81
+                        end
+                    )
+                end
+            end
         end
     end
 end
@@ -262,38 +332,38 @@ end
 local function landed()
     --[[
       name: landed
-      line: 161
+      line: 213
       upvalues:
         localPlayer (copy, index: 1)
         workspace (copy, index: 2)
         Config (copy, index: 3)
     ]]
     if localPlayer:GetAttribute("State") ~= "Match" then
-        local v63
-        local v64 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+        local v83
+        local v84 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-        if type(v64) ~= "string" then
-            v63 = ""
+        if type(v84) ~= "string" then
+            v83 = ""
         else
-            v63 = v64
+            v83 = v84
         end
 
-        if v63 ~= "" then
-            local v65
+        if v83 ~= "" then
+            local v85
             local child
-            local v67 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+            local v87 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-            if type(v67) ~= "string" then
-                v65 = ""
+            if type(v87) ~= "string" then
+                v85 = ""
             else
-                v65 = v67
+                v85 = v87
             end
 
-            if type(v65) ~= "string" then
+            if type(v85) ~= "string" then
                 child = nil
-            elseif v65 ~= "" then
+            elseif v85 ~= "" then
                 local arenas = workspace:FindFirstChild("Arenas")
-                child = arenas and arenas:FindFirstChild(v65)
+                child = arenas and arenas:FindFirstChild(v85)
             else
                 child = nil
             end
@@ -319,88 +389,87 @@ local function landed()
         return false
     end
 
-    local v74, v75
+    local child
     local position = instance.Position
 
     if localPlayer:GetAttribute("State") ~= "Match" then
         return Vector2.new(position.X - Config.LOBBY_CENTER.X, position.Z - Config.LOBBY_CENTER.Z).Magnitude < Config.LOBBY_HALF_SIZE + 200
     end
 
-    local v77 = localPlayer:GetAttribute("MatchId")
+    local v96 = localPlayer:GetAttribute("MatchId")
 
-    if type(v77) ~= "string" or v77 == "" then
-        v74 = nil
+    if type(v96) ~= "string" or v96 == "" then
+        child = nil
     else
-        v74 = if const arenas = workspace:FindFirstChild("Arenas") then arenas:FindFirstChild(v77) else v75
+        local arenas = workspace:FindFirstChild("Arenas")
+        child = arenas and arenas:FindFirstChild(v96)
     end
 
-    local ringCenterX = v74 and v74:GetAttribute("RingCenterX")
-    v75 = v74
+    local ringCenterX = child and child:GetAttribute("RingCenterX")
+    local ringCenterZ = child and child:GetAttribute("RingCenterZ")
 
-    if v75 then
-        v74 = v74:GetAttribute("RingCenterZ")
-    else
-        v74 = v75
-    end
-
-    if type(ringCenterX) == "number" and type(v74) == "number" then
-        return Vector2.new(position.X - ringCenterX, position.Z - v74).Magnitude < 600
+    if type(ringCenterX) == "number" and type(ringCenterZ) == "number" then
+        return Vector2.new(position.X - ringCenterX, position.Z - ringCenterZ).Magnitude < 600
     end
 
     return false
 end
 
-local function fade(tintColor: Color3, a82: number)
+local function fade(tintColor, a102: number)
     --[[
       name: fade
-      line: 189
+      line: 241
       upvalues:
         tweenService (copy, index: 1)
         coreTransition (copy, index: 2)
     ]]
-    local tween = tweenService:Create(coreTransition, TweenInfo.new(a82, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), {TintColor = tintColor})
+    local tween = tweenService:Create(coreTransition, TweenInfo.new(a102, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), {TintColor = tintColor})
     tween:Play()
 
     return tween
 end
 
-local function refresh(a85: boolean)
+local function refresh(a105)
     --[[
       name: refresh
-      line: 195
+      line: 247
       upvalues:
         wantedName (copy, index: 1)
         replicatedStorage (copy, index: 2)
-        v15 (ref,  index: 3)
-        instance (ref,  index: 4)
-        coreTransition (copy, index: 5)
-        count (ref,  index: 6)
-        applyNow (copy, index: 7)
-        fade (copy, index: 8)
-        landed (copy, index: 9)
+        LobbyTheme (copy, index: 3)
+        v16 (ref,  index: 4)
+        instance (ref,  index: 5)
+        v18 (ref,  index: 6)
+        coreTransition (copy, index: 7)
+        count (ref,  index: 8)
+        applyNow (copy, index: 9)
+        fade (copy, index: 10)
+        landed (copy, index: 11)
     ]]
     local childName = wantedName()
     local lighting = replicatedStorage:FindFirstChild("Lighting")
     local instance2 = if lighting and childName then lighting:FindFirstChild(childName) else nil
+    local v109 = childName ~= "Lobby" and "" or LobbyTheme.Name()
 
-    if childName == v15 and instance2 == instance and not coreTransition.Enabled then
+    if childName == v16 and instance2 == instance and v109 == v18 and not coreTransition.Enabled then
         return
     end
 
+    v18 = v109
     count += 1
-    local v89 = count
-    local v90 = v15 ~= nil and childName ~= v15
-    v15 = childName
+    local v110 = count
+    local v111 = v16 ~= nil and childName ~= v16
+    v16 = childName
 
-    if a85 and v90 or coreTransition.Enabled then
+    if a105 and v111 or coreTransition.Enabled then
         task.spawn(
             function()
                 --[[
-                  line: 210
+                  line: 264
                   upvalues:
                     coreTransition (copy, index: 1)
                     fade (copy, index: 2)
-                    v89 (copy, index: 3)
+                    v110 (copy, index: 3)
                     count (ref,  index: 4)
                     landed (copy, index: 5)
                     applyNow (copy, index: 6)
@@ -409,9 +478,9 @@ local function refresh(a85: boolean)
                 ]]
                 coreTransition.Enabled = true
                 fade(Color3.new(0.05, 0.05, 0.06), 0.25).Completed:Wait()
-                local v91 = os.clock() + 2.5
+                local v112 = os.clock() + 2.5
 
-                while os.clock() < v91 and v89 == count do
+                while os.clock() < v112 and v110 == count do
                     if landed() then
                         break
                     end
@@ -419,7 +488,7 @@ local function refresh(a85: boolean)
                     task.wait(0.05)
                 end
 
-                if v89 ~= count then
+                if v110 ~= count then
                     return
                 end
 
@@ -429,13 +498,13 @@ local function refresh(a85: boolean)
                 applyNow(instance)
                 task.wait(0.1)
 
-                if v89 ~= count then
+                if v110 ~= count then
                     return
                 end
 
                 fade(Color3.new(1, 1, 1), 0.45).Completed:Wait()
 
-                if v89 == count then
+                if v110 == count then
                     coreTransition.Enabled = false
                 end
             end
@@ -447,50 +516,51 @@ local function refresh(a85: boolean)
     applyNow(instance2)
 end
 
-function v7.Current()
+function v8.Current()
     --[[
       name: Current
-      line: 233
+      line: 287
       upvalues:
-        v15 (ref, index: 1)
+        v16 (ref, index: 1)
     ]]
-    return v15
+    return v16
 end
 
-function v7.Start()
+function v8.Start()
     --[[
       name: Start
-      line: 237
+      line: 291
       upvalues:
         attributeNames (copy, index: 1)
         lighting (copy, index: 2)
-        v11 (copy, index: 3)
-        v12 (copy, index: 4)
+        v12 (copy, index: 3)
+        v13 (copy, index: 4)
         coreTransition (copy, index: 5)
         refresh (copy, index: 6)
         localPlayer (copy, index: 7)
-        replicatedStorage (copy, index: 8)
-        workspace (copy, index: 9)
+        LobbyTheme (copy, index: 8)
+        replicatedStorage (copy, index: 9)
+        workspace (copy, index: 10)
     ]]
-    for _, v96 in attributeNames do
+    for _, v117 in attributeNames do
         local success, result = pcall(
             function()
                 --[[
-                  line: 239
+                  line: 293
                   upvalues:
                     lighting (copy, index: 1)
-                    v96 (copy, index: 2)
+                    v117 (copy, index: 2)
                 ]]
-                return lighting[v96]
+                return lighting[v117]
             end
         )
         if success then
-            v11[v96] = result
+            v12[v117] = result
         end
     end
 
     for _, child in lighting:GetChildren() do
-        v12[child] = true
+        v13[child] = true
     end
 
     coreTransition.Parent = lighting
@@ -498,7 +568,7 @@ function v7.Start()
     localPlayer:GetAttributeChangedSignal("State"):Connect(
         function()
             --[[
-              line: 252
+              line: 306
               upvalues:
                 refresh (copy, index: 1)
             ]]
@@ -508,7 +578,7 @@ function v7.Start()
     localPlayer:GetAttributeChangedSignal("MatchId"):Connect(
         function()
             --[[
-              line: 255
+              line: 309
               upvalues:
                 refresh (copy, index: 1)
             ]]
@@ -518,25 +588,35 @@ function v7.Start()
     localPlayer:GetAttributeChangedSignal("Spectating"):Connect(
         function()
             --[[
-              line: 258
+              line: 312
               upvalues:
                 refresh (copy, index: 1)
             ]]
             refresh(true)
         end
     )
+    LobbyTheme.Changed(
+        function()
+            --[[
+              line: 315
+              upvalues:
+                refresh (copy, index: 1)
+            ]]
+            refresh(false)
+        end
+    )
 
-    local function watchPresets(a102)
+    local function watchPresets(a123)
         --[[
           name: watchPresets
-          line: 263
+          line: 320
           upvalues:
             refresh (copy, index: 1)
         ]]
-        a102.ChildAdded:Connect(
+        a123.ChildAdded:Connect(
             function()
                 --[[
-                  line: 264
+                  line: 321
                   upvalues:
                     refresh (copy, index: 1)
                 ]]
@@ -550,7 +630,7 @@ function v7.Start()
         lighting2.ChildAdded:Connect(
             function()
                 --[[
-                  line: 264
+                  line: 321
                   upvalues:
                     refresh (copy, index: 1)
                 ]]
@@ -564,7 +644,7 @@ function v7.Start()
         childAddedConnection = replicatedStorage.ChildAdded:Connect(
             function(child: Instance)
                 --[[
-                  line: 274
+                  line: 331
                   upvalues:
                     childAddedConnection (ref,  index: 1)
                     refresh (copy, index: 2)
@@ -574,7 +654,7 @@ function v7.Start()
                     child.ChildAdded:Connect(
                         function()
                             --[[
-                              line: 264
+                              line: 321
                               upvalues:
                                 refresh (copy, index: 1)
                             ]]
@@ -590,7 +670,7 @@ function v7.Start()
     task.spawn(
         function()
             --[[
-              line: 281
+              line: 338
               upvalues:
                 workspace (copy, index: 1)
                 localPlayer (copy, index: 2)
@@ -600,22 +680,22 @@ function v7.Start()
                 arenas.ChildAdded:Connect(
                     function(child: Instance)
                         --[[
-                          line: 284
+                          line: 341
                           upvalues:
                             localPlayer (copy, index: 1)
                             refresh (copy, index: 2)
                         ]]
-                        local v108
+                        local v129
                         local name = child.Name
-                        local v110 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
+                        local v131 = if localPlayer:GetAttribute("State") == "Match" then localPlayer:GetAttribute("MatchId") else localPlayer:GetAttribute("Spectating")
 
-                        if type(v110) ~= "string" then
-                            v108 = ""
+                        if type(v131) ~= "string" then
+                            v129 = ""
                         else
-                            v108 = v110
+                            v129 = v131
                         end
 
-                        if name == v108 then
+                        if name == v129 then
                             task.defer(refresh, true)
                         end
                     end
@@ -625,4 +705,4 @@ function v7.Start()
     )
 end
 
-return v7
+return v8

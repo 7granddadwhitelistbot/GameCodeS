@@ -169,44 +169,53 @@ local function aimAt(deadAt)
         v4.seg += 1
     end
 
-    local clampedValue = 0
+    local v32 = 0
     segment = nil
 
     for segmentKey = math.max(1, v4.seg - 1), math.min(#segments, v4.seg + 1) do
+        local v34
         local segment2 = segments[segmentKey]
-        local clampedValue2 = 0
+        local v36 = 0
 
-        if segment2.t0 <= deadAt and deadAt <= segment2.t1 then
-            local v36 = (deadAt - segment2.t0) / 0.28
-            local v37 = (segment2.t1 - deadAt) / 0.4
-            local v38 = not (deadAt <= segment2.shot) and 0 or 1
-            clampedValue2 = math.clamp(math.min(1, v36, v37 + v38), 0, 1)
+        if segment2.t0 <= deadAt then
+            if deadAt <= segment2.t1 then
+                local v37 = (deadAt - segment2.t0) / 0.28
+                local v38 = (segment2.t1 - deadAt) / 0.4
+                local v39 = not (deadAt <= segment2.shot) and 0 or 1
+                v34 = math.clamp(math.min(1, v37, v38 + v39), 0, 1)
+            else
+                v34 = v36
+            end
+        else
+            v34 = v36
         end
 
-        if clampedValue < clampedValue2 then
-            clampedValue, segment = clampedValue2, segment2
+        if v32 < v34 then
+            v32, segment = v34, segment2
         end
     end
 
     if segment then
-        return clampedValue, segment.point
+        return v32, segment.point
     end
 
-    return clampedValue, nil
+    return v32, nil
 end
 
-local function candidate(a40, x: number, z: number)
+local function candidate(a41, x: number, z: number)
     --[[
       name: candidate
       line: 207
     ]]
-    if a40 == 1 then
+    if a41 == 1 then
         return (Vector3.new(x, 0, z))
     end
-    if a40 == 2 then
+
+    if a41 == 2 then
         return (Vector3.new(-x, 0, z))
     end
-    if a40 == 3 then
+
+    if a41 == 3 then
         return (Vector3.new(x * 0.7, -1.6, z * 0.8))
     end
 
@@ -226,7 +235,7 @@ local function freeLength(position: Vector3, direction: Vector3)
     return if magnitude < 0.001 then 0 elseif const raycastResult = workspace:Spherecast(position, 0.6, direction, params) then raycastResult.Distance else magnitude
 end
 
-function v2.Update(a48, a49, deadAt, a51, a52, a53)
+function v2.Update(a49, a50, deadAt, a52, a53, a54)
     --[[
       name: Update
       line: 229
@@ -237,155 +246,155 @@ function v2.Update(a48, a49, deadAt, a51, a52, a53)
         aimAt (copy, index: 4)
         v3 (ref,  index: 5)
     ]]
-    local v54
-    local aimW, v56
-    local v57
+    local v55
+    local aimW, v57
     local v58
     local v59
-    local v60 = if a51 then a51.Position else nil
+    local v60
+    local v61 = if a52 then a52.Position else nil
 
-    if v60 and a52 then
+    if v61 and a53 then
         v4.deadAt = nil
-        local v61 = v60.Y + 3.1
-        local position = v60 + Vector3.new(0, 1.5, 0)
+        local v62 = v61.Y + 3.1
+        local position = v61 + Vector3.new(0, 1.5, 0)
 
         if const raycastResult = workspace:Spherecast(position, 0.4, Vector3.new(0, 1.600000023841858, 0), params) then
-            v61 = position.Y + math.max(0, raycastResult.Distance - 0.4)
+            v62 = position.Y + math.max(0, raycastResult.Distance - 0.4)
         end
 
-        v4.pivotY += ((v61 - v4.pivotY) * (1 - math.exp(a49 * -10)))
-    elseif v60 and not v4.deadAt then
+        v4.pivotY += ((v62 - v4.pivotY) * (1 - math.exp(a50 * -10)))
+    elseif v61 and not v4.deadAt then
         v4.deadAt = deadAt
     end
 
-    local v64 = if v60 then Vector3.new(v60.X, v4.pivotY, v60.Z) else a48.CFrame.Position
+    local v65 = if v61 then Vector3.new(v61.X, v4.pivotY, v61.Z) else a49.CFrame.Position
 
-    if v4.deadAt and v60 then
-        v64 = v60 + Vector3.new(0, 1.2000000476837158, 0)
+    if v4.deadAt and v61 then
+        v65 = v61 + Vector3.new(0, 1.2000000476837158, 0)
     end
 
-    local v65 = a53 ~= nil and a53.valid and a52
+    local v66 = a54 ~= nil and a54.valid and a53
 
-    if a51 and a52 then
-        local lookVector = a51.LookVector
-        v54 = math.atan2(-lookVector.X, -lookVector.Z)
+    if a52 and a53 then
+        local lookVector = a52.LookVector
+        v55 = math.atan2(-lookVector.X, -lookVector.Z)
     else
-        v54 = v4.yaw
+        v55 = v4.yaw
     end
 
-    aimW, v56 = aimAt(deadAt)
+    aimW, v57 = aimAt(deadAt)
 
-    if v65 then
+    if v66 then
         aimW = 0
-        v56 = nil
+        v57 = nil
     end
 
     v4.aimW = aimW
-    local v67 = v54
-    local v68 = -0.13962634015954636
-    local v69 = v4
-    local aimFovW = v69.aimFovW
-    local v71 = v4.aimed and a52 and 1 or 0
-    v69.aimFovW = aimFovW + ((v71 - v4.aimFovW) * (1 - math.exp(a49 * -8)))
-    v4.action += ((v4.actionWant - v4.action) * (1 - math.exp(a49 * -3)))
+    local v68 = v55
+    local v69 = -0.13962634015954636
+    local v70 = v4
+    local aimFovW = v70.aimFovW
+    local v72 = v4.aimed and a53 and 1 or 0
+    v70.aimFovW = aimFovW + ((v72 - v4.aimFovW) * (1 - math.exp(a50 * -8)))
+    v4.action += ((v4.actionWant - v4.action) * (1 - math.exp(a50 * -3)))
 
     if v4.deadAt then
-        v57 = 0
+        v58 = 0
     else
-        v57 = v4.action * (1 - aimW)
+        v58 = v4.action * (1 - aimW)
     end
 
-    local x = v3 * ((v4.aimFovW * -0.10000000000000009) + 2.9 + v57 * 0.8)
-    local v73 = v4.aimFovW * -2.5 + 10.5
+    local x = v3 * ((v4.aimFovW * -0.10000000000000009) + 2.9 + (v58 * 0.8))
+    local v74 = v4.aimFovW * -2.5 + 10.5
 
-    if v56 and 0 < aimW then
-        local v74 = v4.yaw
-        local v75 = v4.pitch
+    if v57 and 0 < aimW then
+        local v75 = v4.yaw
+        local v76 = v4.pitch
 
         for _ = 1, 2 do
-            local unit = (v56 - (v64 + CFrame.fromEulerAnglesYXZ(v75, v74, 0):VectorToWorldSpace(v4.offset))).Unit
-            v74 = math.atan2(-unit.X, -unit.Z)
-            v75 = math.asin((math.clamp(unit.Y, -1, 1)))
+            local unit = (v57 - (v65 + CFrame.fromEulerAnglesYXZ(v76, v75, 0):VectorToWorldSpace(v4.offset))).Unit
+            v75 = math.atan2(-unit.X, -unit.Z)
+            v76 = math.asin((math.clamp(unit.Y, -1, 1)))
         end
 
-        v67 = v54 + (((v74 - v54 + math.pi) % math.tau) - math.pi) * aimW
-        v68 = (v75 - -0.13962634015954636) * aimW + -0.13962634015954636
+        v68 = v55 + ((((v75 - v55) + math.pi) % math.tau) - math.pi) * aimW
+        v69 = (v76 - -0.13962634015954636) * aimW + -0.13962634015954636
     end
 
     if v4.deadAt then
-        v4.yaw += a49 * 0.35
-        v67 = v4.yaw
-        v68 = -0.4188790204786391
+        v4.yaw += (a50 * 0.35)
+        v68 = v4.yaw
+        v69 = -0.4188790204786391
     end
 
-    if v65 then
-        v4.yaw, v4.pitch = a53.yaw, math.clamp(a53.pitch, -1.3962634015954636, 1.361356816555577)
+    if v66 then
+        v4.yaw, v4.pitch = a54.yaw, math.clamp(a54.pitch, -1.3962634015954636, 1.361356816555577)
     else
-        local v78
-        local v79 = not (0 < aimW) and 9 or 16
-        v4.yaw += (((((v67 - v4.yaw) + math.pi) % math.tau) - math.pi) * (1 - math.exp(-v79 * a49)))
-        local v80 = v4
-        local pitch = v80.pitch
-        local v82 = v68 - v4.pitch
+        local v79
+        local v80 = not (0 < aimW) and 9 or 16
+        v4.yaw += (((((v68 - v4.yaw) + math.pi) % math.tau) - math.pi) * (1 - math.exp(-v80 * a50)))
+        local v81 = v4
+        local pitch = v81.pitch
+        local v83 = v69 - v4.pitch
 
         if not (0 < aimW) then
-            v78 = 6
+            v79 = 6
         else
-            v78 = 14
+            v79 = 14
         end
 
-        v80.pitch = pitch + (v82 * (1 - math.exp(-v78 * a49)))
+        v81.pitch = pitch + (v83 * (1 - math.exp(-v79 * a50)))
         v4.pitch = math.clamp(v4.pitch, -1.2217304763960306, 1.0471975511965976)
     end
 
-    local v83 = 1 - (function(...) return (...) ^ 3 end)(((1 - math.clamp(deadAt / 1, 0, 1))))
-    local v84 = (17 - v73) * (1 - v83)
-    local v85 = (1 - v83) * 4.5
-    local v86 = (1 - v83) * 0.5235987755982988
-    v4.punch = math.max(0, v4.punch - (a49 * 1.6))
+    local v84 = 1 - (function(...) return (...) ^ 3 end)(((1 - math.clamp(deadAt / 1, 0, 1))))
+    local v85 = (17 - v74) * (1 - v84)
+    local v86 = (1 - v84) * 4.5
+    local v87 = (1 - v84) * 0.5235987755982988
+    v4.punch = math.max(0, v4.punch - (a50 * 1.6))
 
     if not (0.85 < v4.punch) then
-        v58 = v4.punch / 0.85
+        v59 = v4.punch / 0.85
     else
-        v58 = (1 - v4.punch) / 0.15
+        v59 = (1 - v4.punch) / 0.15
     end
 
-    local fieldOfView = if v65 then a53.fov - v58 * 4 else (v4.aimFovW * -20) + 70 - v58 * 6
+    local fieldOfView = if v66 then a54.fov - v59 * 4 else (v4.aimFovW * -20) + 70 - v59 * 6
 
     if v4.deadAt then
-        v73 += math.min(3, (deadAt - v4.deadAt) * 2)
+        v74 += math.min(3, (deadAt - v4.deadAt) * 2)
     end
 
-    local v88 = CFrame.fromEulerAnglesYXZ(v4.pitch - ((1 - v83) * 0.10471975511965978), v4.yaw + v86, 0)
+    local v89 = CFrame.fromEulerAnglesYXZ(v4.pitch - ((1 - v84) * 0.10471975511965978), v4.yaw + v87, 0)
     local values = table.create(4, 0)
     local values2 = table.create(4, Vector3.new(0, 0, 0))
 
     for valueKey = 1, 4 do
         local vector3
-        local z = v73 + v84
+        local z = v74 + v85
 
         if valueKey == 1 then
             vector3 = Vector3.new(x, 0, z)
-        elseif valueKey == 2 then
-            vector3 = Vector3.new(-x, 0, z)
-        else
+        elseif valueKey ~= 2 then
             vector3 = if valueKey == 3 then Vector3.new(x * 0.7, -1.6, z * 0.8) else Vector3.new(x * 0.7, 2.2, z * 0.85)
+        else
+            vector3 = Vector3.new(-x, 0, z)
         end
 
-        local v94 = vector3 + Vector3.new(0, v85 + (v57 * 0.5), 0)
-        values2[valueKey] = v94
-        local direction = v88:VectorToWorldSpace(v94)
-        local v96 = direction.Magnitude
+        local v95 = vector3 + Vector3.new(0, v86 + (v58 * 0.5), 0)
+        values2[valueKey] = v95
+        local direction = v89:VectorToWorldSpace(v95)
+        local v97 = direction.Magnitude
 
-        if not (v96 < 0.001) then
-            if const raycastResult = workspace:Spherecast(v64, 0.6, direction, params) then
-                v96 = raycastResult.Distance
+        if not (v97 < 0.001) then
+            if const raycastResult = workspace:Spherecast(v65, 0.6, direction, params) then
+                v97 = raycastResult.Distance
             end
         else
-            v96 = 0
+            v97 = 0
         end
 
-        values[valueKey] = v96 / v94.Magnitude
+        values[valueKey] = v97 / v95.Magnitude
     end
 
     local arm = v4.arm
@@ -424,31 +433,31 @@ function v2.Update(a48, a49, deadAt, a51, a52, a53)
     end
 
     v4.arm = arm
-    v4.offset = v4.offset:Lerp(values2[arm], 1 - math.exp(a49 * -7))
-    local direction = v88:VectorToWorldSpace(v4.offset)
+    v4.offset = v4.offset:Lerp(values2[arm], 1 - math.exp(a50 * -7))
+    local direction = v89:VectorToWorldSpace(v4.offset)
     local magnitude = direction.Magnitude
 
     if not (magnitude < 0.001) then
-        v59 = if const raycastResult = workspace:Spherecast(v64, 0.6, direction, params) then raycastResult.Distance else magnitude
+        v60 = if const raycastResult = workspace:Spherecast(v65, 0.6, direction, params) then raycastResult.Distance else magnitude
     else
-        v59 = 0
+        v60 = 0
     end
 
-    local v107 = math.max(math.min(v59 - 0.2, direction.Magnitude), (math.min(3.2, direction.Magnitude)))
-    local v108 = v64 + direction.Unit * v107
-    local startValue = CFrame.lookAt(v108, v108 + v88.LookVector)
-    local v110 = v65 and a53 and a53.first and a53.eye and 0.7 <= deadAt and 1 or 0
+    local v108 = math.max(math.min(v60 - 0.2, direction.Magnitude), (math.min(3.2, direction.Magnitude)))
+    local v109 = v65 + direction.Unit * v108
+    local startValue = CFrame.lookAt(v109, v109 + v89.LookVector)
+    local v111 = v66 and a54 and a54.first and a54.eye and 0.7 <= deadAt and 1 or 0
 
-    if v4.fpW < v110 then
-        v4.fpW = math.min(v110, v4.fpW + (a49 / 0.2))
-    elseif v110 < v4.fpW then
-        v4.fpW = math.max(v110, v4.fpW - (a49 / 0.2))
+    if v4.fpW < v111 then
+        v4.fpW = math.min(v111, v4.fpW + (a50 / 0.2))
+    elseif v111 < v4.fpW then
+        v4.fpW = math.max(v111, v4.fpW - (a50 / 0.2))
     end
 
     v4.firstPerson = 0.5 <= v4.fpW
 
-    if 0 < v4.fpW and a53 and a53.eye then
-        local targetValue = CFrame.new(a53.eye + Vector3.new(0, a53.bobY, 0)) * CFrame.fromEulerAnglesYXZ(math.clamp(a53.pitch, -1.3962634015954636, 1.361356816555577), a53.yaw, 0) * CFrame.Angles(0, 0, a53.bobRoll)
+    if 0 < v4.fpW and a54 and a54.eye then
+        local targetValue = CFrame.new(a54.eye + Vector3.new(0, a54.bobY, 0)) * CFrame.fromEulerAnglesYXZ(math.clamp(a54.pitch, -1.3962634015954636, 1.361356816555577), a54.yaw, 0) * CFrame.Angles(0, 0, a54.bobRoll)
         local alpha = v4.fpW * v4.fpW * (3 - (v4.fpW * 2))
 
         if not (1 <= alpha) then
@@ -458,8 +467,8 @@ function v2.Update(a48, a49, deadAt, a51, a52, a53)
         end
     end
 
-    a48.CFrame = startValue
-    a48.FieldOfView = fieldOfView
+    a49.CFrame = startValue
+    a49.FieldOfView = fieldOfView
 end
 
 function v2.Stats()

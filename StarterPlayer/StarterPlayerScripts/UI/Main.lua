@@ -28,11 +28,12 @@ pcall(
 local parent = script.Parent
 local shared = replicatedStorage:WaitForChild("Shared")
 local Signal = require(shared:WaitForChild("Signal"))
-local Loc = require(shared:WaitForChild("Loc"))
-Loc.Install()
+local v15 = "Loc"
+local child = require(shared:WaitForChild(v15))
+child.Install()
 local Theme = require(parent.Theme)
 local UI = require(parent.UI)
-local Sounds = require(parent.Sounds)
+v15 = require(parent.Sounds)
 local Remotes = require(parent.Remotes)
 local State = require(parent.State)
 local MenuManager = require(parent.MenuManager)
@@ -147,7 +148,7 @@ local v44 = {
     HudHidden = false,
     UI = UI,
     Theme = Theme,
-    Sounds = Sounds,
+    Sounds = v15,
     Remotes = Remotes,
     State = State,
     MenuManager = MenuManager,
@@ -155,7 +156,7 @@ local v44 = {
     WeaponIcon = WeaponIcon,
     Portraits = Portraits,
     Fighters = Fighters,
-    Loc = Loc,
+    Loc = child,
     Player = localPlayer,
     PlayerGui = playerGui,
     Canvas = {HUD = hud, Backdrop = v37, Menus = menus, Overlay = overlay, Top = top},
@@ -343,12 +344,15 @@ State.Start()
 require(parent.SettingsStore).Init(v44)
 require(parent.Economy).Init(v44)
 require(parent.Skins).Init(v44)
+require(parent.Season).Init(v44)
+require(parent.Wallet).Init(v44)
+require(parent.QuestResults).Init(v44)
 require(parent.Custom).Init(v44)
 require(parent.Tribes).Init(v44)
 MenuManager.Changed:Connect(
     function(a73)
         --[[
-          line: 226
+          line: 229
           upvalues:
             proximityPromptService (copy, index: 1)
         ]]
@@ -360,7 +364,7 @@ local v74 = false
 local function refreshMenuOpen()
     --[[
       name: refreshMenuOpen
-      line: 234
+      line: 237
       upvalues:
         MenuManager (copy, index: 1)
         v48 (copy, index: 2)
@@ -386,7 +390,7 @@ local function refreshMenuOpen()
         pcall(
             function()
                 --[[
-                  line: 247
+                  line: 250
                   upvalues:
                     guiService (copy, index: 1)
                     v77 (copy, index: 2)
@@ -403,7 +407,7 @@ local function refreshMenuOpen()
         pcall(
             function()
                 --[[
-                  line: 252
+                  line: 255
                   upvalues:
                     guiService (copy, index: 1)
                 ]]
@@ -417,7 +421,7 @@ MenuManager.Changed:Connect(refreshMenuOpen)
 
 v27 = function()
     --[[
-      line: 259
+      line: 262
       upvalues:
         MenuManager (copy, index: 1)
         v44 (copy, index: 2)
@@ -436,7 +440,7 @@ v44.PendingEvent = nil
 function v44.OnMatchEvent(a78)
     --[[
       name: OnMatchEvent
-      line: 273
+      line: 276
       upvalues:
         State (copy, index: 1)
         v44 (copy, index: 2)
@@ -448,10 +452,34 @@ function v44.OnMatchEvent(a78)
     end
 end
 
-local v80 = {"Notifications", "LobbyHud", "MatchSettings", "RankedSwitch", "Hotbar", "ActionHints", "Nameplates", "TouchLayout", "Economy", "Party", "Joining", "DropReveal", "ChatTags", "CustomLobby", "Onboarding", "Moderation", "CheaterBanned"}
+local v80 = {"Notifications", "LobbyHud", "MatchSettings", "RankedSwitch", "SeasonButton", "Hotbar", "ActionHints", "Nameplates", "TouchLayout", "Economy", "Party", "Joining", "DropReveal", "ChatTags", "CustomLobby", "Onboarding", "Moderation", "CheaterBanned", "WalletHud"}
 local v81 = {"MatchHud", "GunHud", "TabList", "KillFeed", "Decider", "Banners", "Celebration", "Spectate", "LoadoutSwap", "TeamChat"}
-local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "RankSkins", "GoldenOffer"}
-local v83 = {Mode = "ModeSelect", Ranks = "RankRoad", Loadout = "Loadout", Settings = "Settings", Collection = "Collection", Letter = "Letter", PlayerCard = "PlayerCard", CustomMatches = "CustomMatches", CustomHost = "CustomHost", Tribe = "Tribe", News = "News", GoldenOffer = "GoldenOffer", Shop = "Crates", Skins = "SkinLocker", Challenges = "Challenges", RankSkins = "RankSkins"}
+local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "SeasonStart", "RankSkins", "GoldenOffer"}
+local v83 = {
+    Mode = "ModeSelect",
+    Ranks = "RankRoad",
+    Loadout = "Loadout",
+    Settings = "Settings",
+    Collection = "Collection",
+    Letter = "Letter",
+    PlayerCard = "PlayerCard",
+    CustomMatches = "CustomMatches",
+    CustomHost = "CustomHost",
+    Tribe = "Tribe",
+    News = "News",
+    Trailer = "SeasonTrailer",
+    GoldenOffer = "GoldenOffer",
+    Shop = "Crates",
+    Skins = "SkinLocker",
+    Challenges = "Challenges",
+    RankSkins = "RankSkins",
+    SeasonStart = "SeasonStart",
+    Season = "SeasonPass",
+    Quests = "Quests",
+    Wheel = "Wheel",
+    Profile = "Profile",
+    History = "MatchHistory"
+}
 local screens = parent:WaitForChild("Screens")
 local v85 = {}
 local v86 = {}
@@ -460,7 +488,7 @@ local v87 = false
 local function ensureScreen(childName)
     --[[
       name: ensureScreen
-      line: 291
+      line: 294
       upvalues:
         v86 (copy, index: 1)
         screens (copy, index: 2)
@@ -484,7 +512,7 @@ local function ensureScreen(childName)
     local success, result = xpcall(
         function()
             --[[
-              line: 302
+              line: 305
               upvalues:
                 child (copy, index: 1)
                 v44 (copy, index: 2)
@@ -511,7 +539,7 @@ v44.EnsureScreen = ensureScreen
 
 v44.IsScreenLoaded = function(key)
     --[[
-      line: 315
+      line: 318
       upvalues:
         v86 (copy, index: 1)
     ]]
@@ -521,7 +549,7 @@ end
 MenuManager.SetLoader(
     function(key)
         --[[
-          line: 319
+          line: 322
           upvalues:
             v83 (copy, index: 1)
             ensureScreen (copy, index: 2)
@@ -535,7 +563,7 @@ MenuManager.SetLoader(
 v44.BuildMatchScreens = function()
     --[[
       name: buildMatchScreens
-      line: 327
+      line: 330
       upvalues:
         v81 (copy, index: 1)
         ensureScreen (copy, index: 2)
@@ -555,7 +583,7 @@ v87 = true
 State.PlayerStateChanged:Connect(
     function(a103)
         --[[
-          line: 340
+          line: 343
           upvalues:
             applyPlayerList (copy, index: 1)
             v81 (copy, index: 2)
@@ -574,7 +602,7 @@ State.PlayerStateChanged:Connect(
 State.WatchChanged:Connect(
     function(a106)
         --[[
-          line: 347
+          line: 350
           upvalues:
             v81 (copy, index: 1)
             ensureScreen (copy, index: 2)
@@ -604,7 +632,7 @@ end
 State.MatchEvent:Connect(
     function(kind, data)
         --[[
-          line: 361
+          line: 364
           upvalues:
             v86 (copy, index: 1)
             Portraits (copy, index: 2)
@@ -650,7 +678,7 @@ Keybinds.OnInput(
     "Began",
     function(a121, a122)
         --[[
-          line: 388
+          line: 391
           upvalues:
             userInputService (copy, index: 1)
             v44 (copy, index: 2)
@@ -678,7 +706,7 @@ local v127 = {Loadout = true, Collection = true, Letter = true, CustomMatches = 
 MenuManager.Changed:Connect(
     function(key)
         --[[
-          line: 415
+          line: 418
           upvalues:
             v127 (copy, index: 1)
             timestamp3 (ref,  index: 2)
@@ -692,7 +720,7 @@ MenuManager.Changed:Connect(
 proximityPromptService.PromptTriggered:Connect(
     function(prompt: ProximityPrompt)
         --[[
-          line: 420
+          line: 423
           upvalues:
             v125 (copy, index: 1)
             loadoutKeys (copy, index: 2)
@@ -712,7 +740,7 @@ proximityPromptService.PromptTriggered:Connect(
 userInputService.InputBegan:Connect(
     function(input: InputObject)
         --[[
-          line: 429
+          line: 432
           upvalues:
             MenuManager (copy, index: 1)
             v127 (copy, index: 2)
@@ -741,7 +769,7 @@ userInputService.InputBegan:Connect(
 task.spawn(
     function()
         --[[
-          line: 443
+          line: 446
           upvalues:
             localPlayer (copy, index: 1)
             v82 (copy, index: 2)
@@ -764,7 +792,7 @@ if runService:IsStudio() then
 
     debug.open = function(a136, ...)
         --[[
-          line: 456
+          line: 459
           upvalues:
             MenuManager (copy, index: 1)
         ]]
@@ -774,7 +802,7 @@ if runService:IsStudio() then
 
     debug.close = function()
         --[[
-          line: 460
+          line: 463
           upvalues:
             MenuManager (copy, index: 1)
         ]]
@@ -784,7 +812,7 @@ if runService:IsStudio() then
 
     debug.notify = function(a137, a138)
         --[[
-          line: 464
+          line: 467
           upvalues:
             v44 (copy, index: 1)
         ]]
@@ -792,66 +820,161 @@ if runService:IsStudio() then
         return true
     end
 
-    debug.event = function(a139, a140)
+    debug.skinFxShow = function(a139)
         --[[
-          line: 468
+          line: 475
+          upvalues:
+            v44 (copy, index: 1)
+        ]]
+        local SkinFxShowcase = require(script.Parent:WaitForChild("SkinFxShowcase"))
+
+        if a139 ~= false and a139 ~= nil then
+            return SkinFxShowcase.Open(v44, a139)
+        end
+
+        SkinFxShowcase.Close()
+
+        return "closed"
+    end
+
+    debug.skinFx = function(skin, a142)
+        --[[
+          line: 483
+          upvalues:
+            shared (copy, index: 1)
+            localPlayer (copy, index: 2)
+            workspace (copy, index: 3)
+        ]]
+        local childName = "SkinFx"
+        local child = require(shared:WaitForChild(childName))
+
+        if not child.Has(skin) then
+            local parts = {}
+
+            for v146 in child.DEFS do
+                table.insert(parts, v146)
+            end
+
+            table.sort(parts)
+
+            return "no kill effect for " .. tostring(skin) .. " (have: " .. table.concat(parts, ", ") .. ")"
+        end
+
+        local parent
+        local position
+        local character = localPlayer.Character
+        local position2 = if const humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart") then humanoidRootPart.Position else workspace.CurrentCamera.CFrame.Position
+        local magnitude = 80
+        position, parent = nil, nil
+
+        for _, descendant in workspace:GetDescendants() do
+            if descendant:IsA("Humanoid") then
+                if not descendant.Parent then
+                    continue
+                end
+
+                if descendant.Parent == character then
+                    continue
+                end
+
+                if not descendant.Parent:IsA("Model") then
+                    continue
+                end
+
+                local humanoidRootPart2 = descendant.Parent:FindFirstChild("HumanoidRootPart")
+
+                if not humanoidRootPart2
+                    or not humanoidRootPart2:IsA("BasePart")
+                    or not ((humanoidRootPart2.Position - position2).Magnitude < magnitude)
+                then
+                    continue
+                end
+
+                local parent2 = descendant.Parent
+                magnitude = (humanoidRootPart2.Position - position2).Magnitude
+                position = humanoidRootPart2.Position
+                parent = parent2
+            end
+        end
+
+        local position3 = position or position2
+        local play = child.Play
+        local v159 = {position = position3, victim = parent or character, killer = character}
+        local own = a142 ~= false
+        v159.own = own
+        play(skin, v159)
+        local v161 = {skin = skin, on = if parent then parent.Name else "self"}
+        v161.at = string.format("%.1f, %.1f, %.1f", position3.X, position3.Y, position3.Z)
+        return v161
+    end
+
+    debug.event = function(a162, a163)
+        --[[
+          line: 509
           upvalues:
             State (copy, index: 1)
         ]]
-        State.InjectEvent(a139, a140)
+        State.InjectEvent(a162, a163)
         return true
     end
 
-    debug.snapshot = function(a141)
+    debug.snapshot = function(a164)
         --[[
-          line: 472
+          line: 513
           upvalues:
             State (copy, index: 1)
         ]]
-        State.InjectSnapshot(a141)
+        State.InjectSnapshot(a164)
         return true
     end
 
-    debug.attr = function(a142, a143)
+    debug.attr = function(a165, a166)
         --[[
-          line: 476
+          line: 517
           upvalues:
             State (copy, index: 1)
         ]]
-        State.SetMockAttr(a142, a143)
+        State.SetMockAttr(a165, a166)
         return true
     end
 
-    debug.profile = function(a144)
+    debug.profile = function(a167, ...)
         --[[
-          line: 480
+          line: 523
           upvalues:
             State (copy, index: 1)
+            debug (copy, index: 2)
         ]]
-        State.SetProfile(a144, true)
-        return true
+        if type(a167) == "table" then
+            State.SetProfile(a167, true)
+            return true
+        elseif const profileScreen = debug.profileScreen then
+            return (profileScreen(a167, ...))
+        end
+
+        return "Profile screen not built"
     end
 
-    debug.setting = function(a145, a146)
+    debug.setting = function(a169, a170)
         --[[
-          line: 485
+          line: 532
         ]]
         local SettingsStore = require(script.Parent:WaitForChild("SettingsStore"))
-        SettingsStore.Set(a145, a146, true)
+        SettingsStore.Set(a169, a170, true)
 
-        return SettingsStore.Get(a145)
+        return SettingsStore.Get(a169)
     end
 
     debug.screens = function()
         --[[
-          line: 490
+          line: 537
           upvalues:
             v86 (copy, index: 1)
         ]]
         local parts = {}
 
-        for v149 in v86 do
-            table.insert(parts, v149)
+        for v173 in v86 do
+            table.insert(parts, v173)
         end
 
         table.sort(parts)
@@ -859,18 +982,18 @@ if runService:IsStudio() then
         return table.concat(parts, ",")
     end
 
-    debug.loc = function(a150)
+    debug.loc = function(a174)
         --[[
-          line: 500
+          line: 547
           upvalues:
-            Loc (copy, index: 1)
+            child (copy, index: 1)
             playerGui (copy, index: 2)
         ]]
-        local parts = {"lang " .. Loc.Lang()}
+        local parts = {"lang " .. child.Lang()}
 
-        if a150 ~= "clip" then
-            for _, v153 in Loc.Missing(playerGui) do
-                table.insert(parts, v153[1] .. " | " .. v153[2])
+        if a174 ~= "clip" then
+            for _, v177 in child.Missing(playerGui) do
+                table.insert(parts, v177[1] .. " | " .. v177[2])
             end
 
             return table.concat(parts, "\n")
@@ -893,148 +1016,148 @@ if runService:IsStudio() then
 
     debug.instances = function()
         --[[
-          line: 515
+          line: 562
           upvalues:
             playerGui (copy, index: 1)
         ]]
         local count = 0
 
-        for _, v158 in playerGui:GetDescendants() do
+        for _, v182 in playerGui:GetDescendants() do
             count += 1
         end
 
         return count
     end
 
-    debug.device = function(a159, x: number, y: number)
+    debug.device = function(a183, x: number, y: number)
         --[[
-          line: 523
+          line: 570
           upvalues:
             workspace (copy, index: 1)
             UI (copy, index: 2)
         ]]
-        local v162
+        local v186
         local camera = workspace.CurrentCamera
-        local v164 = camera and camera.ViewportSize or Vector2.new(1920, 1080)
+        local v188 = camera and camera.ViewportSize or Vector2.new(1920, 1080)
 
         if type(x) ~= "number" or type(y) ~= "number" then
-            v162 = v164
+            v186 = v188
         else
-            v162 = Vector2.new(x, y)
+            v186 = Vector2.new(x, y)
         end
 
-        if a159 == "desktop1080" then
-            local v165 = math.min(v162.X / 1920, v162.Y / 1080)
-            local rect = Vector2.new(math.floor(v165 * 1920), (math.floor(v165 * 1080)))
-            UI.SetDebugDevice({compact = false, topInset = 48.333333333333336, rect = rect, scale = rect.X / 1600, topLeft = v162 ~= v164}, false)
+        if a183 == "desktop1080" then
+            local v189 = math.min(v186.X / 1920, v186.Y / 1080)
+            local rect = Vector2.new(math.floor(v189 * 1920), (math.floor(v189 * 1080)))
+            UI.SetDebugDevice({compact = false, topInset = 48.333333333333336, rect = rect, scale = rect.X / 1600, topLeft = v186 ~= v188}, false)
 
             return {rect = rect}
         end
 
-        local v167 = ({iphone14 = {bar = 44, safe = Vector2.new(750, 390), full = Vector2.new(844, 390)}, iphone13promax = {bar = 44, safe = Vector2.new(832, 407), full = Vector2.new(926, 428)}, galaxya06 = {bar = 40, safe = Vector2.new(705, 338), full = Vector2.new(800, 360)}, ipad = {bar = 44, tablet = true, safe = Vector2.new(1180, 800), full = Vector2.new(1180, 820)}})[a159
+        local v191 = ({iphone14 = {bar = 44, safe = Vector2.new(750, 390), full = Vector2.new(844, 390)}, iphone13promax = {bar = 44, safe = Vector2.new(832, 407), full = Vector2.new(926, 428)}, galaxya06 = {bar = 40, safe = Vector2.new(705, 338), full = Vector2.new(800, 360)}, ipad = {bar = 44, tablet = true, safe = Vector2.new(1180, 800), full = Vector2.new(1180, 820)}})[a183
             or ""]
-        if not v167 then
+        if not v191 then
             UI.SetDebugDevice(nil)
             return "reset"
         end
 
-        local v168 = math.min(v167.full.X / 1280, v167.full.Y / 600)
-        local v169 = math.min(v162.X / v167.safe.X, v162.Y / v167.safe.Y)
-        local rect = Vector2.new(math.floor(v167.safe.X * v169), (math.floor(v167.safe.Y * v169)))
-        UI.SetDebugDevice({rect = rect, scale = v168 * v169, topLeft = v162 ~= v164, tablet = v167.tablet, topInset = v167.bar / v168}, true)
+        local v192 = math.min(v191.full.X / 1280, v191.full.Y / 600)
+        local v193 = math.min(v186.X / v191.safe.X, v186.Y / v191.safe.Y)
+        local rect = Vector2.new(math.floor(v191.safe.X * v193), (math.floor(v191.safe.Y * v193)))
+        UI.SetDebugDevice({rect = rect, scale = v192 * v193, topLeft = v186 ~= v188, tablet = v191.tablet, topInset = v191.bar / v192}, true)
 
-        return {rect = rect, canvas = rect / (v168 * v169)}
+        return {rect = rect, canvas = rect / (v192 * v193)}
     end
 
-    debug.screen = function(a171, a172, a173)
+    debug.screen = function(a195, a196, a197)
         --[[
-          line: 554
+          line: 601
           upvalues:
             UI (copy, index: 1)
             workspace (copy, index: 2)
             Theme (copy, index: 3)
         ]]
-        if type(a171) ~= "number" or type(a172) ~= "number" then
+        if type(a195) ~= "number" or type(a196) ~= "number" then
             UI.SetDebugDevice(nil)
             return "reset"
         end
 
-        local v174
+        local v198
         local camera = workspace.CurrentCamera
-        local v176 = camera and camera.ViewportSize or Vector2.new(1920, 1080)
-        local v177 = math.min(v176.X / a171, v176.Y / a172)
-        local rect = Vector2.new(math.floor(a171 * v177), (math.floor(a172 * v177)))
+        local v200 = camera and camera.ViewportSize or Vector2.new(1920, 1080)
+        local v201 = math.min(v200.X / a195, v200.Y / a196)
+        local rect = Vector2.new(math.floor(a195 * v201), (math.floor(a196 * v201)))
 
-        if a173 ~= true then
-            v174 = math.min(a171 / 1600, a172 / 900)
+        if a197 ~= true then
+            v198 = math.min(a195 / 1600, a196 / 900)
         else
-            v174 = math.clamp(math.min(a171 / Theme.DesignSize.X, a172 / Theme.DesignSize.Y), 0.4, 1.6)
+            v198 = math.clamp(math.min(a195 / Theme.DesignSize.X, a196 / Theme.DesignSize.Y), 0.4, 1.6)
         end
 
-        UI.SetDebugDevice({topLeft = false, rect = rect, scale = v174 * v177, compact = a172 < 560, topInset = 58 / v174}, false)
+        UI.SetDebugDevice({topLeft = false, rect = rect, scale = v198 * v201, compact = a196 < 560, topInset = 58 / v198}, false)
 
-        return {rect = rect, canvas = rect / (v174 * v177)}
+        return {rect = rect, canvas = rect / (v198 * v201)}
     end
 
     debug.chat = function()
         --[[
-          line: 570
+          line: 617
           upvalues:
             UI (copy, index: 1)
             v44 (copy, index: 2)
         ]]
-        local v179 = UI.ChatRect()
-        local v180 = v44.LobbyColumn and v44.LobbyColumn.Shift() or Vector2.zero
-        local v181 = {rect = if v179 then string.format("%d,%d %d,%d", v179.Min.X, v179.Min.Y, v179.Max.X, v179.Max.Y) else "closed"}
-        v181.shift = string.format("%d,%d", v180.X, v180.Y)
-        return v181
+        local v203 = UI.ChatRect()
+        local v204 = v44.LobbyColumn and v44.LobbyColumn.Shift() or Vector2.zero
+        local v205 = {rect = if v203 then string.format("%d,%d %d,%d", v203.Min.X, v203.Min.Y, v203.Max.X, v203.Max.Y) else "closed"}
+        v205.shift = string.format("%d,%d", v204.X, v204.Y)
+        return v205
     end
 
-    debug.gamepad = function(a182, a183)
+    debug.gamepad = function(a206, a207)
         --[[
-          line: 580
+          line: 627
           upvalues:
             UI (copy, index: 1)
             MenuManager (copy, index: 2)
             guiService (copy, index: 3)
         ]]
-        if a182 ~= "tv" then
-            if a182 == true or a182 == false then
-                UI.SetDebugGamepad(a182)
-            elseif a182 ~= "auto" then
-                if a182 == "hud" then
-                    return MenuManager.HudFocus(a183)
+        if a206 ~= "tv" then
+            if a206 == true or a206 == false then
+                UI.SetDebugGamepad(a206)
+            elseif a206 ~= "auto" then
+                if a206 == "hud" then
+                    return MenuManager.HudFocus(a207)
                 end
 
-                if a182 == "back" then
+                if a206 == "back" then
                     return MenuManager.Back()
                 end
             else
                 UI.SetDebugGamepad(nil)
             end
         else
-            UI.SetDebugTenFoot(a183 == true)
+            UI.SetDebugTenFoot(a207 == true)
         end
 
         local selectedObject = guiService.SelectedObject
-        local v185 = {gamepad = UI.Gamepad, tv = UI.TenFoot, selected = if selectedObject then selectedObject:GetFullName() else false}
-        v185.menu = MenuManager.Current() or false
-        v185.hudFocus = MenuManager.HudFocused()
-        v185.screenFocus = MenuManager.HasFocus()
-        v185.padBlocked = MenuManager.PadBlocked()
-        return v185
+        local v209 = {gamepad = UI.Gamepad, tv = UI.TenFoot, selected = if selectedObject then selectedObject:GetFullName() else false}
+        v209.menu = MenuManager.Current() or false
+        v209.hudFocus = MenuManager.HudFocused()
+        v209.screenFocus = MenuManager.HasFocus()
+        v209.padBlocked = MenuManager.PadBlocked()
+        return v209
     end
 
-    debug.padInput = function(stick: string, a187, a188)
+    debug.padInput = function(stick: string, a211, a212)
         --[[
-          line: 612
+          line: 659
           upvalues:
             Keybinds (copy, index: 1)
         ]]
         local success, result = pcall(
             function()
                 --[[
-                  line: 613
+                  line: 660
                   upvalues:
                     stick (copy, index: 1)
                 ]]
@@ -1046,20 +1169,20 @@ if runService:IsStudio() then
             return "unknown KeyCode " .. tostring(stick)
         end
 
-        local function fire(a192, userInputState, position)
+        local function fire(a216, userInputState, position)
             --[[
               name: fire
-              line: 619
+              line: 666
               upvalues:
                 result (copy, index: 1)
                 Keybinds (copy, index: 2)
             ]]
-            Keybinds.FakeInput:Fire(a192, {Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = userInputState, Position = position}, false)
+            Keybinds.FakeInput:Fire(a216, {Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = userInputState, Position = position}, false)
         end
 
         if string.sub(stick, 1, 10) == "Thumbstick" then
-            local number = tonumber(a187) or 0
-            local number2 = tonumber(a188) or 0
+            local number = tonumber(a211) or 0
+            local number2 = tonumber(a212) or 0
             local change = Enum.UserInputState.Change
             local position = Vector3.new(number, number2, 0)
             Keybinds.FakeInput:Fire("Changed", {Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = change, Position = position}, false)
@@ -1072,51 +1195,51 @@ if runService:IsStudio() then
             return {stick = stick, x = number, y = number2}
         end
 
-        if a187 == "down" then
+        if a211 == "down" then
             local begin = Enum.UserInputState.Begin
             Keybinds.FakeInput:Fire("Began", {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = begin}, false)
-        elseif a187 == "up" then
+        elseif a211 == "up" then
             local endValue = Enum.UserInputState.End
-            local v202 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = endValue}
-            Keybinds.FakeInput:Fire("Ended", v202, false)
+            local v226 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = endValue}
+            Keybinds.FakeInput:Fire("Ended", v226, false)
         else
-            local v203 = Enum.UserInputState.Begin
-            local v204 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = v203}
-            Keybinds.FakeInput:Fire("Began", v204, false)
-            v203 = task.wait
-            local v205 = a187 ~= "hold" and 0.05 or tonumber(a188) or 0.8
-            v203(v205)
+            local v227 = Enum.UserInputState.Begin
+            local v228 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = v227}
+            Keybinds.FakeInput:Fire("Began", v228, false)
+            v227 = task.wait
+            local v229 = a211 ~= "hold" and 0.05 or tonumber(a212) or 0.8
+            v227(v229)
             local endValue = Enum.UserInputState.End
-            local v207 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = endValue}
-            Keybinds.FakeInput:Fire("Ended", v207, false)
+            local v231 = {Position = Vector3.new(0, 0, 0), Delta = Vector3.new(0, 0, 0), KeyCode = result, UserInputType = Enum.UserInputType.Gamepad1, UserInputState = endValue}
+            Keybinds.FakeInput:Fire("Ended", v231, false)
         end
 
         return true
     end
 
-    debug.padBind = function(a208, a209, a210)
+    debug.padBind = function(a232, a233, a234)
         --[[
-          line: 648
+          line: 695
           upvalues:
             Keybinds (copy, index: 1)
         ]]
         local SettingsStore = require(script.Parent:WaitForChild("SettingsStore"))
 
-        if a208 == "reset" then
+        if a232 == "reset" then
             local changed = Keybinds.PadResetAll()
             SettingsStore.SavePadBinds(changed)
 
             return {changed = changed}
         end
 
-        if a209 == "-" then
-            Keybinds.PadClear(a208, a210 or 1)
-            SettingsStore.SavePadBinds({a208})
+        if a233 == "-" then
+            Keybinds.PadClear(a232, a234 or 1)
+            SettingsStore.SavePadBinds({a232})
 
-            return {changed = {a208}, now = Keybinds.PadGet(a208)}
+            return {changed = {a232}, now = Keybinds.PadGet(a232)}
         end
 
-        local changed, v214 = Keybinds.PadAssign(a208, a210 or 1, a209 or "")
+        local changed, v238 = Keybinds.PadAssign(a232, a234 or 1, a233 or "")
 
         if 0 < #changed then
             SettingsStore.SavePadBinds(changed)
@@ -1124,16 +1247,16 @@ if runService:IsStudio() then
 
         local moved = {}
 
-        for _, v217 in v214 do
-            moved[v217.id] = table.concat(v217.now, ",")
+        for _, v241 in v238 do
+            moved[v241.id] = table.concat(v241.now, ",")
         end
 
-        return {changed = changed, moved = moved, now = Keybinds.PadGet(a208)}
+        return {changed = changed, moved = moved, now = Keybinds.PadGet(a232)}
     end
 
     debug.padState = function()
         --[[
-          line: 670
+          line: 717
           upvalues:
             Keybinds (copy, index: 1)
             MenuManager (copy, index: 2)
@@ -1144,19 +1267,19 @@ if runService:IsStudio() then
         ]]
         local success
         local unsaved
-        local v220 = {}
+        local v244 = {}
         local binds = {}
 
         for _, padAction in Keybinds.PAD_ACTIONS do
             binds[padAction.id] = table.concat(Keybinds.PadGet(padAction.id), ",")
         end
 
-        v220.binds = binds
-        v220.allDefault = Keybinds.PadAllDefault()
-        v220.padBlocked = Keybinds.PadBlocked()
-        v220.menuPadBlocked = MenuManager.PadBlocked()
+        v244.binds = binds
+        v244.allDefault = Keybinds.PadAllDefault()
+        v244.padBlocked = Keybinds.PadBlocked()
+        v244.menuPadBlocked = MenuManager.PadBlocked()
         local padCapturing = v44.PadCapturing == true
-        v220.padCapturing = padCapturing
+        v244.padCapturing = padCapturing
         local ias = {}
         local tribesInputs = localPlayer:FindFirstChild("TribesInputs")
 
@@ -1177,7 +1300,7 @@ if runService:IsStudio() then
             ias[childName] = table.concat(parts, " ")
         end
 
-        v220.ias = ias
+        v244.ias = ias
         local cas = {}
         local contextActionService = game:GetService("ContextActionService")
 
@@ -1194,7 +1317,7 @@ if runService:IsStudio() then
             cas[actionName] = if 0 < #parts then table.concat(parts, ",") else false
         end
 
-        v220.cas = cas
+        v244.cas = cas
         local profileGp = {}
         local profile = State.Profile
 
@@ -1212,7 +1335,7 @@ if runService:IsStudio() then
             end
         end
 
-        v220.profileGp = profileGp
+        v244.profileGp = profileGp
         local success2, result = pcall(require, script.Parent:WaitForChild("SettingsStore"))
 
         if success2 then
@@ -1221,33 +1344,33 @@ if runService:IsStudio() then
             unsaved = false
         end
 
-        v220.unsaved = unsaved
+        v244.unsaved = unsaved
 
         if debug.padSettings then
-            local v248
+            local v272
             local result2
             success, result2 = pcall(debug.padSettings)
 
             if success then
-                v248 = result2
+                v272 = result2
             else
-                v248 = tostring(result2)
+                v272 = tostring(result2)
             end
 
-            v220.settings = v248
+            v244.settings = v272
         end
 
-        return v220
+        return v244
     end
 
     debug.padCaps = function(pattern: string)
         --[[
-          line: 728
+          line: 775
           upvalues:
             playerGui (copy, index: 1)
             UI (copy, index: 2)
         ]]
-        local v251 = {}
+        local v275 = {}
 
         for _, descendant in playerGui:GetDescendants() do
             if descendant:IsA("Frame") then
@@ -1260,12 +1383,12 @@ if runService:IsStudio() then
                     continue
                 end
 
-                local v255 = UI.CapInfo(descendant)
-                if not v255 then
+                local v279 = UI.CapInfo(descendant)
+                if not v279 then
                     continue
                 end
 
-                if not v255.pad then
+                if not v279.pad then
                     continue
                 end
 
@@ -1276,7 +1399,7 @@ if runService:IsStudio() then
                     continue
                 end
 
-                local visible2 = v255.visible
+                local visible2 = v279.visible
                 local parent = descendant.Parent
                 visible = visible2
 
@@ -1294,47 +1417,69 @@ if runService:IsStudio() then
                 end
 
                 local stringFormat = string.format
-                local pad = v255.pad
-                local v262 = v255.padUnbound and " (unbound)" or ""
-                local v263 = visible and " shown" or ""
-                v251[text] = stringFormat("%s%s%s", pad, v262, v263)
+                local pad = v279.pad
+                local v286 = v279.padUnbound and " (unbound)" or ""
+                local v287 = visible and " shown" or ""
+                v275[text] = stringFormat("%s%s%s", pad, v286, v287)
             end
         end
 
-        return v251
+        return v275
     end
 
     debug.platform = function()
         --[[
-          line: 752
+          line: 799
           upvalues:
             UI (copy, index: 1)
         ]]
-        local v264 = UI.CanvasSize()
-        return {touch = UI.Touch, gamepad = UI.Gamepad, tv = UI.TenFoot, compact = UI.Compact, tablet = UI.Tablet, scale = math.floor((UI.Scale * 1000) + 0.5) / 1000, canvas = string.format("%dx%d", v264.X, v264.Y), topInset = UI.TopInset()}
+        local v288 = UI.CanvasSize()
+        return {touch = UI.Touch, gamepad = UI.Gamepad, tv = UI.TenFoot, compact = UI.Compact, tablet = UI.Tablet, scale = math.floor((UI.Scale * 1000) + 0.5) / 1000, canvas = string.format("%dx%d", v288.X, v288.Y), topInset = UI.TopInset()}
     end
 
-    local v265 = {killfeed = "KillFeed", banner = "Banners", matchEnd = "MatchEnd", finalRound = "Decider", loadoutSwap = "LoadoutSwap", ranks = "RankRoad", rankUp = "RankUp", playerCard = "PlayerCard", shop = "Crates", crateOpen = "CrateOpen", skinLocker = "SkinLocker", modeSelect = "ModeSelect", challenges = "Challenges", settingsOpen = "Settings", rankSkins = "RankSkins"}
+    local v289 = {
+        killfeed = "KillFeed",
+        banner = "Banners",
+        matchEnd = "MatchEnd",
+        finalRound = "Decider",
+        loadoutSwap = "LoadoutSwap",
+        ranks = "RankRoad",
+        rankUp = "RankUp",
+        playerCard = "PlayerCard",
+        shop = "Crates",
+        crate = "Crates",
+        crateOpen = "CrateOpen",
+        skinLocker = "SkinLocker",
+        skinFxPreview = "SkinLocker",
+        modeSelect = "ModeSelect",
+        challenges = "Challenges",
+        settingsOpen = "Settings",
+        rankSkins = "RankSkins",
+        seasonPass = "SeasonPass",
+        profile = "Profile",
+        history = "MatchHistory",
+        customMatches = "CustomMatches"
+    }
 
     local function onInvoke(key, ...)
         --[[
           name: onInvoke
-          line: 766
+          line: 813
           upvalues:
-            v265 (copy, index: 1)
+            v289 (copy, index: 1)
             ensureScreen (copy, index: 2)
             debug (copy, index: 3)
         ]]
-        if v265[key] then
-            ensureScreen(v265[key])
+        if v289[key] then
+            ensureScreen(v289[key])
         end
 
-        local v268 = debug[key]
-        if not v268 then
+        local v292 = debug[key]
+        if not v292 then
             return "unknown command " .. tostring(key)
         end
 
-        local success, result = pcall(v268, ...)
+        local success, result = pcall(v292, ...)
         if not success then
             return "error: " .. tostring(result)
         end
@@ -1349,7 +1494,7 @@ if runService:IsStudio() then
     local function makeHook()
         --[[
           name: makeHook
-          line: 777
+          line: 824
           upvalues:
             onInvoke (copy, index: 1)
             playerGui (copy, index: 2)
@@ -1368,7 +1513,7 @@ if runService:IsStudio() then
     playerGui.ChildRemoved:Connect(
         function(child: Instance)
             --[[
-              line: 784
+              line: 831
               upvalues:
                 playerGui (copy, index: 1)
                 onInvoke (copy, index: 2)
@@ -1377,7 +1522,7 @@ if runService:IsStudio() then
                 task.defer(
                     function()
                         --[[
-                          line: 786
+                          line: 833
                           upvalues:
                             playerGui (copy, index: 1)
                             onInvoke (copy, index: 2)
@@ -1397,7 +1542,7 @@ if runService:IsStudio() then
     local success, result = pcall(
         function()
             --[[
-              line: 794
+              line: 841
               upvalues:
                 parent (copy, index: 1)
                 v44 (copy, index: 2)
@@ -1413,7 +1558,7 @@ end
 task.spawn(
     function()
         --[[
-          line: 804
+          line: 851
           upvalues:
             parent (copy, index: 1)
             v81 (copy, index: 2)
@@ -1434,18 +1579,18 @@ task.spawn(
             return
         end
 
-        local v282 = {}
+        local v306 = {}
         result.ui = {
-            Enter = (function(a283)
+            Enter = (function(a307)
                 --[[
                   name: Enter
-                  line: 816
+                  line: 863
                   upvalues:
                     v81 (copy, index: 1)
                     ensureScreen (copy, index: 2)
                     v44 (copy, index: 3)
                     hud (copy, index: 4)
-                    v282 (copy, index: 5)
+                    v306 (copy, index: 5)
                 ]]
                 for _, childName in v81 do
                     ensureScreen(childName)
@@ -1462,26 +1607,26 @@ task.spawn(
 
                         if child ~= hotbarRoot and child ~= root then
                             child.Visible = false
-                            table.insert(v282, child)
+                            table.insert(v306, child)
                         end
                     end
                 end
 
                 if v44.Hotbar and v44.Hotbar.SetReplaySource then
-                    v44.Hotbar.SetReplaySource(a283)
+                    v44.Hotbar.SetReplaySource(a307)
                 end
 
                 if v44.MatchHud and v44.MatchHud.SetReplaySource then
-                    v44.MatchHud.SetReplaySource(a283.model)
+                    v44.MatchHud.SetReplaySource(a307.model)
                 end
             end),
             Leave = (function()
                 --[[
                   name: Leave
-                  line: 833
+                  line: 880
                   upvalues:
                     v44 (copy, index: 1)
-                    v282 (copy, index: 2)
+                    v306 (copy, index: 2)
                 ]]
                 if v44.Hotbar and v44.Hotbar.SetReplaySource then
                     v44.Hotbar.SetReplaySource(nil)
@@ -1491,13 +1636,13 @@ task.spawn(
                     v44.MatchHud.SetReplaySource(nil)
                 end
 
-                for _, v291 in v282 do
-                    if v291.Parent then
-                        v291.Visible = true
+                for _, v315 in v306 do
+                    if v315.Parent then
+                        v315.Visible = true
                     end
                 end
 
-                table.clear(v282)
+                table.clear(v306)
             end)
         }
     end
@@ -1506,8 +1651,8 @@ task.spawn(
 localPlayer:SetAttribute("UIReady", true)
 local parts = {}
 
-for v293, v294 in v85 do
-    table.insert(parts, string.format("%s=%.1f", v293, v294))
+for v317, v318 in v85 do
+    table.insert(parts, string.format("%s=%.1f", v317, v318))
 end
 
 table.sort(parts)
