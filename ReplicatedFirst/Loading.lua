@@ -4,7 +4,7 @@ local replicatedFirst = game:GetService("ReplicatedFirst")
 pcall(
     function()
         --[[
-          line: 10
+          line: 13
           upvalues:
             replicatedFirst (copy, index: 1)
         ]]
@@ -19,17 +19,31 @@ local userInputService = game:GetService("UserInputService")
 local workspace = game:GetService("Workspace")
 local localPlayer = players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
+local v12 = false
+
 pcall(
     function()
         --[[
-          line: 23
+          line: 30
+          upvalues:
+            v12 (ref, index: 1)
+        ]]
+        local localPlayerTeleportData = game:GetService("TeleportService"):GetLocalPlayerTeleportData()
+        v12 = type(localPlayerTeleportData) == "table" and 0 < (tonumber(localPlayerTeleportData.modSpectate) or 0)
+    end
+)
+
+pcall(
+    function()
+        --[[
+          line: 34
           upvalues:
             playerGui (copy, index: 1)
         ]]
         playerGui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
     end
 )
-local v12 = {
+local v14 = {
     {"3V3 ARENA  ·  BEST OF 5", "ARENA 3V3  ·  AL MEJOR DE 5", "ARENA 3V3  ·  MELHOR DE 5", "АРЕНА 3 НА 3  ·  ДО 3 ПОБЕД", "อารีน่า 3V3  ·  ชนะ 3 ใน 5", "ARÈNE 3V3  ·  AU MEILLEUR DES 5"},
     {"TIP", "CONSEJO", "DICA", "СОВЕТ", "เคล็ดลับ", "ASTUCE"},
     {"LOADING…", "CARGANDO…", "CARREGANDO…", "ЗАГРУЗКА…", "กำลังโหลด…", "CHARGEMENT…"},
@@ -93,11 +107,11 @@ local v12 = {
 pcall(
     function()
         --[[
-          line: 48
+          line: 59
           upvalues:
             runService (copy, index: 1)
             workspace (copy, index: 2)
-            v12 (copy, index: 3)
+            v14 (copy, index: 3)
         ]]
         local sourceLocaleId
         local localizationService = game:GetService("LocalizationService")
@@ -106,28 +120,28 @@ pcall(
             return
         end
 
-        local v15 = {"es", "pt", "ru", "th", "fr"}
-        local v16 = if runService:IsStudio() then workspace:GetAttribute("LocTest") else nil
+        local v17 = {"es", "pt", "ru", "th", "fr"}
+        local v18 = if runService:IsStudio() then workspace:GetAttribute("LocTest") else nil
         local entries = {}
 
-        for _, v19 in v12 do
+        for _, v21 in v14 do
             local values = {}
 
-            for v21, v22 in v15 do
-                values[v22] = v19[v21 + 1]
+            for v23, v24 in v17 do
+                values[v24] = v21[v23 + 1]
 
-                if v22 == v16 then
-                    values["en-us"] = v19[v21 + 1]
+                if v24 == v18 then
+                    values["en-us"] = v21[v23 + 1]
                 end
             end
 
-            table.insert(entries, {Key = "", Context = "", Example = "", Source = v19[1], Values = values})
+            table.insert(entries, {Key = "", Context = "", Example = "", Source = v21[1], Values = values})
         end
 
         local tribesLoading = Instance.new("LocalizationTable")
         tribesLoading.Name = "TribesLoading"
 
-        if type(v16) ~= "string" or not table.find(v15, v16) then
+        if type(v18) ~= "string" or not table.find(v17, v18) then
             sourceLocaleId = "en-us"
         else
             sourceLocaleId = "zz-zz"
@@ -142,13 +156,14 @@ pcall(
 local function touchLayout()
     --[[
       name: touchLayout
-      line: 74
+      line: 85
       upvalues:
         userInputService (copy, index: 1)
     ]]
     if not userInputService.TouchEnabled then
         return false
     end
+
     if not userInputService.KeyboardEnabled or not userInputService.MouseEnabled then
         return true
     end
@@ -156,7 +171,7 @@ local function touchLayout()
     local success, isTouch = pcall(
         function()
             --[[
-              line: 81
+              line: 92
               upvalues:
                 userInputService (copy, index: 1)
             ]]
@@ -174,7 +189,7 @@ if userInputService.TouchEnabled then
         local success, isTouch = pcall(
             function()
                 --[[
-                  line: 81
+                  line: 92
                   upvalues:
                     userInputService (copy, index: 1)
                 ]]
@@ -196,16 +211,16 @@ local color3 = Color3.fromRGB(6, 7, 10)
 local color32 = Color3.fromRGB(40, 150, 255)
 local color33 = Color3.fromRGB(236, 240, 247)
 
-local function new(a37: string, properties, a39)
+local function new(a39: string, properties, a41)
     --[[
       name: new
-      line: 96
+      line: 107
     ]]
-    local parent = Instance.new(a37)
+    local parent = Instance.new(a39)
 
-    for v41, v42 in properties do
-        if v41 ~= "Parent" then
-            parent[v41] = v42
+    for v43, v44 in properties do
+        if v43 ~= "Parent" then
+            parent[v43] = v44
         end
     end
 
@@ -213,8 +228,8 @@ local function new(a37: string, properties, a39)
         parent.BorderSizePixel = 0
     end
 
-    if a39 then
-        for _, uiComponent in a39 do
+    if a41 then
+        for _, uiComponent in a41 do
             uiComponent.Parent = parent
         end
     end
@@ -226,28 +241,28 @@ local function new(a37: string, properties, a39)
     return parent
 end
 
-local function tween(instance: Instance, a47: number?, propertyTable, a49, a50)
+local function tween(instance: Instance, a49: number?, propertyTable, a51, a52)
     --[[
       name: tween
-      line: 117
+      line: 128
       upvalues:
         tweenService (copy, index: 1)
     ]]
     local newTweenInfo = TweenInfo.new
-    local v52 = a49 or Enum.EasingStyle.Quint
-    local v53 = a50 or Enum.EasingDirection.Out
-    local tween = tweenService:Create(instance, newTweenInfo(a47, v52, v53), propertyTable)
+    local v54 = a51 or Enum.EasingStyle.Quint
+    local v55 = a52 or Enum.EasingDirection.Out
+    local tween = tweenService:Create(instance, newTweenInfo(a49, v54, v55), propertyTable)
     tween:Play()
 
     return tween
 end
 
-local v55 = {Name = "TR_Loading", DisplayOrder = 100, IgnoreGuiInset = true, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = playerGui}
+local v57 = {Name = "TR_Loading", DisplayOrder = 100, IgnoreGuiInset = true, ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = playerGui}
 local parent = Instance.new("ScreenGui")
 
-for v57, v58 in v55 do
-    if v57 ~= "Parent" then
-        parent[v57] = v58
+for v59, v60 in v57 do
+    if v59 ~= "Parent" then
+        parent[v59] = v60
     end
 end
 
@@ -255,22 +270,22 @@ if parent:IsA("GuiObject") then
     parent.BorderSizePixel = 0
 end
 
-if v55.Parent then
-    parent.Parent = v55.Parent
+if v57.Parent then
+    parent.Parent = v57.Parent
 end
 
 parent.ScreenInsets = Enum.ScreenInsets.None
 local properties = {Active = true, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = parent}
-local v60 = {}
-local v61 = {Rotation = 90, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 30, 40)), ColorSequenceKeypoint.new(0.55, Color3.fromRGB(14, 16, 22)), ColorSequenceKeypoint.new(1, Color3.fromRGB(6, 7, 10))})}
+local v62 = {}
+local v63 = {Rotation = 90, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(26, 30, 40)), ColorSequenceKeypoint.new(0.55, Color3.fromRGB(14, 16, 22)), ColorSequenceKeypoint.new(1, Color3.fromRGB(6, 7, 10))})}
 local uiGradient = Instance.new("UIGradient")
 
-for v63, v64 in v61 do
-    local v65 = v64
-    local v66 = v63
+for v65, v66 in v63 do
+    local v67 = v66
+    local v68 = v65
 
-    if v66 ~= "Parent" then
-        uiGradient[v66] = v65
+    if v68 ~= "Parent" then
+        uiGradient[v68] = v67
     end
 end
 
@@ -278,19 +293,19 @@ if uiGradient:IsA("GuiObject") then
     uiGradient.BorderSizePixel = 0
 end
 
-if v61.Parent then
-    uiGradient.Parent = v61.Parent
+if v63.Parent then
+    uiGradient.Parent = v63.Parent
 end
 
-v60[1] = uiGradient
-local instance4 = new("Frame", properties, v60)
+v62[1] = uiGradient
+local instance4 = new("Frame", properties, v62)
 local vector2 = if v1 then Vector2.new(1280, 600) else Vector2.new(1600, 900)
-local v69 = {BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Parent = parent}
+local v71 = {BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Parent = parent}
 local parent2 = Instance.new("Frame")
 
-for v71, v72 in v69 do
-    if v71 ~= "Parent" then
-        parent2[v71] = v72
+for v73, v74 in v71 do
+    if v73 ~= "Parent" then
+        parent2[v73] = v74
     end
 end
 
@@ -298,18 +313,18 @@ if parent2:IsA("GuiObject") then
     parent2.BorderSizePixel = 0
 end
 
-if v69.Parent then
-    parent2.Parent = v69.Parent
+if v71.Parent then
+    parent2.Parent = v71.Parent
 end
 
-local v73 = {Parent = parent2}
+local v75 = {Parent = parent2}
 local uiScale = Instance.new("UIScale")
 
-for v75, frame in v73 do
+for v77, frame in v75 do
     local frame2 = frame
 
-    if v75 ~= "Parent" then
-        uiScale[v75] = frame2
+    if v77 ~= "Parent" then
+        uiScale[v77] = frame2
     end
 end
 
@@ -317,23 +332,23 @@ if uiScale:IsA("GuiObject") then
     uiScale.BorderSizePixel = 0
 end
 
-if v73.Parent then
-    uiScale.Parent = v73.Parent
+if v75.Parent then
+    uiScale.Parent = v75.Parent
 end
 
 local camera = workspace.CurrentCamera
-local v79 = camera and camera.ViewportSize or vector2
-local scale = math.clamp(math.min(v79.X / vector2.X, v79.Y / vector2.Y), 0.4, 1.6)
+local v81 = camera and camera.ViewportSize or vector2
+local scale = math.clamp(math.min(v81.X / vector2.X, v81.Y / vector2.Y), 0.4, 1.6)
 uiScale.Scale = scale
 parent2.Size = UDim2.fromScale(1 / scale, 1 / scale)
-local v81 = workspace.CurrentCamera
+local v83 = workspace.CurrentCamera
 
-v81 = v81
+v83 = v83
     and workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(
         function()
             --[[
               name: rescale
-              line: 152
+              line: 163
               upvalues:
                 workspace (copy, index: 1)
                 vector2 (copy, index: 2)
@@ -341,22 +356,22 @@ v81 = v81
                 parent2 (copy, index: 4)
             ]]
             local camera = workspace.CurrentCamera
-            local v83 = camera and camera.ViewportSize or vector2
-            local scale = math.clamp(math.min(v83.X / vector2.X, v83.Y / vector2.Y), 0.4, 1.6)
+            local v85 = camera and camera.ViewportSize or vector2
+            local scale = math.clamp(math.min(v85.X / vector2.X, v85.Y / vector2.Y), 0.4, 1.6)
             uiScale.Scale = scale
             parent2.Size = UDim2.fromScale(1 / scale, 1 / scale)
         end
     )
 
-local v85 = {BackgroundTransparency = 1, Size = UDim2.fromOffset(1, 1), Parent = parent2}
+local v87 = {BackgroundTransparency = 1, Size = UDim2.fromOffset(1, 1), Parent = parent2}
 local frame = Instance.new("Frame")
 
-for v87, v88 in v85 do
-    local v89 = v88
-    local v90 = v87
+for v89, v90 in v87 do
+    local v91 = v90
+    local v92 = v89
 
-    if v90 ~= "Parent" then
-        frame[v90] = v89
+    if v92 ~= "Parent" then
+        frame[v92] = v91
     end
 end
 
@@ -364,18 +379,18 @@ if frame:IsA("GuiObject") then
     frame.BorderSizePixel = 0
 end
 
-if v85.Parent then
-    frame.Parent = v85.Parent
+if v87.Parent then
+    frame.Parent = v87.Parent
 end
 
-local v91 = {BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(1100, 300), Parent = parent2}
+local v93 = {BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.4), Size = UDim2.fromOffset(1100, 300), Parent = parent2}
 local parent3 = Instance.new("Frame")
 
-for v93, v94 in v91 do
-    local v95 = v93
+for v95, v96 in v93 do
+    local v97 = v95
 
-    if v95 ~= "Parent" then
-        parent3[v95] = v94
+    if v97 ~= "Parent" then
+        parent3[v97] = v96
     end
 end
 
@@ -383,16 +398,16 @@ if parent3:IsA("GuiObject") then
     parent3.BorderSizePixel = 0
 end
 
-if v91.Parent then
-    parent3.Parent = v91.Parent
+if v93.Parent then
+    parent3.Parent = v93.Parent
 end
 
-local v96 = {BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(560, 116), Parent = parent3}
+local v98 = {BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(560, 116), Parent = parent3}
 local parent4 = Instance.new("Frame")
 
-for v98, v99 in v96 do
-    if v98 ~= "Parent" then
-        parent4[v98] = v99
+for v100, v101 in v98 do
+    if v100 ~= "Parent" then
+        parent4[v100] = v101
     end
 end
 
@@ -400,16 +415,16 @@ if parent4:IsA("GuiObject") then
     parent4.BorderSizePixel = 0
 end
 
-if v96.Parent then
-    parent4.Parent = v96.Parent
+if v98.Parent then
+    parent4.Parent = v98.Parent
 end
 
-local v100 = {Scale = 1.9, Parent = parent4}
+local v102 = {Scale = 1.9, Parent = parent4}
 local instance = Instance.new("UIScale")
 
-for v102, v103 in v100 do
-    if v102 ~= "Parent" then
-        instance[v102] = v103
+for v104, v105 in v102 do
+    if v104 ~= "Parent" then
+        instance[v104] = v105
     end
 end
 
@@ -417,16 +432,16 @@ if instance:IsA("GuiObject") then
     instance.BorderSizePixel = 0
 end
 
-if v100.Parent then
-    instance.Parent = v100.Parent
+if v102.Parent then
+    instance.Parent = v102.Parent
 end
 
-local v104 = {BackgroundTransparency = 1, Text = "TRIBES", AutoLocalize = false, TextSize = 100, TextTransparency = 0.7, Position = UDim2.fromOffset(4, 7), Size = UDim2.fromScale(1, 1), FontFace = fontFace, TextColor3 = Color3.new(0, 0, 0), Parent = parent4}
+local v106 = {BackgroundTransparency = 1, Text = "TRIBES", AutoLocalize = false, TextSize = 100, TextTransparency = 0.7, Position = UDim2.fromOffset(4, 7), Size = UDim2.fromScale(1, 1), FontFace = fontFace, TextColor3 = Color3.new(0, 0, 0), Parent = parent4}
 local textLabel = Instance.new("TextLabel")
 
-for v106, v107 in v104 do
-    if v106 ~= "Parent" then
-        textLabel[v106] = v107
+for v108, v109 in v106 do
+    if v108 ~= "Parent" then
+        textLabel[v108] = v109
     end
 end
 
@@ -434,19 +449,19 @@ if textLabel:IsA("GuiObject") then
     textLabel.BorderSizePixel = 0
 end
 
-if v104.Parent then
-    textLabel.Parent = v104.Parent
+if v106.Parent then
+    textLabel.Parent = v106.Parent
 end
 
 new("TextLabel", {BackgroundTransparency = 1, Text = "TRIBES", AutoLocalize = false, TextSize = 100, Size = UDim2.fromScale(1, 1), FontFace = fontFace, TextColor3 = Color3.new(1, 1, 1), Parent = parent4}, {})
 local properties2 = {AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 238), Size = UDim2.fromOffset(180, 6), BackgroundColor3 = color32, Parent = parent3}
-local v109 = {}
-local v110 = {CornerRadius = UDim.new(1, 0)}
+local v111 = {}
+local v112 = {CornerRadius = UDim.new(1, 0)}
 local uiCorner = Instance.new("UICorner")
 
-for v112, udim in v110 do
-    if v112 ~= "Parent" then
-        uiCorner[v112] = udim
+for v114, udim in v112 do
+    if v114 ~= "Parent" then
+        uiCorner[v114] = udim
     end
 end
 
@@ -454,20 +469,20 @@ if uiCorner:IsA("GuiObject") then
     uiCorner.BorderSizePixel = 0
 end
 
-if v110.Parent then
-    uiCorner.Parent = v110.Parent
+if v112.Parent then
+    uiCorner.Parent = v112.Parent
 end
 
-v109[1] = uiCorner
-new("Frame", properties2, v109)
+v111[1] = uiCorner
+new("Frame", properties2, v111)
 local properties3 = {BackgroundTransparency = 1, Text = "3V3 ARENA  ·  BEST OF 5", TextSize = 28, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 262), Size = UDim2.fromOffset(900, 36), FontFace = fontFace2, TextColor3 = color33, Parent = parent3}
-local v115 = {}
-local v116 = {Thickness = 2, Transparency = 0.3, Color = color3}
+local v117 = {}
+local v118 = {Thickness = 2, Transparency = 0.3, Color = color3}
 local uiStroke = Instance.new("UIStroke")
 
-for v118, v119 in v116 do
-    if v118 ~= "Parent" then
-        uiStroke[v118] = v119
+for v120, v121 in v118 do
+    if v120 ~= "Parent" then
+        uiStroke[v120] = v121
     end
 end
 
@@ -475,13 +490,13 @@ if uiStroke:IsA("GuiObject") then
     uiStroke.BorderSizePixel = 0
 end
 
-if v116.Parent then
-    uiStroke.Parent = v116.Parent
+if v118.Parent then
+    uiStroke.Parent = v118.Parent
 end
 
-v115[1] = uiStroke
-new("TextLabel", properties3, v115)
-local v120 = {
+v117[1] = uiStroke
+new("TextLabel", properties3, v117)
+local v122 = {
     "Best of 5: win three rounds to take the match. One life per round.",
     "Arrows drop over distance. Aim a little high on far targets.",
     "Headshots hit much harder. Aim for the head.",
@@ -493,15 +508,15 @@ local v120 = {
     "Throwing knives: 5 per round. Make them count.",
     "Practise on the dummies in the lobby's training range."
 }
-local v121 = v1 and 760 or 900
-local properties4 = {BackgroundTransparency = 0.25, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -112), Size = UDim2.fromOffset(v121, 58), BackgroundColor3 = Color3.fromRGB(20, 22, 28), Parent = parent2}
-local v123 = {}
-local v124 = {CornerRadius = UDim.new(0, 12)}
+local v123 = v1 and 760 or 900
+local properties4 = {BackgroundTransparency = 0.25, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -112), Size = UDim2.fromOffset(v123, 58), BackgroundColor3 = Color3.fromRGB(20, 22, 28), Parent = parent2}
+local v125 = {}
+local v126 = {CornerRadius = UDim.new(0, 12)}
 local uiCorner2 = Instance.new("UICorner")
 
-for v126, udim in v124 do
-    if v126 ~= "Parent" then
-        uiCorner2[v126] = udim
+for v128, udim in v126 do
+    if v128 ~= "Parent" then
+        uiCorner2[v128] = udim
     end
 end
 
@@ -509,16 +524,16 @@ if uiCorner2:IsA("GuiObject") then
     uiCorner2.BorderSizePixel = 0
 end
 
-if v124.Parent then
-    uiCorner2.Parent = v124.Parent
+if v126.Parent then
+    uiCorner2.Parent = v126.Parent
 end
 
-local v128 = {Thickness = 2, Transparency = 0.7, Color = color33}
+local v130 = {Thickness = 2, Transparency = 0.7, Color = color33}
 local uiStroke2 = Instance.new("UIStroke")
 
-for v130, v131 in v128 do
-    if v130 ~= "Parent" then
-        uiStroke2[v130] = v131
+for v132, v133 in v130 do
+    if v132 ~= "Parent" then
+        uiStroke2[v132] = v133
     end
 end
 
@@ -526,18 +541,18 @@ if uiStroke2:IsA("GuiObject") then
     uiStroke2.BorderSizePixel = 0
 end
 
-if v128.Parent then
-    uiStroke2.Parent = v128.Parent
+if v130.Parent then
+    uiStroke2.Parent = v130.Parent
 end
 
-v123[1], v123[2] = uiCorner2, uiStroke2
-local parent5 = new("Frame", properties4, v123)
-local v133 = {BackgroundTransparency = 1, Text = "TIP", TextSize = 24, Position = UDim2.fromOffset(18, 0), Size = UDim2.new(0, 60, 1, 0), FontFace = fontFace, TextColor3 = color32, Parent = parent5}
+v125[1], v125[2] = uiCorner2, uiStroke2
+local parent5 = new("Frame", properties4, v125)
+local v135 = {BackgroundTransparency = 1, Text = "TIP", TextSize = 24, Position = UDim2.fromOffset(18, 0), Size = UDim2.new(0, 60, 1, 0), FontFace = fontFace, TextColor3 = color32, Parent = parent5}
 textLabel = Instance.new("TextLabel")
 
-for v134, v135 in v133 do
-    if v134 ~= "Parent" then
-        textLabel[v134] = v135
+for v136, v137 in v135 do
+    if v136 ~= "Parent" then
+        textLabel[v136] = v137
     end
 end
 
@@ -545,16 +560,16 @@ if textLabel:IsA("GuiObject") then
     textLabel.BorderSizePixel = 0
 end
 
-if v133.Parent then
-    textLabel.Parent = v133.Parent
+if v135.Parent then
+    textLabel.Parent = v135.Parent
 end
 
-local v136 = {BackgroundTransparency = 1, TextWrapped = true, TextSize = 19, Position = UDim2.fromOffset(84, 0), Size = UDim2.new(1, -102, 1, 0), Text = v120[math.random(1, #v120)], FontFace = fontFace4, TextColor3 = color33, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent5}
+local v138 = {BackgroundTransparency = 1, TextWrapped = true, TextSize = 19, Position = UDim2.fromOffset(84, 0), Size = UDim2.new(1, -102, 1, 0), Text = v122[math.random(1, #v122)], FontFace = fontFace4, TextColor3 = color33, TextXAlignment = Enum.TextXAlignment.Left, Parent = parent5}
 textLabel = Instance.new("TextLabel")
 
-for v137, v138 in v136 do
-    if v137 ~= "Parent" then
-        textLabel[v137] = v138
+for v139, v140 in v138 do
+    if v139 ~= "Parent" then
+        textLabel[v139] = v140
     end
 end
 
@@ -562,18 +577,18 @@ if textLabel:IsA("GuiObject") then
     textLabel.BorderSizePixel = 0
 end
 
-if v136.Parent then
-    textLabel.Parent = v136.Parent
+if v138.Parent then
+    textLabel.Parent = v138.Parent
 end
 
-local properties5 = {BackgroundTransparency = 0.2, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -62), Size = UDim2.fromOffset(v121, 14), BackgroundColor3 = color3, Parent = parent2}
-local v140 = {}
-local v141 = {CornerRadius = UDim.new(1, 0)}
+local properties5 = {BackgroundTransparency = 0.2, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -62), Size = UDim2.fromOffset(v123, 14), BackgroundColor3 = color3, Parent = parent2}
+local v142 = {}
+local v143 = {CornerRadius = UDim.new(1, 0)}
 local uiCorner3 = Instance.new("UICorner")
 
-for v143, udim in v141 do
-    if v143 ~= "Parent" then
-        uiCorner3[v143] = udim
+for v145, udim in v143 do
+    if v145 ~= "Parent" then
+        uiCorner3[v145] = udim
     end
 end
 
@@ -581,16 +596,16 @@ if uiCorner3:IsA("GuiObject") then
     uiCorner3.BorderSizePixel = 0
 end
 
-if v141.Parent then
-    uiCorner3.Parent = v141.Parent
+if v143.Parent then
+    uiCorner3.Parent = v143.Parent
 end
 
-local v145 = {Thickness = 2, Transparency = 0.6, Color = color33}
+local v147 = {Thickness = 2, Transparency = 0.6, Color = color33}
 local uiStroke3 = Instance.new("UIStroke")
 
-for v147, v148 in v145 do
-    if v147 ~= "Parent" then
-        uiStroke3[v147] = v148
+for v149, v150 in v147 do
+    if v149 ~= "Parent" then
+        uiStroke3[v149] = v150
     end
 end
 
@@ -598,20 +613,20 @@ if uiStroke3:IsA("GuiObject") then
     uiStroke3.BorderSizePixel = 0
 end
 
-if v145.Parent then
-    uiStroke3.Parent = v145.Parent
+if v147.Parent then
+    uiStroke3.Parent = v147.Parent
 end
 
-v140[1], v140[2] = uiCorner3, uiStroke3
-local parent6 = new("Frame", properties5, v140)
+v142[1], v142[2] = uiCorner3, uiStroke3
+local parent6 = new("Frame", properties5, v142)
 local properties6 = {Size = UDim2.fromScale(0.04, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = parent6}
-local v151 = {}
-local v152 = {CornerRadius = UDim.new(1, 0)}
+local v153 = {}
+local v154 = {CornerRadius = UDim.new(1, 0)}
 local uiCorner4 = Instance.new("UICorner")
 
-for v154, udim in v152 do
-    if v154 ~= "Parent" then
-        uiCorner4[v154] = udim
+for v156, udim in v154 do
+    if v156 ~= "Parent" then
+        uiCorner4[v156] = udim
     end
 end
 
@@ -619,16 +634,16 @@ if uiCorner4:IsA("GuiObject") then
     uiCorner4.BorderSizePixel = 0
 end
 
-if v152.Parent then
-    uiCorner4.Parent = v152.Parent
+if v154.Parent then
+    uiCorner4.Parent = v154.Parent
 end
 
-local v156 = {Color = ColorSequence.new(Color3.fromRGB(90, 180, 255), Color3.fromRGB(28, 132, 246))}
+local v158 = {Color = ColorSequence.new(Color3.fromRGB(90, 180, 255), Color3.fromRGB(28, 132, 246))}
 local uiGradient2 = Instance.new("UIGradient")
 
-for v158, v159 in v156 do
-    if v158 ~= "Parent" then
-        uiGradient2[v158] = v159
+for v160, v161 in v158 do
+    if v160 ~= "Parent" then
+        uiGradient2[v160] = v161
     end
 end
 
@@ -636,18 +651,18 @@ if uiGradient2:IsA("GuiObject") then
     uiGradient2.BorderSizePixel = 0
 end
 
-if v156.Parent then
-    uiGradient2.Parent = v156.Parent
+if v158.Parent then
+    uiGradient2.Parent = v158.Parent
 end
 
-v151[1], v151[2] = uiCorner4, uiGradient2
-local instance5 = new("Frame", properties6, v151)
-local v161 = {BackgroundTransparency = 1, Text = "LOADING…", TextSize = 16, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -28), Size = UDim2.fromOffset(900, 24), FontFace = fontFace3, TextColor3 = Color3.fromRGB(130, 138, 156), Parent = parent2}
+v153[1], v153[2] = uiCorner4, uiGradient2
+local instance5 = new("Frame", properties6, v153)
+local v163 = {BackgroundTransparency = 1, Text = "LOADING…", TextSize = 16, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -28), Size = UDim2.fromOffset(900, 24), FontFace = fontFace3, TextColor3 = Color3.fromRGB(130, 138, 156), Parent = parent2}
 local textLabel2 = Instance.new("TextLabel")
 
-for v163, v164 in v161 do
-    if v163 ~= "Parent" then
-        textLabel2[v163] = v164
+for v165, v166 in v163 do
+    if v165 ~= "Parent" then
+        textLabel2[v165] = v166
     end
 end
 
@@ -655,24 +670,24 @@ if textLabel2:IsA("GuiObject") then
     textLabel2.BorderSizePixel = 0
 end
 
-if v161.Parent then
-    textLabel2.Parent = v161.Parent
+if v163.Parent then
+    textLabel2.Parent = v163.Parent
 end
 
 local loadingSkipped = false
-local v166 = false
+local v168 = false
 local properties7 = {Name = "Skip", BackgroundTransparency = 1, AutoButtonColor = false, Text = "SKIP  ›", TextScaled = true, TextTransparency = 1, Visible = false, AnchorPoint = Vector2.new(1, 1), Position = if v1 then UDim2.new(1, -70, 1, -40) else UDim2.new(1, -36, 1, -36), Size = if v1 then UDim2.fromOffset(210, 80) else UDim2.fromOffset(180, 62)}
 properties7.BackgroundColor3 = Color3.fromRGB(28, 132, 246)
 properties7.FontFace = fontFace
 properties7.TextColor3 = color33
 properties7.Parent = parent2
-local v168 = {}
-local v169 = {CornerRadius = UDim.new(1, 0)}
+local v170 = {}
+local v171 = {CornerRadius = UDim.new(1, 0)}
 local uiCorner5 = Instance.new("UICorner")
 
-for v171, udim in v169 do
-    if v171 ~= "Parent" then
-        uiCorner5[v171] = udim
+for v173, udim in v171 do
+    if v173 ~= "Parent" then
+        uiCorner5[v173] = udim
     end
 end
 
@@ -680,11 +695,11 @@ if uiCorner5:IsA("GuiObject") then
     uiCorner5.BorderSizePixel = 0
 end
 
-if v169.Parent then
-    uiCorner5.Parent = v169.Parent
+if v171.Parent then
+    uiCorner5.Parent = v171.Parent
 end
 
-local v173 = {MinTextSize = 14}
+local v175 = {MinTextSize = 14}
 
 if v1 then
     maxTextSize = 34
@@ -692,12 +707,12 @@ else
     maxTextSize = 28
 end
 
-v173.MaxTextSize = maxTextSize
+v175.MaxTextSize = maxTextSize
 local uiTextSizeConstraint = Instance.new("UITextSizeConstraint")
 
-for v175, v176 in v173 do
-    if v175 ~= "Parent" then
-        uiTextSizeConstraint[v175] = v176
+for v177, v178 in v175 do
+    if v177 ~= "Parent" then
+        uiTextSizeConstraint[v177] = v178
     end
 end
 
@@ -705,16 +720,16 @@ if uiTextSizeConstraint:IsA("GuiObject") then
     uiTextSizeConstraint.BorderSizePixel = 0
 end
 
-if v173.Parent then
-    uiTextSizeConstraint.Parent = v173.Parent
+if v175.Parent then
+    uiTextSizeConstraint.Parent = v175.Parent
 end
 
-local v177 = {PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14)}
+local v179 = {PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14)}
 local uiPadding = Instance.new("UIPadding")
 
-for v179, udim in v177 do
-    if v179 ~= "Parent" then
-        uiPadding[v179] = udim
+for v181, udim in v179 do
+    if v181 ~= "Parent" then
+        uiPadding[v181] = udim
     end
 end
 
@@ -722,18 +737,18 @@ if uiPadding:IsA("GuiObject") then
     uiPadding.BorderSizePixel = 0
 end
 
-if v177.Parent then
-    uiPadding.Parent = v177.Parent
+if v179.Parent then
+    uiPadding.Parent = v179.Parent
 end
 
-v168[1], v168[2], v168[3] = uiCorner5, uiTextSizeConstraint, uiPadding
-local instance2 = new("TextButton", properties7, v168)
-local v182 = {Thickness = 3, Transparency = 1, Color = color32, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = instance2}
+v170[1], v170[2], v170[3] = uiCorner5, uiTextSizeConstraint, uiPadding
+local instance2 = new("TextButton", properties7, v170)
+local v184 = {Thickness = 3, Transparency = 1, Color = color32, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = instance2}
 local instance3 = Instance.new("UIStroke")
 
-for v184, v185 in v182 do
-    if v184 ~= "Parent" then
-        instance3[v184] = v185
+for v186, v187 in v184 do
+    if v186 ~= "Parent" then
+        instance3[v186] = v187
     end
 end
 
@@ -741,47 +756,47 @@ if instance3:IsA("GuiObject") then
     instance3.BorderSizePixel = 0
 end
 
-if v182.Parent then
-    instance3.Parent = v182.Parent
+if v184.Parent then
+    instance3.Parent = v184.Parent
 end
 
 local function footer()
     --[[
       name: footer
-      line: 338
+      line: 349
       upvalues:
         uiScale (copy, index: 1)
         parent2 (copy, index: 2)
         instance2 (copy, index: 3)
         v1 (copy, index: 4)
-        v121 (copy, index: 5)
+        v123 (copy, index: 5)
         parent5 (copy, index: 6)
         parent6 (copy, index: 7)
         textLabel2 (copy, index: 8)
     ]]
-    local v187 = math.max(uiScale.Scale, 0.01)
-    local v188 = parent2.AbsoluteSize.X / v187
+    local v189 = math.max(uiScale.Scale, 0.01)
+    local v190 = parent2.AbsoluteSize.X / v189
 
-    if v188 < 10 then
+    if v190 < 10 then
         return
     end
 
-    local v189 = (instance2.AbsolutePosition.X - parent2.AbsolutePosition.X) / v187
+    local v191 = (instance2.AbsolutePosition.X - parent2.AbsolutePosition.X) / v189
 
     if instance2.AbsoluteSize.X < 1 then
-        local v190 = v1 and 280 or 216
-        v189 = v188 - v190
+        local v192 = v1 and 280 or 216
+        v191 = v190 - v192
     end
 
-    local v191 = math.min(v188 - 40, v189 - 16)
-    local v192 = math.min(v121, v191 - 40)
-    local v193 = math.max((v192 / 2) + 40, (math.min(v188 / 2, v191 - (v192 / 2))))
-    parent5.Size = UDim2.fromOffset(v192, 58)
-    parent5.Position = UDim2.new(0, v193, 1, -112)
-    parent6.Size = UDim2.fromOffset(v192, 14)
-    parent6.Position = UDim2.new(0, v193, 1, -62)
-    textLabel2.Size = UDim2.fromOffset(v192, 24)
-    textLabel2.Position = UDim2.new(0, v193, 1, -28)
+    local v193 = math.min(v190 - 40, v191 - 16)
+    local v194 = math.min(v123, v193 - 40)
+    local v195 = math.max((v194 / 2) + 40, (math.min(v190 / 2, v193 - (v194 / 2))))
+    parent5.Size = UDim2.fromOffset(v194, 58)
+    parent5.Position = UDim2.new(0, v195, 1, -112)
+    parent6.Size = UDim2.fromOffset(v194, 14)
+    parent6.Position = UDim2.new(0, v195, 1, -62)
+    textLabel2.Size = UDim2.fromOffset(v194, 24)
+    textLabel2.Position = UDim2.new(0, v195, 1, -28)
 end
 
 footer()
@@ -792,14 +807,14 @@ task.delay(
     0.6,
     function()
         --[[
-          line: 362
+          line: 373
           upvalues:
-            v166 (ref,  index: 1)
+            v168 (ref,  index: 1)
             instance2 (copy, index: 2)
             tweenService (copy, index: 3)
             instance3 (copy, index: 4)
         ]]
-        if v166 then
+        if v168 then
             return
         end
 
@@ -814,7 +829,7 @@ task.delay(
 instance2.Activated:Connect(
     function()
         --[[
-          line: 370
+          line: 381
           upvalues:
             loadingSkipped (ref, index: 1)
         ]]
@@ -825,7 +840,7 @@ instance2.Activated:Connect(
 local inputBeganConnection = userInputService.InputBegan:Connect(
     function(input: InputObject)
         --[[
-          line: 373
+          line: 384
           upvalues:
             instance2 (copy, index: 1)
             loadingSkipped (ref,  index: 2)
@@ -850,42 +865,48 @@ tweenService:Create(instance, newTweenInfo(0.5, easingStyle, Enum.EasingDirectio
 local function characterReady()
     --[[
       name: characterReady
-      line: 384
+      line: 395
       upvalues:
         runService (copy, index: 1)
         workspace (copy, index: 2)
-        localPlayer (copy, index: 3)
+        v12 (ref,  index: 3)
+        localPlayer (copy, index: 4)
+        timestamp (copy, index: 5)
     ]]
     if runService:IsStudio() and workspace:GetAttribute("UIHoldLoading") == true then
         return false
     end
 
-    return localPlayer.Character ~= nil
+    if not v12 then
+        return localPlayer.Character ~= nil
+    end
+
+    local spectating = localPlayer:GetAttribute("Spectating")
+
+    return localPlayer.Character ~= nil or spectating ~= nil and spectating ~= "" or 4 <= os.clock() - timestamp
 end
 
-local v203 = 0.04
+local v206 = 0.04
 
 local renderSteppedConnection = runService.RenderStepped:Connect(
     function(deltaTime: number)
         --[[
-          line: 392
+          line: 410
           upvalues:
             frame (copy, index: 1)
             timestamp (copy, index: 2)
-            runService (copy, index: 3)
-            workspace (copy, index: 4)
+            characterReady (copy, index: 3)
+            textLabel2 (copy, index: 4)
             localPlayer (copy, index: 5)
-            textLabel2 (copy, index: 6)
-            v203 (ref,  index: 7)
-            instance5 (copy, index: 8)
+            v206 (ref,  index: 6)
+            instance5 (copy, index: 7)
         ]]
-        local v206
+        local v209
         frame.Rotation = (frame.Rotation + (deltaTime * 3)) % 360
         local elapsedTime = os.clock() - timestamp
-        local v208 = if runService:IsStudio() and workspace:GetAttribute("UIHoldLoading") == true then false else localPlayer.Character ~= nil
 
-        if v208 then
-            v206 = 1
+        if characterReady() then
+            v209 = 1
             textLabel2.Text = "READY!"
 
             if not localPlayer:GetAttribute("CharacterAtMs") then
@@ -893,7 +914,7 @@ local renderSteppedConnection = runService.RenderStepped:Connect(
             end
         else
             local text
-            v206 = (1 - math.exp(-elapsedTime / 4)) * 0.75 + 0.1
+            v209 = (1 - math.exp(-elapsedTime / 4)) * 0.75 + 0.1
 
             if not (elapsedTime < 2) then
                 text = "ALMOST THERE…"
@@ -904,32 +925,28 @@ local renderSteppedConnection = runService.RenderStepped:Connect(
             textLabel2.Text = text
         end
 
-        v203 += ((v206 - v203) * math.min(1, deltaTime * 6))
-        instance5.Size = UDim2.fromScale(math.clamp(v203, 0.04, 1), 1)
+        v206 += ((v209 - v206) * math.min(1, deltaTime * 6))
+        instance5.Size = UDim2.fromScale(math.clamp(v206, 0.04, 1), 1)
     end
 )
 
-local v210 = runService:IsStudio() and workspace:GetAttribute("UIHoldLoading") == true and 120 or 25
-local v211 = timestamp + v210
+local v212 = runService:IsStudio() and workspace:GetAttribute("UIHoldLoading") == true and 120 or 25
+local v213 = timestamp + v212
 
-while not loadingSkipped do
-    local v212 = if runService:IsStudio() and workspace:GetAttribute("UIHoldLoading") == true then false else localPlayer.Character ~= nil
-    if v212 then
-        break
-    end
-    if not (os.clock() < v211) then
+while not loadingSkipped and not characterReady() do
+    if not (os.clock() < v213) then
         break
     end
 
     task.wait()
 end
 
-v166 = true
+v168 = true
 renderSteppedConnection:Disconnect()
 inputBeganConnection:Disconnect()
 
-if v81 then
-    v81:Disconnect()
+if v83 then
+    v83:Disconnect()
 end
 
 localPlayer:SetAttribute("LoadingShownMs", (math.floor((os.clock() - timestamp) * 1000)))

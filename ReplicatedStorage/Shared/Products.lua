@@ -43,6 +43,10 @@ return {
         crate_longnight_x3 = 3743213266,
         crate_hearthfire = 3743213273,
         crate_hearthfire_x3 = 3743213283,
+        crate_aurora = 3747657934,
+        crate_aurora_x3 = 3747657937,
+        crate_tanqr = 3747179312,
+        crate_tanqr_x3 = 3747179321,
         tribe_found = 3718000546,
         pass_s1 = 3743216758
     }

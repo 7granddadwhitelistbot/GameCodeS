@@ -150,7 +150,7 @@ function v8.RarityPill(a36, a37)
     return UI.Pill(v38.name, v38.color, v39)
 end
 
-local v41 = {longnight = "CrateLongNight", hearthfire = "CrateHearthfire", aurora = "CrateAurora"}
+local v41 = {longnight = "CrateLongNight", hearthfire = "CrateHearthfire", aurora = "CrateAurora", tanqr = "CrateTanqr"}
 
 local function crateArt(a43, a44)
     --[[

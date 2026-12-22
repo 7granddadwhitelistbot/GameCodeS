@@ -2,52 +2,54 @@ local contextActionService = game:GetService("ContextActionService")
 local guiService = game:GetService("GuiService")
 local replicatedStorage = game:GetService("ReplicatedStorage")
 local runService = game:GetService("RunService")
+local CrateModel = require(script.Parent.Parent:WaitForChild("CrateModel"))
 local SkinArt = require(script.Parent.Parent:WaitForChild("SkinArt"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local ReelItems = require(script.Parent.Parent:WaitForChild("ReelItems"))
 local Wallet = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Wallet"))
 
 return {
-    Init = (function(a9)
+    Init = (function(a10)
         --[[
           name: Init
-          line: 66
+          line: 67
           upvalues:
             SkinArt (copy, index: 1)
             Fx (copy, index: 2)
             ReelItems (copy, index: 3)
             contextActionService (copy, index: 4)
             guiService (copy, index: 5)
-            runService (copy, index: 6)
-            Wallet (copy, index: 7)
+            CrateModel (copy, index: 6)
+            runService (copy, index: 7)
+            Wallet (copy, index: 8)
         ]]
-        local ui = a9.UI
-        local theme = a9.Theme
-        local weaponInfo = a9.WeaponInfo
-        local weaponIcon = a9.WeaponIcon
-        local skins = a9.Skins
+        local ui = a10.UI
+        local theme = a10.Theme
+        local weaponInfo = a10.WeaponInfo
+        local weaponIcon = a10.WeaponIcon
+        local skins = a10.Skins
         local data = skins.Data
         local colors = theme.Colors
         local fonts = theme.Fonts
         local udim2FromOffset = UDim2.fromOffset
-        local v19 = false
-        local v20 = {}
-        local v21 = nil
+        local v20 = false
+        local v21 = {}
+        local v22 = nil
         local count = 0
         local renderSteppedConnection = nil
-        local crateOpen = {Changed = a9.Skins.Changed}
-        a9.CrateOpen = crateOpen
+        local crateOpen = {Changed = a10.Skins.Changed}
+        a10.CrateOpen = crateOpen
 
         local function M()
             --[[
               name: M
-              line: 82
+              line: 83
               upvalues:
                 ui (copy, index: 1)
             ]]
             local cardW
             local compact = ui.Compact
-            local v28 = {}
+            local v29 = {}
 
             if compact then
                 cardW = 160
@@ -55,35 +57,35 @@ return {
                 cardW = 210
             end
 
-            v28.cardW = cardW
-            v28.cardH = compact and 190 or 250
-            v28.gap = compact and 12 or 16
-            v28.reelH = compact and 236 or 308
-            v28.cardName = compact and 15 or 18
-            v28.cardWeapon = compact and 11 or 12
-            v28.cardText = compact and 50 or 62
-            v28.strip = compact and 3 or 4
-            v28.chev = compact and 16 or 20
-            v28.iconW = compact and 460 or 720
-            v28.iconH = compact and 240 or 380
-            v28.name = compact and 46 or 66
-            v28.sub = compact and 15 or 18
-            v28.btnH = compact and 56 or 62
-            v28.btnGap = compact and 12 or 14
-            v28.crate = compact and 190 or 250
-            v28.title = compact and 26 or 34
+            v29.cardW = cardW
+            v29.cardH = compact and 190 or 250
+            v29.gap = compact and 12 or 16
+            v29.reelH = compact and 236 or 308
+            v29.cardName = compact and 15 or 18
+            v29.cardWeapon = compact and 11 or 12
+            v29.cardText = compact and 50 or 62
+            v29.strip = compact and 3 or 4
+            v29.chev = compact and 16 or 20
+            v29.iconW = compact and 460 or 720
+            v29.iconH = compact and 240 or 380
+            v29.name = compact and 46 or 66
+            v29.sub = compact and 15 or 18
+            v29.btnH = compact and 56 or 62
+            v29.btnGap = compact and 12 or 14
+            v29.crate = compact and 190 or 250
+            v29.title = compact and 26 or 34
 
-            return v28
+            return v29
         end
 
-        local function setLines(a30, backgroundTransparency: number, tweenInfo: TweenInfo)
+        local function setLines(a31, backgroundTransparency: number, tweenInfo: TweenInfo)
             --[[
               name: setLines
-              line: 105
+              line: 106
               upvalues:
                 ui (copy, index: 1)
             ]]
-            for _, child in a30:GetChildren() do
+            for _, child in a31:GetChildren() do
                 if child:IsA("Frame") then
                     if tweenInfo then
                         ui.Tween(child, tweenInfo, {BackgroundTransparency = backgroundTransparency})
@@ -97,13 +99,13 @@ return {
         local function build()
             --[[
               name: build
-              line: 117
+              line: 118
               upvalues:
-                v19 (ref,  index: 1)
+                v20 (ref,  index: 1)
                 M (copy, index: 2)
                 ui (copy, index: 3)
-                a9 (copy, index: 4)
-                v20 (copy, index: 5)
+                a10 (copy, index: 4)
+                v21 (copy, index: 5)
                 colors (copy, index: 6)
                 udim2FromOffset (copy, index: 7)
                 fonts (copy, index: 8)
@@ -111,117 +113,117 @@ return {
                 SkinArt (copy, index: 10)
                 Fx (copy, index: 11)
             ]]
-            v19 = true
-            local v36 = M()
-            local sg, v38 = ui.Screen("TR_CrateOpen", 30, a9.PlayerGui, {fullBleed = true})
+            v20 = true
+            local v37 = M()
+            local sg, v39 = ui.Screen("TR_CrateOpen", 30, a10.PlayerGui, {fullBleed = true})
             sg.Enabled = false
-            v20.sg = sg
-            v20.canvas = v38
-            v20.dim = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = v38})
-            v20.wash = ui.new("Frame", {Name = "Wash", BackgroundTransparency = 1, ZIndex = 2, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = v38})
-            v20.washGrad = ui.Gradient(colors.Void, colors.Void, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.45, 0.9), NumberSequenceKeypoint.new(1, 0.5)}))
-            v20.washGrad.Parent = v20.wash
-            v20.tint = ui.Image(ui.Assets.Icons.Glow, {Name = "Tint", ImageTransparency = 1, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = UDim2.new(1.3, 0, 0, v36.reelH * 2.4), ScaleType = Enum.ScaleType.Stretch, Parent = v38})
-            v20.vignette = ui.Image(ui.Assets.Fx.Vignette, {Name = "Vignette", ImageTransparency = 1, ZIndex = 3, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = colors.Void, Parent = v38})
-            v20.catcher = ui.new("TextButton", {Name = "Catcher", Text = "", Selectable = false, ZIndex = 3, Size = UDim2.fromScale(1, 1), Parent = v38})
-            v20.rays = ui.Image(ui.Assets.Fx.Rays, {Name = "Rays", ImageTransparency = 1, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(900, 900), Parent = v38})
-            v20.rays2 = ui.Image(ui.Assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 1, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(760, 760), Parent = v38})
-            v20.kicker = ui.new("TextLabel", {Name = "Kicker", Text = "OPENING", TextSize = 15, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0), Size = udim2FromOffset(600, 20), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = v38})
-            v20.title = ui.new("TextLabel", {Name = "Title", Text = "", TextSize = 34, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0), Size = udim2FromOffset(900, 40), FontFace = fonts.Display, TextColor3 = colors.Text, Parent = v38})
-            ui.TextStroke(colors.Void, 1.5, 0.5).Parent = v20.title
-            v20.keysPill = ui.new("Frame", {Name = "TicketsPill", AnchorPoint = Vector2.new(1, 0), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 42), BackgroundColor3 = colors.Inset, BackgroundTransparency = 0.2, ZIndex = 20, ui.Corner(theme.Radius.Pill), ui.Stroke(SkinArt.TICKET_COLOR, 1, 0.55), (ui.Padding(0, 16, 0, 12)), Parent = v38})
-            v20.keys = SkinArt.Amount("tickets", {Size = 22, ZIndex = 21, Parent = v20.keysPill})
-            v20.keys.Frame.Size = UDim2.new(0, 0, 1, 0)
-            v20.setKeys = ui.CountUp(v20.keys.Label, ui.FormatNumber, 0.8)
-            v20.crateLight = ui.Image(ui.Assets.Icons.Glow, {Name = "CrateLight", ImageTransparency = 1, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(500, 500), Parent = v38})
-            v20.crateHolder = ui.new("Frame", {Name = "CrateStage", Visible = false, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(250, 250), Parent = v38})
-            v20.crateScale = ui.CenterScale(v20.crateHolder, "Pop")
-            v20.reel = ui.new("Frame", {Name = "Reel", Visible = false, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = UDim2.new(1, 0, 0, v36.reelH), Parent = v38})
-            v20.band = ui.new("Frame", {Name = "Band", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, ZIndex = 5, (ui.Gradient(colors.Void, colors.Void, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.16, 0.52), NumberSequenceKeypoint.new(0.5, 0.4), NumberSequenceKeypoint.new(0.84, 0.52), NumberSequenceKeypoint.new(1, 1)}))), Parent = v20.reel})
-            v20.strip = ui.new("Frame", {Name = "Strip", ZIndex = 6, Size = UDim2.fromScale(1, 1), Parent = v20.reel})
+            v21.sg = sg
+            v21.canvas = v39
+            v21.dim = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = v39})
+            v21.wash = ui.new("Frame", {Name = "Wash", BackgroundTransparency = 1, ZIndex = 2, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = v39})
+            v21.washGrad = ui.Gradient(colors.Void, colors.Void, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.45, 0.9), NumberSequenceKeypoint.new(1, 0.5)}))
+            v21.washGrad.Parent = v21.wash
+            v21.tint = ui.Image(ui.Assets.Icons.Glow, {Name = "Tint", ImageTransparency = 1, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = UDim2.new(1.3, 0, 0, v37.reelH * 2.4), ScaleType = Enum.ScaleType.Stretch, Parent = v39})
+            v21.vignette = ui.Image(ui.Assets.Fx.Vignette, {Name = "Vignette", ImageTransparency = 1, ZIndex = 3, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Stretch, ImageColor3 = colors.Void, Parent = v39})
+            v21.catcher = ui.new("TextButton", {Name = "Catcher", Text = "", Selectable = false, ZIndex = 3, Size = UDim2.fromScale(1, 1), Parent = v39})
+            v21.rays = ui.Image(ui.Assets.Fx.Rays, {Name = "Rays", ImageTransparency = 1, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(900, 900), Parent = v39})
+            v21.rays2 = ui.Image(ui.Assets.Fx.RaysThin, {Name = "RaysThin", ImageTransparency = 1, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(760, 760), Parent = v39})
+            v21.kicker = ui.new("TextLabel", {Name = "Kicker", Text = "OPENING", TextSize = 15, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0), Size = udim2FromOffset(600, 20), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = v39})
+            v21.title = ui.new("TextLabel", {Name = "Title", Text = "", TextSize = 34, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0), Size = udim2FromOffset(900, 40), FontFace = fonts.Display, TextColor3 = colors.Text, Parent = v39})
+            ui.TextStroke(colors.Void, 1.5, 0.5).Parent = v21.title
+            v21.keysPill = ui.new("Frame", {Name = "TicketsPill", AnchorPoint = Vector2.new(1, 0), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 42), BackgroundColor3 = colors.Inset, BackgroundTransparency = 0.2, ZIndex = 20, ui.Corner(theme.Radius.Pill), ui.Stroke(SkinArt.TICKET_COLOR, 1, 0.55), (ui.Padding(0, 16, 0, 12)), Parent = v39})
+            v21.keys = SkinArt.Amount("tickets", {Size = 22, ZIndex = 21, Parent = v21.keysPill})
+            v21.keys.Frame.Size = UDim2.new(0, 0, 1, 0)
+            v21.setKeys = ui.CountUp(v21.keys.Label, ui.FormatNumber, 0.8)
+            v21.crateLight = ui.Image(ui.Assets.Icons.Glow, {Name = "CrateLight", ImageTransparency = 1, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(500, 500), Parent = v39})
+            v21.crateHolder = ui.new("Frame", {Name = "CrateStage", Visible = false, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(250, 250), Parent = v39})
+            v21.crateScale = ui.CenterScale(v21.crateHolder, "Pop")
+            v21.reel = ui.new("Frame", {Name = "Reel", Visible = false, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = UDim2.new(1, 0, 0, v37.reelH), Parent = v39})
+            v21.band = ui.new("Frame", {Name = "Band", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, ZIndex = 5, (ui.Gradient(colors.Void, colors.Void, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.16, 0.52), NumberSequenceKeypoint.new(0.5, 0.4), NumberSequenceKeypoint.new(0.84, 0.52), NumberSequenceKeypoint.new(1, 1)}))), Parent = v21.reel})
+            v21.strip = ui.new("Frame", {Name = "Strip", ZIndex = 6, Size = UDim2.fromScale(1, 1), Parent = v21.reel})
 
-            for v39, x in {0, 1} do
+            for v40, x in {0, 1} do
                 local newUi = ui.new
-                local v42 = {Name = "Fade" .. v39, AnchorPoint = Vector2.new(x, 0), Position = UDim2.fromScale(x, 0), Size = UDim2.new(0.18, 0, 1, 0), BackgroundColor3 = colors.Void, ZIndex = 9}
+                local v43 = {Name = "Fade" .. v40, AnchorPoint = Vector2.new(x, 0), Position = UDim2.fromScale(x, 0), Size = UDim2.new(0.18, 0, 1, 0), BackgroundColor3 = colors.Void, ZIndex = 9}
                 local gradient = ui.Gradient
                 local void = colors.Void
                 local void2 = colors.Void
-                local v46 = x ~= 0 and 180 or 0
-                v42[1] = (gradient(void, void2, v46, NumberSequence.new({NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(1, 1)})))
-                v42.Parent = v20.reel
-                newUi("Frame", v42)
+                local v47 = x ~= 0 and 180 or 0
+                v43[1] = (gradient(void, void2, v47, NumberSequence.new({NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(1, 1)})))
+                v43.Parent = v21.reel
+                newUi("Frame", v43)
             end
 
-            v20.pointer = ui.new("Frame", {Name = "Centre", Visible = false, ZIndex = 11, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = udim2FromOffset(48, v36.reelH), Parent = v38})
-            v20.seam = ui.new(
+            v21.pointer = ui.new("Frame", {Name = "Centre", Visible = false, ZIndex = 11, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = udim2FromOffset(48, v37.reelH), Parent = v39})
+            v21.seam = ui.new(
                 "Frame",
-                {Name = "Seam", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0, 2, 1, -24), BackgroundColor3 = colors.Bone, BackgroundTransparency = 1, ZIndex = 11, ui.Corner(theme.Radius.Pill), (ui.Gradient(colors.Bone, colors.Bone, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0), NumberSequenceKeypoint.new(0.8, 0), NumberSequenceKeypoint.new(1, 1)}))), Parent = v20.pointer}
+                {Name = "Seam", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0, 2, 1, -24), BackgroundColor3 = colors.Bone, BackgroundTransparency = 1, ZIndex = 11, ui.Corner(theme.Radius.Pill), (ui.Gradient(colors.Bone, colors.Bone, 90, NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0), NumberSequenceKeypoint.new(0.8, 0), NumberSequenceKeypoint.new(1, 1)}))), Parent = v21.pointer}
             )
-            v20.chevTop = ui.Icon("chevDown", v36.chev, colors.Bone, {ZIndex = 11, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, -2), Parent = v20.pointer})
-            v20.chevBot = ui.Icon("chevUp", v36.chev, colors.Bone, {ZIndex = 11, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 2), Parent = v20.pointer})
-            v20.chevScales = {}
+            v21.chevTop = ui.Icon("chevDown", v37.chev, colors.Bone, {ZIndex = 11, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, -2), Parent = v21.pointer})
+            v21.chevBot = ui.Icon("chevUp", v37.chev, colors.Bone, {ZIndex = 11, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 2), Parent = v21.pointer})
+            v21.chevScales = {}
 
-            for _, v48 in {v20.chevTop, v20.chevBot} do
-                for _, child in v48:GetChildren() do
+            for _, v49 in {v21.chevTop, v21.chevBot} do
+                for _, child in v49:GetChildren() do
                     if child:IsA("Frame") then
                         child.BackgroundTransparency = 1
                     end
                 end
 
-                local scaleObj = ui.GetScaleObj(v48, "Tick")
-                table.insert(v20.chevScales, scaleObj)
+                local scaleObj = ui.GetScaleObj(v49, "Tick")
+                table.insert(v21.chevScales, scaleObj)
             end
 
-            v20.flash = ui.new("Frame", {Name = "Flash", BackgroundTransparency = 1, ZIndex = 12, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Text, Parent = v38})
-            v20.ring = ui.Image(ui.Assets.Fx.Ring, {Name = "Ring", ImageTransparency = 1, ZIndex = 13, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(80, 80), Parent = v38})
-            v20.fxLayer = ui.new("Frame", {Name = "Fx", ZIndex = 13, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = udim2FromOffset(0, 0), Parent = v38})
+            v21.flash = ui.new("Frame", {Name = "Flash", BackgroundTransparency = 1, ZIndex = 12, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Text, Parent = v39})
+            v21.ring = ui.Image(ui.Assets.Fx.Ring, {Name = "Ring", ImageTransparency = 1, ZIndex = 13, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(80, 80), Parent = v39})
+            v21.fxLayer = ui.new("Frame", {Name = "Fx", ZIndex = 13, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 6), Size = udim2FromOffset(0, 0), Parent = v39})
             local pool = Fx.Pool
-            local fxLayer = v20.fxLayer
-            local v54 = ui.Touch and 36 or 56
-            v20.fx = pool(fxLayer, v54, 13)
-            v20.reveal = ui.new("Frame", {Name = "Reveal", Visible = false, ZIndex = 14, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(900, 640), Parent = v38})
-            v20.revGlow = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.45, ZIndex = 14, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(620, 460), Parent = v20.reveal})
-            v20.revIcon = ui.new("Frame", {Name = "Icon", ZIndex = 15, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(460, 290), Parent = v20.reveal})
-            v20.revIconScale = ui.CenterScale(v20.revIcon, "Pop")
-            v20.banner = ui.new("Frame", {Name = "Banner", AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 34), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 16, ui.Corner(8), (ui.Padding(0, 20, 0, 20)), Parent = v20.reveal})
-            v20.bannerGrad = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 0)
-            v20.bannerGrad.Parent = v20.banner
-            v20.bannerStroke = ui.Stroke(colors.Void, 1, 0.5)
-            v20.bannerStroke.Parent = v20.banner
-            v20.bannerText = ui.new("TextLabel", {Name = "Text", Text = "", TextSize = 20, ZIndex = 16, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Display, Parent = v20.banner})
-            v20.name = ui.new("TextLabel", {Name = "SkinName", AutoLocalize = false, Text = "", TextSize = 66, ZIndex = 16, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 70), FontFace = fonts.Display, TextColor3 = colors.Text, Parent = v20.reveal})
-            ui.TextStroke(colors.Void, 2, 0.4).Parent = v20.name
-            v20.sub = ui.new("TextLabel", {Name = "Sub", AutoLocalize = false, Text = "", TextSize = 18, ZIndex = 16, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 22), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = v20.reveal})
-            ui.TextStroke(colors.Void, 1, 0.6).Parent = v20.sub
-            v20.status = ui.new("Frame", {Name = "Status", AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 32), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.1, ZIndex = 16, ui.Corner(theme.Radius.Pill), ui.Padding(0, 14, 0, 14), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v20.reveal})
-            v20.statusStroke = ui.Stroke(colors.Success, 1.5, 0.3)
-            v20.statusStroke.Parent = v20.status
-            v20.statusText = ui.new("TextLabel", {Name = "Text", Text = "", TextSize = 16, LayoutOrder = 1, ZIndex = 16, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, Parent = v20.status})
-            v20.statusTickets = SkinArt.Amount("tickets", {Size = 16, LayoutOrder = 2, ZIndex = 16, Parent = v20.status})
-            v20.buttons = ui.new("Frame", {Name = "Buttons", AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 62), ZIndex = 16, (ui.List(Enum.FillDirection.Horizontal, 14, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v20.reveal})
-            v20.equipCheck = ui.Icon("check", 20, colors.TextDim, {LayoutOrder = 0, ZIndex = 18})
-            v20.equipCheck.Visible = false
-            v20.equip = ui.Button({Name = "Equip", Text = "EQUIP", TextSize = 22, Style = "Primary", LayoutOrder = 1, ZIndex = 17, Sound = false, Size = udim2FromOffset(220, 62), Icon = v20.equipCheck, Parent = v20.buttons})
-            v20.again = ui.Button({Name = "Again", Text = "OPEN AGAIN", TextSize = 22, Style = "Success", LayoutOrder = 2, ZIndex = 17, Sound = false, Size = udim2FromOffset(270, 62), Parent = v20.buttons})
-            v20.againKeys = SkinArt.Amount("tickets", {Size = 20, ZIndex = 18, Parent = v20.again.Content})
-            v20.againKeys.Frame.LayoutOrder = 2
-            v20.done = ui.Button({Name = "Done", Text = "DONE", TextSize = 22, Style = "Dark", LayoutOrder = 3, ZIndex = 17, Sound = "Close", Size = udim2FromOffset(180, 62), Parent = v20.buttons})
-            v20.skip = ui.new("TextButton", {Name = "Skip", AnchorPoint = Vector2.new(1, 1), Size = udim2FromOffset(132, 46), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.15, Text = "", ZIndex = 20, ui.Corner(theme.Radius.Pill), ui.Stroke(colors.Stroke, 1, 0.8), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v38})
-            ui.new("TextLabel", {Name = "Text", Text = "SKIP", TextSize = 18, LayoutOrder = 1, ZIndex = 20, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, Parent = v20.skip})
-            ui.Icon("chevRight", 16, colors.TextDim, {LayoutOrder = 2, ZIndex = 20, Parent = v20.skip})
-            ui.KeyCap("SPACE", {Height = 22, TextSize = 11, LayoutOrder = 3, ZIndex = 20, Gamepad = Enum.KeyCode.ButtonA, Parent = v20.skip})
-            v20.skip.Selectable = false
+            local fxLayer = v21.fxLayer
+            local v55 = ui.Touch and 36 or 56
+            v21.fx = pool(fxLayer, v55, 13)
+            v21.reveal = ui.new("Frame", {Name = "Reveal", Visible = false, ZIndex = 14, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(900, 640), Parent = v39})
+            v21.revGlow = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.45, ZIndex = 14, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(620, 460), Parent = v21.reveal})
+            v21.revIcon = ui.new("Frame", {Name = "Icon", ZIndex = 15, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(460, 290), Parent = v21.reveal})
+            v21.revIconScale = ui.CenterScale(v21.revIcon, "Pop")
+            v21.banner = ui.new("Frame", {Name = "Banner", AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 34), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 16, ui.Corner(8), (ui.Padding(0, 20, 0, 20)), Parent = v21.reveal})
+            v21.bannerGrad = ui.Gradient(Color3.new(1, 1, 1), Color3.new(1, 1, 1), 0)
+            v21.bannerGrad.Parent = v21.banner
+            v21.bannerStroke = ui.Stroke(colors.Void, 1, 0.5)
+            v21.bannerStroke.Parent = v21.banner
+            v21.bannerText = ui.new("TextLabel", {Name = "Text", Text = "", TextSize = 20, ZIndex = 16, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Display, Parent = v21.banner})
+            v21.name = ui.new("TextLabel", {Name = "SkinName", AutoLocalize = false, Text = "", TextSize = 66, ZIndex = 16, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 70), FontFace = fonts.Display, TextColor3 = colors.Text, Parent = v21.reveal})
+            ui.TextStroke(colors.Void, 2, 0.4).Parent = v21.name
+            v21.sub = ui.new("TextLabel", {Name = "Sub", AutoLocalize = false, Text = "", TextSize = 18, ZIndex = 16, AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 22), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = v21.reveal})
+            ui.TextStroke(colors.Void, 1, 0.6).Parent = v21.sub
+            v21.status = ui.new("Frame", {Name = "Status", AnchorPoint = Vector2.new(0.5, 0.5), AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 32), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.1, ZIndex = 16, ui.Corner(theme.Radius.Pill), ui.Padding(0, 14, 0, 14), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v21.reveal})
+            v21.statusStroke = ui.Stroke(colors.Success, 1.5, 0.3)
+            v21.statusStroke.Parent = v21.status
+            v21.statusText = ui.new("TextLabel", {Name = "Text", Text = "", TextSize = 16, LayoutOrder = 1, ZIndex = 16, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, Parent = v21.status})
+            v21.statusTickets = SkinArt.Amount("tickets", {Size = 16, LayoutOrder = 2, ZIndex = 16, Parent = v21.status})
+            v21.buttons = ui.new("Frame", {Name = "Buttons", AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(900, 62), ZIndex = 16, (ui.List(Enum.FillDirection.Horizontal, 14, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v21.reveal})
+            v21.equipCheck = ui.Icon("check", 20, colors.TextDim, {LayoutOrder = 0, ZIndex = 18})
+            v21.equipCheck.Visible = false
+            v21.equip = ui.Button({Name = "Equip", Text = "EQUIP", TextSize = 22, Style = "Primary", LayoutOrder = 1, ZIndex = 17, Sound = false, Size = udim2FromOffset(220, 62), Icon = v21.equipCheck, Parent = v21.buttons})
+            v21.again = ui.Button({Name = "Again", Text = "OPEN AGAIN", TextSize = 22, Style = "Success", LayoutOrder = 2, ZIndex = 17, Sound = false, Size = udim2FromOffset(270, 62), Parent = v21.buttons})
+            v21.againKeys = SkinArt.Amount("tickets", {Size = 20, ZIndex = 18, Parent = v21.again.Content})
+            v21.againKeys.Frame.LayoutOrder = 2
+            v21.done = ui.Button({Name = "Done", Text = "DONE", TextSize = 22, Style = "Dark", LayoutOrder = 3, ZIndex = 17, Sound = "Close", Size = udim2FromOffset(180, 62), Parent = v21.buttons})
+            v21.skip = ui.new("TextButton", {Name = "Skip", AnchorPoint = Vector2.new(1, 1), Size = udim2FromOffset(132, 46), BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.15, Text = "", ZIndex = 20, ui.Corner(theme.Radius.Pill), ui.Stroke(colors.Stroke, 1, 0.8), (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)), Parent = v39})
+            ui.new("TextLabel", {Name = "Text", Text = "SKIP", TextSize = 18, LayoutOrder = 1, ZIndex = 20, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromScale(0, 1), FontFace = fonts.Heavy, Parent = v21.skip})
+            ui.Icon("chevRight", 16, colors.TextDim, {LayoutOrder = 2, ZIndex = 20, Parent = v21.skip})
+            ui.KeyCap("SPACE", {Height = 22, TextSize = 11, LayoutOrder = 3, ZIndex = 20, Gamepad = Enum.KeyCode.ButtonA, Parent = v21.skip})
+            v21.skip.Selectable = false
         end
 
-        local v55 = {}
         local v56 = {}
+        local v57 = {}
         local count2 = 0
         local random = Random.new()
 
         local function iconOpts(skin)
             --[[
               name: iconOpts
-              line: 332
+              line: 333
             ]]
             return {outline = false, glow = false, skin = skin}
         end
@@ -229,27 +231,27 @@ return {
         local function takeIcon(skin)
             --[[
               name: takeIcon
-              line: 337
+              line: 338
               upvalues:
                 data (copy, index: 1)
-                v56 (copy, index: 2)
+                v57 (copy, index: 2)
                 weaponIcon (copy, index: 3)
                 ui (copy, index: 4)
                 count2 (ref,  index: 5)
             ]]
-            local v64 = if const v63 = data.Get(skin) then v63.weapon else nil
-            local v65 = v56[skin]
+            local v65 = if const v64 = data.Get(skin) then v64.weapon else nil
+            local v66 = v57[skin]
 
-            if v65 and 0 < #v65 then
-                local removedValue = table.remove(v65)
+            if v66 and 0 < #v66 then
+                local removedValue = table.remove(v66)
                 local fallback = removedValue:FindFirstChild("Fallback")
 
                 if fallback
-                    and v64
-                    and weaponIcon.IsFetched(v64, skin)
+                    and v65
+                    and weaponIcon.IsFetched(v65, skin)
                     and not removedValue:FindFirstChild("WeaponIcon")
                 then
-                    weaponIcon.Set(removedValue, v64, {outline = false, glow = false, skin = skin})
+                    weaponIcon.Set(removedValue, v65, {outline = false, glow = false, skin = skin})
 
                     if removedValue:FindFirstChild("WeaponIcon") then
                         fallback:Destroy()
@@ -262,22 +264,22 @@ return {
             local parent = ui.new("Frame", {Name = "Icon", ZIndex = 7, Size = UDim2.fromScale(1, 1)})
             count2 += 1
 
-            if v64 and not weaponIcon.IsFetched(v64, skin) then
+            if v65 and not weaponIcon.IsFetched(v65, skin) then
                 local ui2 = ui.new("Frame", {Name = "Fallback", ZIndex = 7, Size = UDim2.fromScale(1, 1), Parent = parent})
-                weaponIcon.Set(ui2, v64, {noModel = true})
+                weaponIcon.Set(ui2, v65, {noModel = true})
 
                 task.spawn(
                     function()
                         --[[
-                          line: 358
+                          line: 359
                           upvalues:
                             weaponIcon (copy, index: 1)
-                            v64 (copy, index: 2)
+                            v65 (copy, index: 2)
                             skin (copy, index: 3)
                             ui2 (copy, index: 4)
                             parent (copy, index: 5)
                         ]]
-                        weaponIcon.Preload(v64, skin, 8)
+                        weaponIcon.Preload(v65, skin, 8)
                         task.wait()
 
                         if ui2.Parent and parent:FindFirstChild("WeaponIcon") then
@@ -287,75 +289,75 @@ return {
                 )
             end
 
-            weaponIcon.Set(parent, v64, {outline = false, glow = false, skin = skin})
+            weaponIcon.Set(parent, v65, {outline = false, glow = false, skin = skin})
 
             return parent
         end
 
-        local function giveIcon(key, a72)
+        local function giveIcon(key, a73)
             --[[
               name: giveIcon
-              line: 369
+              line: 370
               upvalues:
-                v56 (copy, index: 1)
+                v57 (copy, index: 1)
             ]]
-            a72.Parent = nil
-            v56[key] = v56[key] or {}
-            table.insert(v56[key], a72)
+            a73.Parent = nil
+            v57[key] = v57[key] or {}
+            table.insert(v57[key], a73)
         end
 
         local function prebuild(key)
             --[[
               name: prebuild
-              line: 375
+              line: 376
               upvalues:
-                v56 (copy, index: 1)
+                v57 (copy, index: 1)
                 takeIcon (copy, index: 2)
             ]]
-            local v75 = v56[key]
+            local v76 = v57[key]
 
-            if not v75 or #v75 == 0 then
-                local v76 = takeIcon(key)
-                v76.Parent = nil
-                v56[key] = v56[key] or {}
-                table.insert(v56[key], v76)
+            if not v76 or #v76 == 0 then
+                local v77 = takeIcon(key)
+                v77.Parent = nil
+                v57[key] = v57[key] or {}
+                table.insert(v57[key], v77)
             end
         end
 
-        local function makeSlot(a78)
+        local function makeSlot(a79)
             --[[
               name: makeSlot
-              line: 382
+              line: 383
               upvalues:
                 ui (copy, index: 1)
                 udim2FromOffset (copy, index: 2)
                 colors (copy, index: 3)
-                v20 (copy, index: 4)
+                v21 (copy, index: 4)
                 fonts (copy, index: 5)
             ]]
             local colors2
-            local ui2 = ui.new("Frame", {Name = "Card", AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(a78.cardW, a78.cardH), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 6, ui.Corner(12), (ui.Gradient(colors.PanelHi, colors.PanelLo, 90)), Parent = v20.strip})
+            local ui2 = ui.new("Frame", {Name = "Card", AnchorPoint = Vector2.new(0.5, 0.5), Size = udim2FromOffset(a79.cardW, a79.cardH), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 6, ui.Corner(12), (ui.Gradient(colors.PanelHi, colors.PanelLo, 90)), Parent = v21.strip})
             local stroke = ui.Stroke(colors.Stroke, 1, 0.9)
             stroke.Parent = ui2
             local glow = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.6, ZIndex = 6, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42), Size = UDim2.fromScale(0.98, 0.8), ScaleType = Enum.ScaleType.Stretch, Parent = ui2})
-            local iconHolder = ui.new("Frame", {Name = "IconSlot", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 10), Size = UDim2.new(1, -16, 1, -(a78.cardText + 12)), Parent = ui2})
+            local iconHolder = ui.new("Frame", {Name = "IconSlot", ZIndex = 7, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 10), Size = UDim2.new(1, -16, 1, -(a79.cardText + 12)), Parent = ui2})
             local newUi = ui.new
-            local v85 = {Name = "SkinName", AutoLocalize = false, Text = "", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 1)}
+            local v86 = {Name = "SkinName", AutoLocalize = false, Text = "", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 1)}
             local newUDim2 = UDim2.new
-            local strip = a78.strip
-            local v88 = ui.Compact and 21 or 26
-            v85.Position = newUDim2(0.5, 0, 1, -(strip + v88))
-            v85.Size = UDim2.new(1, -16, 0, a78.cardName + 4)
-            v85.FontFace = fonts.Heavy
-            v85.TextSize = a78.cardName
-            v85.TextColor3 = colors.Text
-            v85.TextTruncate = Enum.TextTruncate.AtEnd
-            v85.Parent = ui2
-            local name = newUi("TextLabel", v85)
+            local strip = a79.strip
+            local v89 = ui.Compact and 21 or 26
+            v86.Position = newUDim2(0.5, 0, 1, -(strip + v89))
+            v86.Size = UDim2.new(1, -16, 0, a79.cardName + 4)
+            v86.FontFace = fonts.Heavy
+            v86.TextSize = a79.cardName
+            v86.TextColor3 = colors.Text
+            v86.TextTruncate = Enum.TextTruncate.AtEnd
+            v86.Parent = ui2
+            local name = newUi("TextLabel", v86)
             local newUi2 = ui.new
-            local v91 = {Name = "Weapon", Text = "", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 1)}
+            local v92 = {Name = "Weapon", Text = "", ZIndex = 8, AnchorPoint = Vector2.new(0.5, 1)}
             local newUDim22 = UDim2.new
-            local strip2 = a78.strip
+            local strip2 = a79.strip
 
             if ui.Compact then
                 colors2 = 7
@@ -365,46 +367,46 @@ return {
                 colors2 = colors
             end
 
-            v91.Position = newUDim22(0.5, 0, 1, -(strip2 + colors2))
-            v91.Size = UDim2.new(1, -16, 0, a78.cardWeapon + 3)
-            v91.FontFace = fonts.Bold
-            v91.TextSize = a78.cardWeapon
-            v91.TextColor3 = colors2.TextMuted
-            v91.TextTruncate = Enum.TextTruncate.AtEnd
-            v91.Parent = ui2
-            local weapon = newUi2("TextLabel", v91)
+            v92.Position = newUDim22(0.5, 0, 1, -(strip2 + colors2))
+            v92.Size = UDim2.new(1, -16, 0, a79.cardWeapon + 3)
+            v92.FontFace = fonts.Bold
+            v92.TextSize = a79.cardWeapon
+            v92.TextColor3 = colors2.TextMuted
+            v92.TextTruncate = Enum.TextTruncate.AtEnd
+            v92.Parent = ui2
+            local weapon = newUi2("TextLabel", v92)
             local barGlow = ui.Image(ui.Assets.Icons.Glow, {Name = "BarGlow", ImageTransparency = 0.75, ZIndex = 7, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, 10), Size = UDim2.new(1, 0, 0, 36), ScaleType = Enum.ScaleType.Stretch, Parent = ui2})
-            local bar = ui.new("Frame", {Name = "Bar", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.new(1, -24, 0, a78.strip), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 8, (ui.Corner(2)), Parent = ui2})
+            local bar = ui.new("Frame", {Name = "Bar", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.new(1, -24, 0, a79.strip), BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 8, (ui.Corner(2)), Parent = ui2})
             local shade = ui.new("Frame", {Name = "Shade", Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors2.Void, BackgroundTransparency = 1, ZIndex = 10, (ui.Corner(12)), Parent = ui2})
 
             return {k = -1, glowA = 0.4, holder = ui2, scale = ui.CenterScale(ui2, "Focus"), stroke = stroke, glow = glow, iconHolder = iconHolder, bar = bar, barGlow = barGlow, name = name, weapon = weapon, shade = shade}
         end
 
-        local v98 = {0.36, 0.42, 0.5, 0.56}
+        local v99 = {0.36, 0.42, 0.5, 0.56}
 
-        local function paintSlot(a100, iconSkin)
+        local function paintSlot(a101, iconSkin)
             --[[
               name: paintSlot
-              line: 449
+              line: 450
               upvalues:
                 data (copy, index: 1)
-                v98 (copy, index: 2)
+                v99 (copy, index: 2)
                 colors (copy, index: 3)
                 weaponInfo (copy, index: 4)
-                v56 (copy, index: 5)
+                v57 (copy, index: 5)
                 takeIcon (copy, index: 6)
             ]]
             local imageTransparency
-            local v103 = data.Get(iconSkin)
+            local v104 = data.Get(iconSkin)
             local rarity = data.Rarity
-            local v105 = not v103 and "common" or v103.rarity
-            local v106 = rarity(v105)
-            local clampedValue = math.clamp(v106.rank, 1, 4)
-            a100.glowA = v98[clampedValue]
-            a100.glow.ImageColor3 = v106.color
-            a100.bar.BackgroundColor3 = v106.color
-            a100.barGlow.ImageColor3 = v106.color
-            local barGlow = a100.barGlow
+            local v106 = not v104 and "common" or v104.rarity
+            local v107 = rarity(v106)
+            local clampedValue = math.clamp(v107.rank, 1, 4)
+            a101.glowA = v99[clampedValue]
+            a101.glow.ImageColor3 = v107.color
+            a101.bar.BackgroundColor3 = v107.color
+            a101.barGlow.ImageColor3 = v107.color
+            local barGlow = a101.barGlow
 
             if not (3 <= clampedValue) then
                 imageTransparency = 0.74
@@ -413,62 +415,62 @@ return {
             end
 
             barGlow.ImageTransparency = imageTransparency
-            a100.stroke.Color = if 3 <= clampedValue then v106.color else colors.Stroke
-            a100.stroke.Transparency = not (3 <= clampedValue) and 0.9 or 0.72
-            a100.stroke.Thickness = 1
-            a100.name.Text = not v103 and "" or string.upper(v103.name)
-            a100.weapon.Text = not v103 and "" or string.upper(weaponInfo.Name(v103.weapon))
+            a101.stroke.Color = if 3 <= clampedValue then v107.color else colors.Stroke
+            a101.stroke.Transparency = not (3 <= clampedValue) and 0.9 or 0.72
+            a101.stroke.Thickness = 1
+            a101.name.Text = not v104 and "" or string.upper(v104.name)
+            a101.weapon.Text = not v104 and "" or string.upper(weaponInfo.Name(v104.weapon))
 
-            if a100.icon and a100.iconSkin then
-                local iconSkin2 = a100.iconSkin
-                local icon = a100.icon
+            if a101.icon and a101.iconSkin then
+                local iconSkin2 = a101.iconSkin
+                local icon = a101.icon
                 icon.Parent = nil
-                v56[iconSkin2] = v56[iconSkin2] or {}
-                table.insert(v56[iconSkin2], icon)
+                v57[iconSkin2] = v57[iconSkin2] or {}
+                table.insert(v57[iconSkin2], icon)
             end
 
-            a100.icon = takeIcon(iconSkin)
-            a100.iconSkin = iconSkin
-            a100.icon.Parent = a100.iconHolder
+            a101.icon = takeIcon(iconSkin)
+            a101.iconSkin = iconSkin
+            a101.icon.Parent = a101.iconHolder
         end
 
         local function clearSlots()
             --[[
               name: clearSlots
-              line: 471
+              line: 472
               upvalues:
-                v55 (copy, index: 1)
-                v56 (copy, index: 2)
+                v56 (copy, index: 1)
+                v57 (copy, index: 2)
             ]]
-            for _, v113 in v55 do
-                if v113.icon and v113.iconSkin then
-                    local iconSkin = v113.iconSkin
-                    local icon = v113.icon
+            for _, v114 in v56 do
+                if v114.icon and v114.iconSkin then
+                    local iconSkin = v114.iconSkin
+                    local icon = v114.icon
                     icon.Parent = nil
-                    v56[iconSkin] = v56[iconSkin] or {}
-                    table.insert(v56[iconSkin], icon)
+                    v57[iconSkin] = v57[iconSkin] or {}
+                    table.insert(v57[iconSkin], icon)
                 end
 
-                v113.holder:Destroy()
+                v114.holder:Destroy()
             end
 
-            table.clear(v55)
+            table.clear(v56)
         end
 
-        local function rarityOf(a117)
+        local function rarityOf(a118)
             --[[
               name: rarityOf
-              line: 482
+              line: 483
               upvalues:
                 data (copy, index: 1)
             ]]
-            return if const v118 = data.Get(a117) then v118.rarity else "common"
+            return if const v119 = data.Get(a118) then v119.rarity else "common"
         end
 
         local function makeItems(crateId, skin)
             --[[
               name: makeItems
-              line: 486
+              line: 487
               upvalues:
                 random (copy, index: 1)
                 ReelItems (copy, index: 2)
@@ -485,7 +487,7 @@ return {
                 48,
                 function()
                     --[[
-                      line: 488
+                      line: 489
                       upvalues:
                         random2 (copy, index: 1)
                     ]]
@@ -497,59 +499,59 @@ return {
         local function distinct(items)
             --[[
               name: distinct
-              line: 492
+              line: 493
             ]]
-            local v125 = {}
             local v126 = {}
+            local v127 = {}
 
             for itemKey = -13, 64 do
                 local item = items[itemKey]
 
-                if item and not v125[item] then
-                    v125[item] = true
-                    table.insert(v126, item)
+                if item and not v126[item] then
+                    v126[item] = true
+                    table.insert(v127, item)
                 end
             end
 
-            return v126
+            return v127
         end
 
-        local function quartOut(a130)
+        local function quartOut(a131)
             --[[
               name: quartOut
-              line: 505
+              line: 506
             ]]
-            return 1 - ((1 - a130) ^ 4)
+            return 1 - ((1 - a131) ^ 4)
         end
 
-        local function backOut(a132)
+        local function backOut(a133)
             --[[
               name: backOut
-              line: 508
+              line: 509
             ]]
-            return (((a132 - 1) ^ 3) * 2.4) + 1 + (((a132 - 1) ^ 2) * 1.4)
+            return (((a133 - 1) ^ 3) * 2.4) + 1 + (((a133 - 1) ^ 2) * 1.4)
         end
 
-        local function reelX(a134)
+        local function reelX(a135)
             --[[
               name: reelX
-              line: 515
+              line: 516
               upvalues:
-                v21 (ref, index: 1)
+                v22 (ref, index: 1)
             ]]
-            local stride = v21.stride
-            local seg = v21.seg
+            local stride = v22.stride
+            local seg = v22.seg
 
-            if a134 < seg.at + seg.dur then
-                local clampedValue = math.clamp((a134 - seg.at) / seg.dur, 0, 1)
+            if a135 < seg.at + seg.dur then
+                local clampedValue = math.clamp((a135 - seg.at) / seg.dur, 0, 1)
                 return seg.from + ((seg.to - seg.from) * (1 - ((1 - clampedValue) ^ 4))), "spin"
             end
 
-            local v138 = seg.at + seg.dur
+            local v139 = seg.at + seg.dur
 
-            if a134 < v138 + 0.42 then
-                local v139 = (a134 - v138) / 0.42
-                return seg.to + (((48 * stride) - seg.to) * ((((function(...) return (...) ^ 3 end)(((v139 - 1)))) * 2.4) + 1 + (((function(...) return (...) ^ 2 end)(((v139 - 1)))) * 1.4))), "settle"
+            if a135 < v139 + 0.42 then
+                local v140 = (a135 - v139) / 0.42
+                return seg.to + (((48 * stride) - seg.to) * ((((function(...) return (...) ^ 3 end)(((v140 - 1)))) * 2.4) + 1 + (((function(...) return (...) ^ 2 end)(((v140 - 1)))) * 1.4))), "settle"
             end
 
             return 48 * stride, "done"
@@ -558,242 +560,242 @@ return {
         local function layout()
             --[[
               name: layout
-              line: 530
+              line: 531
               upvalues:
                 M (copy, index: 1)
                 ui (copy, index: 2)
-                v20 (copy, index: 3)
-                v21 (ref,  index: 4)
+                v21 (copy, index: 3)
+                v22 (ref,  index: 4)
                 udim2FromOffset (copy, index: 5)
             ]]
-            local v141
-            local v142 = M()
-            local v143 = ui.CanvasSize()
-            local v144 = ui.TopInset()
-            v20.kicker.Position = UDim2.new(0.5, 0, 0, v144 + 6)
-            v20.title.Position = UDim2.new(0.5, 0, 0, v144 + 26)
-            v20.title.TextSize = v142.title
-            local keysPill = v20.keysPill
+            local v142
+            local v143 = M()
+            local v144 = ui.CanvasSize()
+            local v145 = ui.TopInset()
+            v21.kicker.Position = UDim2.new(0.5, 0, 0, v145 + 6)
+            v21.title.Position = UDim2.new(0.5, 0, 0, v145 + 26)
+            v21.title.TextSize = v143.title
+            local keysPill = v21.keysPill
             local newUDim2 = UDim2.new
-            local v147 = ui.Touch and 56 or 24
-            keysPill.Position = newUDim2(1, -v147, 0, v144 + 8)
-            v20.reel.Size = UDim2.new(1, 0, 0, v142.reelH)
+            local v148 = ui.Touch and 56 or 24
+            keysPill.Position = newUDim2(1, -v148, 0, v145 + 8)
+            v21.reel.Size = UDim2.new(1, 0, 0, v143.reelH)
 
-            if not v21 or not v21.sweepAt then
-                v20.reel.Position = UDim2.new(0.5, 0, 0.5, 6)
+            if not v22 or not v22.sweepAt then
+                v21.reel.Position = UDim2.new(0.5, 0, 0.5, 6)
             end
 
-            v20.pointer.Size = udim2FromOffset(48, v142.reelH)
-            v20.tint.Size = UDim2.new(1.3, 0, 0, v142.reelH * 2.4)
-            v20.crateHolder.Size = udim2FromOffset(v142.crate, v142.crate)
-            local skip = v20.skip
+            v21.pointer.Size = udim2FromOffset(48, v143.reelH)
+            v21.tint.Size = UDim2.new(1.3, 0, 0, v143.reelH * 2.4)
+            v21.crateHolder.Size = udim2FromOffset(v143.crate, v143.crate)
+            local skip = v21.skip
             local newUDim22 = UDim2.new
-            local v150 = ui.Touch and 56 or 28
-            local v151 = -v150
-            local v152 = ui.Compact and 18 or 28
-            skip.Position = newUDim22(1, v151, 1, -v152)
-            local v153 = (((((v142.iconH + 34) + 10) + v142.name + v142.sub) + 18) + 32) + 22 + v142.btnH
-            local v154 = v144 + 26 + v142.title + 6
-            local v155 = v143.Y - v154
-            local v156 = ui.Compact and 8 or 16
-            local v157 = v155 - v156
-            local scale = math.min(1, v157 / v153)
-            v20.reveal.Size = udim2FromOffset(math.min(v143.X - 24, 1000), v153)
-            v20.reveal.Position = UDim2.new(0.5, 0, 0, v154 + (v157 / 2))
-            ui.GetScaleObj(v20.reveal, "Fit").Scale = scale
-            local v159 = 0
-            v20.revIcon.Size = udim2FromOffset(v142.iconW, v142.iconH)
-            v20.revIcon.Position = UDim2.new(0.5, 0, 0, v159 + (v142.iconH / 2))
-            v20.revGlow.Size = udim2FromOffset(v142.iconW * 1.35, v142.iconH * 1.6)
-            v20.revGlow.Position = v20.revIcon.Position
-            local v160 = v159 + (v142.iconH + 4)
-            local banner = v20.banner
+            local v151 = ui.Touch and 56 or 28
+            local v152 = -v151
+            local v153 = ui.Compact and 18 or 28
+            skip.Position = newUDim22(1, v152, 1, -v153)
+            local v154 = (((((v143.iconH + 34) + 10) + v143.name + v143.sub) + 18) + 32) + 22 + v143.btnH
+            local v155 = v145 + 26 + v143.title + 6
+            local v156 = v144.Y - v155
+            local v157 = ui.Compact and 8 or 16
+            local v158 = v156 - v157
+            local scale = math.min(1, v158 / v154)
+            v21.reveal.Size = udim2FromOffset(math.min(v144.X - 24, 1000), v154)
+            v21.reveal.Position = UDim2.new(0.5, 0, 0, v155 + (v158 / 2))
+            ui.GetScaleObj(v21.reveal, "Fit").Scale = scale
+            local v160 = 0
+            v21.revIcon.Size = udim2FromOffset(v143.iconW, v143.iconH)
+            v21.revIcon.Position = UDim2.new(0.5, 0, 0, v160 + (v143.iconH / 2))
+            v21.revGlow.Size = udim2FromOffset(v143.iconW * 1.35, v143.iconH * 1.6)
+            v21.revGlow.Position = v21.revIcon.Position
+            local v161 = v160 + (v143.iconH + 4)
+            local banner = v21.banner
 
             if ui.Compact then
-                v141 = 30
+                v142 = 30
             else
-                v141 = 34
+                v142 = 34
             end
 
-            banner.Size = udim2FromOffset(0, v141)
-            v20.banner.Position = UDim2.new(0.5, 0, 0, v160 + 17)
-            v20.bannerText.TextSize = ui.Compact and 17 or 20
-            local v162 = v160 + 44
-            v20.name.Size = UDim2.new(1, 0, 0, v142.name)
-            v20.name.TextSize = v142.name
-            v20.name.Position = UDim2.new(0.5, 0, 0, v162 + (v142.name / 2))
-            local v163 = v162 + v142.name
-            v20.sub.TextSize = v142.sub
-            v20.sub.Position = UDim2.new(0.5, 0, 0, (v163 + (v142.sub / 2)) + 2)
-            local v164 = v163 + (v142.sub + 18)
-            v20.status.Position = UDim2.new(0.5, 0, 0, v164 + 16)
-            v160 = v164 + 54
-            v20.buttons.Size = UDim2.new(1, 0, 0, v142.btnH)
-            v20.buttons.Position = UDim2.new(0.5, 0, 0, v160 + (v142.btnH / 2))
-            v20.buttons:FindFirstChildOfClass("UIListLayout").Padding = UDim.new(0, v142.btnGap)
-            local instance = v20.equip.Instance
-            local v166 = ui.Compact and 190 or 220
-            instance.Size = udim2FromOffset(v166, v142.btnH)
-            local instance2 = v20.again.Instance
-            local v168 = ui.Compact and 250 or 280
-            instance2.Size = udim2FromOffset(v168, v142.btnH)
-            local instance3 = v20.done.Instance
-            local v170 = ui.Compact and 160 or 180
-            instance3.Size = udim2FromOffset(v170, v142.btnH)
+            banner.Size = udim2FromOffset(0, v142)
+            v21.banner.Position = UDim2.new(0.5, 0, 0, v161 + 17)
+            v21.bannerText.TextSize = ui.Compact and 17 or 20
+            local v163 = v161 + 44
+            v21.name.Size = UDim2.new(1, 0, 0, v143.name)
+            v21.name.TextSize = v143.name
+            v21.name.Position = UDim2.new(0.5, 0, 0, v163 + (v143.name / 2))
+            local v164 = v163 + v143.name
+            v21.sub.TextSize = v143.sub
+            v21.sub.Position = UDim2.new(0.5, 0, 0, (v164 + (v143.sub / 2)) + 2)
+            local v165 = v164 + (v143.sub + 18)
+            v21.status.Position = UDim2.new(0.5, 0, 0, v165 + 16)
+            v161 = v165 + 54
+            v21.buttons.Size = UDim2.new(1, 0, 0, v143.btnH)
+            v21.buttons.Position = UDim2.new(0.5, 0, 0, v161 + (v143.btnH / 2))
+            v21.buttons:FindFirstChildOfClass("UIListLayout").Padding = UDim.new(0, v143.btnGap)
+            local instance = v21.equip.Instance
+            local v167 = ui.Compact and 190 or 220
+            instance.Size = udim2FromOffset(v167, v143.btnH)
+            local instance2 = v21.again.Instance
+            local v169 = ui.Compact and 250 or 280
+            instance2.Size = udim2FromOffset(v169, v143.btnH)
+            local instance3 = v21.done.Instance
+            local v171 = ui.Compact and 160 or 180
+            instance3.Size = udim2FromOffset(v171, v143.btnH)
 
-            for _, v172 in {v20.equip, v20.again, v20.done} do
-                v172.Label.TextSize = ui.Compact and 20 or 22
+            for _, v173 in {v21.equip, v21.again, v21.done} do
+                v173.Label.TextSize = ui.Compact and 20 or 22
             end
         end
 
         local function onRender(deltaTime: number)
             --[[
               name: onRender
-              line: 586
+              line: 587
               upvalues:
-                v21 (ref,  index: 1)
-                v20 (copy, index: 2)
+                v22 (ref,  index: 1)
+                v21 (copy, index: 2)
                 reelX (copy, index: 3)
                 ui (copy, index: 4)
-                v55 (copy, index: 5)
+                v56 (copy, index: 5)
                 paintSlot (copy, index: 6)
-                a9 (copy, index: 7)
+                a10 (copy, index: 7)
             ]]
-            if not v21 then
+            if not v22 then
                 return
             end
 
             local timestamp = os.clock()
-            local rays = v20.rays
+            local rays = v21.rays
             rays.Rotation += (deltaTime * 9)
-            local rays2 = v20.rays2
+            local rays2 = v21.rays2
             rays2.Rotation -= (deltaTime * 5)
 
-            if v21.shakeAt then
-                local clampedValue = math.clamp((timestamp - v21.shakeAt) / 0.5, 0, 1)
-                local v179 = (clampedValue * 0.75) * clampedValue + 0.25
-                local v180 = v21
-                v180.shakePh += (((deltaTime * ((clampedValue * 20) + 14)) * math.pi) * 2)
-                local shakePh = v21.shakePh
-                v20.crateHolder.Rotation = (math.sin(shakePh) * 7) * v179
-                v20.crateHolder.Position = UDim2.new(0.5, (math.sin((shakePh * 1.37) + 0.6) * 5) * v179, 0.5, (math.cos(shakePh * 1.13) * 3) * v179)
-                v20.crateScale.Scale = (clampedValue * 0.06) + 1 + ((math.sin(shakePh * 0.5) * 0.012) * v179)
+            if v22.shakeAt then
+                local clampedValue = math.clamp((timestamp - v22.shakeAt) / 0.5, 0, 1)
+                local v180 = (clampedValue * 0.75) * clampedValue + 0.25
+                local v181 = v22
+                v181.shakePh += (((deltaTime * ((clampedValue * 20) + 14)) * math.pi) * 2)
+                local shakePh = v22.shakePh
+                v21.crateHolder.Rotation = (math.sin(shakePh) * 7) * v180
+                v21.crateHolder.Position = UDim2.new(0.5, (math.sin((shakePh * 1.37) + 0.6) * 5) * v180, 0.5, (math.cos(shakePh * 1.13) * 3) * v180)
+                v21.crateScale.Scale = (clampedValue * 0.06) + 1 + ((math.sin(shakePh * 0.5) * 0.012) * v180)
             end
 
-            if v21.tickAt then
-                local v182 = math.max(0, 1 - ((timestamp - v21.tickAt) / 0.14))
+            if v22.tickAt then
+                local v183 = math.max(0, 1 - ((timestamp - v22.tickAt) / 0.14))
 
-                for _, chevScale in v20.chevScales do
-                    chevScale.Scale = (v182 * 0.22 * v182) + 1
+                for _, chevScale in v21.chevScales do
+                    chevScale.Scale = (v183 * 0.22 * v183) + 1
                 end
             end
 
-            if v21.phase == "spin" or v21.phase == "landed" then
-                local v185, v186 = reelX(timestamp - v21.spinAt)
-                local stride = v21.stride
-                local v188 = math.abs(v185 - v21.x) / math.max(deltaTime, 0.001) / stride
-                local v189 = v21
-                v189.speed += ((v188 - v21.speed) * math.min(1, deltaTime * 10))
-                v21.x = v185
-                local clampedValue = math.clamp((v21.speed - 2) / 12, 0, 1)
-                local v191 = 0
+            if v22.phase == "spin" or v22.phase == "landed" then
+                local v186, v187 = reelX(timestamp - v22.spinAt)
+                local stride = v22.stride
+                local v189 = math.abs(v186 - v22.x) / math.max(deltaTime, 0.001) / stride
+                local v190 = v22
+                v190.speed += ((v189 - v22.speed) * math.min(1, deltaTime * 10))
+                v22.x = v186
+                local clampedValue = math.clamp((v22.speed - 2) / 12, 0, 1)
+                local v192 = 0
 
-                if v21.sweepAt then
-                    local clampedValue2 = math.clamp((timestamp - v21.sweepAt) / 0.42, 0, 1)
-                    v191 = v21.sweepFrom * (1 - clampedValue2) ^ 5
-                    v20.reel.Position = UDim2.new(0.5, v191, 0.5, 6)
+                if v22.sweepAt then
+                    local clampedValue2 = math.clamp((timestamp - v22.sweepAt) / 0.42, 0, 1)
+                    v192 = v22.sweepFrom * (1 - clampedValue2) ^ 5
+                    v21.reel.Position = UDim2.new(0.5, v192, 0.5, 6)
 
                     if 1 <= clampedValue2 then
-                        v21.sweepAt = nil
+                        v22.sweepAt = nil
                     end
                 end
 
-                local v193
-                local v194 = v20.reel.AbsoluteSize.X / math.max(ui.Scale, 0.01) / 2
-                local startIndex = math.floor(((v185 - v191) - v194) / stride) - 1
-                local length = #v55
-                local frozen = v21.frozen
+                local v194
+                local v195 = v21.reel.AbsoluteSize.X / math.max(ui.Scale, 0.01) / 2
+                local startIndex = math.floor(((v186 - v192) - v195) / stride) - 1
+                local length = #v56
+                local frozen = v22.frozen
 
-                for v198 = startIndex, (startIndex + length) - 1 do
-                    local v199 = v55[(v198 % length) + 1]
+                for v199 = startIndex, (startIndex + length) - 1 do
+                    local v200 = v56[(v199 % length) + 1]
 
-                    if v199.k ~= v198 then
-                        v199.k = v198
-                        local item = v21.items[v198] or v21.items[math.clamp(v198, -13, 64)]
-                        paintSlot(v199, item)
+                    if v200.k ~= v199 then
+                        v200.k = v199
+                        local item = v22.items[v199] or v22.items[math.clamp(v199, -13, 64)]
+                        paintSlot(v200, item)
                     end
 
-                    local v201 = v198 * stride - v185
-                    v199.holder.Position = UDim2.new(0.5, v201, 0.5, 0)
+                    local v202 = v199 * stride - v186
+                    v200.holder.Position = UDim2.new(0.5, v202, 0.5, 0)
 
                     if not frozen then
-                        local v202
-                        local v203 = math.abs(v201 + v191) / stride
+                        local v203
+                        local v204 = math.abs(v202 + v192) / stride
 
-                        if not (3.2 <= v203) then
-                            v202 = math.cos((math.pi * v203) / 3.2) * 0.5 + 0.5
+                        if not (3.2 <= v204) then
+                            v203 = math.cos((math.pi * v204) / 3.2) * 0.5 + 0.5
                         else
-                            v202 = 0
+                            v203 = 0
                         end
 
-                        v199.scale.Scale = (v202 * 0.22) + 0.9
-                        v199.shade.BackgroundTransparency = 1 - (((clampedValue * 0.16) + 0.6) * (1 - v202))
-                        v199.glow.ImageTransparency = 1 - (v199.glowA * ((v202 * 0.75) + 0.25))
+                        v200.scale.Scale = (v203 * 0.22) + 0.9
+                        v200.shade.BackgroundTransparency = 1 - (((clampedValue * 0.16) + 0.6) * (1 - v203))
+                        v200.glow.ImageTransparency = 1 - (v200.glowA * ((v203 * 0.75) + 0.25))
                     end
                 end
 
                 if not frozen then
-                    local v204 = (v186 ~= "spin" or not (v21.speed < 3)) and v186 ~= "settle" and 1 or 0.75
-                    local backgroundTransparency = v20.seam.BackgroundTransparency
-                    v20.seam.BackgroundTransparency = backgroundTransparency + ((v204 - backgroundTransparency) * math.min(1, deltaTime * 5))
+                    local v205 = (v187 ~= "spin" or not (v22.speed < 3)) and v187 ~= "settle" and 1 or 0.75
+                    local backgroundTransparency = v21.seam.BackgroundTransparency
+                    v21.seam.BackgroundTransparency = backgroundTransparency + ((v205 - backgroundTransparency) * math.min(1, deltaTime * 5))
                 end
 
-                local lastIdx = math.floor((v185 + (stride / 2)) / stride)
+                local lastIdx = math.floor((v186 + (stride / 2)) / stride)
 
-                if lastIdx ~= v21.lastIdx then
-                    v21.lastIdx = lastIdx
-                    local v207 = math.abs(v185 - v21.lastTickX) / math.max(timestamp - v21.lastTickAt, 0.001)
-                    v193 = v21
-                    v21.lastTickX = v185
-                    v193.lastTickAt = timestamp
-                    a9.Sounds.Play("Tick", {volume = 0.9, pitch = math.clamp(v207 / (stride * 40), 0, 0.25) + 0.94})
-                    v21.tickAt = timestamp
+                if lastIdx ~= v22.lastIdx then
+                    v22.lastIdx = lastIdx
+                    local v208 = math.abs(v186 - v22.lastTickX) / math.max(timestamp - v22.lastTickAt, 0.001)
+                    v194 = v22
+                    v22.lastTickX = v186
+                    v194.lastTickAt = timestamp
+                    a10.Sounds.Play("Tick", {volume = 0.9, pitch = math.clamp(v208 / (stride * 40), 0, 0.25) + 0.94})
+                    v22.tickAt = timestamp
                 end
 
-                if v186 == "done" and v21.phase == "spin" then
-                    v21.phase = "landed"
-                    v21.frozen = true
-                    task.spawn(v21.onLanded)
+                if v187 == "done" and v22.phase == "spin" then
+                    v22.phase = "landed"
+                    v22.frozen = true
+                    task.spawn(v22.onLanded)
                 end
             end
         end
 
-        local v208 = nil
+        local v209 = nil
 
         local function bindKeys()
             --[[
               name: bindKeys
-              line: 677
+              line: 678
               upvalues:
                 contextActionService (copy, index: 1)
-                v21 (ref,  index: 2)
+                v22 (ref,  index: 2)
                 crateOpen (copy, index: 3)
-                v208 (ref,  index: 4)
+                v209 (ref,  index: 4)
             ]]
             contextActionService:BindActionAtPriority(
                 "TR_CrateOpenKeys",
                 function(actionName: string, inputState: Enum.UserInputState, inputObject: InputObject)
                     --[[
-                      line: 679
+                      line: 680
                       upvalues:
-                        v21 (ref,  index: 1)
+                        v22 (ref,  index: 1)
                         crateOpen (copy, index: 2)
                     ]]
                     if inputState ~= Enum.UserInputState.Begin then
                         return Enum.ContextActionResult.Pass
                     end
 
-                    if not v21 or v21.phase ~= "spin" then
+                    if not v22 or v22.phase ~= "spin" then
                         return Enum.ContextActionResult.Pass
                     end
 
@@ -808,9 +810,9 @@ return {
                 Enum.KeyCode.ButtonA
             )
 
-            v208 = function()
+            v209 = function()
                 --[[
-                  line: 689
+                  line: 690
                   upvalues:
                     contextActionService (copy, index: 1)
                 ]]
@@ -821,241 +823,250 @@ return {
         local function paintButtons()
             --[[
               name: paintButtons
-              line: 695
+              line: 696
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 data (copy, index: 2)
                 skins (copy, index: 3)
-                v20 (copy, index: 4)
-                a9 (copy, index: 5)
+                v21 (copy, index: 4)
+                a10 (copy, index: 5)
             ]]
-            if not v21 then
+            if not v22 then
                 return
             end
 
-            local v214 = data.Get(v21.result.skin)
-            local v215 = skins.CratePrice(v21.crateId)
-            local visible = v214 ~= nil and skins.Equipped(v214.weapon) == v214.id
-            local equip = v20.equip
+            local v215 = data.Get(v22.result.skin)
+            local v216 = skins.CratePrice(v22.crateId)
+            local visible = v215 ~= nil and skins.Equipped(v215.weapon) == v215.id
+            local equip = v21.equip
             local text = visible and "EQUIPPED" or "EQUIP"
             equip:SetText(text)
-            v20.equipCheck.Visible = visible
-            local equip2 = v20.equip
-            local enabled = not visible and not v21.busy
+            v21.equipCheck.Visible = visible
+            local equip2 = v21.equip
+            local enabled = not visible and not v22.busy
             equip2:SetEnabled(enabled)
-            v20.againKeys.Set(v215)
-            local v221 = v215 <= skins.Tickets()
-            local v222 = v21.queue and 0 < #v21.queue
+            v21.againKeys.Set(v216)
+            local v222 = v216 <= skins.Tickets()
+            local v223 = v22.queue and 0 < #v22.queue
+            local v224 = skins.FreeOpens(v22.crateId)
+            local v225 = 0 < v224
+            local instance = v21.again.Instance
+            local visible2 = v223 or v225 or not data.RobuxOnly(v22.crateId)
+            instance.Visible = visible2
 
-            if v222 then
-                v20.again:SetText(string.format("NEXT  %d / %d", (v21.queueTotal - #v21.queue) + 1, v21.queueTotal))
-                v20.again:SetStyle("Success")
-                v20.againKeys.Frame.Visible = false
-            elseif v221 then
-                v20.again:SetText("OPEN AGAIN")
-                v20.again:SetStyle("Success")
-                v20.againKeys.Frame.Visible = true
-            elseif a9.MenuManager.Has("Quests") then
-                v20.again:SetText("GET TICKETS")
-                v20.again:SetStyle("Primary")
-                v20.againKeys.Frame.Visible = false
+            if v225 and not v223 then
+                v21.again:SetText(string.format("OPEN AGAIN  ·  %d FREE", v224))
+                v21.again:SetStyle("Success")
+                v21.againKeys.Frame.Visible = false
+            elseif v223 then
+                v21.again:SetText(string.format("NEXT  %d / %d", (v22.queueTotal - #v22.queue) + 1, v22.queueTotal))
+                v21.again:SetStyle("Success")
+                v21.againKeys.Frame.Visible = false
+            elseif v222 then
+                v21.again:SetText("OPEN AGAIN")
+                v21.again:SetStyle("Success")
+                v21.againKeys.Frame.Visible = true
+            elseif a10.MenuManager.Has("Quests") then
+                v21.again:SetText("GET TICKETS")
+                v21.again:SetStyle("Primary")
+                v21.againKeys.Frame.Visible = false
             else
-                v20.again:SetText("OPEN AGAIN")
-                v20.again:SetStyle("Dark")
-                v20.againKeys.Frame.Visible = true
+                v21.again:SetText("OPEN AGAIN")
+                v21.again:SetStyle("Dark")
+                v21.againKeys.Frame.Visible = true
             end
 
-            v20.again:SetEnabled(not v21.busy)
+            v21.again:SetEnabled(not v22.busy)
         end
 
-        local function revealOrbs(a224, a225)
+        local function revealOrbs(a229, a230)
             --[[
               name: revealOrbs
-              line: 731
+              line: 740
               upvalues:
                 count (ref,  index: 1)
-                v21 (ref,  index: 2)
-                v20 (copy, index: 3)
+                v22 (ref,  index: 2)
+                v21 (copy, index: 3)
                 ui (copy, index: 4)
                 theme (copy, index: 5)
             ]]
-            local rank = a225.rank
+            local rank = a230.rank
 
             task.delay(
                 0.12,
                 function()
                     --[[
-                      line: 733
+                      line: 742
                       upvalues:
-                        a224 (copy, index: 1)
+                        a229 (copy, index: 1)
                         count (ref,  index: 2)
-                        v21 (ref,  index: 3)
-                        v20 (copy, index: 4)
+                        v22 (ref,  index: 3)
+                        v21 (copy, index: 4)
                         ui (copy, index: 5)
-                        a225 (copy, index: 6)
+                        a230 (copy, index: 6)
                         theme (copy, index: 7)
                         rank (copy, index: 8)
                     ]]
-                    if a224 ~= count or not v21 or not v20.reveal.Visible then
+                    if a229 ~= count or not v22 or not v21.reveal.Visible then
                         return
                     end
 
-                    local v227 = math.max(ui.Scale, 0.01)
-                    local at = (v20.revIcon.AbsolutePosition + (v20.revIcon.AbsoluteSize / 2) - v20.fxLayer.AbsolutePosition) / v227
-                    local box = v20.revIcon.AbsoluteSize / v227 * Vector2.new(0.7, 0.5)
-                    local colors = {a225.color, theme.Lighten(a225.color, 0.25)}
-                    v20.fx:Burst(({4, 7, 10, 14})[rank] or 6, {kind = "orb", mode = "box", speed = 70, drag = 1.2, grav = -60, size = 20, lifeMin = 1.2, lifeMax = 2, base = 0.2, at = at, box = box, colors = colors})
+                    local v232 = math.max(ui.Scale, 0.01)
+                    local at = (v21.revIcon.AbsolutePosition + (v21.revIcon.AbsoluteSize / 2) - v21.fxLayer.AbsolutePosition) / v232
+                    local box = v21.revIcon.AbsoluteSize / v232 * Vector2.new(0.7, 0.5)
+                    local colors = {a230.color, theme.Lighten(a230.color, 0.25)}
+                    v21.fx:Burst(({4, 7, 10, 14})[rank] or 6, {kind = "orb", mode = "box", speed = 70, drag = 1.2, grav = -60, size = 20, lifeMin = 1.2, lifeMax = 2, base = 0.2, at = at, box = box, colors = colors})
 
                     if 3 <= rank then
-                        local v231 = v21
-                        local fx = v20.fx
-                        local v233 = not (4 <= rank) and 4 or 7
-                        v231.emitStop = fx:Emit(v233, {kind = "orb", mode = "box", speed = 30, drag = 0.8, grav = -70, size = 16, lifeMin = 1.6, lifeMax = 2.6, base = 0.3, at = at + Vector2.new(0, box.Y * 0.3), box = box, colors = colors})
+                        local v236 = v22
+                        local fx = v21.fx
+                        local v238 = not (4 <= rank) and 4 or 7
+                        v236.emitStop = fx:Emit(v238, {kind = "orb", mode = "box", speed = 30, drag = 0.8, grav = -70, size = 16, lifeMin = 1.6, lifeMax = 2.6, base = 0.3, at = at + Vector2.new(0, box.Y * 0.3), box = box, colors = colors})
                     end
                 end
             )
         end
 
-        local function showReveal(a235: number)
+        local function showReveal(a240: number)
             --[[
               name: showReveal
-              line: 748
+              line: 757
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 data (copy, index: 2)
                 ui (copy, index: 3)
-                v20 (copy, index: 4)
+                v21 (copy, index: 4)
                 setLines (copy, index: 5)
                 count (ref,  index: 6)
                 weaponIcon (copy, index: 7)
                 theme (copy, index: 8)
                 colors (copy, index: 9)
                 SkinArt (copy, index: 10)
-                a9 (copy, index: 11)
+                a10 (copy, index: 11)
                 weaponInfo (copy, index: 12)
                 paintButtons (copy, index: 13)
                 guiService (copy, index: 14)
             ]]
             local imageTransparency
             local imageTransparency2
-            local result = v21.result
-            local v239 = data.Get(result.skin)
+            local result = v22.result
+            local v244 = data.Get(result.skin)
             local rarity = data.Rarity
-            local rarity2 = result.rarity or v239 and v239.rarity or "common"
-            local v242 = rarity(rarity2)
-            ui.Tween(v20.reel, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Position = UDim2.new(0.5, 0, 0.5, 66)})
-            ui.FadeOut(v20.reel, TweenInfo.new(0.25))
-            setLines(v20.chevTop, 1, TweenInfo.new(0.2))
-            setLines(v20.chevBot, 1, TweenInfo.new(0.2))
-            v20.skip.Visible = false
+            local rarity2 = result.rarity or v244 and v244.rarity or "common"
+            local v247 = rarity(rarity2)
+            ui.Tween(v21.reel, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Position = UDim2.new(0.5, 0, 0.5, 66)})
+            ui.FadeOut(v21.reel, TweenInfo.new(0.25))
+            setLines(v21.chevTop, 1, TweenInfo.new(0.2))
+            setLines(v21.chevBot, 1, TweenInfo.new(0.2))
+            v21.skip.Visible = false
             task.wait(0.22)
 
-            if a235 ~= count then
+            if a240 ~= count then
                 return
             end
 
-            v20.reel.Visible = false
-            v20.pointer.Visible = false
-            v20.rays.ImageColor3 = v242.color
-            v20.rays2.ImageColor3 = v242.color
+            v21.reel.Visible = false
+            v21.pointer.Visible = false
+            v21.rays.ImageColor3 = v247.color
+            v21.rays2.ImageColor3 = v247.color
             local tween = ui.Tween
-            local rays = v20.rays
+            local rays = v21.rays
             local tweenInfo = TweenInfo.new(0.6)
-            local v246 = {}
+            local v251 = {}
 
-            if not (3 <= v242.rank) then
+            if not (3 <= v247.rank) then
                 imageTransparency = 0.78
             else
                 imageTransparency = 0.6
             end
 
-            v246.ImageTransparency = imageTransparency
-            tween(rays, tweenInfo, v246)
+            v251.ImageTransparency = imageTransparency
+            tween(rays, tweenInfo, v251)
             local tween2 = ui.Tween
-            local rays2 = v20.rays2
+            local rays2 = v21.rays2
             local tweenInfo2 = TweenInfo.new(0.6)
-            local v250 = {}
+            local v255 = {}
 
-            if not (3 <= v242.rank) then
+            if not (3 <= v247.rank) then
                 imageTransparency2 = 0.86
             else
                 imageTransparency2 = 0.62
             end
 
-            v250.ImageTransparency = imageTransparency2
-            tween2(rays2, tweenInfo2, v250)
-            v20.tint.ImageColor3 = v242.color
-            local v251 = {ImageTransparency = 0.82}
-            ui.Tween(v20.tint, TweenInfo.new(0.5), v251)
-            v20.revGlow.ImageColor3 = v242.color
-            v20.revGlow.ImageTransparency = not (3 <= v242.rank) and 0.5 or 0.4
-            v20.reveal.Visible = true
-            ui.Unfade(v20.reveal)
-            ui.ResetFade(v20.reveal)
+            v255.ImageTransparency = imageTransparency2
+            tween2(rays2, tweenInfo2, v255)
+            v21.tint.ImageColor3 = v247.color
+            local v256 = {ImageTransparency = 0.82}
+            ui.Tween(v21.tint, TweenInfo.new(0.5), v256)
+            v21.revGlow.ImageColor3 = v247.color
+            v21.revGlow.ImageTransparency = not (3 <= v247.rank) and 0.5 or 0.4
+            v21.reveal.Visible = true
+            ui.Unfade(v21.reveal)
+            ui.ResetFade(v21.reveal)
             local set = weaponIcon.Set
-            local revIcon = v20.revIcon
-            local v254 = if v239 then v239.weapon else nil
-            set(revIcon, v254, {spin = true, glow = false, outline = true, outlineScale = 1.03, outlineTransparency = 0.35, skin = result.skin, outlineColor = v242.color:Lerp(Color3.new(1, 1, 1), 0.35)})
-            v20.revIconScale.Scale = 0.55
-            ui.Tween(v20.revIconScale, theme.Tween.Slam, {Scale = 1})
-            v20.bannerGrad.Color = ColorSequence.new(theme.Lighten(v242.color, 0.12), v242.color:Lerp(colors.Void, 0.18))
-            v20.bannerText.Text = v242.name
-            v20.bannerText.TextColor3 = SkinArt.TextOn(v242.color)
-            ui.Pop(v20.banner, 1.6, theme.Tween.Slam)
-            v20.name.Text = not v239 and "?" or string.upper(v239.name)
-            v20.name.TextColor3 = colors.Text
-            v20.sub.Text = not v239 and ""
-                or a9.Loc.T(string.upper(weaponInfo.Name(v239.weapon)) .. " SKIN")
-            ui.Enter(v20.name, Vector2.new(0, 18), 0.08)
-            ui.Enter(v20.sub, Vector2.new(0, 12), 0.14)
+            local revIcon = v21.revIcon
+            local v259 = if v244 then v244.weapon else nil
+            set(revIcon, v259, {spin = true, glow = false, outline = true, outlineScale = 1.03, outlineTransparency = 0.35, skin = result.skin, outlineColor = v247.color:Lerp(Color3.new(1, 1, 1), 0.35)})
+            v21.revIconScale.Scale = 0.55
+            ui.Tween(v21.revIconScale, theme.Tween.Slam, {Scale = 1})
+            v21.bannerGrad.Color = ColorSequence.new(theme.Lighten(v247.color, 0.12), v247.color:Lerp(colors.Void, 0.18))
+            v21.bannerText.Text = v247.name
+            v21.bannerText.TextColor3 = SkinArt.TextOn(v247.color)
+            ui.Pop(v21.banner, 1.6, theme.Tween.Slam)
+            v21.name.Text = not v244 and "?" or string.upper(v244.name)
+            v21.name.TextColor3 = colors.Text
+            v21.sub.Text = not v244 and ""
+                or a10.Loc.T(string.upper(weaponInfo.Name(v244.weapon)) .. " SKIN")
+            ui.Enter(v21.name, Vector2.new(0, 18), 0.08)
+            ui.Enter(v21.sub, Vector2.new(0, 12), 0.14)
 
             if result.duplicate then
                 local text
-                local v256 = math.max(0, (math.floor((tonumber(result.refund) or 0))))
-                local statusText = v20.statusText
+                local v261 = math.max(0, (math.floor((tonumber(result.refund) or 0))))
+                local statusText = v21.statusText
 
-                if not (0 < v256) then
+                if not (0 < v261) then
                     text = "DUPLICATE"
                 else
-                    text = "DUPLICATE  ·  +" .. tostring(v256)
+                    text = "DUPLICATE  ·  +" .. tostring(v261)
                 end
 
                 statusText.Text = text
-                v20.statusText.TextColor3 = SkinArt.TICKET_COLOR
-                v20.statusStroke.Color = SkinArt.TICKET_COLOR
-                v20.statusTickets.Frame.Visible = 0 < v256
-                v20.statusTickets.Label.Visible = false
+                v21.statusText.TextColor3 = SkinArt.TICKET_COLOR
+                v21.statusStroke.Color = SkinArt.TICKET_COLOR
+                v21.statusTickets.Frame.Visible = 0 < v261
+                v21.statusTickets.Label.Visible = false
             else
-                v20.statusText.Text = "NEW!"
-                v20.statusText.TextColor3 = theme.Lighten(colors.Success, 0.15)
-                v20.statusStroke.Color = colors.Success
-                v20.statusTickets.Frame.Visible = false
+                v21.statusText.Text = "NEW!"
+                v21.statusText.TextColor3 = theme.Lighten(colors.Success, 0.15)
+                v21.statusStroke.Color = colors.Success
+                v21.statusTickets.Frame.Visible = false
             end
 
             task.delay(
                 0.3,
                 function()
                     --[[
-                      line: 814
+                      line: 823
                       upvalues:
-                        a235 (copy, index: 1)
+                        a240 (copy, index: 1)
                         count (ref,  index: 2)
-                        v20 (copy, index: 3)
+                        v21 (copy, index: 3)
                         ui (copy, index: 4)
                         theme (copy, index: 5)
                     ]]
-                    if a235 == count then
-                        v20.status.Visible = true
-                        ui.Pop(v20.status, 0.6, theme.Tween.Slam)
+                    if a240 == count then
+                        v21.status.Visible = true
+                        ui.Pop(v21.status, 0.6, theme.Tween.Slam)
                     end
                 end
             )
 
-            v20.status.Visible = false
+            v21.status.Visible = false
             paintButtons()
 
-            for v258, v259 in {v20.equip, v20.again, v20.done} do
-                ui.Enter(v259.Instance, Vector2.new(0, 22), 0.2 + (v258 * 0.05))
+            for v263, v264 in {v21.equip, v21.again, v21.done} do
+                ui.Enter(v264.Instance, Vector2.new(0, 22), 0.2 + (v263 * 0.05))
             end
 
             if ui.Gamepad then
@@ -1063,486 +1074,561 @@ return {
                     0.3,
                     function()
                         --[[
-                          line: 826
+                          line: 835
                           upvalues:
-                            a235 (copy, index: 1)
+                            a240 (copy, index: 1)
                             count (ref,  index: 2)
-                            v21 (ref,  index: 3)
+                            v22 (ref,  index: 3)
                             guiService (copy, index: 4)
-                            v20 (copy, index: 5)
+                            v21 (copy, index: 5)
                         ]]
-                        if a235 == count and v21 then
-                            guiService.SelectedObject = if v20.equip.Enabled then v20.equip.Instance else v20.again.Instance
+                        if a240 == count and v22 then
+                            local instance
+
+                            if v21.equip.Enabled then
+                                instance = v21.equip.Instance
+                            else
+                                instance = if v21.again.Instance.Visible then v21.again.Instance else v21.done.Instance
+                            end
+
+                            guiService.SelectedObject = instance
                         end
                     end
                 )
             end
 
-            local rank = v242.rank
+            local rank = v247.rank
 
             task.delay(
                 0.12,
                 function()
                     --[[
-                      line: 733
+                      line: 742
                       upvalues:
-                        a235 (copy, index: 1)
+                        a240 (copy, index: 1)
                         count (ref,  index: 2)
-                        v21 (ref,  index: 3)
-                        v20 (copy, index: 4)
+                        v22 (ref,  index: 3)
+                        v21 (copy, index: 4)
                         ui (copy, index: 5)
-                        v242 (copy, index: 6)
+                        v247 (copy, index: 6)
                         theme (copy, index: 7)
                         rank (copy, index: 8)
                     ]]
-                    if a235 ~= count or not v21 or not v20.reveal.Visible then
+                    if a240 ~= count or not v22 or not v21.reveal.Visible then
                         return
                     end
 
-                    local v261 = math.max(ui.Scale, 0.01)
-                    local at = (v20.revIcon.AbsolutePosition + (v20.revIcon.AbsoluteSize / 2) - v20.fxLayer.AbsolutePosition) / v261
-                    local box = v20.revIcon.AbsoluteSize / v261 * Vector2.new(0.7, 0.5)
-                    local colors = {v242.color, theme.Lighten(v242.color, 0.25)}
-                    v20.fx:Burst(({4, 7, 10, 14})[rank] or 6, {kind = "orb", mode = "box", speed = 70, drag = 1.2, grav = -60, size = 20, lifeMin = 1.2, lifeMax = 2, base = 0.2, at = at, box = box, colors = colors})
+                    local v267 = math.max(ui.Scale, 0.01)
+                    local at = (v21.revIcon.AbsolutePosition + (v21.revIcon.AbsoluteSize / 2) - v21.fxLayer.AbsolutePosition) / v267
+                    local box = v21.revIcon.AbsoluteSize / v267 * Vector2.new(0.7, 0.5)
+                    local colors = {v247.color, theme.Lighten(v247.color, 0.25)}
+                    v21.fx:Burst(({4, 7, 10, 14})[rank] or 6, {kind = "orb", mode = "box", speed = 70, drag = 1.2, grav = -60, size = 20, lifeMin = 1.2, lifeMax = 2, base = 0.2, at = at, box = box, colors = colors})
 
                     if 3 <= rank then
-                        local v265 = v21
-                        local fx = v20.fx
-                        local v267 = not (4 <= rank) and 4 or 7
-                        v265.emitStop = fx:Emit(v267, {kind = "orb", mode = "box", speed = 30, drag = 0.8, grav = -70, size = 16, lifeMin = 1.6, lifeMax = 2.6, base = 0.3, at = at + Vector2.new(0, box.Y * 0.3), box = box, colors = colors})
+                        local v271 = v22
+                        local fx = v21.fx
+                        local v273 = not (4 <= rank) and 4 or 7
+                        v271.emitStop = fx:Emit(v273, {kind = "orb", mode = "box", speed = 30, drag = 0.8, grav = -70, size = 16, lifeMin = 1.6, lifeMax = 2.6, base = 0.3, at = at + Vector2.new(0, box.Y * 0.3), box = box, colors = colors})
                     end
                 end
             )
 
-            v21.phase = "reveal"
+            v22.phase = "reveal"
         end
 
-        local function landing(a269: number)
+        local function landing(a275: number)
             --[[
               name: landing
-              line: 837
+              line: 846
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 data (copy, index: 2)
                 M (copy, index: 3)
                 skins (copy, index: 4)
-                v20 (copy, index: 5)
-                v55 (copy, index: 6)
+                v21 (copy, index: 5)
+                v56 (copy, index: 6)
                 ui (copy, index: 7)
                 theme (copy, index: 8)
                 udim2FromOffset (copy, index: 9)
-                a9 (copy, index: 10)
+                a10 (copy, index: 10)
                 count (ref,  index: 11)
                 showReveal (copy, index: 12)
             ]]
-            local v270
-            local result = v21.result
-            local v272 = data.Get(result.skin)
+            local v276
+            local result = v22.result
+            local v278 = data.Get(result.skin)
             local rarity = data.Rarity
-            local rarity2 = result.rarity or v272 and v272.rarity or "common"
-            local v275 = rarity(rarity2)
-            local clampedValue = math.clamp(v275.rank, 1, 4)
-            local v277 = M()
+            local rarity2 = result.rarity or v278 and v278.rarity or "common"
+            local v281 = rarity(rarity2)
+            local clampedValue = math.clamp(v281.rank, 1, 4)
+            local v283 = M()
             skins.HoldTickets(nil)
-            local keysShown = v21.keysShown
-            local v279 = skins.Tickets()
+            local keysShown = v22.keysShown
+            local v285 = skins.Tickets()
 
             if type(result.tickets) == "number" then
-                v279 = result.tickets
+                v285 = result.tickets
             end
 
-            v20.setKeys(keysShown, true)
-            v20.setKeys(v279)
-            v270 = nil
+            v21.setKeys(keysShown, true)
+            v21.setKeys(v285)
+            v276 = nil
 
-            for _, v281 in v55 do
-                if v281.k == 48 then
-                    v270 = v281
+            for _, v287 in v56 do
+                if v287.k == 48 then
+                    v276 = v287
                 else
-                    ui.Tween(v281.shade, TweenInfo.new(0.35), {BackgroundTransparency = math.min(v281.shade.BackgroundTransparency, 0.42)})
+                    ui.Tween(v287.shade, TweenInfo.new(0.35), {BackgroundTransparency = math.min(v287.shade.BackgroundTransparency, 0.42)})
                 end
             end
 
-            if v270 then
-                v270.holder.ZIndex = 7
-                v270.stroke.Color = v275.color
-                v270.stroke.Thickness = 2
-                local v282 = {Transparency = 0.2}
-                ui.Tween(v270.stroke, TweenInfo.new(0.25), v282)
-                local v283 = {BackgroundTransparency = 1}
-                ui.Tween(v270.shade, TweenInfo.new(0.15), v283)
-                ui.Tween(v270.glow, TweenInfo.new(0.3), {ImageTransparency = 1 - math.min(0.78, v270.glowA + 0.22)})
-                ui.Tween(v270.scale, theme.Tween.Slam, {Scale = 1.2})
+            if v276 then
+                v276.holder.ZIndex = 7
+                v276.stroke.Color = v281.color
+                v276.stroke.Thickness = 2
+                local v288 = {Transparency = 0.2}
+                ui.Tween(v276.stroke, TweenInfo.new(0.25), v288)
+                local v289 = {BackgroundTransparency = 1}
+                ui.Tween(v276.shade, TweenInfo.new(0.15), v289)
+                ui.Tween(v276.glow, TweenInfo.new(0.3), {ImageTransparency = 1 - math.min(0.78, v276.glowA + 0.22)})
+                ui.Tween(v276.scale, theme.Tween.Slam, {Scale = 1.2})
             end
 
-            local v284 = {BackgroundTransparency = 1}
-            ui.Tween(v20.seam, TweenInfo.new(0.2), v284)
-            v20.flash.BackgroundColor3 = v275.color
-            v20.flash.BackgroundTransparency = ({0.84, 0.78, 0.7, 0.62})[clampedValue] or 0.8
-            local v285 = {BackgroundTransparency = 1}
-            ui.Tween(v20.flash, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v285)
-            v20.ring.ImageColor3 = v275.color
-            v20.ring.Position = UDim2.new(0.5, 0, 0.5, 6)
-            v20.ring.Size = udim2FromOffset(90, 90)
-            v20.ring.ImageTransparency = 0.2
-            local v286 = ({380, 480, 640, 820})[clampedValue] or 480
-            ui.Tween(v20.ring, TweenInfo.new(0.7, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(v286, v286)})
-            local colors = {v275.color, theme.Lighten(v275.color, 0.25)}
-            v20.fx:Burst(({8, 12, 18, 26})[clampedValue] or 10, {kind = "orb", mode = "box", drag = 1.8, grav = -50, lifeMin = 0.9, lifeMax = 1.6, base = 0.12, box = Vector2.new(v277.cardW * 1.1, v277.cardH * 0.9), speed = ({150, 180, 220, 260})[clampedValue]
+            local v290 = {BackgroundTransparency = 1}
+            ui.Tween(v21.seam, TweenInfo.new(0.2), v290)
+            v21.flash.BackgroundColor3 = v281.color
+            v21.flash.BackgroundTransparency = ({0.84, 0.78, 0.7, 0.62})[clampedValue] or 0.8
+            local v291 = {BackgroundTransparency = 1}
+            ui.Tween(v21.flash, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v291)
+            v21.ring.ImageColor3 = v281.color
+            v21.ring.Position = UDim2.new(0.5, 0, 0.5, 6)
+            v21.ring.Size = udim2FromOffset(90, 90)
+            v21.ring.ImageTransparency = 0.2
+            local v292 = ({380, 480, 640, 820})[clampedValue] or 480
+            ui.Tween(v21.ring, TweenInfo.new(0.7, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(v292, v292)})
+            local colors = {v281.color, theme.Lighten(v281.color, 0.25)}
+            v21.fx:Burst(({8, 12, 18, 26})[clampedValue] or 10, {kind = "orb", mode = "box", drag = 1.8, grav = -50, lifeMin = 0.9, lifeMax = 1.6, base = 0.12, box = Vector2.new(v283.cardW * 1.1, v283.cardH * 0.9), speed = ({150, 180, 220, 260})[clampedValue]
                 or 180, colors = colors, size = ({18, 20, 24, 26})[clampedValue] or 20})
 
             if 3 <= clampedValue then
-                v20.rays.ImageColor3 = v275.color
-                v20.rays.ImageTransparency = 0.5
-                v20.rays2.ImageColor3 = v275.color
-                v20.rays2.ImageTransparency = 0.6
-                local fx = v20.fx
-                local v289 = not (4 <= clampedValue) and 7 or 12
-                local v290 = {kind = "orb", mode = "box", speed = 60, drag = 1, grav = -80, size = 14, lifeMin = 1.4, lifeMax = 2.2, base = 0.25, box = Vector2.new(v277.cardW * 1.6, v277.cardH * 0.7), colors = colors}
-                fx:Burst(v289, v290)
+                v21.rays.ImageColor3 = v281.color
+                v21.rays.ImageTransparency = 0.5
+                v21.rays2.ImageColor3 = v281.color
+                v21.rays2.ImageTransparency = 0.6
+                local fx = v21.fx
+                local v295 = not (4 <= clampedValue) and 7 or 12
+                local v296 = {kind = "orb", mode = "box", speed = 60, drag = 1, grav = -80, size = 14, lifeMin = 1.4, lifeMax = 2.2, base = 0.25, box = Vector2.new(v283.cardW * 1.6, v283.cardH * 0.7), colors = colors}
+                fx:Burst(v295, v296)
             end
 
             if 4 <= clampedValue then
-                ui.Shake(v20.reel, 12)
+                ui.Shake(v21.reel, 12)
             end
 
             if not (4 <= clampedValue) then
                 if clampedValue == 3 then
-                    a9.Sounds.Play("Drop_Open_Golden")
-                    a9.Sounds.Play("Reward")
+                    a10.Sounds.Play("Drop_Open_Golden")
+                    a10.Sounds.Play("Reward")
                 elseif clampedValue == 2 then
-                    a9.Sounds.Play("Card_Reveal")
-                    a9.Sounds.Play("Drop_Open_Burst")
+                    a10.Sounds.Play("Card_Reveal")
+                    a10.Sounds.Play("Drop_Open_Burst")
                 else
-                    a9.Sounds.Play("Card_Reveal")
+                    a10.Sounds.Play("Card_Reveal")
                 end
             else
-                a9.Sounds.Play("NewItem_Fanfare")
-                a9.Sounds.Play("Drop_Open_Golden")
+                a10.Sounds.Play("NewItem_Fanfare")
+                a10.Sounds.Play("Drop_Open_Golden")
             end
 
             local taskWait = task.wait
-            local v292 = not (3 <= clampedValue) and 0.75 or 0.95
-            taskWait(v292)
+            local v298 = not (3 <= clampedValue) and 0.75 or 0.95
+            taskWait(v298)
 
-            if a269 ~= count or not v21 then
+            if a275 ~= count or not v22 then
                 return
             end
 
-            showReveal(a269)
+            showReveal(a275)
         end
 
         local function resetReel()
             --[[
               name: resetReel
-              line: 926
+              line: 935
               upvalues:
                 M (copy, index: 1)
                 ui (copy, index: 2)
-                v20 (copy, index: 3)
+                v21 (copy, index: 3)
                 clearSlots (copy, index: 4)
-                v55 (copy, index: 5)
+                v56 (copy, index: 5)
                 makeSlot (copy, index: 6)
             ]]
-            local v294 = M()
-            ui.Unfade(v20.reel)
+            local v300 = M()
+            ui.Unfade(v21.reel)
             clearSlots()
-            v20.reel.Visible = true
-            v20.strip.Size = UDim2.fromScale(1, 1)
-            local v295 = ui.CanvasSize()
+            v21.reel.Visible = true
+            v21.strip.Size = UDim2.fromScale(1, 1)
+            local v301 = ui.CanvasSize()
 
-            for _ = 1, math.ceil(v295.X / (v294.cardW + v294.gap)) + 3 do
-                table.insert(v55, (makeSlot(v294)))
+            for _ = 1, math.ceil(v301.X / (v300.cardW + v300.gap)) + 3 do
+                table.insert(v56, (makeSlot(v300)))
             end
 
-            ui.ResetFade(v20.reel)
+            ui.ResetFade(v21.reel)
         end
 
-        local function startSpin(a298: number)
+        local function startSpin(a304: number)
             --[[
               name: startSpin
-              line: 943
+              line: 952
               upvalues:
                 M (copy, index: 1)
-                v21 (ref,  index: 2)
+                v22 (ref,  index: 2)
                 random (copy, index: 3)
                 resetReel (copy, index: 4)
                 ui (copy, index: 5)
-                v20 (copy, index: 6)
+                v21 (copy, index: 6)
                 setLines (copy, index: 7)
                 landing (copy, index: 8)
             ]]
-            local v299 = M()
-            local stride = v299.cardW + v299.gap
-            v21.stride = stride
-            local v301 = ((random:NextNumber() * 2) - 1) * v299.cardW * 0.36
+            local v305 = M()
+            local stride = v305.cardW + v305.gap
+            v22.stride = stride
+            local v307 = ((random:NextNumber() * 2) - 1) * v305.cardW * 0.36
 
-            if math.abs(v301) < v299.cardW * 0.08 then
-                local v302 = v299.cardW * 0.12
-                local v303 = not (v301 < 0) and 1 or -1
-                v301 = v302 * v303
+            if math.abs(v307) < v305.cardW * 0.08 then
+                local v308 = v305.cardW * 0.12
+                local v309 = not (v307 < 0) and 1 or -1
+                v307 = v308 * v309
             end
 
-            local v304 = 3 * stride
-            v21.seg = {at = 0, dur = 5.4, from = v304, to = (48 * stride) + v301}
-            v21.lastIdx = 3
-            v21.lastTickX, v21.lastTickAt = v304, os.clock()
-            v21.x = v304
-            v21.speed = 0
-            v21.frozen = false
+            local v310 = 3 * stride
+            v22.seg = {at = 0, dur = 5.4, from = v310, to = (48 * stride) + v307}
+            v22.lastIdx = 3
+            v22.lastTickX, v22.lastTickAt = v310, os.clock()
+            v22.x = v310
+            v22.speed = 0
+            v22.frozen = false
             resetReel()
-            local v305 = ui.CanvasSize()
-            v21.sweepFrom = v305.X * 0.5
-            v21.sweepAt = os.clock()
-            v20.reel.Position = UDim2.new(0.5, v21.sweepFrom, 0.5, 6)
-            v20.band.BackgroundTransparency = 1
-            local v306 = {BackgroundTransparency = 0}
-            ui.Tween(v20.band, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v306)
-            v20.pointer.Visible = true
-            v20.seam.BackgroundTransparency = 1
+            local v311 = ui.CanvasSize()
+            v22.sweepFrom = v311.X * 0.5
+            v22.sweepAt = os.clock()
+            v21.reel.Position = UDim2.new(0.5, v22.sweepFrom, 0.5, 6)
+            v21.band.BackgroundTransparency = 1
+            local v312 = {BackgroundTransparency = 0}
+            ui.Tween(v21.band, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v312)
+            v21.pointer.Visible = true
+            v21.seam.BackgroundTransparency = 1
             local tweenInfo = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 0.18)
-            setLines(v20.chevTop, 0.15, tweenInfo)
-            setLines(v20.chevBot, 0.15, tweenInfo)
-            v21.phase = "spin"
-            v21.spinAt = os.clock()
+            setLines(v21.chevTop, 0.15, tweenInfo)
+            setLines(v21.chevBot, 0.15, tweenInfo)
+            v22.phase = "spin"
+            v22.spinAt = os.clock()
 
-            v21.onLanded = function()
+            v22.onLanded = function()
                 --[[
-                  line: 973
+                  line: 982
                   upvalues:
                     landing (copy, index: 1)
-                    a298 (copy, index: 2)
+                    a304 (copy, index: 2)
                 ]]
-                landing(a298)
+                landing(a304)
             end
 
-            v20.skip.Visible = true
+            v21.skip.Visible = true
         end
 
-        local function intro(a309: number)
+        local function intro(a315: number)
             --[[
               name: intro
-              line: 979
+              line: 988
               upvalues:
                 data (copy, index: 1)
-                v21 (ref,  index: 2)
+                v22 (ref,  index: 2)
                 skins (copy, index: 3)
                 M (copy, index: 4)
-                v20 (copy, index: 5)
+                v21 (copy, index: 5)
                 ui (copy, index: 6)
-                SkinArt (copy, index: 7)
-                udim2FromOffset (copy, index: 8)
-                a9 (copy, index: 9)
-                count (ref,  index: 10)
-                distinct (copy, index: 11)
-                weaponIcon (copy, index: 12)
-                v56 (copy, index: 13)
-                takeIcon (copy, index: 14)
-                startSpin (copy, index: 15)
+                CrateModel (copy, index: 7)
+                SkinArt (copy, index: 8)
+                udim2FromOffset (copy, index: 9)
+                a10 (copy, index: 10)
+                count (ref,  index: 11)
+                distinct (copy, index: 12)
+                weaponIcon (copy, index: 13)
+                v57 (copy, index: 14)
+                takeIcon (copy, index: 15)
+                startSpin (copy, index: 16)
             ]]
-            local v310
-            local v311
-            local crate = data.Crate(v21.crateId)
-            local accent = skins.CrateLook(v21.crateId).accent
-            local v314 = M()
+            local v316
+            local v317
+            local crate = data.Crate(v22.crateId)
+            local accent = skins.CrateLook(v22.crateId).accent
+            local v320 = M()
 
-            for _, child in v20.crateHolder:GetChildren() do
+            for _, child in v21.crateHolder:GetChildren() do
                 if child:IsA("GuiObject") then
                     child:Destroy()
                 end
             end
 
-            if crate and crate.id == "tanqr" then
-                ui.Image(ui.Assets.Shop.TanqrCrate, {Name = "Crate", ZIndex = 8, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Fit, Parent = v20.crateHolder})
-                v310 = nil
-            else
-                v310 = SkinArt.Crate({ZIndex = 8, Crate = crate, Accent = accent, Size = v314.crate, Parent = v20.crateHolder})
+            local v323 = nil
+            local season = ui.Assets.Season
+            local v325 = if crate then CrateModel.new(v21.crateHolder, crate.id, {zIndex = 8, color = accent}) else nil
 
-                if v310 and v310.Glow then
-                    v310.Glow.ImageTransparency = 1
+            if v325 then
+                v325:Show(true)
+                v316 = v323
+            elseif crate and crate.id == "tanqr" and (type(season) ~= "table" or (season.CrateTanqr or "") == "") then
+                ui.Image(ui.Assets.Shop.TanqrCrate, {Name = "Crate", ZIndex = 8, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Fit, Parent = v21.crateHolder})
+                v316 = v323
+            else
+                v316 = SkinArt.Crate({ZIndex = 8, Crate = crate, Accent = accent, Size = v320.crate, Parent = v21.crateHolder})
+
+                if v316 and v316.Glow then
+                    v316.Glow.ImageTransparency = 1
                 end
             end
 
-            ui.ResetFade(v20.crateHolder)
-            v20.crateHolder.Visible = true
-            v20.crateHolder.Rotation = 0
-            v20.crateHolder.Position = UDim2.fromScale(0.5, 0.5)
-            v20.crateScale.Scale = 0.6
-            ui.FadeIn(v20.crateHolder, TweenInfo.new(0.16))
-            local v317 = {Scale = 1}
-            ui.Tween(v20.crateScale, TweenInfo.new(0.33999999999999997, Enum.EasingStyle.Back, Enum.EasingDirection.Out), v317)
-            v20.crateLight.ImageColor3 = accent
-            v20.crateLight.Size = udim2FromOffset(v314.crate * 1.4, v314.crate * 1.4)
-            v20.crateLight.ImageTransparency = 1
-            ui.Tween(v20.crateLight, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {ImageTransparency = 0.55, Size = udim2FromOffset(v314.crate * 2.3, v314.crate * 2.3)})
-            a9.Sounds.Play("Drop_Rattle")
+            ui.ResetFade(v21.crateHolder)
+            v21.crateHolder.Visible = true
+            v21.crateHolder.Rotation = 0
+            v21.crateHolder.Position = UDim2.fromScale(0.5, 0.5)
+            v21.crateScale.Scale = 0.6
+            ui.FadeIn(v21.crateHolder, TweenInfo.new(0.16))
+            local v326 = {Scale = 1}
+            ui.Tween(v21.crateScale, TweenInfo.new(0.33999999999999997, Enum.EasingStyle.Back, Enum.EasingDirection.Out), v326)
+            v21.crateLight.ImageColor3 = accent
+            v21.crateLight.Size = udim2FromOffset(v320.crate * 1.4, v320.crate * 1.4)
+            v21.crateLight.ImageTransparency = 1
+            ui.Tween(v21.crateLight, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {ImageTransparency = 0.55, Size = udim2FromOffset(v320.crate * 2.3, v320.crate * 2.3)})
+            a10.Sounds.Play("Drop_Rattle")
             task.wait(0.3)
 
-            if a309 ~= count then
+            if a315 ~= count then
                 return
             end
 
-            v21.shakeAt = os.clock()
-            v21.shakePh = 0
-            local v318 = {ImageTransparency = 0.32}
-            ui.Tween(v20.crateLight, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), v318)
-            local v319 = distinct(v21.items)
-            local v320 = {}
+            if v325 then
+                task.spawn(
+                    function()
+                        --[[
+                          line: 1031
+                          upvalues:
+                            a315 (copy, index: 1)
+                            count (ref,  index: 2)
+                            v22 (ref,  index: 3)
+                            v325 (copy, index: 4)
+                        ]]
+                        local v327 = 0.5
+
+                        while a315 == count and v22 do
+                            if v22.phase == "spin" then
+                                break
+                            end
+
+                            if v325.Opened then
+                                break
+                            end
+
+                            v325:Rattle(v327)
+                            v327 = math.min(1.1, v327 + 0.2)
+                            task.wait(0.17)
+                        end
+                    end
+                )
+            else
+                v22.shakeAt = os.clock()
+            end
+
+            v22.shakePh = 0
+            local v328 = {ImageTransparency = 0.32}
+            ui.Tween(v21.crateLight, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), v328)
+            local v329 = distinct(v22.items)
+            local v330 = {}
             local timestamp = os.clock()
 
             while true do
                 local count2 = 0
-                v311 = true
+                v317 = true
 
-                for _, skin in v319 do
-                    if not v320[skin] then
-                        if const v325 = data.Get(skin) then
-                            local v326, v327, v328 = false, false, false
+                for _, skin in v329 do
+                    if not v330[skin] then
+                        if const v335 = data.Get(skin) then
+                            local v336, v337, v338 = false, false, false
 
-                            if weaponIcon.IsFetched(v325.weapon, skin) then
+                            if weaponIcon.IsFetched(v335.weapon, skin) then
                                 if not (count2 < 2) then
-                                    v328 = true
-                                elseif const v329 = v56[skin] then
-                                    if #v329 ~= 0 then
-                                        v327 = true
+                                    v338 = true
+                                elseif const v339 = v57[skin] then
+                                    if #v339 ~= 0 then
+                                        v337 = true
                                     else
-                                        v326 = true
+                                        v336 = true
                                     end
                                 else
-                                    v326 = true
+                                    v336 = true
                                 end
                             else
-                                v328 = true
+                                v338 = true
                             end
 
-                            if v326 then
-                                local v330 = takeIcon(skin)
-                                v330.Parent = nil
-                                v56[skin] = v56[skin] or {}
-                                table.insert(v56[skin], v330)
-                                v327 = true
+                            if v336 then
+                                local v340 = takeIcon(skin)
+                                v340.Parent = nil
+                                v57[skin] = v57[skin] or {}
+                                table.insert(v57[skin], v340)
+                                v337 = true
                             end
 
-                            if v327 then
-                                v320[skin] = true
+                            if v337 then
+                                v330[skin] = true
                                 count2 += 1
                             end
 
-                            if v328 then
-                                v311 = false
+                            if v338 then
+                                v317 = false
                             end
                         else
-                            v320[skin] = true
+                            v330[skin] = true
                         end
                     end
                 end
 
-                local v331, v332, v333 = false, false, false
+                local v341, v342, v343, v344, v345 = false, false, false, false, false
                 local elapsedTime = os.clock() - timestamp
 
-                if v311 then
+                if v317 then
                     if 0.5 <= elapsedTime then
-                        v333 = true
+                        v343 = true
                     else
-                        v331 = true
+                        v341 = true
                     end
                 else
-                    v331 = true
+                    v341 = true
                 end
 
-                if v331 then
+                if v341 then
                     if 1.2 <= elapsedTime then
-                        v333 = true
+                        v343 = true
                     else
                         task.wait()
 
-                        if a309 ~= count then
-                            v332 = true
-                        elseif not v21 then
-                            v332 = true
+                        if a315 ~= count then
+                            v342 = true
+                        elseif not v22 then
+                            v342 = true
                         end
                     end
                 end
 
-                if v332 then
+                if v342 then
                     return
                 end
 
-                if v333 then
-                    v21.shakeAt = nil
-                    v20.crateHolder.Rotation = 0
-                    v20.crateHolder.Position = UDim2.fromScale(0.5, 0.5)
+                if v343 then
+                    v22.shakeAt = nil
+                    v21.crateHolder.Rotation = 0
+                    v21.crateHolder.Position = UDim2.fromScale(0.5, 0.5)
 
-                    if v310 and v310.SetOpen then
-                        v310.SetOpen()
+                    if v316 and v316.SetOpen then
+                        v316.SetOpen()
                     end
 
-                    a9.Sounds.Play("Drop_Open")
-                    v20.flash.BackgroundColor3 = accent
-                    v20.flash.BackgroundTransparency = 0.62
-                    local v335 = {BackgroundTransparency = 1}
-                    ui.Tween(v20.flash, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v335)
-                    v20.ring.ImageColor3 = accent
-                    v20.ring.Position = UDim2.fromScale(0.5, 0.5)
-                    v20.ring.Size = udim2FromOffset(v314.crate * 0.6, v314.crate * 0.6)
-                    v20.ring.ImageTransparency = 0.35
-                    ui.Tween(v20.ring, TweenInfo.new(0.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(760, 760)})
-                    ui.Tween(v20.crateLight, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(v314.crate * 3.8, v314.crate * 3.8)})
-                    local v336 = {Scale = 1.22}
-                    ui.Tween(v20.crateScale, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v336)
-                    ui.Tween(v20.crateHolder, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, 0, 0.5, -24)})
-                    ui.FadeOut(v20.crateHolder, TweenInfo.new(0.22))
+                    a10.Sounds.Play("Drop_Open")
+                    v21.flash.BackgroundColor3 = accent
+                    v21.flash.BackgroundTransparency = 0.62
+                    local v347 = {BackgroundTransparency = 1}
+                    ui.Tween(v21.flash, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v347)
+                    v21.ring.ImageColor3 = accent
+                    v21.ring.Position = UDim2.fromScale(0.5, 0.5)
+                    v21.ring.Size = udim2FromOffset(v320.crate * 0.6, v320.crate * 0.6)
+                    v21.ring.ImageTransparency = 0.35
+                    ui.Tween(v21.ring, TweenInfo.new(0.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(760, 760)})
+                    ui.Tween(v21.crateLight, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {ImageTransparency = 1, Size = udim2FromOffset(v320.crate * 3.8, v320.crate * 3.8)})
+
+                    if v325 then
+                        v325:Open()
+                        task.wait(0.55)
+
+                        if a315 ~= count then
+                            v345 = true
+                        elseif v22 then
+                            v344 = true
+                        else
+                            v345 = true
+                        end
+                    else
+                        v344 = true
+                    end
+                end
+
+                if v344 then
+                    local v348 = {Scale = 1.22}
+                    ui.Tween(v21.crateScale, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v348)
+                    ui.Tween(v21.crateHolder, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, 0, 0.5, -24)})
+                    ui.FadeOut(v21.crateHolder, TweenInfo.new(0.22))
 
                     task.delay(
                         0.28,
                         function()
                             --[[
-                              line: 1068
+                              line: 1101
                               upvalues:
-                                a309 (copy, index: 1)
+                                a315 (copy, index: 1)
                                 count (ref,  index: 2)
-                                v20 (copy, index: 3)
+                                v21 (copy, index: 3)
                                 ui (copy, index: 4)
+                                v325 (copy, index: 5)
                             ]]
-                            if a309 == count then
-                                v20.crateHolder.Visible = false
-                                ui.Unfade(v20.crateHolder)
+                            if a315 == count then
+                                v21.crateHolder.Visible = false
+                                ui.Unfade(v21.crateHolder)
+                            end
+
+                            if v325 then
+                                v325:Destroy()
                             end
                         end
                     )
 
-                    startSpin(a309)
+                    startSpin(a315)
 
+                    return
+                end
+
+                if v345 then
+                    v325:Destroy()
                     return
                 end
             end
         end
 
-        local function finish(a338: boolean)
+        local function finish(a350: boolean)
             --[[
               name: finish
-              line: 1077
+              line: 1113
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 count (ref,  index: 2)
                 skins (copy, index: 3)
                 renderSteppedConnection (ref,  index: 4)
-                v208 (ref,  index: 5)
-                v20 (copy, index: 6)
+                v209 (ref,  index: 5)
+                v21 (copy, index: 6)
                 guiService (copy, index: 7)
                 ui (copy, index: 8)
                 theme (copy, index: 9)
                 weaponIcon (copy, index: 10)
                 clearSlots (copy, index: 11)
-                v56 (copy, index: 12)
+                v57 (copy, index: 12)
             ]]
-            if not v21 then
+            if not v22 then
                 return
             end
 
             count += 1
-            local v339 = v21
-            v21 = nil
+            local v351 = v22
+            v22 = nil
             skins.HoldTickets(nil)
 
             if renderSteppedConnection then
@@ -1550,70 +1636,70 @@ return {
                 renderSteppedConnection = nil
             end
 
-            if v208 then
-                v208()
-                v208 = nil
+            if v209 then
+                v209()
+                v209 = nil
             end
 
-            v20.fx:Clear()
-            v20.crateHolder.Visible = false
+            v21.fx:Clear()
+            v21.crateHolder.Visible = false
             local selectedObject = guiService.SelectedObject
 
-            if selectedObject and selectedObject:IsDescendantOf(v20.sg) then
+            if selectedObject and selectedObject:IsDescendantOf(v21.sg) then
                 guiService.SelectedObject = nil
             end
 
-            ui.Tween(v20.dim, theme.Tween.Close, {BackgroundTransparency = 1})
+            ui.Tween(v21.dim, theme.Tween.Close, {BackgroundTransparency = 1})
 
             task.delay(
                 0.13,
                 function()
                     --[[
-                      line: 1100
+                      line: 1136
                       upvalues:
-                        v21 (ref,  index: 1)
-                        v20 (copy, index: 2)
+                        v22 (ref,  index: 1)
+                        v21 (copy, index: 2)
                         weaponIcon (copy, index: 3)
                         clearSlots (copy, index: 4)
-                        v56 (copy, index: 5)
+                        v57 (copy, index: 5)
                     ]]
-                    if v21 == nil then
-                        v20.sg.Enabled = false
-                        v20.reveal.Visible = false
-                        weaponIcon.Set(v20.revIcon, nil)
+                    if v22 == nil then
+                        v21.sg.Enabled = false
+                        v21.reveal.Visible = false
+                        weaponIcon.Set(v21.revIcon, nil)
                         clearSlots()
 
-                        for _, v342 in v56 do
-                            for _, v344 in v342 do
-                                v344:Destroy()
+                        for _, v354 in v57 do
+                            for _, v356 in v354 do
+                                v356:Destroy()
                             end
                         end
 
-                        table.clear(v56)
+                        table.clear(v57)
                     end
                 end
             )
 
-            if v339.onClose then
-                task.spawn(v339.onClose, a338)
+            if v351.onClose then
+                task.spawn(v351.onClose, a350)
             end
         end
 
         function crateOpen.Play(crateId, result, options)
             --[[
               name: Play
-              line: 1122
+              line: 1158
               upvalues:
                 data (copy, index: 1)
-                v19 (ref,  index: 2)
+                v20 (ref,  index: 2)
                 build (copy, index: 3)
                 skins (copy, index: 4)
-                v21 (ref,  index: 5)
+                v22 (ref,  index: 5)
                 count (ref,  index: 6)
                 makeItems (copy, index: 7)
                 weaponIcon (copy, index: 8)
                 distinct (copy, index: 9)
-                v20 (copy, index: 10)
+                v21 (copy, index: 10)
                 layout (copy, index: 11)
                 colors (copy, index: 12)
                 ui (copy, index: 13)
@@ -1628,80 +1714,80 @@ return {
                 return false
             end
 
-            if not v19 then
+            if not v20 then
                 build()
             end
 
-            local v348 = options or {}
-            local v349 = skins.CrateLook(crateId)
-            local v350 = v348.free and 0 or skins.CratePrice(crateId)
-            local v351 = v21 == nil
+            local v360 = options or {}
+            local v361 = skins.CrateLook(crateId)
+            local v362 = v360.free and 0 or skins.CratePrice(crateId)
+            local v363 = v22 == nil
             count += 1
-            local v352 = count
+            local v364 = count
 
-            if v21 and v21.emitStop then
-                v21.emitStop()
+            if v22 and v22.emitStop then
+                v22.emitStop()
             end
 
-            v21 = v21 or {}
-            v21.emitStop = nil
-            v21.crateId = crateId
-            v21.result = result
-            v21.busy = false
-            v21.shakeAt = nil
-            v21.sweepAt = nil
-            local v353 = v21
-            v353.onClose = v21.onClose or v348.onClose
+            v22 = v22 or {}
+            v22.emitStop = nil
+            v22.crateId = crateId
+            v22.result = result
+            v22.busy = false
+            v22.shakeAt = nil
+            v22.sweepAt = nil
+            local v365 = v22
+            v365.onClose = v22.onClose or v360.onClose
 
-            if type(v348.queue) ~= "table" then
-                if not v348.fromQueue then
-                    v21.queue = nil
+            if type(v360.queue) ~= "table" then
+                if not v360.fromQueue then
+                    v22.queue = nil
                 end
             else
-                v21.queue = table.clone(v348.queue)
-                v21.queueTotal = #v348.queue + 1
+                v22.queue = table.clone(v360.queue)
+                v22.queueTotal = #v360.queue + 1
             end
 
-            v21.items = makeItems(crateId, result.skin)
-            weaponIcon.PreloadSkins((distinct(v21.items)))
-            local v354 = v21
-            local v355 = tonumber(v348.keysBefore) or skins.Tickets() + v350
-            v354.keysShown = math.max(0, v355 - v350)
-            skins.HoldTickets(v21.keysShown)
-            v20.keys.Set(v21.keysShown)
+            v22.items = makeItems(crateId, result.skin)
+            weaponIcon.PreloadSkins((distinct(v22.items)))
+            local v366 = v22
+            local v367 = tonumber(v360.keysBefore) or skins.Tickets() + v362
+            v366.keysShown = math.max(0, v367 - v362)
+            skins.HoldTickets(v22.keysShown)
+            v21.keys.Set(v22.keysShown)
             layout()
-            v20.title.Text = v349.name
-            v20.reveal.Visible = false
-            weaponIcon.Set(v20.revIcon, nil)
-            v20.rays.ImageTransparency = 1
-            v20.rays2.ImageTransparency = 1
-            v20.washGrad.Color = ColorSequence.new(colors.Void, v349.accent:Lerp(colors.Void, 0.55))
-            v20.tint.ImageColor3 = v349.accent
-            v20.tint.ImageTransparency = 0.92
+            v21.title.Text = v361.name
+            v21.reveal.Visible = false
+            weaponIcon.Set(v21.revIcon, nil)
+            v21.rays.ImageTransparency = 1
+            v21.rays2.ImageTransparency = 1
+            v21.washGrad.Color = ColorSequence.new(colors.Void, v361.accent:Lerp(colors.Void, 0.55))
+            v21.tint.ImageColor3 = v361.accent
+            v21.tint.ImageTransparency = 0.92
 
-            if v351 then
-                v20.sg.Enabled = true
-                v20.dim.BackgroundTransparency = 1
-                local v356 = {BackgroundTransparency = 0.2}
-                ui.Tween(v20.dim, TweenInfo.new(0.3), v356)
-                v20.wash.BackgroundTransparency = 1
-                local v357 = {BackgroundTransparency = 0}
-                ui.Tween(v20.wash, TweenInfo.new(0.5), v357)
-                v20.vignette.ImageTransparency = 1
-                local v358 = {ImageTransparency = 0.12}
-                ui.Tween(v20.vignette, TweenInfo.new(0.4), v358)
-                ui.Enter(v20.title, Vector2.new(0, -14), 0)
-                ui.Enter(v20.kicker, Vector2.new(0, -10), 0)
+            if v363 then
+                v21.sg.Enabled = true
+                v21.dim.BackgroundTransparency = 1
+                local v368 = {BackgroundTransparency = 0.2}
+                ui.Tween(v21.dim, TweenInfo.new(0.3), v368)
+                v21.wash.BackgroundTransparency = 1
+                local v369 = {BackgroundTransparency = 0}
+                ui.Tween(v21.wash, TweenInfo.new(0.5), v369)
+                v21.vignette.ImageTransparency = 1
+                local v370 = {ImageTransparency = 0.12}
+                ui.Tween(v21.vignette, TweenInfo.new(0.4), v370)
+                ui.Enter(v21.title, Vector2.new(0, -14), 0)
+                ui.Enter(v21.kicker, Vector2.new(0, -10), 0)
                 bindKeys()
                 renderSteppedConnection = runService.RenderStepped:Connect(onRender)
-                v20.reel.Visible = false
-                v20.pointer.Visible = false
-                v21.phase = "intro"
-                v20.skip.Visible = false
-                task.spawn(intro, v352)
+                v21.reel.Visible = false
+                v21.pointer.Visible = false
+                v22.phase = "intro"
+                v21.skip.Visible = false
+                task.spawn(intro, v364)
             else
-                v20.crateHolder.Visible = false
-                startSpin(v352)
+                v21.crateHolder.Visible = false
+                startSpin(v364)
             end
 
             return true
@@ -1710,42 +1796,42 @@ return {
         function crateOpen.IsPlaying()
             --[[
               name: IsPlaying
-              line: 1194
+              line: 1230
               upvalues:
-                v21 (ref, index: 1)
+                v22 (ref, index: 1)
             ]]
-            return v21 ~= nil
+            return v22 ~= nil
         end
 
         function crateOpen.Skip()
             --[[
               name: Skip
-              line: 1197
+              line: 1233
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 reelX (copy, index: 2)
-                a9 (copy, index: 3)
+                a10 (copy, index: 3)
             ]]
-            if not v21 or v21.phase ~= "spin" then
+            if not v22 or v22.phase ~= "spin" then
                 return
             end
 
-            local at = os.clock() - v21.spinAt
-            local seg = v21.seg
+            local at = os.clock() - v22.spinAt
+            local seg = v22.seg
 
             if (seg.at + seg.dur) - 0.5 <= at then
                 return
             end
 
             local from = reelX(at)
-            v21.seg = {dur = 0.45, at = at, from = from, to = seg.to}
-            a9.Sounds.Play("Whoosh")
+            v22.seg = {dur = 0.45, at = at, from = from, to = seg.to}
+            a10.Sounds.Play("Whoosh")
         end
 
         function crateOpen.Stop()
             --[[
               name: Stop
-              line: 1211
+              line: 1247
               upvalues:
                 finish (copy, index: 1)
             ]]
@@ -1755,21 +1841,21 @@ return {
         function crateOpen.Back()
             --[[
               name: Back
-              line: 1215
+              line: 1251
               upvalues:
-                v21 (ref,  index: 1)
+                v22 (ref,  index: 1)
                 crateOpen (copy, index: 2)
-                a9 (copy, index: 3)
+                a10 (copy, index: 3)
                 finish (copy, index: 4)
             ]]
-            if not v21 then
+            if not v22 then
                 return false
             end
 
-            if v21.phase == "spin" then
+            if v22.phase == "spin" then
                 crateOpen.Skip()
-            elseif v21.phase == "reveal" then
-                a9.Sounds.Play("Close")
+            elseif v22.phase == "reveal" then
+                a10.Sounds.Play("Close")
                 finish(false)
             end
 
@@ -1779,31 +1865,31 @@ return {
         function crateOpen.Select()
             --[[
               name: Select
-              line: 1227
+              line: 1263
               upvalues:
-                v21 (ref,  index: 1)
-                v20 (copy, index: 2)
+                v22 (ref,  index: 1)
+                v21 (copy, index: 2)
             ]]
-            if not v21 or v21.phase ~= "reveal" then
+            if not v22 or v22.phase ~= "reveal" then
                 return nil
             end
 
-            if v20.equip.Enabled then
-                return v20.equip.Instance
+            if v21.equip.Enabled then
+                return v21.equip.Instance
             end
 
-            return v20.again.Instance
+            return v21.again.Instance
         end
 
         local function wire()
             --[[
               name: wire
-              line: 1235
+              line: 1271
               upvalues:
-                v20 (copy, index: 1)
-                v21 (ref,  index: 2)
+                v21 (copy, index: 1)
+                v22 (ref,  index: 2)
                 crateOpen (copy, index: 3)
-                a9 (copy, index: 4)
+                a10 (copy, index: 4)
                 finish (copy, index: 5)
                 data (copy, index: 6)
                 paintButtons (copy, index: 7)
@@ -1811,37 +1897,37 @@ return {
                 ui (copy, index: 9)
                 count (ref,  index: 10)
             ]]
-            v20.catcher.Activated:Connect(
+            v21.catcher.Activated:Connect(
                 function()
                     --[[
-                      line: 1236
+                      line: 1272
                       upvalues:
-                        v21 (ref,  index: 1)
+                        v22 (ref,  index: 1)
                         crateOpen (copy, index: 2)
                     ]]
-                    if v21 and v21.phase == "spin" then
+                    if v22 and v22.phase == "spin" then
                         crateOpen.Skip()
                     end
                 end
             )
 
-            v20.skip.Activated:Connect(
+            v21.skip.Activated:Connect(
                 function()
                     --[[
-                      line: 1241
+                      line: 1277
                       upvalues:
-                        a9 (copy, index: 1)
+                        a10 (copy, index: 1)
                         crateOpen (copy, index: 2)
                     ]]
-                    a9.Sounds.Play("Click")
+                    a10.Sounds.Play("Click")
                     crateOpen.Skip()
                 end
             )
 
-            v20.done.Activated:Connect(
+            v21.done.Activated:Connect(
                 function()
                     --[[
-                      line: 1245
+                      line: 1281
                       upvalues:
                         finish (copy, index: 1)
                     ]]
@@ -1849,151 +1935,158 @@ return {
                 end
             )
 
-            v20.equip.Activated:Connect(
+            v21.equip.Activated:Connect(
                 function()
                     --[[
-                      line: 1248
+                      line: 1284
                       upvalues:
-                        v21 (ref,  index: 1)
+                        v22 (ref,  index: 1)
                         data (copy, index: 2)
                         paintButtons (copy, index: 3)
                         skins (copy, index: 4)
-                        a9 (copy, index: 5)
+                        a10 (copy, index: 5)
                         ui (copy, index: 6)
-                        v20 (copy, index: 7)
+                        v21 (copy, index: 7)
                     ]]
-                    if not v21 or v21.busy then
+                    if not v22 or v22.busy then
                         return
                     end
 
-                    local v363 = data.Get(v21.result.skin)
-                    if not v363 then
+                    local v375 = data.Get(v22.result.skin)
+                    if not v375 then
                         return
                     end
 
-                    v21.busy = true
+                    v22.busy = true
                     paintButtons()
-                    local v364, v365 = skins.Equip(v363.weapon, v363.id)
+                    local v376, v377 = skins.Equip(v375.weapon, v375.id)
 
-                    if v21 then
-                        v21.busy = false
+                    if v22 then
+                        v22.busy = false
                     end
 
-                    if v364 then
-                        a9.Sounds.Play("Equip")
-                        ui.Bump(v20.equip.Instance, 0.08)
+                    if v376 then
+                        a10.Sounds.Play("Equip")
+                        ui.Bump(v21.equip.Instance, 0.08)
                     else
-                        a9.Sounds.Play("Error")
-                        ui.Shake(v20.equip.Instance, 6)
-                        a9.Toast(v365 or "Couldn't equip that", "error")
+                        a10.Sounds.Play("Error")
+                        ui.Shake(v21.equip.Instance, 6)
+                        a10.Toast(v377 or "Couldn't equip that", "error")
                     end
 
                     paintButtons()
                 end
             )
 
-            v20.again.Activated:Connect(
+            v21.again.Activated:Connect(
                 function()
                     --[[
-                      line: 1272
+                      line: 1308
                       upvalues:
-                        v21 (ref,  index: 1)
-                        a9 (copy, index: 2)
+                        v22 (ref,  index: 1)
+                        a10 (copy, index: 2)
                         count (ref,  index: 3)
                         ui (copy, index: 4)
-                        v20 (copy, index: 5)
+                        v21 (copy, index: 5)
                         crateOpen (copy, index: 6)
                         skins (copy, index: 7)
-                        finish (copy, index: 8)
-                        paintButtons (copy, index: 9)
+                        data (copy, index: 8)
+                        finish (copy, index: 9)
+                        paintButtons (copy, index: 10)
                     ]]
-                    if not v21 or v21.busy then
+                    if not v22 or v22.busy then
                         return
                     end
 
-                    if v21.queue and 0 < #v21.queue then
-                        local removedValue = table.remove(v21.queue, 1)
-                        a9.Sounds.Play("Click")
-                        local v367 = count
-                        ui.FadeOut(v20.reveal, TweenInfo.new(0.18))
-                        local v368 = {ImageTransparency = 1}
-                        ui.Tween(v20.rays, TweenInfo.new(0.2), v368)
-                        local v369 = {ImageTransparency = 1}
-                        ui.Tween(v20.rays2, TweenInfo.new(0.2), v369)
+                    if v22.queue and 0 < #v22.queue then
+                        local removedValue = table.remove(v22.queue, 1)
+                        a10.Sounds.Play("Click")
+                        local v379 = count
+                        ui.FadeOut(v21.reveal, TweenInfo.new(0.18))
+                        local v380 = {ImageTransparency = 1}
+                        ui.Tween(v21.rays, TweenInfo.new(0.2), v380)
+                        local v381 = {ImageTransparency = 1}
+                        ui.Tween(v21.rays2, TweenInfo.new(0.2), v381)
                         task.wait(0.2)
 
-                        if v367 ~= count or not v21 then
+                        if v379 ~= count or not v22 then
                             return
                         end
 
-                        crateOpen.Play(v21.crateId, removedValue, {free = true, fromQueue = true})
+                        crateOpen.Play(v22.crateId, removedValue, {free = true, fromQueue = true})
 
                         return
                     end
 
-                    local v370 = skins.CratePrice(v21.crateId)
+                    local free = 0 < skins.FreeOpens(v22.crateId)
 
-                    if skins.Tickets() < v370 then
-                        if a9.MenuManager.Has("Quests") then
-                            a9.Sounds.Play("Click")
+                    if data.RobuxOnly(v22.crateId) and not free then
+                        return
+                    end
+
+                    local v383 = skins.CratePrice(v22.crateId)
+
+                    if not free and skins.Tickets() < v383 then
+                        if a10.MenuManager.Has("Quests") then
+                            a10.Sounds.Play("Click")
                             finish(true)
 
                             return
                         end
 
-                        a9.Sounds.Play("Error")
-                        ui.Shake(v20.again.Instance, 6)
-                        a9.Toast(string.format("You need %d more tickets", v370 - skins.Tickets()), "warning")
+                        a10.Sounds.Play("Error")
+                        ui.Shake(v21.again.Instance, 6)
+                        a10.Toast(string.format("You need %d more tickets", v383 - skins.Tickets()), "warning")
 
                         return
                     end
 
-                    v21.busy = true
+                    v22.busy = true
                     paintButtons()
                     local keysBefore = skins.Tickets()
-                    local v372, v373 = skins.Open(v21.crateId)
+                    local v385, v386 = skins.Open(v22.crateId)
 
-                    if not v21 then
+                    if not v22 then
                         return
                     end
 
-                    v21.busy = false
+                    v22.busy = false
 
-                    if not v372 then
-                        a9.Sounds.Play("Error")
-                        ui.Shake(v20.again.Instance, 6)
-                        a9.Toast(tostring(v373), "error")
+                    if not v385 then
+                        a10.Sounds.Play("Error")
+                        ui.Shake(v21.again.Instance, 6)
+                        a10.Toast(tostring(v386), "error")
                         paintButtons()
 
                         return
                     end
 
-                    a9.Sounds.Play("Click")
-                    local v374 = count
-                    ui.FadeOut(v20.reveal, TweenInfo.new(0.18))
-                    local v375 = {ImageTransparency = 1}
-                    ui.Tween(v20.rays, TweenInfo.new(0.2), v375)
-                    local v376 = {ImageTransparency = 1}
-                    ui.Tween(v20.rays2, TweenInfo.new(0.2), v376)
+                    a10.Sounds.Play("Click")
+                    local v387 = count
+                    ui.FadeOut(v21.reveal, TweenInfo.new(0.18))
+                    local v388 = {ImageTransparency = 1}
+                    ui.Tween(v21.rays, TweenInfo.new(0.2), v388)
+                    local v389 = {ImageTransparency = 1}
+                    ui.Tween(v21.rays2, TweenInfo.new(0.2), v389)
                     task.wait(0.2)
 
-                    if v374 ~= count or not v21 then
+                    if v387 ~= count or not v22 then
                         return
                     end
 
-                    crateOpen.Play(v21.crateId, v373, {keysBefore = keysBefore})
+                    crateOpen.Play(v22.crateId, v386, {keysBefore = keysBefore, free = free})
                 end
             )
 
             skins.Changed:Connect(
                 function()
                     --[[
-                      line: 1331
+                      line: 1371
                       upvalues:
-                        v21 (ref,  index: 1)
+                        v22 (ref,  index: 1)
                         paintButtons (copy, index: 2)
                     ]]
-                    if v21 and v21.phase == "reveal" then
+                    if v22 and v22.phase == "reveal" then
                         paintButtons()
                     end
                 end
@@ -2002,176 +2095,176 @@ return {
 
         local play = crateOpen.Play
 
-        crateOpen.Play = function(a378, a379, a380)
+        crateOpen.Play = function(a391, a392, a393)
             --[[
-              line: 1340
+              line: 1380
               upvalues:
-                v19 (ref,  index: 1)
+                v20 (ref,  index: 1)
                 play (copy, index: 2)
                 wire (copy, index: 3)
             ]]
-            local v381 = v19
-            local v382 = play(a378, a379, a380)
+            local v394 = v20
+            local v395 = play(a391, a392, a393)
 
-            if v19 and not v381 then
+            if v20 and not v394 then
                 wire()
             end
 
-            return v382
+            return v395
         end
 
         ui.LayoutChanged:Connect(
             function()
                 --[[
-                  line: 1348
+                  line: 1388
                   upvalues:
-                    v19 (ref,  index: 1)
-                    v21 (ref,  index: 2)
+                    v20 (ref,  index: 1)
+                    v22 (ref,  index: 2)
                     layout (copy, index: 3)
                 ]]
-                if v19 and v21 then
+                if v20 and v22 then
                     layout()
                 end
             end
         )
 
-        a9.Debug.crateOpen = function(a383, a384, a385)
+        a10.Debug.crateOpen = function(a396, a397, a398)
             --[[
-              line: 1356
+              line: 1396
               upvalues:
                 data (copy, index: 1)
                 crateOpen (copy, index: 2)
                 Wallet (copy, index: 3)
                 skins (copy, index: 4)
-                v19 (ref,  index: 5)
-                v20 (copy, index: 6)
-                v21 (ref,  index: 7)
-                v55 (copy, index: 8)
+                v20 (ref,  index: 5)
+                v21 (copy, index: 6)
+                v22 (ref,  index: 7)
+                v56 (copy, index: 8)
                 count2 (ref,  index: 9)
             ]]
             local viewports
             local x
 
-            if a383 == "play" then
+            if a396 == "play" then
                 local skin
 
-                if type(a384) ~= "string" then
+                if type(a397) ~= "string" then
                     skin = "musket_frostbite"
                 else
-                    skin = a384
+                    skin = a397
                 end
 
-                local v389 = data.Get(skin)
+                local v402 = data.Get(skin)
                 local play = crateOpen.Play
-                local v391 = if v389 and v389.crate then v389.crate else "longnight"
+                local v404 = if v402 and v402.crate then v402.crate else "longnight"
                 local refund
-                local v393 = {refundKind = "tickets", skin = skin, rarity = v389 and v389.rarity, duplicate = a385 == true}
+                local v406 = {refundKind = "tickets", skin = skin, rarity = v402 and v402.rarity, duplicate = a398 == true}
 
-                if a385 ~= true then
+                if a398 ~= true then
                     refund = 0
                 else
                     local duplicateTickets = Wallet.DUPLICATE_TICKETS
-                    local rarity = v389 and v389.rarity or "common"
+                    local rarity = v402 and v402.rarity or "common"
                     refund = duplicateTickets[rarity] or 1
                 end
 
-                v393.refund = refund
-                v393.tickets = skins.Tickets()
-                play(v391, v393, {free = true})
-            elseif a383 == "play3" then
-                local v396
+                v406.refund = refund
+                v406.tickets = skins.Tickets()
+                play(v404, v406, {free = true})
+            elseif a396 == "play3" then
+                local v409
                 local crate = data.Crate
 
-                if type(a384) ~= "string" then
-                    v396 = "longnight"
+                if type(a397) ~= "string" then
+                    v409 = "longnight"
                 else
-                    v396 = a384
+                    v409 = a397
                 end
 
-                local v398 = crate(v396)
+                local v411 = crate(v409)
 
-                if v398 and 0 < #v398.skins then
+                if v411 and 0 < #v411.skins then
                     local random = Random.new()
                     local queue = {}
 
                     for index = 1, 3 do
                         local refund
-                        local skin = data.Roll(v398.id, random)
-                        local v404 = data.Get(skin)
-                        local v405 = {refundKind = "tickets", skin = skin, rarity = v404 and v404.rarity, duplicate = index == 3}
+                        local skin = data.Roll(v411.id, random)
+                        local v417 = data.Get(skin)
+                        local v418 = {refundKind = "tickets", skin = skin, rarity = v417 and v417.rarity, duplicate = index == 3}
 
                         if index == 3 then
                             local duplicateTickets = Wallet.DUPLICATE_TICKETS
-                            local rarity = v404 and v404.rarity or "common"
+                            local rarity = v417 and v417.rarity or "common"
                             refund = duplicateTickets[rarity] or 1
                         else
                             refund = 0
                         end
 
-                        v405.refund = refund
-                        queue[index] = v405
+                        v418.refund = refund
+                        queue[index] = v418
                     end
 
                     local removedValue = table.remove(queue, 1)
-                    crateOpen.Play(v398.id, removedValue, {free = true, queue = queue})
+                    crateOpen.Play(v411.id, removedValue, {free = true, queue = queue})
                 end
-            elseif a383 == "skip" then
+            elseif a396 == "skip" then
                 crateOpen.Skip()
-            elseif a383 == "stop" then
+            elseif a396 == "stop" then
                 crateOpen.Stop()
-            elseif a383 == "back" then
+            elseif a396 == "back" then
                 crateOpen.Back()
-            elseif v19 and (a383 == "equip" or a383 == "again" or a383 == "done") then
-                local v409
+            elseif v20 and (a396 == "equip" or a396 == "again" or a396 == "done") then
+                local v422
 
-                if a383 ~= "equip" then
-                    v409 = if a383 == "again" then v20.again else v20.done
+                if a396 ~= "equip" then
+                    v422 = if a396 == "again" then v21.again else v21.done
                 else
-                    v409 = v20.equip
+                    v422 = v21.equip
                 end
 
-                if v409.Enabled then
-                    v409.Activated:Fire()
+                if v422.Enabled then
+                    v422.Activated:Fire()
                 end
             end
 
-            local v410 = 0
+            local v423 = 0
 
-            if v19 then
-                viewports = v410
+            if v20 then
+                viewports = v423
 
-                for _, descendant in v20.sg:GetDescendants() do
+                for _, descendant in v21.sg:GetDescendants() do
                     if descendant:IsA("ViewportFrame") then
                         viewports += 1
                     end
                 end
             else
-                viewports = v410
+                viewports = v423
             end
 
-            local v413 = {}
-            local playing = v21 ~= nil
-            v413.playing = playing
-            local phase = v21 and v21.phase or false
-            v413.phase = phase
-            v413.skin = v21 and v21.result.skin or false
+            local v426 = {}
+            local playing = v22 ~= nil
+            v426.playing = playing
+            local phase = v22 and v22.phase or false
+            v426.phase = phase
+            v426.skin = v22 and v22.result.skin or false
 
-            if not v21 or not v21.x then
+            if not v22 or not v22.x then
                 x = false
             else
-                x = math.floor(v21.x)
+                x = math.floor(v22.x)
                 x = x or false
             end
 
-            v413.x = x
-            v413.slots = #v55
-            v413.iconsBuilt = count2
-            v413.viewports = viewports
-            v413.equip = v19 and v20.equip.Label.Text or false
-            v413.again = v19 and v20.again.Label.Text or false
-            v413.keysShown = v19 and v20.keys.Label.Text or false
+            v426.x = x
+            v426.slots = #v56
+            v426.iconsBuilt = count2
+            v426.viewports = viewports
+            v426.equip = v20 and v21.equip.Label.Text or false
+            v426.again = v20 and v21.again.Label.Text or false
+            v426.keysShown = v20 and v21.keys.Label.Text or false
 
-            return v413
+            return v426
         end
     end)
 }

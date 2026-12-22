@@ -1,9 +1,9 @@
 local collectionService = game:GetService("CollectionService")
 local players = game:GetService("Players")
 local runService = game:GetService("RunService")
-local userInputService = game:GetService("UserInputService")
 local workspace = game:GetService("Workspace")
 local Fighters = require(script.Parent:WaitForChild("Fighters"))
+local InputMode = require(script.Parent.Parent:WaitForChild("InputMode"))
 local v7 = {
     TOUCH = {
         ranged = {radius = 3, minDeg = 4.5, maxDeg = 12, friction = 0.5, track = 0.5, trackPitch = 0.3, pull = 0.15, range = 320},
@@ -106,7 +106,7 @@ local function inputKind()
       line: 127
       upvalues:
         v13 (ref,  index: 1)
-        userInputService (copy, index: 2)
+        InputMode (copy, index: 2)
     ]]
     if v13 ~= nil then
         if v13 == "mouse" then
@@ -116,17 +116,13 @@ local function inputKind()
         return v13
     end
 
-    local preferredInput = userInputService.PreferredInput
+    local v42 = InputMode.Get()
 
-    if preferredInput == Enum.PreferredInput.Touch then
-        return "touch"
+    if v42 ~= "touch" and v42 ~= "gamepad" then
+        return nil
     end
 
-    if preferredInput == Enum.PreferredInput.Gamepad then
-        return "gamepad"
-    end
-
-    return nil
+    return v42
 end
 
 local function isEnemy(a44, character: Model?)
@@ -506,7 +502,7 @@ function v7.Apply(a145, a146, a147, a148, a149, a150, filterDescendantsInstances
         v30 (ref,  index: 8)
         v35 (copy, index: 9)
         v13 (ref,  index: 10)
-        userInputService (copy, index: 11)
+        InputMode (copy, index: 11)
         localPlayer (copy, index: 12)
         workspace (copy, index: 13)
         enabled2 (ref,  index: 14)
@@ -562,10 +558,8 @@ function v7.Apply(a145, a146, a147, a148, a149, a150, filterDescendantsInstances
     end
 
     if v13 == nil then
-        local preferredInput = userInputService.PreferredInput
-        v156 = preferredInput == Enum.PreferredInput.Touch and "touch"
-            or preferredInput == Enum.PreferredInput.Gamepad and "gamepad"
-            or nil
+        local v163 = InputMode.Get()
+        v156 = if v163 ~= "touch" and v163 ~= "gamepad" then nil else v163
     else
         v156 = if v13 == "mouse" then nil else v13
     end
@@ -732,7 +726,7 @@ function v7.Shot(filterDescendantsInstances, a209, a210, a211, a212, a213)
       line: 458
       upvalues:
         v13 (ref,  index: 1)
-        userInputService (copy, index: 2)
+        InputMode (copy, index: 2)
         localPlayer (copy, index: 3)
         workspace (copy, index: 4)
         enabled2 (ref,  index: 5)
@@ -747,10 +741,8 @@ function v7.Shot(filterDescendantsInstances, a209, a210, a211, a212, a213)
     local instance
 
     if v13 == nil then
-        local preferredInput = userInputService.PreferredInput
-        input = preferredInput == Enum.PreferredInput.Touch and "touch"
-            or preferredInput == Enum.PreferredInput.Gamepad and "gamepad"
-            or nil
+        local v216 = InputMode.Get()
+        input = if v216 ~= "touch" and v216 ~= "gamepad" then nil else v216
     else
         input = if v13 == "mouse" then nil else v13
     end
@@ -819,15 +811,13 @@ function v7.IsAssistedInput()
       line: 499
       upvalues:
         v13 (ref,  index: 1)
-        userInputService (copy, index: 2)
+        InputMode (copy, index: 2)
     ]]
     local v235
 
     if v13 == nil then
-        local preferredInput = userInputService.PreferredInput
-        v235 = preferredInput == Enum.PreferredInput.Touch and "touch"
-            or preferredInput == Enum.PreferredInput.Gamepad and "gamepad"
-            or nil
+        local v236 = InputMode.Get()
+        v235 = if v236 ~= "touch" and v236 ~= "gamepad" then nil else v236
     else
         v235 = if v13 == "mouse" then nil else v13
     end
@@ -841,7 +831,7 @@ function v7.InputKind()
       line: 503
       upvalues:
         v13 (ref,  index: 1)
-        userInputService (copy, index: 2)
+        InputMode (copy, index: 2)
     ]]
     if v13 ~= nil then
         if v13 == "mouse" then
@@ -851,17 +841,13 @@ function v7.InputKind()
         return v13
     end
 
-    local preferredInput = userInputService.PreferredInput
+    local v237 = InputMode.Get()
 
-    if preferredInput == Enum.PreferredInput.Touch then
-        return "touch"
+    if v237 ~= "touch" and v237 ~= "gamepad" then
+        return nil
     end
 
-    if preferredInput == Enum.PreferredInput.Gamepad then
-        return "gamepad"
-    end
-
-    return nil
+    return v237
 end
 
 function v7.SetEnabled(enabled)
@@ -947,7 +933,7 @@ function v7.Debug(a240, a241, a242, a243)
         v7 (copy, index: 1)
         enabled2 (ref,  index: 2)
         v13 (ref,  index: 3)
-        userInputService (copy, index: 4)
+        InputMode (copy, index: 4)
         injectLeft (ref,  index: 5)
         v35 (copy, index: 6)
         isStudio (copy, index: 7)
@@ -960,10 +946,8 @@ function v7.Debug(a240, a241, a242, a243)
         v245.forced = v13 or false
 
         if v13 == nil then
-            local preferredInput = userInputService.PreferredInput
-            v244 = preferredInput == Enum.PreferredInput.Touch and "touch"
-                or preferredInput == Enum.PreferredInput.Gamepad and "gamepad"
-                or nil
+            local v246 = InputMode.Get()
+            v244 = if v246 ~= "touch" and v246 ~= "gamepad" then nil else v246
         else
             v244 = if v13 == "mouse" then nil else v13
         end

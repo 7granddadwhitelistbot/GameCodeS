@@ -11,11 +11,11 @@ local v5 = {
     OVERFLOW_TICKET_SHARDS = 90,
     VETERAN = {share = 0.25, perTicket = 60, cap = 50},
     LEGACY_FANGS_PER_TICKET = 60,
-    WHEEL = {perWeek = 5, segments = {{id = "t1", kind = "tickets", amount = 1, chance = 0.3}, {id = "s15", kind = "shards", amount = 15, chance = 0.25}, {id = "t2", kind = "tickets", amount = 2, chance = 0.1}, {id = "t1b", kind = "tickets", amount = 1, chance = 0.1}, {id = "s30", kind = "shards", amount = 30, chance = 0.2}, {id = "t5", kind = "tickets", amount = 5, chance = 0.05}}},
+    WHEEL = {perWeek = 5, segments = {{id = "t1", kind = "tickets", amount = 1, chance = 0.3}, {id = "s15", kind = "shards", amount = 15, chance = 0.25}, {id = "t3", kind = "tickets", amount = 3, chance = 0.1}, {id = "t4", kind = "tickets", amount = 4, chance = 0.1}, {id = "s30", kind = "shards", amount = 30, chance = 0.2}, {id = "t8", kind = "tickets", amount = 8, chance = 0.05}}},
     Day = (function(a6)
         --[[
           name: Day
-          line: 65
+          line: 66
         ]]
         return (math.floor(a6 / 86400))
     end)
@@ -24,7 +24,7 @@ local v5 = {
 function v5.DayEndsAt(a7)
     --[[
       name: DayEndsAt
-      line: 68
+      line: 69
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -34,7 +34,7 @@ end
 function v5.Week(a8)
     --[[
       name: Week
-      line: 72
+      line: 73
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -44,7 +44,7 @@ end
 function v5.WeekEndsAt(a9)
     --[[
       name: WeekEndsAt
-      line: 75
+      line: 76
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -54,7 +54,7 @@ end
 function v5.CrateKey(a10, a11)
     --[[
       name: CrateKey
-      line: 80
+      line: 81
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -68,7 +68,7 @@ end
 function v5.CrateOfKey(text: string)
     --[[
       name: CrateOfKey
-      line: 83
+      line: 84
     ]]
     if type(text) ~= "string" or string.sub(text, 1, 6) ~= "crate_" then
         return nil, 0
@@ -88,7 +88,7 @@ end
 function v5.Invested(a17)
     --[[
       name: Invested
-      line: 97
+      line: 98
       upvalues:
         Shards (copy, index: 1)
         Unlocks (copy, index: 2)
@@ -115,7 +115,7 @@ end
 function v5.VeteranTickets(a23)
     --[[
       name: VeteranTickets
-      line: 112
+      line: 113
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -126,7 +126,7 @@ end
 function v5.DropTicketChance(a25, a26)
     --[[
       name: DropTicketChance
-      line: 118
+      line: 119
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -139,7 +139,7 @@ end
 function v5.TicketRoll(a29: number, a30)
     --[[
       name: TicketRoll
-      line: 123
+      line: 124
     ]]
     local v31
 
@@ -161,7 +161,7 @@ end
 function v5.WheelRoll(a33)
     --[[
       name: WheelRoll
-      line: 132
+      line: 133
       upvalues:
         v5 (copy, index: 1)
     ]]
@@ -182,7 +182,7 @@ end
 function v5.WheelOdds()
     --[[
       name: WheelOdds
-      line: 143
+      line: 144
       upvalues:
         v5 (copy, index: 1)
     ]]

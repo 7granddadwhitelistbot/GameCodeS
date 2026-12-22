@@ -7,8 +7,9 @@ local userInputService = game:GetService("UserInputService")
 local Camera = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Camera"))
 local TouchStart = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("TouchStart"))
 local Loc = require(replicatedStorage.Shared:WaitForChild("Loc"))
+local InputMode = require(replicatedStorage.Shared:WaitForChild("InputMode"))
 local Movement = require(script.Parent:WaitForChild("Movement"))
-local v11 = {}
+local v12 = {}
 local localPlayer = players.LocalPlayer
 local backgroundColor3 = Color3.fromRGB(18, 20, 26)
 local color3 = Color3.fromRGB(36, 40, 50)
@@ -20,15 +21,15 @@ local frame = nil
 local button = nil
 local button2 = nil
 local button3 = nil
-local v23 = false
 local v24 = false
+local v25 = false
 local frozen = false
-local v26 = {Spectate = true, FreeCursor = true}
+local v27 = {Spectate = true, FreeCursor = true}
 
 local function makeButton(parent: Frame, name: string, text: string)
     --[[
       name: makeButton
-      line: 68
+      line: 69
       upvalues:
         backgroundColor3 (copy, index: 1)
         color33 (copy, index: 2)
@@ -64,10 +65,10 @@ local function makeButton(parent: Frame, name: string, text: string)
     return parent2
 end
 
-local function setPressed(pressed: TextButton?, a36: boolean)
+local function setPressed(pressed: TextButton?, a37: boolean)
     --[[
       name: setPressed
-      line: 97
+      line: 98
       upvalues:
         color3 (copy, index: 1)
         backgroundColor3 (copy, index: 2)
@@ -76,50 +77,50 @@ local function setPressed(pressed: TextButton?, a36: boolean)
         frozen (ref,  index: 5)
         tweenService (copy, index: 6)
     ]]
-    pressed.BackgroundColor3 = if a36 then color3 else backgroundColor3
-    pressed.BackgroundTransparency = a36 and 0.12 or 0.3
+    pressed.BackgroundColor3 = if a37 then color3 else backgroundColor3
+    pressed.BackgroundTransparency = a37 and 0.12 or 0.3
 
     if const uiStroke = pressed:FindFirstChildOfClass("UIStroke") then
-        uiStroke.Color = if a36 then color32 else color33
-        uiStroke.Thickness = a36 and 3 or 2
-        uiStroke.Transparency = a36 and 0 or frozen and 0.92 or 0.8
+        uiStroke.Color = if a37 then color32 else color33
+        uiStroke.Thickness = a37 and 3 or 2
+        uiStroke.Transparency = a37 and 0 or frozen and 0.92 or 0.8
     end
 
     if const uiScale = pressed:FindFirstChildOfClass("UIScale") then
         local scale
-        local v40 = TweenInfo.new
-        local v41 = a36 and 0.06 or 0.12
-        v40 = v40(v41, Enum.EasingStyle.Quad)
+        local v41 = TweenInfo.new
+        local v42 = a37 and 0.06 or 0.12
+        v41 = v41(v42, Enum.EasingStyle.Quad)
         local propertyTable = {}
 
-        if a36 then
+        if a37 then
             scale = 0.92
         else
             scale = 1
         end
 
         propertyTable.Scale = scale
-        tweenService:Create(uiScale, v40, propertyTable):Play()
+        tweenService:Create(uiScale, v41, propertyTable):Play()
     end
 end
 
 local function bindHold(button: TextButton?, callback, callback2)
     --[[
       name: bindHold
-      line: 113
+      line: 114
       upvalues:
         setPressed (copy, index: 1)
         TouchStart (copy, index: 2)
         userInputService (copy, index: 3)
     ]]
-    local inputObject = nil
+    local v48 = nil
 
     button.InputBegan:Connect(
-        function(input: InputObject)
+        function(input)
             --[[
-              line: 115
+              line: 116
               upvalues:
-                inputObject (ref,  index: 1)
+                v48 (ref,  index: 1)
                 setPressed (copy, index: 2)
                 button (copy, index: 3)
                 callback2 (copy, index: 4)
@@ -132,22 +133,22 @@ local function bindHold(button: TextButton?, callback, callback2)
                 return
             end
 
-            local inputObject2 = inputObject
+            local v51 = v48
 
-            if inputObject2
-                and inputObject2.UserInputState ~= Enum.UserInputState.Begin
-                and inputObject2.UserInputState ~= Enum.UserInputState.Change
+            if v51
+                and v51.UserInputState ~= Enum.UserInputState.Begin
+                and v51.UserInputState ~= Enum.UserInputState.Change
             then
-                inputObject = nil
+                v48 = nil
                 setPressed(button, false)
                 callback2()
             end
 
-            if inputObject or not TouchStart.BeganOn(button, input) then
+            if v48 or not TouchStart.BeganOn(button, input) then
                 return
             end
 
-            inputObject = input
+            v48 = input
             setPressed(button, true)
             callback()
         end
@@ -156,15 +157,15 @@ local function bindHold(button: TextButton?, callback, callback2)
     userInputService.InputEnded:Connect(
         function(input: InputObject)
             --[[
-              line: 135
+              line: 136
               upvalues:
-                inputObject (ref,  index: 1)
+                v48 (ref,  index: 1)
                 setPressed (copy, index: 2)
                 button (copy, index: 3)
                 callback2 (copy, index: 4)
             ]]
-            if input == inputObject then
-                inputObject = nil
+            if input == v48 then
+                v48 = nil
                 setPressed(button, false)
                 callback2()
             end
@@ -174,15 +175,15 @@ local function bindHold(button: TextButton?, callback, callback2)
     button:GetPropertyChangedSignal("Visible"):Connect(
         function()
             --[[
-              line: 143
+              line: 144
               upvalues:
                 button (copy, index: 1)
-                inputObject (ref,  index: 2)
+                v48 (ref,  index: 2)
                 setPressed (copy, index: 3)
                 callback2 (copy, index: 4)
             ]]
-            if not button.Visible and inputObject then
-                inputObject = nil
+            if not button.Visible and v48 then
+                v48 = nil
                 setPressed(button, false)
                 callback2()
             end
@@ -193,7 +194,7 @@ end
 local function readOverride(screenGui: ScreenGui?, name: string, absoluteSize: Vector2, offset: number)
     --[[
       name: readOverride
-      line: 156
+      line: 157
     ]]
     local text = screenGui:GetAttribute("Override_" .. name)
 
@@ -201,20 +202,20 @@ local function readOverride(screenGui: ScreenGui?, name: string, absoluteSize: V
         return nil, nil
     end
 
-    local v58, v59, v60 = string.match(text, "^(%-?%d+),(%-?%d+),(%d+)$")
-    if not v58 then
+    local v59, v60, v61 = string.match(text, "^(%-?%d+),(%-?%d+),(%d+)$")
+    if not v59 then
         return nil, nil
     end
 
-    local flooredValue = math.floor(((tonumber(v60) / 1000) * offset) + 0.5)
+    local flooredValue = math.floor(((tonumber(v61) / 1000) * offset) + 0.5)
 
-    return UDim2.fromOffset((tonumber(v58) / 1000) * absoluteSize.X, tonumber(v59) / 1000 * absoluteSize.Y), (math.max(flooredValue, 24))
+    return UDim2.fromOffset((tonumber(v59) / 1000) * absoluteSize.X, tonumber(v60) / 1000 * absoluteSize.Y), (math.max(flooredValue, 24))
 end
 
 local function layout()
     --[[
       name: layout
-      line: 169
+      line: 170
       upvalues:
         frame (ref,  index: 1)
         button (ref,  index: 2)
@@ -241,96 +242,72 @@ local function layout()
     local scale = math.clamp(math.min(absoluteSize.X, absoluteSize.Y) / 360, 0.85, 1.45)
     local flooredValue = math.floor(scale * 84)
     local flooredValue2 = math.floor(scale * 64)
-    local v71 = absoluteSize.X - (scale * 18) - flooredValue / 2
-    local v72 = absoluteSize.Y - (scale * 14) - flooredValue / 2
+    local v72 = absoluteSize.X - (scale * 18) - flooredValue / 2
+    local v73 = absoluteSize.Y - (scale * 14) - flooredValue / 2
     button4.Size = UDim2.fromOffset(flooredValue, flooredValue)
-    button4.Position = UDim2.fromOffset(v71, v72)
+    button4.Position = UDim2.fromOffset(v72, v73)
     button4.TextSize = math.floor(scale * 17)
-    local v73 = (v71 - (flooredValue / 2)) - (scale * 14) - flooredValue2 / 2
-    local v74 = absoluteSize.Y - (scale * 14) - flooredValue2 / 2
+    local v74 = (v72 - (flooredValue / 2)) - (scale * 14) - flooredValue2 / 2
+    local v75 = absoluteSize.Y - (scale * 14) - flooredValue2 / 2
     button5.Size = UDim2.fromOffset(flooredValue2, flooredValue2)
-    button5.Position = UDim2.fromOffset(v73, v74)
+    button5.Position = UDim2.fromOffset(v74, v75)
     button5.TextSize = math.floor(scale * 14)
-    local v75 = math.max(44, (math.floor(scale * 48)))
-    button6.Size = UDim2.fromOffset(v75, v75)
-    button6.Position = UDim2.fromOffset(((v73 - (flooredValue2 / 2)) - (scale * 14)) - (v75 / 2), absoluteSize.Y - (scale * 14) - (v75 / 2))
+    local v76 = math.max(44, (math.floor(scale * 48)))
+    button6.Size = UDim2.fromOffset(v76, v76)
+    button6.Position = UDim2.fromOffset(((v74 - (flooredValue2 / 2)) - (scale * 14)) - (v76 / 2), absoluteSize.Y - (scale * 14) - (v76 / 2))
     button6.TextSize = math.floor(scale * 13)
 
     for _, textButton in {button4, button5, button6} do
         textButton:SetAttribute("DefaultSize", textButton.Size.X.Offset)
-        local position, v79 = readOverride(screenGui, textButton.Name, absoluteSize, textButton.Size.X.Offset)
+        local position, v80 = readOverride(screenGui, textButton.Name, absoluteSize, textButton.Size.X.Offset)
 
-        if position and v79 then
+        if position and v80 then
             textButton.Position = position
-            textButton.Size = UDim2.fromOffset(v79, v79)
-            textButton.TextSize = math.floor(v79 * 0.2)
+            textButton.Size = UDim2.fromOffset(v80, v80)
+            textButton.TextSize = math.floor(v80 * 0.2)
         end
     end
 
-    local v80 = math.huge
     local v81 = math.huge
+    local v82 = math.huge
 
     for _, textButton in {button4, button5, button6} do
-        v80 = math.min(v80, textButton.Position.X.Offset - (textButton.Size.X.Offset / 2))
-        v81 = math.min(v81, textButton.Position.Y.Offset - (textButton.Size.Y.Offset / 2))
+        v81 = math.min(v81, textButton.Position.X.Offset - (textButton.Size.X.Offset / 2))
+        v82 = math.min(v82, textButton.Position.Y.Offset - (textButton.Size.Y.Offset / 2))
     end
 
     local absolutePosition = frame2.AbsolutePosition
     screenGui:SetAttribute("Scale", scale)
-    screenGui:SetAttribute("ReservedMinX", (math.floor((absolutePosition.X + v80) - (scale * 10))))
-    screenGui:SetAttribute("ReservedMinY", (math.floor((absolutePosition.Y + v81) - (scale * 10))))
+    screenGui:SetAttribute("ReservedMinX", (math.floor((absolutePosition.X + v81) - (scale * 10))))
+    screenGui:SetAttribute("ReservedMinY", (math.floor((absolutePosition.Y + v82) - (scale * 10))))
 end
 
 local function touchPreferred()
     --[[
       name: touchPreferred
-      line: 217
+      line: 220
       upvalues:
-        userInputService (copy, index: 1)
+        InputMode (copy, index: 1)
     ]]
-    local success, preferredInput = pcall(
-        function()
-            --[[
-              line: 218
-              upvalues:
-                userInputService (copy, index: 1)
-            ]]
-            return userInputService.PreferredInput
-        end
-    )
-
-    if success and typeof(preferredInput) == "EnumItem" then
-        return preferredInput.Name == "Touch"
-    end
-    if not userInputService.TouchEnabled then
-        return false
-    end
-
-    local lastInputType = userInputService:GetLastInputType()
-
-    if lastInputType == Enum.UserInputType.Touch then
-        return true
-    end
-
-    return not userInputService.KeyboardEnabled
+    return InputMode.IsTouch()
 end
 
 local function menuOpen()
     --[[
       name: menuOpen
-      line: 234
+      line: 224
       upvalues:
         localPlayer (copy, index: 1)
         guiService (copy, index: 2)
         Camera (copy, index: 3)
-        v26 (copy, index: 4)
+        v27 (copy, index: 4)
     ]]
     if localPlayer:GetAttribute("MenuOpen") == true or guiService.MenuIsOpen then
         return true
     end
 
     for _, unlockReason in Camera.GetUnlockReasons() do
-        if not v26[unlockReason] then
+        if not v27[unlockReason] then
             return true
         end
     end
@@ -341,7 +318,7 @@ end
 local function characterAlive()
     --[[
       name: characterAlive
-      line: 246
+      line: 236
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -352,15 +329,15 @@ local function characterAlive()
         return false
     end
 
-    local v94 = localPlayer:GetAttribute("State") == "Match" and localPlayer:GetAttribute("Alive") == false
+    local v92 = localPlayer:GetAttribute("State") == "Match" and localPlayer:GetAttribute("Alive") == false
 
-    return not v94
+    return not v92
 end
 
 local function robloxJumpButton()
     --[[
       name: robloxJumpButton
-      line: 256
+      line: 246
       upvalues:
         localPlayer (copy, index: 1)
     ]]
@@ -381,11 +358,11 @@ local instance = nil
 local function enforceRobloxJump()
     --[[
       name: enforceRobloxJump
-      line: 265
+      line: 255
       upvalues:
         robloxJumpButton (copy, index: 1)
         instance (ref,  index: 2)
-        v24 (ref,  index: 3)
+        v25 (ref,  index: 3)
     ]]
     local instance2 = robloxJumpButton()
     if not instance2 then
@@ -398,19 +375,19 @@ local function enforceRobloxJump()
         instance2:GetPropertyChangedSignal("Visible"):Connect(
             function()
                 --[[
-                  line: 272
+                  line: 262
                   upvalues:
-                    v24 (ref,  index: 1)
+                    v25 (ref,  index: 1)
                     instance2 (copy, index: 2)
                 ]]
-                if v24 and instance2.Visible then
+                if v25 and instance2.Visible then
                     instance2.Visible = false
                 end
             end
         )
     end
 
-    if v24 and instance2.Visible then
+    if v25 and instance2.Visible then
         instance2.Visible = false
     end
 end
@@ -418,17 +395,17 @@ end
 local function refresh()
     --[[
       name: refresh
-      line: 283
+      line: 273
       upvalues:
         screenGui (ref,  index: 1)
         runService (copy, index: 2)
-        v24 (ref,  index: 3)
-        touchPreferred (copy, index: 4)
+        v25 (ref,  index: 3)
+        InputMode (copy, index: 4)
         localPlayer (copy, index: 5)
         guiService (copy, index: 6)
         Camera (copy, index: 7)
-        v26 (copy, index: 8)
-        v23 (ref,  index: 9)
+        v27 (copy, index: 8)
+        v24 (ref,  index: 9)
         Movement (copy, index: 10)
         button3 (ref,  index: 11)
         frozen (ref,  index: 12)
@@ -437,61 +414,61 @@ local function refresh()
         color32 (copy, index: 15)
         enforceRobloxJump (copy, index: 16)
     ]]
-    local v103
+    local v101
     local screenGui2 = screenGui
     if not screenGui2 then
         return
     end
 
     local forceVisible = runService:IsStudio() and screenGui2:GetAttribute("ForceVisible") == true
-    v24 = touchPreferred() or forceVisible
+    v25 = InputMode.IsTouch() or forceVisible
 
-    if v24 then
+    if v25 then
         local character = localPlayer.Character
         local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-        local v108 = if humanoid and not (humanoid.Health <= 0) then not (localPlayer:GetAttribute("State") == "Match"
+        local v106 = if humanoid and not (humanoid.Health <= 0) then not (localPlayer:GetAttribute("State") == "Match"
             and localPlayer:GetAttribute("Alive") == false) else false
 
-        if v108 then
-            local v109
+        if v106 then
+            local v107
 
             if localPlayer:GetAttribute("MenuOpen") == true or guiService.MenuIsOpen then
-                v109 = true
+                v107 = true
             else
-                v109 = false
+                v107 = false
 
                 for _, unlockReason in Camera.GetUnlockReasons() do
-                    if not v26[unlockReason] then
-                        v109 = true
+                    if not v27[unlockReason] then
+                        v107 = true
                         break
                     end
                 end
             end
 
-            v103 = not v109
-            v103 = v103 or screenGui2:GetAttribute("EditPreview") == true
+            v101 = not v107
+            v101 = v101 or screenGui2:GetAttribute("EditPreview") == true
         else
-            v103 = screenGui2:GetAttribute("EditPreview") == true
+            v101 = screenGui2:GetAttribute("EditPreview") == true
         end
     else
-        v103 = screenGui2:GetAttribute("EditPreview") == true
+        v101 = screenGui2:GetAttribute("EditPreview") == true
     end
 
-    if v103 ~= v23 then
-        v23 = v103
-        screenGui2.Enabled = v103
+    if v101 ~= v24 then
+        v24 = v101
+        screenGui2.Enabled = v101
 
-        if not v103 then
+        if not v101 then
             Movement.SetJumpHeld(false)
             Movement.SetSlideHeld(false)
         end
     end
 
     if const button4 = button3 then
-        local v113 = v23 and (Camera.GetMode() == "combat" or screenGui2:GetAttribute("EditPreview") == true)
+        local v111 = v24 and (Camera.GetMode() == "combat" or screenGui2:GetAttribute("EditPreview") == true)
 
-        if button4.Visible ~= v113 then
-            button4.Visible = v113
+        if button4.Visible ~= v111 then
+            button4.Visible = v111
         end
 
         local text = Camera.IsFirstPerson and Camera.IsFirstPerson() and "1P" or "3P"
@@ -513,6 +490,7 @@ local function refresh()
                 if not uiStroke then
                     continue
                 end
+
                 if uiStroke.Color == color32 then
                     continue
                 end
@@ -525,20 +503,20 @@ local function refresh()
     enforceRobloxJump()
 end
 
-function v11.IsVisible()
+function v12.IsVisible()
     --[[
       name: IsVisible
-      line: 327
+      line: 317
       upvalues:
-        v23 (ref, index: 1)
+        v24 (ref, index: 1)
     ]]
-    return v23
+    return v24
 end
 
 local function gateRobloxTouch()
     --[[
       name: gateRobloxTouch
-      line: 344
+      line: 334
       upvalues:
         localPlayer (copy, index: 1)
         runService (copy, index: 2)
@@ -554,7 +532,7 @@ local function gateRobloxTouch()
     task.spawn(
         function()
             --[[
-              line: 351
+              line: 341
               upvalues:
                 localPlayer (copy, index: 1)
                 runService (copy, index: 2)
@@ -578,10 +556,10 @@ end
 
 local hasRun = false
 
-function v11.Start()
+function v12.Start()
     --[[
       name: Start
-      line: 365
+      line: 355
       upvalues:
         hasRun (ref,  index: 1)
         gateRobloxTouch (copy, index: 2)
@@ -597,7 +575,7 @@ function v11.Start()
         refresh (copy, index: 12)
         screenGui (ref,  index: 13)
         layout (copy, index: 14)
-        userInputService (copy, index: 15)
+        InputMode (copy, index: 15)
     ]]
     if hasRun then
         return
@@ -627,7 +605,7 @@ function v11.Start()
         button,
         function()
             --[[
-              line: 388
+              line: 378
               upvalues:
                 Movement (copy, index: 1)
             ]]
@@ -635,7 +613,7 @@ function v11.Start()
         end,
         function()
             --[[
-              line: 390
+              line: 380
               upvalues:
                 Movement (copy, index: 1)
             ]]
@@ -646,7 +624,7 @@ function v11.Start()
         button2,
         function()
             --[[
-              line: 393
+              line: 383
               upvalues:
                 Movement (copy, index: 1)
             ]]
@@ -654,7 +632,7 @@ function v11.Start()
         end,
         function()
             --[[
-              line: 395
+              line: 385
               upvalues:
                 Movement (copy, index: 1)
             ]]
@@ -667,7 +645,7 @@ function v11.Start()
         button3,
         function()
             --[[
-              line: 399
+              line: 389
               upvalues:
                 Camera (copy, index: 1)
                 refresh (copy, index: 2)
@@ -680,7 +658,7 @@ function v11.Start()
         end,
         function()
             --[[
-              line: 404
+              line: 394
             ]]
         end
     )
@@ -692,7 +670,7 @@ function v11.Start()
     characterTouch.AttributeChanged:Connect(
         function(attribute: string)
             --[[
-              line: 408
+              line: 398
               upvalues:
                 layout (copy, index: 1)
                 refresh (copy, index: 2)
@@ -713,7 +691,7 @@ function v11.Start()
     task.spawn(
         function()
             --[[
-              line: 419
+              line: 409
               upvalues:
                 refresh (copy, index: 1)
             ]]
@@ -724,10 +702,10 @@ function v11.Start()
         end
     )
 
-    userInputService.LastInputTypeChanged:Connect(
+    InputMode.Changed:Connect(
         function()
             --[[
-              line: 425
+              line: 415
               upvalues:
                 refresh (copy, index: 1)
             ]]
@@ -736,4 +714,4 @@ function v11.Start()
     )
 end
 
-return v11
+return v12

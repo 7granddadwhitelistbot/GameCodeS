@@ -11,7 +11,7 @@ local v9 = nil
 local function ui()
     --[[
       name: ui
-      line: 43
+      line: 44
       upvalues:
         v9 (ref,  index: 1)
         replicatedStorage (copy, index: 2)
@@ -20,7 +20,7 @@ local function ui()
         local success, UIAssets = pcall(
             function()
                 --[[
-                  line: 45
+                  line: 46
                   upvalues:
                     replicatedStorage (copy, index: 1)
                 ]]
@@ -43,7 +43,7 @@ local v13 = nil
 local function sfx()
     --[[
       name: sfx
-      line: 54
+      line: 55
       upvalues:
         v13 (ref,  index: 1)
         replicatedStorage (copy, index: 2)
@@ -52,7 +52,7 @@ local function sfx()
         local success, Sfx = pcall(
             function()
                 --[[
-                  line: 56
+                  line: 57
                   upvalues:
                     replicatedStorage (copy, index: 1)
                 ]]
@@ -73,7 +73,7 @@ end
 local function playSound(a18, a19, volume)
     --[[
       name: playSound
-      line: 66
+      line: 67
       upvalues:
         v13 (ref,  index: 1)
         replicatedStorage (copy, index: 2)
@@ -86,7 +86,7 @@ local function playSound(a18, a19, volume)
         local success, Sfx = pcall(
             function()
                 --[[
-                  line: 56
+                  line: 57
                   upvalues:
                     replicatedStorage (copy, index: 1)
                 ]]
@@ -118,7 +118,7 @@ end
 local function own(a27, item: Instance, a29)
     --[[
       name: own
-      line: 97
+      line: 98
       upvalues:
         debris (copy, index: 1)
     ]]
@@ -133,7 +133,7 @@ end
 local function camPos(a31)
     --[[
       name: camPos
-      line: 105
+      line: 106
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -143,7 +143,7 @@ end
 local function fxFolder()
     --[[
       name: fxFolder
-      line: 110
+      line: 111
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -162,7 +162,7 @@ local v35 = {High = {scale = 1, near = 150, highlights = true}, Medium = {scale 
 local function quality()
     --[[
       name: quality
-      line: 126
+      line: 127
       upvalues:
         players (copy, index: 1)
         v35 (copy, index: 2)
@@ -187,7 +187,7 @@ local renderSteppedConnection = nil
 local function step(deltaTime: number)
     --[[
       name: step
-      line: 140
+      line: 141
       upvalues:
         v40 (copy, index: 1)
         renderSteppedConnection (ref,  index: 2)
@@ -229,7 +229,7 @@ end
 local function run(stage, fn)
     --[[
       name: run
-      line: 166
+      line: 167
       upvalues:
         v40 (copy, index: 1)
         renderSteppedConnection (ref,  index: 2)
@@ -243,7 +243,7 @@ end
 local function after(stage, a56, callback)
     --[[
       name: after
-      line: 173
+      line: 174
       upvalues:
         run (copy, index: 1)
     ]]
@@ -251,7 +251,7 @@ local function after(stage, a56, callback)
         stage,
         function(a58)
             --[[
-              line: 174
+              line: 175
               upvalues:
                 a56 (copy, index: 1)
                 callback (copy, index: 2)
@@ -269,7 +269,7 @@ end
 local function clamp01(a60: number)
     --[[
       name: clamp01
-      line: 185
+      line: 186
     ]]
     return (math.clamp(a60, 0, 1))
 end
@@ -277,7 +277,7 @@ end
 local function easeOut(a62: number)
     --[[
       name: easeOut
-      line: 188
+      line: 189
     ]]
     local v63 = 1 - math.clamp(a62, 0, 1)
     return 1 - ((v63 * v63) * v63)
@@ -286,7 +286,7 @@ end
 local function easeBack(a65: number)
     --[[
       name: easeBack
-      line: 193
+      line: 194
     ]]
     local v66 = math.clamp(a65, 0, 1) - 1
     return (((v66 * 2.9) * v66) * v66) + 1 + ((v66 * 1.9) * v66)
@@ -295,7 +295,7 @@ end
 local function rnd(a68, a69)
     --[[
       name: rnd
-      line: 198
+      line: 199
       upvalues:
         random (copy, index: 1)
     ]]
@@ -305,7 +305,7 @@ end
 local function pick(a71)
     --[[
       name: pick
-      line: 201
+      line: 202
       upvalues:
         random (copy, index: 1)
     ]]
@@ -315,7 +315,7 @@ end
 local function dirXZ()
     --[[
       name: dirXZ
-      line: 204
+      line: 205
       upvalues:
         random (copy, index: 1)
     ]]
@@ -326,7 +326,7 @@ end
 local function lookAlong(vector3: Vector3, a76)
     --[[
       name: lookAlong
-      line: 208
+      line: 209
     ]]
     local vector32
 
@@ -339,15 +339,15 @@ local function lookAlong(vector3: Vector3, a76)
     return CFrame.lookAt(vector3, vector3 + a76, vector32)
 end
 
-local function cone(a79, spread)
+local function cone(vector3: Vector3?, spread)
     --[[
       name: cone
-      line: 213
+      line: 214
       upvalues:
         random (copy, index: 1)
         rnd (copy, index: 2)
     ]]
-    local vector3
+    local vector32
 
     if 179 <= spread then
         return random:NextUnitVector()
@@ -355,19 +355,19 @@ local function cone(a79, spread)
 
     local rotationX = math.rad(spread) * math.sqrt((random:NextNumber()))
 
-    if not (0.98 < math.abs(a79.Unit.Y)) then
-        vector3 = Vector3.new(0, 1, 0)
+    if not (0.98 < math.abs(vector3.Unit.Y)) then
+        vector32 = Vector3.new(0, 1, 0)
     else
-        vector3 = Vector3.new(1, 0, 0)
+        vector32 = Vector3.new(1, 0, 0)
     end
 
-    return (CFrame.lookAt(Vector3.new(0, 0, 0), Vector3.new(0, 0, 0) + a79, vector3) * CFrame.Angles(0, 0, rnd(0, math.tau)) * CFrame.Angles(rotationX, 0, 0)).LookVector
+    return (CFrame.lookAt(Vector3.new(0, 0, 0), Vector3.new(0, 0, 0) + vector3, vector32) * CFrame.Angles(0, 0, rnd(0, math.tau)) * CFrame.Angles(rotationX, 0, 0)).LookVector
 end
 
 local function facing(a84, vector3: Vector3)
     --[[
       name: facing
-      line: 221
+      line: 222
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -384,7 +384,7 @@ end
 local function seq(a90)
     --[[
       name: seq
-      line: 229
+      line: 230
     ]]
     local v91 = {}
 
@@ -398,7 +398,7 @@ end
 local function groundAt(stage, a95, a96)
     --[[
       name: groundAt
-      line: 238
+      line: 239
       upvalues:
         workspace (copy, index: 1)
     ]]
@@ -427,10 +427,10 @@ local function groundAt(stage, a95, a96)
     return if const raycastResult = workspace:Raycast(a95 + Vector3.new(0, 0.5, 0), Vector3.new(0, -8, 0), raycastParams) then raycastResult.Position else a95 - Vector3.new(0, 3, 0)
 end
 
-local function part(stage, size, cFrame, color, transparency, a107, a108: nil)
+local function part(stage, size, cFrame: CFrame, color, transparency: number, partType: Enum.PartType?, a108: nil)
     --[[
       name: part
-      line: 256
+      line: 257
       upvalues:
         debris (copy, index: 1)
     ]]
@@ -442,7 +442,7 @@ local function part(stage, size, cFrame, color, transparency, a107, a108: nil)
     skinFx.CanTouch = false
     skinFx.CastShadow = false
     skinFx.Massless = true
-    skinFx.Shape = a107 or Enum.PartType.Block
+    skinFx.Shape = partType or Enum.PartType.Block
     skinFx.Material = a108 or Enum.Material.SmoothPlastic
     skinFx.TopSurface = Enum.SurfaceType.Smooth
     skinFx.BottomSurface = Enum.SurfaceType.Smooth
@@ -465,7 +465,7 @@ end
 local function fly(stage, a112)
     --[[
       name: fly
-      line: 296
+      line: 297
       upvalues:
         run (copy, index: 1)
     ]]
@@ -477,7 +477,7 @@ local function fly(stage, a112)
         stage,
         function(a113, a114)
             --[[
-              line: 300
+              line: 301
               upvalues:
                 a112 (copy, index: 1)
             ]]
@@ -531,7 +531,7 @@ end
 local function bit(p: Part, pos, vel, options)
     --[[
       name: bit
-      line: 336
+      line: 337
       upvalues:
         random (copy, index: 1)
         rnd (copy, index: 2)
@@ -545,7 +545,7 @@ end
 local function spray(stage, a133, options, a135: number?)
     --[[
       name: spray
-      line: 377
+      line: 378
       upvalues:
         random (copy, index: 1)
         rnd (copy, index: 2)
@@ -559,7 +559,7 @@ local function spray(stage, a133, options, a135: number?)
     ]]
     local particleCount = math.max(1, (math.floor((options.n * (a135 or 1) * stage.scale) + 0.5)))
     local size = stage.size
-    local v138 = options.dir or Vector3.new(0, 1, 0)
+    local vector3 = options.dir or Vector3.new(0, 1, 0)
     local acceleration = (options.accel or Vector3.new(0, 0, 0)) * size
 
     if stage.viewport then
@@ -582,13 +582,13 @@ local function spray(stage, a133, options, a135: number?)
                 v143 = a133
             end
 
-            local v148 = vp.shape or Enum.PartType.Ball
-            local v149 = if v148 == Enum.PartType.Ball then Vector3.new(1, 1, 1) * v144 else Vector3.new(v144, v144, v144 * 0.35)
+            local partType = vp.shape or Enum.PartType.Ball
+            local v149 = if partType == Enum.PartType.Ball then Vector3.new(1, 1, 1) * v144 else Vector3.new(v144, v144, v144 * 0.35)
             local cframe = CFrame.new(v143)
             local colors = options.colors
-            local p = part(stage, v149, cframe, colors[random:NextInteger(1, #colors)], (vp.alpha or 0.1), v148)
+            local p = part(stage, v149, cframe, colors[random:NextInteger(1, #colors)], (vp.alpha or 0.1), partType)
             local life = random:NextNumber(options.life[1], options.life[2])
-            table.insert(v141, (bit(p, v143, (cone(v138, (options.spread or 180)) * random:NextNumber(options.speed[1], options.speed[2])) * size, {shrink = 0.6, spin = 6, life = life, fade = life * 0.45, a0 = vp.alpha
+            table.insert(v141, (bit(p, v143, (cone(vector3, (options.spread or 180)) * random:NextNumber(options.speed[1], options.speed[2])) * size, {shrink = 0.6, spin = 6, life = life, fade = life * 0.45, a0 = vp.alpha
                 or 0.1, drag = options.drag or 0.5, grav = -acceleration.Y})))
         end
 
@@ -600,7 +600,7 @@ local function spray(stage, a133, options, a135: number?)
             stage,
             function(a154, a155)
                 --[[
-                  line: 300
+                  line: 301
                   upvalues:
                     v141 (copy, index: 1)
                 ]]
@@ -668,17 +668,17 @@ local function spray(stage, a133, options, a135: number?)
         instance.CFrame = CFrame.new(a133)
         instance.Parent = stage.parent
     else
-        local vector3
+        local vector32
         instance = Instance.new("Attachment")
         instance.Name = "SkinFx"
 
-        if not (0.98 < math.abs(v138.Unit.Y)) then
-            vector3 = Vector3.new(0, 1, 0)
+        if not (0.98 < math.abs(vector3.Unit.Y)) then
+            vector32 = Vector3.new(0, 1, 0)
         else
-            vector3 = Vector3.new(1, 0, 0)
+            vector32 = Vector3.new(1, 0, 0)
         end
 
-        instance.CFrame = CFrame.lookAt(a133, a133 + v138, vector3) * CFrame.Angles(-1.5707963267948966, 0, 0)
+        instance.CFrame = CFrame.lookAt(a133, a133 + vector3, vector32) * CFrame.Angles(-1.5707963267948966, 0, 0)
         instance.Parent = workspace.Terrain
     end
 
@@ -729,7 +729,7 @@ local function spray(stage, a133, options, a135: number?)
     pcall(
         function()
             --[[
-              line: 471
+              line: 472
               upvalues:
                 skinFx (copy, index: 1)
                 particleCount (copy, index: 2)
@@ -743,7 +743,7 @@ end
 local function project(stage, a179)
     --[[
       name: project
-      line: 478
+      line: 479
     ]]
     local camera = stage.camera
     local overlay = stage.overlay
@@ -764,10 +764,10 @@ local function project(stage, a179)
     return Vector2.new((absoluteSize.X / 2) + (objectSpacePoint.X * v184), absoluteSize.Y / 2 - (objectSpacePoint.Y * v184)), v184
 end
 
-local function flat(stage, a187, image, imageColor3: Color3, a190, a191, a192: number, a193: number, a194: nil)
+local function flat(stage, a187, image, imageColor3: Color3, a190, a191, a192, a193, a194: nil)
     --[[
       name: flat
-      line: 493
+      line: 494
       upvalues:
         debris (copy, index: 1)
         run (copy, index: 2)
@@ -799,7 +799,7 @@ local function flat(stage, a187, image, imageColor3: Color3, a190, a191, a192: n
         stage,
         function(a197)
             --[[
-              line: 508
+              line: 509
               upvalues:
                 a192 (copy, index: 1)
                 skinFx (copy, index: 2)
@@ -848,7 +848,7 @@ end
 local function glow(stage, a207, color3: Color3, a209: number, a210: number, a211: number, a212: number)
     --[[
       name: glow
-      line: 531
+      line: 532
       upvalues:
         flat (copy, index: 1)
         ui (copy, index: 2)
@@ -864,10 +864,10 @@ local function glow(stage, a207, color3: Color3, a209: number, a210: number, a21
     spray(stage, a207, {texture = "rbxassetid://120877893267841", light = 0.3, influence = 0, rot = 0, n = 1, colors = {color3}, size = {0, a209, 1, a210}, alpha = {0, a212, 1, 1}, speed = {0, 0}, life = {a211, a211}}, 1 / math.max(stage.scale, 0.01))
 end
 
-local function ringWave(stage, vector3: Vector3, color3: Color3, a218: number, a219: number, a220: number, a221: number)
+local function ringWave(stage, vector3: Vector3, imageColor3: Color3, a218, a219, a220, a221)
     --[[
       name: ringWave
-      line: 552
+      line: 553
       upvalues:
         ui (copy, index: 1)
         flat (copy, index: 2)
@@ -876,7 +876,7 @@ local function ringWave(stage, vector3: Vector3, color3: Color3, a218: number, a
     local ring = ui().Fx.Ring or ""
 
     if stage.viewport then
-        flat(stage, vector3, ring, color3, a218 * stage.size, a219 * stage.size, a220, a221)
+        flat(stage, vector3, ring, imageColor3, a218 * stage.size, a219 * stage.size, a220, a221)
         return
     end
 
@@ -884,13 +884,13 @@ local function ringWave(stage, vector3: Vector3, color3: Color3, a218: number, a
         return
     end
 
-    spray(stage, vector3, {light = 0.25, influence = 0, rot = 0, n = 1, texture = ring, colors = {color3}, size = {0, a218, 1, a219}, alpha = {0, a221, 1, 1}, speed = {0, 0}, life = {a220, a220}}, 1 / math.max(stage.scale, 0.01))
+    spray(stage, vector3, {light = 0.25, influence = 0, rot = 0, n = 1, texture = ring, colors = {imageColor3}, size = {0, a218, 1, a219}, alpha = {0, a221, 1, 1}, speed = {0, 0}, life = {a220, a220}}, 1 / math.max(stage.scale, 0.01))
 end
 
 local function disc(stage, a225, color3: Color3, a227: number, a228: number, a229: number, transparency: number, a231: nil)
     --[[
       name: disc
-      line: 576
+      line: 577
       upvalues:
         part (copy, index: 1)
         run (copy, index: 2)
@@ -902,7 +902,7 @@ local function disc(stage, a225, color3: Color3, a227: number, a228: number, a22
         stage,
         function(a234)
             --[[
-              line: 579
+              line: 580
               upvalues:
                 a229 (copy, index: 1)
                 part2 (copy, index: 2)
@@ -934,7 +934,7 @@ end
 local function tint(stage, adornee: Instance?, targetValue: Color3, a244: number, a245: number)
     --[[
       name: tint
-      line: 595
+      line: 596
       upvalues:
         run (copy, index: 1)
         debris (copy, index: 2)
@@ -956,7 +956,7 @@ local function tint(stage, adornee: Instance?, targetValue: Color3, a244: number
             stage,
             function(a249)
                 --[[
-                  line: 606
+                  line: 607
                   upvalues:
                     a244 (copy, index: 1)
                     a245 (copy, index: 2)
@@ -1007,7 +1007,7 @@ local function tint(stage, adornee: Instance?, targetValue: Color3, a244: number
         stage,
         function(a261)
             --[[
-              line: 630
+              line: 631
               upvalues:
                 a244 (copy, index: 1)
                 adornee (copy, index: 2)
@@ -1033,7 +1033,7 @@ end
 local function segCf(vector3: Vector3, a266)
     --[[
       name: segCf
-      line: 644
+      line: 645
     ]]
     local vector32
     local v268 = a266 - vector3
@@ -1069,7 +1069,7 @@ local options = {texture = "rbxassetid://121298090783218", accel = Vector3.new(0
 
 effects.frostbite = function(stage, a278, adornee: Instance?)
     --[[
-      line: 692
+      line: 693
       upvalues:
         groundAt (copy, index: 1)
         workspace (copy, index: 2)
@@ -1127,7 +1127,7 @@ effects.frostbite = function(stage, a278, adornee: Instance?)
         stage,
         function(a302)
             --[[
-              line: 719
+              line: 720
               upvalues:
                 part2 (copy, index: 1)
                 v292 (copy, index: 2)
@@ -1219,7 +1219,7 @@ effects.frostbite = function(stage, a278, adornee: Instance?)
                     stage,
                     function(a327, a328)
                         --[[
-                          line: 300
+                          line: 301
                           upvalues:
                             v318 (copy, index: 1)
                         ]]
@@ -1284,7 +1284,7 @@ local options3 = {texture = "rbxasset://textures/particles/smoke_main.dds", acce
 
 effects.molten = function(stage, a342, a343)
     --[[
-      line: 807
+      line: 808
       upvalues:
         groundAt (copy, index: 1)
         color3FromRGB (copy, index: 2)
@@ -1318,7 +1318,7 @@ effects.molten = function(stage, a342, a343)
         stage,
         function(a357)
             --[[
-              line: 821
+              line: 822
               upvalues:
                 part2 (copy, index: 1)
                 v352 (copy, index: 2)
@@ -1375,7 +1375,7 @@ effects.molten = function(stage, a342, a343)
             stage,
             function(a375, a376)
                 --[[
-                  line: 300
+                  line: 301
                   upvalues:
                     v369 (copy, index: 1)
                 ]]
@@ -1429,158 +1429,12 @@ effects.molten = function(stage, a342, a343)
     glow(stage, v346 + Vector3.new(0, 1.2 * body, 0), color3FromRGB(255, 138, 56), 3, 8, 0.4, 0.5)
 end
 
-local options4 = {texture = "rbxassetid://121298090783218", accel = Vector3.new(0, -4, 0), drag = 2.5, spread = 180, light = 0.3, influence = 0, rot = 220, n = 18, colors = {color3FromRGB(240, 196, 92), color3FromRGB(214, 160, 60)}, size = {0, 0, 0.3, 0.45, 1, 0}, alpha = {0, 0, 1, 0.4}, speed = {6, 12}, life = {0.5, 0.9}, vp = {size = 0.22, max = 8, alpha = 0, shape = Enum.PartType.Block}}
+local options4 = {texture = "rbxassetid://112265693545203", accel = Vector3.new(0, 5, 0), drag = 1, spread = 35, light = 0.4, influence = 0, rot = 0, n = 26, area = Vector3.new(2.5999999046325684, 0.5, 2.5999999046325684), colors = {color3FromRGB(255, 176, 80), color3FromRGB(214, 80, 30)}, size = {0, 0.32, 1, 0}, alpha = {0, 0, 0.7, 0.25, 1, 1}, speed = {4, 9}, life = {0.7, 1.2}, vp = {size = 0.2, max = 10, alpha = 0, shape = Enum.PartType.Ball}}
+local options5 = {texture = "rbxassetid://112265693545203", accel = Vector3.new(0, -6, 0), drag = 2.5, spread = 180, light = 0.4, influence = 0, rot = 0, n = 22, colors = {color3FromRGB(255, 186, 90), color3FromRGB(226, 96, 34)}, size = {0, 0.36, 1, 0}, alpha = {0, 0, 0.7, 0.2, 1, 1}, speed = {8, 15}, life = {0.5, 0.9}, vp = {size = 0.2, max = 10, alpha = 0, shape = Enum.PartType.Ball}}
 
-effects.tanqr = function(stage, vector3: Vector3, a390)
+effects.yuleGoat = function(stage, vector3: Vector3, a391)
     --[[
-      line: 882
-      upvalues:
-        groundAt (copy, index: 1)
-        ui (copy, index: 2)
-        part (copy, index: 3)
-        color3FromRGB (copy, index: 4)
-        run (copy, index: 5)
-        workspace (copy, index: 6)
-        random (copy, index: 7)
-        bit (copy, index: 8)
-        ringWave (copy, index: 9)
-        glow (copy, index: 10)
-        spray (copy, index: 11)
-        options4 (copy, index: 12)
-    ]]
-    local size = stage.size
-    local body = stage.body
-    local v393 = groundAt(stage, vector3, a390)
-    local vector32 = vector3 + Vector3.new(0, (2.4 * body) + (1.1 * size), 0)
-    local tanqrEmblem = ui().Icons.TanqrEmblem or ""
-
-    if tanqrEmblem ~= "" then
-        local parent = part(stage, Vector3.new(0.009999999776482582, 0.009999999776482582, 0.05000000074505806), CFrame.new(vector32), color3FromRGB(0, 0, 0), 1)
-        local decal = Instance.new("Decal")
-        decal.Face = Enum.NormalId.Front
-        decal.Texture = tanqrEmblem
-        decal.Parent = parent
-
-        run(
-            stage,
-            function(a398)
-                --[[
-                  line: 893
-                  upvalues:
-                    parent (copy, index: 1)
-                    size (copy, index: 2)
-                    vector32 (copy, index: 3)
-                    stage (copy, index: 4)
-                    workspace (copy, index: 5)
-                    decal (copy, index: 6)
-                ]]
-                local v399
-
-                if 1.5 <= a398 then
-                    parent:Destroy()
-                    return false
-                end
-
-                if not (a398 < 0.14) then
-                    v399 = not (a398 < 0.26) and 1 or 1.18 - 0.18 * ((a398 - 0.14) / 0.12)
-                else
-                    local v400 = 1 - math.clamp(a398 / 0.14, 0, 1)
-                    v399 = (1 - ((v400 * v400) * v400)) * 1.18
-                end
-
-                local v401 = v399 * 2.6 * size
-                local v402 = 1.2 * size
-                local v403 = 1 - math.clamp(a398 / 1.5, 0, 1)
-                local v404 = vector32 + Vector3.new(0, v402 * (1 - ((v403 * v403) * v403)), 0)
-                parent.Size = Vector3.new(math.max(v401, 0.01), math.max(v401, 0.01), 0.05)
-                local cframeLookAt = CFrame.lookAt
-                local v407 = if const camera = stage.camera or workspace.CurrentCamera then camera.CFrame.Position else Vector3.new(0, 10, 20)
-                parent.CFrame = cframeLookAt(v404, v407)
-                decal.Transparency = math.clamp((a398 - 0.95) / 0.5, 0, 1)
-
-                return true
-            end
-        )
-    end
-
-    local v408 = {}
-    local v409 = math.max(10, (math.floor((math.max(stage.scale, 0.5) * 24) + 0.5)))
-    local v410 = {color3FromRGB(132, 72, 204), color3FromRGB(230, 182, 70), color3FromRGB(86, 44, 140)}
-
-    for _ = 1, v409 do
-        local p = part(stage, Vector3.new(0.3400000035762787, 0.20000000298023224, 0.029999999329447746) * size, CFrame.new(vector3), v410[random:NextInteger(1, #v410)], 0)
-        local pos = vector3 + Vector3.new(0, 1 * body, 0)
-        local v414 = random:NextNumber(0, math.tau)
-        table.insert(v408, (bit(p, pos, ((Vector3.new(math.cos(v414), 0, (math.sin(v414))) * random:NextNumber(4, 10)) * size) + Vector3.new(0, random:NextNumber(12, 19) * size, 0), {fade = 1, drag = 2.4, spin = 12, life = random:NextNumber(1.4, 1.8), grav = 26 * size, floor = v393.Y + (0.05 * size)})))
-    end
-
-    if #v408 ~= 0 then
-        run(
-            stage,
-            function(a415, a416)
-                --[[
-                  line: 300
-                  upvalues:
-                    v408 (copy, index: 1)
-                ]]
-                local v417 = false
-
-                for _, v419 in v408 do
-                    local p = v419.p
-
-                    if v419.life <= a415 then
-                        if p.Parent then
-                            p:Destroy()
-                        end
-                    else
-                        v417 = true
-                        local v421 = math.exp(-v419.drag * a416)
-                        v419.vel = Vector3.new(v419.vel.X * v421, (v419.vel.Y * v421) - (v419.grav * a416), v419.vel.Z * v421)
-                        local pos = v419.pos + v419.vel * a416
-                        local floor = v419.floor
-
-                        if floor and pos.Y < floor then
-                            pos = Vector3.new(pos.X, floor, pos.Z)
-                            v419.vel = Vector3.new(v419.vel.X * 0.4, math.abs(v419.vel.Y) * 0.18, v419.vel.Z * 0.4)
-                            v419.spin *= 0.4
-                        end
-
-                        v419.pos = pos
-                        v419.rot *= CFrame.Angles(v419.spin.X * a416, v419.spin.Y * a416, v419.spin.Z * a416)
-                        local clampedValue = math.clamp((a415 - v419.fade) / math.max(v419.life - v419.fade, 0.01), 0, 1)
-                        p.Transparency = v419.a0 + ((1 - v419.a0) * clampedValue)
-
-                        if 0 < v419.shrink then
-                            p.Size = v419.size * (1 - (v419.shrink * clampedValue))
-                        end
-
-                        local c0 = v419.c0
-                        local c1 = v419.c1
-
-                        if c0 and c1 then
-                            p.Color = c0:Lerp(c1, (math.clamp(a415 / (v419.life * 0.7), 0, 1)))
-                        end
-
-                        p.CFrame = CFrame.new(pos) * v419.rot
-                    end
-                end
-
-                return v417
-            end
-        )
-    end
-
-    ringWave(stage, vector3 + Vector3.new(0, 0.8 * body, 0), color3FromRGB(230, 182, 70), 1, 10, 0.45, 0.35)
-    glow(stage, vector3 + Vector3.new(0, 0.8 * body, 0), color3FromRGB(150, 96, 220), 2, 7, 0.4, 0.55)
-    spray(stage, vector32, options4)
-end
-
-local options5 = {texture = "rbxassetid://112265693545203", accel = Vector3.new(0, 5, 0), drag = 1, spread = 35, light = 0.4, influence = 0, rot = 0, n = 26, area = Vector3.new(2.5999999046325684, 0.5, 2.5999999046325684), colors = {color3FromRGB(255, 176, 80), color3FromRGB(214, 80, 30)}, size = {0, 0.32, 1, 0}, alpha = {0, 0, 0.7, 0.25, 1, 1}, speed = {4, 9}, life = {0.7, 1.2}, vp = {size = 0.2, max = 10, alpha = 0, shape = Enum.PartType.Ball}}
-local options6 = {texture = "rbxassetid://112265693545203", accel = Vector3.new(0, -6, 0), drag = 2.5, spread = 180, light = 0.4, influence = 0, rot = 0, n = 22, colors = {color3FromRGB(255, 186, 90), color3FromRGB(226, 96, 34)}, size = {0, 0.36, 1, 0}, alpha = {0, 0, 0.7, 0.2, 1, 1}, speed = {8, 15}, life = {0.5, 0.9}, vp = {size = 0.2, max = 10, alpha = 0, shape = Enum.PartType.Ball}}
-
-effects.yuleGoat = function(stage, vector3: Vector3, a431)
-    --[[
-      line: 960
+      line: 900
       upvalues:
         groundAt (copy, index: 1)
         color3FromRGB (copy, index: 2)
@@ -1588,181 +1442,181 @@ effects.yuleGoat = function(stage, vector3: Vector3, a431)
         part (copy, index: 4)
         run (copy, index: 5)
         spray (copy, index: 6)
-        options5 (copy, index: 7)
+        options4 (copy, index: 7)
         bit (copy, index: 8)
         disc (copy, index: 9)
-        options6 (copy, index: 10)
+        options5 (copy, index: 10)
         glow (copy, index: 11)
     ]]
     local size = stage.size
     local body = stage.body
-    local v434 = groundAt(stage, vector3, a431)
-    local v435 = {color3FromRGB(214, 178, 96), color3FromRGB(190, 150, 72), color3FromRGB(226, 196, 120)}
+    local v394 = groundAt(stage, vector3, a391)
+    local v395 = {color3FromRGB(214, 178, 96), color3FromRGB(190, 150, 72), color3FromRGB(226, 196, 120)}
     local targetValue = color3FromRGB(214, 104, 40)
-    local v437 = math.max(8, (math.floor((math.max(stage.scale, 0.6) * 14) + 0.5)))
-    local v438 = {}
+    local v397 = math.max(8, (math.floor((math.max(stage.scale, 0.6) * 14) + 0.5)))
+    local v398 = {}
 
-    for index = 1, v437 do
-        local c = v435[random:NextInteger(1, #v435)]
-        table.insert(v438, {p = part(stage, Vector3.new(0.10000000149011612, 0.8999999761581421, 0.10000000149011612) * size, CFrame.new(v434), c, 0), a = ((index / v437) * math.pi) * 2, h = random:NextNumber(-0.4, 0.4) * size, c = c, tilt = random:NextNumber(0.4, 0.9)})
+    for index = 1, v397 do
+        local c = v395[random:NextInteger(1, #v395)]
+        table.insert(v398, {p = part(stage, Vector3.new(0.10000000149011612, 0.8999999761581421, 0.10000000149011612) * size, CFrame.new(v394), c, 0), a = ((index / v397) * math.pi) * 2, h = random:NextNumber(-0.4, 0.4) * size, c = c, tilt = random:NextNumber(0.4, 0.9)})
     end
 
     run(
         stage,
-        function(a441)
+        function(a401)
             --[[
-              line: 973
+              line: 913
               upvalues:
-                v438 (copy, index: 1)
+                v398 (copy, index: 1)
                 size (copy, index: 2)
-                v434 (copy, index: 3)
+                v394 (copy, index: 3)
                 vector3 (copy, index: 4)
                 targetValue (copy, index: 5)
             ]]
-            local v442 = a441 / 1.25
+            local v402 = a401 / 1.25
 
-            if 1 <= v442 then
-                for _, v444 in v438 do
-                    v444.p:Destroy()
+            if 1 <= v402 then
+                for _, v404 in v398 do
+                    v404.p:Destroy()
                 end
 
                 return false
             end
 
-            local v445 = (1.9 - (1.3 * v442)) * size
-            local v446 = v434.Y + (0.3 * size) + 6.2 * size * (v442 ^ 0.85)
+            local v405 = (1.9 - (1.3 * v402)) * size
+            local v406 = v394.Y + (0.3 * size) + 6.2 * size * (v402 ^ 0.85)
 
-            for _, v448 in v438 do
-                local v449
-                local v450 = v448.a + a441 * 7.5
-                local vector32 = Vector3.new(vector3.X + (math.cos(v450) * v445), v446 + v448.h, vector3.Z + (math.sin(v450) * v445))
-                local unit = Vector3.new(-math.sin(v450), 0.6, (math.cos(v450))).Unit
-                local p = v448.p
-                local v454 = vector32 - (unit * 0.45) * size
-                local v455 = vector32 + (unit * 0.45) * size
-                local v456 = v455 - v454
+            for _, v408 in v398 do
+                local cframe
+                local v410 = v408.a + a401 * 7.5
+                local vector32 = Vector3.new(vector3.X + (math.cos(v410) * v405), v406 + v408.h, vector3.Z + (math.sin(v410) * v405))
+                local unit = Vector3.new(-math.sin(v410), 0.6, (math.cos(v410))).Unit
+                local p = v408.p
+                local v414 = vector32 - (unit * 0.45) * size
+                local v415 = vector32 + (unit * 0.45) * size
+                local v416 = v415 - v414
 
-                if not (v456.Magnitude < 0.001) then
+                if not (v416.Magnitude < 0.001) then
                     local vector33
-                    local v458 = (v454 + v455) / 2
+                    local v418 = (v414 + v415) / 2
 
-                    if not (0.98 < math.abs(v456.Unit.Y)) then
+                    if not (0.98 < math.abs(v416.Unit.Y)) then
                         vector33 = Vector3.new(0, 1, 0)
                     else
                         vector33 = Vector3.new(1, 0, 0)
                     end
 
-                    v449 = CFrame.lookAt(v458, v458 + v456, vector33) * CFrame.Angles(-1.5707963267948966, 0, 0)
+                    cframe = CFrame.lookAt(v418, v418 + v416, vector33) * CFrame.Angles(-1.5707963267948966, 0, 0)
                 else
-                    v449 = CFrame.new(v454)
+                    cframe = CFrame.new(v414)
                 end
 
-                p.CFrame = v449 * CFrame.Angles(0, 0, v448.tilt * 0.2)
-                v448.p.Color = v448.c:Lerp(targetValue, (math.clamp((v442 - 0.35) / 0.5, 0, 1)))
-                v448.p.Transparency = math.clamp((v442 - 0.7) / 0.3, 0, 1)
+                p.CFrame = cframe * CFrame.Angles(0, 0, v408.tilt * 0.2)
+                v408.p.Color = v408.c:Lerp(targetValue, (math.clamp((v402 - 0.35) / 0.5, 0, 1)))
+                v408.p.Transparency = math.clamp((v402 - 0.7) / 0.3, 0, 1)
             end
 
             return true
         end
     )
 
-    spray(stage, v434 + Vector3.new(0, 0.5 * body, 0), options5)
-    local v459 = {}
+    spray(stage, v394 + Vector3.new(0, 0.5 * body, 0), options4)
+    local v419 = {}
 
     for _ = 1, 4 do
         local p = part(stage, Vector3.new(0.14000000059604645, 1.2999999523162842, 0.029999999329447746) * size, CFrame.new(vector3), color3FromRGB(176, 32, 40), 0)
         local pos = vector3 + Vector3.new(0, 1 * body, 0)
-        local v463 = random:NextNumber(0, math.tau)
-        table.insert(v459, (bit(p, pos, ((Vector3.new(math.cos(v463), 0, (math.sin(v463))) * random:NextNumber(6, 10)) * size) + Vector3.new(0, random:NextNumber(9, 14) * size, 0), {life = 1.5, fade = 1, drag = 2.2, spin = 7, grav = 22 * size, floor = v434.Y + (0.05 * size)})))
+        local v423 = random:NextNumber(0, math.tau)
+        table.insert(v419, (bit(p, pos, ((Vector3.new(math.cos(v423), 0, (math.sin(v423))) * random:NextNumber(6, 10)) * size) + Vector3.new(0, random:NextNumber(9, 14) * size, 0), {life = 1.5, fade = 1, drag = 2.2, spin = 7, grav = 22 * size, floor = v394.Y + (0.05 * size)})))
     end
 
-    if #v459 ~= 0 then
+    if #v419 ~= 0 then
         run(
             stage,
-            function(a464, a465)
+            function(a424, a425)
                 --[[
-                  line: 300
+                  line: 301
                   upvalues:
-                    v459 (copy, index: 1)
+                    v419 (copy, index: 1)
                 ]]
-                local v466 = false
+                local v426 = false
 
-                for _, v468 in v459 do
-                    local p = v468.p
+                for _, v428 in v419 do
+                    local p = v428.p
 
-                    if v468.life <= a464 then
+                    if v428.life <= a424 then
                         if p.Parent then
                             p:Destroy()
                         end
                     else
-                        v466 = true
-                        local v470 = math.exp(-v468.drag * a465)
-                        v468.vel = Vector3.new(v468.vel.X * v470, (v468.vel.Y * v470) - (v468.grav * a465), v468.vel.Z * v470)
-                        local pos = v468.pos + v468.vel * a465
-                        local floor = v468.floor
+                        v426 = true
+                        local v430 = math.exp(-v428.drag * a425)
+                        v428.vel = Vector3.new(v428.vel.X * v430, (v428.vel.Y * v430) - (v428.grav * a425), v428.vel.Z * v430)
+                        local pos = v428.pos + v428.vel * a425
+                        local floor = v428.floor
 
                         if floor and pos.Y < floor then
                             pos = Vector3.new(pos.X, floor, pos.Z)
-                            v468.vel = Vector3.new(v468.vel.X * 0.4, math.abs(v468.vel.Y) * 0.18, v468.vel.Z * 0.4)
-                            v468.spin *= 0.4
+                            v428.vel = Vector3.new(v428.vel.X * 0.4, math.abs(v428.vel.Y) * 0.18, v428.vel.Z * 0.4)
+                            v428.spin *= 0.4
                         end
 
-                        v468.pos = pos
-                        v468.rot *= CFrame.Angles(v468.spin.X * a465, v468.spin.Y * a465, v468.spin.Z * a465)
-                        local clampedValue = math.clamp((a464 - v468.fade) / math.max(v468.life - v468.fade, 0.01), 0, 1)
-                        p.Transparency = v468.a0 + ((1 - v468.a0) * clampedValue)
+                        v428.pos = pos
+                        v428.rot *= CFrame.Angles(v428.spin.X * a425, v428.spin.Y * a425, v428.spin.Z * a425)
+                        local clampedValue = math.clamp((a424 - v428.fade) / math.max(v428.life - v428.fade, 0.01), 0, 1)
+                        p.Transparency = v428.a0 + ((1 - v428.a0) * clampedValue)
 
-                        if 0 < v468.shrink then
-                            p.Size = v468.size * (1 - (v468.shrink * clampedValue))
+                        if 0 < v428.shrink then
+                            p.Size = v428.size * (1 - (v428.shrink * clampedValue))
                         end
 
-                        local c0 = v468.c0
-                        local c1 = v468.c1
+                        local c0 = v428.c0
+                        local c1 = v428.c1
 
                         if c0 and c1 then
-                            p.Color = c0:Lerp(c1, (math.clamp(a464 / (v468.life * 0.7), 0, 1)))
+                            p.Color = c0:Lerp(c1, (math.clamp(a424 / (v428.life * 0.7), 0, 1)))
                         end
 
-                        p.CFrame = CFrame.new(pos) * v468.rot
+                        p.CFrame = CFrame.new(pos) * v428.rot
                     end
                 end
 
-                return v466
+                return v426
             end
         )
     end
 
-    disc(stage, v434, color3FromRGB(214, 110, 40), 1.2, 6, 1, 0.55)
+    disc(stage, v394, color3FromRGB(214, 110, 40), 1.2, 6, 1, 0.55)
 
-    local v476 = function()
+    local v436 = function()
         --[[
-          line: 1008
+          line: 948
           upvalues:
             spray (copy, index: 1)
             stage (copy, index: 2)
             vector3 (copy, index: 3)
             body (copy, index: 4)
-            options6 (copy, index: 5)
+            options5 (copy, index: 5)
             glow (copy, index: 6)
             color3FromRGB (copy, index: 7)
         ]]
-        spray(stage, vector3 + Vector3.new(0, 3.6 * body, 0), options6)
+        spray(stage, vector3 + Vector3.new(0, 3.6 * body, 0), options5)
         glow(stage, vector3 + Vector3.new(0, 3.6 * body, 0), color3FromRGB(240, 140, 60), 2, 6, 0.35, 0.5)
     end
 
-    local v477 = 0.85
+    local v437 = 0.85
 
     run(
         stage,
-        function(a478)
+        function(a438)
             --[[
-              line: 174
+              line: 175
               upvalues:
-                v477 (copy, index: 1)
-                v476 (copy, index: 2)
+                v437 (copy, index: 1)
+                v436 (copy, index: 2)
             ]]
-            if v477 <= a478 then
-                v476()
+            if v437 <= a438 then
+                v436()
                 return false
             end
 
@@ -1771,161 +1625,161 @@ effects.yuleGoat = function(stage, vector3: Vector3, a431)
     )
 end
 
-local options7 = {texture = "rbxassetid://120877893267841", accel = Vector3.new(0, 2.200000047683716, 0), drag = 0.8, spread = 50, light = 0.3, influence = 0, rot = 20, n = 26, area = Vector3.new(2.5, 4, 2.5), colors = {color3FromRGB(120, 214, 176), color3FromRGB(96, 186, 196), color3FromRGB(150, 120, 230)}, size = {0, 0.25, 0.5, 0.4, 1, 0}, alpha = {0, 0.1, 0.8, 0.4, 1, 1}, speed = {1.5, 4}, life = {1.1, 1.6}, vp = {size = 0.22, max = 10, alpha = 0.2, shape = Enum.PartType.Ball}}
-local v480 = {{Vector2.new(0.3, 0), Vector2.new(0.75, 0.8)}, {Vector2.new(0.75, 0.8), Vector2.new(1.15, 1.6)}, {Vector2.new(0.75, 0.8), Vector2.new(0.42, 1.55)}, {Vector2.new(1, 1.25), Vector2.new(1.6, 1.85)}}
+local options6 = {texture = "rbxassetid://120877893267841", accel = Vector3.new(0, 2.200000047683716, 0), drag = 0.8, spread = 50, light = 0.3, influence = 0, rot = 20, n = 26, area = Vector3.new(2.5, 4, 2.5), colors = {color3FromRGB(120, 214, 176), color3FromRGB(96, 186, 196), color3FromRGB(150, 120, 230)}, size = {0, 0.25, 0.5, 0.4, 1, 0}, alpha = {0, 0.1, 0.8, 0.4, 1, 1}, speed = {1.5, 4}, life = {1.1, 1.6}, vp = {size = 0.22, max = 10, alpha = 0.2, shape = Enum.PartType.Ball}}
+local v440 = {{Vector2.new(0.3, 0), Vector2.new(0.75, 0.8)}, {Vector2.new(0.75, 0.8), Vector2.new(1.15, 1.6)}, {Vector2.new(0.75, 0.8), Vector2.new(0.42, 1.55)}, {Vector2.new(1, 1.25), Vector2.new(1.6, 1.85)}}
 
-effects.skyStag = function(stage, vector3: Vector3, a483)
+effects.skyStag = function(stage, vector3: Vector3, a443)
     --[[
-      line: 1039
+      line: 979
       upvalues:
         groundAt (copy, index: 1)
         random (copy, index: 2)
         color3FromRGB (copy, index: 3)
         part (copy, index: 4)
-        v480 (copy, index: 5)
+        v440 (copy, index: 5)
         run (copy, index: 6)
         workspace (copy, index: 7)
         spray (copy, index: 8)
-        options7 (copy, index: 9)
+        options6 (copy, index: 9)
         glow (copy, index: 10)
     ]]
     local size = stage.size
     local body = stage.body
-    local v486 = groundAt(stage, vector3, a483)
-    local v487 = random:NextNumber(0, math.tau)
-    local v488 = {color3FromRGB(110, 206, 168), color3FromRGB(92, 182, 190), color3FromRGB(120, 214, 176)}
+    local v446 = groundAt(stage, vector3, a443)
+    local v447 = random:NextNumber(0, math.tau)
+    local v448 = {color3FromRGB(110, 206, 168), color3FromRGB(92, 182, 190), color3FromRGB(120, 214, 176)}
     local color3 = color3FromRGB(146, 112, 222)
-    local v490 = {}
+    local v450 = {}
 
     for index = 1, 3 do
-        local a = v487 + ((index / 3) * math.pi) * 2
-        local base = Vector3.new(vector3.X + ((math.cos(a) * 1.7) * size), v486.Y, vector3.Z + ((math.sin(a) * 1.7) * size))
-        table.insert(v490, {lo = part(stage, Vector3.new(2.8 * size, 0.01, 0.06 * size), CFrame.new(base), v488[index], 0.55), hi = part(stage, Vector3.new(2.8 * size, 0.01, 0.06 * size), CFrame.new(base), color3, 0.7), base = base, a = a, ph = random:NextNumber(0, 6)})
+        local a = v447 + ((index / 3) * math.pi) * 2
+        local base = Vector3.new(vector3.X + ((math.cos(a) * 1.7) * size), v446.Y, vector3.Z + ((math.sin(a) * 1.7) * size))
+        table.insert(v450, {lo = part(stage, Vector3.new(2.8 * size, 0.01, 0.06 * size), CFrame.new(base), v448[index], 0.55), hi = part(stage, Vector3.new(2.8 * size, 0.01, 0.06 * size), CFrame.new(base), color3, 0.7), base = base, a = a, ph = random:NextNumber(0, 6)})
     end
 
     local vector32 = vector3 + Vector3.new(0, 2.1 * body, 0)
-    local v495 = {}
+    local v455 = {}
 
-    for _, v497 in {-1, 1} do
-        for _, v499 in v480 do
-            table.insert(v495, {p = part(stage, Vector3.new(0.13 * size, 0.01, 0.13 * size), CFrame.new(vector32), color3FromRGB(170, 216, 198), 0.2), a = Vector3.new(v499[1].X * v497, v499[1].Y, 0), b = Vector3.new(v499[2].X * v497, v499[2].Y, 0)})
+    for _, v457 in {-1, 1} do
+        for _, v459 in v440 do
+            table.insert(v455, {p = part(stage, Vector3.new(0.13 * size, 0.01, 0.13 * size), CFrame.new(vector32), color3FromRGB(170, 216, 198), 0.2), a = Vector3.new(v459[1].X * v457, v459[1].Y, 0), b = Vector3.new(v459[2].X * v457, v459[2].Y, 0)})
         end
     end
 
     run(
         stage,
-        function(a500)
+        function(a460)
             --[[
-              line: 1061
+              line: 1001
               upvalues:
-                v490 (copy, index: 1)
-                v495 (copy, index: 2)
+                v450 (copy, index: 1)
+                v455 (copy, index: 2)
                 size (copy, index: 3)
                 stage (copy, index: 4)
                 vector32 (copy, index: 5)
                 workspace (copy, index: 6)
             ]]
-            if 1.65 <= a500 then
-                for _, v502 in v490 do
-                    v502.lo:Destroy()
-                    v502.hi:Destroy()
+            if 1.65 <= a460 then
+                for _, v462 in v450 do
+                    v462.lo:Destroy()
+                    v462.hi:Destroy()
                 end
 
-                for _, v504 in v495 do
-                    v504.p:Destroy()
+                for _, v464 in v455 do
+                    v464.p:Destroy()
                 end
 
                 return false
             end
 
-            local v505 = 7 * size
-            local v506 = 1 - math.clamp(a500 / 0.4, 0, 1)
-            local v507 = v505 * (1 - ((v506 * v506) * v506))
-            local clampedValue = math.clamp((a500 - 0.9) / 0.6, 0, 1)
+            local v465 = 7 * size
+            local v466 = 1 - math.clamp(a460 / 0.4, 0, 1)
+            local v467 = v465 * (1 - ((v466 * v466) * v466))
+            local clampedValue = math.clamp((a460 - 0.9) / 0.6, 0, 1)
 
-            for _, v510 in v490 do
-                local cframe = CFrame.Angles(0, -v510.a + 1.5707963267948966 + (math.sin((a500 * 4) + v510.ph) * 0.14), 0)
-                local v512 = v507 * 0.55
-                local v513 = v507 * 0.45
-                v510.lo.Size = Vector3.new(2.8 * size, math.max(v512, 0.01), 0.06 * size)
-                v510.lo.CFrame = CFrame.new(v510.base + Vector3.new(0, v512 / 2, 0)) * cframe
-                v510.hi.Size = Vector3.new((2.8 * size) * 0.9, math.max(v513, 0.01), 0.06 * size)
-                v510.hi.CFrame = CFrame.new(v510.base + Vector3.new(0, v512 + (v513 / 2), 0)) * cframe
-                v510.lo.Transparency = (clampedValue * 0.45) + 0.55
-                v510.hi.Transparency = (clampedValue * 0.3) + 0.7
+            for _, v470 in v450 do
+                local cframe = CFrame.Angles(0, -v470.a + 1.5707963267948966 + (math.sin((a460 * 4) + v470.ph) * 0.14), 0)
+                local v472 = v467 * 0.55
+                local v473 = v467 * 0.45
+                v470.lo.Size = Vector3.new(2.8 * size, math.max(v472, 0.01), 0.06 * size)
+                v470.lo.CFrame = CFrame.new(v470.base + Vector3.new(0, v472 / 2, 0)) * cframe
+                v470.hi.Size = Vector3.new((2.8 * size) * 0.9, math.max(v473, 0.01), 0.06 * size)
+                v470.hi.CFrame = CFrame.new(v470.base + Vector3.new(0, v472 + (v473 / 2), 0)) * cframe
+                v470.lo.Transparency = (clampedValue * 0.45) + 0.55
+                v470.hi.Transparency = (clampedValue * 0.3) + 0.7
             end
 
-            local v514 = 0.6 * size
-            local cFrame = 1 - math.clamp(a500 / 1.2, 0, 1)
-            local v516 = vector32 + Vector3.new(0, v514 * (1 - ((cFrame * cFrame) * cFrame)), 0)
-            local v518 = if const camera = stage.camera or workspace.CurrentCamera then camera.CFrame.Position else Vector3.new(0, 10, 20)
-            local v519 = Vector3.new(v518.X - v516.X, 0, v518.Z - v516.Z)
+            local v474 = 0.6 * size
+            local cFrame = 1 - math.clamp(a460 / 1.2, 0, 1)
+            local vector3 = vector32 + Vector3.new(0, v474 * (1 - ((cFrame * cFrame) * cFrame)), 0)
+            local v478 = if const camera = stage.camera or workspace.CurrentCamera then camera.CFrame.Position else Vector3.new(0, 10, 20)
+            local vector33 = Vector3.new(v478.X - vector3.X, 0, v478.Z - vector3.Z)
 
-            if v519.Magnitude < 0.05 then
-                v519 = Vector3.new(0, 0, 1)
+            if vector33.Magnitude < 0.05 then
+                vector33 = Vector3.new(0, 0, 1)
             end
 
-            local cframe = CFrame.lookAt(v516, v516 + v519)
-            local v521 = math.clamp(a500 / 0.24, 0, 1) - 1
-            local v522 = ((((v521 * 2.9) * v521) * v521) + 1 + ((v521 * 1.9) * v521)) * size
+            local cframe = CFrame.lookAt(vector3, vector3 + vector33)
+            local v481 = math.clamp(a460 / 0.24, 0, 1) - 1
+            local v482 = ((((v481 * 2.9) * v481) * v481) + 1 + ((v481 * 1.9) * v481)) * size
             local clampedValue2 = clampedValue
 
-            for _, v525 in v495 do
-                local v526
-                local position = (cframe * CFrame.new(v525.a * v522)).Position
-                local position2 = (cframe * CFrame.new(v525.b * v522)).Position
-                v525.p.Size = Vector3.new(0.13 * size, math.max((position2 - position).Magnitude, 0.01), 0.13 * size)
-                local p = v525.p
-                local v530 = position2 - position
+            for _, v485 in v455 do
+                local v486
+                local position = (cframe * CFrame.new(v485.a * v482)).Position
+                local position2 = (cframe * CFrame.new(v485.b * v482)).Position
+                v485.p.Size = Vector3.new(0.13 * size, math.max((position2 - position).Magnitude, 0.01), 0.13 * size)
+                local p = v485.p
+                local vector34 = position2 - position
 
-                if not (v530.Magnitude < 0.001) then
-                    local vector3
-                    local v532 = (position + position2) / 2
+                if not (vector34.Magnitude < 0.001) then
+                    local vector35
+                    local vector36 = (position + position2) / 2
 
-                    if not (0.98 < math.abs(v530.Unit.Y)) then
-                        vector3 = Vector3.new(0, 1, 0)
+                    if not (0.98 < math.abs(vector34.Unit.Y)) then
+                        vector35 = Vector3.new(0, 1, 0)
                     else
-                        vector3 = Vector3.new(1, 0, 0)
+                        vector35 = Vector3.new(1, 0, 0)
                     end
 
-                    cFrame = CFrame.lookAt(v532, v532 + v530, vector3) * CFrame.Angles(-1.5707963267948966, 0, 0)
-                    v526 = v525
+                    cFrame = CFrame.lookAt(vector36, vector36 + vector34, vector35) * CFrame.Angles(-1.5707963267948966, 0, 0)
+                    v486 = v485
                 else
                     cFrame = CFrame.new(position)
-                    v526 = v525
+                    v486 = v485
                 end
 
                 p.CFrame = cFrame
-                v526.p.Transparency = (clampedValue2 * 0.8) + 0.2
+                v486.p.Transparency = (clampedValue2 * 0.8) + 0.2
             end
 
             return true
         end
     )
 
-    spray(stage, vector3, options7)
+    spray(stage, vector3, options6)
     glow(stage, vector3 + Vector3.new(0, 0.6 * body, 0), color3FromRGB(110, 200, 176), 2.5, 7, 0.45, 0.55)
 end
 
 v6.EFFECTS = effects
-local v533 = {}
+local v493 = {}
 
-local function worldStage(a535, size)
+local function worldStage(a495, size)
     --[[
       name: worldStage
-      line: 1105
+      line: 1045
       upvalues:
-        v533 (copy, index: 1)
+        v493 (copy, index: 1)
         workspace (copy, index: 2)
     ]]
-    local formattedText = string.format("%.2f|%.2f|%s", a535.scale, size, (tostring(a535.highlights)))
-    local v538 = v533[formattedText]
+    local formattedText = string.format("%.2f|%.2f|%s", a495.scale, size, (tostring(a495.highlights)))
+    local v498 = v493[formattedText]
 
-    if v538 and v538.parent.Parent then
-        return v538
+    if v498 and v498.parent.Parent then
+        return v498
     end
 
-    local v539 = {viewport = false, overlay = nil, camera = nil, alive = true, owned = nil, ground = nil, body = 1}
+    local v499 = {viewport = false, overlay = nil, camera = nil, alive = true, owned = nil, ground = nil, body = 1}
     local fx = workspace:FindFirstChild("FX")
     if not fx then
         fx = Instance.new("Folder")
@@ -1933,51 +1787,51 @@ local function worldStage(a535, size)
         fx.Parent = workspace
     end
 
-    v539.parent = fx
-    v539.scale = a535.scale
-    v539.size = size
-    v539.highlights = a535.highlights
-    v533[formattedText] = v539
+    v499.parent = fx
+    v499.scale = a495.scale
+    v499.size = size
+    v499.highlights = a495.highlights
+    v493[formattedText] = v499
 
-    return v539
+    return v499
 end
 
-local function rootOf(a542)
+local function rootOf(a502)
     --[[
       name: rootOf
-      line: 1128
+      line: 1068
     ]]
-    if typeof(a542) ~= "Instance" or not a542:IsA("Model") then
+    if typeof(a502) ~= "Instance" or not a502:IsA("Model") then
         return nil
     end
 
-    local v543 = a542:FindFirstChild("HumanoidRootPart") or a542.PrimaryPart
+    local v503 = a502:FindFirstChild("HumanoidRootPart") or a502.PrimaryPart
 
-    if v543 and v543:IsA("BasePart") then
-        return v543
+    if v503 and v503:IsA("BasePart") then
+        return v503
     end
 
     return nil
 end
 
-local v544 = {}
-local v545 = 0
-local v546 = {}
+local v504 = {}
+local v505 = 0
+local v506 = {}
 
-function v6.Preload(a547)
+function v6.Preload(a507)
     --[[
       name: Preload
-      line: 1143
+      line: 1083
       upvalues:
         modules (copy, index: 1)
-        v546 (copy, index: 2)
+        v506 (copy, index: 2)
     ]]
     local contentIdList = {}
 
     local function collect(text)
         --[[
           name: collect
-          line: 1145
+          line: 1085
           upvalues:
             contentIdList (copy, index: 1)
             collect (copy, index: 2)
@@ -1994,13 +1848,13 @@ function v6.Preload(a547)
         end
     end
 
-    for v553, module in modules do
-        if a547 ~= nil and v553 ~= a547 then
+    for v513, module in modules do
+        if a507 ~= nil and v513 ~= a507 then
             continue
         end
 
-        if not v546[v553] then
-            v546[v553] = true
+        if not v506[v513] then
+            v506[v513] = true
             local success, result = pcall(require, module)
 
             if success and type(result) == "table" then
@@ -2013,14 +1867,14 @@ function v6.Preload(a547)
         task.spawn(
             function()
                 --[[
-                  line: 1164
+                  line: 1104
                   upvalues:
                     contentIdList (copy, index: 1)
                 ]]
                 pcall(
                     function()
                         --[[
-                          line: 1165
+                          line: 1105
                           upvalues:
                             contentIdList (copy, index: 1)
                         ]]
@@ -2032,24 +1886,24 @@ function v6.Preload(a547)
     end
 end
 
-function v6.Kill(a557, a558)
+function v6.Kill(a517, a518)
     --[[
       name: Kill
-      line: 1172
+      line: 1112
       upvalues:
-        v544 (copy, index: 1)
-        v545 (ref,  index: 2)
+        v504 (copy, index: 1)
+        v505 (ref,  index: 2)
         playSound (copy, index: 3)
         workspace (copy, index: 4)
         players (copy, index: 5)
         v35 (copy, index: 6)
-        modules (copy, index: 7)
-        SkinFxKit (ref,  index: 8)
-        replicatedStorage (copy, index: 9)
+        replicatedStorage (copy, index: 7)
+        modules (copy, index: 8)
+        SkinFxKit (ref,  index: 9)
         worldStage (copy, index: 10)
         effects (copy, index: 11)
     ]]
-    local position = a558.position
+    local position = a518.position
 
     if typeof(position) ~= "Vector3" then
         return
@@ -2058,56 +1912,78 @@ function v6.Kill(a557, a558)
     local victim
     local combatQualityLevel
 
-    if typeof(a558.victim) ~= "Instance" then
+    if typeof(a518.victim) ~= "Instance" then
         victim = nil
     else
-        victim = a558.victim
+        victim = a518.victim
     end
 
-    local v562 = victim or string.format("%d,%d,%d", position.X // 1, position.Y // 1, position.Z // 1)
+    local v522 = victim or string.format("%d,%d,%d", position.X // 1, position.Y // 1, position.Z // 1)
     local timestamp = os.clock()
 
-    if v544[v562] and timestamp - v544[v562] < 0.75 then
+    if v504[v522] and timestamp - v504[v522] < 0.75 then
         return
     end
 
-    v545 += 1
+    v505 += 1
 
-    if 64 < v545 then
-        v545 = 0
-        table.clear(v544)
+    if 64 < v505 then
+        v505 = 0
+        table.clear(v504)
     end
 
-    v544[v562] = timestamp
+    v504[v522] = timestamp
 
-    if a558.own ~= true then
-        if 0 < a557.nearVolume then
-            local v564
+    local function stings()
+        --[[
+          name: stings
+          line: 1132
+          upvalues:
+            a517 (copy, index: 1)
+            playSound (copy, index: 2)
+            position (copy, index: 3)
+            a518 (copy, index: 4)
+        ]]
+        if a517.stingAtVictim ~= true then
+            if a518.own ~= true then
+                if 0 < a517.nearVolume then
+                    local v525
 
-            if a557.nearAt ~= "killer" then
-                v564 = position
-            else
-                local v565
-                local killer = a558.killer
+                    if a517.nearAt ~= "killer" then
+                        v525 = position
+                    else
+                        local v526
+                        local killer = a518.killer
 
-                if typeof(killer) ~= "Instance" or not killer:IsA("Model") then
-                    v565 = nil
-                else
-                    local v567 = killer:FindFirstChild("HumanoidRootPart") or killer.PrimaryPart
-                    v565 = if v567 and v567:IsA("BasePart") then v567 else nil
+                        if typeof(killer) ~= "Instance" or not killer:IsA("Model") then
+                            v526 = nil
+                        else
+                            local v528 = killer:FindFirstChild("HumanoidRootPart") or killer.PrimaryPart
+                            v526 = if v528 and v528:IsA("BasePart") then v528 else nil
+                        end
+
+                        v525 = v526 or position
+                    end
+
+                    playSound(a517.killerSound, v525, a517.nearVolume)
                 end
-
-                v564 = v565 or position
+            else
+                playSound(a517.killerSound, nil, 1)
             end
-
-            playSound(a557.killerSound, v564, a557.nearVolume)
+        else
+            playSound(a517.killerSound, position, 1)
         end
-    else
-        playSound(a557.killerSound, nil, 1)
+
+        playSound(a517.victimSound, position, 1)
     end
 
-    playSound(a557.victimSound, position, 1)
-    local v569 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
+    if type(a517.soundDelay) ~= "number" or not (0 < a517.soundDelay) then
+        stings()
+    else
+        task.delay(a517.soundDelay, stings)
+    end
+
+    local v530 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
     local localPlayer = players.LocalPlayer
     local playerScripts = localPlayer and localPlayer:FindFirstChildOfClass("PlayerScripts")
     local combatQualityLevel2 = playerScripts and playerScripts:GetAttribute("CombatQualityLevel")
@@ -2118,47 +1994,68 @@ function v6.Kill(a557, a558)
         combatQualityLevel = combatQualityLevel2
     end
 
-    local v573 = v35[combatQualityLevel] or v35.High
+    local v534 = v35[combatQualityLevel] or v35.High
 
-    if a558.own ~= true and v573.near < v569 then
+    if a518.own ~= true and v534.near < v530 then
         return
-    elseif const module = modules[a557.victimFx] then
-        local v575
+    end
+
+    if a517.xray == true and victim then
+        local success, SkinFxXray = pcall(
+            function()
+                --[[
+                  line: 1161
+                  upvalues:
+                    replicatedStorage (copy, index: 1)
+                ]]
+                return (require(replicatedStorage:WaitForChild("Shared"):WaitForChild("SkinFxXray")))
+            end
+        )
+
+        if success and type(SkinFxXray) == "table" then
+            local play = SkinFxXray.Play
+            local v538 = {big = a517.xrayBig == true, full = a517.xrayFull == true}
+            pcall(play, victim, v538)
+        end
+    end
+
+    if const module = modules[a517.victimFx] then
+        local v540
         SkinFxKit = SkinFxKit or require(replicatedStorage:WaitForChild("Shared"):WaitForChild("SkinFxKit"))
         local success, result = pcall(require, module)
 
         if success then
             if type(result) ~= "table" then
-                v575 = result
+                v540 = result
             else
-                v575 = result.draw
+                v540 = result.draw
             end
         else
-            v575 = result
+            v540 = result
         end
 
-        if success and type(v575) == "function" then
+        if success and type(v540) == "function" then
             local SkinFxKit2 = SkinFxKit
-            local v579 = a558.own ~= true and 1 or math.clamp(v569 / 70, 1, 1.5)
-            local success2, result2 = pcall(v575, SkinFxKit2, worldStage(v573, v579), position, victim)
+            local v544 = a518.own ~= true and 1 or math.clamp(v530 / 70, 1, 1.5)
+            local success2, result2 = pcall(v540, SkinFxKit2, worldStage(v534, v544), position, victim)
             if not success2 then
-                warn("[SkinFx] " .. a557.victimFx .. ": " .. tostring(result2))
+                warn("[SkinFx] " .. a517.victimFx .. ": " .. tostring(result2))
             end
 
             return
         end
     end
 
-    if const v582 = effects[a557.victimFx] then
-        local v583 = a558.own ~= true and 1 or math.clamp(v569 / 70, 1, 1.5)
-        v582(worldStage(v573, v583), position, victim)
+    if const v547 = effects[a517.victimFx] then
+        local v548 = a518.own ~= true and 1 or math.clamp(v530 / 70, 1, 1.5)
+        v547(worldStage(v534, v548), position, victim)
     end
 end
 
-local function mannequin(parent, a586, cframe)
+local function mannequin(parent, a551, cframe)
     --[[
       name: mannequin
-      line: 1230
+      line: 1191
       upvalues:
         color3FromRGB (copy, index: 1)
     ]]
@@ -2167,17 +2064,17 @@ local function mannequin(parent, a586, cframe)
     local color3 = color3FromRGB(170, 134, 94)
     local color32 = color3FromRGB(138, 104, 72)
     local color33 = color3FromRGB(186, 150, 108)
-    local v592 = {}
+    local v557 = {}
 
     local function add(name: string, vector3: Vector3, vector32: Vector3, color: Color3)
         --[[
           name: add
-          line: 1235
+          line: 1196
           upvalues:
-            a586 (copy, index: 1)
+            a551 (copy, index: 1)
             cframe (copy, index: 2)
             skinFxMannequin (copy, index: 3)
-            v592 (copy, index: 4)
+            v557 (copy, index: 4)
         ]]
         local part = Instance.new("Part")
         part.Name = name
@@ -2186,12 +2083,12 @@ local function mannequin(parent, a586, cframe)
         part.CanQuery = false
         part.CastShadow = false
         part.Material = Enum.Material.SmoothPlastic
-        part.Size = vector3 * a586
-        part.CFrame = cframe * CFrame.new(vector32 * a586)
+        part.Size = vector3 * a551
+        part.CFrame = cframe * CFrame.new(vector32 * a551)
         part.Color = color
         part.Parent = skinFxMannequin
-        local v599 = {part, CFrame.new(vector32 * a586), color}
-        table.insert(v592, v599)
+        local v564 = {part, CFrame.new(vector32 * a551), color}
+        table.insert(v557, v564)
     end
 
     add("Torso", Vector3.new(2, 2, 1), Vector3.new(0, 3, 0), color3)
@@ -2202,21 +2099,21 @@ local function mannequin(parent, a586, cframe)
     add("RightLeg", Vector3.new(0.949999988079071, 2, 0.949999988079071), Vector3.new(0.5, 1, 0), color32)
     skinFxMannequin.Parent = parent
 
-    return skinFxMannequin, v592
+    return skinFxMannequin, v557
 end
 
-local function isA(a601, a602)
+local function isA(a566, a567)
     --[[
       name: isA
-      line: 1259
+      line: 1220
     ]]
-    return typeof(a601) == "Instance" and a601:IsA(a602)
+    return typeof(a566) == "Instance" and a566:IsA(a567)
 end
 
-function v6.Preview(parent: Instance?, a604, a605)
+function v6.Preview(parent: Instance?, a569, a570)
     --[[
       name: Preview
-      line: 1271
+      line: 1232
       upvalues:
         effects (copy, index: 1)
         color3FromRGB (copy, index: 2)
@@ -2224,78 +2121,78 @@ function v6.Preview(parent: Instance?, a604, a605)
         run (copy, index: 4)
         playSound (copy, index: 5)
     ]]
-    if const v606 = effects[a604.victimFx] then
+    if const v571 = effects[a569.victimFx] then
         local isGuiObject = typeof(parent) == "Instance" and parent:IsA("GuiObject")
         if isGuiObject then
-            local v608
-            local v609
-            local cframe, y, v612
+            local v573
+            local v574
+            local cframe, y, v577
             local pause
-            local v614
+            local v579
             local volume
             local zIndex = parent.ZIndex
-            local camera = a605.camera
+            local camera = a570.camera
             local isA = typeof(camera) == "Instance" and camera:IsA("Camera")
 
             if isA then
-                v608 = a605.camera
+                v573 = a570.camera
             else
-                v608 = if parent:IsA("ViewportFrame") then parent.CurrentCamera else nil
+                v573 = if parent:IsA("ViewportFrame") then parent.CurrentCamera else nil
             end
 
-            local stage = a605.stage
+            local stage = a570.stage
             local isA2 = typeof(stage) == "Instance" and stage:IsA("Instance")
-            local v621 = false
+            local v586 = false
 
             if isA2 then
-                if a605.stage:IsDescendantOf(parent) then
-                    v609 = a605.stage
+                if a570.stage:IsDescendantOf(parent) then
+                    v574 = a570.stage
                 else
-                    v621 = true
+                    v586 = true
                 end
             else
-                v621 = true
+                v586 = true
             end
 
-            if v621 then
+            if v586 then
                 if parent:IsA("ViewportFrame") then
-                    v609 = parent:FindFirstChildOfClass("WorldModel") or parent
+                    v574 = parent:FindFirstChildOfClass("WorldModel") or parent
                 else
-                    v609 = nil
+                    v574 = nil
                 end
             end
 
-            local cFrame, model, v624, v625, vector3, cframeLookAt, isA3
-            local v629
+            local cFrame, model, v589, v590, vector3, cframeLookAt, isA3
+            local v594
             local isA4
-            local v631, v632, v633, v634 = false, false, false, false
-            local v635 = {}
-            local v636 = 1
+            local v596, v597, v598, v599 = false, false, false, false
+            local v600 = {}
+            local v601 = 1
 
             if parent:IsA("ViewportFrame") then
-                if v608 then
-                    if v609 then
-                        cFrame = v608.CFrame
-                        v629 = cFrame.Position + cFrame.LookVector * 10
-                        model = a605.model
+                if v573 then
+                    if v574 then
+                        cFrame = v573.CFrame
+                        v594 = cFrame.Position + cFrame.LookVector * 10
+                        model = a570.model
                         isA4 = false
 
                         if typeof(model) == "Instance" then
                             isA4 = model:IsA("Model")
                         end
 
-                        v632 = true
+                        v597 = true
                     else
-                        v631 = true
+                        v596 = true
                     end
                 else
-                    v631 = true
+                    v596 = true
                 end
             else
-                v631 = true
+                v596 = true
             end
 
-            if v631 then
+            if v596 then
                 local skinFxPreview = Instance.new("ViewportFrame")
                 skinFxPreview.Name = "SkinFxPreview"
                 skinFxPreview.Size = UDim2.fromScale(1, 1)
@@ -2304,15 +2201,15 @@ function v6.Preview(parent: Instance?, a604, a605)
                 skinFxPreview.LightColor = color3FromRGB(255, 246, 236)
                 skinFxPreview.LightDirection = Vector3.new(-0.5, -0.8500000238418579, -0.4000000059604645)
                 skinFxPreview.ZIndex = zIndex + 1
-                v612 = Instance.new("WorldModel")
-                v612.Parent = skinFxPreview
-                v608 = Instance.new("Camera")
-                v608.FieldOfView = 38
-                v608.CFrame = CFrame.lookAt(Vector3.new(4.5, 5.599999904632568, 15.5), Vector3.new(0, 3.4000000953674316, 0))
-                v608.Parent = skinFxPreview
-                skinFxPreview.CurrentCamera = v608
+                v577 = Instance.new("WorldModel")
+                v577.Parent = skinFxPreview
+                v573 = Instance.new("Camera")
+                v573.FieldOfView = 38
+                v573.CFrame = CFrame.lookAt(Vector3.new(4.5, 5.599999904632568, 15.5), Vector3.new(0, 3.4000000953674316, 0))
+                v573.Parent = skinFxPreview
+                skinFxPreview.CurrentCamera = v573
                 skinFxPreview.Parent = parent
-                table.insert(v635, skinFxPreview)
+                table.insert(v600, skinFxPreview)
                 local floor = Instance.new("Part")
                 floor.Name = "Floor"
                 floor.Anchored = true
@@ -2321,15 +2218,15 @@ function v6.Preview(parent: Instance?, a604, a605)
                 floor.Color = color3FromRGB(58, 62, 72)
                 floor.Size = Vector3.new(0.20000000298023224, 16, 16)
                 floor.CFrame = CFrame.new(0, -0.1, 0) * CFrame.Angles(0, 0, 1.5707963267948966)
-                floor.Parent = v612
+                floor.Parent = v577
                 cframe = CFrame.lookAt(Vector3.new(0, 0, 0), Vector3.new(4.5, 0, 15.5))
                 y = 0
             end
 
-            if v632 then
+            if v597 then
                 if isA4 then
-                    v629 = model:GetBoundingBox().Position
-                    v634 = true
+                    v594 = model:GetBoundingBox().Position
+                    v599 = true
                 else
                     isA3 = false
 
@@ -2337,32 +2234,32 @@ function v6.Preview(parent: Instance?, a604, a605)
                         isA3 = model:IsA("BasePart")
                     end
 
-                    v633 = true
+                    v598 = true
                 end
             end
 
-            if v633 then
+            if v598 then
                 if isA3 then
-                    v629 = model.CFrame.Position
+                    v594 = model.CFrame.Position
                 end
 
-                v634 = true
+                v599 = true
             end
 
-            if v634 then
+            if v599 then
                 local vector32
-                v624 = (v629 - cFrame.Position):Dot(cFrame.LookVector)
+                v589 = (v594 - cFrame.Position):Dot(cFrame.LookVector)
 
-                if v624 < 0.5 then
-                    v624 = 10
-                    v629 = cFrame.Position + cFrame.LookVector * v624
+                if v589 < 0.5 then
+                    v589 = 10
+                    v594 = cFrame.Position + cFrame.LookVector * v589
                 end
 
-                local v640 = v624 * 1.6
-                local v641 = cFrame.Position + (v629 - cFrame.Position).Unit * ((v640 * (v629 - cFrame.Position).Magnitude) / v624)
-                v636 = (2 * v640 * math.tan((math.rad(v608.FieldOfView / 2)))) * 0.74 / 9
-                v625 = v641 - Vector3.new(0, v636 * 1.5, 0) - Vector3.new(0, v636 * 3, 0)
-                vector3 = Vector3.new(cFrame.Position.X - v625.X, 0, cFrame.Position.Z - v625.Z)
+                local v605 = v589 * 1.6
+                local v606 = cFrame.Position + (v594 - cFrame.Position).Unit * ((v605 * (v594 - cFrame.Position).Magnitude) / v589)
+                v601 = (2 * v605 * math.tan((math.rad(v573.FieldOfView / 2)))) * 0.74 / 9
+                v590 = v606 - Vector3.new(0, v601 * 1.5, 0) - Vector3.new(0, v601 * 3, 0)
+                vector3 = Vector3.new(cFrame.Position.X - v590.X, 0, cFrame.Position.Z - v590.Z)
                 cframeLookAt = CFrame.lookAt
 
                 if not (0.01 < vector3.Magnitude) then
@@ -2371,9 +2268,9 @@ function v6.Preview(parent: Instance?, a604, a605)
                     vector32 = vector3
                 end
 
-                cframe = cframeLookAt(v625, v625 + vector32)
-                y = v625.Y
-                v612 = v609
+                cframe = cframeLookAt(v590, v590 + vector32)
+                y = v590.Y
+                v577 = v574
             end
 
             local skinFxLayer = Instance.new("Frame")
@@ -2383,118 +2280,118 @@ function v6.Preview(parent: Instance?, a604, a605)
             skinFxLayer.ClipsDescendants = true
             skinFxLayer.ZIndex = zIndex + 2
             skinFxLayer.Parent = parent
-            table.insert(v635, skinFxLayer)
-            local model2, v644 = mannequin(v612, v636, cframe)
-            table.insert(v635, model2)
-            local v645 = {viewport = true, scale = 1, highlights = false, alive = true, parent = v612, size = v636, overlay = skinFxLayer, camera = v608, owned = {}, ground = y, body = v636}
-            local values = table.clone(v645)
+            table.insert(v600, skinFxLayer)
+            local model2, v609 = mannequin(v577, v601, cframe)
+            table.insert(v600, model2)
+            local v610 = {viewport = true, scale = 1, highlights = false, alive = true, parent = v577, size = v601, overlay = skinFxLayer, camera = v573, owned = {}, ground = y, body = v601}
+            local values = table.clone(v610)
             values.owned = nil
 
-            if type(a605.pause) ~= "number" then
+            if type(a570.pause) ~= "number" then
                 pause = 1.1
             else
-                pause = a605.pause
+                pause = a570.pause
             end
 
-            local v647 = a604.length + pause
+            local v612 = a569.length + pause
             local timestamp = os.clock()
             local flooredValue = -1
 
             local function clear()
                 --[[
                   name: clear
-                  line: 1378
+                  line: 1339
                   upvalues:
-                    v645 (copy, index: 1)
+                    v610 (copy, index: 1)
                 ]]
-                local v651 = v645.owned or {}
+                local v616 = v610.owned or {}
 
-                for _, v653 in v651 do
-                    v653:Destroy()
+                for _, v618 in v616 do
+                    v618:Destroy()
                 end
 
-                v645.owned = {}
+                v610.owned = {}
             end
 
-            if a605.sound ~= false then
-                v614 = true
+            if a570.sound ~= false then
+                v579 = true
             else
-                v614 = false
+                v579 = false
             end
 
-            if type(a605.volume) ~= "number" then
+            if type(a570.volume) ~= "number" then
                 volume = 0.5
             else
-                volume = a605.volume
+                volume = a570.volume
             end
 
-            local cframe2 = CFrame.new(0, v636 * 3, 0)
+            local cframe2 = CFrame.new(0, v601 * 3, 0)
             local position = (cframe * cframe2).Position
 
             run(
                 values,
                 function()
                     --[[
-                      line: 1388
+                      line: 1349
                       upvalues:
                         timestamp (ref,  index: 1)
-                        v647 (copy, index: 2)
+                        v612 (copy, index: 2)
                         flooredValue (ref,  index: 3)
                         clear (copy, index: 4)
-                        v644 (copy, index: 5)
-                        v614 (ref,  index: 6)
+                        v609 (copy, index: 5)
+                        v579 (ref,  index: 6)
                         playSound (copy, index: 7)
-                        a604 (copy, index: 8)
+                        a569 (copy, index: 8)
                         volume (copy, index: 9)
-                        v606 (copy, index: 10)
-                        v645 (copy, index: 11)
+                        v571 (copy, index: 10)
+                        v610 (copy, index: 11)
                         position (copy, index: 12)
                         model2 (copy, index: 13)
                         cframe (ref,  index: 14)
                     ]]
                     local transparency
                     local elapsedTime = os.clock() - timestamp
-                    local flooredValue2 = math.floor(elapsedTime / v647)
-                    local v659 = elapsedTime - flooredValue2 * v647
+                    local flooredValue2 = math.floor(elapsedTime / v612)
+                    local v624 = elapsedTime - flooredValue2 * v612
 
                     if flooredValue2 ~= flooredValue then
                         flooredValue = flooredValue2
                         clear()
 
-                        for _, v661 in v644 do
-                            v661[1].Color = v661[3]
+                        for _, v626 in v609 do
+                            v626[1].Color = v626[3]
                         end
 
-                        if v614 then
-                            v614 = false
-                            playSound(a604.killerSound, nil, volume)
+                        if v579 then
+                            v579 = false
+                            playSound(a569.killerSound, nil, volume)
                         end
 
-                        v606(v645, position, model2)
+                        v571(v610, position, model2)
                     end
 
                     local rotationX = 0
 
-                    if a604.body ~= "shatter" then
-                        rotationX = (function(...) return (...) ^ 2 end)((math.clamp((v659 - 0.06) / 0.45, 0, 1))) * 1.4311699866353502
-                        transparency = math.clamp((v659 - 0.45) / 0.4, 0, 1)
+                    if a569.body ~= "shatter" then
+                        rotationX = (function(...) return (...) ^ 2 end)((math.clamp((v624 - 0.06) / 0.45, 0, 1))) * 1.4311699866353502
+                        transparency = math.clamp((v624 - 0.45) / 0.4, 0, 1)
                     else
-                        transparency = not ((a604.shatterAt or 0.5) <= v659) and 0 or 1
+                        transparency = not ((a569.shatterAt or 0.5) <= v624) and 0 or 1
                     end
 
-                    local v663 = v647 - v659
+                    local v628 = v612 - v624
 
-                    if v663 < 0.3 then
+                    if v628 < 0.3 then
                         rotationX = 0
-                        transparency = v663 / 0.3
+                        transparency = v628 / 0.3
                     end
 
-                    local v664 = cframe * CFrame.Angles(rotationX, 0, 0)
+                    local v629 = cframe * CFrame.Angles(rotationX, 0, 0)
 
-                    for _, v666 in v644 do
-                        local v667 = v666[1]
-                        v667.CFrame = v664 * v666[2]
-                        v667.Transparency = transparency
+                    for _, v631 in v609 do
+                        local v632 = v631[1]
+                        v632.CFrame = v629 * v631[2]
+                        v632.Transparency = transparency
                     end
 
                     return true
@@ -2504,32 +2401,32 @@ function v6.Preview(parent: Instance?, a604, a605)
             local function stop()
                 --[[
                   name: stop
-                  line: 1427
+                  line: 1388
                   upvalues:
-                    v645 (copy, index: 1)
+                    v610 (copy, index: 1)
                     values (copy, index: 2)
                     clear (copy, index: 3)
-                    v635 (copy, index: 4)
+                    v600 (copy, index: 4)
                 ]]
-                if not v645.alive then
+                if not v610.alive then
                     return
                 end
 
-                v645.alive = false
+                v610.alive = false
                 values.alive = false
                 clear()
 
-                for _, instance in v635 do
+                for _, instance in v600 do
                     instance:Destroy()
                 end
             end
 
-            local v671 = {
+            local v636 = {
                 Root = skinFxLayer,
                 Restart = (function()
                     --[[
                       name: Restart
-                      line: 1440
+                      line: 1401
                       upvalues:
                         timestamp (ref, index: 1)
                         flooredValue (ref, index: 2)
@@ -2539,73 +2436,73 @@ function v6.Preview(parent: Instance?, a604, a605)
                 end),
                 Stop = (function()
                     --[[
-                      line: 1445
+                      line: 1406
                       upvalues:
-                        v645 (copy, index: 1)
+                        v610 (copy, index: 1)
                         values (copy, index: 2)
                         clear (copy, index: 3)
-                        v635 (copy, index: 4)
+                        v600 (copy, index: 4)
                     ]]
-                    if not v645.alive then
+                    if not v610.alive then
                         return
                     end
 
-                    v645.alive = false
+                    v610.alive = false
                     values.alive = false
                     clear()
 
-                    for _, instance in v635 do
+                    for _, instance in v600 do
                         instance:Destroy()
                     end
                 end)
             }
-            v671.Destroy = v671.Stop
+            v636.Destroy = v636.Stop
 
-            v671.PlaySound = function(a674, a675)
+            v636.PlaySound = function(a639, a640)
                 --[[
-                  line: 1450
+                  line: 1411
                   upvalues:
                     volume (copy, index: 1)
                     playSound (copy, index: 2)
-                    a604 (copy, index: 3)
+                    a569 (copy, index: 3)
                 ]]
-                local v676
+                local v641
 
-                if type(a674) ~= "number" then
-                    if type(a675) ~= "number" then
-                        v676 = volume
+                if type(a639) ~= "number" then
+                    if type(a640) ~= "number" then
+                        v641 = volume
                     else
-                        v676 = a675
+                        v641 = a640
                     end
                 else
-                    v676 = a674
+                    v641 = a639
                 end
 
-                playSound(a604.killerSound, nil, v676)
+                playSound(a569.killerSound, nil, v641)
             end
 
             setmetatable(
-                v671,
+                v636,
                 {
                     __call = (function()
                         --[[
                           name: __call
-                          line: 1455
+                          line: 1416
                           upvalues:
-                            v645 (copy, index: 1)
+                            v610 (copy, index: 1)
                             values (copy, index: 2)
                             clear (copy, index: 3)
-                            v635 (copy, index: 4)
+                            v600 (copy, index: 4)
                         ]]
-                        if not v645.alive then
+                        if not v610.alive then
                             return
                         end
 
-                        v645.alive = false
+                        v610.alive = false
                         values.alive = false
                         clear()
 
-                        for _, instance in v635 do
+                        for _, instance in v600 do
                             instance:Destroy()
                         end
                     end)
@@ -2615,39 +2512,39 @@ function v6.Preview(parent: Instance?, a604, a605)
             pcall(
                 function()
                     --[[
-                      line: 1459
+                      line: 1420
                       upvalues:
                         parent (copy, index: 1)
                         stop (copy, index: 2)
                         skinFxLayer (copy, index: 3)
-                        v645 (copy, index: 4)
+                        v610 (copy, index: 4)
                         values (copy, index: 5)
                         clear (copy, index: 6)
-                        v635 (copy, index: 7)
+                        v600 (copy, index: 7)
                     ]]
                     parent.Destroying:Once(stop)
 
                     skinFxLayer.AncestryChanged:Connect(
                         function()
                             --[[
-                              line: 1461
+                              line: 1422
                               upvalues:
                                 skinFxLayer (copy, index: 1)
-                                v645 (copy, index: 2)
+                                v610 (copy, index: 2)
                                 values (copy, index: 3)
                                 clear (copy, index: 4)
-                                v635 (copy, index: 5)
+                                v600 (copy, index: 5)
                             ]]
                             if not skinFxLayer:IsDescendantOf(game) then
-                                if not v645.alive then
+                                if not v610.alive then
                                     return
                                 end
 
-                                v645.alive = false
+                                v610.alive = false
                                 values.alive = false
                                 clear()
 
-                                for _, instance in v635 do
+                                for _, instance in v600 do
                                     instance:Destroy()
                                 end
                             end
@@ -2656,7 +2553,7 @@ function v6.Preview(parent: Instance?, a604, a605)
                 end
             )
 
-            return v671
+            return v636
         end
     end
 

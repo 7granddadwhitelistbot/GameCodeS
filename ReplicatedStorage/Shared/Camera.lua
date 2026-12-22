@@ -3847,10 +3847,20 @@ do
         end
     end
 
+    function v21.GetZoom()
+        --[[
+          name: GetZoom
+          line: 2137
+          upvalues:
+            clampedValue2 (ref, index: 1)
+        ]]
+        return clampedValue2
+    end
+
     function v21.SpectateNext(a735)
         --[[
           name: SpectateNext
-          line: 2137
+          line: 2142
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3862,7 +3872,7 @@ do
     function v21.GetSpectateTarget()
         --[[
           name: GetSpectateTarget
-          line: 2142
+          line: 2147
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3872,7 +3882,7 @@ do
     function v21.GetSpectateMode()
         --[[
           name: GetSpectateMode
-          line: 2147
+          line: 2152
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3882,7 +3892,7 @@ do
     function v21.GetKiller()
         --[[
           name: GetKiller
-          line: 2152
+          line: 2157
           upvalues:
             Spectate (copy, index: 1)
         ]]
@@ -3894,7 +3904,7 @@ do
     function v21.PlayCinematic(cf, a739: number, options)
         --[[
           name: PlayCinematic
-          line: 2165
+          line: 2170
           upvalues:
             v50 (ref,  index: 1)
             v51 (copy, index: 2)
@@ -3927,7 +3937,7 @@ do
     function v21.StopCinematic(a743)
         --[[
           name: StopCinematic
-          line: 2186
+          line: 2191
           upvalues:
             v51 (copy, index: 1)
             v52 (ref,  index: 2)
@@ -3939,7 +3949,7 @@ do
     function v21.IsCinematic()
         --[[
           name: IsCinematic
-          line: 2191
+          line: 2196
           upvalues:
             v51 (copy, index: 1)
         ]]
@@ -3949,7 +3959,7 @@ do
     function v21.SetEnabled(enabled)
         --[[
           name: SetEnabled
-          line: 2196
+          line: 2201
           upvalues:
             v34 (ref,  index: 1)
             workspace (copy, index: 2)
@@ -4017,7 +4027,7 @@ do
     function v21.IsEnabled()
         --[[
           name: IsEnabled
-          line: 2219
+          line: 2224
           upvalues:
             v34 (ref, index: 1)
         ]]
@@ -4027,7 +4037,7 @@ do
     function v21.DebugOcclusion(a749)
         --[[
           name: DebugOcclusion
-          line: 2226
+          line: 2231
           upvalues:
             Occlusion (copy, index: 1)
         ]]
@@ -4039,7 +4049,7 @@ do
     function v21.DebugFrames(a750)
         --[[
           name: DebugFrames
-          line: 2234
+          line: 2239
           upvalues:
             v21 (copy, index: 1)
         ]]
@@ -4056,7 +4066,7 @@ do
     function v21.GetDrawnRoot()
         --[[
           name: GetDrawnRoot
-          line: 2247
+          line: 2252
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4066,7 +4076,7 @@ do
     function v21.Drawn(a752)
         --[[
           name: Drawn
-          line: 2251
+          line: 2256
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4076,7 +4086,7 @@ do
     function v21.GetDrawnModel()
         --[[
           name: GetDrawnModel
-          line: 2255
+          line: 2260
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4088,7 +4098,7 @@ do
     function v21.SmoothingTrace(a753)
         --[[
           name: SmoothingTrace
-          line: 2263
+          line: 2268
           upvalues:
             Smoothing (copy, index: 1)
         ]]
@@ -4098,7 +4108,7 @@ do
     function v21.DebugStats()
         --[[
           name: DebugStats
-          line: 2268
+          line: 2273
           upvalues:
             v47 (copy, index: 1)
             Fades (copy, index: 2)
@@ -4172,7 +4182,7 @@ do
                     if type(v773) == "function" then
                         v21[v772] = function(...)
                             --[[
-                              line: 2316
+                              line: 2321
                               upvalues:
                                 tribesCameraBridge2 (copy, index: 1)
                                 v772 (copy, index: 2)
@@ -4191,7 +4201,7 @@ do
 
                         tribesCameraBridge.OnInvoke = function(valueKey, ...)
                             --[[
-                              line: 2325
+                              line: 2330
                               upvalues:
                                 values (copy, index: 1)
                             ]]

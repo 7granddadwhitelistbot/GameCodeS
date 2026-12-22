@@ -1327,6 +1327,10 @@ local function stepChar(a280, a281)
                 humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
             end
 
+            if humanoid:GetStateEnabled(Enum.HumanoidStateType.Climbing) then
+                humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+            end
+
             if humanoid:GetStateEnabled(Enum.HumanoidStateType.Swimming) ~= waterSimOff then
                 humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, waterSimOff)
             end
@@ -2562,7 +2566,7 @@ local v494 = {steps = 0, time = 0, maxStep = 0, chars = 0}
 function v9.DebugStats()
     --[[
       name: DebugStats
-      line: 1544
+      line: 1549
       upvalues:
         v494 (copy, index: 1)
         v46 (copy, index: 2)
@@ -2584,7 +2588,7 @@ local v501 = false
 local function trackCorrection(a503)
     --[[
       name: trackCorrection
-      line: 1570
+      line: 1575
       upvalues:
         runService (copy, index: 1)
         v501 (ref,  index: 2)
@@ -2633,7 +2637,7 @@ end
 function v9.TakeCorrection()
     --[[
       name: TakeCorrection
-      line: 1595
+      line: 1600
       upvalues:
         v496 (ref, index: 1)
     ]]
@@ -2646,7 +2650,7 @@ end
 function v9.RebaseCorrection()
     --[[
       name: RebaseCorrection
-      line: 1604
+      line: 1609
       upvalues:
         v46 (copy, index: 1)
         isServer (copy, index: 2)
@@ -2676,7 +2680,7 @@ end
 local function step(a518)
     --[[
       name: step
-      line: 1614
+      line: 1619
       upvalues:
         isServer (copy, index: 1)
         trackCorrection (copy, index: 2)
@@ -2718,7 +2722,7 @@ end
 local function unregister(character: Model)
     --[[
       name: unregister
-      line: 1640
+      line: 1645
       upvalues:
         v45 (copy, index: 1)
         v46 (copy, index: 2)
@@ -2744,7 +2748,7 @@ end
 local function actionsOf(player: Player?, timeout: number)
     --[[
       name: actionsOf
-      line: 1652
+      line: 1657
       upvalues:
         Inputs (copy, index: 1)
     ]]
@@ -2768,7 +2772,7 @@ end
 local function moveActionOf(player: Player?, timeout: number)
     --[[
       name: moveActionOf
-      line: 1669
+      line: 1674
     ]]
     local inputContexts = player:FindFirstChild("InputContexts") or player:WaitForChild("InputContexts", timeout)
     local characterContext = inputContexts
@@ -2788,7 +2792,7 @@ end
 local function recomputeMirrors(a548)
     --[[
       name: recomputeMirrors
-      line: 1681
+      line: 1686
     ]]
     local humanoid = a548.humanoid
     local slow = 1
@@ -2813,7 +2817,7 @@ end
 local function ensureConstraints(parent: Instance?)
     --[[
       name: ensureConstraints
-      line: 1694
+      line: 1699
     ]]
     local rootAttachment = parent:FindFirstChild("RootAttachment")
 
@@ -2874,7 +2878,7 @@ end
 local function ensureHull(humanoidRootPart)
     --[[
       name: ensureHull
-      line: 1745
+      line: 1750
       upvalues:
         simAuditOff (copy, index: 1)
     ]]
@@ -2914,7 +2918,7 @@ end
 local function corpseParts(character: Model?)
     --[[
       name: corpseParts
-      line: 1774
+      line: 1779
       upvalues:
         childNames (copy, index: 1)
     ]]
@@ -2934,7 +2938,7 @@ end
 local function bodyParts(character: Model?)
     --[[
       name: bodyParts
-      line: 1785
+      line: 1790
     ]]
     local v577 = {}
 
@@ -2950,7 +2954,7 @@ end
 local function register(player: Player?, character: Model?)
     --[[
       name: register
-      line: 1795
+      line: 1800
       upvalues:
         v45 (copy, index: 1)
         v46 (copy, index: 2)
@@ -3005,6 +3009,7 @@ local function register(player: Player?, character: Model?)
         humanoid.WalkSpeed = baseSpeed
         humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
         humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+        humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
         humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, waterSimOff)
         local instance2, v595, v596 = ensureConstraints(humanoidRootPart)
         instance = instance2
@@ -3016,7 +3021,7 @@ local function register(player: Player?, character: Model?)
             pcall(
                 function()
                     --[[
-                      line: 1821
+                      line: 1827
                       upvalues:
                         humanoidRootPart (copy, index: 1)
                         player (copy, index: 2)
@@ -3029,7 +3034,7 @@ local function register(player: Player?, character: Model?)
         pcall(
             function()
                 --[[
-                  line: 1827
+                  line: 1833
                   upvalues:
                     runService (copy, index: 1)
                     humanoidRootPart (copy, index: 2)
@@ -3039,6 +3044,7 @@ local function register(player: Player?, character: Model?)
         )
         humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
         humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+        humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
         humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, waterSimOff)
         local tribesKnockback = humanoidRootPart:WaitForChild("TribesKnockback", 10)
         local tribesFallGravity = humanoidRootPart:WaitForChild("TribesFallGravity", 10)
@@ -3109,7 +3115,7 @@ local function register(player: Player?, character: Model?)
         local function refresh()
             --[[
               name: refresh
-              line: 1890
+              line: 1897
               upvalues:
                 recomputeMirrors (copy, index: 1)
                 v604 (copy, index: 2)
@@ -3127,7 +3133,7 @@ local function register(player: Player?, character: Model?)
         character.AncestryChanged:Connect(
             function()
                 --[[
-                  line: 1897
+                  line: 1904
                   upvalues:
                     character (copy, index: 1)
                     v45 (copy, index: 2)
@@ -3167,7 +3173,7 @@ end
 local function onPlayer(player: Player?)
     --[[
       name: onPlayer
-      line: 1906
+      line: 1913
       upvalues:
         isServer (copy, index: 1)
         Inputs (copy, index: 2)
@@ -3181,7 +3187,7 @@ local function onPlayer(player: Player?)
     player.CharacterAdded:Connect(
         function(character: Model)
             --[[
-              line: 1910
+              line: 1917
               upvalues:
                 register (copy, index: 1)
                 player (copy, index: 2)
@@ -3199,7 +3205,7 @@ end
 function v9.Knockback(key, a618, kbDur)
     --[[
       name: Knockback
-      line: 1925
+      line: 1932
       upvalues:
         v45 (copy, index: 1)
         isServer (copy, index: 2)
@@ -3220,7 +3226,7 @@ end
 function v9.Teleport(key, tp)
     --[[
       name: Teleport
-      line: 1940
+      line: 1947
       upvalues:
         v45 (copy, index: 1)
         isServer (copy, index: 2)
@@ -3244,7 +3250,7 @@ local v627 = {}
 local function fire(a629)
     --[[
       name: fire
-      line: 1956
+      line: 1963
       upvalues:
         v625 (copy, index: 1)
         v87 (copy, index: 2)
@@ -3266,7 +3272,7 @@ local function fire(a629)
     if pcall(
         function()
             --[[
-              line: 1965
+              line: 1972
               upvalues:
                 v630 (copy, index: 1)
                 v631 (copy, index: 2)
@@ -3281,7 +3287,7 @@ end
 function v9.SetInput(key, value)
     --[[
       name: SetInput
-      line: 1974
+      line: 1981
       upvalues:
         isServer (copy, index: 1)
         v627 (copy, index: 2)
@@ -3300,7 +3306,7 @@ end
 function v9.Pulse(key, a635)
     --[[
       name: Pulse
-      line: 1984
+      line: 1991
       upvalues:
         v9 (copy, index: 1)
         v627 (copy, index: 2)
@@ -3312,7 +3318,7 @@ function v9.Pulse(key, a635)
         (a635 or 0.12),
         function()
             --[[
-              line: 1987
+              line: 1994
               upvalues:
                 v627 (copy, index: 1)
                 key (copy, index: 2)
@@ -3329,7 +3335,7 @@ end
 function v9.SetFacing(facing: number)
     --[[
       name: SetFacing
-      line: 1995
+      line: 2002
       upvalues:
         v9 (copy, index: 1)
     ]]
@@ -3344,7 +3350,7 @@ end
 function v9.SetLook(look: number)
     --[[
       name: SetLook
-      line: 2005
+      line: 2012
       upvalues:
         isServer (copy, index: 1)
         v9 (copy, index: 2)
@@ -3359,7 +3365,7 @@ end
 local function watchHold(localPlayer: Player?)
     --[[
       name: watchHold
-      line: 2014
+      line: 2021
       upvalues:
         Inputs (copy, index: 1)
         v9 (copy, index: 2)
@@ -3369,7 +3375,7 @@ local function watchHold(localPlayer: Player?)
     local function update(character: Model?)
         --[[
           name: update
-          line: 2016
+          line: 2023
           upvalues:
             Inputs (copy, index: 1)
             v9 (copy, index: 2)
@@ -3389,7 +3395,7 @@ local function watchHold(localPlayer: Player?)
     local function onCharacter(character: Model?)
         --[[
           name: onCharacter
-          line: 2022
+          line: 2029
           upvalues:
             v641 (copy, index: 1)
             update (copy, index: 2)
@@ -3403,7 +3409,7 @@ local function watchHold(localPlayer: Player?)
         local function changed(child: Instance)
             --[[
               name: changed
-              line: 2027
+              line: 2034
               upvalues:
                 update (copy, index: 1)
                 character (copy, index: 2)
@@ -3428,7 +3434,7 @@ end
 function v9.WriteGuardStats()
     --[[
       name: WriteGuardStats
-      line: 2043
+      line: 2050
       upvalues:
         WriteGuard (copy, index: 1)
     ]]
@@ -3438,7 +3444,7 @@ end
 function v9.WriteGuardReset()
     --[[
       name: WriteGuardReset
-      line: 2047
+      line: 2054
       upvalues:
         WriteGuard (copy, index: 1)
     ]]
@@ -3448,7 +3454,7 @@ end
 function v9.IsSliding(a653)
     --[[
       name: IsSliding
-      line: 2052
+      line: 2059
     ]]
     local humanoidRootPart = a653 and a653:FindFirstChild("HumanoidRootPart")
     return humanoidRootPart ~= nil and humanoidRootPart:GetAttribute("SSlide") ~= nil
@@ -3457,7 +3463,7 @@ end
 function v9.IsDashing(a655)
     --[[
       name: IsDashing
-      line: 2057
+      line: 2064
     ]]
     local humanoidRootPart = a655 and a655:FindFirstChild("HumanoidRootPart")
     return humanoidRootPart ~= nil and humanoidRootPart:GetAttribute("SDashF") ~= nil
@@ -3466,7 +3472,7 @@ end
 function v9.DashReady(key, key2)
     --[[
       name: DashReady
-      line: 2064
+      line: 2071
       upvalues:
         v45 (copy, index: 1)
     ]]
@@ -3479,7 +3485,7 @@ end
 function v9.RefreshDash(key, key2)
     --[[
       name: RefreshDash
-      line: 2071
+      line: 2078
       upvalues:
         v45 (copy, index: 1)
     ]]
@@ -3496,7 +3502,7 @@ local hasRun = false
 local function startFallback()
     --[[
       name: startFallback
-      line: 2090
+      line: 2097
       upvalues:
         hasRun (ref,  index: 1)
         runService (copy, index: 2)
@@ -3512,7 +3518,7 @@ local function startFallback()
     runService.PreSimulation:Connect(
         function(deltaTimeSim: number)
             --[[
-              line: 2096
+              line: 2103
               upvalues:
                 v667 (ref,  index: 1)
                 v664 (copy, index: 2)
@@ -3535,7 +3541,7 @@ end
 function v9.BindStep(fn, priority: number?)
     --[[
       name: BindStep
-      line: 2109
+      line: 2116
       upvalues:
         v664 (copy, index: 1)
         runService (copy, index: 2)
@@ -3548,7 +3554,7 @@ function v9.BindStep(fn, priority: number?)
         v664,
         function(left, right)
             --[[
-              line: 2112
+              line: 2119
             ]]
             return left.priority < right.priority
         end
@@ -3556,7 +3562,7 @@ function v9.BindStep(fn, priority: number?)
     local success, result = pcall(
         function()
             --[[
-              line: 2115
+              line: 2122
               upvalues:
                 runService (copy, index: 1)
                 v673 (copy, index: 2)
@@ -3566,7 +3572,7 @@ function v9.BindStep(fn, priority: number?)
             runService:BindToSimulation(
                 function(a678)
                     --[[
-                      line: 2116
+                      line: 2123
                       upvalues:
                         v673 (copy, index: 1)
                         fn (copy, index: 2)
@@ -3592,7 +3598,7 @@ function v9.BindStep(fn, priority: number?)
         v680,
         function()
             --[[
-              line: 2125
+              line: 2132
               upvalues:
                 v673 (copy, index: 1)
                 hasRun (ref,  index: 2)
@@ -3612,7 +3618,7 @@ function v9.BindStep(fn, priority: number?)
                     runService.PreSimulation:Connect(
                         function(deltaTimeSim: number)
                             --[[
-                              line: 2096
+                              line: 2103
                               upvalues:
                                 v681 (ref,  index: 1)
                                 v664 (copy, index: 2)
@@ -3645,7 +3651,7 @@ end
 function v9.StepSource()
     --[[
       name: StepSource
-      line: 2137
+      line: 2144
       upvalues:
         v664 (copy, index: 1)
     ]]
@@ -3672,7 +3678,7 @@ end
 local function predictionOff(a694, callback, a696)
     --[[
       name: predictionOff
-      line: 2154
+      line: 2161
       upvalues:
         runService (copy, index: 1)
     ]]
@@ -3684,7 +3690,7 @@ local function predictionOff(a694, callback, a696)
             pcall(
                 function()
                     --[[
-                      line: 2159
+                      line: 2166
                       upvalues:
                         runService (copy, index: 1)
                         context (copy, index: 2)
@@ -3702,7 +3708,7 @@ local function predictionOff(a694, callback, a696)
             function(context: Instance)
                 --[[
                   name: off
-                  line: 2157
+                  line: 2164
                   upvalues:
                     runService (copy, index: 1)
                     v698 (copy, index: 2)
@@ -3711,7 +3717,7 @@ local function predictionOff(a694, callback, a696)
                     pcall(
                         function()
                             --[[
-                              line: 2159
+                              line: 2166
                               upvalues:
                                 runService (copy, index: 1)
                                 context (copy, index: 2)
@@ -3730,7 +3736,7 @@ local function predictionOff(a694, callback, a696)
         a694.AncestryChanged:Connect(
             function()
                 --[[
-                  line: 2168
+                  line: 2175
                   upvalues:
                     a694 (copy, index: 1)
                     v697 (copy, index: 2)
@@ -3751,7 +3757,7 @@ end
 local function startRemoteCollisionGuard(localPlayer: Player?, a706)
     --[[
       name: startRemoteCollisionGuard
-      line: 2193
+      line: 2200
       upvalues:
         runService (copy, index: 1)
         v9 (copy, index: 2)
@@ -3764,7 +3770,7 @@ local function startRemoteCollisionGuard(localPlayer: Player?, a706)
     runService.Heartbeat:Connect(
         function(deltaTime: number)
             --[[
-              line: 2198
+              line: 2205
               upvalues:
                 v710 (ref,  index: 1)
                 localPlayer (copy, index: 2)
@@ -3830,7 +3836,7 @@ local function startRemoteCollisionGuard(localPlayer: Player?, a706)
     v9.BindStep(
         function()
             --[[
-              line: 2230
+              line: 2237
               upvalues:
                 instance (ref, index: 1)
                 v709 (ref, index: 2)
@@ -3863,7 +3869,7 @@ local function startRemoteCollisionGuard(localPlayer: Player?, a706)
 
     v9.RemoteCollisionFixes = function()
         --[[
-          line: 2250
+          line: 2257
           upvalues:
             count (ref, index: 1)
         ]]
@@ -3874,7 +3880,7 @@ end
 local function startPredictionPolicy(localPlayer: Player?)
     --[[
       name: startPredictionPolicy
-      line: 2255
+      line: 2262
       upvalues:
         predictionOff (copy, index: 1)
         runService (copy, index: 2)
@@ -3888,7 +3894,7 @@ local function startPredictionPolicy(localPlayer: Player?)
     local function apply(character: Model, a736)
         --[[
           name: apply
-          line: 2258
+          line: 2265
           upvalues:
             v733 (copy, index: 1)
             predictionOff (copy, index: 2)
@@ -3899,7 +3905,7 @@ local function startPredictionPolicy(localPlayer: Player?)
                 character,
                 function()
                     --[[
-                      line: 2261
+                      line: 2268
                       upvalues:
                         v733 (copy, index: 1)
                         character (copy, index: 2)
@@ -3930,7 +3936,7 @@ local function startPredictionPolicy(localPlayer: Player?)
     local function applyTagged(character)
         --[[
           name: applyTagged
-          line: 2278
+          line: 2285
           upvalues:
             players (copy, index: 1)
             predictionMode (ref,  index: 2)
@@ -3946,7 +3952,7 @@ local function startPredictionPolicy(localPlayer: Player?)
                     character,
                     function()
                         --[[
-                          line: 2261
+                          line: 2268
                           upvalues:
                             v733 (copy, index: 1)
                             character (copy, index: 2)
@@ -3976,7 +3982,7 @@ local function startPredictionPolicy(localPlayer: Player?)
                         character,
                         function()
                             --[[
-                              line: 2261
+                              line: 2268
                               upvalues:
                                 v733 (copy, index: 1)
                                 character (copy, index: 2)
@@ -3994,7 +4000,7 @@ local function startPredictionPolicy(localPlayer: Player?)
         function(player: Player)
             --[[
               name: watchPlayer
-              line: 2289
+              line: 2296
               upvalues:
                 localPlayer (copy, index: 1)
                 apply (copy, index: 2)
@@ -4016,7 +4022,7 @@ local function startPredictionPolicy(localPlayer: Player?)
                         character,
                         function()
                             --[[
-                              line: 2261
+                              line: 2268
                               upvalues:
                                 v733 (copy, index: 1)
                                 character (copy, index: 2)
@@ -4046,7 +4052,7 @@ local function startPredictionPolicy(localPlayer: Player?)
                     character,
                     function()
                         --[[
-                          line: 2261
+                          line: 2268
                           upvalues:
                             v733 (copy, index: 1)
                             character (copy, index: 2)
@@ -4067,7 +4073,7 @@ end
 local function startRiseGuard(a753)
     --[[
       name: startRiseGuard
-      line: 2338
+      line: 2345
       upvalues:
         workspace2 (copy, index: 1)
         jumpProp (copy, index: 2)
@@ -4081,7 +4087,7 @@ local function startRiseGuard(a753)
     runService.PostSimulation:Connect(
         function()
             --[[
-              line: 2341
+              line: 2348
               upvalues:
                 a753 (copy, index: 1)
                 v45 (copy, index: 2)
@@ -4118,7 +4124,7 @@ end
 local function startArrivalGuard(localPlayer: Player?)
     --[[
       name: startArrivalGuard
-      line: 2368
+      line: 2375
       upvalues:
         runService (copy, index: 1)
         workspace2 (copy, index: 2)
@@ -4139,7 +4145,7 @@ local function startArrivalGuard(localPlayer: Player?)
     local function release()
         --[[
           name: release
-          line: 2378
+          line: 2385
           upvalues:
             humanoidRootPart2 (ref, index: 1)
         ]]
@@ -4154,7 +4160,7 @@ local function startArrivalGuard(localPlayer: Player?)
     runService.PreSimulation:Connect(
         function(deltaTimeSim: number)
             --[[
-              line: 2385
+              line: 2392
               upvalues:
                 localPlayer (copy, index: 1)
                 humanoidRootPart (ref,  index: 2)
@@ -4243,7 +4249,7 @@ local function startArrivalGuard(localPlayer: Player?)
 
     v9.ArrivalHolds = function()
         --[[
-          line: 2433
+          line: 2440
           upvalues:
             count (ref, index: 1)
             total (ref, index: 2)
@@ -4257,7 +4263,7 @@ local hasRun2 = false
 function v9.Initialize()
     --[[
       name: Initialize
-      line: 2442
+      line: 2449
       upvalues:
         hasRun2 (ref,  index: 1)
         isServer (copy, index: 2)
@@ -4301,7 +4307,7 @@ function v9.Initialize()
         players.PlayerRemoving:Connect(
             function(player: Player)
                 --[[
-                  line: 2452
+                  line: 2459
                   upvalues:
                     v45 (copy, index: 1)
                     v46 (copy, index: 2)
@@ -4334,7 +4340,7 @@ function v9.Initialize()
 
             simulationDebug.OnInvoke = function(a795, a796, a797)
                 --[[
-                  line: 2461
+                  line: 2468
                   upvalues:
                     v45 (copy, index: 1)
                     v29 (copy, index: 2)
@@ -4383,7 +4389,7 @@ function v9.Initialize()
         task.spawn(
             function()
                 --[[
-                  line: 2486
+                  line: 2493
                   upvalues:
                     localPlayer (copy, index: 1)
                     Inputs (copy, index: 2)
@@ -4423,7 +4429,7 @@ function v9.Initialize()
         local function resync(a812: boolean)
             --[[
               name: resync
-              line: 2519
+              line: 2526
               upvalues:
                 v807 (copy, index: 1)
                 v625 (copy, index: 2)
@@ -4444,7 +4450,7 @@ function v9.Initialize()
                     success, state = pcall(
                         function()
                             --[[
-                              line: 2525
+                              line: 2532
                               upvalues:
                                 parent (copy, index: 1)
                             ]]
@@ -4470,7 +4476,7 @@ function v9.Initialize()
         runService.Heartbeat:Connect(
             function(deltaTime: number)
                 --[[
-                  line: 2541
+                  line: 2548
                   upvalues:
                     v819 (ref,  index: 1)
                     resync (copy, index: 2)
@@ -4487,7 +4493,7 @@ function v9.Initialize()
         game:GetService("UserInputService").WindowFocused:Connect(
             function()
                 --[[
-                  line: 2548
+                  line: 2555
                   upvalues:
                     resync (copy, index: 1)
                 ]]
@@ -4506,7 +4512,7 @@ function v9.Initialize()
             runService.PostSimulation:Connect(
                 function()
                     --[[
-                      line: 2341
+                      line: 2348
                       upvalues:
                         localPlayer (copy, index: 1)
                         v45 (copy, index: 2)

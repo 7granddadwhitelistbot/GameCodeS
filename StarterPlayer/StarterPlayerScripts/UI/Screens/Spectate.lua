@@ -212,7 +212,7 @@ return {
             v34.Visible = false
         end
 
-        local function startRespawn(number: number?)
+        local function startRespawn(number)
             --[[
               name: startRespawn
               line: 201
@@ -545,7 +545,7 @@ return {
             end
 
             v70.Instance.Visible = v87 and not a3.HudHidden
-            local text
+            local v91
 
             if v88 then
                 local v92
@@ -570,14 +570,14 @@ return {
                 v66.Visible = visible
                 v68.Visible = visible
                 local v98 = state.Get("SpectateTargetId")
-                member, text = state.FindMember(v98)
+                member, v91 = state.FindMember(v98)
                 local isAllyTeam = true
 
-                if text ~= nil then
-                    isAllyTeam = state.IsAllyTeam(text)
+                if v91 ~= nil then
+                    isAllyTeam = state.IsAllyTeam(v91)
                 end
 
-                local stringUpper = string.upper
+                v91 = string.upper
 
                 if type(v89) ~= "string" then
                     v97 = true
@@ -597,12 +597,12 @@ return {
                     end
                 end
 
-                local text2
+                local text
                 local textColor3
-                text = stringUpper((tostring(v95)))
-                local v103 = text ~= v84
-                v84 = text
-                parent8.Text = text
+                v91 = v91((tostring(v95)))
+                local v102 = v91 ~= v84
+                v84 = v91
+                parent8.Text = v91
 
                 if isAllyTeam then
                     textColor3 = theme.Lighten(colors.Ally, 0.2)
@@ -613,12 +613,12 @@ return {
                 parent8.TextColor3 = textColor3
 
                 if v87 then
-                    text2 = "WATCHING"
+                    text = "WATCHING"
                 else
-                    text2 = "SPECTATING"
+                    text = "SPECTATING"
                 end
 
-                ui6.Text = text2
+                ui6.Text = text
 
                 if not parent7.Visible then
                     parent7.Visible = true
@@ -629,7 +629,7 @@ return {
                     return
                 end
 
-                if v103 then
+                if v102 then
                     ui.Bump(parent8, 0.06)
                 end
             elseif parent7.Visible then
@@ -643,7 +643,7 @@ return {
         end
 
         state.AttrChanged:Connect(
-            function(a106)
+            function(a105)
                 --[[
                   line: 405
                   upvalues:
@@ -652,11 +652,11 @@ return {
                     count (ref,  index: 3)
                     parent2 (copy, index: 4)
                 ]]
-                if a106 == "SpectateMode" or a106 == "SpectateTargetName" or a106 == "SpectateCount" or a106 == "State" then
+                if a105 == "SpectateMode" or a105 == "SpectateTargetName" or a105 == "SpectateCount" or a105 == "State" then
                     refreshBar()
                 end
 
-                if a106 == "Alive" and state.Get("Alive") == true then
+                if a105 == "Alive" and state.Get("Alive") == true then
                     count += 1
                     parent2.Visible = false
                 end
@@ -666,7 +666,7 @@ return {
         a3.HudHiddenChanged:Connect(refreshBar)
 
         state.PlayerStateChanged:Connect(
-            function(a107)
+            function(a106)
                 --[[
                   line: 414
                   upvalues:
@@ -674,7 +674,7 @@ return {
                     parent2 (copy, index: 2)
                     refreshBar (ref,  index: 3)
                 ]]
-                if a107 ~= "Match" then
+                if a106 ~= "Match" then
                     count += 1
                     parent2.Visible = false
                 end
@@ -697,7 +697,7 @@ return {
         )
 
         a3.OnMatchEvent(
-            function(a108, a109)
+            function(a107, a108)
                 --[[
                   line: 425
                   upvalues:
@@ -710,15 +710,15 @@ return {
                     refreshBar (ref,  index: 7)
                     v34 (copy, index: 8)
                 ]]
-                if a108 == "Elimination" and type(a109) == "table" and a109.victimId == state.MyId() then
-                    local v110 = type(a109.killerName) == "string"
-                        and a109.killerName ~= ""
-                        and a109.killerId ~= a109.victimId
-                    local v111 = if v110 then state.FindMember(a109.killerId) else nil
-                    local v112 = not v110 and "" or a109.killerName
-                    showCard(v112, v111, a109.weaponId, a109.headshot == true, (v110
-                        and state.IsAllyTeam(a109.killerTeam)))
-                    local number = tonumber(a109.secondWind)
+                if a107 == "Elimination" and type(a108) == "table" and a108.victimId == state.MyId() then
+                    local v109 = type(a108.killerName) == "string"
+                        and a108.killerName ~= ""
+                        and a108.killerId ~= a108.victimId
+                    local v110 = if v109 then state.FindMember(a108.killerId) else nil
+                    local v111 = not v109 and "" or a108.killerName
+                    showCard(v111, v110, a108.weaponId, a108.headshot == true, (v109
+                        and state.IsAllyTeam(a108.killerTeam)))
+                    local number = tonumber(a108.secondWind)
 
                     if not number or not (0 < number) then
                         return
@@ -729,7 +729,7 @@ return {
                     return
                 end
 
-                if a108 == "RoundStart" or a108 == "RoundEnd" or a108 == "MatchEnd" then
+                if a107 == "RoundStart" or a107 == "RoundEnd" or a107 == "MatchEnd" then
                     count += 1
                     parent2.Visible = false
 
@@ -745,17 +745,18 @@ return {
         )
 
         refreshBar()
+        a3.RefreshSpectate = refreshBar
 
-        a3.Debug.spectate = function(a114, a115, a116)
+        a3.Debug.spectate = function(a113, a114, a115)
             --[[
-              line: 440
+              line: 441
               upvalues:
                 state (copy, index: 1)
                 refreshBar (ref,  index: 2)
             ]]
-            state.SetMockAttr("SpectateMode", a114)
-            state.SetMockAttr("SpectateTargetName", a115)
-            state.SetMockAttr("SpectateCount", a116)
+            state.SetMockAttr("SpectateMode", a113)
+            state.SetMockAttr("SpectateTargetName", a114)
+            state.SetMockAttr("SpectateCount", a115)
             refreshBar()
 
             return true

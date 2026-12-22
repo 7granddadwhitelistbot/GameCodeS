@@ -4,35 +4,36 @@ local Util = require(parent.Util)
 local Hud = require(parent.Hud)
 local Effects = require(parent.Effects)
 local Combat = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Combat"))
+local SkinShot = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("SkinShot"))
 local Class = {}
 Class.__index = Class
 
 function Class.new(ctx)
     --[[
       name: new
-      line: 19
+      line: 20
       upvalues:
         Class (copy, index: 1)
     ]]
-    local v9 = setmetatable({}, Class)
-    v9.ctx = ctx
-    v9.tuning = ctx.tuning
-    v9.preset = ctx.preset
-    v9.drawing = false
-    v9.drawStart = 0
-    v9.lastShot = -math.huge
-    v9.aiming = false
-    v9.full = false
-    v9.drawSound = nil
-    v9.m1Down = false
-    v9.bufferedAt = nil
-    return v9
+    local v10 = setmetatable({}, Class)
+    v10.ctx = ctx
+    v10.tuning = ctx.tuning
+    v10.preset = ctx.preset
+    v10.drawing = false
+    v10.drawStart = 0
+    v10.lastShot = -math.huge
+    v10.aiming = false
+    v10.full = false
+    v10.drawSound = nil
+    v10.m1Down = false
+    v10.bufferedAt = nil
+    return v10
 end
 
 function Class.SyncPool(self)
     --[[
       name: SyncPool
-      line: 35
+      line: 36
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -52,7 +53,7 @@ end
 function Class.OutOfAmmo(self)
     --[[
       name: OutOfAmmo
-      line: 45
+      line: 46
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -77,7 +78,7 @@ end
 function Class.Equip(self)
     --[[
       name: Equip
-      line: 59
+      line: 60
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -99,7 +100,7 @@ function Class.Equip(self)
             ammo,
             function()
                 --[[
-                  line: 69
+                  line: 70
                   upvalues:
                     self (copy, index: 1)
                 ]]
@@ -112,7 +113,7 @@ end
 function Class.Unequip(self)
     --[[
       name: Unequip
-      line: 75
+      line: 76
       upvalues:
         Util (copy, index: 1)
         Effects (copy, index: 2)
@@ -150,7 +151,7 @@ end
 function Class.Charge(self)
     --[[
       name: Charge
-      line: 99
+      line: 100
     ]]
     if not self.drawing then
         return 0
@@ -162,7 +163,7 @@ end
 function Class.StartDraw(self)
     --[[
       name: StartDraw
-      line: 106
+      line: 107
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -170,10 +171,10 @@ function Class.StartDraw(self)
     local timestamp = os.clock()
 
     if not self.drawing then
-        local v25 = timestamp - self.lastShot
-        local v26 = self.nextCd or self.tuning.cooldown or 0.25
+        local v26 = timestamp - self.lastShot
+        local v27 = self.nextCd or self.tuning.cooldown or 0.25
 
-        if not (v25 < v26) and Util.CanAct() and not (0 < Util.GuardRecovery(ctx.tool)) then
+        if not (v26 < v27) and Util.CanAct() and not (0 < Util.GuardRecovery(ctx.tool)) then
             if self:OutOfAmmo() then
                 self.bufferedAt = nil
                 return false
@@ -188,15 +189,15 @@ function Class.StartDraw(self)
             ctx.emit("Draw", {on = true, time = self.tuning.drawTime or 1, arrow = Util.ShotKind(ctx.char, self.tuning.ammo, (self.tuning.projectile
                 or "Arrow"))})
             Util.FaceCamera()
-            local v27 = 0.88 / math.max(0.3, self.tuning.drawTime or 1)
-            Util.PlayHold(ctx.animator, self.preset.draw, v27)
-            self.drawSound = Util.Sound((self.preset.drawSound or "Bow_Draw"), ctx.root, {PlaybackSpeed = math.clamp(v27, 0.7, 1.3)})
+            local v28 = 0.88 / math.max(0.3, self.tuning.drawTime or 1)
+            Util.PlayHold(ctx.animator, self.preset.draw, v28)
+            self.drawSound = Util.Sound((self.preset.drawSound or "Bow_Draw"), ctx.root, {PlaybackSpeed = math.clamp(v28, 0.7, 1.3)})
             local drawSpeedMult = self.tuning.drawSpeedMult or 0.7
-            local v29 = Util.ProbeValues()
-            local v30 = ctx.setSpeed("Draw", drawSpeedMult)
-            local v31 = v29 and v29.k * (drawSpeedMult or 1)
+            local v30 = Util.ProbeValues()
+            local v31 = ctx.setSpeed("Draw", drawSpeedMult)
+            local v32 = v30 and v30.k * (drawSpeedMult or 1)
 
-            if v30 ~= v31 then
+            if v31 ~= v32 then
                 Util.Hooked()
             end
 
@@ -210,7 +211,7 @@ end
 function Class.CancelDraw(self)
     --[[
       name: CancelDraw
-      line: 139
+      line: 140
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -236,12 +237,13 @@ end
 function Class.Fire(self)
     --[[
       name: Fire
-      line: 155
+      line: 156
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
         Effects (copy, index: 3)
         Combat (copy, index: 4)
+        SkinShot (copy, index: 5)
     ]]
     local ctx = self.ctx
     local tuning = self.tuning
@@ -260,8 +262,8 @@ function Class.Fire(self)
     self.lastShot = os.clock()
     ctx.emit("Release", {charge = charge})
     local cooldown = self.tuning.cooldown or 0.2
-    local v39 = self.tuning.tapCooldown or self.tuning.cooldown or 0.2
-    self.nextCd = cooldown + ((v39 - cooldown) * (1 - charge))
+    local v40 = self.tuning.tapCooldown or self.tuning.cooldown or 0.2
+    self.nextCd = cooldown + ((v40 - cooldown) * (1 - charge))
 
     if self.drawSound then
         self.drawSound:Stop()
@@ -274,42 +276,54 @@ function Class.Fire(self)
     ctx.setSpeed("Draw", nil)
     Hud.SetCharge(0)
     Effects.ChargeGlow(ctx.tool, 0)
-    local v40 = Util.ProbeValues()
+    local v41 = Util.ProbeValues()
     local root = ctx.root
 
-    if v40 and root then
-        v40.at = root.Position + v40.o
-        local v42 = Util.AimDirection(v40.at)
+    if v41 and root then
+        v41.at = root.Position + v41.o
+        local v43 = Util.AimDirection(v41.at)
 
-        if v42 ~= v40.at then
+        if v43 ~= v41.at then
             Util.Hooked()
         end
     end
 
     local origin = Util.ShotOrigin(ctx.tool, "Muzzle")
     local dir = Util.AssistDirection(origin, Util.AimDirection(origin), true)
-    local v45, v46 = Combat.DrawnShot(tuning, charge)
+    local v46, v47 = Combat.DrawnShot(tuning, charge)
     local id = ctx.nextId()
-    Effects.Projectile(Effects.MyKey(id), Util.ShotKind(ctx.char, tuning.ammo, (tuning.projectile or "Arrow")), origin, dir * v46, (tuning.gravity
-        or 60), ctx.char, {damage = v45 * Util.ItemBonus(ctx.weaponId), tuning = tuning})
+    Effects.Projectile(Effects.MyKey(id), Util.ShotKind(ctx.char, tuning.ammo, (tuning.projectile or "Arrow")), origin, dir * v47, (tuning.gravity
+        or 60), ctx.char, {damage = v46 * Util.ItemBonus(ctx.weaponId), tuning = tuning})
     ctx.send("Shoot", {tool = ctx.tool, origin = origin, dir = dir, id = id, charge = charge})
-    Util.Sound((self.preset.fireSound or "Bow_Release"), ctx.root, {PlaybackSpeed = 0.9 + (0.25 * charge), Volume = 0.6 + (0.4 * charge)})
+    local v49 = SkinShot.OfTool(ctx.tool)
+    Util.Sound(SkinShot.FireSound(v49, (self.preset.fireSound or "Bow_Release")), ctx.root, {PlaybackSpeed = 0.9 + (0.25 * charge), Volume = 0.6 + (0.4 * charge)})
+
+    if v49 then
+        if not Util.InFirstPerson() then
+            SkinShot.Muzzle(v49, CFrame.lookAt(origin, origin + dir), "bow")
+        end
+
+        local v50 = if Util.InFirstPerson() then Util.ToolPoint(ctx.tool, "Muzzle") or origin else origin
+        local v51 = if v50 ~= origin then ((origin + (dir * 120)) - v50).Unit else dir
+        SkinShot.Tracer(v49, v50, v51 * v47, (tuning.gravity or 60), ctx.char)
+    end
+
     Util.Recoil(1 + (1.8 * charge), (math.random() - 0.5) * 0.6)
     Util.Shake(0.1 + (0.15 * charge), 0.12)
     Hud.Kick(6 * charge)
 end
 
-function Class.Input(self, a49, a50)
+function Class.Input(self, a53, a54)
     --[[
       name: Input
-      line: 206
+      line: 218
       upvalues:
         Util (copy, index: 1)
     ]]
-    if a49 == "Primary" then
-        self.m1Down = a50
+    if a53 == "Primary" then
+        self.m1Down = a54
 
-        if not a50 then
+        if not a54 then
             self:Fire()
             return
         end
@@ -317,14 +331,14 @@ function Class.Input(self, a49, a50)
         if not self:StartDraw() and not self.drawing and not self:OutOfAmmo() then
             self.bufferedAt = os.clock()
         end
-    elseif a49 == "Secondary" then
-        self.aiming = a50
-        Util.SetAiming(a50, self.tuning.aimFov)
+    elseif a53 == "Secondary" then
+        self.aiming = a54
+        Util.SetAiming(a54, self.tuning.aimFov)
         local setSpeed = self.ctx.setSpeed
-        local v52 = a50 and 0.8 or nil
-        setSpeed("Aim", v52)
+        local v56 = a54 and 0.8 or nil
+        setSpeed("Aim", v56)
 
-        if a50 then
+        if a54 then
             Util.PlayAnim(self.ctx.animator, self.preset.aim, 1, 0.15)
             return
         end
@@ -333,15 +347,17 @@ function Class.Input(self, a49, a50)
     end
 end
 
-function Class.Update(self, a54)
+function Class.Update(self, a58)
     --[[
       name: Update
-      line: 228
+      line: 240
       upvalues:
         Hud (copy, index: 1)
-        Effects (copy, index: 2)
-        Util (copy, index: 3)
+        Util (copy, index: 2)
+        Effects (copy, index: 3)
     ]]
+    Hud.SetTrueAim(Util.TrueAim(self.ctx.tool, "Muzzle"))
+
     if self.bufferedAt and not self.drawing then
         if not self.m1Down and 0.15 < os.clock() - self.bufferedAt then
             self.bufferedAt = nil
@@ -351,12 +367,12 @@ function Class.Update(self, a54)
     end
 
     if self.drawing then
-        local v55 = self:Charge()
-        Hud.SetCharge(v55)
+        local v59 = self:Charge()
+        Hud.SetCharge(v59)
         local glow = self.preset.glow
-        Effects.ChargeGlow(self.ctx.tool, v55, glow)
+        Effects.ChargeGlow(self.ctx.tool, v59, glow)
 
-        if 1 <= v55 and not self.full then
+        if 1 <= v59 and not self.full then
             self.full = true
             Util.Sound((self.preset.fullSound or "Bow_Full"), self.ctx.root)
             Effects.ChargePing(self.ctx.tool, glow)
@@ -367,19 +383,19 @@ end
 function Class.Interrupt(self)
     --[[
       name: Interrupt
-      line: 249
+      line: 262
     ]]
     if self.drawing then
         self:CancelDraw()
     end
 end
 
-function Class.OnDenied(self, a59)
+function Class.OnDenied(self, a63)
     --[[
       name: OnDenied
-      line: 256
+      line: 269
     ]]
-    if a59 == "NoAmmo" then
+    if a63 == "NoAmmo" then
         self.lastDry = 0
         self:OutOfAmmo()
     end

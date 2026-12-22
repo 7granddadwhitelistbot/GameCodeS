@@ -18,7 +18,7 @@ local v15 = false
 local function seq(...)
     --[[
       name: seq
-      line: 50
+      line: 51
     ]]
     local v17 = {...}
     local v18 = {}
@@ -33,7 +33,7 @@ end
 local function colors(a21, a22)
     --[[
       name: colors
-      line: 59
+      line: 60
     ]]
     return ColorSequence.new(a21, a22 or a21)
 end
@@ -41,7 +41,7 @@ end
 local function newPart(name: string)
     --[[
       name: newPart
-      line: 63
+      line: 64
     ]]
     local part = Instance.new("Part")
     part.Name = name
@@ -58,7 +58,7 @@ end
 local function emitter(parent: Part, name: string, properties)
     --[[
       name: emitter
-      line: 76
+      line: 77
       upvalues:
         texts (copy, index: 1)
         v3 (copy, index: 2)
@@ -113,7 +113,7 @@ local color3 = Color3.fromRGB(255, 150, 70)
 local function build()
     --[[
       name: build
-      line: 112
+      line: 113
       upvalues:
         part2 (ref,  index: 1)
         emitter (copy, index: 2)
@@ -425,7 +425,7 @@ end
 local function ensure(parent: Instance?, cFrame: CFrame)
     --[[
       name: ensure
-      line: 311
+      line: 312
       upvalues:
         part (ref,  index: 1)
         build (copy, index: 2)
@@ -451,7 +451,7 @@ end
 local function emit(key, cFrame, a99)
     --[[
       name: emit
-      line: 325
+      line: 326
       upvalues:
         v6 (copy, index: 1)
     ]]
@@ -464,7 +464,7 @@ end
 function v1.Preload()
     --[[
       name: Preload
-      line: 335
+      line: 336
       upvalues:
         part (ref,  index: 1)
         build (copy, index: 2)
@@ -475,7 +475,7 @@ function v1.Preload()
     task.spawn(
         function()
             --[[
-              line: 338
+              line: 339
               upvalues:
                 v6 (copy, index: 1)
             ]]
@@ -488,7 +488,7 @@ function v1.Preload()
             pcall(
                 function()
                     --[[
-                      line: 343
+                      line: 344
                       upvalues:
                         contentIdList (copy, index: 1)
                     ]]
@@ -502,7 +502,7 @@ end
 function v1.Follow(parent: Instance?, cFrame: CFrame)
     --[[
       name: Follow
-      line: 349
+      line: 350
       upvalues:
         timestamp (ref,  index: 1)
         part (ref,  index: 2)
@@ -547,7 +547,7 @@ end
 local function along(a110)
     --[[
       name: along
-      line: 365
+      line: 366
     ]]
     local lookVector = a110.LookVector
     local rightVector = a110.RightVector
@@ -560,7 +560,7 @@ local v113 = {musket = {flash = 0.09, tongue = 0.17, squash = 2.4, sparks = 8, s
 function v1.Play(a114, cFrame, options)
     --[[
       name: Play
-      line: 382
+      line: 383
       upvalues:
         part (ref,  index: 1)
         build (copy, index: 2)
@@ -568,12 +568,13 @@ function v1.Play(a114, cFrame, options)
         v113 (copy, index: 4)
         v6 (copy, index: 5)
         seq (copy, index: 6)
-        v10 (ref,  index: 7)
-        pointLight (ref,  index: 8)
-        attachment (ref,  index: 9)
-        v9 (ref,  index: 10)
-        on (ref,  index: 11)
-        on2 (ref,  index: 12)
+        color3 (copy, index: 7)
+        v10 (ref,  index: 8)
+        pointLight (ref,  index: 9)
+        attachment (ref,  index: 10)
+        v9 (ref,  index: 11)
+        on (ref,  index: 12)
+        on2 (ref,  index: 13)
     ]]
     local camera = workspace.CurrentCamera
     if not camera then
@@ -603,47 +604,95 @@ function v1.Play(a114, cFrame, options)
         local cFrame3 = CFrame.fromMatrix(cFrame.Position, rightVector, lookVector, rightVector:Cross(lookVector))
 
         if a114 == "muzzle" then
-            local v125 = v113[v121.style or "musket"] or v113.musket
+            local tint
+            local v126 = v113[v121.style or "musket"] or v113.musket
             local flash = v6.flash
             local tongue = v6.tongue
             local sparks = v6.sparks
 
+            if type(v121.tint) ~= "table" then
+                tint = nil
+            else
+                tint = v121.tint
+            end
+
             if flash then
-                flash.e.Size = seq(0, v125.flash, 0.4, v125.flash * 1.08, 1, v125.flash * 0.5)
+                local color
+                flash.e.Size = seq(0, v126.flash, 0.4, v126.flash * 1.08, 1, v126.flash * 0.5)
+                local e = flash.e
+
+                if tint then
+                    local v132 = tint[1]
+                    local v133 = tint[2]
+                    color = ColorSequence.new(v132, v133 or v132)
+                else
+                    local color32 = Color3.fromRGB(255, 186, 92)
+                    local color33 = Color3.fromRGB(214, 96, 36)
+                    color = ColorSequence.new(color32, color33 or color32)
+                end
+
+                e.Color = color
             end
 
             if tongue then
-                tongue.e.Size = seq(0, v125.tongue, 0.5, v125.tongue * 1.1, 1, v125.tongue * 0.6)
-                tongue.e.Squash = seq(0, v125.squash, 1, v125.squash * 0.7)
+                local color
+                tongue.e.Size = seq(0, v126.tongue, 0.5, v126.tongue * 1.1, 1, v126.tongue * 0.6)
+                tongue.e.Squash = seq(0, v126.squash, 1, v126.squash * 0.7)
+                local e = tongue.e
+
+                if tint then
+                    local v138 = tint[1]
+                    local v139 = tint[2]
+                    color = ColorSequence.new(v138, v139 or v138)
+                else
+                    local color34 = Color3.fromRGB(255, 170, 80)
+                    local color35 = Color3.fromRGB(200, 80, 30)
+                    color = ColorSequence.new(color34, color35 or color34)
+                end
+
+                e.Color = color
             end
 
             if sparks then
-                sparks.e.SpreadAngle = Vector2.new(v125.spread, v125.spread)
-                sparks.e.Size = seq(0, (v125.sparkSize or 0.016), 1, (v125.sparkSize or 0.016) * 0.27)
-                sparks.e.Squash = seq(0, (v125.sparkSquash or 2), 1, (v125.sparkSquash or 2) * 0.5)
-                sparks.e.Speed = NumberRange.new((v125.sparkMin or 2.2), (v125.sparkMax or 4.5))
+                local color
+                local e = sparks.e
+
+                if tint then
+                    local v144 = tint[1]
+                    local v145 = tint[2]
+                    color = ColorSequence.new(v144, v145 or v144)
+                else
+                    local color36 = Color3.fromRGB(255, 210, 130)
+                    color = ColorSequence.new(color36, color3 or color36)
+                end
+
+                e.Color = color
+                sparks.e.SpreadAngle = Vector2.new(v126.spread, v126.spread)
+                sparks.e.Size = seq(0, (v126.sparkSize or 0.016), 1, (v126.sparkSize or 0.016) * 0.27)
+                sparks.e.Squash = seq(0, (v126.sparkSquash or 2), 1, (v126.sparkSquash or 2) * 0.5)
+                sparks.e.Speed = NumberRange.new((v126.sparkMin or 2.2), (v126.sparkMax or 4.5))
             end
 
             if const part5 = part2 then
                 part5.CFrame = camera.CFrame * cFrame3
             end
 
-            local cFrame4 = CFrame.new(0, v125.flash * 0.3, 0)
+            local cFrame4 = CFrame.new(0, v126.flash * 0.3, 0)
 
             if const flash2 = v6.flash then
                 flash2.att.CFrame = cFrame4
                 flash2.e:Emit(1)
             end
 
-            local cFrame5 = CFrame.new(0, (v125.tongue * v125.squash) * 0.5, 0)
+            local cFrame5 = CFrame.new(0, (v126.tongue * v126.squash) * 0.5, 0)
 
             if const tongue2 = v6.tongue then
                 tongue2.att.CFrame = cFrame5
                 tongue2.e:Emit(2)
             end
 
-            local cFrame6 = CFrame.new(0, (v125.sparkAt or 0.03), 0)
-            local sparks2 = v125.sparks
+            local cFrame6 = CFrame.new(0, (v126.sparkAt or 0.03), 0)
+            local sparks2 = v126.sparks
 
             if const sparks3 = v6.sparks then
                 sparks3.att.CFrame = cFrame6
@@ -651,7 +700,7 @@ function v1.Play(a114, cFrame, options)
             end
 
             local cFrame7 = cFrame3 + cFrame.LookVector * 0.03
-            local smoke = v125.smoke
+            local smoke = v126.smoke
 
             if const smoke2 = v6.smoke then
                 smoke2.att.CFrame = cFrame7
@@ -661,11 +710,12 @@ function v1.Play(a114, cFrame, options)
             if const wisp = v6.wisp then
                 wisp.att.CFrame = cFrame3
                 wisp.e.Enabled = true
-                v10 = os.clock() + v125.wisp
+                v10 = os.clock() + v126.wisp
             end
 
             if pointLight and attachment then
                 attachment.CFrame = CFrame.identity
+                pointLight.Color = if tint then tint[2] else Color3.fromRGB(255, 170, 90)
                 pointLight.Enabled = true
                 v9 = os.clock() + 0.05
 
@@ -850,10 +900,10 @@ function v1.Play(a114, cFrame, options)
                     break
                 end
 
-                for _, v163 in {"embers", "flame"} do
-                    if const v164 = v6[v163] then
-                        v164.att.CFrame = cFrame3
-                        v164.e.Enabled = v121.on ~= false
+                for _, v181 in {"embers", "flame"} do
+                    if const v182 = v6[v181] then
+                        v182.att.CFrame = cFrame3
+                        v182.e.Enabled = v121.on ~= false
                     end
                 end
 
@@ -871,23 +921,23 @@ function v1.Play(a114, cFrame, options)
     until true
 end
 
-function v1.Streak(position, position2, a169, a170)
+function v1.Streak(position, position2, a187, a188)
     --[[
       name: Streak
-      line: 486
+      line: 493
       upvalues:
         v13 (ref,  index: 1)
         part (ref,  index: 2)
         build (copy, index: 3)
         part2 (ref,  index: 4)
     ]]
-    local v171 = v13
-    if not v171 then
+    local v189 = v13
+    if not v189 then
         return
     end
 
     if not position or not position2 or (position2 - position).Magnitude < 0.004 then
-        v171.beam.Enabled = false
+        v189.beam.Enabled = false
         return
     elseif const camera = workspace.CurrentCamera then
         local cFrame = camera.CFrame
@@ -906,49 +956,49 @@ function v1.Streak(position, position2, a169, a170)
         end
     end
 
-    v171.a0.Position = position
-    v171.a1.Position = position2
-    local width1 = a170 or 0.02
+    v189.a0.Position = position
+    v189.a1.Position = position2
+    local width1 = a188 or 0.02
 
-    if v171.beam.Width1 ~= width1 then
-        v171.beam.Width1 = width1
-        v171.beam.Width0 = not a170 and 0.004 or width1 * 0.2
+    if v189.beam.Width1 ~= width1 then
+        v189.beam.Width1 = width1
+        v189.beam.Width0 = not a188 and 0.004 or width1 * 0.2
     end
 
-    v171.beam.Transparency = NumberSequence.new(1, 1 - (math.clamp((a169 or 1), 0, 1) * 0.75))
-    v171.beam.Enabled = true
+    v189.beam.Transparency = NumberSequence.new(1, 1 - (math.clamp((a187 or 1), 0, 1) * 0.75))
+    v189.beam.Enabled = true
 end
 
-function v1.Track(a177, a178)
+function v1.Track(a195, a196)
     --[[
       name: Track
-      line: 511
+      line: 518
       upvalues:
         part2 (ref,  index: 1)
         v6 (copy, index: 2)
         on (ref,  index: 3)
         on2 (ref,  index: 4)
     ]]
-    if a177 ~= "muzzle" then
-        if a177 == "embers" and on then
-            for _, v180 in {"embers", "flame"} do
-                if const v181 = v6[v180] then
-                    local att = v181.att
-                    local lookVector = a178.LookVector
-                    local rightVector = a178.RightVector
-                    att.CFrame = CFrame.fromMatrix(a178.Position, rightVector, lookVector, rightVector:Cross(lookVector))
+    if a195 ~= "muzzle" then
+        if a195 == "embers" and on then
+            for _, v198 in {"embers", "flame"} do
+                if const v199 = v6[v198] then
+                    local att = v199.att
+                    local lookVector = a196.LookVector
+                    local rightVector = a196.RightVector
+                    att.CFrame = CFrame.fromMatrix(a196.Position, rightVector, lookVector, rightVector:Cross(lookVector))
                 end
             end
 
             return
         end
 
-        if a177 == "fuse" and on2 then
+        if a195 == "fuse" and on2 then
             if const fuse = v6.fuse then
                 local att = fuse.att
-                local lookVector = a178.LookVector
-                local rightVector = a178.RightVector
-                att.CFrame = CFrame.fromMatrix(a178.Position, rightVector, lookVector, rightVector:Cross(lookVector))
+                local lookVector = a196.LookVector
+                local rightVector = a196.RightVector
+                att.CFrame = CFrame.fromMatrix(a196.Position, rightVector, lookVector, rightVector:Cross(lookVector))
             end
         end
     else
@@ -957,41 +1007,41 @@ function v1.Track(a177, a178)
 
         if part and camera then
             local cFrame = camera.CFrame
-            local lookVector = a178.LookVector
-            local rightVector = a178.RightVector
-            part.CFrame = cFrame * CFrame.fromMatrix(a178.Position, rightVector, lookVector, rightVector:Cross(lookVector))
+            local lookVector = a196.LookVector
+            local rightVector = a196.RightVector
+            part.CFrame = cFrame * CFrame.fromMatrix(a196.Position, rightVector, lookVector, rightVector:Cross(lookVector))
         end
 
         local wisp = v6.wisp
 
         if wisp and wisp.e.Enabled then
             local att = wisp.att
-            local lookVector = a178.LookVector
-            local rightVector = a178.RightVector
-            att.CFrame = CFrame.fromMatrix(a178.Position, rightVector, lookVector, rightVector:Cross(lookVector))
+            local lookVector = a196.LookVector
+            local rightVector = a196.RightVector
+            att.CFrame = CFrame.fromMatrix(a196.Position, rightVector, lookVector, rightVector:Cross(lookVector))
         end
     end
 end
 
-function v1.Freeze(a198)
+function v1.Freeze(a216)
     --[[
       name: Freeze
-      line: 539
+      line: 546
       upvalues:
         v15 (ref,  index: 1)
         v6 (copy, index: 2)
     ]]
-    v15 = a198
+    v15 = a216
 
-    for _, v200 in v6 do
-        v200.e.TimeScale = a198 and 0.01 or 1
+    for _, v218 in v6 do
+        v218.e.TimeScale = a216 and 0.01 or 1
     end
 end
 
 function v1.Hide()
     --[[
       name: Hide
-      line: 546
+      line: 553
       upvalues:
         v6 (copy, index: 1)
         on (ref,  index: 2)
@@ -999,9 +1049,9 @@ function v1.Hide()
         pointLight (ref,  index: 4)
         v13 (ref,  index: 5)
     ]]
-    for _, v202 in v6 do
-        v202.e.Enabled = false
-        v202.e:Clear()
+    for _, v220 in v6 do
+        v220.e.Enabled = false
+        v220.e:Clear()
     end
 
     on = false

@@ -1545,14 +1545,16 @@ function v8.Sound(key: string, vector3: Vector3, a317)
     end
 
     if result2 then
+        local v332
+
         if a317 then
-            local v332 = {volume = volume, pitch = if a317.PlaybackSpeed then playbackSpeed else nil}
-            v318 = v332
+            local v333 = {volume = volume, pitch = if a317.PlaybackSpeed then playbackSpeed else nil}
+            v332 = v333
         else
-            v318 = nil
+            v332 = nil
         end
 
-        local success, result = pcall(result2.Play, key, vector3, v318)
+        local success, result = pcall(result2.Play, key, vector3, v332)
         if success then
             if typeof(result) == "Instance" and result:IsA("Sound") then
                 return result
@@ -1567,7 +1569,7 @@ function v8.Sound(key: string, vector3: Vector3, a317)
     end
 
     local pitchVary2 = sound:GetAttribute("PitchVary")
-    local v336 = math.random() * 2 - 1
+    local v337 = math.random() * 2 - 1
 
     if type(pitchVary2) ~= "number" then
         pitchVary = 0.05
@@ -1575,46 +1577,46 @@ function v8.Sound(key: string, vector3: Vector3, a317)
         pitchVary = pitchVary2
     end
 
-    local v337 = playbackSpeed * (1 + (v336 * pitchVary))
-    local v338 = sound:Clone()
-    v338.PlaybackSpeed *= v337
-    v338.Volume *= volume
+    local v338 = playbackSpeed * (1 + (v337 * pitchVary))
+    local v339 = sound:Clone()
+    v339.PlaybackSpeed *= v338
+    v339.Volume *= volume
     local sfx = soundService:FindFirstChild("SFX")
 
     if sfx and sfx:IsA("SoundGroup") then
-        v338.SoundGroup = sfx
+        v339.SoundGroup = sfx
     end
 
     local attachment = nil
 
     if typeof(vector3) ~= "Vector3" then
         if typeof(vector3) ~= "Instance" or not vector3:IsA("BasePart") and not vector3:IsA("Attachment") then
-            v338.Parent = soundService
+            v339.Parent = soundService
         else
-            v338.Parent = vector3
+            v339.Parent = vector3
         end
     else
         local parent = Instance.new("Attachment")
         parent.WorldPosition = vector3
         parent.Parent = workspace.Terrain
-        v338.Parent = parent
+        v339.Parent = parent
         attachment = parent
     end
 
-    v338:Play()
-    local v342 = not (0 < v338.TimeLength) and 3 or v338.TimeLength / math.max(0.05, v338.PlaybackSpeed)
-    local v343 = v342 + 0.2
+    v339:Play()
+    local v343 = not (0 < v339.TimeLength) and 3 or v339.TimeLength / math.max(0.05, v339.PlaybackSpeed)
+    local v344 = v343 + 0.2
 
     task.delay(
-        math.min(v343, 12),
+        math.min(v344, 12),
         function()
             --[[
               line: 871
               upvalues:
-                v338 (copy, index: 1)
+                v339 (copy, index: 1)
                 attachment (ref,  index: 2)
             ]]
-            v338:Destroy()
+            v339:Destroy()
 
             if attachment then
                 attachment:Destroy()
@@ -1622,10 +1624,10 @@ function v8.Sound(key: string, vector3: Vector3, a317)
         end
     )
 
-    return v338
+    return v339
 end
 
-function v8.Loop(childName: string, a345)
+function v8.Loop(childName: string, a346)
     --[[
       name: Loop
       line: 881
@@ -1635,16 +1637,16 @@ function v8.Loop(childName: string, a345)
         soundService (copy, index: 3)
     ]]
     if result2 and type(result2.Loop) == "function" then
-        local success, result = pcall(result2.Loop, childName, a345)
+        local success, result = pcall(result2.Loop, childName, a346)
 
         if success and type(result) == "function" then
-            return function(a348)
+            return function(a349)
                 --[[
                   line: 885
                   upvalues:
                     result (copy, index: 1)
                 ]]
-                pcall(result, a348)
+                pcall(result, a349)
             end
         end
     end
@@ -1658,23 +1660,23 @@ function v8.Loop(childName: string, a345)
         end
     end
 
-    local v350 = sound:Clone()
-    v350.Looped = true
-    v350.Parent = a345 or soundService
-    v350:Play()
+    local v351 = sound:Clone()
+    v351.Looped = true
+    v351.Parent = a346 or soundService
+    v351:Play()
 
     return function()
         --[[
           line: 898
           upvalues:
-            v350 (copy, index: 1)
+            v351 (copy, index: 1)
         ]]
-        v350:Destroy()
+        v351:Destroy()
     end
 end
 
 local animations = assets:WaitForChild("Animations", 10)
-local v352 = {}
+local v353 = {}
 
 function v8.GetTrack(key, childName: string)
     --[[
@@ -1682,25 +1684,25 @@ function v8.GetTrack(key, childName: string)
       line: 909
       upvalues:
         animations (copy, index: 1)
-        v352 (copy, index: 2)
+        v353 (copy, index: 2)
     ]]
     if not key or not animations then
         return nil
     end
 
-    local v355 = v352[key]
-    if not v355 then
-        local v356 = {}
-        v352[key] = v356
+    local v356 = v353[key]
+    if not v356 then
+        local v357 = {}
+        v353[key] = v357
         key.Destroying:Once(
             function()
                 --[[
                   line: 917
                   upvalues:
-                    v352 (copy, index: 1)
+                    v353 (copy, index: 1)
                     key (copy, index: 2)
                 ]]
-                v352[key] = nil
+                v353[key] = nil
             end
         )
 
@@ -1710,10 +1712,10 @@ function v8.GetTrack(key, childName: string)
                   line: 924
                   upvalues:
                     key (copy, index: 1)
-                    v352 (copy, index: 2)
-                    v356 (ref,  index: 3)
+                    v353 (copy, index: 2)
+                    v357 (ref,  index: 3)
                 ]]
-                if key:IsDescendantOf(game) or v352[key] ~= v356 then
+                if key:IsDescendantOf(game) or v353[key] ~= v357 then
                     return
                 end
 
@@ -1723,26 +1725,26 @@ function v8.GetTrack(key, childName: string)
                         --[[
                           line: 928
                           upvalues:
-                            v352 (copy, index: 1)
+                            v353 (copy, index: 1)
                             key (copy, index: 2)
-                            v356 (ref,  index: 3)
+                            v357 (ref,  index: 3)
                         ]]
-                        if v352[key] ~= v356 or key:IsDescendantOf(game) then
+                        if v353[key] ~= v357 or key:IsDescendantOf(game) then
                             return
                         end
 
-                        v352[key] = nil
+                        v353[key] = nil
 
-                        for _, v358 in v356 do
+                        for _, v359 in v357 do
                             pcall(
                                 function()
                                     --[[
                                       line: 934
                                       upvalues:
-                                        v358 (copy, index: 1)
+                                        v359 (copy, index: 1)
                                     ]]
-                                    v358:Stop(0)
-                                    v358:Destroy()
+                                    v359:Stop(0)
+                                    v359:Destroy()
                                 end
                             )
                         end
@@ -1751,11 +1753,11 @@ function v8.GetTrack(key, childName: string)
             end
         )
 
-        v355 = v356
+        v356 = v357
     end
 
-    if const v359 = v355[childName] then
-        return v359
+    if const v360 = v356[childName] then
+        return v360
     end
 
     local child = animations:FindFirstChild(childName)
@@ -1794,42 +1796,42 @@ function v8.GetTrack(key, childName: string)
         result.Looped = looped
     end
 
-    v355[childName] = result
+    v356[childName] = result
 
     return result
 end
 
-local v365 = nil
+local v366 = nil
 
 function v8.SetAnimRelay(animRelay)
     --[[
       name: SetAnimRelay
       line: 973
       upvalues:
-        v365 (ref, index: 1)
+        v366 (ref, index: 1)
     ]]
-    v365 = animRelay
+    v366 = animRelay
 end
 
-local function relay(a368, a369, a370, a371, a372, a373)
+local function relay(a369, a370, a371, a372, a373, a374)
     --[[
       name: relay
       line: 977
       upvalues:
-        v365 (ref,  index: 1)
+        v366 (ref,  index: 1)
         localPlayer (copy, index: 2)
         stats (copy, index: 3)
     ]]
-    local v374 = v365
+    local v375 = v366
     local character = localPlayer.Character
 
-    if v374 and a368 and character and a368:IsDescendantOf(character) then
-        local v377 = if const v376 = stats() then v376.Take() else 0
-        v374:FireServer(a369, a370, a371 or 1, a372 or 0.08, a373 or 1, v377)
+    if v375 and a369 and character and a369:IsDescendantOf(character) then
+        local v378 = if const v377 = stats() then v377.Take() else 0
+        v375:FireServer(a370, a371, a372 or 1, a373 or 0.08, a374 or 1, v378)
     end
 end
 
-local function playAnim(a379, childName: string, a381, a382, a383)
+local function playAnim(a380, childName: string, a382, a383, a384)
     --[[
       name: playAnim
       line: 985
@@ -1841,74 +1843,74 @@ local function playAnim(a379, childName: string, a381, a382, a383)
         return nil
     end
 
-    local track = v8.GetTrack(a379, childName)
+    local track = v8.GetTrack(a380, childName)
     if not track then
         return nil
     end
 
-    local v385 = a381 or 1
+    local v386 = a382 or 1
     local child = animations and animations:FindFirstChild(childName)
     local speed = child and child:GetAttribute("Speed")
 
     if type(speed) == "number" then
-        v385 *= speed
+        v386 *= speed
     end
 
-    track:Play(a382 or 0.08, a383 or 1, v385)
+    track:Play(a383 or 0.08, a384 or 1, v386)
 
     return track
 end
 
-function v8.PlayAnim(a388, childName: string, a390, a391, a392)
+function v8.PlayAnim(a389, childName: string, a391, a392, a393)
     --[[
       name: PlayAnim
       line: 1003
       upvalues:
         stats (copy, index: 1)
         playAnim (copy, index: 2)
-        v365 (ref,  index: 3)
+        v366 (ref,  index: 3)
         localPlayer (copy, index: 4)
     ]]
-    if const v393 = stats() then
-        v393.Caller(8192)
+    if const v394 = stats() then
+        v394.Caller(8192)
     end
 
-    local v394 = playAnim(a388, childName, a390, a391, a392)
+    local v395 = playAnim(a389, childName, a391, a392, a393)
 
-    if v394 and childName then
-        local v395 = v365
+    if v395 and childName then
+        local v396 = v366
         local character = localPlayer.Character
 
-        if v395 and a388 and character and a388:IsDescendantOf(character) then
-            local v398 = if const v397 = stats() then v397.Take() else 0
-            v395:FireServer("Play", childName, a390 or 1, a391 or 0.08, a392 or 1, v398)
+        if v396 and a389 and character and a389:IsDescendantOf(character) then
+            local v399 = if const v398 = stats() then v398.Take() else 0
+            v396:FireServer("Play", childName, a391 or 1, a392 or 0.08, a393 or 1, v399)
         end
     end
 
-    return v394
+    return v395
 end
 
-function v8.PlayHold(a399, childName: string, a401)
+function v8.PlayHold(a400, childName: string, a402)
     --[[
       name: PlayHold
       line: 1013
       upvalues:
         playAnim (copy, index: 1)
-        v365 (ref,  index: 2)
+        v366 (ref,  index: 2)
         localPlayer (copy, index: 3)
         stats (copy, index: 4)
     ]]
-    local v402 = playAnim(a399, childName, a401, 0.08)
-    if not v402 then
+    local v403 = playAnim(a400, childName, a402, 0.08)
+    if not v403 then
         return nil
     end
 
-    local v403 = v365
+    local v404 = v366
     local character = localPlayer.Character
 
-    if v403 and a399 and character and a399:IsDescendantOf(character) then
-        local v406 = if const v405 = stats() then v405.Take() else 0
-        v403:FireServer("Hold", childName, a401 or 1, 0.08, 1, v406)
+    if v404 and a400 and character and a400:IsDescendantOf(character) then
+        local v407 = if const v406 = stats() then v406.Take() else 0
+        v404:FireServer("Hold", childName, a402 or 1, 0.08, 1, v407)
     end
 
     local function freeze()
@@ -1916,11 +1918,11 @@ function v8.PlayHold(a399, childName: string, a401)
           name: freeze
           line: 1020
           upvalues:
-            v402 (copy, index: 1)
+            v403 (copy, index: 1)
         ]]
-        if v402.IsPlaying then
-            v402.TimePosition = math.max(0, v402.Length - 0.03)
-            v402:AdjustSpeed(0)
+        if v403.IsPlaying then
+            v403.TimePosition = math.max(0, v403.Length - 0.03)
+            v403:AdjustSpeed(0)
         end
     end
 
@@ -1929,34 +1931,34 @@ function v8.PlayHold(a399, childName: string, a401)
             --[[
               line: 1026
               upvalues:
-                v402 (copy, index: 1)
+                v403 (copy, index: 1)
             ]]
             local timestamp = os.clock()
 
-            while v402.Length == 0 and os.clock() - timestamp < 2 do
+            while v403.Length == 0 and os.clock() - timestamp < 2 do
                 task.wait()
             end
 
-            local v409 = math.max(0.05, v402.Speed)
-            task.wait((math.max(0, (v402.Length / v409) - 0.04)))
+            local v410 = math.max(0.05, v403.Speed)
+            task.wait((math.max(0, (v403.Length / v410) - 0.04)))
 
-            if v402.IsPlaying then
-                v402.TimePosition = math.max(0, v402.Length - 0.03)
-                v402:AdjustSpeed(0)
+            if v403.IsPlaying then
+                v403.TimePosition = math.max(0, v403.Length - 0.03)
+                v403:AdjustSpeed(0)
             end
         end
     )
 
-    return v402
+    return v403
 end
 
-function v8.StopAnim(key, key2, a412)
+function v8.StopAnim(key, key2, a413)
     --[[
       name: StopAnim
       line: 1038
       upvalues:
-        v352 (copy, index: 1)
-        v365 (ref,  index: 2)
+        v353 (copy, index: 1)
+        v366 (ref,  index: 2)
         localPlayer (copy, index: 3)
         stats (copy, index: 4)
     ]]
@@ -1964,22 +1966,22 @@ function v8.StopAnim(key, key2, a412)
         return
     end
 
-    local v413 = v352[key]
-    v413 = v413 and v413[key2]
+    local v414 = v353[key]
+    v414 = v414 and v414[key2]
 
-    if v413 and v413.IsPlaying then
-        v413:Stop(a412 or 0.12)
-        local v414 = v365
+    if v414 and v414.IsPlaying then
+        v414:Stop(a413 or 0.12)
+        local v415 = v366
         local character = localPlayer.Character
 
-        if v414 and key and character and key:IsDescendantOf(character) then
-            local v417 = if const v416 = stats() then v416.Take() else 0
-            v414:FireServer("Stop", key2, 1, a412 or 0.12 or 0.08, 1, v417)
+        if v415 and key and character and key:IsDescendantOf(character) then
+            local v418 = if const v417 = stats() then v417.Take() else 0
+            v415:FireServer("Stop", key2, 1, a413 or 0.12 or 0.08, 1, v418)
         end
     end
 end
 
-function v8.Preload(a418)
+function v8.Preload(a419)
     --[[
       name: Preload
       line: 1050
@@ -1993,27 +1995,27 @@ function v8.Preload(a418)
 
     for _, child in animations:GetChildren() do
         if child:IsA("Animation") then
-            v8.GetTrack(a418, child.Name)
+            v8.GetTrack(a419, child.Name)
         end
     end
 end
 
-function v8.ToolPoint(a421, a422)
+function v8.ToolPoint(a422, a423)
     --[[
       name: ToolPoint
       line: 1064
     ]]
-    if not a421 then
+    if not a422 then
         return nil
     end
 
-    local v423 = a421:FindFirstChild(a422, true)
+    local v424 = a422:FindFirstChild(a423, true)
 
-    if v423 and v423:IsA("Attachment") then
-        return v423.WorldPosition
+    if v424 and v424:IsA("Attachment") then
+        return v424.WorldPosition
     end
 
-    local handle = a421:FindFirstChild("Handle")
+    local handle = a422:FindFirstChild("Handle")
 
     if handle and handle:IsA("BasePart") then
         return handle.Position
@@ -2022,79 +2024,183 @@ function v8.ToolPoint(a421, a422)
     return nil
 end
 
-local function sightOrigin(origin, origin2)
+local function eyePoint()
     --[[
-      name: sightOrigin
-      line: 1088
-      upvalues:
-        v8 (copy, index: 1)
+      name: eyePoint
+      line: 1096
     ]]
-    if v8.InFirstPerson() then
-        return origin2
-    end
-
-    local v428 = v8.AimPoint()
-    local v429 = v428 - origin2
-
-    if v429.Magnitude < 3.5 then
-        return origin2
-    end
-
-    local raycastParams = v8.WorldParams(v8.Targets())
-
-    if not workspace:Raycast(origin2, v429.Unit * (v429.Magnitude - 1.5), raycastParams) then
-        return origin2
-    end
-
-    local aimRay = v8.GetAimRay()
-    local unit = aimRay.Direction.Unit
-    local origin3 = aimRay.Origin + unit * math.max((origin - aimRay.Origin):Dot(unit), 0)
-    local v434 = v428 - origin3
-
-    if 7 < (origin3 - origin).Magnitude or v434.Magnitude < 3.5 or v434.Unit:Dot(unit) < 0.9 then
-        return origin2
-    end
-
-    if not workspace:Raycast(origin, origin3 - origin, raycastParams)
-        and not workspace:Raycast(origin3, v434.Unit * (v434.Magnitude - 1.5), raycastParams)
-    then
-        return origin3
-    end
-
-    return origin2
+    return workspace.CurrentCamera.CFrame.Position
 end
 
-function v8.ShotOrigin(a435, a436)
+function v8.ShotOrigin(a427, a428)
     --[[
       name: ShotOrigin
-      line: 1116
+      line: 1102
       upvalues:
         localPlayer (copy, index: 1)
         v8 (copy, index: 2)
-        sightOrigin (copy, index: 3)
     ]]
-    local v437
+    local v429
     local character = localPlayer.Character
     local head = character and character:FindFirstChild("Head")
     local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
 
     if head then
-        v437 = head.Position
+        v429 = head.Position
     else
-        v437 = not humanoidRootPart and Vector3.new(0, 0, 0) or humanoidRootPart.Position + Vector3.new(0, 1.5, 0)
+        v429 = not humanoidRootPart and Vector3.new(0, 0, 0) or humanoidRootPart.Position + Vector3.new(0, 1.5, 0)
     end
 
-    local origin = v8.ToolPoint(a435, a436 or "Muzzle")
+    if v8.InFirstPerson() then
+        local position = workspace.CurrentCamera.CFrame.Position
 
-    if not origin or 7 < (origin - v437).Magnitude then
-        return v437
+        if not (3 < (position - v429).Magnitude)
+            and not workspace:Raycast(v429, position - v429, v8.WorldParams(v8.Targets()))
+        then
+            return position
+        end
+
+        return v429
     end
 
-    if workspace:Raycast(v437, origin - v437, v8.WorldParams(v8.Targets())) then
-        return (sightOrigin(v437, v437))
+    local v434 = v8.ToolPoint(a427, a428 or "Muzzle")
+
+    if not v434 or 7 < (v434 - v429).Magnitude then
+        return v429
     end
 
-    return (sightOrigin(v437, origin))
+    if workspace:Raycast(v429, v434 - v429, v8.WorldParams(v8.Targets())) then
+        return v429
+    end
+
+    return v434
+end
+
+local v435 = {world = nil, aim = nil, rebuildAt = 0, phase = 0, point = nil, headSees = true, hit = nil}
+
+function v8.TrueAim(a436, a437)
+    --[[
+      name: TrueAim
+      line: 1141
+      upvalues:
+        localPlayer (copy, index: 1)
+        v435 (copy, index: 2)
+        v8 (copy, index: 3)
+    ]]
+    if localPlayer:GetAttribute("TrueAimOff") == true then
+        v435.hit = nil
+        return nil
+    end
+
+    local character = localPlayer.Character
+    local head = character and character:FindFirstChild("Head")
+    local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+
+    if not humanoidRootPart or not humanoidRootPart:IsA("BasePart") then
+        v435.hit = nil
+        return nil
+    end
+
+    local v441
+    local v442 = if head and head:IsA("BasePart") then head.Position else humanoidRootPart.Position + Vector3.new(0, 1.5, 0)
+    local timestamp = os.clock()
+
+    if not v435.world or not v435.aim or v435.rebuildAt <= timestamp then
+        v435.rebuildAt = timestamp + 0.5
+        v435.world = v8.WorldParams(v8.Targets())
+        v435.aim = v8.WorldParams(v8.Teammates())
+    end
+
+    local v444 = v8.InFirstPerson()
+
+    if v444 then
+        v441 = workspace.CurrentCamera.CFrame.Position
+    else
+        v441 = v8.ToolPoint(a436, a437 or "Muzzle")
+    end
+
+    local v445 = v444 and 3 or 7
+    v435.phase = (v435.phase + 1) % 3
+
+    if v435.phase == 0 or not v435.point then
+        local cFrame = workspace.CurrentCamera.CFrame
+        local lookVector = cFrame.LookVector
+        local vector3 = cFrame.Position
+        local v449 = (humanoidRootPart.Position - vector3):Dot(lookVector)
+
+        if 0 < v449 then
+            vector3 += lookVector * math.max(0, v449 - 1.5)
+        end
+
+        local raycastResult = workspace:Raycast(vector3, lookVector * 1000, v435.aim)
+        v435.point = if raycastResult then raycastResult.Position else vector3 + lookVector * 1000
+    else
+        local position
+        local v452
+        local v453, v454, v455, v456, v457 = false, false, false, false, false
+
+        if v435.phase ~= 1 then
+            if v441 then
+                if v435.headSees then
+                    v452 = v441
+                    v454 = true
+                else
+                    v453 = true
+                end
+            else
+                v453 = true
+            end
+        else
+            local headSees = v441 ~= nil
+                and (v441 - v442).Magnitude <= v445
+                and not workspace:Raycast(v442, v441 - v442, v435.world)
+            v435.headSees = headSees
+        end
+
+        if v453 then
+            v452 = v442
+            v454 = true
+        end
+
+        if v454 then
+            local point = v435.point
+            local v460 = point - v452
+            local magnitude = v460.Magnitude
+            local lookVector = workspace.CurrentCamera.CFrame.LookVector
+
+            if magnitude < 3.5 then
+                v457 = true
+            elseif not (v460:Dot(lookVector) < 0.2 * magnitude) then
+                if const raycastResult = workspace:Raycast(v452, v460 * ((magnitude - 1.5) / magnitude), v435.world) then
+                    if not (2 < (raycastResult.Position - point).Magnitude) then
+                        v455 = true
+                    else
+                        position = raycastResult.Position
+                        v456 = true
+                    end
+                else
+                    v455 = true
+                end
+            else
+                v457 = true
+            end
+        end
+
+        if v455 then
+            position = nil
+            v456 = true
+        end
+
+        if v456 then
+            v435.hit = position
+        end
+
+        if v457 then
+            v435.hit = nil
+        end
+    end
+
+    return v435.hit
 end
 
 return v8

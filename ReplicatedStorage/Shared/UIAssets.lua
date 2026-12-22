@@ -24,6 +24,8 @@ local v1 = {
         CrateLongNightOpen = "rbxassetid://126609627840574",
         CrateHearthfireOpen = "rbxassetid://110889535112588",
         CrateAuroraOpen = "rbxassetid://140396415522233",
+        CrateTanqr = "rbxassetid://82765114174850",
+        CrateTanqrOpen = "rbxassetid://90840496777135",
         SeasonXpBoost = "rbxassetid://89281833032329",
         BannerHoarfrost = "rbxassetid://86767512668459",
         ItemShards = "rbxassetid://102874976230662",
@@ -63,6 +65,8 @@ local v1 = {
         CrateLongNightOpen = "121257176925875",
         CrateHearthfireOpen = "128179068783690",
         CrateAuroraOpen = "82593351964182",
+        CrateTanqr = "133044831180771",
+        CrateTanqrOpen = "123405243859823",
         SeasonXpBoost = "74434170545508",
         BannerHoarfrost = "133999227379542",
         ItemShards = "101747302929407",
@@ -109,7 +113,8 @@ local v1 = {
         CardBack = "rbxassetid://100851392218181",
         Gem = "rbxassetid://102236949100017",
         GlowRing = "rbxassetid://97811580890704",
-        Flare = "rbxassetid://76289087675153"
+        Flare = "rbxassetid://76289087675153",
+        TanqrSkull = ""
     },
     Mouse = {Left = "rbxassetid://130699253681146", Right = "rbxassetid://109697423841513"},
     Devices = {pc = "rbxassetid://95323555364160", phone = "rbxassetid://75320073187943", tablet = "rbxassetid://80945843535713", console = "rbxassetid://80378862769447"},
@@ -130,6 +135,21 @@ local v1 = {
     }
 }
 local icons = v1.Icons
-v1.Season = {Ticket = icons.Ticket, Emblem = icons.SeasonEmblem, CrateLongNight = icons.CrateLongNight, CrateHearthfire = icons.CrateHearthfire, CrateAurora = icons.CrateAurora, CrateLongNightOpen = icons.CrateLongNightOpen, CrateHearthfireOpen = icons.CrateHearthfireOpen, CrateAuroraOpen = icons.CrateAuroraOpen, XpBoost = icons.SeasonXpBoost, Banner = icons.BannerHoarfrost, Banners = {s1_frost = icons.BannerHoarfrost}, Shards = icons.ItemShards}
+v1.Season = {
+    Ticket = icons.Ticket,
+    Emblem = icons.SeasonEmblem,
+    CrateLongNight = icons.CrateLongNight,
+    CrateHearthfire = icons.CrateHearthfire,
+    CrateAurora = icons.CrateAurora,
+    CrateLongNightOpen = icons.CrateLongNightOpen,
+    CrateHearthfireOpen = icons.CrateHearthfireOpen,
+    CrateAuroraOpen = icons.CrateAuroraOpen,
+    CrateTanqr = icons.CrateTanqr,
+    CrateTanqrOpen = icons.CrateTanqrOpen,
+    XpBoost = icons.SeasonXpBoost,
+    Banner = icons.BannerHoarfrost,
+    Banners = {s1_frost = icons.BannerHoarfrost},
+    Shards = icons.ItemShards
+}
 
 return v1

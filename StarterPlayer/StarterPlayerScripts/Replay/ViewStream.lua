@@ -38,8 +38,9 @@ local v19 = 0
 local v20 = 0
 local v21 = 0
 local v22 = -1
+local clampedValue = 0
 local timestamp = -math.huge
-local v24 = 0
+local v25 = 0
 
 local function live()
     --[[
@@ -54,6 +55,7 @@ local function live()
     if localPlayer:GetAttribute("State") ~= "Match" or localPlayer:GetAttribute("ReplayPlaying") == true then
         return false
     end
+
     if runService:IsStudio() and workspace:GetAttribute("ReplayViewOff") == true then
         return false
     end
@@ -69,9 +71,11 @@ local function live()
     if not result2 then
         return false
     end
+
     if result2.IsEnabled and not result2.IsEnabled() then
         return false
     end
+
     if result2.GetSpectateMode and result2.GetSpectateMode() ~= "none" then
         return false
     end
@@ -86,7 +90,7 @@ function v10.Start()
       upvalues:
         child2 (copy, index: 1)
         runService (copy, index: 2)
-        v24 (ref,  index: 3)
+        v25 (ref,  index: 3)
         v12 (copy, index: 4)
         live (copy, index: 5)
         v22 (ref,  index: 6)
@@ -96,18 +100,19 @@ function v10.Start()
         v19 (ref,  index: 10)
         v20 (ref,  index: 11)
         v21 (ref,  index: 12)
-        timestamp (ref,  index: 13)
-        v17 (copy, index: 14)
-        count (ref,  index: 15)
+        clampedValue (ref,  index: 13)
+        timestamp (ref,  index: 14)
+        v17 (copy, index: 15)
+        count (ref,  index: 16)
     ]]
-    local v28 = child2.UnreliableEvent("ReplayView")
+    local v29 = child2.UnreliableEvent("ReplayView")
 
     runService.Heartbeat:Connect(
         function(deltaTime: number)
             --[[
               line: 70
               upvalues:
-                v24 (ref,  index: 1)
+                v25 (ref,  index: 1)
                 v12 (copy, index: 2)
                 live (copy, index: 3)
                 v22 (ref,  index: 4)
@@ -117,19 +122,20 @@ function v10.Start()
                 v19 (ref,  index: 8)
                 v20 (ref,  index: 9)
                 v21 (ref,  index: 10)
-                timestamp (ref,  index: 11)
-                v17 (copy, index: 12)
-                v28 (copy, index: 13)
-                count (ref,  index: 14)
+                clampedValue (ref,  index: 11)
+                timestamp (ref,  index: 12)
+                v17 (copy, index: 13)
+                v29 (copy, index: 14)
+                count (ref,  index: 15)
             ]]
-            local v30
-            v24 += deltaTime
+            local v31
+            v25 += deltaTime
 
-            if v24 < v12 then
+            if v25 < v12 then
                 return
             end
 
-            v24 = 0
+            v25 = 0
 
             if not live() then
                 v22 = -1
@@ -142,52 +148,57 @@ function v10.Start()
             end
 
             local lookVector = camera.CFrame.LookVector
-            local v33 = math.atan2(-lookVector.X, -lookVector.Z)
-            local v34 = math.asin((math.clamp(lookVector.Y, -1, 1)))
-            local v35 = math.clamp(math.floor(camera.FieldOfView + 0.5), 20, 120)
+            local v34 = math.atan2(-lookVector.X, -lookVector.Z)
+            local v35 = math.asin((math.clamp(lookVector.Y, -1, 1)))
+            local v36 = math.clamp(math.floor(camera.FieldOfView + 0.5), 20, 120)
 
             if result.GetViewBobbing and result.GetViewBobbing() == true then
-                v35 += 128
+                v36 += 128
             end
 
-            local v36 = 0
+            local v37 = 0
 
             if result.InFirstPerson then
-                v30 = if result.InFirstPerson() == true then v36 + child.F_FIRST else v36
+                v31 = if result.InFirstPerson() == true then v37 + child.F_FIRST else v37
             else
-                v30 = v36
+                v31 = v37
             end
 
             if result.IsAiming and result.IsAiming() == true then
-                v30 += child.F_AIMCAM
+                v31 += child.F_AIMCAM
             end
 
             if result.GetShoulderSide and result.GetShoulderSide() < 0 then
-                v30 += child.V_LEFT
+                v31 += child.V_LEFT
             end
 
+            local v38 = not result.GetZoom and 10.5 or result.GetZoom()
+            local clampedValue2 = math.clamp(math.round(v38 * 10), 70, 140)
             local timestamp2 = os.clock()
 
-            if math.abs((((v33 - v19) + math.pi) % math.tau) - math.pi) < 0.004363323129985824
-                and math.abs(v34 - v20) < 0.004363323129985824
-                and v35 == v21
-                and v30 == v22
+            if math.abs((((v34 - v19) + math.pi) % math.tau) - math.pi) < 0.004363323129985824
+                and math.abs(v35 - v20) < 0.004363323129985824
+                and v36 == v21
+                and v31 == v22
+                and clampedValue2 == clampedValue
             then
                 if timestamp2 - timestamp < 0.4 then
                     return
                 end
             end
 
-            v19 = v33
-            v20 = v34
-            v21 = v35
-            v22 = v30
+            v19 = v34
+            v20 = v35
+            v21 = v36
+            v22 = v31
+            clampedValue = clampedValue2
             timestamp = timestamp2
-            buffer.writei16(v17, 0, child.Q16(v33, child.ROT_Q))
-            buffer.writei16(v17, 2, child.Q16(v34, child.ROT_Q))
-            buffer.writeu8(v17, 4, v35)
-            buffer.writeu8(v17, 5, v30)
-            v28:FireServer(v17)
+            buffer.writei16(v17, 0, child.Q16(v34, child.ROT_Q))
+            buffer.writei16(v17, 2, child.Q16(v35, child.ROT_Q))
+            buffer.writeu8(v17, 4, v36)
+            buffer.writeu8(v17, 5, v31)
+            buffer.writeu8(v17, 6, clampedValue2)
+            v29:FireServer(v17)
             count += 1
         end
     )
@@ -196,7 +207,7 @@ end
 function v10.Sent()
     --[[
       name: Sent
-      line: 117
+      line: 119
       upvalues:
         count (ref, index: 1)
     ]]

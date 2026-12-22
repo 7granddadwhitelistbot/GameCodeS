@@ -283,12 +283,34 @@ local v3 = {
     ["Skin/FrostbiteCrack"] = {id = 9114865628, vol = 3.6, jitter = 0, fade = 0.15, src = "PSE Ice Hammer Hitting Large Chunks 10 (SFX)", use = "SkinFx: Frostbite kill (killer 2D, near 3D)", region = {0, 1.3}, roll = roll.impact},
     ["Skin/FrostbiteShatter"] = {id = 77519143061231, vol = 0.6, src = "Out Alive Cast_Frost, then Ice_Shatter (Creator Store)", use = "SkinFx: Frostbite, the freeze and shatter at the victim", roll = roll.impact, sequence = {{"Ice_Shatter", 0.55, 1.2}}},
     ["Skin/MoltenEruption"] = {id = 90729400777581, vol = 0.85, pitch = 0.72, jitter = 0.03, src = "BW weapons/fireball/fireball_explode.ogg (lower) + fire_enchant_apply.ogg", use = "SkinFx: Molten kill (killer 2D, near 3D at the victim)", roll = roll.boom, layers = {{"Match/Ring_Ignite", 0.6}}},
-    ["Skin/TanqrSting"] = {id = "", vol = 0.8, jitter = 0, use = "SkinFx: Tanqr kill (killer 2D, near 3D)"},
-    ["Skin/TanqrConfetti"] = {id = 89277184195679, vol = 0.45, src = "BW events/lunar/firework_crackle_2.ogg", use = "SkinFx: Tanqr, the confetti at the victim", roll = roll.impact},
+    ["Skin/TanqrFire_Musket"] = {id = 140278314632008, vol = 1, jitter = 0.04, throttle = 0.05, src = "Musket_Fire + PSE lightning crack", use = "SkinShot: musket_tanqr Thunderbird shot (self 3D on the body, others 3D at the muzzle)", roll = roll.gun, layers = {{"Skin/TanqrFire_Crack", 0.4}}},
+    ["Skin/TanqrFire_Flintlock"] = {id = 98876672349966, vol = 0.9, jitter = 0.05, throttle = 0.05, src = "Flintlock_Fire + PSE lightning crack + arc", use = "SkinShot: flintlock_tanqr Voltage shot", roll = roll.gun, layers = {{"Skin/TanqrFire_Crack", 0.3}, {"Skin/TanqrFire_Arc", 0.3}}},
+    ["Skin/TanqrFire_Blunderbuss"] = {id = 135577867864343, vol = 1, jitter = 0.04, throttle = 0.05, src = "Blunderbuss_Fire + PSE thunder boom + crack", use = "SkinShot: blunderbuss_tanqr Thunderclap shot", roll = roll.gun, layers = {{"Skin/TanqrFire_Thunder", 0.3}, {"Skin/TanqrFire_Crack", 0.25}}},
+    ["Skin/TanqrFire_Crossbow"] = {id = 9114001369, vol = 1, pitch = 1.05, src = "Crossbow_Fire + PSE arc", use = "SkinShot: crossbow_tanqr Stormcaller shot", roll = roll.bow, layers = {{"Longbow_Fire", 0.5}, {"Impact_Wood", 0.25}, {"Skin/TanqrFire_Arc", 0.4}}},
+    ["Skin/TanqrFire_ShortBow"] = {id = 92086615499961, vol = 0.8, jitter = 0.05, src = "ShortBow_Fire + PSE arc", use = "SkinShot: short_bow_tanqr Arcline release", roll = roll.bow, layers = {{"Skin/TanqrFire_Arc", 0.3}}},
+    ["Skin/TanqrFire_Crack"] = {id = 9116282544, vol = 0.8, jitter = 0.03, fade = 0.2, src = "PSE Lightning Strike Sharp Hissing Crack 1 (its head)", use = "layer of the Tanqr gun shots", roll = roll.gun, region = {1.74, 2.2}},
+    ["Skin/TanqrFire_Arc"] = {id = 9114237508, vol = 1.4, jitter = 0.05, fade = 0.1, src = "PSE Electric Arcing 3", use = "layer of the Tanqr shots", roll = roll.bow, region = {0.69, 1}},
+    ["Skin/TanqrFire_Thunder"] = {id = 9120016037, vol = 0.75, jitter = 0.03, fade = 0.25, src = "PSE Thunder Cracks Big 1 (its head; 0.5 s since 2026-12-15: the long rumble sat over the headshot crunch)", use = "layer of the Tanqr blunderbuss shot", roll = roll.gun, region = {2.06, 2.56}},
+    ["Skin/TanqrHit_Legendary"] = {id = 9116485156, vol = 0.8, jitter = 0, throttle = 0.05, fade = 0.06, src = "PSE Meat Hack Fleshy Hits 2 (+ layers; picked by the user 2026-12-15, scratchpad hs_crunch v3 hit2)", use = "SkinShot: a Tanqr Legendary headshot hit (shooter 2D)", roll = roll.hit, region = {0.207, 0.594}, layers = {{"Skin/TanqrHit_Legendary_Splinter", 1.618}, {"Skin/TanqrHit_Legendary_Bullet", 0.509}}},
+    ["Skin/TanqrHit_Legendary_Splinter"] = {id = 9120962910, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Wood Snap Splinter 2", use = "layer of Skin/TanqrHit_Legendary", roll = roll.hit, region = {0.017, 0.404}},
+    ["Skin/TanqrHit_Legendary_Bullet"] = {id = 9113632396, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Bullet Impact 9", use = "layer of Skin/TanqrHit_Legendary", roll = roll.hit, region = {0.172, 0.559}},
+    ["Skin/TanqrKill_Legendary"] = {id = 9116485130, vol = 1.1, jitter = 0, throttle = 0.05, fade = 0.06, src = "PSE Meat Hack Fleshy Hits 3 (+ layers; picked by the user 2026-12-15, scratchpad hs_crunch v3 kill3)", use = "SkinShot: a Tanqr Legendary headshot kill (shooter 2D)", roll = roll.hit, region = {0.102, 0.598}, layers = {{"Skin/TanqrKill_Legendary_Bone", 0.914}, {"Skin/TanqrKill_Legendary_Bullet", 0.426}}},
+    ["Skin/TanqrKill_Legendary_Bone"] = {id = 9113544113, vol = 1.1, jitter = 0, fade = 0.06, src = "PSE Bone Cracks 21", use = "layer of Skin/TanqrKill_Legendary", roll = roll.hit, region = {0.052, 0.548}},
+    ["Skin/TanqrKill_Legendary_Bullet"] = {id = 9113632073, vol = 1.1, jitter = 0, fade = 0.06, src = "PSE Bullet Impact 1", use = "layer of Skin/TanqrKill_Legendary", roll = roll.hit, region = {0.091, 0.587}},
+    ["Skin/TanqrHit_Mythical"] = {id = 9116485130, vol = 0.8, jitter = 0, throttle = 0.05, fade = 0.06, src = "PSE Meat Hack Fleshy Hits 3 (+ layers; picked by the user 2026-12-15, scratchpad hs_crunch v3 hit3)", use = "SkinShot: a Tanqr Mythical headshot hit (shooter 2D)", roll = roll.hit, region = {0.102, 0.465}, layers = {{"Skin/TanqrHit_Mythical_Crunch", 0.724}, {"Skin/TanqrHit_Mythical_Bullet", 0.775}}},
+    ["Skin/TanqrHit_Mythical_Crunch"] = {id = 9125466770, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Creature Bite Pterodactyl Crunch", use = "layer of Skin/TanqrHit_Mythical", roll = roll.hit, region = {0.02, 0.383}},
+    ["Skin/TanqrHit_Mythical_Bullet"] = {id = 9113632073, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Bullet Impact 1", use = "layer of Skin/TanqrHit_Mythical", roll = roll.hit, region = {0.091, 0.454}},
+    ["Skin/TanqrKill_Mythical"] = {id = 9116485127, vol = 0.8, jitter = 0, throttle = 0.05, fade = 0.06, src = "PSE Meat Hack Fleshy Hits 1 (+ layers; picked by the user 2026-12-15, scratchpad hs_crunch v3 kill1)", use = "SkinShot: a Tanqr Mythical headshot kill (shooter 2D)", roll = roll.hit, region = {0.114, 0.663}, layers = {{"Skin/TanqrKill_Mythical_Crunch", 0.728}, {"Skin/TanqrKill_Mythical_Bullet", 1.179}}},
+    ["Skin/TanqrKill_Mythical_Crunch"] = {id = 9125467298, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Creature Bite Pterodactyl Crunch", use = "layer of Skin/TanqrKill_Mythical", roll = roll.hit, region = {0.011, 0.56}},
+    ["Skin/TanqrKill_Mythical_Bullet"] = {id = 9113632396, vol = 0.8, jitter = 0, fade = 0.06, src = "PSE Bullet Impact 9", use = "layer of Skin/TanqrKill_Mythical", roll = roll.hit, region = {0.172, 0.721}},
+    ["Skin/TanqrStrike"] = {id = 9116282544, vol = 0.3, jitter = 0, fade = 0.35, src = "PSE Lightning Strike Sharp Hissing Crack 1", use = "SkinFx: Tanqr Legendary kill sting (3D at the body, quiet and local: the user 2026-12-15)", roll = {4, 60}, region = {1.74, 2.94}},
+    ["Skin/TanqrThunderbird"] = {id = 9116282544, vol = 0.3, jitter = 0, fade = 0.35, src = "PSE Lightning Strike Sharp Hissing Crack 1 + Thunder Cracks Big 1", use = "SkinFx: Tanqr Mythical kill sting (3D at the body, quiet and local)", roll = {4, 60}, region = {1.74, 2.94}, layers = {{"Skin/TanqrThunderbird_Boom", 0.8}}},
+    ["Skin/TanqrThunderbird_Boom"] = {id = 9120016037, vol = 0.3, jitter = 0, fade = 0.5, src = "PSE Thunder Cracks Big Rumbling Blasts Booming 1", use = "layer of Skin/TanqrThunderbird", roll = {4, 60}, region = {2.06, 3.66}},
+    ["Skin/TanqrZap"] = {id = 9119992532, vol = 0.35, fade = 0.2, src = "PSE Tesla Coil 3", use = "SkinFx: the Tanqr lightning burst at the victim's head (3D)", roll = roll.impact, region = {0.01, 0.71}},
+    ["Skin/TanqrXray"] = {id = 9114237508, vol = 1.4, jitter = 0, fade = 0.1, src = "PSE Electric Arcing 3 (a cartoon electrocution buzz)", use = "SkinFx X-ray freeze: the electrocution hold (3D at the head, this client)", roll = roll.impact, region = {0.69, 1.09}},
     ["Skin/YuleGoatBells"] = {id = 9114439216, vol = 0.7, jitter = 0, fade = 0.6, src = "PSE Fire Whoosh 4 (SFX), 1.0-2.9 s", use = "SkinFx: Yule Goat kill, the bonfire bursting (killer 2D, near 3D)", region = {1, 2.9}, roll = roll.boom},
     ["Skin/YuleGoatFlare"] = {id = 116659851001368, vol = 0.6, src = "BW gameplay/enchantments/fire_enchant_apply.ogg", use = "SkinFx: Yule Goat, the straw catching fire at the victim", roll = roll.impact},
-    ["Skin/SkyStagCall"] = {id = 9119072154, vol = 3.7, pitch = 0.85, jitter = 0, src = "PSE Shell Horn By Doppler Effect 5 (SFX), a fourth lower", use = "SkinFx: Sky Stag kill (killer 2D, near 3D)", roll = {12, 160}, layers = {"Skin/SkyStagShimmer"}},
-    ["Skin/SkyStagShimmer"] = {id = 9116395085, vol = 3.5, jitter = 0, fade = 0.4, src = "PSE Magic Glows Soft Clusters Of Chiming Hits 5 (SFX), its first 1.95 s", use = "SkinFx: Sky Stag call, the chime layer", region = {0, 1.95}, roll = {12, 160}}
+    ["Skin/SkyStagCall"] = {id = 9125635430, vol = 0.75, jitter = 0, fade = 0.4, src = "PSE Magical Exit Sparkling Pass Bys Clinking Chimes (SFX)", use = "SkinFx: Sky Stag kill (killer 2D, near 3D)", roll = {12, 160}}
 }
 v1.MAP_THEMES = {SunstoneTemple = "Jungle", FrostfangPass = "Snow", EmberCanyon = "Desert", DriftwoodCove = "Beach", IcefallFjord = "Snow", HarvestHollow = "Default", AuroraGlacier = "Snow", MangroveMarsh = "Jungle", TitansAmphitheatre = "Default", GiantwoodGrove = "Default", OvergrownRuins = "Jungle", DevArena = "Default"}
 v1.THEME_KEYWORDS = {{"sun", "Jungle"}, {"temple", "Jungle"}, {"jungle", "Jungle"}, {"forest", "Jungle"}, {"frost", "Snow"}, {"snow", "Snow"}, {"ice", "Snow"}, {"winter", "Snow"}, {"ember", "Desert"}, {"canyon", "Desert"}, {"desert", "Desert"}, {"dune", "Desert"}, {"drift", "Beach"}, {"cove", "Beach"}, {"beach", "Beach"}, {"isle", "Beach"}, {"island", "Beach"}}
@@ -306,7 +328,7 @@ local v4 = {UI = "UI", Music = "Music", Ambience = "Ambient"}
 function v1.Get(key)
     --[[
       name: Get
-      line: 673
+      line: 707
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -316,7 +338,7 @@ end
 function v1.All()
     --[[
       name: All
-      line: 677
+      line: 711
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -326,7 +348,7 @@ end
 function v1.groupOf(text: string)
     --[[
       name: groupOf
-      line: 682
+      line: 716
       upvalues:
         v3 (copy, index: 1)
         v4 (copy, index: 2)

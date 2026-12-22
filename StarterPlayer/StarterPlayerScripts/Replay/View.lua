@@ -55,12 +55,12 @@ end
 
 local v22 = {active = false, params = nil, eyeOff = nil, phase = 0, amount = 0, speed = 0, lastPos = nil, hiddenModel = nil, hiddenItem = nil, lastBlock = false}
 local v23 = {valid = false, yaw = 0, pitch = 0, fov = 70, first = false, aimCam = false, eye = nil, bobY = 0, bobRoll = 0}
-local v24 = {dt = 0, visible = false, id = nil, kind = nil, charges = nil, grounded = true, rootY = 0, sliding = false, aiming = false, bobPhase = 0, bobAmount = 0, wall = nil}
+local v24 = {dt = 0, visible = false, id = nil, kind = nil, charges = nil, grounded = true, rootY = 0, sliding = false, aiming = false, bobPhase = 0, bobAmount = 0, wall = nil, rig = nil}
 
 function v5.Begin(params)
     --[[
       name: Begin
-      line: 122
+      line: 123
       upvalues:
         v5 (copy, index: 1)
         v22 (copy, index: 2)
@@ -84,7 +84,7 @@ end
 local function setHidden(a28, a29: boolean)
     --[[
       name: setHidden
-      line: 135
+      line: 136
     ]]
     if not a28 then
         return
@@ -100,7 +100,7 @@ end
 function v5.End()
     --[[
       name: End
-      line: 146
+      line: 147
       upvalues:
         v22 (copy, index: 1)
         setHidden (copy, index: 2)
@@ -122,7 +122,7 @@ end
 local function event(a34, a35)
     --[[
       name: event
-      line: 159
+      line: 160
       upvalues:
         viewModel (copy, index: 1)
         v22 (copy, index: 2)
@@ -137,7 +137,7 @@ end
 function v5.OnFighterEvent(a37, a38, charge)
     --[[
       name: OnFighterEvent
-      line: 168
+      line: 169
       upvalues:
         v22 (copy, index: 1)
         Combat (copy, index: 2)
@@ -324,7 +324,7 @@ end
 function v5.Hurt(amount, blocked)
     --[[
       name: Hurt
-      line: 219
+      line: 220
       upvalues:
         viewModel (copy, index: 1)
         v22 (copy, index: 2)
@@ -340,7 +340,7 @@ end
 function v5.Frame(a86, a87, a88, a89)
     --[[
       name: Frame
-      line: 225
+      line: 226
       upvalues:
         v23 (copy, index: 1)
         v22 (copy, index: 2)
@@ -416,10 +416,10 @@ function v5.Frame(a86, a87, a88, a89)
     return v23
 end
 
-function v5.AfterCamera(dt, a104, a105, a106, a107, a108, charges)
+function v5.AfterCamera(dt, a104, rig, a106, a107, a108, charges)
     --[[
       name: AfterCamera
-      line: 278
+      line: 279
       upvalues:
         v22 (copy, index: 1)
         setHidden (copy, index: 2)
@@ -435,7 +435,7 @@ function v5.AfterCamera(dt, a104, a105, a106, a107, a108, charges)
     end
 
     local present = a107 and a106 and a104.present
-    local hiddenModel = if present then a105 else nil
+    local hiddenModel = if present then rig else nil
 
     if hiddenModel ~= v22.hiddenModel or hiddenModel and a108 ~= v22.hiddenItem then
         if v22.hiddenModel ~= hiddenModel then
@@ -493,6 +493,7 @@ function v5.AfterCamera(dt, a104, a105, a106, a107, a108, charges)
     v24.bobPhase = v22.phase
     v24.bobAmount = v22.amount
     v24.wall = v110
+    v24.rig = rig
     pcall(v116.ExternalFrame, v24)
 end
 

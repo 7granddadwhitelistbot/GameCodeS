@@ -18,6 +18,7 @@ local function platform()
     if guiService:IsTenFootInterface() then
         return "Console"
     end
+
     if not userInputService.TouchEnabled or userInputService.MouseEnabled then
         return "Desktop"
     end
@@ -54,53 +55,125 @@ function v7.Start()
     InputStats.Start()
     local v14 = Net.Event("AnalyticsReport")
     v14:FireServer("Platform", (platform()))
+    local InputMode = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("InputMode"))
+    local v16 = {touch = "Touch", gamepad = "Gamepad", keyboard = "Keyboard"}
+    local v17 = "Touch"
+    local v18 = 0
+
+    local function reportInput()
+        --[[
+          name: reportInput
+          line: 54
+          upvalues:
+            v18 (ref,  index: 1)
+            InputMode (copy, index: 2)
+            v16 (copy, index: 3)
+            v17 (ref,  index: 4)
+            v14 (copy, index: 5)
+        ]]
+        v18 += 1
+        local v20 = v18
+
+        task.delay(
+            2,
+            function()
+                --[[
+                  line: 57
+                  upvalues:
+                    v20 (copy, index: 1)
+                    v18 (ref,  index: 2)
+                    InputMode (copy, index: 3)
+                    v16 (copy, index: 4)
+                    v17 (ref,  index: 5)
+                    v14 (copy, index: 6)
+                ]]
+                if v20 == v18 and InputMode.TouchDevice() then
+                    local v21 = v16[InputMode.Get()] or "Touch"
+
+                    if v21 ~= v17 then
+                        v17 = v21
+                        v14:FireServer("Input", v21)
+                    end
+                end
+            end
+        )
+    end
+
+    InputMode.Changed:Connect(reportInput)
+    v18 += 1
+    local v22 = v18
+
+    task.delay(
+        2,
+        function()
+            --[[
+              line: 57
+              upvalues:
+                v22 (copy, index: 1)
+                v18 (ref,  index: 2)
+                InputMode (copy, index: 3)
+                v16 (copy, index: 4)
+                v17 (ref,  index: 5)
+                v14 (copy, index: 6)
+            ]]
+            if v22 == v18 and InputMode.TouchDevice() then
+                local v23 = v16[InputMode.Get()] or "Touch"
+
+                if v23 ~= v17 then
+                    v17 = v23
+                    v14:FireServer("Input", v23)
+                end
+            end
+        end
+    )
+
     local localPlayer = players.LocalPlayer
-    local v16 = 0
-    local v17 = 0
+    local v25 = 0
+    local v26 = 0
 
     runService.RenderStepped:Connect(
         function(deltaTime: number)
             --[[
-              line: 49
+              line: 74
               upvalues:
                 localPlayer (copy, index: 1)
-                v16 (ref,  index: 2)
-                v17 (ref,  index: 3)
+                v25 (ref,  index: 2)
+                v26 (ref,  index: 3)
             ]]
             if localPlayer:GetAttribute("State") == "Match"
                 and localPlayer:GetAttribute("Alive") == true
                 and localPlayer:GetAttribute("ReplayPlaying") ~= true
             then
-                v16 += 1
-                v17 += deltaTime
+                v25 += 1
+                v26 += deltaTime
             end
         end
     )
 
     Net.Event("MatchEvent").OnClientEvent:Connect(
-        function(a19)
+        function(a28)
             --[[
-              line: 55
+              line: 80
               upvalues:
-                v16 (ref,  index: 1)
-                v17 (ref,  index: 2)
+                v25 (ref,  index: 1)
+                v26 (ref,  index: 2)
                 v14 (copy, index: 3)
                 InputStats (copy, index: 4)
             ]]
-            if a19 == "RoundStart" then
-                v16 = 0
-                v17 = 0
+            if a28 == "RoundStart" then
+                v25 = 0
+                v26 = 0
 
                 return
             end
 
-            if a19 == "RoundEnd" then
-                if 10 <= v17 then
-                    v14:FireServer("Fps", math.floor(((v16 / v17) * 10) + 0.5) / 10, InputStats.Take())
+            if a28 == "RoundEnd" then
+                if 10 <= v26 then
+                    v14:FireServer("Fps", math.floor(((v25 / v26) * 10) + 0.5) / 10, InputStats.Take())
                 end
 
-                v16 = 0
-                v17 = 0
+                v25 = 0
+                v26 = 0
             end
         end
     )

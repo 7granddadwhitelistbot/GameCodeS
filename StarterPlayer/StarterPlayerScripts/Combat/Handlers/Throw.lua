@@ -502,8 +502,19 @@ function Class.Update(self, a77)
       line: 328
       upvalues:
         Hud (copy, index: 1)
-        Effects (copy, index: 2)
+        Util (copy, index: 2)
+        Effects (copy, index: 3)
     ]]
+    if self.kind ~= "Bomb" then
+        if self.kind ~= "Sling" and self.ctx.weaponId ~= "bolas" or not Util.InFirstPerson() then
+            Hud.SetTrueAim(Util.TrueAim(self.ctx.tool, "Tip"))
+        else
+            Hud.SetTrueAim(Util.TrueAim(nil))
+        end
+    else
+        Hud.SetTrueAim(nil)
+    end
+
     if self.kind == "Sling" and self.m1Down and not self.bufferedAt then
         self:Quick()
     end
@@ -556,7 +567,7 @@ end
 function Class.Interrupt(self)
     --[[
       name: Interrupt
-      line: 364
+      line: 373
     ]]
     if self.winding then
         self:Cancel()

@@ -1,7 +1,7 @@
 local function BonusResetsIn(a2)
     --[[
       name: BonusResetsIn
-      line: 350
+      line: 353
     ]]
     local v3 = a2 or os.time()
     return (((v3 // 86400) + 1) * 86400) - v3
@@ -10,7 +10,7 @@ end
 local function Day(a5)
     --[[
       name: Day
-      line: 338
+      line: 341
     ]]
     local v6 = a5 or os.time()
     return v6 // 86400
@@ -19,7 +19,7 @@ end
 local function TimeLeftText(a8: number)
     --[[
       name: TimeLeftText
-      line: 298
+      line: 301
     ]]
     local v9 = math.max(0, (math.floor(a8)))
     local v10 = v9 // 86400
@@ -190,7 +190,7 @@ local v52 = {free = {kind = "shards", amount = 5}, premium = {kind = "skin", id 
 local v53 = {free = {kind = "shards", amount = 10}, premium = {kind = "skin", id = "hearthfire_war_club_yule", fallback = {kind = "tickets", amount = 3}}}
 local v54 = {free = {kind = "shards", amount = 15}, premium = {kind = "skin", id = "aurora_obsidian_dagger_starlight", fallback = {kind = "tickets", amount = 3}}}
 local v55 = {free = {kind = "shards", amount = 15}, premium = {kind = "skin", id = "hearthfire_battle_axe_ember", fallback = {kind = "tickets", amount = 5}}}
-local current = {id = "s1", name = "LONG NIGHT", number = 1, startsAt = 1797008400, endsAt = 1800032400, levels = 40, xpPerLevel = 1150, premiumProduct = "pass_s1", premiumPrice = 399, premiumTickets = 79, lobbyTheme = "winter", crates = {{id = "longnight", offset = 0}, {id = "hearthfire", offset = 0}, {id = "aurora", offset = 604800}}}
+local current = {id = "s1", name = "LONG NIGHT", number = 1, startsAt = 1797008400, endsAt = 1800032400, levels = 40, xpPerLevel = 1150, premiumProduct = "pass_s1", premiumPrice = 399, premiumTickets = 79, lobbyTheme = "winter", crates = {{id = "aurora", offset = 604800}, {id = "longnight", offset = 0}, {id = "hearthfire", offset = 0}}}
 current.rewards = {
     [1] = {free = {kind = "shards", amount = 5}, premium = {kind = "skin", id = "twin_hatchets_cold_iron", fallback = nil}},
     [2] = {free = {kind = "shards", amount = 5}, premium = {kind = "shards", amount = 20}},
@@ -240,7 +240,7 @@ v57[v21.CURRENT.id] = v21.CURRENT
 function v21.StartsAt()
     --[[
       name: StartsAt
-      line: 246
+      line: 249
       upvalues:
         workspace (copy, index: 1)
         v21 (copy, index: 2)
@@ -257,7 +257,7 @@ end
 function v21.EndsAt()
     --[[
       name: EndsAt
-      line: 254
+      line: 257
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -267,7 +267,7 @@ end
 function v21.Get()
     --[[
       name: Get
-      line: 259
+      line: 262
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -286,7 +286,7 @@ end
 function v21.Def(key)
     --[[
       name: Def
-      line: 270
+      line: 273
       upvalues:
         v21 (copy, index: 1)
         v57 (copy, index: 2)
@@ -305,7 +305,7 @@ end
 local function clock(a65)
     --[[
       name: clock
-      line: 280
+      line: 283
     ]]
     return a65 or os.time()
 end
@@ -313,7 +313,7 @@ end
 function v21.Phase(a66)
     --[[
       name: Phase
-      line: 284
+      line: 287
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -333,7 +333,7 @@ end
 function v21.TimeLeft(a68)
     --[[
       name: TimeLeft
-      line: 294
+      line: 297
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -348,7 +348,7 @@ v21.TimeLeftText = TimeLeftText
 function v21.LevelOf(a71: number)
     --[[
       name: LevelOf
-      line: 309
+      line: 312
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -359,7 +359,7 @@ end
 function v21.XpForLevel(a73: number)
     --[[
       name: XpForLevel
-      line: 314
+      line: 317
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -369,7 +369,7 @@ end
 function v21.Progress(a74: number)
     --[[
       name: Progress
-      line: 318
+      line: 321
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -386,7 +386,7 @@ end
 function v21.CrateState(a77, a78)
     --[[
       name: CrateState
-      line: 327
+      line: 330
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -409,7 +409,7 @@ v21.Day = Day
 function v21.BonusLeft(a84, a85)
     --[[
       name: BonusLeft
-      line: 342
+      line: 345
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -427,7 +427,7 @@ v21.BonusResetsIn = BonusResetsIn
 function v21.TakeBonus(a87, a88)
     --[[
       name: TakeBonus
-      line: 356
+      line: 359
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -452,7 +452,7 @@ end
 function v21.Reward(rewardKey, a92, a93)
     --[[
       name: Reward
-      line: 368
+      line: 371
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -478,7 +478,7 @@ local v96 = nil
 function v21.FreeLevels()
     --[[
       name: FreeLevels
-      line: 378
+      line: 381
       upvalues:
         v96 (ref,  index: 1)
         v21 (copy, index: 2)
@@ -503,7 +503,7 @@ local v99 = nil
 local function skins()
     --[[
       name: skins
-      line: 393
+      line: 396
       upvalues:
         v99 (ref, index: 1)
     ]]
@@ -514,7 +514,7 @@ local function skins()
         local success, Skins = pcall(
             function()
                 --[[
-                  line: 397
+                  line: 400
                   upvalues:
                     skins (copy, index: 1)
                 ]]
@@ -538,7 +538,7 @@ v21.SkinsModule = skins
 function v21.Resolve(a106)
     --[[
       name: Resolve
-      line: 407
+      line: 410
       upvalues:
         skins (copy, index: 1)
     ]]
@@ -567,7 +567,7 @@ end
 local function plural(flooredValue: number, a110: string, a111: string)
     --[[
       name: plural
-      line: 420
+      line: 423
     ]]
     local v112
     local stringFormat = string.format
@@ -585,7 +585,7 @@ end
 function v21.RewardName(a115)
     --[[
       name: RewardName
-      line: 424
+      line: 427
       upvalues:
         v21 (copy, index: 1)
         plural (copy, index: 2)
@@ -631,7 +631,7 @@ end
 function v21.RewardSub(a121)
     --[[
       name: RewardSub
-      line: 449
+      line: 452
       upvalues:
         v21 (copy, index: 1)
         skins (copy, index: 2)
@@ -675,7 +675,7 @@ end
 function v21.RewardRarity(a125)
     --[[
       name: RewardRarity
-      line: 474
+      line: 477
       upvalues:
         v21 (copy, index: 1)
         skins (copy, index: 2)
@@ -695,7 +695,7 @@ end
 function v21.Fresh(a128)
     --[[
       name: Fresh
-      line: 488
+      line: 491
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -705,7 +705,7 @@ end
 local function levelSet(a130, a131)
     --[[
       name: levelSet
-      line: 492
+      line: 495
     ]]
     local v132 = {}
 
@@ -743,7 +743,7 @@ end
 function v21.SanitizeRecord(a136)
     --[[
       name: SanitizeRecord
-      line: 508
+      line: 511
       upvalues:
         v21 (copy, index: 1)
         levelSet (copy, index: 2)
@@ -779,7 +779,7 @@ end
 local function levelList(a147)
     --[[
       name: levelList
-      line: 532
+      line: 535
     ]]
     local v148 = {}
 
@@ -795,7 +795,7 @@ end
 function v21.Serialize(a150)
     --[[
       name: Serialize
-      line: 542
+      line: 545
     ]]
     local v151 = {claimed = nil, boost = nil, seen = nil, bonusDay = nil, bonusN = nil, id = a150.id, xp = a150.xp, premium = a150.premium}
     local claimed = {free = nil, premium = nil}
@@ -827,7 +827,7 @@ end
 function v21.Claimed(a157, a158, key)
     --[[
       name: Claimed
-      line: 546
+      line: 549
     ]]
     if not a157 then
         return false
@@ -841,7 +841,7 @@ end
 function v21.Claimable(a161, key, key2)
     --[[
       name: Claimable
-      line: 556
+      line: 559
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -870,7 +870,7 @@ end
 function v21.Pending(a166)
     --[[
       name: Pending
-      line: 574
+      line: 577
       upvalues:
         v21 (copy, index: 1)
     ]]
@@ -897,7 +897,7 @@ v21.SHARD_STACKS_MAX = 4
 function v21.PlanShards(a171, a172, callback, a174)
     --[[
       name: PlanShards
-      line: 596
+      line: 599
       upvalues:
         v21 (copy, index: 1)
     ]]

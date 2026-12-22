@@ -18,8 +18,8 @@ local v1 = {
     F_FIRST = 64,
     F_AIMCAM = 128,
     V_LEFT = 1,
-    VIEW_FORMAT_BYTES = 6,
-    VIEW_HZ = 15,
+    VIEW_FORMAT_BYTES = 7,
+    VIEW_HZ = 30,
     INV_FORMAT = "<BBBBBBHHH",
     INV_BYTES = 12,
     INTRO_TIME = 2,
@@ -40,7 +40,7 @@ local v1 = {
     Writer = (function(a2)
         --[[
           name: Writer
-          line: 78
+          line: 79
         ]]
         local cap = math.max(64, (a2 or 1024))
         return {pos = 0, buf = buffer.create(cap), cap = cap}
@@ -50,7 +50,7 @@ local v1 = {
 local function ensure(a5, a6)
     --[[
       name: ensure
-      line: 83
+      line: 84
     ]]
     local v7 = a5.pos + a6
 
@@ -75,7 +75,7 @@ v1.Ensure = ensure
 function v1.U8(a10, a11: number)
     --[[
       name: U8
-      line: 99
+      line: 100
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -87,7 +87,7 @@ end
 function v1.U16(a12, a13: number)
     --[[
       name: U16
-      line: 105
+      line: 106
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -99,7 +99,7 @@ end
 function v1.I16(a14, a15: number)
     --[[
       name: I16
-      line: 111
+      line: 112
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -111,7 +111,7 @@ end
 function v1.U32(a16, a17: number)
     --[[
       name: U32
-      line: 117
+      line: 118
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -123,7 +123,7 @@ end
 function v1.I32(a18, a19: number)
     --[[
       name: I32
-      line: 123
+      line: 124
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -135,7 +135,7 @@ end
 function v1.F32(a20, a21: number)
     --[[
       name: F32
-      line: 129
+      line: 130
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -147,7 +147,7 @@ end
 function v1.F64(a22, a23: number)
     --[[
       name: F64
-      line: 135
+      line: 136
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -159,7 +159,7 @@ end
 function v1.Str(a24, a25: string)
     --[[
       name: Str
-      line: 141
+      line: 142
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -173,7 +173,7 @@ end
 function v1.V3(a27, a28)
     --[[
       name: V3
-      line: 149
+      line: 150
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -187,7 +187,7 @@ end
 function v1.Bytes(a29, a30: buffer, a31: number?, a32: number?)
     --[[
       name: Bytes
-      line: 158
+      line: 159
       upvalues:
         ensure (copy, index: 1)
     ]]
@@ -199,7 +199,7 @@ end
 function v1.Finish(a33)
     --[[
       name: Finish
-      line: 165
+      line: 166
     ]]
     local v34 = buffer.create(a33.pos)
     buffer.copy(v34, 0, a33.buf, 0, a33.pos)
@@ -210,7 +210,7 @@ end
 v1.Q16 = function(a35, a36)
     --[[
       name: q16
-      line: 172
+      line: 173
     ]]
     local flooredValue = math.floor((a35 * a36) + 0.5)
 
@@ -224,7 +224,7 @@ end
 function v1.WriteSample(a38, a39, a40, a41, a42: number, a43, a44, a45: number, a46, a47, a48: number)
     --[[
       name: WriteSample
-      line: 183
+      line: 184
       upvalues:
         ensure (copy, index: 1)
         v1 (copy, index: 2)
@@ -364,7 +364,7 @@ end
 function v1.WriteValue(a86, a87: number, callback)
     --[[
       name: WriteValue
-      line: 208
+      line: 209
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -431,7 +431,7 @@ end
 function v1.Reader(buf: buffer, a98)
     --[[
       name: Reader
-      line: 268
+      line: 269
     ]]
     return {buf = buf, pos = a98 or 0, len = buffer.len(buf)}
 end
@@ -439,7 +439,7 @@ end
 function v1.Left(a99)
     --[[
       name: Left
-      line: 272
+      line: 273
     ]]
     return a99.len - a99.pos
 end
@@ -447,7 +447,7 @@ end
 function v1.RU8(a100)
     --[[
       name: RU8
-      line: 276
+      line: 277
     ]]
     local v101 = buffer.readu8(a100.buf, a100.pos)
     a100.pos += 1
@@ -458,7 +458,7 @@ end
 function v1.RU16(a102)
     --[[
       name: RU16
-      line: 282
+      line: 283
     ]]
     local v103 = buffer.readu16(a102.buf, a102.pos)
     a102.pos += 2
@@ -469,7 +469,7 @@ end
 function v1.RI16(a104)
     --[[
       name: RI16
-      line: 288
+      line: 289
     ]]
     local v105 = buffer.readi16(a104.buf, a104.pos)
     a104.pos += 2
@@ -480,7 +480,7 @@ end
 function v1.RU32(a106)
     --[[
       name: RU32
-      line: 294
+      line: 295
     ]]
     local v107 = buffer.readu32(a106.buf, a106.pos)
     a106.pos += 4
@@ -491,7 +491,7 @@ end
 function v1.RI32(a108)
     --[[
       name: RI32
-      line: 300
+      line: 301
     ]]
     local v109 = buffer.readi32(a108.buf, a108.pos)
     a108.pos += 4
@@ -502,7 +502,7 @@ end
 function v1.RF32(a110)
     --[[
       name: RF32
-      line: 306
+      line: 307
     ]]
     local v111 = buffer.readf32(a110.buf, a110.pos)
     a110.pos += 4
@@ -513,7 +513,7 @@ end
 function v1.RF64(a112)
     --[[
       name: RF64
-      line: 312
+      line: 313
     ]]
     local v113 = buffer.readf64(a112.buf, a112.pos)
     a112.pos += 8
@@ -524,7 +524,7 @@ end
 function v1.RStr(a114)
     --[[
       name: RStr
-      line: 318
+      line: 319
     ]]
     local count = buffer.readu8(a114.buf, a114.pos)
     local text = buffer.readstring(a114.buf, a114.pos + 1, count)
@@ -536,7 +536,7 @@ end
 function v1.RV3(a117)
     --[[
       name: RV3
-      line: 325
+      line: 326
     ]]
     local x = buffer.readf32(a117.buf, a117.pos)
     local y = buffer.readf32(a117.buf, a117.pos + 4)
@@ -549,7 +549,7 @@ end
 function v1.ReadValue(a121)
     --[[
       name: ReadValue
-      line: 337
+      line: 338
       upvalues:
         v1 (copy, index: 1)
     ]]
@@ -558,24 +558,31 @@ function v1.ReadValue(a121)
     if v122 == v1.T_FALSE then
         return false
     end
+
     if v122 == v1.T_TRUE then
         return true
     end
+
     if v122 == v1.T_U8 then
         return v1.RU8(a121)
     end
+
     if v122 == v1.T_I32 then
         return v1.RI32(a121)
     end
+
     if v122 == v1.T_F32 then
         return v1.RF32(a121)
     end
+
     if v122 == v1.T_F64 then
         return v1.RF64(a121)
     end
+
     if v122 == v1.T_STR then
         return v1.RStr(a121)
     end
+
     if v122 == v1.T_V3 then
         return v1.RV3(a121)
     end

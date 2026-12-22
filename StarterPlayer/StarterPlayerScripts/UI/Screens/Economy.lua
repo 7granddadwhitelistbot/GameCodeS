@@ -889,8 +889,8 @@ function v1.Init(a3)
         ]]
         local position, position2, position3, position4
         local position5
-        local ui2
-        local v171 = ui.TopInset()
+        local v170 = ui.TopInset()
+        local visible = false
         local lobbyColumn = a3.LobbyColumn
         local v173 = if ui.Compact and lobbyColumn and lobbyColumn.Row then lobbyColumn.Row() else nil
 
@@ -911,19 +911,19 @@ function v1.Init(a3)
             parent7.Size = UDim2.fromOffset(240, 56)
         elseif ui.Compact then
             parent2.AnchorPoint = Vector2.new(0, 0)
-            position = UDim2.fromOffset(16, v171 + 158)
+            position = UDim2.fromOffset(16, v170 + 158)
             parent2.Size = UDim2.fromOffset(254, 62)
             parent4.AnchorPoint = Vector2.new(0, 0)
-            position3 = UDim2.fromOffset(16, v171 + 228)
+            position3 = UDim2.fromOffset(16, v170 + 228)
             parent4.Size = UDim2.fromOffset(254, 62)
             parent7.AnchorPoint = Vector2.new(0, 0)
             local udim2FromOffset = UDim2.fromOffset
             local v175 = parent4.Visible and 298 or 228
-            position4 = udim2FromOffset(16, v171 + v175)
+            position4 = udim2FromOffset(16, v170 + v175)
             parent7.Size = UDim2.fromOffset(254, 62)
             parent10.AnchorPoint = Vector2.new(0, 0)
             local udim2FromOffset2 = UDim2.fromOffset
-            local v177 = v171 + 228
+            local v177 = v170 + 228
             local v178 = parent4.Visible and 70 or 0
             local v179 = v177 + v178
             local v180 = parent7.Visible and 70 or 0
@@ -941,20 +941,30 @@ function v1.Init(a3)
                 v181 -= 78
             end
 
+            local visible2 = parent4.Visible and parent7.Visible
             parent7.AnchorPoint = Vector2.new(0, 1)
-            position4 = UDim2.new(0, 24, 1, v181)
-            parent7.Size = UDim2.fromOffset(340, 70)
-
-            if parent7.Visible then
-                v181 -= 78
-            end
-
             parent4.AnchorPoint = Vector2.new(0, 1)
-            position3 = UDim2.new(0, 24, 1, v181)
-            parent4.Size = UDim2.fromOffset(340, 70)
 
-            if parent4.Visible then
+            if visible2 then
+                position3 = UDim2.new(0, 24, 1, v181)
+                parent4.Size = UDim2.fromOffset(166, 70)
+                position4 = UDim2.new(0, 198, 1, v181)
+                parent7.Size = UDim2.fromOffset(166, 70)
                 v181 -= 78
+            else
+                position4 = UDim2.new(0, 24, 1, v181)
+                parent7.Size = UDim2.fromOffset(340, 70)
+
+                if parent7.Visible then
+                    v181 -= 78
+                end
+
+                position3 = UDim2.new(0, 24, 1, v181)
+                parent4.Size = UDim2.fromOffset(340, 70)
+
+                if parent4.Visible then
+                    v181 -= 78
+                end
             end
 
             parent10.AnchorPoint = Vector2.new(0, 1)
@@ -962,49 +972,49 @@ function v1.Init(a3)
             parent10.Size = UDim2.fromOffset(340, 50)
             label.TextSize = 26
             v128.Label.TextSize = 20
+            visible = visible2
         end
 
-        local v182 = v173 ~= nil
-        v62 = v182
-        v163 = v182
+        local v183 = v173 ~= nil
+        v62 = v183 or visible
+        v163 = v183
+        local v184 = visible and not v183
 
         if const uiListLayout = v44.Content:FindFirstChildOfClass("UIListLayout") then
             uiListLayout.FillDirection = Enum.FillDirection.Horizontal
             local newUDim = UDim.new
-            local v185 = v182 and 6 or 8
-            uiListLayout.Padding = newUDim(0, v185)
+            local v187 = v183 and 6 or 8
+            uiListLayout.Padding = newUDim(0, v187)
         end
 
-        local udim2FromOffset = UDim2.fromOffset
-        local v187 = v182 and 32 or 42
-        local v188 = v182 and 32 or 42
-        ui3.Size = udim2FromOffset(v187, v188)
+        local v188 = v183 and 32 or v184 and 38 or 42
+        ui3.Size = UDim2.fromOffset(v188, v188)
         v4.Frame.Size = ui3.Size
-        label2.TextSize = v182 and 22 or ui.Compact and 24 or 26
-        local udim2FromOffset3 = UDim2.fromOffset
-        local v190 = v182 and 24 or 28
-        label2.Size = udim2FromOffset3(0, v190)
-        v49.Label.TextSize = v182 and 13 or 15
-        ui4.TextSize = v182 and 14 or 15
+        label2.TextSize = v183 and 22 or v184 and 22 or ui.Compact and 24 or 26
+        local udim2FromOffset = UDim2.fromOffset
+        local v190 = v183 and 24 or 28
+        label2.Size = udim2FromOffset(0, v190)
+        v49.Label.TextSize = v183 and 13 or 15
+        ui4.TextSize = v183 and 14 or 15
 
         if v50 then
-            local udim2FromOffset4 = UDim2.fromOffset
-            local v192 = v182 and 18 or 20
-            local v193 = v182 and 18 or 20
-            v50.Size = udim2FromOffset4(v192, v193)
+            local udim2FromOffset3 = UDim2.fromOffset
+            local v192 = v183 and 18 or 20
+            local v193 = v183 and 18 or 20
+            v50.Size = udim2FromOffset3(v192, v193)
         end
 
         v49.Frame.Size = UDim2.fromOffset(0, 18)
-        ui6.TextSize = v182 and 13 or 14
-        local udim2FromOffset5 = UDim2.fromOffset
-        local v195 = v182 and 15 or 17
-        ui6.Size = udim2FromOffset5(0, v195)
+        ui6.TextSize = v183 and 13 or 14
+        local udim2FromOffset4 = UDim2.fromOffset
+        local v195 = v183 and 15 or 17
+        ui6.Size = udim2FromOffset4(0, v195)
         paintShop()
 
         if const uiListLayout2 = v83.Content:FindFirstChildOfClass("UIListLayout") then
             uiListLayout2.FillDirection = Enum.FillDirection.Horizontal
             local newUDim = UDim.new
-            local v198 = v182 and 6 or 8
+            local v198 = v183 and 6 or 8
             uiListLayout2.Padding = newUDim(0, v198)
         end
 
@@ -1012,9 +1022,9 @@ function v1.Init(a3)
         label3.TextSize = label2.TextSize
         label3.Size = label2.Size
         ui8.TextSize = 14
-        local udim2FromOffset6 = UDim2.fromOffset
-        local v200 = v182 and 16 or 17
-        ui8.Size = udim2FromOffset6(0, v200)
+        local udim2FromOffset5 = UDim2.fromOffset
+        local v200 = v183 and 16 or 17
+        ui8.Size = udim2FromOffset5(0, v200)
         paintQuests()
         local v201 = ui.Touch and 58 or 70
         v128.Instance.Size = UDim2.new(1, -v201, 1, 0)
@@ -1032,42 +1042,34 @@ function v1.Init(a3)
 
         if parent10.Visible then
             local v204 = parent10.Size.Y.Offset + 10
-            local udim2FromOffset7 = UDim2.fromOffset
+            local udim2FromOffset6 = UDim2.fromOffset
             local v206 = if v202 then -v204 else v204
-            position5 = position2 + udim2FromOffset7(0, v206)
+            position5 = position2 + udim2FromOffset6(0, v206)
         else
             position5 = position2
         end
 
-        udim2FromOffset6 = UDim2.fromOffset
+        udim2FromOffset5 = UDim2.fromOffset
         local v207 = ui.Compact and 32 or 40
         local v208 = ui.Compact and 32 or 40
-        v144.Size = udim2FromOffset6(v207, v208)
+        v144.Size = udim2FromOffset5(v207, v208)
         ui11.TextSize = ui.Compact and 16 or 20
-        local udim2FromOffset8 = UDim2.fromOffset
+        local udim2FromOffset7 = UDim2.fromOffset
         local v210 = ui.Compact and 48 or 58
         local v211 = ui.Compact and 4 or 7
-        ui11.Position = udim2FromOffset8(v210, v211)
+        ui11.Position = udim2FromOffset7(v210, v211)
         ui12.TextSize = ui.Compact and 12 or 14
         local v212 = UDim2.fromOffset
         local v213 = ui.Compact and 48 or 58
-
-        if ui.Compact then
-            ui2 = 25
-            ui2 = ui
-        else
-            ui2 = 31
-            ui2 = ui
-        end
-
-        ui12.Position = v212(v213, ui2)
+        local v214 = ui.Compact and 25 or 31
+        ui12.Position = v212(v213, v214)
         v212 = UDim2.new
-        local v214 = ui2.Compact and 4 or 8
-        parent14.Position = v212(1, -12, 0, v214)
+        local v215 = ui.Compact and 4 or 8
+        parent14.Position = v212(1, -12, 0, v215)
         ui13.TextSize = ui.Compact and 20 or 24
         local newUDim2 = UDim2.new
-        local v216 = ui.Compact and 20 or 26
-        ui13.Position = newUDim2(1, -12, 0, v216)
+        local v217 = ui.Compact and 20 or 26
+        ui13.Position = newUDim2(1, -12, 0, v217)
 
         if lobbyColumn then
             lobbyColumn.Place(parent2, position)
@@ -1089,7 +1091,7 @@ function v1.Init(a3)
     task.defer(
         function()
             --[[
-              line: 759
+              line: 775
               upvalues:
                 a3 (copy, index: 1)
                 v163 (ref,  index: 2)
@@ -1104,7 +1106,7 @@ function v1.Init(a3)
             local function follow()
                 --[[
                   name: follow
-                  line: 764
+                  line: 780
                   upvalues:
                     v163 (ref,  index: 1)
                     a3 (copy, index: 2)
@@ -1128,7 +1130,7 @@ function v1.Init(a3)
     local function refresh()
         --[[
           name: refresh
-          line: 778
+          line: 794
           upvalues:
             paintCard (copy, index: 1)
             paintShop (copy, index: 2)
@@ -1156,7 +1158,7 @@ function v1.Init(a3)
     skins.Changed:Connect(
         function()
             --[[
-              line: 789
+              line: 805
               upvalues:
                 parent4 (copy, index: 1)
                 paintShop (copy, index: 2)
@@ -1172,13 +1174,13 @@ function v1.Init(a3)
     )
 
     SettingsStore.Changed:Connect(
-        function(a222)
+        function(a223)
             --[[
-              line: 796
+              line: 812
               upvalues:
                 paintShop (copy, index: 1)
             ]]
-            if a222 == "shopSeen" then
+            if a223 == "shopSeen" then
                 paintShop()
             end
         end
@@ -1190,7 +1192,7 @@ function v1.Init(a3)
         wallet.Changed:Connect(
             function()
                 --[[
-                  line: 803
+                  line: 819
                   upvalues:
                     paintShop (copy, index: 1)
                     paintQuests (copy, index: 2)
@@ -1208,7 +1210,7 @@ function v1.Init(a3)
     state.ProfileChanged:Connect(
         function()
             --[[
-              line: 810
+              line: 826
               upvalues:
                 paintQuests (copy, index: 1)
                 layout (copy, index: 2)
@@ -1227,13 +1229,13 @@ function v1.Init(a3)
     end
 
     state.AttrChanged:Connect(
-        function(a223)
+        function(a224)
             --[[
-              line: 820
+              line: 836
               upvalues:
                 paintBadge (copy, index: 1)
             ]]
-            if a223 == "Streak" then
+            if a224 == "Streak" then
                 paintBadge()
             end
         end
@@ -1244,7 +1246,7 @@ function v1.Init(a3)
         1,
         function()
             --[[
-              line: 826
+              line: 842
               upvalues:
                 parent10 (copy, index: 1)
                 economy (copy, index: 2)
@@ -1285,7 +1287,7 @@ function v1.Init(a3)
     local function refreshVisible()
         --[[
           name: refreshVisible
-          line: 841
+          line: 857
           upvalues:
             parent (copy, index: 1)
             state (copy, index: 2)
@@ -1302,23 +1304,23 @@ function v1.Init(a3)
     a3.HudHiddenChanged:Connect(refreshVisible)
 
     economy.Event:Connect(
-        function(a228, a229)
+        function(a229, a230)
             --[[
-              line: 849
+              line: 865
               upvalues:
                 a3 (copy, index: 1)
                 v117 (ref,  index: 2)
                 paintBadge (copy, index: 3)
                 weaponInfo (copy, index: 4)
             ]]
-            if a228 == "StreakRestored" then
+            if a229 == "StreakRestored" then
                 a3.Sounds.Play("Reward")
-                a3.Toast(string.format("Win streak restored: 🔥 %d", (tonumber(a229.streak) or 0)), "success")
+                a3.Toast(string.format("Win streak restored: 🔥 %d", (tonumber(a230.streak) or 0)), "success")
 
                 task.defer(
                     function()
                         --[[
-                          line: 853
+                          line: 869
                           upvalues:
                             v117 (ref,  index: 1)
                             paintBadge (copy, index: 2)
@@ -1331,37 +1333,37 @@ function v1.Init(a3)
                 return
             end
 
-            if a228 == "StreakCredit" then
+            if a229 == "StreakCredit" then
                 a3.Toast("Streak restore saved: it protects your next win streak", "info")
                 return
             end
 
-            if a228 == "Credit" and type(a229.item) == "string" then
-                local v230
+            if a229 == "Credit" and type(a230.item) == "string" then
+                local v231
 
-                if type(a229.target) ~= "string" then
-                    v230 = a229.item
+                if type(a230.target) ~= "string" then
+                    v231 = a230.item
                 else
-                    v230 = a229.target
+                    v231 = a230.target
                 end
 
-                local number = tonumber(a229.shards)
+                local number = tonumber(a230.shards)
 
-                if v230 ~= a229.item then
+                if v231 ~= a230.item then
                     local toast = a3.Toast
                     local stringFormat = string.format
-                    local v234 = weaponInfo.Name(a229.item)
-                    local v235 = not number and "its" or tostring(number)
-                    toast(stringFormat("You already own the %s: %s shards went to your %s", v234, v235, weaponInfo.Name(v230)), "info")
+                    local v235 = weaponInfo.Name(a230.item)
+                    local v236 = not number and "its" or tostring(number)
+                    toast(stringFormat("You already own the %s: %s shards went to your %s", v235, v236, weaponInfo.Name(v231)), "info")
 
                     return
                 end
 
                 local toast = a3.Toast
                 local stringFormat = string.format
-                local v238 = weaponInfo.Name(a229.item)
-                local v239 = not number and "its" or tostring(number)
-                toast(stringFormat("You already own the %s: %s shards went toward its next upgrade", v238, v239), "info")
+                local v239 = weaponInfo.Name(a230.item)
+                local v240 = not number and "its" or tostring(number)
+                toast(stringFormat("You already own the %s: %s shards went toward its next upgrade", v239, v240), "info")
             end
         end
     )
@@ -1371,11 +1373,11 @@ function v1.Init(a3)
     local parent16 = ui.new("TextButton", {Name = "UnlockMoment", Selectable = false, Visible = false, ZIndex = 30, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromOffset(560, 320), Parent = overlay})
     local scaleObj5 = ui.GetScaleObj(parent16, "FitScale")
     ui.Panel({Name = "Card", BackgroundTransparency = 0.06, StrokeTransparency = 0.55, ZIndex = 29, Position = UDim2.fromOffset(0, 18), Size = UDim2.new(1, 0, 1, -18), StrokeColor = colors.Gold, Parent = parent16})
-    local v244 = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.45, ZIndex = 30, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 125), Size = UDim2.fromOffset(460, 400), ImageColor3 = colors.Accent, Parent = parent16})
-    local v245 = ui.Image(ui.Assets.Fx.Ring, {Name = "Ring", ImageTransparency = 1, ZIndex = 31, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 125), Size = UDim2.fromOffset(120, 120), Parent = parent16})
+    local v245 = ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.45, ZIndex = 30, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 125), Size = UDim2.fromOffset(460, 400), ImageColor3 = colors.Accent, Parent = parent16})
+    local v246 = ui.Image(ui.Assets.Fx.Ring, {Name = "Ring", ImageTransparency = 1, ZIndex = 31, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 125), Size = UDim2.fromOffset(120, 120), Parent = parent16})
     local ui17 = ui.new("Frame", {Name = "Icon", ZIndex = 32, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 125), Size = UDim2.fromOffset(170, 170), Parent = parent16})
-    local v247 = ui.DisplayText({Name = "Title", Text = "NEW ITEM UNLOCKED", TextSize = 26, StrokeThickness = 2, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0), Size = UDim2.fromOffset(520, 36), TextColor3 = colors.Gold, Parent = parent16})
-    local v248 = ui.DisplayText({Name = "ItemName", Text = "", TextSize = 44, StrokeThickness = 2, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 210), Size = UDim2.fromOffset(520, 46), Parent = parent16})
+    local v248 = ui.DisplayText({Name = "Title", Text = "NEW ITEM UNLOCKED", TextSize = 26, StrokeThickness = 2, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0), Size = UDim2.fromOffset(520, 36), TextColor3 = colors.Gold, Parent = parent16})
+    local v249 = ui.DisplayText({Name = "ItemName", Text = "", TextSize = 44, StrokeThickness = 2, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 210), Size = UDim2.fromOffset(520, 46), Parent = parent16})
     local parent17 = ui.new("TextLabel", {Name = "Sub", Text = "", RichText = true, TextSize = 16, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 258), Size = UDim2.fromOffset(520, 20), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = parent16})
     ui.TextStroke(colors.Void, 1.5, 0.35).Parent = parent17
     local parent18 = ui.new("TextLabel", {Name = "Next", Text = "", TextSize = 15, ZIndex = 33, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 284), Size = UDim2.fromOffset(520, 20), FontFace = fonts.Bold, TextColor3 = colors.TextMuted, Parent = parent16})
@@ -1383,24 +1385,24 @@ function v1.Init(a3)
     local count = 0
     local showing2 = false
 
-    local function hideOthers(a254)
+    local function hideOthers(a255)
         --[[
           name: hideOthers
-          line: 979
+          line: 995
           upvalues:
             a3 (copy, index: 1)
         ]]
-        a3.SetHudHidden("Unlock", a254)
+        a3.SetHudHidden("Unlock", a255)
 
         if a3.TopbarSettings and a3.TopbarSettings.SetHidden then
-            a3.TopbarSettings.SetHidden("Unlock", a254)
+            a3.TopbarSettings.SetHidden("Unlock", a255)
         end
     end
 
     local function setShowing(showing)
         --[[
           name: setShowing
-          line: 985
+          line: 1001
           upvalues:
             showing2 (ref,  index: 1)
             a3 (copy, index: 2)
@@ -1418,14 +1420,14 @@ function v1.Init(a3)
         end
     end
 
-    local v257 = false
+    local v258 = false
 
     local function hideCelebration()
         --[[
           name: hideCelebration
-          line: 993
+          line: 1009
           upvalues:
-            v257 (ref,  index: 1)
+            v258 (ref,  index: 1)
             count (ref,  index: 2)
             parent16 (copy, index: 3)
             ui (copy, index: 4)
@@ -1436,7 +1438,7 @@ function v1.Init(a3)
             weaponIcon (copy, index: 9)
             ui17 (copy, index: 10)
         ]]
-        if v257 then
+        if v258 then
             return
         end
 
@@ -1446,20 +1448,20 @@ function v1.Init(a3)
             return
         end
 
-        v257 = true
-        local v259 = count
+        v258 = true
+        local v260 = count
         ui.FadeOut(parent16, TweenInfo.new(0.25))
-        local v260 = {BackgroundTransparency = 1}
-        ui.Tween(ui16, TweenInfo.new(0.25), v260)
+        local v261 = {BackgroundTransparency = 1}
+        ui.Tween(ui16, TweenInfo.new(0.25), v261)
 
         task.delay(
             0.27,
             function()
                 --[[
-                  line: 1005
+                  line: 1021
                   upvalues:
-                    v257 (ref,  index: 1)
-                    v259 (copy, index: 2)
+                    v258 (ref,  index: 1)
+                    v260 (copy, index: 2)
                     count (ref,  index: 3)
                     parent16 (copy, index: 4)
                     ui16 (copy, index: 5)
@@ -1470,9 +1472,9 @@ function v1.Init(a3)
                     weaponIcon (copy, index: 10)
                     ui17 (copy, index: 11)
                 ]]
-                v257 = false
+                v258 = false
 
-                if v259 == count then
+                if v260 == count then
                     parent16.Visible = false
                     ui16.Visible = false
 
@@ -1494,21 +1496,21 @@ function v1.Init(a3)
         )
     end
 
-    local function showCelebration(a262)
+    local function showCelebration(a263)
         --[[
           name: showCelebration
-          line: 1016
+          line: 1032
           upvalues:
-            v257 (ref,  index: 1)
+            v258 (ref,  index: 1)
             count (ref,  index: 2)
             ui (copy, index: 3)
             scaleObj5 (copy, index: 4)
             economy (copy, index: 5)
             weaponInfo (copy, index: 6)
-            v248 (copy, index: 7)
+            v249 (copy, index: 7)
             parent17 (copy, index: 8)
             parent18 (copy, index: 9)
-            v244 (copy, index: 10)
+            v245 (copy, index: 10)
             parent16 (copy, index: 11)
             showing2 (ref,  index: 12)
             a3 (copy, index: 13)
@@ -1516,23 +1518,23 @@ function v1.Init(a3)
             weaponIcon (copy, index: 15)
             ui17 (copy, index: 16)
             theme (copy, index: 17)
-            v247 (copy, index: 18)
-            v245 (copy, index: 19)
+            v248 (copy, index: 18)
+            v246 (copy, index: 19)
             colors (copy, index: 20)
             hideCelebration (copy, index: 21)
         ]]
         local text
-        v257 = false
+        v258 = false
         count += 1
-        local v264 = count
-        local v265 = ui.CanvasSize()
-        scaleObj5.Scale = math.min(1, (v265.X - 32) / 560, (v265.Y - 40) / 340)
-        local startValue = economy.CategoryColor(a262)
-        text = if const v267 = weaponInfo.Get(a262) then weaponInfo.CATEGORY_SINGULAR[v267.category] or "" else ""
-        v248.Text = string.upper(weaponInfo.Name(a262))
+        local v265 = count
+        local v266 = ui.CanvasSize()
+        scaleObj5.Scale = math.min(1, (v266.X - 32) / 560, (v266.Y - 40) / 340)
+        local startValue = economy.CategoryColor(a263)
+        text = if const v268 = weaponInfo.Get(a263) then weaponInfo.CATEGORY_SINGULAR[v268.category] or "" else ""
+        v249.Text = string.upper(weaponInfo.Name(a263))
         parent17.Text = string.format("%s  ·  EQUIP IT IN YOUR LOADOUT", string.upper(text))
         parent18.Text = "LEVEL 1  ·  SHARDS FROM DROPS LEVEL IT UP"
-        v244.ImageColor3 = economy.CategoryColor(a262)
+        v245.ImageColor3 = economy.CategoryColor(a263)
         ui.Unfade(parent16)
 
         if showing2 ~= true then
@@ -1549,34 +1551,34 @@ function v1.Init(a3)
         parent16.Visible = true
         ui16.Visible = true
         ui16.BackgroundTransparency = 1
-        local v268 = {BackgroundTransparency = 0.45}
-        ui.Tween(ui16, TweenInfo.new(0.3), v268)
-        weaponIcon.Set(ui17, a262, {spin = true, outline = true, glow = false, outlineScale = 1.04, outlineTransparency = 0.45, outlineColor = startValue:Lerp(Color3.new(1, 1, 1), 0.5)})
+        local v269 = {BackgroundTransparency = 0.45}
+        ui.Tween(ui16, TweenInfo.new(0.3), v269)
+        weaponIcon.Set(ui17, a263, {spin = true, outline = true, glow = false, outlineScale = 1.04, outlineTransparency = 0.45, outlineColor = startValue:Lerp(Color3.new(1, 1, 1), 0.5)})
         a3.Sounds.Play("Unlock")
         ui.Pop(ui17, 0.3, theme.Tween.Slam)
-        ui.Pop(v247, 1.6, theme.Tween.Slam)
-        ui.Enter(v248, Vector2.new(0, 16), 0.12)
+        ui.Pop(v248, 1.6, theme.Tween.Slam)
+        ui.Enter(v249, Vector2.new(0, 16), 0.12)
         ui.Enter(parent17, Vector2.new(0, 12), 0.2)
         ui.Enter(parent18, Vector2.new(0, 12), 0.28)
-        v244.ImageTransparency = 1
-        local v269 = {ImageTransparency = 0.5}
-        ui.Tween(v244, TweenInfo.new(0.5, Enum.EasingStyle.Quint), v269)
-        v245.Size = UDim2.fromOffset(120, 120)
-        v245.ImageTransparency = 0.2
-        v245.ImageColor3 = colors.Accent
-        ui.Tween(v245, TweenInfo.new(0.7, Enum.EasingStyle.Quint), {ImageTransparency = 1, Size = UDim2.fromOffset(520, 520)})
+        v245.ImageTransparency = 1
+        local v270 = {ImageTransparency = 0.5}
+        ui.Tween(v245, TweenInfo.new(0.5, Enum.EasingStyle.Quint), v270)
+        v246.Size = UDim2.fromOffset(120, 120)
+        v246.ImageTransparency = 0.2
+        v246.ImageColor3 = colors.Accent
+        ui.Tween(v246, TweenInfo.new(0.7, Enum.EasingStyle.Quint), {ImageTransparency = 1, Size = UDim2.fromOffset(520, 520)})
 
         task.delay(
             4.2,
             function()
                 --[[
-                  line: 1048
+                  line: 1064
                   upvalues:
-                    v264 (copy, index: 1)
+                    v265 (copy, index: 1)
                     count (ref,  index: 2)
                     hideCelebration (copy, index: 3)
                 ]]
-                if v264 == count then
+                if v265 == count then
                     hideCelebration()
                 end
             end
@@ -1585,12 +1587,12 @@ function v1.Init(a3)
 
     parent16.Activated:Connect(hideCelebration)
     local localPlayer = game:GetService("Players").LocalPlayer
-    local v271 = nil
+    local v272 = nil
 
     local function canShow()
         --[[
           name: canShow
-          line: 1060
+          line: 1076
           upvalues:
             localPlayer (copy, index: 1)
             a3 (copy, index: 2)
@@ -1609,36 +1611,36 @@ function v1.Init(a3)
     local function flushPending()
         --[[
           name: flushPending
-          line: 1066
+          line: 1082
           upvalues:
-            v271 (ref,  index: 1)
+            v272 (ref,  index: 1)
             canShow (copy, index: 2)
             showCelebration (copy, index: 3)
         ]]
-        local v274 = v271
+        local v275 = v272
 
-        if v274 and canShow() then
-            v271 = nil
-            showCelebration(v274.id)
+        if v275 and canShow() then
+            v272 = nil
+            showCelebration(v275.id)
         end
     end
 
     economy.Celebrate:Connect(
         function(id)
             --[[
-              line: 1073
+              line: 1089
               upvalues:
-                v271 (ref,  index: 1)
+                v272 (ref,  index: 1)
                 canShow (copy, index: 2)
                 showCelebration (copy, index: 3)
             ]]
             if type(id) == "string" then
-                v271 = {id = id}
-                local v276 = v271
+                v272 = {id = id}
+                local v277 = v272
 
-                if v276 and canShow() then
-                    v271 = nil
-                    showCelebration(v276.id)
+                if v277 and canShow() then
+                    v272 = nil
+                    showCelebration(v277.id)
                 end
             end
         end
@@ -1649,24 +1651,24 @@ function v1.Init(a3)
         0.25,
         function()
             --[[
-              line: 1082
+              line: 1098
               upvalues:
                 showing2 (ref,  index: 1)
                 parent16 (copy, index: 2)
                 canShow (copy, index: 3)
                 hideCelebration (copy, index: 4)
-                v271 (ref,  index: 5)
+                v272 (ref,  index: 5)
                 showCelebration (copy, index: 6)
             ]]
             if showing2 and parent16.Visible and not canShow() then
                 hideCelebration()
             end
 
-            local v277 = v271
+            local v278 = v272
 
-            if v277 and canShow() then
-                v271 = nil
-                showCelebration(v277.id)
+            if v278 and canShow() then
+                v272 = nil
+                showCelebration(v278.id)
             end
         end
     )
@@ -1674,7 +1676,7 @@ function v1.Init(a3)
     local success2, result = pcall(
         function()
             --[[
-              line: 1089
+              line: 1105
               upvalues:
                 a3 (copy, index: 1)
             ]]
@@ -1685,52 +1687,52 @@ function v1.Init(a3)
         warn("[UI] contract podium failed: " .. tostring(result))
     end
 
-    a3.Debug.unlockEvent = function(a280)
+    a3.Debug.unlockEvent = function(a281)
         --[[
-          line: 1097
+          line: 1113
           upvalues:
             economy (copy, index: 1)
-            v271 (ref,  index: 2)
+            v272 (ref,  index: 2)
             showing2 (ref,  index: 3)
         ]]
-        local v281
+        local v282
         local celebrate = economy.Celebrate
 
-        if type(a280) ~= "string" then
-            v281 = "crossbow"
+        if type(a281) ~= "string" then
+            v282 = "crossbow"
         else
-            v281 = a280
+            v282 = a281
         end
 
-        celebrate:Fire(v281)
-        local v283 = {}
-        v283.pending = v271 ~= nil
-        v283.showing = showing2
-        return v283
+        celebrate:Fire(v282)
+        local v284 = {}
+        v284.pending = v272 ~= nil
+        v284.showing = showing2
+        return v284
     end
 
-    a3.Debug.unlockMoment = function(a284)
+    a3.Debug.unlockMoment = function(a285)
         --[[
-          line: 1101
+          line: 1117
           upvalues:
             showCelebration (copy, index: 1)
         ]]
-        local v285
+        local v286
 
-        if type(a284) ~= "string" then
-            v285 = "crossbow"
+        if type(a285) ~= "string" then
+            v286 = "crossbow"
         else
-            v285 = a284
+            v286 = a285
         end
 
-        showCelebration(v285)
+        showCelebration(v286)
 
         return true
     end
 
     a3.Debug.collectionCard = function()
         --[[
-          line: 1106
+          line: 1122
           upvalues:
             parent2 (copy, index: 1)
             label (copy, index: 2)

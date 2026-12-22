@@ -88,6 +88,7 @@ local v10 = {
         title = "CROSSHAIR",
         items = {
             {key = "crosshair", kind = "switch", label = "CROSSHAIR", desc = "Off: no crosshair (for your own overlay)"},
+            {key = "trueAim", kind = "switch", label = "TRUE AIM DOT", desc = "The dot moves to where a blocked shot lands"},
             {
                 key = "crosshairColor",
                 kind = "slider",
@@ -98,7 +99,7 @@ local v10 = {
                 fmt = (function(a15)
                     --[[
                       name: fmt
-                      line: 108
+                      line: 110
                       upvalues:
                         HudColors (copy, index: 1)
                     ]]
@@ -107,7 +108,7 @@ local v10 = {
                 tint = (function(a16)
                     --[[
                       name: tint
-                      line: 110
+                      line: 112
                       upvalues:
                         HudColors (copy, index: 1)
                     ]]
@@ -124,7 +125,7 @@ local v10 = {
                 fmt = (function(a17)
                     --[[
                       name: fmt
-                      line: 113
+                      line: 115
                       upvalues:
                         HudColors (copy, index: 1)
                     ]]
@@ -133,7 +134,7 @@ local v10 = {
                 tint = (function(a18)
                     --[[
                       name: tint
-                      line: 115
+                      line: 117
                       upvalues:
                         HudColors (copy, index: 1)
                     ]]
@@ -169,7 +170,7 @@ local textColor3 = Color3.fromRGB(142, 149, 166)
 function v7.Init(a23)
     --[[
       name: Init
-      line: 189
+      line: 191
       upvalues:
         v19 (copy, index: 1)
         players (copy, index: 2)
@@ -197,7 +198,7 @@ function v7.Init(a23)
             OnCloseRequested = (function()
                 --[[
                   name: OnCloseRequested
-                  line: 199
+                  line: 201
                   upvalues:
                     a23 (copy, index: 1)
                 ]]
@@ -228,7 +229,7 @@ function v7.Init(a23)
     local function addNav(items, a52)
         --[[
           name: addNav
-          line: 229
+          line: 231
           upvalues:
             v47 (ref, index: 1)
         ]]
@@ -238,7 +239,7 @@ function v7.Init(a23)
             pcall(
                 function()
                     --[[
-                      line: 232
+                      line: 234
                       upvalues:
                         v54 (copy, index: 1)
                         v53 (copy, index: 2)
@@ -259,7 +260,7 @@ function v7.Init(a23)
     local function leaveCost()
         --[[
           name: leaveCost
-          line: 247
+          line: 249
           upvalues:
             state (copy, index: 1)
             players (copy, index: 2)
@@ -312,7 +313,7 @@ function v7.Init(a23)
     local function closeConfirm()
         --[[
           name: closeConfirm
-          line: 275
+          line: 277
           upvalues:
             v64 (ref, index: 1)
         ]]
@@ -324,7 +325,7 @@ function v7.Init(a23)
     local function openConfirm()
         --[[
           name: openConfirm
-          line: 280
+          line: 282
           upvalues:
             v64 (ref,  index: 1)
             ui (copy, index: 2)
@@ -349,7 +350,7 @@ function v7.Init(a23)
             pcall(
                 function()
                     --[[
-                      line: 306
+                      line: 308
                       upvalues:
                         v70 (copy, index: 1)
                     ]]
@@ -380,7 +381,7 @@ function v7.Init(a23)
                         OnClick = (function()
                             --[[
                               name: OnClick
-                              line: 357
+                              line: 359
                               upvalues:
                                 v64 (ref,  index: 1)
                                 a23 (copy, index: 2)
@@ -412,7 +413,7 @@ function v7.Init(a23)
     local function showControls()
         --[[
           name: showControls
-          line: 376
+          line: 378
           upvalues:
             ui (copy, index: 1)
             a23 (copy, index: 2)
@@ -423,7 +424,7 @@ function v7.Init(a23)
     local function lastIsGamepad()
         --[[
           name: lastIsGamepad
-          line: 379
+          line: 381
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -433,7 +434,7 @@ function v7.Init(a23)
     local function showKeybinds()
         --[[
           name: showKeybinds
-          line: 383
+          line: 385
           upvalues:
             ui (copy, index: 1)
             userInputService (copy, index: 2)
@@ -446,7 +447,7 @@ function v7.Init(a23)
     local function showAssist()
         --[[
           name: showAssist
-          line: 388
+          line: 390
           upvalues:
             ui (copy, index: 1)
             v77 (ref,  index: 2)
@@ -457,7 +458,7 @@ function v7.Init(a23)
     local function modeKey()
         --[[
           name: modeKey
-          line: 391
+          line: 393
           upvalues:
             ui (copy, index: 1)
             a23 (copy, index: 2)
@@ -481,7 +482,7 @@ function v7.Init(a23)
     local function setHighlight(a90, backgroundTransparency)
         --[[
           name: setHighlight
-          line: 405
+          line: 407
           upvalues:
             ui (copy, index: 1)
             theme (copy, index: 2)
@@ -494,7 +495,7 @@ function v7.Init(a23)
     local function hookRowFeedback(a94, a95)
         --[[
           name: hookRowFeedback
-          line: 410
+          line: 412
           upvalues:
             ui (copy, index: 1)
             theme (copy, index: 2)
@@ -505,7 +506,7 @@ function v7.Init(a23)
         a94.MouseEnter:Connect(
             function()
                 --[[
-                  line: 412
+                  line: 414
                   upvalues:
                     ui (copy, index: 1)
                     v96 (ref,  index: 2)
@@ -522,7 +523,7 @@ function v7.Init(a23)
         a94.MouseLeave:Connect(
             function()
                 --[[
-                  line: 418
+                  line: 420
                   upvalues:
                     v96 (ref,  index: 1)
                     a95 (copy, index: 2)
@@ -540,7 +541,7 @@ function v7.Init(a23)
             a94.MouseButton1Down:Connect(
                 function()
                     --[[
-                      line: 423
+                      line: 425
                       upvalues:
                         a95 (copy, index: 1)
                         ui (copy, index: 2)
@@ -554,7 +555,7 @@ function v7.Init(a23)
             a94.MouseButton1Up:Connect(
                 function()
                     --[[
-                      line: 426
+                      line: 428
                       upvalues:
                         a95 (copy, index: 1)
                         v96 (ref,  index: 2)
@@ -571,7 +572,7 @@ function v7.Init(a23)
     local function tick(a101)
         --[[
           name: tick
-          line: 432
+          line: 434
           upvalues:
             timestamp (ref,  index: 1)
             a23 (copy, index: 2)
@@ -585,7 +586,7 @@ function v7.Init(a23)
     local function setSlider(slider, a104)
         --[[
           name: setSlider
-          line: 439
+          line: 441
           upvalues:
             SettingsStore (copy, index: 1)
             tick (copy, index: 2)
@@ -606,7 +607,7 @@ function v7.Init(a23)
     local function textBlock(parent, a109, a110)
         --[[
           name: textBlock
-          line: 452
+          line: 454
           upvalues:
             ui (copy, index: 1)
             v42 (ref,  index: 2)
@@ -630,7 +631,7 @@ function v7.Init(a23)
     local function rowBase(a114: string, parent, layoutOrder, item)
         --[[
           name: rowBase
-          line: 497
+          line: 499
           upvalues:
             ui (copy, index: 1)
             v42 (ref,  index: 2)
@@ -658,7 +659,7 @@ function v7.Init(a23)
     local function sliderRow(ui3, layoutOrder, item)
         --[[
           name: sliderRow
-          line: 529
+          line: 531
           upvalues:
             SettingsStore (copy, index: 1)
             v42 (ref,  index: 2)
@@ -692,7 +693,7 @@ function v7.Init(a23)
         pcall(
             function()
                 --[[
-                  line: 592
+                  line: 594
                   upvalues:
                     parent (copy, index: 1)
                 ]]
@@ -707,7 +708,7 @@ function v7.Init(a23)
 
         v32[key] = function(a137, a138)
             --[[
-              line: 599
+              line: 601
               upvalues:
                 range (copy, index: 1)
                 ui4 (copy, index: 2)
@@ -740,7 +741,7 @@ function v7.Init(a23)
         ui7.MouseButton1Down:Connect(
             function()
                 --[[
-                  line: 615
+                  line: 617
                   upvalues:
                     v43 (ref,  index: 1)
                     item (copy, index: 2)
@@ -764,7 +765,7 @@ function v7.Init(a23)
     local function sessionSwitch(a142)
         --[[
           name: sessionSwitch
-          line: 625
+          line: 627
           upvalues:
             a23 (copy, index: 1)
         ]]
@@ -786,7 +787,7 @@ function v7.Init(a23)
     local function switchRow(ui2, layoutOrder, item)
         --[[
           name: switchRow
-          line: 636
+          line: 638
           upvalues:
             rowBase (copy, index: 1)
             ui (copy, index: 2)
@@ -808,7 +809,7 @@ function v7.Init(a23)
 
         v32[key] = function(a151, a152)
             --[[
-              line: 649
+              line: 651
               upvalues:
                 item (copy, index: 1)
                 key (copy, index: 2)
@@ -844,7 +845,7 @@ function v7.Init(a23)
         local function flip()
             --[[
               name: flip
-              line: 657
+              line: 659
               upvalues:
                 item (copy, index: 1)
                 key (copy, index: 2)
@@ -924,7 +925,7 @@ function v7.Init(a23)
     local function actionRow(ui2, layoutOrder, item)
         --[[
           name: actionRow
-          line: 676
+          line: 678
           upvalues:
             rowBase (copy, index: 1)
             ui (copy, index: 2)
@@ -948,7 +949,7 @@ function v7.Init(a23)
         parent.Activated:Connect(
             function()
                 --[[
-                  line: 702
+                  line: 704
                   upvalues:
                     a23 (copy, index: 1)
                     item (copy, index: 2)
@@ -1006,7 +1007,7 @@ function v7.Init(a23)
     local function paintChip(a192)
         --[[
           name: paintChip
-          line: 744
+          line: 746
           upvalues:
             Keybinds (copy, index: 1)
             colors (copy, index: 2)
@@ -1028,7 +1029,7 @@ function v7.Init(a23)
     local function paintKeybinds()
         --[[
           name: paintKeybinds
-          line: 754
+          line: 756
           upvalues:
             v185 (ref,  index: 1)
             paintChip (copy, index: 2)
@@ -1049,7 +1050,7 @@ function v7.Init(a23)
     local function flashChips(a201)
         --[[
           name: flashChips
-          line: 764
+          line: 766
           upvalues:
             v185 (ref,  index: 1)
             colors (copy, index: 2)
@@ -1069,7 +1070,7 @@ function v7.Init(a23)
                 0.7,
                 function()
                     --[[
-                      line: 769
+                      line: 771
                       upvalues:
                         v204 (copy, index: 1)
                         paintChip (copy, index: 2)
@@ -1087,7 +1088,7 @@ function v7.Init(a23)
     local function notice(text)
         --[[
           name: notice
-          line: 777
+          line: 779
           upvalues:
             ui4 (ref,  index: 1)
             count2 (ref,  index: 2)
@@ -1108,7 +1109,7 @@ function v7.Init(a23)
             4,
             function()
                 --[[
-                  line: 786
+                  line: 788
                   upvalues:
                     v208 (copy, index: 1)
                     count2 (ref,  index: 2)
@@ -1126,7 +1127,7 @@ function v7.Init(a23)
     local function actionLabel(a210)
         --[[
           name: actionLabel
-          line: 792
+          line: 794
           upvalues:
             Keybinds (copy, index: 1)
         ]]
@@ -1142,7 +1143,7 @@ function v7.Init(a23)
     local function releaseSink()
         --[[
           name: releaseSink
-          line: 814
+          line: 816
           upvalues:
             v212 (ref, index: 1)
         ]]
@@ -1156,7 +1157,7 @@ function v7.Init(a23)
     local function closeCapture()
         --[[
           name: closeCapture
-          line: 820
+          line: 822
           upvalues:
             v213 (ref,  index: 1)
             count3 (ref,  index: 2)
@@ -1197,7 +1198,7 @@ function v7.Init(a23)
     local function padIdle()
         --[[
           name: padIdle
-          line: 839
+          line: 841
           upvalues:
             v212 (ref,  index: 1)
             v213 (ref,  index: 2)
@@ -1216,7 +1217,7 @@ function v7.Init(a23)
     local function refuse(text)
         --[[
           name: refuse
-          line: 849
+          line: 851
           upvalues:
             v212 (ref,  index: 1)
             count3 (ref,  index: 2)
@@ -1242,7 +1243,7 @@ function v7.Init(a23)
             1.8,
             function()
                 --[[
-                  line: 862
+                  line: 864
                   upvalues:
                     v229 (copy, index: 1)
                     count3 (ref,  index: 2)
@@ -1267,7 +1268,7 @@ function v7.Init(a23)
     local function commit(name: string)
         --[[
           name: commit
-          line: 868
+          line: 870
           upvalues:
             v213 (ref,  index: 1)
             closeCapture (copy, index: 2)
@@ -1319,7 +1320,7 @@ function v7.Init(a23)
                     4,
                     function()
                         --[[
-                          line: 786
+                          line: 788
                           upvalues:
                             v245 (copy, index: 1)
                             count2 (ref,  index: 2)
@@ -1353,7 +1354,7 @@ function v7.Init(a23)
                 4,
                 function()
                     --[[
-                      line: 786
+                      line: 788
                       upvalues:
                         v251 (copy, index: 1)
                         count2 (ref,  index: 2)
@@ -1372,7 +1373,7 @@ function v7.Init(a23)
     local function buildCapture()
         --[[
           name: buildCapture
-          line: 892
+          line: 894
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
@@ -1409,7 +1410,7 @@ function v7.Init(a23)
         local function hintText(text: string, layoutOrder: number)
             --[[
               name: hintText
-              line: 1018
+              line: 1020
               upvalues:
                 ui (copy, index: 1)
                 fonts (copy, index: 2)
@@ -1439,7 +1440,7 @@ function v7.Init(a23)
                 OnClick = (function()
                     --[[
                       name: OnClick
-                      line: 1065
+                      line: 1067
                       upvalues:
                         v213 (ref,  index: 1)
                         closeCapture (copy, index: 2)
@@ -1469,7 +1470,7 @@ function v7.Init(a23)
         box.FocusLost:Connect(
             function()
                 --[[
-                  line: 1103
+                  line: 1105
                   upvalues:
                     v213 (ref,  index: 1)
                     ui2 (copy, index: 2)
@@ -1478,7 +1479,7 @@ function v7.Init(a23)
                 task.defer(
                     function()
                         --[[
-                          line: 1104
+                          line: 1106
                           upvalues:
                             v213 (ref,  index: 1)
                             ui2 (copy, index: 2)
@@ -1495,7 +1496,7 @@ function v7.Init(a23)
         box:GetPropertyChangedSignal("Text"):Connect(
             function()
                 --[[
-                  line: 1110
+                  line: 1112
                   upvalues:
                     box (copy, index: 1)
                 ]]
@@ -1510,7 +1511,7 @@ function v7.Init(a23)
             0.03333333333333333,
             function()
                 --[[
-                  line: 1115
+                  line: 1117
                   upvalues:
                     ui2 (copy, index: 1)
                     v213 (ref,  index: 2)
@@ -1528,7 +1529,7 @@ function v7.Init(a23)
     local function openCapture(id, a280)
         --[[
           name: openCapture
-          line: 1126
+          line: 1128
           upvalues:
             v212 (ref,  index: 1)
             buildCapture (copy, index: 2)
@@ -1587,7 +1588,7 @@ function v7.Init(a23)
         task.defer(
             function()
                 --[[
-                  line: 1153
+                  line: 1155
                   upvalues:
                     v213 (ref,  index: 1)
                     v282 (copy, index: 2)
@@ -1602,7 +1603,7 @@ function v7.Init(a23)
     local function inside(a295, vector2: Vector2)
         --[[
           name: inside
-          line: 1159
+          line: 1161
         ]]
         if not a295.Visible then
             return false
@@ -1629,7 +1630,7 @@ function v7.Init(a23)
     userInputService.InputBegan:Connect(
         function(input: InputObject)
             --[[
-              line: 1166
+              line: 1168
               upvalues:
                 v212 (ref,  index: 1)
                 v213 (ref,  index: 2)
@@ -1689,7 +1690,7 @@ function v7.Init(a23)
     local function keyChip(parent, id, slot: number, a313, items: boolean, layoutOrder)
         --[[
           name: keyChip
-          line: 1196
+          line: 1198
           upvalues:
             ui (copy, index: 1)
             v42 (ref,  index: 2)
@@ -1713,7 +1714,7 @@ function v7.Init(a23)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1225
+                  line: 1227
                   upvalues:
                     ui5 (ref,  index: 1)
                     ui2 (copy, index: 2)
@@ -1730,7 +1731,7 @@ function v7.Init(a23)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 1229
+                  line: 1231
                   upvalues:
                     ui5 (ref,  index: 1)
                     ui2 (copy, index: 2)
@@ -1766,7 +1767,7 @@ function v7.Init(a23)
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 1235
+                  line: 1237
                   upvalues:
                     openCapture (copy, index: 1)
                     id (copy, index: 2)
@@ -1787,7 +1788,7 @@ function v7.Init(a23)
     local function keybindSection(parent, layoutOrder: number)
         --[[
           name: keybindSection
-          line: 1244
+          line: 1246
           upvalues:
             v185 (ref,  index: 1)
             v42 (ref,  index: 2)
@@ -1834,7 +1835,7 @@ function v7.Init(a23)
         function v336.OnClick()
             --[[
               name: OnClick
-              line: 1271
+              line: 1273
               upvalues:
                 closeCapture (copy, index: 1)
                 Keybinds (copy, index: 2)
@@ -1869,7 +1870,7 @@ function v7.Init(a23)
                     4,
                     function()
                         --[[
-                          line: 786
+                          line: 788
                           upvalues:
                             v343 (copy, index: 1)
                             count2 (ref,  index: 2)
@@ -1965,7 +1966,7 @@ function v7.Init(a23)
     local function padCode(key)
         --[[
           name: padCode
-          line: 1385
+          line: 1387
         ]]
         if not key then
             return nil
@@ -1974,7 +1975,7 @@ function v7.Init(a23)
         local success, result = pcall(
             function()
                 --[[
-                  line: 1389
+                  line: 1391
                   upvalues:
                     key (copy, index: 1)
                 ]]
@@ -1991,7 +1992,7 @@ function v7.Init(a23)
     local function padLabel(a380)
         --[[
           name: padLabel
-          line: 1394
+          line: 1396
           upvalues:
             Keybinds (copy, index: 1)
         ]]
@@ -2001,7 +2002,7 @@ function v7.Init(a23)
     local function paintPadChip(a383)
         --[[
           name: paintPadChip
-          line: 1398
+          line: 1400
           upvalues:
             Keybinds (copy, index: 1)
             ui (copy, index: 2)
@@ -2016,7 +2017,7 @@ function v7.Init(a23)
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1389
+                      line: 1391
                       upvalues:
                         v386 (copy, index: 1)
                     ]]
@@ -2042,7 +2043,7 @@ function v7.Init(a23)
     local function firstPadChip()
         --[[
           name: firstPadChip
-          line: 1405
+          line: 1407
           upvalues:
             Keybinds (copy, index: 1)
             v367 (ref,  index: 2)
@@ -2060,7 +2061,7 @@ function v7.Init(a23)
     local function paintPadBinds()
         --[[
           name: paintPadBinds
-          line: 1410
+          line: 1412
           upvalues:
             v367 (ref,  index: 1)
             Keybinds (copy, index: 2)
@@ -2081,7 +2082,7 @@ function v7.Init(a23)
                     local success, result2 = pcall(
                         function()
                             --[[
-                              line: 1389
+                              line: 1391
                               upvalues:
                                 v401 (copy, index: 1)
                             ]]
@@ -2122,7 +2123,7 @@ function v7.Init(a23)
     local function flashPadChips(a411)
         --[[
           name: flashPadChips
-          line: 1426
+          line: 1428
           upvalues:
             v367 (ref,  index: 1)
             colors (copy, index: 2)
@@ -2142,7 +2143,7 @@ function v7.Init(a23)
                 0.7,
                 function()
                     --[[
-                      line: 1431
+                      line: 1433
                       upvalues:
                         v414 (copy, index: 1)
                         Keybinds (copy, index: 2)
@@ -2160,7 +2161,7 @@ function v7.Init(a23)
                             local success, result2 = pcall(
                                 function()
                                     --[[
-                                      line: 1389
+                                      line: 1391
                                       upvalues:
                                         v418 (copy, index: 1)
                                     ]]
@@ -2192,7 +2193,7 @@ function v7.Init(a23)
     local function padNote(text, a425)
         --[[
           name: padNote
-          line: 1440
+          line: 1442
           upvalues:
             ui6 (ref,  index: 1)
             ui7 (ref,  index: 2)
@@ -2223,7 +2224,7 @@ function v7.Init(a23)
             4,
             function()
                 --[[
-                  line: 1454
+                  line: 1456
                   upvalues:
                     v429 (copy, index: 1)
                     count4 (ref,  index: 2)
@@ -2242,7 +2243,7 @@ function v7.Init(a23)
                         0.35,
                         function()
                             --[[
-                              line: 1459
+                              line: 1461
                               upvalues:
                                 v429 (copy, index: 1)
                                 count4 (ref,  index: 2)
@@ -2261,7 +2262,7 @@ function v7.Init(a23)
     local function noteMoves(a431)
         --[[
           name: noteMoves
-          line: 1469
+          line: 1471
           upvalues:
             Keybinds (copy, index: 1)
             padNote (copy, index: 2)
@@ -2313,7 +2314,7 @@ function v7.Init(a23)
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1389
+                      line: 1391
                       upvalues:
                         v432 (copy, index: 1)
                     ]]
@@ -2336,7 +2337,7 @@ function v7.Init(a23)
     local function openPadCapture(id, a454, a455)
         --[[
           name: openPadCapture
-          line: 1493
+          line: 1495
           upvalues:
             Keybinds (copy, index: 1)
             v212 (ref,  index: 2)
@@ -2375,7 +2376,7 @@ function v7.Init(a23)
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1389
+                      line: 1391
                       upvalues:
                         v461 (copy, index: 1)
                     ]]
@@ -2417,7 +2418,7 @@ function v7.Init(a23)
     local function padCommit(name)
         --[[
           name: padCommit
-          line: 1529
+          line: 1531
           upvalues:
             v213 (ref,  index: 1)
             closeCapture (copy, index: 2)
@@ -2454,7 +2455,7 @@ function v7.Init(a23)
     local function padUnbind(a476)
         --[[
           name: padUnbind
-          line: 1548
+          line: 1550
           upvalues:
             Keybinds (copy, index: 1)
             SettingsStore (copy, index: 2)
@@ -2493,7 +2494,7 @@ function v7.Init(a23)
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1389
+                      line: 1391
                       upvalues:
                         v488 (copy, index: 1)
                     ]]
@@ -2517,7 +2518,7 @@ function v7.Init(a23)
         "Began",
         function(a491)
             --[[
-              line: 1566
+              line: 1568
               upvalues:
                 v213 (ref,  index: 1)
                 v30 (copy, index: 2)
@@ -2566,7 +2567,7 @@ function v7.Init(a23)
                             task.spawn(
                                 function()
                                     --[[
-                                      line: 1603
+                                      line: 1605
                                       upvalues:
                                         v213 (ref,  index: 1)
                                         v495 (copy, index: 2)
@@ -2613,7 +2614,7 @@ function v7.Init(a23)
         "Ended",
         function(a503)
             --[[
-              line: 1625
+              line: 1627
               upvalues:
                 v213 (ref,  index: 1)
                 padCommit (copy, index: 2)
@@ -2643,7 +2644,7 @@ function v7.Init(a23)
     local function padChip(parent, id, slot: number, layoutOrder: number)
         --[[
           name: padChip
-          line: 1641
+          line: 1643
           upvalues:
             ui (copy, index: 1)
             v42 (ref,  index: 2)
@@ -2674,7 +2675,7 @@ function v7.Init(a23)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 1677
+                  line: 1679
                   upvalues:
                     ui (copy, index: 1)
                     stroke (copy, index: 2)
@@ -2688,7 +2689,7 @@ function v7.Init(a23)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 1680
+                  line: 1682
                   upvalues:
                     ui (copy, index: 1)
                     stroke (copy, index: 2)
@@ -2717,7 +2718,7 @@ function v7.Init(a23)
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 1683
+                  line: 1685
                   upvalues:
                     v213 (ref,  index: 1)
                     v216 (ref,  index: 2)
@@ -2748,7 +2749,7 @@ function v7.Init(a23)
             local success, result2 = pcall(
                 function()
                     --[[
-                      line: 1389
+                      line: 1391
                       upvalues:
                         v525 (copy, index: 1)
                     ]]
@@ -2776,7 +2777,7 @@ function v7.Init(a23)
     local function padSection(parent, layoutOrder: number)
         --[[
           name: padSection
-          line: 1696
+          line: 1698
           upvalues:
             v367 (ref,  index: 1)
             v368 (ref,  index: 2)
@@ -2829,7 +2830,7 @@ function v7.Init(a23)
         function v543.OnClick()
             --[[
               name: OnClick
-              line: 1725
+              line: 1727
               upvalues:
                 v213 (ref,  index: 1)
                 closeCapture (copy, index: 2)
@@ -2895,7 +2896,7 @@ function v7.Init(a23)
         local function legendText(text: string, layoutOrder: number, a562: boolean)
             --[[
               name: legendText
-              line: 1808
+              line: 1810
               upvalues:
                 ui (copy, index: 1)
                 fonts (copy, index: 2)
@@ -2931,7 +2932,7 @@ function v7.Init(a23)
     local function updateFade()
         --[[
           name: updateFade
-          line: 1833
+          line: 1835
           upvalues:
             ui2 (ref, index: 1)
             ui3 (ref, index: 2)
@@ -2949,7 +2950,7 @@ function v7.Init(a23)
     local function build()
         --[[
           name: build
-          line: 1842
+          line: 1844
           upvalues:
             content (copy, index: 1)
             v32 (ref,  index: 2)
@@ -3155,7 +3156,7 @@ function v7.Init(a23)
         function v613.OnClick()
             --[[
               name: OnClick
-              line: 1996
+              line: 1998
               upvalues:
                 SettingsStore (copy, index: 1)
             ]]
@@ -3223,7 +3224,7 @@ function v7.Init(a23)
         pcall(
             function()
                 --[[
-                  line: 2053
+                  line: 2055
                   upvalues:
                     v617 (copy, index: 1)
                     v39 (ref,  index: 2)
@@ -3239,7 +3240,7 @@ function v7.Init(a23)
 
         a23.Debug.leaveConfirm = function()
             --[[
-              line: 2061
+              line: 2063
               upvalues:
                 openConfirm (copy, index: 1)
                 v64 (ref,  index: 2)
@@ -3258,7 +3259,7 @@ function v7.Init(a23)
     local function resize()
         --[[
           name: resize
-          line: 2073
+          line: 2075
           upvalues:
             ui (copy, index: 1)
             v41 (ref,  index: 2)
@@ -3278,7 +3279,7 @@ function v7.Init(a23)
     local function relayout()
         --[[
           name: relayout
-          line: 2083
+          line: 2085
           upvalues:
             v30 (copy, index: 1)
             ui (copy, index: 2)
@@ -3317,7 +3318,7 @@ function v7.Init(a23)
     ui.GamepadChanged:Connect(
         function()
             --[[
-              line: 2097
+              line: 2099
               upvalues:
                 v30 (copy, index: 1)
                 v213 (ref,  index: 2)
@@ -3366,7 +3367,7 @@ function v7.Init(a23)
     SettingsStore.Changed:Connect(
         function(key, a662)
             --[[
-              line: 2104
+              line: 2106
               upvalues:
                 v32 (ref,  index: 1)
                 v30 (copy, index: 2)
@@ -3381,7 +3382,7 @@ function v7.Init(a23)
     local function endDrag()
         --[[
           name: endDrag
-          line: 2111
+          line: 2113
           upvalues:
             v43 (ref,  index: 1)
             ui2 (ref,  index: 2)
@@ -3405,7 +3406,7 @@ function v7.Init(a23)
     userInputService.InputEnded:Connect(
         function(input: InputObject)
             --[[
-              line: 2122
+              line: 2124
               upvalues:
                 v43 (ref,  index: 1)
                 ui2 (ref,  index: 2)
@@ -3436,7 +3437,7 @@ function v7.Init(a23)
     runService.RenderStepped:Connect(
         function()
             --[[
-              line: 2127
+              line: 2129
               upvalues:
                 v43 (ref,  index: 1)
                 v30 (copy, index: 2)
@@ -3490,7 +3491,7 @@ function v7.Init(a23)
     local function stopNudge(a677)
         --[[
           name: stopNudge
-          line: 2157
+          line: 2159
           upvalues:
             v675 (copy, index: 1)
         ]]
@@ -3504,7 +3505,7 @@ function v7.Init(a23)
     local function startNudge(dir, source: string)
         --[[
           name: startNudge
-          line: 2163
+          line: 2165
           upvalues:
             guiService (copy, index: 1)
             v34 (ref,  index: 2)
@@ -3537,7 +3538,7 @@ function v7.Init(a23)
         task.spawn(
             function()
                 --[[
-                  line: 2179
+                  line: 2181
                   upvalues:
                     token (copy, index: 1)
                     v675 (copy, index: 2)
@@ -3574,7 +3575,7 @@ function v7.Init(a23)
         "Began",
         function(a688)
             --[[
-              line: 2191
+              line: 2193
               upvalues:
                 v30 (copy, index: 1)
                 startNudge (copy, index: 2)
@@ -3593,7 +3594,7 @@ function v7.Init(a23)
         "Ended",
         function(a690)
             --[[
-              line: 2197
+              line: 2199
               upvalues:
                 v675 (copy, index: 1)
             ]]
@@ -3615,7 +3616,7 @@ function v7.Init(a23)
         "Changed",
         function(a691)
             --[[
-              line: 2204
+              line: 2206
               upvalues:
                 v30 (copy, index: 1)
                 startNudge (copy, index: 2)
@@ -3656,7 +3657,7 @@ function v7.Init(a23)
     local function navUsable(a697)
         --[[
           name: navUsable
-          line: 2221
+          line: 2223
         ]]
         if not a697 or not a697.Parent or not a697.Selectable then
             return false
@@ -3680,7 +3681,7 @@ function v7.Init(a23)
     local function navChain()
         --[[
           name: navChain
-          line: 2235
+          line: 2237
           upvalues:
             navUsable (copy, index: 1)
             v30 (copy, index: 2)
@@ -3692,7 +3693,7 @@ function v7.Init(a23)
         local function add(a703)
             --[[
               name: add
-              line: 2237
+              line: 2239
               upvalues:
                 navUsable (copy, index: 1)
                 v701 (copy, index: 2)
@@ -3727,7 +3728,7 @@ function v7.Init(a23)
     local function wireNav(selectedObject: GuiObject?)
         --[[
           name: wireNav
-          line: 2259
+          line: 2261
           upvalues:
             navChain (copy, index: 1)
         ]]
@@ -3744,7 +3745,7 @@ function v7.Init(a23)
                 pcall(
                     function()
                         --[[
-                          line: 2265
+                          line: 2267
                           upvalues:
                             selectedObject (copy, index: 1)
                             v716 (copy, index: 2)
@@ -3778,7 +3779,7 @@ function v7.Init(a23)
     local function revealSelected(selectedObject: GuiObject?)
         --[[
           name: revealSelected
-          line: 2279
+          line: 2281
           upvalues:
             ui2 (ref,  index: 1)
             ui (copy, index: 2)
@@ -3819,7 +3820,7 @@ function v7.Init(a23)
     guiService:GetPropertyChangedSignal("SelectedObject"):Connect(
         function()
             --[[
-              line: 2305
+              line: 2307
               upvalues:
                 guiService (copy, index: 1)
                 v35 (ref,  index: 2)
@@ -3853,7 +3854,7 @@ function v7.Init(a23)
     state.PlayerStateChanged:Connect(
         function()
             --[[
-              line: 2321
+              line: 2323
               upvalues:
                 v39 (ref,  index: 1)
                 state (copy, index: 2)
@@ -3866,7 +3867,7 @@ function v7.Init(a23)
 
     a23.Debug.aimAssistRow = function(a733, a734)
         --[[
-          line: 2330
+          line: 2332
           upvalues:
             v33 (ref,  index: 1)
             v77 (ref,  index: 2)
@@ -3942,7 +3943,7 @@ function v7.Init(a23)
 
     a23.Debug.keybinds = function(a750, id, a752)
         --[[
-          line: 2360
+          line: 2362
           upvalues:
             openCapture (copy, index: 1)
             closeCapture (copy, index: 2)
@@ -3985,7 +3986,7 @@ function v7.Init(a23)
     local function guiName(key)
         --[[
           name: guiName
-          line: 2391
+          line: 2393
           upvalues:
             v368 (ref, index: 1)
         ]]
@@ -3994,7 +3995,7 @@ function v7.Init(a23)
 
     a23.Debug.padSettings = function(a762, key, a764)
         --[[
-          line: 2401
+          line: 2403
           upvalues:
             v367 (ref,  index: 1)
             guiService (copy, index: 2)
@@ -4144,7 +4145,7 @@ function v7.Init(a23)
 
     a23.Debug.settingsOpen = function(a802, a803)
         --[[
-          line: 2477
+          line: 2479
           upvalues:
             SettingsStore (copy, index: 1)
             a23 (copy, index: 2)
@@ -4175,7 +4176,7 @@ function v7.Init(a23)
             open = (function()
                 --[[
                   name: open
-                  line: 2494
+                  line: 2496
                   upvalues:
                     ui (copy, index: 1)
                     a23 (copy, index: 2)
@@ -4237,7 +4238,7 @@ function v7.Init(a23)
             close = (function(a816)
                 --[[
                   name: close
-                  line: 2515
+                  line: 2517
                   upvalues:
                     v64 (ref,  index: 1)
                     closeCapture (copy, index: 2)
@@ -4281,7 +4282,7 @@ function v7.Init(a23)
             select = (function()
                 --[[
                   name: select
-                  line: 2527
+                  line: 2529
                   upvalues:
                     v213 (ref,  index: 1)
                     sel (ref,  index: 2)
@@ -4301,7 +4302,7 @@ function v7.Init(a23)
             back = (function()
                 --[[
                   name: back
-                  line: 2538
+                  line: 2540
                   upvalues:
                     v213 (ref,  index: 1)
                     closeCapture (copy, index: 2)

@@ -166,8 +166,8 @@ function v6.Mount(a35, a36)
     local v51 = {}
     local v52 = nil
     local v53 = false
-    local v54 = true
-    local canBuyCrates = nil
+    local enabled = true
+    local canBuyCrate = nil
     local v56 = ""
     local position = win.Title.Position
     local position2 = win.Subtitle.Position
@@ -264,14 +264,19 @@ function v6.Mount(a35, a36)
               line: 181
               upvalues:
                 crate (ref,  index: 1)
-                v53 (ref,  index: 2)
-                skins (copy, index: 3)
-                a36 (copy, index: 4)
-                a35 (copy, index: 5)
-                ui (copy, index: 6)
-                v68 (copy, index: 7)
+                skins (copy, index: 2)
+                a36 (copy, index: 3)
+                v68 (copy, index: 4)
+                v53 (ref,  index: 5)
+                a35 (copy, index: 6)
+                ui (copy, index: 7)
             ]]
-            if crate == "" or v53 then
+            if crate ~= "" and 0 < skins.FreeOpens(crate) then
+                a36.openCrate(crate, v68.Instance)
+                return
+            end
+
+            if crate == "" or v53 or skins.RobuxOnly(crate) then
                 return
             end
 
@@ -293,7 +298,7 @@ function v6.Mount(a35, a36)
     v71.Activated:Connect(
         function()
             --[[
-              line: 197
+              line: 202
               upvalues:
                 crate (ref,  index: 1)
                 a36 (copy, index: 2)
@@ -308,7 +313,7 @@ function v6.Mount(a35, a36)
     v72.Activated:Connect(
         function()
             --[[
-              line: 202
+              line: 207
               upvalues:
                 crate (ref,  index: 1)
                 a36 (copy, index: 2)
@@ -328,7 +333,7 @@ function v6.Mount(a35, a36)
     local function buildBanner()
         --[[
           name: buildBanner
-          line: 212
+          line: 217
           upvalues:
             skins (copy, index: 1)
             crate (ref,  index: 2)
@@ -367,7 +372,7 @@ function v6.Mount(a35, a36)
             IsShown = (function()
                 --[[
                   name: IsShown
-                  line: 234
+                  line: 239
                   upvalues:
                     ancestor (copy, index: 1)
                     win (copy, index: 2)
@@ -385,7 +390,7 @@ function v6.Mount(a35, a36)
     local function stopFx()
         --[[
           name: stopFx
-          line: 256
+          line: 261
           upvalues:
             v90 (ref, index: 1)
         ]]
@@ -405,7 +410,7 @@ function v6.Mount(a35, a36)
             pcall(
                 function()
                     --[[
-                      line: 265
+                      line: 270
                       upvalues:
                         v92 (copy, index: 1)
                     ]]
@@ -428,7 +433,7 @@ function v6.Mount(a35, a36)
     local function playFx()
         --[[
           name: playFx
-          line: 277
+          line: 282
           upvalues:
             v52 (ref,  index: 1)
             skinFx (copy, index: 2)
@@ -473,7 +478,7 @@ function v6.Mount(a35, a36)
     v89.Activated:Connect(
         function()
             --[[
-              line: 293
+              line: 298
               upvalues:
                 playFx (copy, index: 1)
             ]]
@@ -492,7 +497,7 @@ function v6.Mount(a35, a36)
     local function makeTile(a113, layoutOrder: number, parent, a116)
         --[[
           name: makeTile
-          line: 339
+          line: 344
           upvalues:
             data (copy, index: 1)
             Cards (copy, index: 2)
@@ -550,7 +555,7 @@ function v6.Mount(a35, a36)
         item2.Activated:Connect(
             function()
                 --[[
-                  line: 362
+                  line: 367
                   upvalues:
                     v111 (ref,  index: 1)
                     a113 (copy, index: 2)
@@ -562,7 +567,7 @@ function v6.Mount(a35, a36)
         item2.Holder.SelectionGained:Connect(
             function()
                 --[[
-                  line: 366
+                  line: 371
                   upvalues:
                     ui (copy, index: 1)
                     ancestor (copy, index: 2)
@@ -581,7 +586,7 @@ function v6.Mount(a35, a36)
     local function grouped()
         --[[
           name: grouped
-          line: 375
+          line: 380
           upvalues:
             v51 (copy, index: 1)
             data (copy, index: 2)
@@ -602,7 +607,7 @@ function v6.Mount(a35, a36)
             values,
             function(left, right)
                 --[[
-                  line: 386
+                  line: 391
                 ]]
                 local rank = left.rank
                 return right.rank < rank
@@ -615,7 +620,7 @@ function v6.Mount(a35, a36)
                     ids,
                     function(left, right)
                         --[[
-                          line: 392
+                          line: 397
                           upvalues:
                             data (copy, index: 1)
                         ]]
@@ -632,7 +637,7 @@ function v6.Mount(a35, a36)
     local function buildTiles()
         --[[
           name: buildTiles
-          line: 401
+          line: 406
           upvalues:
             v110 (copy, index: 1)
             weaponIcon (copy, index: 2)
@@ -700,7 +705,7 @@ function v6.Mount(a35, a36)
     local function paintStage()
         --[[
           name: paintStage
-          line: 432
+          line: 437
           upvalues:
             v52 (ref,  index: 1)
             data (copy, index: 2)
@@ -802,7 +807,7 @@ function v6.Mount(a35, a36)
     local function paint()
         --[[
           name: paint
-          line: 463
+          line: 468
           upvalues:
             crate (ref,  index: 1)
             v76 (ref,  index: 2)
@@ -814,96 +819,110 @@ function v6.Mount(a35, a36)
             ui (copy, index: 8)
             v69 (copy, index: 9)
             v68 (copy, index: 10)
-            v54 (ref,  index: 11)
-            v70 (copy, index: 12)
-            a36 (copy, index: 13)
-            v71 (copy, index: 14)
-            v72 (copy, index: 15)
-            v110 (copy, index: 16)
-            v56 (ref,  index: 17)
-            canBuyCrates (ref,  index: 18)
-            v197 (ref,  index: 19)
+            enabled (ref,  index: 11)
+            v47 (copy, index: 12)
+            v70 (copy, index: 13)
+            a36 (copy, index: 14)
+            v71 (copy, index: 15)
+            v72 (copy, index: 16)
+            v110 (copy, index: 17)
+            v56 (ref,  index: 18)
+            canBuyCrate (ref,  index: 19)
+            v197 (ref,  index: 20)
         ]]
         if crate == "" or not v76 then
             return
         end
 
-        local text2
-        local v200
-        local v201, v202 = skins.CrateState(crate)
-        local canBuyCrates2 = not (v201 ~= "open") and skins.CanBuyCrates()
+        local text
+        local v200, v201 = skins.CrateState(crate)
+        local canBuyCrate2 = not (v200 ~= "open") and skins.CanBuyCrate(crate)
         local count = 0
 
-        for _, v206 in v51 do
-            if skins.Owns(v206) then
+        for _, v205 in v51 do
+            if skins.Owns(v205) then
                 count += 1
             end
         end
 
         v53 = 0 < #v51 and #v51 <= count
         local stringFormat = string.format
-        local text = colors.Text
-        local formattedText = stringFormat("<font color=\"%s\">%d / %d</font> OWNED  ·  %d SKINS", string.format("#%02X%02X%02X", math.floor((text.R * 255) + 0.5), math.floor((text.G * 255) + 0.5), (math.floor((text.B * 255) + 0.5))), count, #v51, #v51)
+        local v207 = colors.Text
+        local formattedText = stringFormat("<font color=\"%s\">%d / %d</font> OWNED  ·  %d SKINS", string.format("#%02X%02X%02X", math.floor((v207.R * 255) + 0.5), math.floor((v207.G * 255) + 0.5), (math.floor((v207.B * 255) + 0.5))), count, #v51, #v51)
         local text3 = a35.Loc.T(formattedText)
+        local v210 = skins.FreeOpens(crate)
+        local v211 = 0 < v210
+        local v212 = skins.RobuxOnly(crate) and not v211
 
-        if not ui.Compact then
-            local v211 = if canBuyCrates2 then a35.Loc.T("Same odds for tickets and Robux") .. "  ·  " .. a35.Loc.T("a duplicate refunds tickets") else a35.Loc.T("A duplicate refunds tickets")
-            text3 ..= "\n" .. v211
+        if not ui.Compact and not v211 then
+            local v213
+
+            if v212 then
+                v213 = a35.Loc.T("Robux only") .. "  ·  " .. a35.Loc.T("a duplicate refunds tickets")
+            else
+                v213 = if canBuyCrate2 then a35.Loc.T("Same odds for tickets and Robux") .. "  ·  " .. a35.Loc.T("a duplicate refunds tickets") else a35.Loc.T("A duplicate refunds tickets")
+            end
+
+            text3 ..= "\n" .. v213
         end
 
         v76.Line.Text = text3
-        local v212 = skins.Tickets()
-        local v213 = skins.CratePrice(crate)
-        local v214 = v212 < v213
-        v69.Set(v213)
+        local v214 = skins.Tickets()
+        v207 = skins.CratePrice(crate)
+        local v215 = v214 < v207
+        v69.Set(v207)
         local style = v53 and "Dark" or "Primary"
         v68:SetStyle(style)
-        local enabled = v54 and not v53
-        v68:SetEnabled(enabled)
+        local enabled2 = enabled and not v53
+        v68:SetEnabled(enabled2)
 
         if v53 then
-            text2 = a35.Loc.T("ALL COLLECTED")
+            text = a35.Loc.T("ALL COLLECTED")
         else
-            text2 = if v214 then string.format("%s  ·  %d / %d  ›", a35.Loc.T("GET TICKETS"), v212, v213) else a35.Loc.T("OPEN")
+            text = if v215 then string.format("%s  ·  %d / %d  ›", a35.Loc.T("GET TICKETS"), v214, v207) else a35.Loc.T("OPEN")
         end
 
-        v68:SetText(text2)
+        v68:SetText(text)
         local frame = v69.Frame
-        frame.Visible = not v214 and not v53
+        frame.Visible = not v215 and not v53
 
-        if v202 then
-            v200 = a35.Loc.T("OPENS IN") .. " " .. a36.fmtLeft(v202 - skins.Now())
-            v200 = skins
-        else
-            v200 = a35.Loc.T("COMING SOON")
-            v200 = skins
+        if v211 then
+            v68:SetStyle("Success")
+            v68:SetEnabled(enabled)
+            v68:SetText(string.format("%s  ·  %d %s", a35.Loc.T("OPEN"), v210, v47("FREE")))
+            v69.Frame.Visible = false
         end
 
-        v70:SetText(v200)
-        local v218 = v200.CrateProduct(crate, false)
-        local v219 = v200.CrateProduct(crate, true)
-        v71:SetText(a36.robuxText(v218, a36.mockPrice.single, ""))
-        v72:SetText(a36.robuxText(v219, a36.mockPrice.triple, "3 ×  "))
-        v71:SetEnabled(not a35.Economy.Pending(v218))
-        v72:SetEnabled(not a35.Economy.Pending(v219))
+        local text2 = if v201 then a35.Loc.T("OPENS IN") .. " " .. a36.fmtLeft(v201 - skins.Now()) else a35.Loc.T("COMING SOON")
+        v70:SetText(text2)
+        local v220 = skins.CrateProduct(crate, false)
+        local v221 = skins.CrateProduct(crate, true)
+        local v222 = if v212 and a36.mockPriceSignature then a36.mockPriceSignature else a36.mockPrice
+        local robuxText = a36.robuxText
+        local single = v222.single
+        local v225 = not v212 and "" or a35.Loc.T("OPEN") .. "  ·  "
+        v71:SetText(robuxText(v220, single, v225))
+        v72:SetText(a36.robuxText(v221, v222.triple, "3 ×  "))
+        v71:SetEnabled(not a35.Economy.Pending(v220))
+        v72:SetEnabled(not a35.Economy.Pending(v221))
 
-        for _, v221 in v110 do
-            v221.owned.Visible = v200.Owns(v221.id)
+        for _, v227 in v110 do
+            v227.owned.Visible = skins.Owns(v227.id)
         end
 
-        local v222 = v201 .. tostring(canBuyCrates2)
+        local v228 = v200 .. tostring(canBuyCrate2) .. tostring(v212)
 
-        if v222 ~= v56 or canBuyCrates2 ~= canBuyCrates then
-            v56 = v222
-            canBuyCrates = canBuyCrates2
+        if v228 ~= v56 or canBuyCrate2 ~= canBuyCrate then
+            v56 = v228
+            canBuyCrate = canBuyCrate2
             v197()
         end
     end
 
-    local function layoutTiles(a224: number, a225: number)
+    local function layoutTiles(a230: number, a231: number)
         --[[
           name: layoutTiles
-          line: 516
+          line: 534
           upvalues:
             ui (copy, index: 1)
             v110 (copy, index: 2)
@@ -912,36 +931,36 @@ function v6.Mount(a35, a36)
             parent3 (copy, index: 5)
             ui5 (copy, index: 6)
         ]]
-        local v226
+        local v232
         local textSize
         local compact = ui.Compact
-        local v229 = math.max(1, #v110)
-        local v230 = (a224 - 4) - 8 - 4
+        local v235 = math.max(1, #v110)
+        local v236 = (a230 - 4) - 8 - 4
 
         if compact then
-            v226 = 40
+            v232 = 40
         else
-            v226 = 36
+            v232 = 36
         end
 
-        local v231 = ((a225 - 4) - 12) - 12 - v226
-        local v232 = compact and 150 or 140
-        local v233 = 3
+        local v237 = ((a231 - 4) - 12) - 12 - v232
+        local v238 = compact and 150 or 140
+        local v239 = 3
         local minValue = math.huge
 
         for index = 3, 5 do
-            if v232 <= math.floor((v230 - ((index - 1) * 12)) / index) or index == 3 then
-                local v236 = math.ceil(v229 / index) * index - v229
+            if v238 <= math.floor((v236 - ((index - 1) * 12)) / index) or index == 3 then
+                local v242 = math.ceil(v235 / index) * index - v235
 
-                if v236 < minValue then
-                    minValue, v233 = v236, index
+                if v242 < minValue then
+                    minValue, v239 = v242, index
                 end
             end
         end
 
-        local ceilingValue = math.ceil(v229 / v233)
-        local flooredValue = math.floor((v230 - ((v233 - 1) * 12)) / v233)
-        local clampedValue = math.clamp(math.floor((v231 - ((ceilingValue - 1) * 12)) / ceilingValue), math.floor(flooredValue * 0.66), flooredValue)
+        local ceilingValue = math.ceil(v235 / v239)
+        local flooredValue = math.floor((v236 - ((v239 - 1) * 12)) / v239)
+        local clampedValue = math.clamp(math.floor((v237 - ((ceilingValue - 1) * 12)) / ceilingValue), math.floor(flooredValue * 0.66), flooredValue)
         ui4.CellSize = udim2FromOffset(flooredValue, clampedValue)
         ui4.CellPadding = udim2FromOffset(12, 12)
         parent3.Size = UDim2.new(1, 0, 0, ceilingValue * clampedValue + ((ceilingValue - 1) * 12))
@@ -953,14 +972,14 @@ function v6.Mount(a35, a36)
         end
 
         ui5.TextSize = textSize
-        ui5.Size = UDim2.new(1, 0, 0, v226)
-        local v240 = 200 <= flooredValue
+        ui5.Size = UDim2.new(1, 0, 0, v232)
+        local v246 = 200 <= flooredValue
 
-        for _, v242 in v110 do
-            local item = v242.item
+        for _, v248 in v110 do
+            local item = v248.item
             item:Layout(flooredValue, clampedValue)
-            local textSize2 = compact and 18 or v240 and 19 or 17
-            local textSize3 = compact and 14 or v240 and 13 or 12
+            local textSize2 = compact and 18 or v246 and 19 or 17
+            local textSize3 = compact and 14 or v246 and 13 or 12
             item.Name.TextSize = textSize2
             item.Name.Position = UDim2.new(0, 12, 1, -(((textSize3 + 14) + textSize2) + 6))
             item.Name.Size = UDim2.new(1, -24, 0, textSize2 + 4)
@@ -974,7 +993,7 @@ function v6.Mount(a35, a36)
 
     v197 = function()
         --[[
-          line: 561
+          line: 579
           upvalues:
             crate (ref,  index: 1)
             v76 (ref,  index: 2)
@@ -1005,52 +1024,61 @@ function v6.Mount(a35, a36)
             return
         end
 
+        local v252
         local textSize
         local textSize2
         local textSize3
-        local textSize4
+        local v256
         local clampedValue
-        local v251
+        local v258
         local compact = ui.Compact
         local offset = win.Holder.Size.X.Offset
         local offset2 = win.Holder.Size.Y.Offset
-        local v255 = offset - 44
-        local v256 = offset2 - 80 - 32
-        local v257 = skins.CrateState(crate) ~= "open"
-        local visible = not v257 and skins.CanBuyCrates()
-        local v259 = compact and 92 or 104
-        local v260 = compact and 48 or 46
-        local v261 = compact and 190 or 210
-        local v262 = compact and 240 or 260
-        local v263 = compact and 120 or 130
-        local v264 = compact and 140 or 150
-        v68.Instance.Visible = not v257
-        v70.Instance.Visible = v257
+        local v262 = offset - 44
+        local v263 = offset2 - 80 - 32
+        local v264 = skins.CrateState(crate) ~= "open"
+        local visible = not v264 and skins.CanBuyCrate(crate)
+        local v266 = skins.RobuxOnly(crate) and skins.FreeOpens(crate) <= 0
+        local v267 = compact and 92 or 104
+        local v268 = compact and 48 or 46
+        local v269 = compact and 190 or 210
+        local v270 = compact and 240 or 260
+
+        if v266 then
+            v252 = v269
+        else
+            v252 = compact and 120 or 130
+        end
+
+        local v271 = compact and 140 or 150
+        v68.Instance.Visible = not v264 and not v266
+        v70.Instance.Visible = v264
         v71.Instance.Visible = visible
         v72.Instance.Visible = visible
-        v68.Instance.Size = udim2FromOffset(v261, v260)
-        v70.Instance.Size = udim2FromOffset(v262, v260)
-        v71.Instance.Size = udim2FromOffset(v263, v260)
-        v72.Instance.Size = udim2FromOffset(v264, v260)
-        local label = v68.Label
+        v68.Instance.Size = udim2FromOffset(v269, v268)
+        v70.Instance.Size = udim2FromOffset(v270, v268)
+        v71.Instance.Size = udim2FromOffset(v252, v268)
+        v72.Instance.Size = udim2FromOffset(v271, v268)
+        v68.Label.TextSize = compact and 18 or 20
+        local label = v69.Label
 
         if compact then
             textSize = 18
-            textSize = v69
+            textSize = v70
         else
             textSize = 20
-            textSize = v69
+            textSize = v70
         end
 
         label.TextSize = textSize
         local label2 = textSize.Label
 
         if compact then
-            textSize2 = 18
-            textSize2 = v70
+            textSize2 = 16
+            textSize2 = v71
         else
-            textSize2 = 20
-            textSize2 = v70
+            textSize2 = 18
+            textSize2 = v71
         end
 
         label2.TextSize = textSize2
@@ -1058,100 +1086,95 @@ function v6.Mount(a35, a36)
 
         if compact then
             textSize3 = 16
-            textSize3 = v71
+            textSize3 = v72
         else
-            textSize3 = 18
-            textSize3 = v71
+            textSize3 = 17
+            textSize3 = v72
         end
 
         label3.TextSize = textSize3
-        local label4 = textSize3.Label
+        textSize3.Label.TextSize = compact and 16 or 17
 
-        if compact then
-            textSize4 = 16
-            textSize4 = v72
+        if v264 then
+            v256 = v270
         else
-            textSize4 = 17
-            textSize4 = v72
+            v256 = v266 and 0 or v269 + 10
         end
 
-        label4.TextSize = textSize4
-        textSize4.Label.TextSize = compact and 16 or 17
-        local v269 = if v257 then v262 else v261
-        local v270 = not visible and 0 or (v263 + 10) + 10 + v264
-        local v271 = v269 + v270
+        local v275 = not visible and 0 or v252 + 10 + v271
+        local v276 = v256 + v275
         v76.Frame.Position = udim2FromOffset(0, 0)
-        v76.Frame.Size = UDim2.new(0, v255, 0, v259)
-        v76:Layout(v255, compact, v271)
-        v76.Buttons.Size = udim2FromOffset(v271, v260)
+        v76.Frame.Size = UDim2.new(0, v262, 0, v267)
+        v76:Layout(v262, compact, v276)
+        v76.Buttons.Size = udim2FromOffset(v276, v268)
         local line = v76.Line
         local udim2FromOffset2 = UDim2.fromOffset
         local offset3 = v76.Line.Size.X.Offset
-        local v275 = compact and 20 or 42
-        line.Size = udim2FromOffset2(offset3, v275)
+        local v280 = compact and 20 or 42
+        line.Size = udim2FromOffset2(offset3, v280)
         local size = compact and 64 or 76
-        local v277 = crate .. ":" .. size .. ":" .. tostring(v257)
+        local v282 = crate .. ":" .. size .. ":" .. tostring(v264)
 
-        if v277 ~= v78 then
-            v78 = v277
+        if v282 ~= v78 then
+            v78 = v282
 
             if v77 then
                 v77.Frame:Destroy()
             end
 
-            local v278 = skins.CrateLook(crate)
-            v77 = SkinArt.Crate({ZIndex = 2, Crate = data.Crate(crate), Accent = v278.accent, Mystery = v257, Size = size, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = v76.Emblem})
+            local v283 = skins.CrateLook(crate)
+            v77 = SkinArt.Crate({ZIndex = 2, Crate = data.Crate(crate), Accent = v283.accent, Mystery = v264, Size = size, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = v76.Emblem})
         end
 
-        local v279 = compact and 10 or 14
-        local v280 = v259 + v279
-        local v281 = math.max(200, v256 - v280)
+        local v284 = compact and 10 or 14
+        local v285 = v267 + v284
+        local v286 = math.max(200, v263 - v285)
 
         if compact then
             clampedValue = 340
         else
-            clampedValue = math.clamp(math.floor(v255 * 0.34), 400, 480)
+            clampedValue = math.clamp(math.floor(v262 * 0.34), 400, 480)
         end
 
-        parent.Position = udim2FromOffset(0, v280)
-        parent.Size = udim2FromOffset(clampedValue, v281)
-        local v282 = compact and 12 or 16
-        local v283 = compact and 32 or 46
-        local v284 = clampedValue - v282 * 2
-        local v285 = math.max(120, ((((v281 - v282) - 10) - v283) - 20) - v282)
-        skinStage.Frame.Position = udim2FromOffset(v282, v282)
+        parent.Position = udim2FromOffset(0, v285)
+        parent.Size = udim2FromOffset(clampedValue, v286)
+        local v287 = compact and 12 or 16
+        local v288 = compact and 32 or 46
+        local v289 = clampedValue - v287 * 2
+        local v290 = math.max(120, ((((v286 - v287) - 10) - v288) - 20) - v287)
+        skinStage.Frame.Position = udim2FromOffset(v287, v287)
 
         if compact then
-            v251 = 26
+            v258 = 26
         else
-            v251 = 28
+            v258 = 28
         end
 
-        skinStage:Layout(v284, v285, v251)
-        local v286 = v282 + v285 + 10
-        ui2.Position = udim2FromOffset(v282, v286)
-        ui2.Size = udim2FromOffset(v284, v283)
+        skinStage:Layout(v289, v290, v258)
+        local v291 = v287 + v290 + 10
+        ui2.Position = udim2FromOffset(v287, v291)
+        ui2.Size = udim2FromOffset(v289, v288)
         ui2.TextSize = compact and 28 or 40
-        ui3.Position = udim2FromOffset(v282, v286 + v283)
-        ui3.Size = udim2FromOffset(v284, 20)
+        ui3.Position = udim2FromOffset(v287, v291 + v288)
+        ui3.Size = udim2FromOffset(v289, 20)
         ui3.TextSize = compact and 14 or 15
-        local v287 = compact and 190 or 200
-        local v288 = compact and 48 or 46
-        skinStage.Foot.Size = udim2FromOffset(v287, v288)
-        v89.Instance.Size = udim2FromOffset(v287, v288)
+        local v292 = compact and 190 or 200
+        local v293 = compact and 48 or 46
+        skinStage.Foot.Size = udim2FromOffset(v292, v293)
+        v89.Instance.Size = udim2FromOffset(v292, v293)
         v89.Label.TextSize = compact and 15 or 16
-        local v289 = compact and 14 or 20
-        local v290 = clampedValue + v289
-        local v291 = math.max(200, v255 - v290)
-        parent2.Position = udim2FromOffset(v290, v280)
-        parent2.Size = udim2FromOffset(v291, v281)
-        layoutTiles(v291, v281)
+        local v294 = compact and 14 or 20
+        local v295 = clampedValue + v294
+        local v296 = math.max(200, v262 - v295)
+        parent2.Position = udim2FromOffset(v295, v285)
+        parent2.Size = udim2FromOffset(v296, v286)
+        layoutTiles(v296, v286)
         paintHeader(ancestor.Visible)
     end
 
-    v111 = function(target, a293)
+    v111 = function(target, a298)
         --[[
-          line: 644
+          line: 663
           upvalues:
             data (copy, index: 1)
             v51 (copy, index: 2)
@@ -1162,25 +1185,25 @@ function v6.Mount(a35, a36)
             paintStage (copy, index: 7)
             a35 (copy, index: 8)
         ]]
-        local v294 = data.Get(target)
+        local v299 = data.Get(target)
 
-        if not v294 or not table.find(v51, target) then
+        if not v299 or not table.find(v51, target) then
             return false
         end
 
-        local v295 = target ~= v52
+        local v300 = target ~= v52
         v52 = target
 
-        for _, v297 in v110 do
-            v297.item:SetSelected(v297.id == target)
+        for _, v302 in v110 do
+            v302.item:SetSelected(v302.id == target)
         end
 
-        if v295 then
+        if v300 then
             stopFx()
-            skinStage:Show(v294.weapon, target)
+            skinStage:Show(v299.weapon, target)
             paintStage()
 
-            if not a293 then
+            if not a298 then
                 a35.Sounds.Play("Click")
             end
         end
@@ -1188,11 +1211,11 @@ function v6.Mount(a35, a36)
         return true
     end
 
-    local v298 = {
+    local v303 = {
         Shown = (function()
             --[[
               name: Shown
-              line: 667
+              line: 686
               upvalues:
                 ancestor (copy, index: 1)
             ]]
@@ -1201,7 +1224,7 @@ function v6.Mount(a35, a36)
         CrateId = (function()
             --[[
               name: CrateId
-              line: 670
+              line: 689
               upvalues:
                 crate (ref, index: 1)
             ]]
@@ -1209,10 +1232,10 @@ function v6.Mount(a35, a36)
         end)
     }
 
-    function v298.Show(a299, target)
+    function v303.Show(a304, target)
         --[[
           name: Show
-          line: 673
+          line: 692
           upvalues:
             data (copy, index: 1)
             skins (copy, index: 2)
@@ -1221,7 +1244,7 @@ function v6.Mount(a35, a36)
             v76 (ref,  index: 5)
             v52 (ref,  index: 6)
             v56 (ref,  index: 7)
-            canBuyCrates (ref,  index: 8)
+            canBuyCrate (ref,  index: 8)
             stopFx (copy, index: 9)
             skinStage (copy, index: 10)
             buildBanner (copy, index: 11)
@@ -1239,22 +1262,22 @@ function v6.Mount(a35, a36)
             parent (copy, index: 23)
             parent2 (copy, index: 24)
             guiService (copy, index: 25)
-            v298 (copy, index: 26)
+            v303 (copy, index: 26)
         ]]
-        local v301 = data.Crate(a299)
+        local v306 = data.Crate(a304)
 
-        if not v301 or #v301.skins == 0 or data.CrateWithdrawn(a299) or skins.CrateState(a299) == "off" then
+        if not v306 or #v306.skins == 0 or skins.CrateWithdrawn(a304) or skins.CrateState(a304) == "off" then
             return false
         end
 
-        local v302
+        local v307
         local visible = ancestor.Visible
 
-        if a299 ~= crate or not v76 then
-            crate = a299
+        if a304 ~= crate or not v76 then
+            crate = a304
             v52 = nil
             v56 = ""
-            canBuyCrates = nil
+            canBuyCrate = nil
             stopFx()
             skinStage:Clear()
             buildBanner()
@@ -1268,17 +1291,17 @@ function v6.Mount(a35, a36)
         weaponIcon.PreloadSkins(v51)
 
         if target and table.find(v51, target) then
-            v302 = target
+            v307 = target
         else
-            v302 = v52 or (if v110[1] then v110[1].id else nil)
+            v307 = v52 or (if v110[1] then v110[1].id else nil)
         end
 
         if not visible then
             v52 = nil
         end
 
-        if v302 then
-            v111(v302, true)
+        if v307 then
+            v111(v307, true)
         end
 
         if not visible then
@@ -1287,10 +1310,10 @@ function v6.Mount(a35, a36)
             ui.SlideIn(parent, Vector2.new(28, 0), theme.Tween.Smooth, parent.Position)
             ui.SlideIn(parent2, Vector2.new(28, 0), theme.Tween.Smooth, parent2.Position)
 
-            for v304, v305 in v110 do
-                v305.item.Scale.Scale = 0.94
-                local v306 = {Scale = 1}
-                ui.Tween(v305.item.Scale, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, (math.min((v304 - 1) * 0.03, 0.3))), v306)
+            for v309, v310 in v110 do
+                v310.item.Scale.Scale = 0.94
+                local v311 = {Scale = 1}
+                ui.Tween(v310.item.Scale, TweenInfo.new(0.34, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, (math.min((v309 - 1) * 0.03, 0.3))), v311)
             end
 
             parent2.CanvasPosition = Vector2.zero
@@ -1300,14 +1323,14 @@ function v6.Mount(a35, a36)
             task.defer(
                 function()
                     --[[
-                      line: 713
+                      line: 732
                       upvalues:
                         ancestor (copy, index: 1)
                         guiService (copy, index: 2)
-                        v298 (copy, index: 3)
+                        v303 (copy, index: 3)
                     ]]
                     if ancestor.Visible then
-                        guiService.SelectedObject = v298.DefaultSelect()
+                        guiService.SelectedObject = v303.DefaultSelect()
                     end
                 end
             )
@@ -1316,10 +1339,10 @@ function v6.Mount(a35, a36)
         return true
     end
 
-    function v298.Hide()
+    function v303.Hide()
         --[[
           name: Hide
-          line: 721
+          line: 740
           upvalues:
             ancestor (copy, index: 1)
             stopFx (copy, index: 2)
@@ -1351,10 +1374,10 @@ function v6.Mount(a35, a36)
         end
     end
 
-    function v298.Select(a308)
+    function v303.Select(a313)
         --[[
           name: Select
-          line: 735
+          line: 754
           upvalues:
             ancestor (copy, index: 1)
             v111 (ref,  index: 2)
@@ -1363,13 +1386,13 @@ function v6.Mount(a35, a36)
             return false
         end
 
-        return v111(a308, true)
+        return v111(a313, true)
     end
 
-    function v298.PlayEffect()
+    function v303.PlayEffect()
         --[[
           name: PlayEffect
-          line: 741
+          line: 760
           upvalues:
             ancestor (copy, index: 1)
             playFx (copy, index: 2)
@@ -1377,10 +1400,10 @@ function v6.Mount(a35, a36)
         return ancestor.Visible and playFx()
     end
 
-    function v298.Layout()
+    function v303.Layout()
         --[[
           name: Layout
-          line: 744
+          line: 763
           upvalues:
             ancestor (copy, index: 1)
             v197 (ref,  index: 2)
@@ -1392,10 +1415,10 @@ function v6.Mount(a35, a36)
         end
     end
 
-    function v298.Paint()
+    function v303.Paint()
         --[[
           name: Paint
-          line: 750
+          line: 769
           upvalues:
             ancestor (copy, index: 1)
             paint (copy, index: 2)
@@ -1407,22 +1430,21 @@ function v6.Mount(a35, a36)
         end
     end
 
-    function v298.Tick()
+    function v303.Tick()
         --[[
           name: Tick
-          line: 757
+          line: 776
           upvalues:
             ancestor (copy, index: 1)
-            data (copy, index: 2)
+            skins (copy, index: 2)
             crate (ref,  index: 3)
-            skins (copy, index: 4)
-            paint (copy, index: 5)
+            paint (copy, index: 4)
         ]]
         if not ancestor.Visible then
             return true
         end
 
-        if data.CrateWithdrawn(crate) or skins.CrateState(crate) == "off" then
+        if skins.CrateWithdrawn(crate) or skins.CrateState(crate) == "off" then
             return false
         end
 
@@ -1431,24 +1453,24 @@ function v6.Mount(a35, a36)
         return true
     end
 
-    function v298.SetOpenEnabled(openEnabled)
+    function v303.SetOpenEnabled(openEnabled)
         --[[
           name: SetOpenEnabled
-          line: 767
+          line: 786
           upvalues:
-            v54 (ref,  index: 1)
+            enabled (ref,  index: 1)
             v68 (copy, index: 2)
             v53 (ref,  index: 3)
         ]]
-        v54 = openEnabled
-        local enabled = openEnabled and not v53
-        v68:SetEnabled(enabled)
+        enabled = openEnabled
+        local enabled2 = openEnabled and not v53
+        v68:SetEnabled(enabled2)
     end
 
-    function v298.OpenButton()
+    function v303.OpenButton()
         --[[
           name: OpenButton
-          line: 771
+          line: 790
           upvalues:
             ancestor (copy, index: 1)
             v68 (copy, index: 2)
@@ -1464,24 +1486,31 @@ function v6.Mount(a35, a36)
         return nil
     end
 
-    function v298.DefaultSelect()
+    function v303.DefaultSelect()
         --[[
           name: DefaultSelect
-          line: 777
+          line: 796
           upvalues:
             v68 (copy, index: 1)
             v53 (ref,  index: 2)
-            v110 (copy, index: 3)
-            v52 (ref,  index: 4)
-            v59 (ref,  index: 5)
+            v71 (copy, index: 3)
+            skins (copy, index: 4)
+            crate (ref,  index: 5)
+            v110 (copy, index: 6)
+            v52 (ref,  index: 7)
+            v59 (ref,  index: 8)
         ]]
         if v68.Instance.Visible and not v53 then
             return v68.Instance
         end
 
-        for _, v312 in v110 do
-            if v312.id == v52 then
-                return v312.item.Holder
+        if v71.Instance.Visible and skins.RobuxOnly(crate) then
+            return v71.Instance
+        end
+
+        for _, v317 in v110 do
+            if v317.id == v52 then
+                return v317.item.Holder
             end
         end
 
@@ -1492,10 +1521,10 @@ function v6.Mount(a35, a36)
         return v59
     end
 
-    function v298.State()
+    function v303.State()
         --[[
           name: State
-          line: 788
+          line: 810
           upvalues:
             v110 (copy, index: 1)
             v52 (ref,  index: 2)
@@ -1512,47 +1541,47 @@ function v6.Mount(a35, a36)
             ui4 (copy, index: 13)
             win (copy, index: 14)
         ]]
-        local v313
+        local v318
         local parts = {}
 
-        for _, v316 in v110 do
+        for _, v321 in v110 do
             local stringFormat = string.format
-            local id = v316.id
-            local text = v316.item.LevelText.Text
-            local v320 = v316.owned.Visible and " owned" or ""
-            local v321 = v316.id ~= v52 and "" or " *"
-            table.insert(parts, stringFormat("%s %s%s%s", id, text, v320, v321))
+            local id = v321.id
+            local text = v321.item.LevelText.Text
+            local v325 = v321.owned.Visible and " owned" or ""
+            local v326 = v321.id ~= v52 and "" or " *"
+            table.insert(parts, stringFormat("%s %s%s%s", id, text, v325, v326))
         end
 
-        local v322 = skinStage:Model()
-        local v323 = {shown = ancestor.Visible, crate = crate, selected = v52 or false}
-        local model = v322 ~= nil
-        v323.model = model
-        v323.tiles = table.concat(parts, " | ")
-        v323.line = not v76 and "" or v76.Line.Text
+        local v327 = skinStage:Model()
+        local v328 = {shown = ancestor.Visible, crate = crate, selected = v52 or false}
+        local model = v327 ~= nil
+        v328.model = model
+        v328.tiles = table.concat(parts, " | ")
+        v328.line = not v76 and "" or v76.Line.Text
 
         if v68.Instance.Visible then
-            v313 = v68.Label.Text
+            v318 = v68.Label.Text
         else
-            v313 = if v70.Instance.Visible then v70.Label.Text else false
+            v318 = if v70.Instance.Visible then v70.Label.Text else false
         end
 
-        v323.open = v313
-        v323.robux = if v71.Instance.Visible then v71.Label.Text .. " / " .. v72.Label.Text else false
+        v328.open = v318
+        v328.robux = if v71.Instance.Visible then v71.Label.Text .. " / " .. v72.Label.Text else false
         local fxModule = skinFx() ~= nil
-        v323.fxModule = fxModule
-        v323.fx = v89.Instance.Visible
-        v323.stage = string.format("%dx%d", skinStage.Frame.Size.X.Offset, skinStage.Frame.Size.Y.Offset)
-        v323.cell = string.format("%dx%d", ui4.CellSize.X.Offset, ui4.CellSize.Y.Offset)
-        v323.window = string.format("%dx%d", win.Holder.Size.X.Offset, win.Holder.Size.Y.Offset)
+        v328.fxModule = fxModule
+        v328.fx = v89.Instance.Visible
+        v328.stage = string.format("%dx%d", skinStage.Frame.Size.X.Offset, skinStage.Frame.Size.Y.Offset)
+        v328.cell = string.format("%dx%d", ui4.CellSize.X.Offset, ui4.CellSize.Y.Offset)
+        v328.window = string.format("%dx%d", win.Holder.Size.X.Offset, win.Holder.Size.Y.Offset)
 
-        return v323
+        return v328
     end
 
     ui.TouchChanged:Connect(
         function()
             --[[
-              line: 810
+              line: 832
               upvalues:
                 ancestor (copy, index: 1)
                 paintHeader (copy, index: 2)
@@ -1563,7 +1592,7 @@ function v6.Mount(a35, a36)
         end
     )
 
-    return v298
+    return v303
 end
 
 return v6

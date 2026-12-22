@@ -1447,10 +1447,113 @@ function v15.SetViewHandOff(a350, a351)
     v349 = a351
 end
 
+local descendant = nil
+local timestamp = -math.huge
+local v354 = nil
+
+function v15.SetViewMuzzle(viewMuzzle)
+    --[[
+      name: SetViewMuzzle
+      line: 824
+      upvalues:
+        v354 (ref, index: 1)
+    ]]
+    v354 = viewMuzzle
+end
+
+local function viewMuzzlePoint()
+    --[[
+      name: viewMuzzlePoint
+      line: 827
+      upvalues:
+        v354 (ref, index: 1)
+        timestamp (ref, index: 2)
+        descendant (ref, index: 3)
+    ]]
+    if v354 then
+        local success, result = pcall(v354)
+
+        if success and typeof(result) == "Vector3" then
+            return result
+        end
+    end
+
+    local camera = workspace.CurrentCamera
+    local timestamp2 = os.clock()
+
+    if camera and 0.2 < timestamp2 - timestamp then
+        local descendant2
+        timestamp = timestamp2
+
+        for _, descendant3 in camera:GetDescendants() do
+            local parent = descendant3.Parent
+
+            if descendant3:IsA("Attachment") then
+                if descendant3.Name ~= "ViewMuzzle" and descendant3.Name ~= "Muzzle" then
+                    continue
+                end
+
+                if not parent then
+                    continue
+                end
+
+                if not parent:IsA("BasePart") then
+                    continue
+                end
+
+                if not (parent.LocalTransparencyModifier < 1) then
+                    continue
+                end
+
+                if not ((camera.CFrame.Position - descendant3.WorldPosition).Magnitude < 8) then
+                    continue
+                end
+
+                if descendant3:FindFirstAncestor("TribesDrawnBody") then
+                    continue
+                end
+
+                if not descendant2 or descendant3.Name == "ViewMuzzle" then
+                    descendant2 = descendant3
+                end
+            end
+        end
+
+        descendant = descendant2
+    end
+
+    local descendant4 = descendant
+
+    if descendant4 and camera and descendant4:IsDescendantOf(camera) then
+        return descendant4.WorldPosition
+    end
+
+    return nil
+end
+
+function v15.ViewMuzzle(a366)
+    --[[
+      name: ViewMuzzle
+      line: 860
+      upvalues:
+        viewMuzzlePoint (copy, index: 1)
+    ]]
+    local v367 = viewMuzzlePoint()
+    local camera = workspace.CurrentCamera
+
+    if not v367 or not camera then
+        return nil
+    end
+
+    local position = camera.CFrame.Position
+
+    return position + ((v367 - position) * a366)
+end
+
 local function setModelCFrame(modelCFrame, cFrame)
     --[[
       name: setModelCFrame
-      line: 816
+      line: 870
     ]]
     if modelCFrame:IsA("Model") then
         modelCFrame:PivotTo(cFrame)
@@ -1462,10 +1565,10 @@ local function setModelCFrame(modelCFrame, cFrame)
     end
 end
 
-local function fadeOut(model, a357: number, a358: number?)
+local function fadeOut(model, a375: number, a376: number?)
     --[[
       name: fadeOut
-      line: 824
+      line: 878
       upvalues:
         tweenService (copy, index: 1)
         release (copy, index: 2)
@@ -1475,17 +1578,17 @@ local function fadeOut(model, a357: number, a358: number?)
             instance.Enabled = false
         elseif instance:IsA("PointLight") then
             local propertyTable = {Brightness = 0}
-            tweenService:Create(instance, TweenInfo.new(a357), propertyTable):Play()
+            tweenService:Create(instance, TweenInfo.new(a375), propertyTable):Play()
         end
     end
 
     local taskDelay = task.delay
-    local v363 = a358 or a357 + 0.6
+    local v381 = a376 or a375 + 0.6
     taskDelay(
-        v363,
+        v381,
         function()
             --[[
-              line: 832
+              line: 886
               upvalues:
                 release (copy, index: 1)
                 model (copy, index: 2)
@@ -1498,7 +1601,7 @@ end
 local function lowDetail(model)
     --[[
       name: lowDetail
-      line: 837
+      line: 891
     ]]
     for _, descendant in model:GetDescendants() do
         if descendant:IsA("ParticleEmitter")
@@ -1514,7 +1617,7 @@ end
 local function hideBody(model)
     --[[
       name: hideBody
-      line: 845
+      line: 899
     ]]
     for _, descendant in model:GetDescendants() do
         if descendant:IsA("BasePart") then
@@ -1527,82 +1630,82 @@ local function hideBody(model)
     end
 end
 
-function v15.MyKey(a372)
+function v15.MyKey(a390)
     --[[
       name: MyKey
-      line: 857
+      line: 911
       upvalues:
         localPlayer (copy, index: 1)
     ]]
-    return (`p{localPlayer.UserId}:{a372}`)
+    return (`p{localPlayer.UserId}:{a390}`)
 end
 
-local v373 = {}
-local v374 = {}
+local v391 = {}
+local v392 = {}
 
-local function paramsFor(a376)
+local function paramsFor(a394)
     --[[
       name: paramsFor
-      line: 863
+      line: 917
       upvalues:
-        v374 (copy, index: 1)
-        v373 (copy, index: 2)
+        v392 (copy, index: 1)
+        v391 (copy, index: 2)
         Util (copy, index: 3)
         localPlayer (copy, index: 4)
     ]]
-    local v377 = a376 or v374
-    local v378 = v373[v377]
+    local v395 = a394 or v392
+    local v396 = v391[v395]
     local timestamp = os.clock()
 
-    if v378 and timestamp - v378.t < 1 then
-        return v378.p
+    if v396 and timestamp - v396.t < 1 then
+        return v396.p
     end
 
-    local v380 = {}
+    local v398 = {}
 
-    if a376 then
-        table.insert(v380, a376)
-        local matchId = a376:GetAttribute("MatchId")
-        local team = a376:GetAttribute("Team")
+    if a394 then
+        table.insert(v398, a394)
+        local matchId = a394:GetAttribute("MatchId")
+        local team = a394:GetAttribute("Team")
 
         if type(matchId) == "string" and matchId ~= "" then
-            for _, v384 in Util.Targets() do
-                if v384:GetAttribute("MatchId") == matchId and v384:GetAttribute("Team") == team then
-                    table.insert(v380, v384)
+            for _, v402 in Util.Targets() do
+                if v402:GetAttribute("MatchId") == matchId and v402:GetAttribute("Team") == team then
+                    table.insert(v398, v402)
                 end
             end
 
             local character = localPlayer.Character
 
             if character
-                and a376 ~= character
+                and a394 ~= character
                 and character:GetAttribute("MatchId") == matchId
                 and character:GetAttribute("Team") == team
             then
-                table.insert(v380, character)
+                table.insert(v398, character)
             end
         end
     end
 
     local p = RaycastParams.new()
     p.FilterType = Enum.RaycastFilterType.Exclude
-    local v387 = {workspace:FindFirstChild("FX"), workspace:FindFirstChild("Projectiles")}
+    local v405 = {workspace:FindFirstChild("FX"), workspace:FindFirstChild("Projectiles")}
     local filterDescendantsInstances = {}
 
-    for _, instance in v387 do
+    for _, instance in v405 do
         if instance then
             table.insert(filterDescendantsInstances, instance)
         end
     end
 
-    for _, v392 in v380 do
-        table.insert(filterDescendantsInstances, v392)
+    for _, v410 in v398 do
+        table.insert(filterDescendantsInstances, v410)
     end
 
     p.FilterDescendantsInstances = filterDescendantsInstances
     p.IgnoreWater = true
     require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("ShotPass")).Apply(p)
-    v373[v377] = {p = p, t = timestamp}
+    v391[v395] = {p = p, t = timestamp}
 
     return p
 end
@@ -1610,29 +1713,29 @@ end
 task.spawn(
     function()
         --[[
-          line: 908
+          line: 962
           upvalues:
-            v373 (copy, index: 1)
+            v391 (copy, index: 1)
         ]]
         while true do
             task.wait(3)
             local timestamp = os.clock()
 
-            for v394, v395 in v373 do
-                if 2 < timestamp - v395.t then
-                    v373[v394] = nil
+            for v412, v413 in v391 do
+                if 2 < timestamp - v413.t then
+                    v391[v412] = nil
                 end
             end
         end
     end
 )
 
-local v396 = 0
+local v414 = 0
 
 local function fallbackModel(kind)
     --[[
       name: fallbackModel
-      line: 922
+      line: 976
       upvalues:
         prep (copy, index: 1)
     ]]
@@ -1653,52 +1756,52 @@ local function fallbackModel(kind)
     return part
 end
 
-local v401 = {}
+local v419 = {}
 local count = 0
 
-local function dropLine(key, a405: number)
+local function dropLine(key, a423: number)
     --[[
       name: dropLine
-      line: 938
+      line: 992
       upvalues:
-        v401 (copy, index: 1)
+        v419 (copy, index: 1)
         tweenService (copy, index: 2)
         debris (copy, index: 3)
     ]]
-    local v406 = v401[key]
-    if not v406 then
+    local v424 = v419[key]
+    if not v424 then
         return
     end
 
-    local token = v406.token
+    local token = v424.token
 
     task.delay(
-        a405,
+        a423,
         function()
             --[[
-              line: 944
+              line: 998
               upvalues:
-                v401 (copy, index: 1)
+                v419 (copy, index: 1)
                 key (copy, index: 2)
                 token (copy, index: 3)
-                v406 (copy, index: 4)
+                v424 (copy, index: 4)
                 tweenService (copy, index: 5)
                 debris (copy, index: 6)
             ]]
-            local v408 = v401[key]
+            local v426 = v419[key]
 
-            if v408 and v408.token == token then
-                v401[key] = nil
+            if v426 and v426.token == token then
+                v419[key] = nil
             end
 
-            if v406.beam.Parent then
+            if v424.beam.Parent then
                 local propertyTable = {Width0 = 0, Width1 = 0}
-                tweenService:Create(v406.beam, TweenInfo.new(0.15), propertyTable):Play()
+                tweenService:Create(v424.beam, TweenInfo.new(0.15), propertyTable):Play()
             end
 
-            debris:AddItem(v406.beam, 0.2)
-            debris:AddItem(v406.a0, 0.2)
-            debris:AddItem(v406.a1, 0.2)
+            debris:AddItem(v424.beam, 0.2)
+            debris:AddItem(v424.a0, 0.2)
+            debris:AddItem(v424.a1, 0.2)
         end
     )
 end
@@ -1709,7 +1812,7 @@ local renderSteppedConnection = nil
 local function viewLineHand()
     --[[
       name: viewLineHand
-      line: 963
+      line: 1017
       upvalues:
         part (ref,  index: 1)
         renderSteppedConnection (ref,  index: 2)
@@ -1740,7 +1843,7 @@ local function viewLineHand()
         or runService.RenderStepped:Connect(
             function()
                 --[[
-                  line: 984
+                  line: 1038
                   upvalues:
                     part (ref, index: 1)
                 ]]
@@ -1756,55 +1859,55 @@ local function viewLineHand()
     return tribesViewLineAnchor
 end
 
-local function addLine(key, model, a420)
+local function addLine(key, model, a438)
     --[[
       name: addLine
-      line: 995
+      line: 1049
       upvalues:
         Util (copy, index: 1)
         localPlayer (copy, index: 2)
         viewLineHand (copy, index: 3)
-        v401 (copy, index: 4)
+        v419 (copy, index: 4)
         count (ref,  index: 5)
         tweenService (copy, index: 6)
         debris (copy, index: 7)
     ]]
-    local v421
+    local v439
 
-    if not a420 then
+    if not a438 then
         return
     end
 
-    local v422 = Util.Drawn(a420)
-    local v423 = if v422 and v422:IsA("Model") then v422 else a420
-    local v424 = v423:FindFirstChild("RightHand") or a420:FindFirstChild("RightHand")
+    local v440 = Util.Drawn(a438)
+    local v441 = if v440 and v440:IsA("Model") then v440 else a438
+    local v442 = v441:FindFirstChild("RightHand") or a438:FindFirstChild("RightHand")
 
-    if a420 == localPlayer.Character and Util.InFirstPerson() then
-        v424 = viewLineHand() or v424
+    if a438 == localPlayer.Character and Util.InFirstPerson() then
+        v442 = viewLineHand() or v442
     end
 
     if model:IsA("Model") then
-        v421 = model.PrimaryPart
+        v439 = model.PrimaryPart
     else
-        v421 = if model:IsA("BasePart") then model else nil
+        v439 = if model:IsA("BasePart") then model else nil
     end
 
-    if not v424 or not v424:IsA("BasePart") or not v421 then
+    if not v442 or not v442:IsA("BasePart") or not v439 then
         return
-    elseif const v425 = v401[key] then
-        v425.beam:Destroy()
-        v425.a0:Destroy()
-        v425.a1:Destroy()
+    elseif const v443 = v419[key] then
+        v443.beam:Destroy()
+        v443.a0:Destroy()
+        v443.a1:Destroy()
     end
 
     local harpoonLineHand = Instance.new("Attachment")
     harpoonLineHand.Name = "HarpoonLineHand"
-    harpoonLineHand.Parent = v424
+    harpoonLineHand.Parent = v442
 
     local harpoonLineEnd = Instance.new("Attachment")
     harpoonLineEnd.Name = "HarpoonLineEnd"
     harpoonLineEnd.Position = Vector3.new(0, 0, 4.599999904632568)
-    harpoonLineEnd.Parent = v421
+    harpoonLineEnd.Parent = v439
 
     local harpoonLine = Instance.new("Beam")
     harpoonLine.Name = "HarpoonLine"
@@ -1818,58 +1921,58 @@ local function addLine(key, model, a420)
     harpoonLine.Transparency = NumberSequence.new(0)
     harpoonLine.LightEmission = 0
     harpoonLine.LightInfluence = 1
-    harpoonLine.Parent = v421
+    harpoonLine.Parent = v439
     count += 1
-    local v429 = {a0 = harpoonLineHand, a1 = harpoonLineEnd, beam = harpoonLine, token = count}
-    v401[key] = v429
+    local v447 = {a0 = harpoonLineHand, a1 = harpoonLineEnd, beam = harpoonLine, token = count}
+    v419[key] = v447
 
-    if const v430 = v401[key] then
-        local token = v430.token
+    if const v448 = v419[key] then
+        local token = v448.token
 
         task.delay(
             3,
             function()
                 --[[
-                  line: 944
+                  line: 998
                   upvalues:
-                    v401 (copy, index: 1)
+                    v419 (copy, index: 1)
                     key (copy, index: 2)
                     token (copy, index: 3)
-                    v430 (copy, index: 4)
+                    v448 (copy, index: 4)
                     tweenService (copy, index: 5)
                     debris (copy, index: 6)
                 ]]
-                local v432 = v401[key]
+                local v450 = v419[key]
 
-                if v432 and v432.token == token then
-                    v401[key] = nil
+                if v450 and v450.token == token then
+                    v419[key] = nil
                 end
 
-                if v430.beam.Parent then
+                if v448.beam.Parent then
                     local propertyTable = {Width0 = 0, Width1 = 0}
-                    tweenService:Create(v430.beam, TweenInfo.new(0.15), propertyTable):Play()
+                    tweenService:Create(v448.beam, TweenInfo.new(0.15), propertyTable):Play()
                 end
 
-                debris:AddItem(v430.beam, 0.2)
-                debris:AddItem(v430.a0, 0.2)
-                debris:AddItem(v430.a1, 0.2)
+                debris:AddItem(v448.beam, 0.2)
+                debris:AddItem(v448.a0, 0.2)
+                debris:AddItem(v448.a1, 0.2)
             end
         )
     end
 
-    v401[key] = v429
+    v419[key] = v447
 end
 
 v15.ParamsOverride = nil
 
-function v15.Projectile(key, kind, origin: Vector3, a437, a438, a439, predict)
+function v15.Projectile(key, kind, origin: Vector3, a455, a456, a457, predict)
     --[[
       name: Projectile
-      line: 1048
+      line: 1102
       upvalues:
         localPlayer (copy, index: 1)
         v15 (copy, index: 2)
-        v396 (ref,  index: 3)
+        v414 (ref,  index: 3)
         Quality (copy, index: 4)
         template (copy, index: 5)
         takeFromPool (copy, index: 6)
@@ -1879,29 +1982,30 @@ function v15.Projectile(key, kind, origin: Vector3, a437, a438, a439, predict)
         ballistics (copy, index: 10)
         paramsFor (copy, index: 11)
         v343 (copy, index: 12)
-        v348 (ref,  index: 13)
-        Util (copy, index: 14)
-        v349 (ref,  index: 15)
-        v347 (copy, index: 16)
-        v345 (copy, index: 17)
-        release (copy, index: 18)
-        addLine (copy, index: 19)
+        Util (copy, index: 13)
+        v348 (ref,  index: 14)
+        viewMuzzlePoint (copy, index: 15)
+        v349 (ref,  index: 16)
+        v347 (copy, index: 17)
+        v345 (copy, index: 18)
+        release (copy, index: 19)
+        addLine (copy, index: 20)
     ]]
     local params
     local view2
-    local mine = a439 ~= nil and a439 == localPlayer.Character
+    local mine = a457 ~= nil and a457 == localPlayer.Character
     local far = not mine
     if far then
-        local v446 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - origin).Magnitude else 0
-        far = v15.NEAR < v446
+        local v464 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - origin).Magnitude else 0
+        far = v15.NEAR < v464
     end
 
-    if not mine and Quality.maxFlying <= v396 then
+    if not mine and Quality.maxFlying <= v414 then
         return nil
     end
 
-    local model = if const v447 = template("Projectiles/" .. kind) then takeFromPool("Projectiles/" .. kind, v447) else fallbackModel(kind)
-    local cFrame = CFrame.lookAt(origin, origin + a437)
+    local model = if const v465 = template("Projectiles/" .. kind) then takeFromPool("Projectiles/" .. kind, v465) else fallbackModel(kind)
+    local cFrame = CFrame.lookAt(origin, origin + a455)
 
     if model:IsA("Model") then
         model:PivotTo(cFrame)
@@ -1919,47 +2023,55 @@ function v15.Projectile(key, kind, origin: Vector3, a437, a438, a439, predict)
         fx2 = fx
     end
 
-    local v451 = false
+    local v469 = false
     model.Parent = fx2
-    local v452 = {landed = false, impactPlayed = false, key = key, kind = kind, model = model, shot = ballistics.new(origin, a437, a438, 0)}
+    local v470 = {landed = false, impactPlayed = false, key = key, kind = kind, model = model, shot = ballistics.new(origin, a455, a456, 0)}
 
     if v15.ParamsOverride then
-        params = v15.ParamsOverride(a439)
+        params = v15.ParamsOverride(a457)
 
         if not params then
-            v451 = true
+            v469 = true
         end
     else
-        v451 = true
+        v469 = true
     end
 
-    if v451 then
-        params = paramsFor(a439)
+    if v469 then
+        params = paramsFor(a457)
     end
 
-    v452.params = params
-    v452.born = os.clock()
-    v452.mine = mine
-    v452.far = far
-    v452.spin = v343[kind] or 0
-    v452.predict = predict
-    v452.origin = origin
+    v470.params = params
+    v470.born = os.clock()
+    v470.mine = mine
+    v470.far = far
+    v470.spin = v343[kind] or 0
+    v470.predict = predict
+    v470.origin = origin
 
-    if not mine or not v348 or not Util.InFirstPerson() then
+    if not mine or not Util.InFirstPerson() or not v348 and not viewMuzzlePoint() then
         view2 = nil
     else
-        local v453 = {t0 = 0}
+        local v471 = {t0 = 0}
         local timestamp = os.clock()
-        local v455 = not v349 and 0 or v349()
-        v453.at = timestamp + math.clamp(v455, 0, 0.3)
-        v453.dur = v347[kind] or 0.12
-        v453.trails = {}
-        view2 = v453
+        local v473 = not v349 and 0 or v349()
+        v471.at = timestamp + math.clamp(v473, 0, 0.3)
+        v471.dur = v347[kind] or 0.12
+        v471.trails = {}
+        view2 = v471
     end
 
-    v452.view = view2
+    v470.view = view2
 
-    if const view = v452.view then
+    if const view = v470.view then
+        local cFrame2 = CFrame.new(origin - Vector3.new(0, 10000, 0))
+
+        if model:IsA("Model") then
+            model:PivotTo(cFrame2)
+        elseif model:IsA("BasePart") then
+            model.CFrame = cFrame2
+        end
+
         for _, descendant in model:GetDescendants() do
             if descendant:IsA("Trail") and descendant.Enabled then
                 descendant.Enabled = false
@@ -1968,100 +2080,100 @@ function v15.Projectile(key, kind, origin: Vector3, a437, a438, a439, predict)
         end
     end
 
-    if const v459 = v345[key] then
-        if not v459.landed then
-            v396 -= 1
+    if const v478 = v345[key] then
+        if not v478.landed then
+            v414 -= 1
         end
 
-        if v459.stopLoop then
-            v459.stopLoop(0)
+        if v478.stopLoop then
+            v478.stopLoop(0)
         end
 
-        release(v459.model)
+        release(v478.model)
     end
 
-    local v460 = kind == "FireBomb" and "FireBomb_Fuse"
+    local v479 = kind == "FireBomb" and "FireBomb_Fuse"
         or kind == "Beehive" and "Bees_Loop"
         or kind == "Hatchet" and "Hatchet_Spin"
         or nil
 
-    if v460 and not far then
-        local v461
+    if v479 and not far then
+        local v480
 
         if model:IsA("Model") then
-            v461 = model.PrimaryPart
+            v480 = model.PrimaryPart
         else
-            v461 = if model:IsA("BasePart") then model else nil
+            v480 = if model:IsA("BasePart") then model else nil
         end
 
-        if v461 then
-            v452.stopLoop = Util.Loop(v460, v461)
+        if v480 then
+            v470.stopLoop = Util.Loop(v479, v480)
         end
     end
 
-    v345[key] = v452
-    v396 += 1
+    v345[key] = v470
+    v414 += 1
 
     if kind == "Harpoon" and not far then
-        addLine(key, model, a439)
+        addLine(key, model, a457)
     end
 
-    return v452
+    return v470
 end
 
-function v15.Pellets(a462, a463, a464, a465, a466, a467, a468, a469, a470, a471, a472)
+function v15.Pellets(a481, a482, a483, a484, a485, a486, a487, a488, a489, a490, a491)
     --[[
       name: Pellets
-      line: 1116
+      line: 1171
       upvalues:
         Combat (copy, index: 1)
         v15 (copy, index: 2)
     ]]
-    local v473 = Combat.PelletDirs(a465, a468, a469, a470)
+    local v492 = Combat.PelletDirs(a484, a487, a488, a489)
 
-    for v474, v475 in v473 do
-        v15.Projectile(`{a462}/{v474}`, a463, a464, v475 * a466, a467, a471, a472)
+    for v493, v494 in v492 do
+        v15.Projectile(`{a481}/{v493}`, a482, a483, v494 * a485, a486, a490, a491)
     end
 end
 
-local v476 = {FireBomb = true, SmokeBomb = true, Flask = true, Caltrops = true, Beehive = true}
-local v477 = {}
+local v495 = {FireBomb = true, SmokeBomb = true, Flask = true, Caltrops = true, Beehive = true}
+local v496 = {}
 
-local function hitSound(kind, a480: boolean, position)
+local function hitSound(kind, a499: boolean, position)
     --[[
       name: hitSound
-      line: 1128
+      line: 1183
       upvalues:
         v342 (copy, index: 1)
-        v477 (copy, index: 2)
+        v496 (copy, index: 2)
         Util (copy, index: 3)
     ]]
-    local v482 = v342[kind]
-    if not v482 then
+    local v501 = v342[kind]
+    if not v501 then
         return
     end
 
-    local v483 = a480 and "b" or "w"
-    local v484 = kind .. v483
+    local v502 = a499 and "b" or "w"
+    local v503 = kind .. v502
     local timestamp = os.clock()
 
-    if kind == "Pellet" and timestamp - (v477[v484] or 0) < 0.06 then
+    if kind == "Pellet" and timestamp - (v496[v503] or 0) < 0.06 then
         return
     end
 
-    v477[v484] = timestamp
+    v496[v503] = timestamp
     local sound = Util.Sound
-    local v487 = if a480 then v482[1] else v482[2]
-    sound(v487, position)
+    local v506 = if a499 then v501[1] else v501[2]
+    sound(v506, position)
 end
 
-local function landCosmetic(a489, position, normal, a492, a493: boolean, a494, a495)
+local function landCosmetic(a508, position, normal, a511, a512: boolean, a513, a514)
     --[[
       name: landCosmetic
-      line: 1143
+      line: 1198
       upvalues:
-        v396 (ref,  index: 1)
-        v401 (copy, index: 2)
+        v414 (ref,  index: 1)
+        v419 (copy, index: 2)
         count (ref,  index: 3)
         tweenService (copy, index: 4)
         debris (copy, index: 5)
@@ -2072,84 +2184,84 @@ local function landCosmetic(a489, position, normal, a492, a493: boolean, a494, a
         hitSound (copy, index: 10)
         hideBody (copy, index: 11)
     ]]
-    if not a489.landed then
-        v396 -= 1
+    if not a508.landed then
+        v414 -= 1
     end
 
-    a489.landed = true
+    a508.landed = true
 
-    if a489.stopLoop then
-        a489.stopLoop(0.1)
-        a489.stopLoop = nil
+    if a508.stopLoop then
+        a508.stopLoop(0.1)
+        a508.stopLoop = nil
     end
 
-    if a489.kind == "Harpoon" and v401[a489.key] then
+    if a508.kind == "Harpoon" and v419[a508.key] then
         count += 1
-        v401[a489.key].token = count
-        local key = a489.key
-        local v497 = a493 and 0.75 or 0.2
+        v419[a508.key].token = count
+        local key = a508.key
+        local v516 = a512 and 0.75 or 0.2
 
-        if const v498 = v401[key] then
-            local token = v498.token
+        if const v517 = v419[key] then
+            local token = v517.token
 
             task.delay(
-                v497,
+                v516,
                 function()
                     --[[
-                      line: 944
+                      line: 998
                       upvalues:
-                        v401 (copy, index: 1)
+                        v419 (copy, index: 1)
                         key (copy, index: 2)
                         token (copy, index: 3)
-                        v498 (copy, index: 4)
+                        v517 (copy, index: 4)
                         tweenService (copy, index: 5)
                         debris (copy, index: 6)
                     ]]
-                    local v500 = v401[key]
+                    local v519 = v419[key]
 
-                    if v500 and v500.token == token then
-                        v401[key] = nil
+                    if v519 and v519.token == token then
+                        v419[key] = nil
                     end
 
-                    if v498.beam.Parent then
+                    if v517.beam.Parent then
                         local propertyTable = {Width0 = 0, Width1 = 0}
-                        tweenService:Create(v498.beam, TweenInfo.new(0.15), propertyTable):Play()
+                        tweenService:Create(v517.beam, TweenInfo.new(0.15), propertyTable):Play()
                     end
 
-                    debris:AddItem(v498.beam, 0.2)
-                    debris:AddItem(v498.a0, 0.2)
-                    debris:AddItem(v498.a1, 0.2)
+                    debris:AddItem(v517.beam, 0.2)
+                    debris:AddItem(v517.a0, 0.2)
+                    debris:AddItem(v517.a1, 0.2)
                 end
             )
         end
     end
 
-    if a493 and a489.mine and a494 and not a489.impactPlayed then
-        local v502 = nil
+    if a512 and a508.mine and a513 and not a508.impactPlayed then
+        local v521 = nil
         local isHeadPart = false
-        local predict = a489.predict
+        local predict = a508.predict
 
         if predict and type(predict.damage) == "number" then
-            local v505 = predict.tuning or {}
-            isHeadPart = Combat.IsHeadPart(a495)
-            local v506 = predict.damage * Combat.Falloff(v505, (position - a489.origin).Magnitude)
-            local v507 = if isHeadPart then v505.headshotMult or 1.5 else 1
-            v502 = v506 * v507
+            local v524 = predict.tuning or {}
+            isHeadPart = Combat.IsHeadPart(a514)
+            local v525 = predict.damage * Combat.Falloff(v524, (position - a508.origin).Magnitude)
+            local v526 = if isHeadPart then v524.headshotMult or 1.5 else 1
+            v521 = v525 * v526
         end
 
-        v15.PredictHit(a494, nil, position, true, v502, isHeadPart)
+        v15.PredictHit(a513, nil, position, true, v521, isHeadPart)
     end
 
-    local v508 = not (0 < a489.shot.vel.Magnitude) and Vector3.new(0, 0, 1) or a489.shot.vel.Unit
-    local v509 = not a489.far
-    if not v509 then
-        local v511 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
-        v509 = v511 <= v15.NEAR
+    local v527 = not (0 < a508.shot.vel.Magnitude) and Vector3.new(0, 0, 1) or a508.shot.vel.Unit
+    local v528 = not a508.far
+    if not v528 then
+        local v530 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
+        v528 = v530 <= v15.NEAR
     end
 
-    if v341[a489.kind] then
-        local model = a489.model
-        local cFrame = CFrame.lookAt(position - (v508 * 0.6), (position - (v508 * 0.6)) + v508)
+    if v341[a508.kind] then
+        local model = a508.model
+        local cFrame = CFrame.lookAt(position - (v527 * 0.6), (position - (v527 * 0.6)) + v527)
 
         if model:IsA("Model") then
             model:PivotTo(cFrame)
@@ -2157,106 +2269,107 @@ local function landCosmetic(a489, position, normal, a492, a493: boolean, a494, a
             model.CFrame = cFrame
         end
 
-        fadeOut(a489.model, 0.2, 4)
+        fadeOut(a508.model, 0.2, 4)
 
-        if not a489.impactPlayed and v509 then
-            a489.impactPlayed = true
+        if not a508.impactPlayed and v528 then
+            a508.impactPlayed = true
 
-            if not a493 then
+            if not a512 then
                 local impact = v15.Impact
-                local v515 = a489.kind ~= "Javelin" and 0.8 or 1.3
-                impact(position, normal, a492, false, v515)
+                local v534 = a508.kind ~= "Javelin" and 0.8 or 1.3
+                impact(position, normal, a511, false, v534)
             end
 
-            hitSound(a489.kind, a493, position)
+            hitSound(a508.kind, a512, position)
         end
-    elseif a489.kind == "Ball"
-        or a489.kind == "Pellet"
-        or a489.kind == "Stone"
-        or a489.kind == "Bolas"
-        or a489.kind == "Hatchet"
+    elseif a508.kind == "Ball"
+        or a508.kind == "Pellet"
+        or a508.kind == "Stone"
+        or a508.kind == "Bolas"
+        or a508.kind == "Hatchet"
     then
-        hideBody(a489.model)
-        fadeOut(a489.model, 0.08)
+        hideBody(a508.model)
+        fadeOut(a508.model, 0.08)
 
-        if not a489.impactPlayed and v509 then
-            a489.impactPlayed = true
-            local v516 = a489.kind == "Pellet"
+        if not a508.impactPlayed and v528 then
+            a508.impactPlayed = true
+            local v535 = a508.kind == "Pellet"
 
-            if not a493 then
-                v15.Impact(position, normal, a492, false, (v516 and 0.45 or a489.kind ~= "Stone" and 0.8 or 0.9))
+            if not a512 then
+                v15.Impact(position, normal, a511, false, (v535 and 0.45 or a508.kind ~= "Stone" and 0.8 or 0.9))
             end
 
-            hitSound(a489.kind, a493, position)
+            hitSound(a508.kind, a512, position)
         end
     else
-        hideBody(a489.model)
-        fadeOut(a489.model, 0.15)
+        hideBody(a508.model)
+        fadeOut(a508.model, 0.15)
     end
 end
 
-local v517 = false
+local v536 = false
 local partList = {}
 local cframeList = {}
 
 runService.Heartbeat:Connect(
     function(deltaTime: number)
         --[[
-          line: 1202
+          line: 1257
           upvalues:
-            v517 (ref,  index: 1)
+            v536 (ref,  index: 1)
             partList (copy, index: 2)
             cframeList (copy, index: 3)
             v345 (copy, index: 4)
             release (copy, index: 5)
-            v396 (ref,  index: 6)
+            v414 (ref,  index: 6)
             ballistics (copy, index: 7)
             Combat (copy, index: 8)
-            v476 (copy, index: 9)
+            v495 (copy, index: 9)
             Util (copy, index: 10)
             landCosmetic (copy, index: 11)
             v348 (ref,  index: 12)
-            v346 (copy, index: 13)
-            v344 (copy, index: 14)
-            bodyOf (copy, index: 15)
-            Metrics (copy, index: 16)
+            viewMuzzlePoint (copy, index: 13)
+            v346 (copy, index: 14)
+            v344 (copy, index: 15)
+            bodyOf (copy, index: 16)
+            Metrics (copy, index: 17)
         ]]
         local timestamp = os.clock()
-        v517 = not v517
+        v536 = not v536
         table.clear(partList)
         table.clear(cframeList)
 
-        for v522, v523 in v345 do
-            if v523.landed then
-                if 10 < os.clock() - v523.born then
-                    v345[v522] = nil
+        for v541, v542 in v345 do
+            if v542.landed then
+                if 10 < os.clock() - v542.born then
+                    v345[v541] = nil
                 end
-            elseif v523.pending then
-                if 1.5 < os.clock() - v523.pending then
-                    if v523.stopLoop then
-                        v523.stopLoop(0)
-                        v523.stopLoop = nil
+            elseif v542.pending then
+                if 1.5 < os.clock() - v542.pending then
+                    if v542.stopLoop then
+                        v542.stopLoop(0)
+                        v542.stopLoop = nil
                     end
 
-                    release(v523.model)
-                    v345[v522] = nil
-                    v396 -= 1
+                    release(v542.model)
+                    v345[v541] = nil
+                    v414 -= 1
                 end
-            elseif v523.model.Parent then
-                local origin, direction = ballistics.Advance(v523.shot, deltaTime)
+            elseif v542.model.Parent then
+                local origin, direction = ballistics.Advance(v542.shot, deltaTime)
                 local raycastResult = nil
 
-                if not v523.far then
-                    if v523.mine then
-                        raycastResult = workspace:Raycast(origin, direction, v523.params)
+                if not v542.far then
+                    if v542.mine then
+                        raycastResult = workspace:Raycast(origin, direction, v542.params)
                     else
-                        local v527 = v523.castFrom or origin
+                        local v546 = v542.castFrom or origin
 
-                        if v517 or 30 < (v523.shot.pos - v527).Magnitude then
-                            raycastResult = workspace:Raycast(v527, v523.shot.pos - v527, v523.params)
-                            v523.castFrom = v523.shot.pos
-                        elseif not v523.castFrom then
-                            v523.castFrom = origin
+                        if v536 or 30 < (v542.shot.pos - v546).Magnitude then
+                            raycastResult = workspace:Raycast(v546, v542.shot.pos - v546, v542.params)
+                            v542.castFrom = v542.shot.pos
+                        elseif not v542.castFrom then
+                            v542.castFrom = origin
                         end
                     end
                 end
@@ -2264,14 +2377,14 @@ runService.Heartbeat:Connect(
                 if raycastResult then
                     local character = Combat.FindCharacter(raycastResult.Instance)
 
-                    if not character or v476[v523.kind] or not Util.ParryFacing(character, v523.shot.vel) then
-                        landCosmetic(v523, raycastResult.Position, raycastResult.Normal, raycastResult.Material.Name, character ~= nil, character, raycastResult.Instance)
+                    if not character or v495[v542.kind] or not Util.ParryFacing(character, v542.shot.vel) then
+                        landCosmetic(v542, raycastResult.Position, raycastResult.Normal, raycastResult.Material.Name, character ~= nil, character, raycastResult.Instance)
                     else
-                        v523.pending = os.clock()
-                        local v529 = not (0 < v523.shot.vel.Magnitude) and Vector3.new(0, 0, 1)
-                            or v523.shot.vel.Unit
-                        local model = v523.model
-                        local cFrame = CFrame.lookAt(raycastResult.Position - (v529 * 0.6), (raycastResult.Position - (v529 * 0.6)) + v529)
+                        v542.pending = os.clock()
+                        local v548 = not (0 < v542.shot.vel.Magnitude) and Vector3.new(0, 0, 1)
+                            or v542.shot.vel.Unit
+                        local model = v542.model
+                        local cFrame = CFrame.lookAt(raycastResult.Position - (v548 * 0.6), (raycastResult.Position - (v548 * 0.6)) + v548)
 
                         if model:IsA("Model") then
                             model:PivotTo(cFrame)
@@ -2279,35 +2392,35 @@ runService.Heartbeat:Connect(
                             model.CFrame = cFrame
                         end
                     end
-                elseif ballistics.Expired(v523.shot) then
-                    if v523.stopLoop then
-                        v523.stopLoop(0)
-                        v523.stopLoop = nil
+                elseif ballistics.Expired(v542.shot) then
+                    if v542.stopLoop then
+                        v542.stopLoop(0)
+                        v542.stopLoop = nil
                     end
 
-                    release(v523.model)
-                    v345[v522] = nil
-                    v396 -= 1
-                elseif not v523.far or v517 then
-                    local v532
-                    local vel = v523.shot.vel
-                    local pos = v523.shot.pos
+                    release(v542.model)
+                    v345[v541] = nil
+                    v414 -= 1
+                elseif not v542.far or v536 then
+                    local v551
+                    local vel = v542.shot.vel
+                    local pos = v542.shot.pos
 
-                    if const view = v523.view then
+                    if const view = v542.view then
                         local timestamp2 = os.clock()
                         local camera = workspace.CurrentCamera
 
                         if timestamp2 < view.at then
-                            v532 = v523.shot.pos - Vector3.new(0, 10000, 0)
+                            v551 = v542.shot.pos - Vector3.new(0, 10000, 0)
                         else
                             if view.t0 == 0 then
                                 view.t0 = timestamp2
-                                v523.spinT0 = timestamp2
-                                local v538 = v348 and v348()
+                                v542.spinT0 = timestamp2
+                                local v557 = v348 and v348() or viewMuzzlePoint()
 
-                                if v538 and camera then
+                                if v557 and camera then
                                     local cFrame = camera.CFrame
-                                    view.p0 = cFrame:PointToObjectSpace(cFrame.Position + ((v538 - cFrame.Position) * (v346[v523.kind]
+                                    view.p0 = cFrame:PointToObjectSpace(cFrame.Position + ((v557 - cFrame.Position) * (v346[v542.kind]
                                         or 4)))
                                 end
 
@@ -2318,62 +2431,62 @@ runService.Heartbeat:Connect(
                             end
 
                             local clampedValue = math.clamp((timestamp2 - view.t0) / view.dur, 0, 1)
-                            local v543 = 1 - (1 - clampedValue) * (1 - clampedValue)
+                            local v562 = 1 - (1 - clampedValue) * (1 - clampedValue)
 
                             if const p0 = view.p0 then
                                 if camera then
                                     local cFrame = camera.CFrame
-                                    local objectSpacePos = cFrame:PointToObjectSpace(v523.shot.pos)
+                                    local objectSpacePos = cFrame:PointToObjectSpace(v542.shot.pos)
 
                                     if not (objectSpacePos.Z < -0.05) then
-                                        v532 = pos
+                                        v551 = pos
                                     elseif not (p0.Z < -0.05) then
-                                        v532 = pos
+                                        v551 = pos
                                     else
-                                        local v547 = -p0.Z
-                                        local v548 = -objectSpacePos.Z
-                                        local v549 = v547 + (v548 - v547) * v543
-                                        local v550 = p0.X / v547 + (objectSpacePos.X / v548 - (p0.X / v547)) * v543
-                                        local v551 = p0.Y / v547 + (objectSpacePos.Y / v548 - (p0.Y / v547)) * v543
-                                        v532 = cFrame:PointToWorldSpace((Vector3.new(v550 * v549, v551 * v549, -v549)))
+                                        local v566 = -p0.Z
+                                        local v567 = -objectSpacePos.Z
+                                        local v568 = v566 + (v567 - v566) * v562
+                                        local v569 = p0.X / v566 + (objectSpacePos.X / v567 - (p0.X / v566)) * v562
+                                        local v570 = p0.Y / v566 + (objectSpacePos.Y / v567 - (p0.Y / v566)) * v562
+                                        v551 = cFrame:PointToWorldSpace((Vector3.new(v569 * v568, v570 * v568, -v568)))
                                     end
                                 else
-                                    v532 = pos
+                                    v551 = pos
                                 end
                             else
-                                v532 = pos
+                                v551 = pos
                             end
 
                             if 1 <= clampedValue then
-                                v523.view = nil
+                                v542.view = nil
                             end
                         end
                     else
-                        v532 = pos
+                        v551 = pos
                     end
 
                     if 0.01 < vel.Magnitude then
-                        local cframe = CFrame.lookAt(v532, v532 + vel)
+                        local cframe = CFrame.lookAt(v551, v551 + vel)
 
-                        if 0 < v523.spin then
+                        if 0 < v542.spin then
                             local timestamp3 = os.clock()
-                            local v554 = v523.spinT0 or v523.born
-                            local rotationY = (timestamp3 - v554) * v523.spin
-                            local cframe2 = if v344[v523.kind] then CFrame.Angles(0, rotationY, 0) else CFrame.Angles(-rotationY, 0, 0)
+                            local v573 = v542.spinT0 or v542.born
+                            local rotationY = (timestamp3 - v573) * v542.spin
+                            local cframe2 = if v344[v542.kind] then CFrame.Angles(0, rotationY, 0) else CFrame.Angles(-rotationY, 0, 0)
                             cframe *= cframe2
                         end
 
-                        local v557 = bodyOf(v523.model)
+                        local v576 = bodyOf(v542.model)
 
-                        for relKey, part in v557.parts do
+                        for relKey, part in v576.parts do
                             table.insert(partList, part)
-                            table.insert(cframeList, cframe * v557.rels[relKey])
+                            table.insert(cframeList, cframe * v576.rels[relKey])
                         end
                     end
                 end
             else
-                v345[v522] = nil
-                v396 -= 1
+                v345[v541] = nil
+                v414 -= 1
             end
         end
 
@@ -2381,78 +2494,78 @@ runService.Heartbeat:Connect(
             workspace:BulkMoveTo(partList, cframeList, Enum.BulkMoveMode.FireCFrameChanged)
         end
 
-        Metrics.AddProj(os.clock() - timestamp, v396)
+        Metrics.AddProj(os.clock() - timestamp, v414)
     end
 )
 
-function v15.ResolveProjectile(a560)
+function v15.ResolveProjectile(a579)
     --[[
       name: ResolveProjectile
-      line: 1330
+      line: 1385
       upvalues:
         v345 (copy, index: 1)
         release (copy, index: 2)
-        v396 (ref,  index: 3)
+        v414 (ref,  index: 3)
         landCosmetic (copy, index: 4)
         v341 (copy, index: 5)
         v15 (copy, index: 6)
     ]]
-    local key = a560.key
+    local key = a579.key
 
     if type(key) ~= "string" then
         return
     end
 
-    local v562 = v345[key]
+    local v581 = v345[key]
 
-    if a560.expired then
-        if v562 and not v562.landed then
-            if v562.stopLoop then
-                v562.stopLoop(0)
-                v562.stopLoop = nil
+    if a579.expired then
+        if v581 and not v581.landed then
+            if v581.stopLoop then
+                v581.stopLoop(0)
+                v581.stopLoop = nil
             end
 
-            release(v562.model)
+            release(v581.model)
             v345[key] = nil
-            v396 -= 1
+            v414 -= 1
 
             return
         end
 
-        if v562 and a560.deflected then
-            v562.model.Parent = nil
+        if v581 and a579.deflected then
+            v581.model.Parent = nil
             v345[key] = nil
         end
 
         return
     end
 
-    local position = a560.position
+    local position = a579.position
 
     if typeof(position) ~= "Vector3" then
         return
     end
 
-    local v564 = a560.character ~= nil
+    local v583 = a579.character ~= nil
 
-    if v562 then
-        if not v562.landed then
-            landCosmetic(v562, position, a560.normal, a560.material, v564)
+    if v581 then
+        if not v581.landed then
+            landCosmetic(v581, position, a579.normal, a579.material, v583)
         end
 
-        local part = a560.part
-        local rel = a560.rel
-        local v567 = v562.model:GetAttribute("CosKey") == key
+        local part = a579.part
+        local rel = a579.rel
+        local v586 = v581.model:GetAttribute("CosKey") == key
 
-        if v567
-            and v341[v562.kind]
+        if v586
+            and v341[v581.kind]
             and typeof(part) == "Instance"
             and part:IsA("BasePart")
             and typeof(rel) == "CFrame"
-            and v562.model.Parent
+            and v581.model.Parent
         then
-            local v568
-            local model = v562.model
+            local v587
+            local model = v581.model
             local cFrame = part.CFrame * rel
 
             if model:IsA("Model") then
@@ -2461,61 +2574,61 @@ function v15.ResolveProjectile(a560)
                 model.CFrame = cFrame
             end
 
-            if v562.model:IsA("Model") then
-                v568 = v562.model.PrimaryPart
+            if v581.model:IsA("Model") then
+                v587 = v581.model.PrimaryPart
             else
-                v568 = if v562.model:IsA("BasePart") then v562.model else nil
+                v587 = if v581.model:IsA("BasePart") then v581.model else nil
             end
 
-            if v568 and not part.Anchored then
-                for _, descendant in v562.model:GetDescendants() do
+            if v587 and not part.Anchored then
+                for _, descendant in v581.model:GetDescendants() do
                     if descendant:IsA("BasePart") then
                         descendant.Anchored = false
                         descendant.Massless = true
                     end
                 end
 
-                if v562.model:IsA("BasePart") then
-                    v562.model.Anchored = false
+                if v581.model:IsA("BasePart") then
+                    v581.model.Anchored = false
                 end
 
                 local stickWeld = Instance.new("WeldConstraint")
                 stickWeld.Name = "StickWeld"
                 stickWeld.Part0 = part
-                stickWeld.Part1 = v568
-                stickWeld.Parent = v568
+                stickWeld.Part1 = v587
+                stickWeld.Parent = v587
             end
         end
     else
-        local v575 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
+        local v594 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
 
-        if v575 <= v15.NEAR then
-            if v564 then
+        if v594 <= v15.NEAR then
+            if v583 then
                 v15.CharacterImpact(position, nil, false)
                 return
             end
 
-            if a560.kind ~= "FireBomb"
-                and a560.kind ~= "SmokeBomb"
-                and a560.kind ~= "Flask"
-                and a560.kind ~= "Caltrops"
-                and a560.kind ~= "Beehive"
+            if a579.kind ~= "FireBomb"
+                and a579.kind ~= "SmokeBomb"
+                and a579.kind ~= "Flask"
+                and a579.kind ~= "Caltrops"
+                and a579.kind ~= "Beehive"
             then
                 local impact = v15.Impact
-                local normal = a560.normal
-                local material = a560.material
-                local v579 = a560.kind ~= "Pellet"
-                local v580 = a560.kind ~= "Pellet" and 0.8 or 0.45
-                impact(position, normal, material, v579, v580)
+                local normal = a579.normal
+                local material = a579.material
+                local v598 = a579.kind ~= "Pellet"
+                local v599 = a579.kind ~= "Pellet" and 0.8 or 0.45
+                impact(position, normal, material, v598, v599)
             end
         end
     end
 end
 
-function v15.Explosion(vector3: Vector3, a582, a583, a584)
+function v15.Explosion(vector3: Vector3, a601, a602, a603)
     --[[
       name: Explosion
-      line: 1401
+      line: 1456
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -2527,28 +2640,28 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
         localPlayer (copy, index: 8)
     ]]
     local position, normal
-    local v588 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - vector3).Magnitude else 0
-    local v589 = v15.NEAR < v588
+    local v607 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - vector3).Magnitude else 0
+    local v608 = v15.NEAR < v607
     local burst = v15.Burst
     local cframe = CFrame.new(vector3)
-    local v592 = a582 / 9
-    local v593 = v589 and 0.5 or 1
-    burst("Explosion_Fire", cframe, v592 * v593, Color3.fromRGB(245, 140, 50), true)
+    local v611 = a601 / 9
+    local v612 = v608 and 0.5 or 1
+    burst("Explosion_Fire", cframe, v611 * v612, Color3.fromRGB(245, 140, 50), true)
     Util.Sound("FireBomb_Explode", vector3)
-    local v594 = a583 or a582 * 0.8
-    local v595 = a584 or 2.2
+    local v613 = a602 or a601 * 0.8
+    local v614 = a603 or 2.2
     local raycastParams = Util.WorldParams(Util.Targets())
 
-    if const raycastResult = workspace:Raycast(vector3 + Vector3.new(0, 1.5, 0), Vector3.new(0, -(a582 + 1.5), 0), raycastParams) then
+    if const raycastResult = workspace:Raycast(vector3 + Vector3.new(0, 1.5, 0), Vector3.new(0, -(a601 + 1.5), 0), raycastParams) then
         position = raycastResult.Position
         normal = raycastResult.Normal
     else
         position, normal = nil, nil
     end
 
-    if not v589 then
+    if not v608 then
         local cFrame = CFrame.new(vector3)
-        local color, v600, v601 = Color3.fromRGB(245, 125, 40)
+        local color, v619, v620 = Color3.fromRGB(245, 125, 40)
         local explosionCore = Instance.new("Part")
         explosionCore.Name = "ExplosionCore"
         explosionCore.Anchored = true
@@ -2559,8 +2672,8 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
         explosionCore.Size = Vector3.new(1.5, 1.5, 1.5)
         explosionCore.CFrame = cFrame
         explosionCore.Color = color
-        explosionCore.Material = v600 or Enum.Material.SmoothPlastic
-        explosionCore.Transparency = v601 or 0
+        explosionCore.Material = v619 or Enum.Material.SmoothPlastic
+        explosionCore.Transparency = v620 or 0
 
         if const fx = workspace:FindFirstChild("FX") then
             fx2 = fx
@@ -2570,7 +2683,7 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
         explosionCore.Shape = Enum.PartType.Ball
         explosionCore.Transparency = 0.3
         local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-        local propertyTable = {Transparency = 1, Size = (Vector3.new(1, 1, 1) * a582) * 0.7, Color = Color3.fromRGB(200, 70, 25)}
+        local propertyTable = {Transparency = 1, Size = (Vector3.new(1, 1, 1) * a601) * 0.7, Color = Color3.fromRGB(200, 70, 25)}
         tweenService:Create(explosionCore, tweenInfo, propertyTable):Play()
         debris:AddItem(explosionCore, 0.25)
         local pointLight = Instance.new("PointLight")
@@ -2617,18 +2730,18 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
     end
 
     if position and normal then
-        if not v589 then
-            groundDecal(position, normal, "rbxassetid://10871117278", Color3.fromRGB(235, 140, 70), 2, a582 * 2.4, 0.26, 0.3)
+        if not v608 then
+            groundDecal(position, normal, "rbxassetid://10871117278", Color3.fromRGB(235, 140, 70), 2, a601 * 2.4, 0.26, 0.3)
         end
 
-        groundDecal(position, normal, "rbxassetid://10430755572", Color3.fromRGB(60, 32, 22), v594 * 2, v594 * 2.1, 0.15, 0.25, v595)
-        local v613 = v589 and 5 or 10
+        groundDecal(position, normal, "rbxassetid://10430755572", Color3.fromRGB(60, 32, 22), v613 * 2, v613 * 2.1, 0.15, 0.25, v614)
+        local v632 = v608 and 5 or 10
 
-        for index = 1, v613 do
-            local v615 = ((index / v613) * math.pi) * 2 + math.random() * 0.5
-            local v616 = index == 1 and 0 or v594 * ((math.sqrt((math.random())) * 0.65) + 0.25)
-            local v617 = position + Vector3.new(math.cos(v615) * v616, 0.4, math.sin(v615) * v616)
-            local cFrame = CFrame.new(v617)
+        for index = 1, v632 do
+            local v634 = ((index / v632) * math.pi) * 2 + math.random() * 0.5
+            local v635 = index == 1 and 0 or v613 * ((math.sqrt((math.random())) * 0.65) + 0.25)
+            local v636 = position + Vector3.new(math.cos(v634) * v635, 0.4, math.sin(v634) * v635)
+            local cFrame = CFrame.new(v636)
             local color = Color3.new()
             local smoothPlastic = Enum.Material.SmoothPlastic
             local puffFx = Instance.new("Part")
@@ -2661,27 +2774,27 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
             particleEmitter.SpreadAngle = Vector2.new(10, 10)
             particleEmitter.EmissionDirection = Enum.NormalId.Top
             particleEmitter.Rotation = NumberRange.new(-20, 20)
-            local v624 = v589 and 0.6 or 1
-            particleEmitter.Rate = v624 * 14
+            local v643 = v608 and 0.6 or 1
+            particleEmitter.Rate = v643 * 14
             particleEmitter.Shape = Enum.ParticleEmitterShape.Box
             particleEmitter.Parent = puffFx
             task.delay(
-                v595,
+                v614,
                 function()
                     --[[
-                      line: 1475
+                      line: 1530
                       upvalues:
                         particleEmitter (copy, index: 1)
                     ]]
                     particleEmitter.Enabled = false
                 end
             )
-            debris:AddItem(puffFx, v595 + 1)
+            debris:AddItem(puffFx, v614 + 1)
         end
 
-        local v625 = position + Vector3.new(0, 1.5, 0)
-        local size = Vector3.new(v594, 1, v594)
-        local cFrame = CFrame.new(v625)
+        local v644 = position + Vector3.new(0, 1.5, 0)
+        local size = Vector3.new(v613, 1, v613)
+        local cFrame = CFrame.new(v644)
         local color = Color3.new()
         local smoothPlastic = Enum.Material.SmoothPlastic
         local puffFx = Instance.new("Part")
@@ -2717,17 +2830,17 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
         particleEmitter.Rate = 6
         particleEmitter.Parent = puffFx
         task.delay(
-            v595,
+            v614,
             function()
                 --[[
-                  line: 1495
+                  line: 1550
                   upvalues:
                     particleEmitter (copy, index: 1)
                 ]]
                 particleEmitter.Enabled = false
             end
         )
-        debris:AddItem(puffFx, v595 + 2.5)
+        debris:AddItem(puffFx, v614 + 2.5)
     end
 
     local character = localPlayer.Character
@@ -2735,24 +2848,24 @@ function v15.Explosion(vector3: Vector3, a582, a583, a584)
     if const humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart") then
         local magnitude = (humanoidRootPart.Position - vector3).Magnitude
 
-        if magnitude < a582 * 4 then
-            Util.Shake(math.clamp(1.4 * (1 - (magnitude / (a582 * 4))), 0.2, 1.4), 0.45)
+        if magnitude < a601 * 4 then
+            Util.Shake(math.clamp(1.4 * (1 - (magnitude / (a601 * 4))), 0.2, 1.4), 0.45)
         end
     end
 end
 
-function v15.SmokeCloud(vector3: Vector3, a638, a639)
+function v15.SmokeCloud(vector3: Vector3, a657, a658)
     --[[
       name: SmokeCloud
-      line: 1511
+      line: 1566
       upvalues:
         Combat (copy, index: 1)
         fx2 (ref,  index: 2)
         v15 (copy, index: 3)
         Util (copy, index: 4)
     ]]
-    Combat.AddSmoke(vector3, a638, a639)
-    local size = Vector3.new(a638 * 1.5, a638 * 0.9, a638 * 1.5)
+    Combat.AddSmoke(vector3, a657, a658)
+    local size = Vector3.new(a657 * 1.5, a657 * 0.9, a657 * 1.5)
     local cFrame = CFrame.new(vector3)
     local color = Color3.new()
     local smoothPlastic = Enum.Material.SmoothPlastic
@@ -2776,10 +2889,10 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
     puffFx.Parent = fx2
     local color3 = Color3.fromRGB(176, 180, 186)
 
-    local function emitter(name: string, a649, a650, a651: number, rate: number)
+    local function emitter(name: string, a668, a669, a670: number, rate: number)
         --[[
           name: emitter
-          line: 1515
+          line: 1570
           upvalues:
             color3 (copy, index: 1)
             puffFx (copy, index: 2)
@@ -2792,9 +2905,9 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
         particleEmitter.LightInfluence = 1
         particleEmitter.Shape = Enum.ParticleEmitterShape.Sphere
         particleEmitter.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume
-        particleEmitter.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, a649), NumberSequenceKeypoint.new(1, a650)})
+        particleEmitter.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, a668), NumberSequenceKeypoint.new(1, a669)})
         particleEmitter.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0.06), NumberSequenceKeypoint.new(0.75, 0.12), NumberSequenceKeypoint.new(1, 1)})
-        particleEmitter.Lifetime = NumberRange.new(a651 * 0.8, a651)
+        particleEmitter.Lifetime = NumberRange.new(a670 * 0.8, a670)
         particleEmitter.Rate = rate
         particleEmitter.Speed = NumberRange.new(0.4, 1.4)
         particleEmitter.SpreadAngle = Vector2.new(180, 180)
@@ -2805,19 +2918,19 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
         return particleEmitter
     end
 
-    local particleEmitter = emitter("Body", a638 * 0.7, a638 * 0.95, 3.2, 34)
-    local particleEmitter2 = emitter("Low", a638 * 0.5, a638 * 0.7, 2.6, 16)
+    local particleEmitter = emitter("Body", a657 * 0.7, a657 * 0.95, 3.2, 34)
+    local particleEmitter2 = emitter("Low", a657 * 0.5, a657 * 0.7, 2.6, 16)
     particleEmitter2.Acceleration = Vector3.new(0, -0.6000000238418579, 0)
     particleEmitter:Emit(30)
     particleEmitter2:Emit(10)
-    v15.Puff(vector3, color3, 14, a638 * 0.4, 16, 0.8)
+    v15.Puff(vector3, color3, 14, a657 * 0.4, 16, 0.8)
     Util.Sound("Smoke_Pop", vector3)
 
     task.delay(
-        math.max(0.5, a639 - 2.6),
+        math.max(0.5, a658 - 2.6),
         function()
             --[[
-              line: 1549
+              line: 1604
               upvalues:
                 particleEmitter (copy, index: 1)
                 particleEmitter2 (copy, index: 2)
@@ -2828,10 +2941,10 @@ function v15.SmokeCloud(vector3: Vector3, a638, a639)
     )
 
     task.delay(
-        a639 + 1.5,
+        a658 + 1.5,
         function()
             --[[
-              line: 1553
+              line: 1608
               upvalues:
                 puffFx (copy, index: 1)
             ]]
@@ -2843,7 +2956,7 @@ end
 function v15.TrapSnap(vector3: Vector3)
     --[[
       name: TrapSnap
-      line: 1559
+      line: 1614
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -2853,76 +2966,76 @@ function v15.TrapSnap(vector3: Vector3)
     Util.Sound("Trap_Snap", vector3)
 end
 
-function v15.ChargeGlow(a657, a658, a659)
+function v15.ChargeGlow(a676, a677, a678)
     --[[
       name: ChargeGlow
-      line: 1569
+      line: 1624
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
         Quality (copy, index: 3)
     ]]
-    if not a657 then
+    if not a676 then
         return
     end
 
-    local v660 = Util.Drawn(a657) or a657
-    local v661 = a659 or v15.WeaponColor(a657)
+    local v679 = Util.Drawn(a676) or a676
+    local v680 = a678 or v15.WeaponColor(a676)
 
-    if a658 <= 0.01 then
-        for _, v663 in {a657, v660} do
-            if const combatChargeHl = v663:FindFirstChild("CombatChargeHL") then
+    if a677 <= 0.01 then
+        for _, v682 in {a676, v679} do
+            if const combatChargeHl = v682:FindFirstChild("CombatChargeHL") then
                 combatChargeHl:Destroy()
             end
 
-            local v665 = v663:FindFirstChild("Muzzle", true)
-            v665 = v665 and v665:FindFirstChild("CombatGlow")
+            local v684 = v682:FindFirstChild("Muzzle", true)
+            v684 = v684 and v684:FindFirstChild("CombatGlow")
 
-            if v665 then
-                v665:Destroy()
+            if v684 then
+                v684:Destroy()
             end
         end
 
         return
     end
 
-    local v666 = v660:FindFirstChild("CombatChargeHL")
-    local muzzle = v660:FindFirstChild("Muzzle", true)
-    local v668 = muzzle and muzzle:FindFirstChild("CombatGlow")
+    local v685 = v679:FindFirstChild("CombatChargeHL")
+    local muzzle = v679:FindFirstChild("Muzzle", true)
+    local v687 = muzzle and muzzle:FindFirstChild("CombatGlow")
 
-    if not v666 and Quality.highlights then
-        v666 = Instance.new("Highlight")
-        v666.Name = "CombatChargeHL"
-        v666.DepthMode = Enum.HighlightDepthMode.Occluded
-        v666.Adornee = v660
-        v666.FillTransparency = 1
-        v666.Parent = v660
+    if not v685 and Quality.highlights then
+        v685 = Instance.new("Highlight")
+        v685.Name = "CombatChargeHL"
+        v685.DepthMode = Enum.HighlightDepthMode.Occluded
+        v685.Adornee = v679
+        v685.FillTransparency = 1
+        v685.Parent = v679
     end
 
-    if v666 then
-        v666.OutlineColor = v661
-        local v669 = not (1 <= a658) and 0.6 or 0.9
-        v666.OutlineTransparency = 1 - (a658 * v669)
+    if v685 then
+        v685.OutlineColor = v680
+        local v688 = not (1 <= a677) and 0.6 or 0.9
+        v685.OutlineTransparency = 1 - (a677 * v688)
     end
 
     if muzzle and muzzle:IsA("Attachment") then
-        if not v668 then
-            v668 = Instance.new("PointLight")
-            v668.Name = "CombatGlow"
-            v668.Range = 5
-            v668.Shadows = false
-            v668.Parent = muzzle
+        if not v687 then
+            v687 = Instance.new("PointLight")
+            v687.Name = "CombatGlow"
+            v687.Range = 5
+            v687.Shadows = false
+            v687.Parent = muzzle
         end
 
-        v668.Color = v661
-        v668.Brightness = math.min(1, a658 * 0.8)
+        v687.Color = v680
+        v687.Brightness = math.min(1, a677 * 0.8)
     end
 end
 
-function v15.ChargePing(a670, a671)
+function v15.ChargePing(a689, a690)
     --[[
       name: ChargePing
-      line: 1622
+      line: 1677
       upvalues:
         Util (copy, index: 1)
         fx2 (ref,  index: 2)
@@ -2930,15 +3043,15 @@ function v15.ChargePing(a670, a671)
         debris (copy, index: 4)
         v15 (copy, index: 5)
     ]]
-    local v672 = Util.Drawn(a670)
-    local v673 = v672 and (v672:FindFirstChild("Muzzle", true) or v672:FindFirstChild("Tip", true))
+    local v691 = Util.Drawn(a689)
+    local v692 = v691 and (v691:FindFirstChild("Muzzle", true) or v691:FindFirstChild("Tip", true))
 
-    if not v673 or not v673:IsA("Attachment") then
+    if not v692 or not v692:IsA("Attachment") then
         return
     end
 
-    local worldCFrame = v673.WorldCFrame
-    local color = a671 or Color3.fromRGB(245, 175, 60)
+    local worldCFrame = v692.WorldCFrame
+    local color = a690 or Color3.fromRGB(245, 175, 60)
     local forceField = Enum.Material.ForceField
     local chargePing = Instance.new("Part")
     chargePing.Name = "ChargePing"
@@ -2962,54 +3075,54 @@ function v15.ChargePing(a670, a671)
     local propertyTable = {Size = Vector3.new(1.7999999523162842, 1.7999999523162842, 1.7999999523162842), Transparency = 1}
     tweenService:Create(chargePing, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), propertyTable):Play()
     debris:AddItem(chargePing, 0.25)
-    v15.Burst("Charge_Sparkle", v673.WorldCFrame, 1, a671, a671 ~= nil)
+    v15.Burst("Charge_Sparkle", v692.WorldCFrame, 1, a690, a690 ~= nil)
 end
 
-local function torso(a681)
+local function torso(a700)
     --[[
       name: torso
-      line: 1637
+      line: 1692
     ]]
-    local v682 = a681:FindFirstChild("UpperTorso")
-        or a681:FindFirstChild("Torso")
-        or a681:FindFirstChild("HumanoidRootPart")
+    local v701 = a700:FindFirstChild("UpperTorso")
+        or a700:FindFirstChild("Torso")
+        or a700:FindFirstChild("HumanoidRootPart")
 
-    if v682 and v682:IsA("BasePart") then
-        return v682
+    if v701 and v701:IsA("BasePart") then
+        return v701
     end
 
     return nil
 end
 
-function v15.Heal(a683, a684: number)
+function v15.Heal(a702, a703: number)
     --[[
       name: Heal
-      line: 1643
+      line: 1698
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
         Quality (copy, index: 3)
         debris (copy, index: 4)
     ]]
-    if not a683 or not a683:IsA("Model") then
+    if not a702 or not a702:IsA("Model") then
         return
     end
 
-    local v685 = Util.Drawn(a683)
-    local v686 = if v685 and v685:IsA("Model") then v685 else a683
-    local v687 = v686:FindFirstChild("UpperTorso")
-        or v686:FindFirstChild("Torso")
-        or v686:FindFirstChild("HumanoidRootPart")
-    local v688 = if v687 and v687:IsA("BasePart") then v687 else nil
-    if not v688 then
+    local v704 = Util.Drawn(a702)
+    local v705 = if v704 and v704:IsA("Model") then v704 else a702
+    local v706 = v705:FindFirstChild("UpperTorso")
+        or v705:FindFirstChild("Torso")
+        or v705:FindFirstChild("HumanoidRootPart")
+    local v707 = if v706 and v706:IsA("BasePart") then v706 else nil
+    if not v707 then
         return
     end
 
-    v15.Burst("Heal_Health", v688.CFrame)
-    Util.Sound("Herbs_Heal", v688)
+    v15.Burst("Heal_Health", v707.CFrame)
+    Util.Sound("Herbs_Heal", v707)
     local combatHealFx = Instance.new("Attachment")
     combatHealFx.Name = "CombatHealFX"
-    combatHealFx.Parent = v688
+    combatHealFx.Parent = v707
 
     local particleEmitter = Instance.new("ParticleEmitter")
     particleEmitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
@@ -3026,29 +3139,29 @@ function v15.Heal(a683, a684: number)
     particleEmitter.Rate = 16 * Quality.particleScale
     particleEmitter.Parent = combatHealFx
     task.delay(
-        a684,
+        a703,
         function()
             --[[
-              line: 1671
+              line: 1726
               upvalues:
                 particleEmitter (copy, index: 1)
             ]]
             particleEmitter.Enabled = false
         end
     )
-    debris:AddItem(combatHealFx, a684 + 1.2)
+    debris:AddItem(combatHealFx, a703 + 1.2)
 end
 
-local v691 = {}
+local v710 = {}
 
-function v15.Status(key, key2, a694: number)
+function v15.Status(key, key2, a713: number)
     --[[
       name: Status
-      line: 1679
+      line: 1734
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
-        v691 (copy, index: 3)
+        v710 (copy, index: 3)
         template (copy, index: 4)
         debris (copy, index: 5)
     ]]
@@ -3056,124 +3169,124 @@ function v15.Status(key, key2, a694: number)
         return
     end
 
-    local v695 = Util.Drawn(key)
-    local v696 = if v695 and v695:IsA("Model") then v695 else key
-    local v697 = v696:FindFirstChild("UpperTorso")
-        or v696:FindFirstChild("Torso")
-        or v696:FindFirstChild("HumanoidRootPart")
-    local v698 = if v697 and v697:IsA("BasePart") then v697 else nil
-    if not v698 then
+    local v714 = Util.Drawn(key)
+    local v715 = if v714 and v714:IsA("Model") then v714 else key
+    local v716 = v715:FindFirstChild("UpperTorso")
+        or v715:FindFirstChild("Torso")
+        or v715:FindFirstChild("HumanoidRootPart")
+    local v717 = if v716 and v716:IsA("BasePart") then v716 else nil
+    if not v717 then
         return
     end
 
     if key2 == "Snare" then
         local snare = v15.Snare
-        local v700 = if v695 and v695:IsA("Model") then v695 else key
-        snare(v700, a694)
+        local v719 = if v714 and v714:IsA("Model") then v714 else key
+        snare(v719, a713)
 
         return
     end
 
-    local v701
-    local v702
-    local v703 = false
+    local v720
+    local v721
+    local v722 = false
 
     if key2 ~= "Burn" then
         return
-    elseif const v704 = v691[key] then
-        v702 = v704
+    elseif const v723 = v710[key] then
+        v721 = v723
     else
-        v701 = {}
-        v691[key] = v701
+        v720 = {}
+        v710[key] = v720
         key.Destroying:Once(
             function()
                 --[[
-                  line: 1699
+                  line: 1754
                   upvalues:
-                    v691 (copy, index: 1)
+                    v710 (copy, index: 1)
                     key (copy, index: 2)
                 ]]
-                v691[key] = nil
+                v710[key] = nil
             end
         )
-        v702 = v701
+        v721 = v720
     end
 
-    local v705 = v702[key2]
+    local v724 = v721[key2]
 
-    if v705 then
-        if not v705.inst.Parent then
-            v703 = true
+    if v724 then
+        if not v724.inst.Parent then
+            v722 = true
         end
     else
-        v703 = true
+        v722 = true
     end
 
-    if v703 then
-        local v706 = template("Status_Burn")
-        if not v706 then
+    if v722 then
+        local v725 = template("Status_Burn")
+        if not v725 then
             return
         end
 
-        local inst = v706:Clone()
+        local inst = v725:Clone()
 
         if not inst:IsA("Attachment") then
             inst:Destroy()
             return
         end
 
-        inst.Parent = v698
-        v705 = {token = 0, inst = inst}
-        v702[key2] = v705
+        inst.Parent = v717
+        v724 = {token = 0, inst = inst}
+        v721[key2] = v724
     end
 
-    local v708 = v705
-    v708.token += 1
-    local token = v708.token
+    local v727 = v724
+    v727.token += 1
+    local token = v727.token
 
     task.delay(
-        a694,
+        a713,
         function()
             --[[
-              line: 1722
+              line: 1777
               upvalues:
-                v708 (copy, index: 1)
+                v727 (copy, index: 1)
                 token (copy, index: 2)
                 debris (copy, index: 3)
-                v702 (ref,  index: 4)
+                v721 (ref,  index: 4)
                 key2 (copy, index: 5)
             ]]
-            if v708.token ~= token then
+            if v727.token ~= token then
                 return
             end
 
-            for _, descendant in v708.inst:GetDescendants() do
+            for _, descendant in v727.inst:GetDescendants() do
                 if descendant:IsA("ParticleEmitter") then
                     descendant.Enabled = false
                 end
             end
 
-            debris:AddItem(v708.inst, 1)
+            debris:AddItem(v727.inst, 1)
 
-            if v702[key2] == v708 then
-                v702[key2] = nil
+            if v721[key2] == v727 then
+                v721[key2] = nil
             end
         end
     )
 end
 
-local v712 = {}
+local v731 = {}
 
-function v15.Snare(parent: Instance?, a714: number)
+function v15.Snare(parent: Instance?, a733: number)
     --[[
       name: Snare
-      line: 1740
+      line: 1795
       upvalues:
-        v712 (copy, index: 1)
+        v731 (copy, index: 1)
         Util (copy, index: 2)
     ]]
-    local v715 = (v712[parent] or 0) + 1
-    v712[parent] = v715
+    local v734 = (v731[parent] or 0) + 1
+    v731[parent] = v734
 
     if const combatSnareFx2 = parent:FindFirstChild("CombatSnareFX") then
         combatSnareFx2:Destroy()
@@ -3191,10 +3304,10 @@ function v15.Snare(parent: Instance?, a714: number)
     local combatSnareFx = Instance.new("Model")
     combatSnareFx.Name = "CombatSnareFX"
 
-    local function piece(name: string, size: Vector3, cframe: CFrame, color: Color3, a727: boolean)
+    local function piece(name: string, size: Vector3, cframe: CFrame, color: Color3, a746: boolean)
         --[[
           name: piece
-          line: 1756
+          line: 1811
           upvalues:
             instance (copy, index: 1)
             combatSnareFx (copy, index: 2)
@@ -3205,7 +3318,7 @@ function v15.Snare(parent: Instance?, a714: number)
         part.Color = color
         part.Material = Enum.Material.SmoothPlastic
 
-        if a727 then
+        if a746 then
             part.Shape = Enum.PartType.Ball
         end
 
@@ -3228,20 +3341,20 @@ function v15.Snare(parent: Instance?, a714: number)
     local z = instance.Size.Z + 0.16
     local color = Color3.fromRGB(196, 164, 112)
 
-    for v735, y in {0.28, 0.05, -0.2} do
-        local v737
-        local name = "Wrap" .. v735
+    for v754, y in {0.28, 0.05, -0.2} do
+        local v756
+        local name = "Wrap" .. v754
         local size = Vector3.new(x, 0.1, z)
         local cframe2 = cframe * CFrame.new(0, y, 0)
         local cframeAngles = CFrame.Angles
 
-        if v735 == 2 then
-            v737 = -6
+        if v754 == 2 then
+            v756 = -6
         else
-            v737 = 5
+            v756 = 5
         end
 
-        local cframe3 = cframe2 * cframeAngles(0, 0, (math.rad(v737)))
+        local cframe3 = cframe2 * cframeAngles(0, 0, (math.rad(v756)))
         local part = Instance.new("Part")
         part.Name = name
         part.Size = size
@@ -3267,18 +3380,18 @@ function v15.Snare(parent: Instance?, a714: number)
     Util.Sound("Stone_Hit", instance)
 
     task.delay(
-        a714,
+        a733,
         function()
             --[[
-              line: 1790
+              line: 1845
               upvalues:
-                v712 (copy, index: 1)
+                v731 (copy, index: 1)
                 parent (copy, index: 2)
-                v715 (copy, index: 3)
+                v734 (copy, index: 3)
                 combatSnareFx (copy, index: 4)
             ]]
-            if v712[parent] == v715 then
-                v712[parent] = nil
+            if v731[parent] == v734 then
+                v731[parent] = nil
                 combatSnareFx:Destroy()
             end
         end
@@ -3287,29 +3400,29 @@ function v15.Snare(parent: Instance?, a714: number)
     parent.Destroying:Once(
         function()
             --[[
-              line: 1796
+              line: 1851
               upvalues:
-                v712 (copy, index: 1)
+                v731 (copy, index: 1)
                 parent (copy, index: 2)
             ]]
-            v712[parent] = nil
+            v731[parent] = nil
         end
     )
 end
 
-local v745 = {}
+local v764 = {}
 
-function v15.Reveal(adornee: Instance?, a747: number)
+function v15.Reveal(adornee: Instance?, a766: number)
     --[[
       name: Reveal
-      line: 1805
+      line: 1860
       upvalues:
-        v745 (copy, index: 1)
+        v764 (copy, index: 1)
         Quality (copy, index: 2)
         fx2 (ref,  index: 3)
     ]]
-    local v748 = (v745[adornee] or 0) + 1
-    v745[adornee] = v748
+    local v767 = (v764[adornee] or 0) + 1
+    v764[adornee] = v767
     local color3 = Color3.fromRGB(240, 170, 60)
     local combatReveal = Instance.new("Folder")
     combatReveal.Name = "CombatReveal"
@@ -3360,20 +3473,20 @@ function v15.Reveal(adornee: Instance?, a747: number)
     combatReveal.Parent = fx2
 
     task.delay(
-        a747,
+        a766,
         function()
             --[[
-              line: 1846
+              line: 1901
               upvalues:
                 combatReveal (copy, index: 1)
-                v745 (copy, index: 2)
+                v764 (copy, index: 2)
                 adornee (copy, index: 3)
-                v748 (copy, index: 4)
+                v767 (copy, index: 4)
             ]]
             combatReveal:Destroy()
 
-            if v745[adornee] == v748 then
-                v745[adornee] = nil
+            if v764[adornee] == v767 then
+                v764[adornee] = nil
             end
         end
     )
@@ -3381,7 +3494,7 @@ function v15.Reveal(adornee: Instance?, a747: number)
     adornee.Destroying:Once(
         function()
             --[[
-              line: 1852
+              line: 1907
               upvalues:
                 combatReveal (copy, index: 1)
             ]]
@@ -3390,10 +3503,10 @@ function v15.Reveal(adornee: Instance?, a747: number)
     )
 end
 
-function v15.HornBlast(a757)
+function v15.HornBlast(a776)
     --[[
       name: HornBlast
-      line: 1858
+      line: 1913
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -3402,24 +3515,24 @@ function v15.HornBlast(a757)
         debris (copy, index: 5)
     ]]
     local position, normal
-    local v761 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a757).Magnitude else 0
+    local v780 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a776).Magnitude else 0
 
-    if v15.NEAR < v761 then
+    if v15.NEAR < v780 then
         return
     end
 
     local raycastParams = Util.WorldParams(Util.Targets())
 
-    if const raycastResult = workspace:Raycast(a757 + Vector3.new(0, 1.5, 0), Vector3.new(0, -9.5, 0), raycastParams) then
+    if const raycastResult = workspace:Raycast(a776 + Vector3.new(0, 1.5, 0), Vector3.new(0, -9.5, 0), raycastParams) then
         position = raycastResult.Position
         normal = raycastResult.Normal
     else
         position, normal = nil, nil
     end
 
-    local v764 = position or a757 - Vector3.new(0, 2.799999952316284, 0)
-    local v765 = normal or Vector3.new(0, 1, 0)
-    local cFrame = CFrame.lookAt(v764 + (v765 * 0.15), v764 + (v765 * 1.15)) * CFrame.Angles(0, 1.5707963267948966, 0)
+    local v783 = position or a776 - Vector3.new(0, 2.799999952316284, 0)
+    local v784 = normal or Vector3.new(0, 1, 0)
+    local cFrame = CFrame.lookAt(v783 + (v784 * 0.15), v783 + (v784 * 1.15)) * CFrame.Angles(0, 1.5707963267948966, 0)
     local color = Color3.fromRGB(226, 190, 110)
     local smoothPlastic = Enum.Material.SmoothPlastic
     local hornRing = Instance.new("Part")
@@ -3446,38 +3559,38 @@ function v15.HornBlast(a757)
     debris:AddItem(hornRing, 0.8)
 end
 
-local v772 = {}
+local v791 = {}
 local heartbeatConnection = nil
 
-local function endRing(key, a776, vector3: Vector3)
+local function endRing(key, a795, vector3: Vector3)
     --[[
       name: endRing
-      line: 1894
+      line: 1949
       upvalues:
-        v772 (copy, index: 1)
+        v791 (copy, index: 1)
         Util (copy, index: 2)
         fadeOut (copy, index: 3)
         debris (copy, index: 4)
     ]]
-    local v778 = v772[key]
-    if not v778 then
+    local v797 = v791[key]
+    if not v797 then
         return
     end
 
-    v772[key] = nil
+    v791[key] = nil
 
-    if a776 then
-        if v778.mine and not Util.InFirstPerson() then
-            Util.Sound("Knife_Ready", (vector3 or v778.pos))
+    if a795 then
+        if v797.mine and not Util.InFirstPerson() then
+            Util.Sound("Knife_Ready", (vector3 or v797.pos))
         end
 
-        v778.model:Destroy()
+        v797.model:Destroy()
 
         return
     end
 
     if vector3 then
-        local model = v778.model
+        local model = v797.model
         local cFrame = CFrame.new(vector3)
 
         if model:IsA("Model") then
@@ -3489,16 +3602,16 @@ local function endRing(key, a776, vector3: Vector3)
         Util.Sound("Knife_Thunk", vector3)
     end
 
-    fadeOut(v778.model, 0.3, 1.2)
-    debris:AddItem(v778.model, 2)
+    fadeOut(v797.model, 0.3, 1.2)
+    debris:AddItem(v797.model, 2)
 end
 
 local function stepRings(deltaTime: number)
     --[[
       name: stepRings
-      line: 1917
+      line: 1972
       upvalues:
-        v772 (copy, index: 1)
+        v791 (copy, index: 1)
         Util (copy, index: 2)
         fadeOut (copy, index: 3)
         debris (copy, index: 4)
@@ -3508,92 +3621,92 @@ local function stepRings(deltaTime: number)
     local timestamp = os.clock()
     local pos
 
-    for v785, v786 in v772 do
-        local v787, shooter, view, camera, clampedValue, cFrame, cframe, v794, v795, v796, v797, v798, pos2, v800
+    for v804, v805 in v791 do
+        local v806, shooter, view, camera, clampedValue, cFrame, cframe, v813, v814, v815, v816, v817, pos2, v819
         local rotationX
-        local v802
-        local v803
-        local v804, v805, v806, v807, v808, v809, v810, v811, v812, v813, v814, v815, v816 = false, false, false, false, false, false, false, false, false, false, false, false, false
+        local v821
+        local v822
+        local v823, v824, v825, v826, v827, v828, v829, v830, v831, v832, v833, v834, v835 = false, false, false, false, false, false, false, false, false, false, false, false, false
 
-        if v786.model.Parent then
-            if not (9 < timestamp - v786.born) then
-                v787 = v786.speed * deltaTime
+        if v805.model.Parent then
+            if not (9 < timestamp - v805.born) then
+                v806 = v805.speed * deltaTime
 
-                if v786.back then
-                    shooter = v786.shooter
+                if v805.back then
+                    shooter = v805.shooter
 
                     if shooter then
-                        v803 = v786.shooter:FindFirstChild("HumanoidRootPart")
+                        v822 = v805.shooter:FindFirstChild("HumanoidRootPart")
                     else
-                        v803 = shooter
+                        v822 = shooter
                     end
 
-                    v805 = true
+                    v824 = true
                 else
-                    v786.pos += (v786.dir * v787)
-                    v786.traveled += v787
-                    local traveled = v786.traveled
+                    v805.pos += (v805.dir * v806)
+                    v805.traveled += v806
+                    local traveled = v805.traveled
 
-                    if v786.range <= traveled then
-                        v786.back = true
+                    if v805.range <= traveled then
+                        v805.back = true
                     end
 
-                    v810 = true
+                    v829 = true
                 end
             else
-                v804 = true
+                v823 = true
             end
         else
-            v804 = true
+            v823 = true
         end
 
-        if v804 then
-            v772[v785] = nil
+        if v823 then
+            v791[v804] = nil
 
-            if v786.model.Parent then
-                v786.model:Destroy()
+            if v805.model.Parent then
+                v805.model:Destroy()
             end
         end
 
-        if v805 then
-            if v803 then
-                if v803:IsA("BasePart") then
-                    local v818 = v803.Position + Vector3.new(0, 0.6000000238418579, 0) - v786.pos
+        if v824 then
+            if v822 then
+                if v822:IsA("BasePart") then
+                    local v837 = v822.Position + Vector3.new(0, 0.6000000238418579, 0) - v805.pos
 
-                    if not (v818.Magnitude <= v786.catch + v787) then
-                        v786.pos += (v818.Unit * v787)
-                        v810 = true
+                    if not (v837.Magnitude <= v805.catch + v806) then
+                        v805.pos += (v837.Unit * v806)
+                        v829 = true
                     else
-                        local position = v803.Position
-                        v798 = v772[v785]
+                        local position = v822.Position
+                        v817 = v791[v804]
 
-                        if v798 then
-                            v772[v785] = nil
+                        if v817 then
+                            v791[v804] = nil
 
-                            if v798.mine and not Util.InFirstPerson() then
-                                Util.Sound("Knife_Ready", (position or v798.pos))
+                            if v817.mine and not Util.InFirstPerson() then
+                                Util.Sound("Knife_Ready", (position or v817.pos))
                             end
 
-                            v809 = true
+                            v828 = true
                         end
                     end
                 else
-                    v806 = true
+                    v825 = true
                 end
             else
-                v806 = true
+                v825 = true
             end
         end
 
-        if v806 then
-            pos2 = v786.pos
-            v800 = v772[v785]
+        if v825 then
+            pos2 = v805.pos
+            v819 = v791[v804]
 
-            if v800 then
-                v772[v785] = nil
+            if v819 then
+                v791[v804] = nil
 
                 if pos2 then
-                    local model = v800.model
+                    local model = v819.model
                     local cFrame3 = CFrame.new(pos2)
 
                     if model:IsA("Model") then
@@ -3602,129 +3715,129 @@ local function stepRings(deltaTime: number)
                         model.CFrame = cFrame3
                     end
 
-                    v807 = true
+                    v826 = true
                 else
-                    v808 = true
+                    v827 = true
                 end
             end
         end
 
-        if v807 then
+        if v826 then
             Util.Sound("Knife_Thunk", pos2)
-            v808 = true
+            v827 = true
         end
 
-        if v808 then
-            fadeOut(v800.model, 0.3, 1.2)
-            debris:AddItem(v800.model, 2)
+        if v827 then
+            fadeOut(v819.model, 0.3, 1.2)
+            debris:AddItem(v819.model, 2)
         end
 
-        if v809 then
-            v798.model:Destroy()
+        if v828 then
+            v817.model:Destroy()
         end
 
-        if v810 then
-            pos = v786.pos
-            view = v786.view
+        if v829 then
+            pos = v805.pos
+            view = v805.view
 
             if view then
                 camera = workspace.CurrentCamera
 
                 if not (timestamp < view.at) then
                     if view.t0 ~= 0 then
-                        v812 = true
+                        v831 = true
                     else
                         view.t0 = timestamp
-                        v786.spinT0 = timestamp
-                        v797 = v348
-                        v797 = v797 and v348()
-                        v811 = true
+                        v805.spinT0 = timestamp
+                        v816 = v348
+                        v816 = v816 and v348()
+                        v830 = true
                     end
                 else
-                    v802 = v786.pos - Vector3.new(0, 10000, 0)
-                    v813 = true
+                    v821 = v805.pos - Vector3.new(0, 10000, 0)
+                    v832 = true
                 end
             else
-                v802 = pos
-                v813 = true
+                v821 = pos
+                v832 = true
             end
         end
 
-        if v811 then
-            if v797 and camera then
+        if v830 then
+            if v816 and camera then
                 local cFrame2 = camera.CFrame
-                view.p0 = cFrame2:PointToObjectSpace(cFrame2.Position + ((v797 - cFrame2.Position) * 4))
+                view.p0 = cFrame2:PointToObjectSpace(cFrame2.Position + ((v816 - cFrame2.Position) * 4))
             end
 
-            v812 = true
+            v831 = true
         end
 
-        if v812 then
+        if v831 then
             clampedValue = math.clamp((timestamp - view.t0) / 0.12, 0, 1)
-            local v823 = 1 - (1 - clampedValue) * (1 - clampedValue)
+            local v842 = 1 - (1 - clampedValue) * (1 - clampedValue)
 
             if const p0 = view.p0 then
                 if camera then
                     cFrame = camera.CFrame
-                    local objectSpacePos = cFrame:PointToObjectSpace(v786.pos)
+                    local objectSpacePos = cFrame:PointToObjectSpace(v805.pos)
 
                     if not (objectSpacePos.Z < -0.05) then
-                        v802 = pos
+                        v821 = pos
                     elseif not (p0.Z < -0.05) then
-                        v802 = pos
+                        v821 = pos
                     else
-                        local v826 = -p0.Z
-                        local v827 = -objectSpacePos.Z
-                        v794 = v826 + (v827 - v826) * v823
-                        v795 = p0.X / v826 + (objectSpacePos.X / v827 - (p0.X / v826)) * v823
-                        v796 = p0.Y / v826 + (objectSpacePos.Y / v827 - (p0.Y / v826)) * v823
-                        v802 = cFrame:PointToWorldSpace((Vector3.new(v795 * v794, v796 * v794, -v794)))
+                        local v845 = -p0.Z
+                        local v846 = -objectSpacePos.Z
+                        v813 = v845 + (v846 - v845) * v842
+                        v814 = p0.X / v845 + (objectSpacePos.X / v846 - (p0.X / v845)) * v842
+                        v815 = p0.Y / v845 + (objectSpacePos.Y / v846 - (p0.Y / v845)) * v842
+                        v821 = cFrame:PointToWorldSpace((Vector3.new(v814 * v813, v815 * v813, -v813)))
                     end
                 else
-                    v802 = pos
+                    v821 = pos
                 end
             else
-                v802 = pos
+                v821 = pos
             end
 
             if 1 <= clampedValue then
-                v786.view = nil
+                v805.view = nil
             end
 
-            v813 = true
+            v832 = true
         end
 
-        if v813 then
-            v786.spinA = ((v786.spinA or 0) + math.min(deltaTime * 30, 0.3490658503988659)) % math.tau
-            cframe = CFrame.Angles(0, v786.spinA, 0)
+        if v832 then
+            v805.spinA = ((v805.spinA or 0) + math.min(deltaTime * 30, 0.3490658503988659)) % math.tau
+            cframe = CFrame.Angles(0, v805.spinA, 0)
 
-            if const view2 = v786.view then
+            if const view2 = v805.view then
                 if not (0 < view2.t0) then
-                    v814 = true
+                    v833 = true
                 else
                     rotationX = (1 - math.clamp((timestamp - view2.t0) / 0.12, 0, 1)) * 1.3089969389957472
-                    v815 = true
+                    v834 = true
                 end
             else
-                v814 = true
+                v833 = true
             end
         end
 
-        if v814 then
+        if v833 then
             rotationX = 0
-            v815 = true
+            v834 = true
         end
 
-        if v815 then
-            local vector3 = Vector3.new(v786.dir.X, 0, v786.dir.Z)
+        if v834 then
+            local vector3 = Vector3.new(v805.dir.X, 0, v805.dir.Z)
 
             if not (0 < rotationX) then
-                v816 = true
+                v835 = true
             elseif not (0.001 < vector3.Magnitude) then
-                v816 = true
+                v835 = true
             else
-                local model = v786.model
-                local cFrame4 = CFrame.lookAt(v802, v802 + vector3) * CFrame.Angles(rotationX, 0, 0) * cframe
+                local model = v805.model
+                local cFrame4 = CFrame.lookAt(v821, v821 + vector3) * CFrame.Angles(rotationX, 0, 0) * cframe
 
                 if model:IsA("Model") then
                     model:PivotTo(cFrame4)
@@ -3734,9 +3847,9 @@ local function stepRings(deltaTime: number)
             end
         end
 
-        if v816 then
-            local model = v786.model
-            local cFrame5 = CFrame.new(v802) * cframe
+        if v835 then
+            local model = v805.model
+            local cFrame5 = CFrame.new(v821) * cframe
 
             if model:IsA("Model") then
                 model:PivotTo(cFrame5)
@@ -3746,23 +3859,23 @@ local function stepRings(deltaTime: number)
         end
     end
 
-    if next(v772) == nil and heartbeatConnection then
+    if next(v791) == nil and heartbeatConnection then
         heartbeatConnection:Disconnect()
         heartbeatConnection = nil
     end
 end
 
-function v15.Chakram(key, pos: Vector3, a836, speed, range, catch, shooter)
+function v15.Chakram(key, pos: Vector3, a855, speed, range, catch, shooter)
     --[[
       name: Chakram
-      line: 2002
+      line: 2057
       upvalues:
         localPlayer (copy, index: 1)
         v15 (copy, index: 2)
         template (copy, index: 3)
         prep (copy, index: 4)
         fx2 (ref,  index: 5)
-        v772 (copy, index: 6)
+        v791 (copy, index: 6)
         v348 (ref,  index: 7)
         Util (copy, index: 8)
         v349 (ref,  index: 9)
@@ -3774,15 +3887,15 @@ function v15.Chakram(key, pos: Vector3, a836, speed, range, catch, shooter)
     local view
     local mine = shooter ~= nil and shooter == localPlayer.Character
     if not mine then
-        local v845 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - pos).Magnitude else 0
+        local v864 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - pos).Magnitude else 0
 
-        if v15.NEAR * 2 < v845 then
+        if v15.NEAR * 2 < v864 then
             return
         end
     end
 
-    if const v846 = template("Projectiles/Chakram") then
-        model = v846:Clone()
+    if const v865 = template("Projectiles/Chakram") then
+        model = v865:Clone()
     else
         model = Instance.new("Part")
         model.Size = Vector3.new(0.20000000298023224, 0.20000000298023224, 2)
@@ -3806,57 +3919,57 @@ function v15.Chakram(key, pos: Vector3, a836, speed, range, catch, shooter)
 
     model.Parent = fx2
 
-    if const v849 = v772[key] then
-        v849.model:Destroy()
+    if const v868 = v791[key] then
+        v868.model:Destroy()
     end
 
-    local v850 = {traveled = 0, back = false, model = model, shooter = shooter, pos = pos, dir = a836.Unit, speed = speed, range = range, catch = catch, born = os.clock(), mine = mine}
+    local v869 = {traveled = 0, back = false, model = model, shooter = shooter, pos = pos, dir = a855.Unit, speed = speed, range = range, catch = catch, born = os.clock(), mine = mine}
 
     if not mine or not v348 or not Util.InFirstPerson() then
         view = nil
     else
-        local v851 = {t0 = 0}
+        local v870 = {t0 = 0}
         local timestamp = os.clock()
-        local v853 = not v349 and 0 or v349()
-        v851.at = timestamp + math.clamp(v853, 0, 0.3)
-        view = v851
+        local v872 = not v349 and 0 or v349()
+        v870.at = timestamp + math.clamp(v872, 0, 0.3)
+        view = v870
     end
 
-    v850.view = view
-    v772[key] = v850
+    v869.view = view
+    v791[key] = v869
     heartbeatConnection = heartbeatConnection or runService.Heartbeat:Connect(stepRings)
 end
 
 function v15.ChakramTurn(key, pos)
     --[[
       name: ChakramTurn
-      line: 2038
+      line: 2093
       upvalues:
-        v772 (copy, index: 1)
+        v791 (copy, index: 1)
     ]]
-    if const v856 = v772[key] then
-        v856.back = true
+    if const v875 = v791[key] then
+        v875.back = true
 
-        if 3 < (v856.pos - pos).Magnitude then
-            v856.pos = pos
+        if 3 < (v875.pos - pos).Magnitude then
+            v875.pos = pos
         end
     end
 end
 
-function v15.ChakramEnd(key, a858, vector3: Vector3)
+function v15.ChakramEnd(key, a877, vector3: Vector3)
     --[[
       name: ChakramEnd
-      line: 2049
+      line: 2104
       upvalues:
         endRing (copy, index: 1)
     ]]
-    endRing(key, a858, vector3)
+    endRing(key, a877, vector3)
 end
 
-function v15.FirePatch(a860, a861, a862: number)
+function v15.FirePatch(a879, a880, a881: number)
     --[[
       name: FirePatch
-      line: 2055
+      line: 2110
       upvalues:
         v15 (copy, index: 1)
         Quality (copy, index: 2)
@@ -3864,19 +3977,19 @@ function v15.FirePatch(a860, a861, a862: number)
         debris (copy, index: 4)
         Util (copy, index: 5)
     ]]
-    local v864 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a860).Magnitude else 0
+    local v883 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a879).Magnitude else 0
 
-    if v15.NEAR * 1.5 < v864 then
+    if v15.NEAR * 1.5 < v883 then
         return
     end
 
-    local v865 = Quality.layers and 3 or 2
+    local v884 = Quality.layers and 3 or 2
 
-    for index = 1, v865 do
-        local v867 = ((index / v865) * math.pi) * 2 + math.random()
-        local v868 = index == 1 and 0 or a861 * (0.3 + (0.4 * math.random()))
-        local v869 = a860 + Vector3.new(math.cos(v867) * v868, 0.3, math.sin(v867) * v868)
-        local cFrame = CFrame.new(v869)
+    for index = 1, v884 do
+        local v886 = ((index / v884) * math.pi) * 2 + math.random()
+        local v887 = index == 1 and 0 or a880 * (0.3 + (0.4 * math.random()))
+        local v888 = a879 + Vector3.new(math.cos(v886) * v887, 0.3, math.sin(v886) * v887)
+        local cFrame = CFrame.new(v888)
         local color = Color3.new()
         local smoothPlastic = Enum.Material.SmoothPlastic
         local puffFx = Instance.new("Part")
@@ -3913,71 +4026,71 @@ function v15.FirePatch(a860, a861, a862: number)
         particleEmitter.Shape = Enum.ParticleEmitterShape.Box
         particleEmitter.Parent = puffFx
         task.delay(
-            a862,
+            a881,
             function()
                 --[[
-                  line: 2079
+                  line: 2134
                   upvalues:
                     particleEmitter (copy, index: 1)
                 ]]
                 particleEmitter.Enabled = false
             end
         )
-        debris:AddItem(puffFx, a862 + 1)
+        debris:AddItem(puffFx, a881 + 1)
     end
 
-    Util.Sound("FireBomb_Fuse", a860)
+    Util.Sound("FireBomb_Fuse", a879)
 end
 
-function v15.Wall(a876, a877, a878, a879)
+function v15.Wall(a895, a896, a897, a898)
     --[[
       name: Wall
-      line: 2088
+      line: 2143
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
     ]]
-    local v881 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a876).Magnitude else 0
+    local v900 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a895).Magnitude else 0
 
-    if v15.NEAR * 1.5 < v881 then
+    if v15.NEAR * 1.5 < v900 then
         return
     end
 
     local color3 = Color3.fromRGB(150, 108, 68)
 
-    if a877 == "Hit" then
-        Util.Sound("Impact_Wood", a876)
-        v15.Puff(a876, color3, 5, 0.5, 6, 0.4)
+    if a896 == "Hit" then
+        Util.Sound("Impact_Wood", a895)
+        v15.Puff(a895, color3, 5, 0.5, 6, 0.4)
 
         return
     end
 
-    local v883 = a876 - Vector3.new(0, (a879 / 2) - 0.3, 0)
+    local v902 = a895 - Vector3.new(0, (a898 / 2) - 0.3, 0)
 
-    if a877 == "Place" then
-        Util.Sound("Impact_Wood", a876)
-        Util.Sound("Trap_Set", a876)
-        v15.Puff(v883, Color3.fromRGB(170, 150, 120), 12, 1.1, 7, 0.6)
+    if a896 == "Place" then
+        Util.Sound("Impact_Wood", a895)
+        Util.Sound("Trap_Set", a895)
+        v15.Puff(v902, Color3.fromRGB(170, 150, 120), 12, 1.1, 7, 0.6)
 
         return
     end
 
-    Util.Sound("Impact_Wood", a876)
+    Util.Sound("Impact_Wood", a895)
 
-    if a877 == "Break" then
-        Util.Sound("Hit_Melee_Heavy", a876)
+    if a896 == "Break" then
+        Util.Sound("Hit_Melee_Heavy", a895)
     end
 
-    v15.Puff(v883, Color3.fromRGB(170, 150, 120), 10, 1.2, 6, 0.7)
+    v15.Puff(v902, Color3.fromRGB(170, 150, 120), 10, 1.2, 6, 0.7)
     local puff = v15.Puff
-    local v885 = a877 ~= "Break" and 8 or 16
-    puff(a876, color3, v885, 0.6, 11, 0.7)
+    local v904 = a896 ~= "Break" and 8 or 16
+    puff(a895, color3, v904, 0.6, 11, 0.7)
 end
 
-function v15.HealPool(a886, a887, a888: number)
+function v15.HealPool(a905, a906, a907: number)
     --[[
       name: HealPool
-      line: 2117
+      line: 2172
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
@@ -3987,35 +4100,35 @@ function v15.HealPool(a886, a887, a888: number)
         Quality (copy, index: 6)
     ]]
     local position, normal
-    local v892 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a886).Magnitude else 0
-    local v893 = v15.NEAR < v892
+    local v911 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - a905).Magnitude else 0
+    local v912 = v15.NEAR < v911
     local raycastParams = Util.WorldParams(Util.Targets())
 
-    if const raycastResult = workspace:Raycast(a886 + Vector3.new(0, 1.5, 0), Vector3.new(0, -(a887 + 1.5), 0), raycastParams) then
+    if const raycastResult = workspace:Raycast(a905 + Vector3.new(0, 1.5, 0), Vector3.new(0, -(a906 + 1.5), 0), raycastParams) then
         position = raycastResult.Position
         normal = raycastResult.Normal
     else
         position, normal = nil, nil
     end
 
-    local v896 = position or a886
-    Util.Sound("FireBomb_Shatter", v896)
-    v15.Burst("Heal_Health", CFrame.new(v896 + Vector3.new(0, 1, 0)), 1.6)
-    local v897 = normal or Vector3.new(0, 1, 0)
-    local cframe = CFrame.lookAt(v896 + (v897 * 0.12), v896 + (v897 * 1.12)) * CFrame.Angles(0, 1.5707963267948966, 0)
+    local v915 = position or a905
+    Util.Sound("FireBomb_Shatter", v915)
+    v15.Burst("Heal_Health", CFrame.new(v915 + Vector3.new(0, 1, 0)), 1.6)
+    local v916 = normal or Vector3.new(0, 1, 0)
+    local cframe = CFrame.lookAt(v915 + (v916 * 0.12), v915 + (v916 * 1.12)) * CFrame.Angles(0, 1.5707963267948966, 0)
 
-    local function disc(name: string, a901, color: Color3, a903: number, x: number)
+    local function disc(name: string, a920, color: Color3, a922: number, x: number)
         --[[
           name: disc
-          line: 2126
+          line: 2181
           upvalues:
             cframe (copy, index: 1)
             fx2 (ref,  index: 2)
             tweenService (copy, index: 3)
-            a888 (copy, index: 4)
+            a907 (copy, index: 4)
             debris (copy, index: 5)
         ]]
-        local size = Vector3.new(0.08, a901, a901)
+        local size = Vector3.new(0.08, a920, a920)
         local cFrame = cframe * CFrame.new(x, 0, 0)
         local smoothPlastic = Enum.Material.SmoothPlastic
         local part = Instance.new("Part")
@@ -4029,7 +4142,7 @@ function v15.HealPool(a886, a887, a888: number)
         part.CFrame = cFrame
         part.Color = color
         part.Material = smoothPlastic or Enum.Material.SmoothPlastic
-        part.Transparency = a903 or 0
+        part.Transparency = a922 or 0
 
         if const fx = workspace:FindFirstChild("FX") then
             fx2 = fx
@@ -4038,22 +4151,22 @@ function v15.HealPool(a886, a887, a888: number)
         part.Parent = fx2
         part.Shape = Enum.PartType.Cylinder
         local propertyTable = {Transparency = 1}
-        tweenService:Create(part, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, (math.max(0, a888 - 0.3))), propertyTable):Play()
-        debris:AddItem(part, a888 + 0.4)
+        tweenService:Create(part, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, (math.max(0, a907 - 0.3))), propertyTable):Play()
+        debris:AddItem(part, a907 + 0.4)
 
         return part
     end
 
-    disc("HealPoolRim", a887 * 2, Color3.fromRGB(58, 132, 70), 0.55, 0)
-    disc("HealPool", (a887 * 2) - 0.9, Color3.fromRGB(96, 178, 96), 0.72, 0.02)
+    disc("HealPoolRim", a906 * 2, Color3.fromRGB(58, 132, 70), 0.55, 0)
+    disc("HealPool", (a906 * 2) - 0.9, Color3.fromRGB(96, 178, 96), 0.72, 0.02)
 
-    if v893 then
+    if v912 then
         return
     end
 
-    local v911 = v896 + Vector3.new(0, 0.6000000238418579, 0)
-    local size = Vector3.new(a887 * 1.5, 0.4, a887 * 1.5)
-    local cFrame = CFrame.new(v911)
+    local v930 = v915 + Vector3.new(0, 0.6000000238418579, 0)
+    local size = Vector3.new(a906 * 1.5, 0.4, a906 * 1.5)
+    local cFrame = CFrame.new(v930)
     local color = Color3.new()
     local smoothPlastic = Enum.Material.SmoothPlastic
     local puffFx = Instance.new("Part")
@@ -4089,38 +4202,38 @@ function v15.HealPool(a886, a887, a888: number)
     particleEmitter.Rate = 34 * Quality.particleScale
     particleEmitter.Parent = puffFx
     task.delay(
-        a888,
+        a907,
         function()
             --[[
-              line: 2153
+              line: 2208
               upvalues:
                 particleEmitter (copy, index: 1)
             ]]
             particleEmitter.Enabled = false
         end
     )
-    debris:AddItem(puffFx, a888 + 1.5)
+    debris:AddItem(puffFx, a907 + 1.5)
 end
 
-local v919 = {}
-local v920 = {}
+local v938 = {}
+local v939 = {}
 local runServiceHeartbeatConnection = nil
 local color3 = Color3.fromRGB(122, 104, 84)
 
 local function caltropModel()
     --[[
       name: caltropModel
-      line: 2171
+      line: 2226
       upvalues:
         template (copy, index: 1)
         prep (copy, index: 2)
         fx2 (ref,  index: 3)
     ]]
-    if const v924 = template("Caltrop") then
-        local v925 = v924:Clone()
-        prep(v925)
+    if const v943 = template("Caltrop") then
+        local v944 = v943:Clone()
+        prep(v944)
 
-        return v925
+        return v944
     end
 
     local parent = Instance.new("Model")
@@ -4148,8 +4261,8 @@ local function caltropModel()
     root.Parent = parent
     parent.PrimaryPart = root
 
-    for v932, vector3 in {Vector3.new(0, 1, 0), Vector3.new(0.9399999976158142, -0.33000001311302185, 0), Vector3.new(-0.4699999988079071, -0.33000001311302185, 0.8199999928474426), Vector3.new(-0.4699999988079071, -0.33000001311302185, -0.8199999928474426)} do
-        local name = "Point" .. v932
+    for v951, vector3 in {Vector3.new(0, 1, 0), Vector3.new(0.9399999976158142, -0.33000001311302185, 0), Vector3.new(-0.4699999988079071, -0.33000001311302185, 0.8199999928474426), Vector3.new(-0.4699999988079071, -0.33000001311302185, -0.8199999928474426)} do
+        local name = "Point" .. v951
         local cFrame2 = CFrame.lookAt(root.Position + (vector3 * 0.18), root.Position + vector3)
         local color2 = Color3.fromRGB(86, 84, 82)
         local metal2 = Enum.Material.Metal
@@ -4180,78 +4293,78 @@ end
 local function stepCaltrops()
     --[[
       name: stepCaltrops
-      line: 2190
+      line: 2245
       upvalues:
-        v920 (copy, index: 1)
+        v939 (copy, index: 1)
         runServiceHeartbeatConnection (ref,  index: 2)
     ]]
     local timestamp = os.clock()
 
-    for index = #v920, 1, -1 do
-        local v943 = v920[index]
+    for index = #v939, 1, -1 do
+        local v962 = v939[index]
 
-        if v943.model.Parent then
-            local clampedValue = math.clamp((timestamp - v943.t0) / v943.dur, 0, 1)
+        if v962.model.Parent then
+            local clampedValue = math.clamp((timestamp - v962.t0) / v962.dur, 0, 1)
             local alpha = 1 - (1 - clampedValue) * (1 - clampedValue)
-            local v946 = v943.from:Lerp(v943.to.Position, alpha) + Vector3.new(0, ((v943.hop * 4) * clampedValue) * (1 - clampedValue), 0)
-            local v947 = 1 - alpha
-            local v948 = CFrame.new(v946) * v943.to.Rotation * CFrame.Angles(v943.tumble.X * v947, v943.tumble.Y * v947, v943.tumble.Z * v947)
-            v943.model:PivotTo(v948)
+            local v965 = v962.from:Lerp(v962.to.Position, alpha) + Vector3.new(0, ((v962.hop * 4) * clampedValue) * (1 - clampedValue), 0)
+            local v966 = 1 - alpha
+            local v967 = CFrame.new(v965) * v962.to.Rotation * CFrame.Angles(v962.tumble.X * v966, v962.tumble.Y * v966, v962.tumble.Z * v966)
+            v962.model:PivotTo(v967)
 
             if 1 <= clampedValue then
-                table.remove(v920, index)
+                table.remove(v939, index)
             end
         else
-            table.remove(v920, index)
+            table.remove(v939, index)
         end
     end
 
-    if #v920 == 0 and runServiceHeartbeatConnection then
+    if #v939 == 0 and runServiceHeartbeatConnection then
         runServiceHeartbeatConnection:Disconnect()
         runServiceHeartbeatConnection = nil
     end
 end
 
-local function caltropsGone(a950, a951: number)
+local function caltropsGone(a969, a970: number)
     --[[
       name: caltropsGone
-      line: 2214
+      line: 2269
       upvalues:
-        v919 (copy, index: 1)
+        v938 (copy, index: 1)
         tweenService (copy, index: 2)
         debris (copy, index: 3)
     ]]
-    local v952 = v919[a950]
-    if not v952 then
+    local v971 = v938[a969]
+    if not v971 then
         return
     end
 
-    v919[a950] = nil
+    v938[a969] = nil
 
-    for _, item in v952.items do
+    for _, item in v971.items do
         if item.Parent then
             local instances = item:IsA("BasePart") and {item} or item:GetDescendants()
 
             for _, instance in instances do
                 if instance:IsA("BasePart") then
-                    tweenService:Create(instance, TweenInfo.new(a951, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1, CFrame = instance.CFrame - Vector3.new(0, 0.25, 0)}):Play()
+                    tweenService:Create(instance, TweenInfo.new(a970, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1, CFrame = instance.CFrame - Vector3.new(0, 0.25, 0)}):Play()
                 elseif instance:IsA("SurfaceGui") then
                     instance.Enabled = false
                 end
             end
 
-            debris:AddItem(item, a951 + 0.1)
+            debris:AddItem(item, a970 + 0.1)
         end
     end
 end
 
-function v15.Caltrops(a958)
+function v15.Caltrops(a977)
     --[[
       name: Caltrops
-      line: 2239
+      line: 2294
       upvalues:
         v15 (copy, index: 1)
-        v919 (copy, index: 2)
+        v938 (copy, index: 2)
         caltropsGone (copy, index: 3)
         Util (copy, index: 4)
         fx2 (ref,  index: 5)
@@ -4259,47 +4372,47 @@ function v15.Caltrops(a958)
         color3 (copy, index: 7)
         Quality (copy, index: 8)
         caltropModel (copy, index: 9)
-        v920 (copy, index: 10)
+        v939 (copy, index: 10)
         runServiceHeartbeatConnection (ref,  index: 11)
         runService (copy, index: 12)
         stepCaltrops (copy, index: 13)
     ]]
-    local number = tonumber(a958.id)
-    local position = a958.position
+    local number = tonumber(a977.id)
+    local position = a977.position
 
     if not number or typeof(position) ~= "Vector3" then
         return
     end
 
-    local v961
+    local v980
     local magnitude
     local position2, normal
-    local number2 = tonumber(a958.radius) or 3.5
-    local number3 = tonumber(a958.duration) or 15
+    local number2 = tonumber(a977.radius) or 3.5
+    local number3 = tonumber(a977.duration) or 15
 
-    if typeof(a958.from) ~= "Vector3" then
-        v961 = position
+    if typeof(a977.from) ~= "Vector3" then
+        v980 = position
     else
-        v961 = a958.from
+        v980 = a977.from
     end
 
-    local random = Random.new((tonumber(a958.seed) or number))
+    local random = Random.new((tonumber(a977.seed) or number))
     magnitude = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
-    local v969 = v15.NEAR < magnitude
+    local v988 = v15.NEAR < magnitude
 
-    if v919[number] then
+    if v938[number] then
         caltropsGone(number, 0)
     end
 
     local items = {}
-    v919[number] = {items = items, token = number}
-    local attacker = a958.attacker
+    v938[number] = {items = items, token = number}
+    local attacker = a977.attacker
     local isEnemy = typeof(attacker) == "Instance" and Util.IsEnemy(attacker)
     local color32 = if isEnemy then Color3.fromRGB(196, 70, 64) else Color3.fromRGB(70, 132, 196)
-    local v974 = position + Vector3.new(0, 0.5, 0)
+    local v993 = position + Vector3.new(0, 0.5, 0)
     local raycastParams = Util.WorldParams(Util.Targets())
 
-    if const raycastResult = workspace:Raycast(v974 + Vector3.new(0, 1.5, 0), Vector3.new(0, -4.5, 0), raycastParams) then
+    if const raycastResult = workspace:Raycast(v993 + Vector3.new(0, 1.5, 0), Vector3.new(0, -4.5, 0), raycastParams) then
         position2 = raycastResult.Position
         normal = raycastResult.Normal
     else
@@ -4307,20 +4420,20 @@ function v15.Caltrops(a958)
     end
 
     local position3 = position2 or position
-    local v978 = normal or Vector3.new(0, 1, 0)
-    local cframe = CFrame.lookAt(position3 + (v978 * 0.06), position3 + (v978 * 1.06)) * CFrame.Angles(0, 1.5707963267948966, 0)
+    local v997 = normal or Vector3.new(0, 1, 0)
+    local cframe = CFrame.lookAt(position3 + (v997 * 0.06), position3 + (v997 * 1.06)) * CFrame.Angles(0, 1.5707963267948966, 0)
 
-    local function disc(name: string, a982, color: Color3, transparency: number, x: number)
+    local function disc(name: string, a1001, color: Color3, transparency: number, x: number)
         --[[
           name: disc
-          line: 2264
+          line: 2319
           upvalues:
             cframe (copy, index: 1)
             fx2 (ref,  index: 2)
             tweenService (copy, index: 3)
             items (copy, index: 4)
         ]]
-        local size = Vector3.new(0.05, a982, a982)
+        local size = Vector3.new(0.05, a1001, a1001)
         local cFrame = cframe * CFrame.new(x, 0, 0)
         local smoothPlastic = Enum.Material.SmoothPlastic
         local instance = Instance.new("Part")
@@ -4349,43 +4462,43 @@ function v15.Caltrops(a958)
 
     disc("CaltropsRing", number2 * 2, color32, 0.72, 0)
     disc("CaltropsDirt", (number2 * 2) - 0.5, color3, 0.82, 0.01)
-    local v992 = v969 and 10 or Quality.layers and 18 or 13
+    local v1011 = v988 and 10 or Quality.layers and 18 or 13
     local timestamp = os.clock()
 
-    for index = 1, v992 do
+    for index = 1, v1011 do
         local position4, normal2
-        local v997 = index * 2.39996 + random:NextNumber(-0.35, 0.35)
-        local v998 = number2 * 0.92 * math.sqrt((index - 0.4) / v992) * random:NextNumber(0.88, 1.04)
-        local v999 = position3 + Vector3.new(math.cos(v997) * v998, 0, math.sin(v997) * v998)
-        local v1000 = v999 + Vector3.new(0, 1, 0)
+        local v1016 = index * 2.39996 + random:NextNumber(-0.35, 0.35)
+        local v1017 = number2 * 0.92 * math.sqrt((index - 0.4) / v1011) * random:NextNumber(0.88, 1.04)
+        local v1018 = position3 + Vector3.new(math.cos(v1016) * v1017, 0, math.sin(v1016) * v1017)
+        local v1019 = v1018 + Vector3.new(0, 1, 0)
         local raycastParams2 = Util.WorldParams(Util.Targets())
 
-        if const raycastResult2 = workspace:Raycast(v1000 + Vector3.new(0, 1.5, 0), Vector3.new(0, -4.5, 0), raycastParams2) then
+        if const raycastResult2 = workspace:Raycast(v1019 + Vector3.new(0, 1.5, 0), Vector3.new(0, -4.5, 0), raycastParams2) then
             position4 = raycastResult2.Position
             normal2 = raycastResult2.Normal
         else
             position4, normal2 = nil, nil
         end
 
-        local v1003 = position4 or v999
-        local v1004 = normal2 or v978
-        local v1005 = random:NextNumber(0, math.tau)
-        local vector3 = Vector3.new(math.cos(v1005), 0, (math.sin(v1005)))
-        local v1007 = vector3 - v1004 * vector3:Dot(v1004)
+        local v1022 = position4 or v1018
+        local v1023 = normal2 or v997
+        local v1024 = random:NextNumber(0, math.tau)
+        local vector3 = Vector3.new(math.cos(v1024), 0, (math.sin(v1024)))
+        local v1026 = vector3 - v1023 * vector3:Dot(v1023)
 
-        if v1007.Magnitude < 0.05 then
-            v1007 = Vector3.new(1, 0, 0)
+        if v1026.Magnitude < 0.05 then
+            v1026 = Vector3.new(1, 0, 0)
         end
 
-        local to = CFrame.lookAt(v1003, v1003 + v1007.Unit, v1004) * CFrame.Angles(0, 0, (math.rad((random:NextNumber(-8, 8)))))
+        local to = CFrame.lookAt(v1022, v1022 + v1026.Unit, v1023) * CFrame.Angles(0, 0, (math.rad((random:NextNumber(-8, 8)))))
         local model = caltropModel()
-        local v1010 = random:NextNumber(0.9, 1.12)
+        local v1029 = random:NextNumber(0.9, 1.12)
 
-        if model:IsA("Model") and v1010 ~= 1 then
-            model:ScaleTo(v1010)
+        if model:IsA("Model") and v1029 ~= 1 then
+            model:ScaleTo(v1029)
         end
 
-        model:PivotTo(CFrame.new(v961) * to.Rotation)
+        model:PivotTo(CFrame.new(v980) * to.Rotation)
 
         if const fx = workspace:FindFirstChild("FX") then
             fx2 = fx
@@ -4394,33 +4507,33 @@ function v15.Caltrops(a958)
         model.Parent = fx2
         table.insert(items, model)
 
-        if v969 then
+        if v988 then
             model:PivotTo(to)
         else
-            table.insert(v920, {model = model, from = v961, to = to, t0 = timestamp + random:NextNumber(0, 0.03), dur = 0.14 + (0.16 * (v998 / math.max(number2, 0.1))) + random:NextNumber(0, 0.04), hop = 0.5 + random:NextNumber(0, 0.9), tumble = Vector3.new(random:NextNumber(-7, 7), random:NextNumber(-5, 5), random:NextNumber(-7, 7))})
+            table.insert(v939, {model = model, from = v980, to = to, t0 = timestamp + random:NextNumber(0, 0.03), dur = 0.14 + (0.16 * (v1017 / math.max(number2, 0.1))) + random:NextNumber(0, 0.04), hop = 0.5 + random:NextNumber(0, 0.9), tumble = Vector3.new(random:NextNumber(-7, 7), random:NextNumber(-5, 5), random:NextNumber(-7, 7))})
         end
     end
 
-    if not v969 then
+    if not v988 then
         runServiceHeartbeatConnection = runServiceHeartbeatConnection or runService.Heartbeat:Connect(stepCaltrops)
-        Util.Sound("Caltrops_Scatter", v961)
-        v15.Puff(v961, Color3.fromRGB(150, 132, 108), 7, 0.7, 7, 0.45)
+        Util.Sound("Caltrops_Scatter", v980)
+        v15.Puff(v980, Color3.fromRGB(150, 132, 108), 7, 0.7, 7, 0.45)
 
         task.delay(
             0.22,
             function()
                 --[[
-                  line: 2317
+                  line: 2372
                   upvalues:
-                    v919 (copy, index: 1)
+                    v938 (copy, index: 1)
                     number (copy, index: 2)
                     number (copy, index: 3)
                     v15 (copy, index: 4)
                     position3 (copy, index: 5)
-                    v978 (copy, index: 6)
+                    v997 (copy, index: 6)
                 ]]
-                if v919[number] and v919[number].token == number then
-                    v15.Puff(position3 + (v978 * 0.3), Color3.fromRGB(150, 132, 108), 9, 1.1, 4, 0.55)
+                if v938[number] and v938[number].token == number then
+                    v15.Puff(position3 + (v997 * 0.3), Color3.fromRGB(150, 132, 108), 9, 1.1, 4, 0.55)
                 end
             end
         )
@@ -4430,85 +4543,85 @@ function v15.Caltrops(a958)
         number3,
         function()
             --[[
-              line: 2323
+              line: 2378
               upvalues:
-                v919 (copy, index: 1)
+                v938 (copy, index: 1)
                 number (copy, index: 2)
                 number (copy, index: 3)
                 caltropsGone (copy, index: 4)
             ]]
-            local v1012 = v919[number]
+            local v1031 = v938[number]
 
-            if v1012 and v1012.token == number then
+            if v1031 and v1031.token == number then
                 caltropsGone(number, 0.45)
             end
         end
     )
 end
 
-function v15.CaltropsEnd(a1013)
+function v15.CaltropsEnd(a1032)
     --[[
       name: CaltropsEnd
-      line: 2331
+      line: 2386
       upvalues:
         caltropsGone (copy, index: 1)
     ]]
-    caltropsGone(a1013, 0.35)
+    caltropsGone(a1032, 0.35)
 end
 
-function v15.CaltropStep(a1014)
+function v15.CaltropStep(a1033)
     --[[
       name: CaltropStep
-      line: 2336
+      line: 2391
       upvalues:
         Util (copy, index: 1)
         v15 (copy, index: 2)
     ]]
-    local v1015 = Util.Drawn(a1014)
-    local v1016 = if v1015 and v1015:IsA("Model") then v1015 else a1014
-    local v1017 = v1016:FindFirstChild("RightFoot")
-        or v1016:FindFirstChild("LeftFoot")
-        or v1016:FindFirstChild("HumanoidRootPart")
+    local v1034 = Util.Drawn(a1033)
+    local v1035 = if v1034 and v1034:IsA("Model") then v1034 else a1033
+    local v1036 = v1035:FindFirstChild("RightFoot")
+        or v1035:FindFirstChild("LeftFoot")
+        or v1035:FindFirstChild("HumanoidRootPart")
 
-    if v1017 and v1017:IsA("BasePart") then
-        Util.Sound("Caltrops_Step", v1017)
-        local position = v1017.Position
-        local v1020 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
+    if v1036 and v1036:IsA("BasePart") then
+        Util.Sound("Caltrops_Step", v1036)
+        local position = v1036.Position
+        local v1039 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - position).Magnitude else 0
 
-        if v1020 <= v15.NEAR then
-            v15.Burst("Block_Spark", CFrame.new(v1017.Position - Vector3.new(0, 0.30000001192092896, 0)), 0.45, Color3.fromRGB(196, 150, 110))
+        if v1039 <= v15.NEAR then
+            v15.Burst("Block_Spark", CFrame.new(v1036.Position - Vector3.new(0, 0.30000001192092896, 0)), 0.45, Color3.fromRGB(196, 150, 110))
         end
     end
 end
 
-function v15.Death(vector3: Vector3, a1022, a1023, a1024)
+function v15.Death(vector3: Vector3, a1041, a1042, a1043)
     --[[
       name: Death
-      line: 2349
+      line: 2404
       upvalues:
         v15 (copy, index: 1)
         Util (copy, index: 2)
     ]]
     v15.Burst("Death_Burst", CFrame.new(vector3))
     Util.Sound("Death_Poof", vector3)
-    v15.KillFlourish(vector3, a1023, a1022 == true, a1024 == true)
+    v15.KillFlourish(vector3, a1042, a1041 == true, a1043 == true)
 
-    if a1022 then
+    if a1041 then
         Util.Shake(0.5, 0.25)
     end
 end
 
-local function fling(vector3: Vector3, a1027, a1028: number, a1029: number, a1030: number, a1031: boolean)
+local function fling(vector3: Vector3, a1046, a1047: number, a1048: number, a1049: number, a1050: boolean)
     --[[
       name: fling
-      line: 2363
+      line: 2418
       upvalues:
         fx2 (ref,  index: 1)
         runService (copy, index: 2)
     ]]
-    local v1032 = {}
+    local v1051 = {}
 
-    for v1033, part in a1027 do
+    for v1052, part in a1046 do
         local vector32
         local vector33 = Vector3.new(math.random() - 0.5, 0, math.random() - 0.5)
 
@@ -4518,7 +4631,7 @@ local function fling(vector3: Vector3, a1027, a1028: number, a1029: number, a103
             vector32 = vector33.Unit
         end
 
-        v1032[v1033] = (vector32 * a1028) * (0.6 + (math.random() * 0.6)) + Vector3.new(0, a1029 * (0.7 + (math.random() * 0.6)), 0)
+        v1051[v1052] = (vector32 * a1047) * (0.6 + (math.random() * 0.6)) + Vector3.new(0, a1048 * (0.7 + (math.random() * 0.6)), 0)
         part.CFrame = CFrame.new(vector3) * CFrame.Angles(math.random() * 6, math.random() * 6, math.random() * 6)
 
         if const fx = workspace:FindFirstChild("FX") then
@@ -4534,56 +4647,56 @@ local function fling(vector3: Vector3, a1027, a1028: number, a1029: number, a103
     renderSteppedConnection = runService.RenderStepped:Connect(
         function()
             --[[
-              line: 2374
+              line: 2429
               upvalues:
                 timestamp (copy, index: 1)
-                a1030 (copy, index: 2)
+                a1049 (copy, index: 2)
                 renderSteppedConnection (ref,  index: 3)
-                a1027 (copy, index: 4)
+                a1046 (copy, index: 4)
                 vector3 (copy, index: 5)
-                v1032 (copy, index: 6)
-                a1031 (copy, index: 7)
+                v1051 (copy, index: 6)
+                a1050 (copy, index: 7)
             ]]
             local elapsedTime = os.clock() - timestamp
 
-            if a1030 <= elapsedTime then
+            if a1049 <= elapsedTime then
                 renderSteppedConnection:Disconnect()
 
-                for _, part in a1027 do
+                for _, part in a1046 do
                     part:Destroy()
                 end
 
                 return
             end
 
-            local v1043 = elapsedTime / a1030
+            local v1062 = elapsedTime / a1049
 
-            for v1044, part in a1027 do
+            for v1063, part in a1046 do
                 local cframe
-                local v1047 = vector3 + (v1032[v1044] * elapsedTime) + Vector3.new(0, (-30 * elapsedTime) * elapsedTime, 0)
+                local v1066 = vector3 + (v1051[v1063] * elapsedTime) + Vector3.new(0, (-30 * elapsedTime) * elapsedTime, 0)
 
-                if a1031 then
-                    cframe = CFrame.Angles((elapsedTime * 9) + v1044, elapsedTime * 7, 0)
+                if a1050 then
+                    cframe = CFrame.Angles((elapsedTime * 9) + v1063, elapsedTime * 7, 0)
                 else
                     cframe = part.CFrame.Rotation
                 end
 
-                part.CFrame = CFrame.new(v1047) * cframe
-                part.Transparency = math.clamp((v1043 - 0.5) / 0.5, 0, 1)
+                part.CFrame = CFrame.new(v1066) * cframe
+                part.Transparency = math.clamp((v1062 - 0.5) / 0.5, 0, 1)
             end
         end
     )
 end
 
-local v1048 = {Bow = "feathers", Crossbow = "feathers", Javelin = "feathers", Knives = "feathers", Musket = "powder", Pistol = "powder", Blunderbuss = "powder", Axe = "stars", Club = "stars", Fists = "stars", Gauntlets = "stars", Hatchets = "stars", Sword = "slash", Dagger = "slash", Spear = "slash", Scythe = "slash", Katana = "slash", Sling = "chips", Bomb = "embers", Trap = "sparks"}
+local v1067 = {Bow = "feathers", Crossbow = "feathers", Javelin = "feathers", Knives = "feathers", Musket = "powder", Pistol = "powder", Blunderbuss = "powder", Axe = "stars", Club = "stars", Fists = "stars", Gauntlets = "stars", Hatchets = "stars", Sword = "slash", Dagger = "slash", Spear = "slash", Scythe = "slash", Katana = "slash", Sling = "chips", Bomb = "embers", Trap = "sparks"}
 
-function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
+function v15.KillFlourish(vector3: Vector3, a1069, a1070, a1071)
     --[[
       name: KillFlourish
-      line: 2401
+      line: 2456
       upvalues:
         v15 (copy, index: 1)
-        v1048 (copy, index: 2)
+        v1067 (copy, index: 2)
         Combat (copy, index: 3)
         fx2 (ref,  index: 4)
         fling (copy, index: 5)
@@ -4593,22 +4706,22 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
         tweenService (copy, index: 9)
         debris (copy, index: 10)
     ]]
-    local v1054 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - vector3).Magnitude else 0
+    local v1073 = if const camera = workspace.CurrentCamera then (camera.CFrame.Position - vector3).Magnitude else 0
 
-    if v15.NEAR < v1054 then
+    if v15.NEAR < v1073 then
         return
     end
 
-    local v1055 = v1048[Combat.Kind(a1050) or ""] or "none"
+    local v1074 = v1067[Combat.Kind(a1069) or ""] or "none"
     local vector32 = vector3 + Vector3.new(0, 1.5, 0)
-    local v1057 = a1051 and 1.25 or 1
+    local v1076 = a1070 and 1.25 or 1
 
-    if v1055 == "feathers" then
-        local v1058 = {}
+    if v1074 == "feathers" then
+        local v1077 = {}
 
         for index = 1, 7 do
             local color = if index % 3 == 0 then Color3.fromRGB(220, 208, 186) else Color3.fromRGB(178, 58, 44)
-            local size = Vector3.new(0.05999999865889549, 0.699999988079071, 0.2199999988079071) * v1057
+            local size = Vector3.new(0.05999999865889549, 0.699999988079071, 0.2199999988079071) * v1076
             local cFrame = CFrame.new(vector32)
             local smoothPlastic = Enum.Material.SmoothPlastic
             local killFeather = Instance.new("Part")
@@ -4629,20 +4742,20 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
             end
 
             killFeather.Parent = fx2
-            table.insert(v1058, killFeather)
+            table.insert(v1077, killFeather)
         end
 
-        fling(vector32, v1058, 9, 10, 0.9, true)
+        fling(vector32, v1077, 9, 10, 0.9, true)
         Util.Sound("Arrow_Flesh", vector3, {Volume = 0.6, PlaybackSpeed = 0.8})
-    elseif v1055 == "powder" then
-        v15.Puff(vector32, Color3.fromRGB(70, 64, 60), 14, v1057 * 1.6, 14, 1.1)
-        v15.Burst("Impact_Sparks", CFrame.new(vector32), v1057 * 1.3, Color3.fromRGB(255, 150, 60), true)
-        groundDecal(vector3 - Vector3.new(0, 2.799999952316284, 0), Vector3.new(0, 1, 0), "rbxassetid://10871117278", Color3.fromRGB(60, 50, 44), 2, v1057 * 9, 0.3, 0.3)
-    elseif v1055 == "stars" then
-        local v1066 = {}
+    elseif v1074 == "powder" then
+        v15.Puff(vector32, Color3.fromRGB(70, 64, 60), 14, v1076 * 1.6, 14, 1.1)
+        v15.Burst("Impact_Sparks", CFrame.new(vector32), v1076 * 1.3, Color3.fromRGB(255, 150, 60), true)
+        groundDecal(vector3 - Vector3.new(0, 2.799999952316284, 0), Vector3.new(0, 1, 0), "rbxassetid://10871117278", Color3.fromRGB(60, 50, 44), 2, v1076 * 9, 0.3, 0.3)
+    elseif v1074 == "stars" then
+        local v1085 = {}
 
         for _ = 1, 4 do
-            local size = Vector3.new(0.5, 0.5, 0.11999999731779099) * v1057
+            local size = Vector3.new(0.5, 0.5, 0.11999999731779099) * v1076
             local cFrame = CFrame.new(vector32)
             local color = Color3.fromRGB(250, 205, 70)
             local smoothPlastic = Enum.Material.SmoothPlastic
@@ -4665,7 +4778,7 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
 
             bonkStar.Parent = fx2
             bonkStar.Shape = Enum.PartType.Block
-            table.insert(v1066, bonkStar)
+            table.insert(v1085, bonkStar)
         end
 
         local vector33 = vector3 + Vector3.new(0, 2.5999999046325684, 0)
@@ -4675,11 +4788,11 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
         renderSteppedConnection = runService.RenderStepped:Connect(
             function()
                 --[[
-                  line: 2431
+                  line: 2486
                   upvalues:
                     timestamp (copy, index: 1)
                     renderSteppedConnection (ref,  index: 2)
-                    v1066 (copy, index: 3)
+                    v1085 (copy, index: 3)
                     vector33 (copy, index: 4)
                 ]]
                 local elapsedTime = os.clock() - timestamp
@@ -4687,25 +4800,25 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
                 if 0.9 < elapsedTime then
                     renderSteppedConnection:Disconnect()
 
-                    for _, part in v1066 do
+                    for _, part in v1085 do
                         part:Destroy()
                     end
 
                     return
                 end
 
-                for v1080, part in v1066 do
-                    local v1082 = elapsedTime * 9 + (v1080 * math.pi) / 2
-                    part.CFrame = CFrame.new(vector33 + Vector3.new(math.cos(v1082) * 1.3, (math.sin((elapsedTime * 12) + v1080) * 0.15) + 0.2, math.sin(v1082) * 1.3)) * CFrame.Angles(0, 0, v1082 * 2)
+                for v1099, part in v1085 do
+                    local v1101 = elapsedTime * 9 + (v1099 * math.pi) / 2
+                    part.CFrame = CFrame.new(vector33 + Vector3.new(math.cos(v1101) * 1.3, (math.sin((elapsedTime * 12) + v1099) * 0.15) + 0.2, math.sin(v1101) * 1.3)) * CFrame.Angles(0, 0, v1101 * 2)
                     part.Transparency = math.clamp((elapsedTime - 0.6) / 0.3, 0, 1)
                 end
             end
         )
 
         Util.Sound("Hit_Punch", vector3, {PlaybackSpeed = 0.75})
-    elseif v1055 == "slash" then
+    elseif v1074 == "slash" then
         for index = -1, 1, 2 do
-            local size = Vector3.new(0.25, v1057 * 4.5, 0.1)
+            local size = Vector3.new(0.25, v1076 * 4.5, 0.1)
             local cFrame = CFrame.lookAt(vector32, workspace.CurrentCamera.CFrame.Position) * CFrame.Angles(0, 0, (math.rad(index * 40)))
             local color = Color3.fromRGB(215, 70, 50)
             local smoothPlastic = Enum.Material.SmoothPlastic
@@ -4729,15 +4842,15 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
             killSlash.Parent = fx2
             killSlash.Transparency = 0.1
             local tweenInfo = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-            local propertyTable = {Transparency = 1, Size = Vector3.new(0.05, v1057 * 6, 0.1)}
+            local propertyTable = {Transparency = 1, Size = Vector3.new(0.05, v1076 * 6, 0.1)}
             tweenService:Create(killSlash, tweenInfo, propertyTable):Play()
             debris:AddItem(killSlash, 0.4)
         end
-    elseif v1055 == "chips" then
-        local v1092 = {}
+    elseif v1074 == "chips" then
+        local v1111 = {}
 
         for _ = 1, 6 do
-            local size = Vector3.new(0.30000001192092896, 0.30000001192092896, 0.30000001192092896) * v1057
+            local size = Vector3.new(0.30000001192092896, 0.30000001192092896, 0.30000001192092896) * v1076
             local cFrame = CFrame.new(vector32)
             local color = Color3.fromRGB(128, 124, 118)
             local slate = Enum.Material.Slate
@@ -4759,17 +4872,17 @@ function v15.KillFlourish(vector3: Vector3, a1050, a1051, a1052)
             end
 
             killChip.Parent = fx2
-            table.insert(v1092, killChip)
+            table.insert(v1111, killChip)
         end
 
-        fling(vector32, v1092, 8, 9, 0.8, true)
-    elseif v1055 == "embers" then
-        v15.Burst("Impact_Sparks", CFrame.new(vector32), v1057 * 1.5, Color3.fromRGB(255, 140, 50), true)
-    elseif v1055 == "sparks" then
-        v15.Burst("Impact_Sparks", CFrame.new(vector3), v1057 * 1.2)
+        fling(vector32, v1111, 8, 9, 0.8, true)
+    elseif v1074 == "embers" then
+        v15.Burst("Impact_Sparks", CFrame.new(vector32), v1076 * 1.5, Color3.fromRGB(255, 140, 50), true)
+    elseif v1074 == "sparks" then
+        v15.Burst("Impact_Sparks", CFrame.new(vector3), v1076 * 1.2)
     end
 
-    if a1052 then
+    if a1071 then
         v15.CritStar(vector3 + Vector3.new(0, 1.5, 0))
     end
 end
@@ -4779,32 +4892,32 @@ local part2 = nil
 local attachment = nil
 local attachment2 = nil
 
-local function beamProjectile(vector3: Vector3, a1106, a1107, a1108: number)
+local function beamProjectile(vector3: Vector3, a1125, a1126, a1127: number)
     --[[
       name: beamProjectile
-      line: 2477
+      line: 2532
     ]]
-    local v1109 = ((vector3 * 0.5) * a1108) * a1108 + (a1106 * a1108) + a1107
-    local v1110 = v1109 - ((vector3 * a1108) * a1108 + (a1106 * a1108)) / 3
-    local v1111 = ((((vector3 * 0.125) * a1108) * a1108 + ((a1106 * 0.5) * a1108)) + a1107 - ((a1107 + v1109) * 0.125)) / 0.375 - v1110
-    local magnitude = (v1111 - a1107).Magnitude
-    local magnitude2 = (v1110 - v1109).Magnitude
-    local unit = (a1107 - v1109).Unit
-    local unit2 = (v1111 - a1107).Unit
+    local v1128 = ((vector3 * 0.5) * a1127) * a1127 + (a1125 * a1127) + a1126
+    local v1129 = v1128 - ((vector3 * a1127) * a1127 + (a1125 * a1127)) / 3
+    local v1130 = ((((vector3 * 0.125) * a1127) * a1127 + ((a1125 * 0.5) * a1127)) + a1126 - ((a1126 + v1128) * 0.125)) / 0.375 - v1129
+    local magnitude = (v1130 - a1126).Magnitude
+    local magnitude2 = (v1129 - v1128).Magnitude
+    local unit = (a1126 - v1128).Unit
+    local unit2 = (v1130 - a1126).Unit
     local unit3 = unit2:Cross(unit).Unit
-    local unit4 = (v1110 - v1109).Unit
+    local unit4 = (v1129 - v1128).Unit
     local unit5 = unit4:Cross(unit).Unit
     local unit6 = unit3:Cross(unit2).Unit
-    local v1120 = CFrame.fromMatrix(a1107, unit2, unit3, unit6)
-    local v1121 = CFrame.fromMatrix(v1109, unit4, unit5, unit6)
+    local v1139 = CFrame.fromMatrix(a1126, unit2, unit3, unit6)
+    local v1140 = CFrame.fromMatrix(v1128, unit4, unit5, unit6)
 
-    return magnitude, -magnitude2, v1120, v1121
+    return magnitude, -magnitude2, v1139, v1140
 end
 
-function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
+function v15.Trajectory(a1141, a1142, a1143, a1144, a1145)
     --[[
       name: Trajectory
-      line: 2495
+      line: 2550
       upvalues:
         beam (ref,  index: 1)
         part2 (ref,  index: 2)
@@ -4815,9 +4928,9 @@ function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
         Util (copy, index: 7)
         beamProjectile (copy, index: 8)
     ]]
-    if a1122 and a1123 and a1124 then
+    if a1141 and a1142 and a1143 then
         local position
-        local success, v1129, v1130, raycastResult
+        local success, v1148, v1149, raycastResult
         local curveSize0, curveSize1, worldCFrame, worldCFrame2
 
         if not beam then
@@ -4864,25 +4977,25 @@ function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
             attachment2 = combatTrajB
         end
 
-        local ballistics2 = ballistics.new(a1122, a1123, a1124, 0)
+        local ballistics2 = ballistics.new(a1141, a1142, a1143, 0)
         local raycastParams = Util.WorldParams(Util.Teammates())
-        local v1143 = 3
+        local v1162 = 3
         local total = 0
         position = nil
 
         for _ = 1, 90 do
-            v1129, v1130 = ballistics.Advance(ballistics2, 0.03333333333333333)
+            v1148, v1149 = ballistics.Advance(ballistics2, 0.03333333333333333)
             total += 0.03333333333333333
-            raycastResult = workspace:Raycast(v1129, v1130, raycastParams)
+            raycastResult = workspace:Raycast(v1148, v1149, raycastParams)
 
             if raycastResult then
-                v1143 = total - 0.03333333333333333 * (1 - ((raycastResult.Position - v1129).Magnitude / math.max(0.001, v1130.Magnitude)))
+                v1162 = total - 0.03333333333333333 * (1 - ((raycastResult.Position - v1148).Magnitude / math.max(0.001, v1149.Magnitude)))
                 position = raycastResult.Position
                 break
             end
         end
 
-        success, curveSize0, curveSize1, worldCFrame, worldCFrame2 = pcall(beamProjectile, Vector3.new(0, -a1124, 0), a1123, a1122, (math.max(0.05, v1143)))
+        success, curveSize0, curveSize1, worldCFrame, worldCFrame2 = pcall(beamProjectile, Vector3.new(0, -a1143, 0), a1142, a1141, (math.max(0.05, v1162)))
         local beam3 = beam
 
         if not success then
@@ -4896,8 +5009,8 @@ function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
         beam3.CurveSize0 = curveSize0
         beam3.CurveSize1 = curveSize1
         local newColorSequence = ColorSequence.new
-        local v1149 = a1125 or Color3.fromRGB(255, 190, 90)
-        beam3.Color = newColorSequence(v1149)
+        local v1168 = a1144 or Color3.fromRGB(255, 190, 90)
+        beam3.Color = newColorSequence(v1168)
         beam3.Enabled = true
 
         if const part = part2 then
@@ -4910,9 +5023,9 @@ function v15.Trajectory(a1122, a1123, a1124, a1125, a1126)
             end
 
             if position then
-                local v1152 = a1126 or 3
-                part.Size = Vector3.new(0.12, v1152, v1152)
-                local color = a1125 or Color3.fromRGB(255, 190, 90)
+                local v1171 = a1145 or 3
+                part.Size = Vector3.new(0.12, v1171, v1171)
+                local color = a1144 or Color3.fromRGB(255, 190, 90)
                 part.Color = color
                 part.Transparency = 0.5
                 part.CFrame = CFrame.new(position + Vector3.new(0, 0.07999999821186066, 0)) * CFrame.Angles(0, 0, 1.5707963267948966)

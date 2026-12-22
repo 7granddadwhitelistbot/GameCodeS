@@ -1,0 +1,46 @@
+local v1 = {
+    grip = {push = {0, 0.012, 0.01, -1.8, 0.8, -2}},
+    sights = {push = {0.004, -0.008, 0.02, 0.9, -0.5, 1.6}},
+    cock = {gun = true, push = {0, 0.004, 0.006, 0.9, -0.5, 1.6}},
+    half = {gun = true, push = {0, 0.003, 0.004, 0.6, -0.3, 1}},
+    prime = {gun = true, push = {0, -0.004, 0, -0.8, 0, 1.2}},
+    pour = {push = {0.006, 0.01, 0, 1.6, 0.6, -2.4}},
+    ram = {push = {0, -0.03, 0.006, -3.6, 0, 1.4}},
+    seat = {push = {0, -0.012, 0.01, -1.6, 0.4, -1}},
+    latch = {push = {0, -0.02, -0.03, -3.4, 0.8, 2.4}},
+    bolt = {gun = true, push = {0, 0.008, -0.012, 1.2, 0, -1}},
+    heft = {push = {0, -0.02, 0, -2.4, 0, 1.8}},
+    swung = {push = {-0.016, -0.01, 0, 0, 2.5, 6.5}},
+    flick = {push = {0.02, 0.01, 0, 1.5, -3, -9}},
+    blow = {push = {0.05, 0.05, 0.16, 12, -5, -8}},
+    block = {push = {-0.03, -0.04, 0.12, 6, 3, -6}},
+    hurt = {push = {0.02, -0.03, 0.05, 4, -2, 5}},
+    twang = {gun = true, push = {0, 0.01, -0.02, 2, 0, -2}},
+    tear = {push = {0.02, 0.012, 0, -4, -3, -7}},
+    laid = {push = {0, -0.014, 0, -0.8, 0, 0.8}},
+    tight = {push = {-0.02, -0.01, 0.02, 0, -2, -6}},
+    bite = {push = {0, -0.01, -0.01, -1.4, 0, 1}}
+}
+return table.freeze(
+    {
+        SHRINK = 0.3,
+        FOV = 80,
+        HANDS = table.freeze({WEAPON_SCALE = 0.7, CONVERGE = 40, ARM_SCALE = 0.5, LOWER = -1.15, STRETCH = 0.97, AROUND = {-0.05, -0.06, -0.03}, SUPPORT = table.freeze({WRIST = {-0.55, -0.75, 0.35}, PALM = {1, 0.6, 0}}), SHOULDER = {0.42, -0.85, -0.12}, SHOULDER_HELD = {0.5, -1.7, -0.15}, ELBOW = {0.5, -1, 0.15}, BELT = {-0.28, -1.05, -0.5}}),
+        FEEL = table.freeze({hand = {hz = {7, 6.6, 7.4, 5.8, 5.1, 4.5}, damping = {0.7, 0.62, 0.7, 0.58, 0.55, 0.48}}, sway = {hz = {2.6, 3.1, 3.3, 2.9, 2.4, 2}, damping = {0.48, 0.46, 0.55, 0.42, 0.4, 0.36}}, arm = {hz = {2.8, 3.2, 3.7, 3.4, 2.8, 2.3}, damping = {0.5, 0.48, 0.6, 0.46, 0.4, 0.36}}, gun = {hz = {9, 11, 18, 9.5, 8, 6.5}, damping = {0.5, 0.45, 0.55, 0.5, 0.42, 0.38}}}),
+        KNOCKS = table.freeze(v1),
+        SWAY = table.freeze({HALF = 130, ROLL = 7.5, STRAFE = 0.003, STRAFE_ROLL = 0.22, STRAFE_YAW = 0.09, FALL = 0.0035, FALL_MAX = 30, AIM_SHARE = 0.13, CROUCH_SHARE = 0.65, MOST = 40, AT = {0.075, 0.055}, TURN = {6, 7.5}, HITCH = {0.003, 0.0034, 0.13, 0.2}}),
+        STEP = table.freeze({WALK = 16, MOST = 1.4, LEFT = 0.74, NOISE = 0.22, SIDE = 0.014, ROLL = 0.7, RATE = 7, HEEL = {0.01, -0.03, 0.008, -1.1, 0.5, 1.2}}),
+        LAND = table.freeze({AT = 0.0052, AT_MAX = 0.18, TURN = 0.3, TURN_MAX = 11, ROLL = 2.5}),
+        JUMP = table.freeze({0, -0.03, 0.01, 2.5, 0, 1}),
+        CROUCH = table.freeze({0.008, 0.055, 0, 3.2, 0, -2.5}),
+        IDLE = table.freeze({BREATH_HZ = 0.24, DRIFT_HZ = 0.5, TREMBLE_HZ = 2.6, TREMBLE = 0.1, MOVING = 1.6, CROUCH_SHARE = 0.45, AIM_SHARE = 0.5, BREATH = {0.007, 0.42}, DRIFT = {0.004, 0.55}}),
+        AIM = table.freeze({TIME = 0.2, EARLY = 0.62, HZ = {1.5, 1.3}, DAMPING = {0.6, 0.56}, ARC = {0.03, -0.055, 0.06, 2, 3, -9}}),
+        SPRINT = table.freeze({at = {-0.1, -0.12, 0.1}, turn = {-16, 34, 10}, HZ = {2.9, 2.2}, DAMPING = {0.66, 0.58}}),
+        WALL = table.freeze({NEAR = 0.5, FAR = 1.8, BACK = 0.35, DOWN = 0.2, PITCH = 24, ROLL = 14, HZ = {4.2, 3.4}, DAMPING = {0.7, 0.62}}),
+        KICK = table.freeze({FIRST = 1.15, REST = 0.9, PAUSE = 0.35, MOST = 1.9, AIM_SHARE = 0.42, MOVE_SHARE = 0.5}),
+        LEFT = table.freeze({TWIST = 30, FADE = 11, ARC = {-0.16, -0.3, 0.12}}),
+        PUT = table.freeze({RATE = 26, DOWN = 1.3, PITCH = 30}),
+        HURT = table.freeze({AT = 40, MOST = 1.4}),
+        DEFAULT_WEIGHT = table.freeze({hand = 1, sway = 1, arm = 1, gun = 1, lead = 0, knock = 1, step = 1, noise = 0.2})
+    }
+)
