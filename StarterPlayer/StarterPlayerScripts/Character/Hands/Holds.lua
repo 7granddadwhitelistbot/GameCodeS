@@ -3,7 +3,7 @@ local Config = require(script.Parent:WaitForChild("Config"))
 local function weight(a3)
     --[[
       name: weight
-      line: 43
+      line: 44
       upvalues:
         Config (copy, index: 1)
     ]]
@@ -23,7 +23,7 @@ local v9 = {block = {0.83, 0.15, 0.62, 2, 0, 0}, parry = {0.83, 0.18, 0.62, 2, 0
 local function blade(len: number, hip, turn, a14: number?, support, a16)
     --[[
       name: blade
-      line: 67
+      line: 68
       upvalues:
         v7 (copy, index: 1)
         Config (copy, index: 2)
@@ -110,7 +110,7 @@ local use = {-0.22, 0.2, -0.05, 22, -24, 12}
 local function small(len: number, hip, turn, a51)
     --[[
       name: small
-      line: 186
+      line: 187
       upvalues:
         v7 (copy, index: 1)
         Config (copy, index: 2)
@@ -161,13 +161,13 @@ end
 
 bow.weight = table.freeze(values6)
 v24.Bow = bow
-local v67 = {longbow = {bow = false, gun = true, len = 3.4, eye = 1.8, sight = 0.03, hip = {0.7, -0.84, -0.98}, kick = {back = 0.14, rise = 0.03, up = 7, side = 1.4, roll = 4}, support = {0.5, 0.06}, left = {1.05, -1.2, -0.35}, poses = {draw = {-0.06, 0.06, 0.12, 3, -4, -8}}}, bare_fists = {hideItem = true}, bandage = {len = 0.45, hip = {0.66, -0.6, -1.3}, turn = {0, 30, -20}}}
+local v67 = {longbow = {bow = false, gun = true, len = 3.4, eye = 1.8, sight = 0.03, clear = 0.12, hip = {0.7, -0.84, -0.98}, kick = {back = 0.14, rise = 0.03, up = 7, side = 1.4, roll = 4}, support = {0.5, 0.06}, left = {1.05, -1.2, -0.35}, poses = {draw = {-0.06, 0.06, 0.12, 3, -4, -8}}}, bare_fists = {hideItem = true}, bandage = {len = 0.45, hip = {0.66, -0.6, -1.3}, turn = {0, 30, -20}}}
 
 return {
     get = (function(key, key2)
         --[[
           name: get
-          line: 266
+          line: 268
           upvalues:
             v24 (copy, index: 1)
             v67 (copy, index: 2)
@@ -192,7 +192,7 @@ return {
     set = (function(key, a76)
         --[[
           name: set
-          line: 280
+          line: 282
           upvalues:
             v24 (copy, index: 1)
             Config (copy, index: 2)

@@ -16,7 +16,7 @@ local v14 = {0, 0, 0, 0, 0, 0}
 local function tune(weight, a17)
     --[[
       name: tune
-      line: 73
+      line: 74
       upvalues:
         aim (copy, index: 1)
         sprint (copy, index: 2)
@@ -34,7 +34,7 @@ end
 function v13.new(kick, weight, a23, a24)
     --[[
       name: new
-      line: 97
+      line: 98
       upvalues:
         Rig (copy, index: 1)
         tune (copy, index: 2)
@@ -76,7 +76,7 @@ end
 local function chance(a27)
     --[[
       name: chance
-      line: 131
+      line: 132
     ]]
     a27.count += 1
     local v28 = math.sin((a27.count * 12.9898) + 4.1) * 43758.5453
@@ -87,7 +87,7 @@ end
 local function about(a30, a31)
     --[[
       name: about
-      line: 138
+      line: 139
     ]]
     a30.count += 1
     local v32 = math.sin((a30.count * 12.9898) + 4.1) * 43758.5453
@@ -98,7 +98,7 @@ end
 local function wave(a34: number, a35)
     --[[
       name: wave
-      line: 142
+      line: 143
     ]]
     return (math.clamp(math.noise(a34, (a35 * 7.31) + 0.5, 0.77) * 2, -1, 1))
 end
@@ -106,7 +106,7 @@ end
 function v13.shot(a36, a37)
     --[[
       name: shot
-      line: 148
+      line: 149
       upvalues:
         kick (copy, index: 1)
     ]]
@@ -157,7 +157,7 @@ end
 function v13.knock(a69, knockKey, a71)
     --[[
       name: knock
-      line: 170
+      line: 171
       upvalues:
         Config (copy, index: 1)
         Rig (copy, index: 2)
@@ -186,7 +186,7 @@ local v80 = {0, 0, 0, 0, 0, 0}
 local function heel(a82, a83: boolean)
     --[[
       name: heel
-      line: 183
+      line: 184
       upvalues:
         step (copy, index: 1)
         v80 (copy, index: 2)
@@ -212,7 +212,7 @@ end
 local function walk(a91, a92: number, step2, a94)
     --[[
       name: walk
-      line: 198
+      line: 199
       upvalues:
         step (copy, index: 1)
         Spring (copy, index: 2)
@@ -243,7 +243,7 @@ end
 local function changes(a98, a99)
     --[[
       name: changes
-      line: 219
+      line: 220
       upvalues:
         land (copy, index: 1)
         v80 (copy, index: 2)
@@ -293,7 +293,7 @@ end
 local function ease(a116)
     --[[
       name: ease
-      line: 247
+      line: 248
     ]]
     return a116 * a116 * (3 - (a116 * 2))
 end
@@ -305,7 +305,7 @@ local v119 = {0, 0, 0, 0, 0, 0}
 local function swayGoal(a121, a122, clampedValue: number)
     --[[
       name: swayGoal
-      line: 255
+      line: 256
       upvalues:
         sway (copy, index: 1)
         v117 (copy, index: 2)
@@ -329,12 +329,12 @@ end
 local function idle(a132, a133, offset)
     --[[
       name: idle
-      line: 271
+      line: 272
       upvalues:
         idle2 (copy, index: 1)
     ]]
     local clock = a132.clock
-    local v136 = 1 + (idle2.AIM_SHARE - 1) * a133.aim
+    local v136 = 1 + (idle2.AIM_SHARE - 1) * a133.steady
     local v137 = not a133.crouched and 1 or idle2.CROUCH_SHARE
     local v138 = v136 * v137
     local v139 = v138 * (1 + (idle2.MOVING * a132.moving))
@@ -343,7 +343,7 @@ local function idle(a132, a133, offset)
     local function chest(a142: number)
         --[[
           name: chest
-          line: 276
+          line: 277
         ]]
         return (math.sin(a142) + (math.sin((a142 * 2) + 0.7) * 0.32)) / 1.2
     end
@@ -365,7 +365,7 @@ end
 function v13.step(a149, a150, a151: number)
     --[[
       name: step
-      line: 288
+      line: 289
       upvalues:
         changes (copy, index: 1)
         swayGoal (copy, index: 2)
@@ -387,7 +387,7 @@ function v13.step(a149, a150, a151: number)
     swayGoal(a149, a150, clampedValue)
     local velocity = a150.velocity
     local v155 = math.min(math.sqrt(velocity.x * velocity.x + (velocity.z * velocity.z)), sway.MOST)
-    local v156 = 1 + (sway.AIM_SHARE - 1) * a150.aim
+    local v156 = 1 + (sway.AIM_SHARE - 1) * a150.steady
 
     if a150.crouched then
         crouchShare = sway.CROUCH_SHARE
