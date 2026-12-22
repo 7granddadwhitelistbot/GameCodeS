@@ -20,7 +20,7 @@ local finish = nil
 local function sfx(a20: string, a21: number, a22: number)
     --[[
       name: sfx
-      line: 50
+      line: 51
       upvalues:
         Sfx (copy, index: 1)
     ]]
@@ -30,7 +30,7 @@ end
 local function tween(instance: Instance, a25: number?, propertyTable, a27, a28, a29)
     --[[
       name: tween
-      line: 54
+      line: 55
       upvalues:
         tweenService (copy, index: 1)
     ]]
@@ -46,7 +46,7 @@ end
 function v9.Preload(a34, text: string)
     --[[
       name: Preload
-      line: 60
+      line: 61
       upvalues:
         v15 (copy, index: 1)
         v16 (copy, index: 2)
@@ -68,7 +68,7 @@ function v9.Preload(a34, text: string)
     local function job(a39)
         --[[
           name: job
-          line: 67
+          line: 68
           upvalues:
             v37 (ref,  index: 1)
             v16 (copy, index: 2)
@@ -79,7 +79,7 @@ function v9.Preload(a34, text: string)
         task.spawn(
             function()
                 --[[
-                  line: 69
+                  line: 70
                   upvalues:
                     a39 (copy, index: 1)
                     v37 (ref,  index: 2)
@@ -100,7 +100,7 @@ function v9.Preload(a34, text: string)
 
     local v40 = function()
         --[[
-          line: 78
+          line: 79
           upvalues:
             CreatorAvatar (copy, index: 1)
             v36 (copy, index: 2)
@@ -113,7 +113,7 @@ function v9.Preload(a34, text: string)
     task.spawn(
         function()
             --[[
-              line: 69
+              line: 70
               upvalues:
                 v40 (copy, index: 1)
                 v37 (ref,  index: 2)
@@ -131,7 +131,7 @@ function v9.Preload(a34, text: string)
 
     local v41 = function()
         --[[
-          line: 81
+          line: 82
           upvalues:
             CrateModel (copy, index: 1)
             text (copy, index: 2)
@@ -144,7 +144,7 @@ function v9.Preload(a34, text: string)
     task.spawn(
         function()
             --[[
-              line: 69
+              line: 70
               upvalues:
                 v41 (copy, index: 1)
                 v37 (ref,  index: 2)
@@ -162,7 +162,7 @@ function v9.Preload(a34, text: string)
 
     local v42 = function()
         --[[
-          line: 84
+          line: 85
           upvalues:
             a34 (copy, index: 1)
             text (copy, index: 2)
@@ -188,7 +188,7 @@ function v9.Preload(a34, text: string)
     task.spawn(
         function()
             --[[
-              line: 69
+              line: 70
               upvalues:
                 v42 (copy, index: 1)
                 v37 (ref,  index: 2)
@@ -208,7 +208,7 @@ function v9.Preload(a34, text: string)
         if const v51 = a34.Skins.Data.Get(skin) then
             local v52 = function()
                 --[[
-                  line: 99
+                  line: 100
                   upvalues:
                     a34 (copy, index: 1)
                     v51 (copy, index: 2)
@@ -228,7 +228,7 @@ function v9.Preload(a34, text: string)
             task.spawn(
                 function()
                     --[[
-                      line: 69
+                      line: 70
                       upvalues:
                         v52 (copy, index: 1)
                         v37 (ref,  index: 2)
@@ -257,7 +257,7 @@ end
 function v9.Play(a54, text: string, callback)
     --[[
       name: Play
-      line: 117
+      line: 118
       upvalues:
         v17 (ref,  index: 1)
         v9 (copy, index: 2)
@@ -305,7 +305,7 @@ function v9.Play(a54, text: string, callback)
         values,
         function(left, right)
             --[[
-              line: 134
+              line: 135
               upvalues:
                 data (copy, index: 1)
             ]]
@@ -330,6 +330,7 @@ function v9.Play(a54, text: string, callback)
     local v83 = y < 520
     local v84 = true
     local instance2 = ui.new("Frame", {Name = "Dim", BackgroundTransparency = 1, ZIndex = 1, Size = UDim2.fromScale(1, 1), BackgroundColor3 = colors.Void, Parent = parent})
+    ui.new("TextButton", {Name = "Catcher", Text = "", Selectable = false, ZIndex = 1, Size = UDim2.fromScale(1, 1), Parent = parent})
     local instance3 = ui.new("Frame", {Name = "Wash", BackgroundTransparency = 1, ZIndex = 2, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(1, 1, 1), Parent = parent})
     ui.Gradient(color33:Lerp(colors.Void, 0.55), colors.Void, 90).Parent = instance3
     local parent2 = ui.new("Frame", {Name = "Stage", BackgroundTransparency = 1, ZIndex = 3, Size = UDim2.fromScale(1, 1), Parent = parent})
@@ -461,7 +462,7 @@ function v9.Play(a54, text: string, callback)
             at = (function(a149)
                 --[[
                   name: pointAt
-                  line: 216
+                  line: 220
                   upvalues:
                     v127 (copy, index: 1)
                     x2 (copy, index: 2)
@@ -504,7 +505,7 @@ function v9.Play(a54, text: string, callback)
     local function ready()
         --[[
           name: ready
-          line: 269
+          line: 273
           upvalues:
             v16 (copy, index: 1)
             text (copy, index: 2)
@@ -531,7 +532,7 @@ function v9.Play(a54, text: string, callback)
     local function wait(a169: number?)
         --[[
           name: wait
-          line: 282
+          line: 286
           upvalues:
             v84 (ref, index: 1)
         ]]
@@ -542,7 +543,7 @@ function v9.Play(a54, text: string, callback)
     local function strike(a171, a172, a173, a174)
         --[[
           name: strike
-          line: 287
+          line: 291
           upvalues:
             ui (copy, index: 1)
             udim2FromOffset (copy, index: 2)
@@ -553,7 +554,7 @@ function v9.Play(a54, text: string, callback)
         task.spawn(
             function()
                 --[[
-                  line: 288
+                  line: 292
                   upvalues:
                     a174 (copy, index: 1)
                     a172 (copy, index: 2)
@@ -624,7 +625,7 @@ function v9.Play(a54, text: string, callback)
     local function flashScreen(backgroundTransparency, a199: number?)
         --[[
           name: flashScreen
-          line: 327
+          line: 331
           upvalues:
             instance4 (copy, index: 1)
             tweenService (copy, index: 2)
@@ -637,7 +638,7 @@ function v9.Play(a54, text: string, callback)
     local function shake(a202, a203)
         --[[
           name: shake
-          line: 331
+          line: 335
           upvalues:
             v84 (ref,  index: 1)
             parent2 (copy, index: 2)
@@ -646,7 +647,7 @@ function v9.Play(a54, text: string, callback)
         task.spawn(
             function()
                 --[[
-                  line: 332
+                  line: 336
                   upvalues:
                     a203 (copy, index: 1)
                     v84 (ref,  index: 2)
@@ -673,7 +674,7 @@ function v9.Play(a54, text: string, callback)
     finish = function(a208)
         --[[
           name: finish
-          line: 346
+          line: 350
           upvalues:
             hasRun (ref,  index: 1)
             v84 (ref,  index: 2)
@@ -705,7 +706,7 @@ function v9.Play(a54, text: string, callback)
                 pcall(
                     function()
                         --[[
-                          line: 355
+                          line: 359
                           upvalues:
                             instance (copy, index: 1)
                             tweenService (copy, index: 2)
@@ -727,7 +728,7 @@ function v9.Play(a54, text: string, callback)
             0.3,
             function()
                 --[[
-                  line: 360
+                  line: 364
                   upvalues:
                     v157 (copy, index: 1)
                     weaponIcon (copy, index: 2)
@@ -762,7 +763,7 @@ function v9.Play(a54, text: string, callback)
     local function tipAt()
         --[[
           name: tipAt
-          line: 378
+          line: 382
           upvalues:
             creatorAvatar (copy, index: 1)
             x2 (copy, index: 2)
@@ -785,7 +786,7 @@ function v9.Play(a54, text: string, callback)
     local function slash(a225: number, color, a227: boolean)
         --[[
           name: slash
-          line: 389
+          line: 393
           upvalues:
             v107 (copy, index: 1)
             tipAt (copy, index: 2)
@@ -838,7 +839,7 @@ function v9.Play(a54, text: string, callback)
         task.spawn(
             function()
                 --[[
-                  line: 332
+                  line: 336
                   upvalues:
                     v240 (copy, index: 1)
                     v84 (ref,  index: 2)
@@ -872,7 +873,7 @@ function v9.Play(a54, text: string, callback)
     local function swingSound(key, a246, a247)
         --[[
           name: swingSound
-          line: 401
+          line: 405
           upvalues:
             CreatorMoves (copy, index: 1)
             v84 (ref,  index: 2)
@@ -884,7 +885,7 @@ function v9.Play(a54, text: string, callback)
             math.max(0, v248 - (0.16 / a246)),
             function()
                 --[[
-                  line: 403
+                  line: 407
                   upvalues:
                     v84 (ref,  index: 1)
                     a247 (copy, index: 2)
@@ -901,7 +902,7 @@ function v9.Play(a54, text: string, callback)
     local function launch(key)
         --[[
           name: launch
-          line: 410
+          line: 414
           upvalues:
             data (copy, index: 1)
             v144 (copy, index: 2)
@@ -943,7 +944,7 @@ function v9.Play(a54, text: string, callback)
                 (v258 * index) / 4,
                 function()
                     --[[
-                      line: 431
+                      line: 435
                       upvalues:
                         v84 (ref,  index: 1)
                         instance2 (copy, index: 2)
@@ -988,7 +989,7 @@ function v9.Play(a54, text: string, callback)
             v258,
             function()
                 --[[
-                  line: 446
+                  line: 450
                   upvalues:
                     v84 (ref,  index: 1)
                     v107 (copy, index: 2)
@@ -1034,7 +1035,7 @@ function v9.Play(a54, text: string, callback)
     task.spawn(
         function()
             --[[
-              line: 460
+              line: 464
               upvalues:
                 Sfx (copy, index: 1)
                 instance2 (copy, index: 2)
@@ -1133,7 +1134,7 @@ function v9.Play(a54, text: string, callback)
                 task.spawn(
                     function()
                         --[[
-                          line: 288
+                          line: 292
                           upvalues:
                             v304 (copy, index: 1)
                             vector23 (copy, index: 2)
@@ -1208,7 +1209,7 @@ function v9.Play(a54, text: string, callback)
                     0.07,
                     function()
                         --[[
-                          line: 479
+                          line: 483
                           upvalues:
                             creatorAvatar (copy, index: 1)
                         ]]
@@ -1237,7 +1238,7 @@ function v9.Play(a54, text: string, callback)
                 task.spawn(
                     function()
                         --[[
-                          line: 288
+                          line: 292
                           upvalues:
                             v334 (copy, index: 1)
                             vector25 (copy, index: 2)
@@ -1336,7 +1337,7 @@ function v9.Play(a54, text: string, callback)
             task.spawn(
                 function()
                     --[[
-                      line: 288
+                      line: 292
                       upvalues:
                         v361 (copy, index: 1)
                         v360 (copy, index: 2)
@@ -1412,7 +1413,7 @@ function v9.Play(a54, text: string, callback)
             task.spawn(
                 function()
                     --[[
-                      line: 332
+                      line: 336
                       upvalues:
                         v386 (copy, index: 1)
                         v84 (ref,  index: 2)
@@ -1493,7 +1494,7 @@ function v9.Play(a54, text: string, callback)
             task.spawn(
                 function()
                     --[[
-                      line: 332
+                      line: 336
                       upvalues:
                         v401 (copy, index: 1)
                         v84 (ref,  index: 2)
@@ -1524,7 +1525,7 @@ function v9.Play(a54, text: string, callback)
                 crateModel:Drop(
                     function()
                         --[[
-                          line: 536
+                          line: 540
                           upvalues:
                             v407 (ref, index: 1)
                         ]]
@@ -1558,7 +1559,7 @@ function v9.Play(a54, text: string, callback)
             task.spawn(
                 function()
                     --[[
-                      line: 288
+                      line: 292
                       upvalues:
                         v413 (copy, index: 1)
                         vector2 (copy, index: 2)
@@ -1634,7 +1635,7 @@ function v9.Play(a54, text: string, callback)
             task.spawn(
                 function()
                     --[[
-                      line: 332
+                      line: 336
                       upvalues:
                         v437 (copy, index: 1)
                         v84 (ref,  index: 2)
@@ -1771,7 +1772,7 @@ function v9.Play(a54, text: string, callback)
                         math.max(0, v464 - (0.16 / v462)),
                         function()
                             --[[
-                              line: 403
+                              line: 407
                               upvalues:
                                 v84 (ref,  index: 1)
                                 v463 (copy, index: 2)
@@ -1802,7 +1803,7 @@ function v9.Play(a54, text: string, callback)
                             (v468 - 1) * 0.05,
                             function()
                                 --[[
-                                  line: 605
+                                  line: 609
                                   upvalues:
                                     v84 (ref,  index: 1)
                                     launch (copy, index: 2)
@@ -1855,7 +1856,7 @@ function v9.Play(a54, text: string, callback)
                 task.spawn(
                     function()
                         --[[
-                          line: 288
+                          line: 292
                           upvalues:
                             v477 (copy, index: 1)
                             v475 (copy, index: 2)
@@ -1931,7 +1932,7 @@ function v9.Play(a54, text: string, callback)
                 task.spawn(
                     function()
                         --[[
-                          line: 332
+                          line: 336
                           upvalues:
                             v500 (copy, index: 1)
                             v84 (ref,  index: 2)
@@ -1959,7 +1960,7 @@ function v9.Play(a54, text: string, callback)
                     0.35,
                     function()
                         --[[
-                          line: 636
+                          line: 640
                           upvalues:
                             v84 (ref,  index: 1)
                             a54 (copy, index: 2)
@@ -1991,7 +1992,7 @@ function v9.Play(a54, text: string, callback)
                     math.max(0, slash2 - 0.19999999999999998),
                     function()
                         --[[
-                          line: 403
+                          line: 407
                           upvalues:
                             v84 (ref,  index: 1)
                             v506 (copy, index: 2)
@@ -2019,7 +2020,7 @@ function v9.Play(a54, text: string, callback)
                         (v509 - 1) * 0.18,
                         function()
                             --[[
-                              line: 656
+                              line: 660
                               upvalues:
                                 v84 (ref,  index: 1)
                                 launch (copy, index: 2)
@@ -2046,7 +2047,7 @@ function v9.Play(a54, text: string, callback)
                                 0.45,
                                 function()
                                     --[[
-                                      line: 661
+                                      line: 665
                                       upvalues:
                                         v84 (ref,  index: 1)
                                         v144 (copy, index: 2)
@@ -2071,7 +2072,7 @@ function v9.Play(a54, text: string, callback)
                                         task.spawn(
                                             function()
                                                 --[[
-                                                  line: 288
+                                                  line: 292
                                                   upvalues:
                                                     v514 (copy, index: 1)
                                                     at (copy, index: 2)
@@ -2147,7 +2148,7 @@ function v9.Play(a54, text: string, callback)
                                         task.spawn(
                                             function()
                                                 --[[
-                                                  line: 332
+                                                  line: 336
                                                   upvalues:
                                                     v538 (copy, index: 1)
                                                     v84 (ref,  index: 2)
@@ -2255,7 +2256,7 @@ function v9.Play(a54, text: string, callback)
             v563.Activated:Connect(
                 function()
                     --[[
-                      line: 701
+                      line: 705
                       upvalues:
                         finish (copy, index: 1)
                     ]]
@@ -2265,7 +2266,7 @@ function v9.Play(a54, text: string, callback)
             v566.Activated:Connect(
                 function()
                     --[[
-                      line: 704
+                      line: 708
                       upvalues:
                         finish (copy, index: 1)
                     ]]
@@ -2307,7 +2308,7 @@ function v9.Play(a54, text: string, callback)
                         math.max(0, v571 - 0.16),
                         function()
                             --[[
-                              line: 403
+                              line: 407
                               upvalues:
                                 v84 (ref,  index: 1)
                                 v572 (copy, index: 2)
@@ -2330,7 +2331,7 @@ function v9.Play(a54, text: string, callback)
     task.spawn(
         function()
             --[[
-              line: 731
+              line: 735
               upvalues:
                 v84 (ref,  index: 1)
                 instance6 (copy, index: 2)
@@ -2357,10 +2358,20 @@ function v9.Play(a54, text: string, callback)
     return true
 end
 
+function v9.IsPlaying()
+    --[[
+      name: IsPlaying
+      line: 750
+      upvalues:
+        v17 (ref, index: 1)
+    ]]
+    return v17
+end
+
 function v9.Close(a578)
     --[[
       name: Close
-      line: 747
+      line: 755
       upvalues:
         finish (ref, index: 1)
     ]]

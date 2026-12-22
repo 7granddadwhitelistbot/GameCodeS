@@ -2891,20 +2891,21 @@ function v9.Init(a25)
             win (copy, index: 5)
             CreatorReveal (copy, index: 6)
             skins (copy, index: 7)
-            buildCards (copy, index: 8)
-            layoutWindow (copy, index: 9)
-            v49 (copy, index: 10)
-            paintSubtitle (copy, index: 11)
-            v144 (copy, index: 12)
-            paintCard (copy, index: 13)
-            v340 (ref,  index: 14)
-            weaponIcon (copy, index: 15)
-            fillFan (copy, index: 16)
-            showPreview (copy, index: 17)
-            theme (copy, index: 18)
-            ui (copy, index: 19)
-            openCrate (ref,  index: 20)
-            mainButton (copy, index: 21)
+            state (copy, index: 8)
+            buildCards (copy, index: 9)
+            layoutWindow (copy, index: 10)
+            v49 (copy, index: 11)
+            paintSubtitle (copy, index: 12)
+            v144 (copy, index: 13)
+            paintCard (copy, index: 14)
+            v340 (ref,  index: 15)
+            weaponIcon (copy, index: 16)
+            fillFan (copy, index: 17)
+            showPreview (copy, index: 18)
+            theme (copy, index: 19)
+            ui (copy, index: 20)
+            openCrate (ref,  index: 21)
+            mainButton (copy, index: 22)
         ]]
         if not crateOpen.IsPlaying() and not stepped then
             a25.Sounds.Play("Click")
@@ -2923,28 +2924,33 @@ function v9.Init(a25)
                         a646 (copy, index: 2)
                         stepped (ref,  index: 3)
                         win (copy, index: 4)
-                        buildCards (copy, index: 5)
-                        layoutWindow (copy, index: 6)
-                        v49 (copy, index: 7)
-                        paintSubtitle (copy, index: 8)
-                        a25 (copy, index: 9)
-                        v144 (copy, index: 10)
-                        paintCard (copy, index: 11)
-                        v340 (ref,  index: 12)
-                        weaponIcon (copy, index: 13)
-                        fillFan (copy, index: 14)
-                        showPreview (copy, index: 15)
-                        theme (copy, index: 16)
-                        ui (copy, index: 17)
-                        openCrate (ref,  index: 18)
-                        mainButton (copy, index: 19)
+                        state (copy, index: 5)
+                        a25 (copy, index: 6)
+                        buildCards (copy, index: 7)
+                        layoutWindow (copy, index: 8)
+                        v49 (copy, index: 9)
+                        paintSubtitle (copy, index: 10)
+                        v144 (copy, index: 11)
+                        paintCard (copy, index: 12)
+                        v340 (ref,  index: 13)
+                        weaponIcon (copy, index: 14)
+                        fillFan (copy, index: 15)
+                        showPreview (copy, index: 16)
+                        theme (copy, index: 17)
+                        ui (copy, index: 18)
+                        openCrate (ref,  index: 19)
+                        mainButton (copy, index: 20)
                     ]]
                     skins.SetCreatorRevealed(a646, true)
                     stepped = false
                     win.Holder.Visible = true
 
                     if not win.IsOpen then
-                        return
+                        if not a647 or state.InMatch() then
+                            return
+                        end
+
+                        a25.MenuManager.Open("Shop")
                     end
 
                     if buildCards() then
@@ -3004,7 +3010,7 @@ function v9.Init(a25)
                             0.35,
                             function()
                                 --[[
-                                  line: 1463
+                                  line: 1466
                                   upvalues:
                                     win (copy, index: 1)
                                     stepped (ref,  index: 2)
@@ -3029,7 +3035,7 @@ function v9.Init(a25)
 
     skins.ResultsHandler = function(a656, a657)
         --[[
-          line: 1476
+          line: 1479
           upvalues:
             state (copy, index: 1)
             crateOpen (copy, index: 2)
@@ -3151,7 +3157,7 @@ function v9.Init(a25)
     runService.RenderStepped:Connect(
         function(deltaTime: number)
             --[[
-              line: 1497
+              line: 1500
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3206,7 +3212,7 @@ function v9.Init(a25)
         1,
         function()
             --[[
-              line: 1530
+              line: 1533
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3291,7 +3297,7 @@ function v9.Init(a25)
     skins.Changed:Connect(
         function()
             --[[
-              line: 1557
+              line: 1560
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3352,7 +3358,7 @@ function v9.Init(a25)
     economy.Changed:Connect(
         function()
             --[[
-              line: 1568
+              line: 1571
               upvalues:
                 win (copy, index: 1)
                 v144 (copy, index: 2)
@@ -3372,7 +3378,7 @@ function v9.Init(a25)
     wallet.Changed:Connect(
         function()
             --[[
-              line: 1577
+              line: 1580
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3396,7 +3402,7 @@ function v9.Init(a25)
     local function defaultSelect()
         --[[
           name: defaultSelect
-          line: 1588
+          line: 1591
           upvalues:
             crateOpen (copy, index: 1)
             ancestor (copy, index: 2)
@@ -3441,7 +3447,7 @@ function v9.Init(a25)
     local function openWindow(window)
         --[[
           name: openWindow
-          line: 1610
+          line: 1613
           upvalues:
             win (copy, index: 1)
             openContents (ref,  index: 2)
@@ -3562,7 +3568,7 @@ function v9.Init(a25)
                 0.25,
                 function()
                     --[[
-                      line: 1651
+                      line: 1654
                       upvalues:
                         win (copy, index: 1)
                         openContents (ref,  index: 2)
@@ -3579,7 +3585,7 @@ function v9.Init(a25)
             task.defer(
                 function()
                     --[[
-                      line: 1658
+                      line: 1661
                       upvalues:
                         guiService (copy, index: 1)
                         defaultSelect (copy, index: 2)
@@ -3593,7 +3599,7 @@ function v9.Init(a25)
     local function closeWindow(a721)
         --[[
           name: closeWindow
-          line: 1663
+          line: 1666
           upvalues:
             crateOpen (copy, index: 1)
             closeContents (copy, index: 2)
@@ -3630,16 +3636,21 @@ function v9.Init(a25)
     local function back()
         --[[
           name: back
-          line: 1683
+          line: 1686
           upvalues:
             crateOpen (copy, index: 1)
-            ancestor (copy, index: 2)
-            closeContents (copy, index: 3)
-            v340 (ref,  index: 4)
-            v585 (ref,  index: 5)
+            CreatorReveal (copy, index: 2)
+            ancestor (copy, index: 3)
+            closeContents (copy, index: 4)
+            v340 (ref,  index: 5)
+            v585 (ref,  index: 6)
         ]]
         if crateOpen.IsPlaying() then
             return crateOpen.Back()
+        end
+
+        if CreatorReveal.IsPlaying() then
+            return true
         end
 
         if ancestor.Visible then
@@ -3660,7 +3671,7 @@ function v9.Init(a25)
     state.PlayerStateChanged:Connect(
         function(a726)
             --[[
-              line: 1703
+              line: 1709
               upvalues:
                 a25 (copy, index: 1)
             ]]
@@ -3673,7 +3684,7 @@ function v9.Init(a25)
     local function relayout()
         --[[
           name: relayout
-          line: 1708
+          line: 1714
           upvalues:
             win (copy, index: 1)
             layoutWindow (copy, index: 2)
@@ -3728,7 +3739,7 @@ function v9.Init(a25)
 
     a25.Debug.shop = function(a732, stateKey, a734)
         --[[
-          line: 1731
+          line: 1737
           upvalues:
             a25 (copy, index: 1)
             skins (copy, index: 2)
@@ -4017,7 +4028,7 @@ function v9.Init(a25)
 
     a25.Debug.crate = function(crate, a780, a781)
         --[[
-          line: 1815
+          line: 1821
           upvalues:
             v585 (ref,  index: 1)
             v340 (ref,  index: 2)
