@@ -195,7 +195,7 @@ end
 
 v13.CRATES = {
     {id = "frontier", name = "FRONTIER CRATE", price = 100, blurb = "16 skins for the musket, flintlock, blunderbuss, katana, scythe, hatchets and gauntlets", retired = true, skins = {}, accent = color3FromRGB(255, 150, 60)},
-    {id = "tanqr", name = "TANQR CRATE", price = 100, blurb = "Tanqr's Thunderbird skins: storm-scarred wood, lightning glow and the Thunderbird", robuxOnly = true, creatorOpens = 10, creatorUserId = 84743203, creatorWeapon = "katana_tanqr", retired = true, skins = {}, accent = color3FromRGB(35, 167, 199)},
+    {id = "tanqr", name = "TANQR CRATE", price = 100, blurb = "Tanqr's Thunderbird skins: storm-scarred wood, lightning glow and the Thunderbird", robuxOnly = true, creatorOpens = 10, creatorUserId = 84743203, creatorWeapon = "katana_tanqr", skins = {}, accent = color3FromRGB(35, 167, 199)},
     {id = "longnight", name = "LONG NIGHT CRATE", price = 100, comingSoon = true, blurb = "Winter skins: birch, bone, rime ice and the Winter Wolf", skins = {}, accent = color3FromRGB(150, 200, 245)},
     {id = "hearthfire", name = "HEARTHFIRE CRATE", price = 100, blurb = "Yule fire skins: red wool, brass bells, ember-cracked char and the Yule Goat", skins = {}, accent = color3FromRGB(232, 128, 58)},
     {id = "aurora", name = "AURORA CRATE", price = 100, blurb = "Northern lights skins: night-blue wood, labradorite, star metal and the Sky Stag", skins = {}, accent = color3FromRGB(122, 206, 176)}
@@ -210,7 +210,7 @@ local success
 success, result = pcall(
     function()
         --[[
-          line: 350
+          line: 351
         ]]
         return game.PlaceId == require((script.Parent:WaitForChild("Config"))).STAGING_PLACE_ID
     end
@@ -237,7 +237,7 @@ end
 local success2, result3 = pcall(
     function()
         --[[
-          line: 376
+          line: 377
         ]]
         return if const skinAssets = script.Parent:FindFirstChild("SkinAssets") then (require(skinAssets)) else nil
     end
@@ -256,7 +256,7 @@ end
 function v13.Obtainable(a49)
     --[[
       name: Obtainable
-      line: 393
+      line: 394
       upvalues:
         v33 (copy, index: 1)
         v13 (copy, index: 2)
@@ -298,7 +298,7 @@ end
 function v13.RobuxOnly(key)
     --[[
       name: RobuxOnly
-      line: 409
+      line: 410
       upvalues:
         v33 (copy, index: 1)
     ]]
@@ -316,7 +316,7 @@ end
 function v13.Signature(key)
     --[[
       name: Signature
-      line: 414
+      line: 415
       upvalues:
         v33 (copy, index: 1)
     ]]
@@ -334,7 +334,7 @@ end
 function v13.CrateWithdrawn(key)
     --[[
       name: CrateWithdrawn
-      line: 420
+      line: 421
       upvalues:
         v33 (copy, index: 1)
     ]]
@@ -354,7 +354,7 @@ local result4 = nil
 local function season()
     --[[
       name: season
-      line: 430
+      line: 431
       upvalues:
         result4 (ref, index: 1)
     ]]
@@ -380,7 +380,7 @@ end
 function v13.CrateState(key, a65)
     --[[
       name: CrateState
-      line: 441
+      line: 442
       upvalues:
         v33 (copy, index: 1)
         v13 (copy, index: 2)
@@ -494,7 +494,7 @@ end
 function v13.Get(skinKey)
     --[[
       name: Get
-      line: 472
+      line: 473
       upvalues:
         v13 (copy, index: 1)
     ]]
@@ -508,7 +508,7 @@ end
 function v13.Rarity(key)
     --[[
       name: Rarity
-      line: 476
+      line: 477
       upvalues:
         v15 (copy, index: 1)
     ]]
@@ -518,7 +518,7 @@ end
 function v13.Crate(key)
     --[[
       name: Crate
-      line: 480
+      line: 481
       upvalues:
         v33 (copy, index: 1)
     ]]
@@ -532,7 +532,7 @@ end
 function v13.ForWeapon(a90)
     --[[
       name: ForWeapon
-      line: 484
+      line: 485
       upvalues:
         v24 (copy, index: 1)
         v13 (copy, index: 2)
@@ -549,7 +549,7 @@ function v13.ForWeapon(a90)
         v91,
         function(left, right)
             --[[
-              line: 491
+              line: 492
               upvalues:
                 v13 (copy, index: 1)
             ]]
@@ -570,7 +570,7 @@ end
 function v13.Odds(key)
     --[[
       name: Odds
-      line: 503
+      line: 504
       upvalues:
         v33 (copy, index: 1)
         v13 (copy, index: 2)
@@ -615,7 +615,7 @@ end
 function v13.Roll(a114, a115)
     --[[
       name: Roll
-      line: 534
+      line: 535
       upvalues:
         v13 (copy, index: 1)
     ]]
@@ -645,7 +645,7 @@ end
 function v13.Day(a124)
     --[[
       name: Day
-      line: 552
+      line: 553
     ]]
     return (math.floor(a124 / 86400))
 end
@@ -653,7 +653,7 @@ end
 function v13.DailyPick(a125)
     --[[
       name: DailyPick
-      line: 558
+      line: 559
       upvalues:
         v24 (copy, index: 1)
         v33 (copy, index: 2)
@@ -693,7 +693,7 @@ end
 function v13.DailyPrice(skinKey)
     --[[
       name: DailyPrice
-      line: 575
+      line: 576
       upvalues:
         v13 (copy, index: 1)
     ]]
@@ -703,7 +703,7 @@ end
 local function assets()
     --[[
       name: assets
-      line: 581
+      line: 582
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -713,7 +713,7 @@ end
 function v13.Source(childName: string, a136, a137)
     --[[
       name: Source
-      line: 587
+      line: 588
       upvalues:
         replicatedStorage (copy, index: 1)
         v13 (copy, index: 2)
@@ -735,7 +735,7 @@ end
 local function seq(...)
     --[[
       name: seq
-      line: 607
+      line: 608
     ]]
     local v145 = {...}
     local v146 = {}
@@ -772,7 +772,7 @@ v13.FX = {
 local function addFx(parent, fx, a151, a152: number)
     --[[
       name: addFx
-      line: 682
+      line: 683
       upvalues:
         v13 (copy, index: 1)
         seq (copy, index: 2)
@@ -890,7 +890,7 @@ end
 local function partsOf(childName: string)
     --[[
       name: partsOf
-      line: 786
+      line: 787
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -903,7 +903,7 @@ end
 local function baseOf(childName: string)
     --[[
       name: baseOf
-      line: 796
+      line: 797
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -916,7 +916,7 @@ end
 local function mainOf(a172)
     --[[
       name: mainOf
-      line: 803
+      line: 804
     ]]
     local descendant
     local v174 = 0
@@ -947,7 +947,7 @@ end
 local function wearBase(a179, child3: Instance?, textureId, a182)
     --[[
       name: wearBase
-      line: 819
+      line: 820
       upvalues:
         mainOf (copy, index: 1)
     ]]
@@ -1011,7 +1011,7 @@ end
 local function ownModel(a197)
     --[[
       name: ownModel
-      line: 866
+      line: 867
     ]]
     if a197:GetAttribute("OwnModel") == true then
         return true
@@ -1037,7 +1037,7 @@ end
 local function lookOf(childName: string)
     --[[
       name: lookOf
-      line: 886
+      line: 887
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -1050,7 +1050,7 @@ end
 local function lookFor(a206, a207)
     --[[
       name: lookFor
-      line: 894
+      line: 895
     ]]
     if not a206 then
         return nil
@@ -1068,7 +1068,7 @@ end
 function v13.WearOf(a209, a210, a211, a212)
     --[[
       name: WearOf
-      line: 908
+      line: 909
     ]]
     if a209 then
         if a211 then
@@ -1092,7 +1092,7 @@ end
 function v13.Apply(a213, a214, a215)
     --[[
       name: Apply
-      line: 922
+      line: 923
       upvalues:
         v13 (copy, index: 1)
         ownModel (copy, index: 2)

@@ -1289,12 +1289,12 @@ return {
             local v215 = false
             v205 = v215
 
-            for _, v217 in v206 do
-                local v218 = v205 or v217.creator == true
+            for _, crate in child2.CRATES do
+                local v218 = v205 or crate.robuxOnly == true and skins.CrateWithdrawn(crate.id)
                 v205 = v218
             end
 
-            if not v205 then
+            if v205 then
                 table.insert(v206, {id = "secret", state = "soon", secret = true})
             end
 
@@ -1304,7 +1304,7 @@ return {
         function skins.SourceOf(a219)
             --[[
               name: SourceOf
-              line: 515
+              line: 516
               upvalues:
                 child2 (copy, index: 1)
             ]]
@@ -1330,7 +1330,7 @@ return {
         local function newSkinText(a221)
             --[[
               name: newSkinText
-              line: 530
+              line: 531
               upvalues:
                 a13 (copy, index: 1)
                 child3 (copy, index: 2)
@@ -1340,7 +1340,7 @@ return {
             local function T(a224)
                 --[[
                   name: T
-                  line: 532
+                  line: 533
                   upvalues:
                     loc (copy, index: 1)
                 ]]
@@ -1370,7 +1370,7 @@ return {
         local function onResults(a235)
             --[[
               name: onResults
-              line: 543
+              line: 544
               upvalues:
                 child2 (copy, index: 1)
                 a13 (copy, index: 2)
@@ -1426,7 +1426,7 @@ return {
             a13.Economy.Event:Connect(
                 function(a244, a245)
                     --[[
-                      line: 573
+                      line: 574
                       upvalues:
                         onResults (copy, index: 1)
                     ]]
@@ -1442,7 +1442,7 @@ return {
         function skins.Busy()
             --[[
               name: Busy
-              line: 582
+              line: 583
               upvalues:
                 busy (ref, index: 1)
             ]]
@@ -1452,7 +1452,7 @@ return {
         local function invoke(...)
             --[[
               name: invoke
-              line: 585
+              line: 586
               upvalues:
                 busy (ref,  index: 1)
                 remotes (copy, index: 2)
@@ -1485,7 +1485,7 @@ return {
         function skins.Open(a253)
             --[[
               name: Open
-              line: 602
+              line: 603
               upvalues:
                 v23 (ref,  index: 1)
                 skins (copy, index: 2)
@@ -1535,7 +1535,7 @@ return {
         function skins.Buy(a265)
             --[[
               name: Buy
-              line: 629
+              line: 630
               upvalues:
                 invoke (copy, index: 1)
             ]]
@@ -1545,7 +1545,7 @@ return {
         function skins.BuyCrate(crate, a267)
             --[[
               name: BuyCrate
-              line: 634
+              line: 635
               upvalues:
                 v23 (ref,  index: 1)
                 child2 (copy, index: 2)
@@ -1560,7 +1560,7 @@ return {
                     0.6,
                     function()
                         --[[
-                          line: 636
+                          line: 637
                           upvalues:
                             a267 (copy, index: 1)
                             child2 (copy, index: 2)
@@ -1605,7 +1605,7 @@ return {
         function skins.MarkRankSeen()
             --[[
               name: MarkRankSeen
-              line: 658
+              line: 659
               upvalues:
                 v22 (ref,  index: 1)
                 skins (copy, index: 2)
@@ -1619,7 +1619,7 @@ return {
         function skins.Equip(key, value)
             --[[
               name: Equip
-              line: 664
+              line: 665
               upvalues:
                 v36 (copy, index: 1)
                 skins (copy, index: 2)
@@ -1642,7 +1642,7 @@ return {
         state.ProfileChanged:Connect(
             function()
                 --[[
-                  line: 678
+                  line: 679
                   upvalues:
                     state (copy, index: 1)
                     v36 (copy, index: 2)
@@ -1675,7 +1675,7 @@ return {
         state.AttrChanged:Connect(
             function(a289)
                 --[[
-                  line: 689
+                  line: 690
                   upvalues:
                     skins (copy, index: 1)
                 ]]
@@ -1689,7 +1689,7 @@ return {
             players.LocalPlayer:GetAttributeChangedSignal("CreatorCrate"):Connect(
                 function()
                     --[[
-                      line: 697
+                      line: 698
                       upvalues:
                         v199 (copy, index: 1)
                         skins (copy, index: 2)
@@ -1703,7 +1703,7 @@ return {
         local function toastFor(a291, a292)
             --[[
               name: toastFor
-              line: 704
+              line: 705
               upvalues:
                 state (copy, index: 1)
                 child2 (copy, index: 2)
@@ -1751,7 +1751,7 @@ return {
         local function showToast(flooredValue: number, a300)
             --[[
               name: showToast
-              line: 721
+              line: 722
               upvalues:
                 state (copy, index: 1)
                 a13 (copy, index: 2)
@@ -1774,7 +1774,7 @@ return {
             "SkinEvent",
             function(a301, a302)
                 --[[
-                  line: 732
+                  line: 733
                   upvalues:
                     v22 (ref,  index: 1)
                     skins (copy, index: 2)
@@ -1821,7 +1821,7 @@ return {
                             v307,
                             function()
                                 --[[
-                                  line: 756
+                                  line: 757
                                   upvalues:
                                     a13 (copy, index: 1)
                                     newSkinText (copy, index: 2)
@@ -1869,7 +1869,7 @@ return {
         local function warm()
             --[[
               name: warm
-              line: 784
+              line: 785
               upvalues:
                 replicatedStorage (copy, index: 1)
                 state (copy, index: 2)
@@ -1923,7 +1923,7 @@ return {
                 task.spawn(
                     function()
                         --[[
-                          line: 810
+                          line: 811
                           upvalues:
                             contentProvider (copy, index: 1)
                             v325 (copy, index: 2)
@@ -1938,7 +1938,7 @@ return {
         skins.Changed:Connect(
             function()
                 --[[
-                  line: 816
+                  line: 817
                   upvalues:
                     warm (copy, index: 1)
                 ]]
@@ -1949,7 +1949,7 @@ return {
         if runService:IsStudio() then
             a13.Debug.skins = function(a329, a330, a331)
                 --[[
-                  line: 822
+                  line: 823
                   upvalues:
                     state (copy, index: 1)
                     a13 (copy, index: 2)

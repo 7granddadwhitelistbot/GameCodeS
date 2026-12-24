@@ -687,8 +687,8 @@ function v9.Init(a25)
           line: 460
           upvalues:
             skins (copy, index: 1)
-            ordered (copy, index: 2)
-            data (copy, index: 3)
+            data (copy, index: 2)
+            ordered (copy, index: 3)
             ui (copy, index: 4)
             ui4 (copy, index: 5)
             ui3 (copy, index: 6)
@@ -722,55 +722,57 @@ function v9.Init(a25)
         local secret = a197.secret == true
         local creator = a197.creator == true
         local spent = creator and a197.free ~= true and not skins.CanBuyCrate(a197.id)
+        local v208 = data.Crate(a197.id)
+        local v209 = kind == "banner" and v208 ~= nil and v208.creatorUserId ~= nil
         local skins2 = if not a197.teaser and not secret then ordered(a197.id) else {}
-        local v209 = a197.id == "aurora"
-        local v210 = false
+        local v211 = a197.id == "aurora"
+        local v212 = false
 
         if a197.robuxOnly == true then
-            v210 = data.RobuxOnly(a197.id)
+            v212 = data.RobuxOnly(a197.id)
 
-            if v210 then
-                local v211 = creator and (a197.free == true or spent)
-                v210 = not v211
+            if v212 then
+                local v213 = creator and (a197.free == true or spent)
+                v212 = not v213
             end
         end
 
         local robuxOnly = a197.robuxOnly == true
-        local v213 = kind == "banner"
-        local v214 = v204 and 0.35 or 0
+        local v215 = kind == "banner"
+        local v216 = v204 and 0.35 or 0
         local newUi = ui.new
-        local v216 = {BackgroundTransparency = 1, Name = a197.id, LayoutOrder = layoutOrder, Parent = if v213 then ui4 else ui3}
-        local ui5 = newUi("Frame", v216)
+        local v218 = {BackgroundTransparency = 1, Name = a197.id, LayoutOrder = layoutOrder, Parent = if v215 then ui4 else ui3}
+        local ui5 = newUi("Frame", v218)
         local newUi2 = ui.new
         local anchorPoint = Vector2.new(0.5, 0.5)
         local position = UDim2.fromScale(0.5, 0.5)
         local size = UDim2.fromScale(1, 1)
-        local v222 = if v213 then Color3.new(1, 1, 1) else colors.Panel
-        local ui6 = newUi2("Frame", {Name = "Body", AnchorPoint = anchorPoint, Position = position, Size = size, BackgroundColor3 = v222, BackgroundTransparency = 0, Parent = ui5, ui.Corner(18)})
-        local v224 = ui.CenterScale(ui6, "Hover")
+        local v224 = if v215 then Color3.new(1, 1, 1) else colors.Panel
+        local ui6 = newUi2("Frame", {Name = "Body", AnchorPoint = anchorPoint, Position = position, Size = size, BackgroundColor3 = v224, BackgroundTransparency = 0, Parent = ui5, ui.Corner(18)})
+        local v226 = ui.CenterScale(ui6, "Hover")
         local stroke = ui.Stroke
-        local v226 = robuxOnly and 2.5 or 1.5
-        local v227 = robuxOnly and 0.1 or 0.55
-        stroke(accent, v226, v227).Parent = ui6
+        local v228 = robuxOnly and 2.5 or 1.5
+        local v229 = robuxOnly and 0.1 or 0.55
+        stroke(accent, v228, v229).Parent = ui6
 
-        if v213 then
-            ui.Gradient(ColorSequence.new({ColorSequenceKeypoint.new(0, accent:Lerp(colors.Void, 0.86)), ColorSequenceKeypoint.new(0.45, accent:Lerp(colors.Void, (math.min(0.92, (v214 * 0.5) + 0.6)))), ColorSequenceKeypoint.new(1, accent:Lerp(colors.Void, v214 + 0.2))}), nil, 0).Parent = ui6
+        if v215 then
+            ui.Gradient(ColorSequence.new({ColorSequenceKeypoint.new(0, accent:Lerp(colors.Void, 0.86)), ColorSequenceKeypoint.new(0.45, accent:Lerp(colors.Void, (math.min(0.92, (v216 * 0.5) + 0.6)))), ColorSequenceKeypoint.new(1, accent:Lerp(colors.Void, v216 + 0.2))}), nil, 0).Parent = ui6
         end
 
         local newUi3 = ui.new
         local backgroundColor3 = Color3.new(1, 1, 1)
-        local backgroundTransparency = v213 and 1 or 0
+        local backgroundTransparency = v215 and 1 or 0
         local corner = ui.Corner
-        local v232 = v213 and 18 or 14
-        local ui7 = newUi3("Frame", {Name = "Art", BackgroundColor3 = backgroundColor3, BackgroundTransparency = backgroundTransparency, ClipsDescendants = true, Parent = ui6, corner(v232)})
+        local v234 = v215 and 18 or 14
+        local ui7 = newUi3("Frame", {Name = "Art", BackgroundColor3 = backgroundColor3, BackgroundTransparency = backgroundTransparency, ClipsDescendants = true, Parent = ui6, corner(v234)})
 
-        if not v213 then
-            ui.Gradient(accent:Lerp(colors.Void, v214 + 0.25), accent:Lerp(colors.Void, (math.min(0.95, (v214 * 0.4) + 0.8))), 90).Parent = ui7
+        if not v215 then
+            ui.Gradient(accent:Lerp(colors.Void, v216 + 0.25), accent:Lerp(colors.Void, (math.min(0.95, (v216 * 0.4) + 0.8))), 90).Parent = ui7
         end
 
         local image = ui.Image
         local rays = ui.Assets.Fx.Rays
-        local v236 = {Name = "Rays", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(520, 520), ImageColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.3)}
+        local v238 = {Name = "Rays", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(520, 520), ImageColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.3)}
 
         if v204 then
             imageTransparency = 0.92
@@ -778,12 +780,12 @@ function v9.Init(a25)
             imageTransparency = 0.8
         end
 
-        v236.ImageTransparency = imageTransparency
-        v236.Parent = ui7
-        local rays2 = image(rays, v236)
+        v238.ImageTransparency = imageTransparency
+        v238.Parent = ui7
+        local rays2 = image(rays, v238)
         local image2 = ui.Image
         local glow = ui.Assets.Icons.Glow
-        local v240 = {Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(300, 300), ImageColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.4)}
+        local v242 = {Name = "Glow", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(300, 300), ImageColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.4)}
 
         if v204 then
             imageTransparency2 = 0.7
@@ -791,20 +793,20 @@ function v9.Init(a25)
             imageTransparency2 = 0.45
         end
 
-        v240.ImageTransparency = imageTransparency2
-        v240.Parent = ui7
-        local glow2 = image2(glow, v240)
-        local previewIcon = ui.new("Frame", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(100, 100), Visible = not v213, Parent = ui7})
+        v242.ImageTransparency = imageTransparency2
+        v242.Parent = ui7
+        local glow2 = image2(glow, v242)
+        local previewIcon = ui.new("Frame", {Name = "Icon", BackgroundTransparency = 1, ZIndex = 2, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(100, 100), Visible = not v215, Parent = ui7})
         local fan = nil
 
-        if v213 and 0 < #skins2 then
+        if v215 and 0 < #skins2 then
             fan = {}
-            local v244 = creator and 8 or 3
+            local v246 = v209 and 8 or 3
 
-            for index = 1, math.min(v244, #skins2) do
+            for index = 1, math.min(v246, #skins2) do
                 local zIndex
                 local newUi4 = ui.new
-                local v248 = {BackgroundTransparency = 1, Name = "Fan" .. index, AnchorPoint = Vector2.new(0.5, 0.5)}
+                local v250 = {BackgroundTransparency = 1, Name = "Fan" .. index, AnchorPoint = Vector2.new(0.5, 0.5)}
 
                 if index == 1 then
                     zIndex = 3
@@ -812,27 +814,27 @@ function v9.Init(a25)
                     zIndex = 2
                 end
 
-                v248.ZIndex = zIndex
-                v248.Parent = ui7
-                table.insert(fan, newUi4("Frame", v248))
+                v250.ZIndex = zIndex
+                v250.Parent = ui7
+                table.insert(fan, newUi4("Frame", v250))
             end
         end
 
         local ui8 = ui.new("Frame", {Name = "CrateBox", BackgroundTransparency = 1, ZIndex = 4, AnchorPoint = Vector2.new(0, 1), Size = udim2FromOffset(150, 150), Parent = ui7})
         local ui9 = ui.new("Frame", {Name = "Fx", BackgroundTransparency = 1, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(0, 0), Parent = ui8})
         local newUi5 = ui.new
-        local v252 = {Name = "Tags", BackgroundTransparency = 1, Size = udim2FromOffset(0, 26), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 6, (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center))}
-        v252.Parent = if v213 then ui6 else ui7
-        local ui10 = newUi5("Frame", v252)
+        local v254 = {Name = "Tags", BackgroundTransparency = 1, Size = udim2FromOffset(0, 26), AutomaticSize = Enum.AutomaticSize.X, ZIndex = 6, (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center))}
+        v254.Parent = if v215 then ui6 else ui7
+        local ui10 = newUi5("Frame", v254)
 
         if not secret then
-            ui.Pill(robuxOnly and "SIGNATURE" or v209 and "LIMITED" or "SEASON 1", accent:Lerp(colors.Void, 0.35), {Name = "Tag", Height = 26, TextSize = 13, Transparency = 0, PadX = 10, LayoutOrder = 1, ZIndex = 6, Parent = ui10})
+            ui.Pill(robuxOnly and "SIGNATURE" or v211 and "LIMITED" or "SEASON 1", accent:Lerp(colors.Void, 0.35), {Name = "Tag", Height = 26, TextSize = 13, Transparency = 0, PadX = 10, LayoutOrder = 1, ZIndex = 6, Parent = ui10})
         end
 
         local mystery = if secret then label({Name = "Mystery", AutoLocalize = false, BackgroundTransparency = 1, Text = "?", TextSize = 120, ZIndex = 4, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), FontFace = fonts.Display, TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.35), Parent = ui7}) else nil
         local chip = nil
 
-        if v213 and 0 < #skins2 then
+        if v215 and 0 < #skins2 then
             chip = ui.new(
                 "TextButton",
                 {Name = "Chip", AutoLocalize = false, AutoButtonColor = false, AutomaticSize = Enum.AutomaticSize.X, Size = udim2FromOffset(0, 26), BackgroundColor3 = colors.Void, BackgroundTransparency = 0.35, Text = a25.Loc.T(string.format("%d SKINS  ›", #skins2)), FontFace = fonts.Heavy, TextSize = 13, TextColor3 = colors.Text, LayoutOrder = 2, ZIndex = 6, Selectable = true, ui.Corner(theme.Radius.Pill), (ui.Padding(0, 10, 0, 10)), Parent = ui10}
@@ -842,7 +844,7 @@ function v9.Init(a25)
             chip.Activated:Connect(
                 function()
                     --[[
-                      line: 527
+                      line: 531
                       upvalues:
                         a25 (copy, index: 1)
                         openPreview (ref,  index: 2)
@@ -857,63 +859,63 @@ function v9.Init(a25)
         local nameLabel = label({Name = "CrateName", AutoLocalize = false, BackgroundTransparency = 1, TextSize = 38, ZIndex = 6, Text = string.gsub(look.name, "%s*CRATE$", ""), FontFace = fonts.Display, TextTruncate = Enum.TextTruncate.AtEnd, Parent = ui6})
         local sub = label({Name = "Sub", AutoLocalize = false, BackgroundTransparency = 1, RichText = true, Text = "", TextSize = 15, ZIndex = 6, TextColor3 = colors.TextDim, TextTruncate = Enum.TextTruncate.AtEnd, TextYAlignment = Enum.TextYAlignment.Top, Parent = ui6})
         local newUi6 = ui.new
-        local v259 = {Name = "Bar", BackgroundColor3 = colors.Void, BackgroundTransparency = 0.35, Size = udim2FromOffset(200, 6)}
-        v259.Visible = 0 < #skins2
-        v259.ZIndex = 6
-        v259[1] = (ui.Corner(theme.Radius.Pill))
-        v259.Parent = ui6
-        local ui11 = newUi6("Frame", v259)
+        local v261 = {Name = "Bar", BackgroundColor3 = colors.Void, BackgroundTransparency = 0.35, Size = udim2FromOffset(200, 6)}
+        v261.Visible = 0 < #skins2
+        v261.ZIndex = 6
+        v261[1] = (ui.Corner(theme.Radius.Pill))
+        v261.Parent = ui6
+        local ui11 = newUi6("Frame", v261)
         local barFill = ui.new("Frame", {Name = "Fill", BackgroundColor3 = accent:Lerp(Color3.new(1, 1, 1), 0.3), BackgroundTransparency = 0, Size = UDim2.fromScale(0, 1), ZIndex = 7, (ui.Corner(theme.Radius.Pill)), Parent = ui11})
         local split = nil
 
-        if v213 and 0 < #skins2 then
+        if v215 and 0 < #skins2 then
             split = ui.new("Frame", {Name = "Split", BackgroundTransparency = 1, Size = udim2FromOffset(600, 26), ZIndex = 6, (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = ui6})
             fillSplit(split, a197.id, 13)
         end
 
         local ui12 = ui.new("Frame", {Name = "Foot", BackgroundTransparency = 1, ZIndex = 7, Parent = ui6})
-        local v264 = ui.Button({Name = "Main", Text = "", TextSize = 22, Style = "Primary", Parent = ui12})
+        local v266 = ui.Button({Name = "Main", Text = "", TextSize = 22, Style = "Primary", Parent = ui12})
         local newUi7 = ui.new
-        local v266 = {Name = "Row", BackgroundTransparency = 1, Visible = 0 < #skins2, [1] = (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = ui12}
-        local ui13 = newUi7("Frame", v266)
-        local v268 = {id = a197.id, kind = kind, state = a197.state, opensAt = a197.opensAt}
-        v268.teaser = a197.teaser == true
-        v268.look = look
-        v268.skins = skins2
-        v268.holder = ui5
-        v268.body = ui6
-        v268.art = ui7
-        v268.rays = rays2
-        v268.glow = glow2
-        v268.nameLabel = nameLabel
-        v268.sub = sub
-        v268.tags = ui10
-        v268.chip = chip
-        v268.split = split
-        v268.foot = ui12
-        v268.crateBox = ui8
-        v268.crateArt = nil
-        v268.previewIcon = previewIcon
-        v268.fan = fan
-        v268.fanSet = false
-        v268.previewIdx = 0
-        v268.previewShown = nil
-        v268.lastTurn = 0
-        v268.main = v264
-        v268.row2 = ui13
-        v268.fx = Fx.Pool(ui9, 18, 4)
-        v268.stopFx = nil
-        v268.bar = ui11
-        v268.barFill = barFill
-        v268.creator = creator
-        v268.spent = spent
-        v268.secret = secret
-        v268.mystery = mystery
-        v268.avatar = nil
-        v268.plate = nil
+        local v268 = {Name = "Row", BackgroundTransparency = 1, Visible = 0 < #skins2, [1] = (ui.List(Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = ui12}
+        local ui13 = newUi7("Frame", v268)
+        local v270 = {id = a197.id, kind = kind, state = a197.state, opensAt = a197.opensAt}
+        v270.teaser = a197.teaser == true
+        v270.look = look
+        v270.skins = skins2
+        v270.holder = ui5
+        v270.body = ui6
+        v270.art = ui7
+        v270.rays = rays2
+        v270.glow = glow2
+        v270.nameLabel = nameLabel
+        v270.sub = sub
+        v270.tags = ui10
+        v270.chip = chip
+        v270.split = split
+        v270.foot = ui12
+        v270.crateBox = ui8
+        v270.crateArt = nil
+        v270.previewIcon = previewIcon
+        v270.fan = fan
+        v270.fanSet = false
+        v270.previewIdx = 0
+        v270.previewShown = nil
+        v270.lastTurn = 0
+        v270.main = v266
+        v270.row2 = ui13
+        v270.fx = Fx.Pool(ui9, 18, 4)
+        v270.stopFx = nil
+        v270.bar = ui11
+        v270.barFill = barFill
+        v270.creator = creator
+        v270.spent = spent
+        v270.secret = secret
+        v270.mystery = mystery
+        v270.avatar = nil
+        v270.plate = nil
 
-        if v213 and creator then
-            v268.avatar = CreatorAvatar.new(
+        if v209 then
+            v270.avatar = CreatorAvatar.new(
                 ui7,
                 {
                     zIndex = 2,
@@ -921,14 +923,14 @@ function v9.Init(a25)
                     yaw = -25,
                     fill = 0.8,
                     top = 0.44,
-                    userId = data.Crate(a197.id).creatorUserId,
-                    weapon = data.Crate(a197.id).creatorWeapon,
+                    userId = v208.creatorUserId,
+                    weapon = v208.creatorWeapon,
                     moves = CreatorMoves,
                     ambient = Color3.fromRGB(96, 118, 134),
                     active = (function()
                         --[[
                           name: active
-                          line: 570
+                          line: 574
                           upvalues:
                             win (copy, index: 1)
                             parent (copy, index: 2)
@@ -939,8 +941,8 @@ function v9.Init(a25)
             )
         end
 
-        if v213 and a197.plate then
-            v268.plate = makePlate(a197.id, ui6)
+        if v215 and a197.plate then
+            v270.plate = makePlate(a197.id, ui6)
         end
 
         if 0 < #skins2 then
@@ -950,7 +952,7 @@ function v9.Init(a25)
             previewBtn.Activated:Connect(
                 function()
                     --[[
-                      line: 583
+                      line: 587
                       upvalues:
                         a25 (copy, index: 1)
                         openPreview (ref,  index: 2)
@@ -961,18 +963,18 @@ function v9.Init(a25)
                 end
             )
 
-            v268.previewBtn = previewBtn
+            v270.previewBtn = previewBtn
         end
 
         ui6.MouseEnter:Connect(
             function()
                 --[[
-                  line: 589
+                  line: 593
                   upvalues:
                     ui (copy, index: 1)
-                    v224 (copy, index: 2)
+                    v226 (copy, index: 2)
                     theme (copy, index: 3)
-                    v213 (copy, index: 4)
+                    v215 (copy, index: 4)
                     glow2 (copy, index: 5)
                     v204 (copy, index: 6)
                 ]]
@@ -981,19 +983,19 @@ function v9.Init(a25)
                     local imageTransparency
                     local tween = ui.Tween
                     local popSmall = theme.Tween.PopSmall
-                    local v274 = {}
+                    local v276 = {}
 
-                    if v213 then
+                    if v215 then
                         scale = 1.006
                     else
                         scale = 1.02
                     end
 
-                    v274.Scale = scale
-                    tween(v224, popSmall, v274)
+                    v276.Scale = scale
+                    tween(v226, popSmall, v276)
                     local tween2 = ui.Tween
                     local tweenInfo = TweenInfo.new(0.2)
-                    local v277 = {}
+                    local v279 = {}
 
                     if v204 then
                         imageTransparency = 0.6
@@ -1001,8 +1003,8 @@ function v9.Init(a25)
                         imageTransparency = 0.25
                     end
 
-                    v277.ImageTransparency = imageTransparency
-                    tween2(glow2, tweenInfo, v277)
+                    v279.ImageTransparency = imageTransparency
+                    tween2(glow2, tweenInfo, v279)
                 end
             end
         )
@@ -1010,19 +1012,19 @@ function v9.Init(a25)
         ui6.MouseLeave:Connect(
             function()
                 --[[
-                  line: 595
+                  line: 599
                   upvalues:
                     ui (copy, index: 1)
-                    v224 (copy, index: 2)
+                    v226 (copy, index: 2)
                     theme (copy, index: 3)
                     glow2 (copy, index: 4)
                     v204 (copy, index: 5)
                 ]]
                 local imageTransparency
-                ui.Tween(v224, theme.Tween.Fast, {Scale = 1})
+                ui.Tween(v226, theme.Tween.Fast, {Scale = 1})
                 local tween = ui.Tween
                 local tweenInfo = TweenInfo.new(0.2)
-                local v281 = {}
+                local v283 = {}
 
                 if v204 then
                     imageTransparency = 0.7
@@ -1030,90 +1032,90 @@ function v9.Init(a25)
                     imageTransparency = 0.45
                 end
 
-                v281.ImageTransparency = imageTransparency
-                tween(glow2, tweenInfo, v281)
+                v283.ImageTransparency = imageTransparency
+                tween(glow2, tweenInfo, v283)
             end
         )
 
-        v264.Instance.SelectionImageObject = ui2
-        v264.Label.AutoLocalize = false
+        v266.Instance.SelectionImageObject = ui2
+        v266.Label.AutoLocalize = false
 
-        if v210 and not v204 and 0 < #skins2 then
-            v268.robuxMain = v264
-            v264:SetStyle("Success")
-            v264.Label.RichText = true
-            v264.Activated:Connect(
+        if v212 and not v204 and 0 < #skins2 then
+            v270.robuxMain = v266
+            v266:SetStyle("Success")
+            v266.Label.RichText = true
+            v266.Activated:Connect(
                 function()
                     --[[
-                      line: 606
+                      line: 610
                       upvalues:
                         buyCrate (ref,  index: 1)
                         a197 (copy, index: 2)
-                        v264 (copy, index: 3)
+                        v266 (copy, index: 3)
                     ]]
-                    buyCrate(a197.id, false, v264.Instance)
+                    buyCrate(a197.id, false, v266.Instance)
                 end
             )
         elseif not v204 and 0 < #skins2 and not spent then
             if not creator then
-                v268.openPrice = SkinArt.Amount("tickets", {Size = 22, ZIndex = 2, Parent = v264.Content})
-                v268.openPrice.Frame.LayoutOrder = 2
-                v268.openPrice.Set(skins.CratePrice(a197.id))
+                v270.openPrice = SkinArt.Amount("tickets", {Size = 22, ZIndex = 2, Parent = v266.Content})
+                v270.openPrice.Frame.LayoutOrder = 2
+                v270.openPrice.Set(skins.CratePrice(a197.id))
             end
 
-            v268.open = v264
+            v270.open = v266
 
-            v264.Activated:Connect(
+            v266.Activated:Connect(
                 function()
                     --[[
-                      line: 617
+                      line: 621
                       upvalues:
                         creator (copy, index: 1)
                         openCrate (ref,  index: 2)
                         a197 (copy, index: 3)
-                        v264 (copy, index: 4)
-                        v268 (copy, index: 5)
+                        v266 (copy, index: 4)
+                        v270 (copy, index: 5)
                         skins (copy, index: 6)
                         a25 (copy, index: 7)
                         ui (copy, index: 8)
                     ]]
-                    local v282
+                    local v284
 
                     if creator then
-                        openCrate(a197.id, v264.Instance)
+                        openCrate(a197.id, v266.Instance)
                         return
                     end
 
-                    if v268.allCollected then
+                    if v270.allCollected then
                         return
                     end
 
                     if not (skins.Tickets() < skins.CratePrice(a197.id)) then
-                        openCrate(a197.id, v264.Instance)
+                        openCrate(a197.id, v266.Instance)
                         return
                     end
 
                     if a25.MenuManager.Has("Quests") then
                         a25.MenuManager.Open("Quests")
-                        v282 = true
+                        v284 = true
                     else
-                        v282 = false
+                        v284 = false
                     end
 
-                    if v282 then
+                    if v284 then
                         a25.Sounds.Play("Click")
                         return
                     end
 
                     a25.Sounds.Play("Error")
-                    ui.Shake(v264.Instance, 6)
+                    ui.Shake(v266.Instance, 6)
                 end
             )
         else
             local text
-            v268.lockBtn = v264
-            v264:SetStyle("Dark")
-            v264:SetEnabled(false)
+            v270.lockBtn = v266
+            v266:SetStyle("Dark")
+            v266:SetEnabled(false)
 
             if spent then
                 text = a25.Loc.T("NO FREE OPENS LEFT")
@@ -1125,13 +1127,13 @@ function v9.Init(a25)
                 text = if #skins2 == 0 then a25.Loc.T("SKINS REVEALED SOON") else a25.Loc.T("COMING SOON")
             end
 
-            v264:SetText(text)
+            v266:SetText(text)
         end
 
         if 0 < #skins2 then
             local text
             local button = ui.Button
-            local v286 = {Name = "Odds", TextSize = 16, Style = "Dark", Radius = 10, LayoutOrder = 1}
+            local v288 = {Name = "Odds", TextSize = 16, Style = "Dark", Radius = 10, LayoutOrder = 1}
 
             if v204 then
                 text = "PREVIEW"
@@ -1139,15 +1141,15 @@ function v9.Init(a25)
                 text = "ODDS"
             end
 
-            v286.Text = text
-            v286.Size = udim2FromOffset(110, 46)
-            v286.Parent = ui13
-            v268.odds = button(v286)
-            v268.odds.Instance.SelectionImageObject = ui2
-            v268.odds.Activated:Connect(
+            v288.Text = text
+            v288.Size = udim2FromOffset(110, 46)
+            v288.Parent = ui13
+            v270.odds = button(v288)
+            v270.odds.Instance.SelectionImageObject = ui2
+            v270.odds.Activated:Connect(
                 function()
                     --[[
-                      line: 647
+                      line: 651
                       upvalues:
                         openContents (ref,  index: 1)
                         a197 (copy, index: 2)
@@ -1157,251 +1159,251 @@ function v9.Init(a25)
             )
         end
 
-        if not v204 and 0 < #skins2 and (not creator or v210) then
-            if not v210 then
-                v268.buy1 = ui.Button({Name = "Robux1", Text = "", TextSize = 17, Style = "Success", Radius = 10, LayoutOrder = 2, Sound = false, Size = udim2FromOffset(130, 46), Parent = ui13})
+        if not v204 and 0 < #skins2 and (not creator or v212) then
+            if not v212 then
+                v270.buy1 = ui.Button({Name = "Robux1", Text = "", TextSize = 17, Style = "Success", Radius = 10, LayoutOrder = 2, Sound = false, Size = udim2FromOffset(130, 46), Parent = ui13})
             end
 
-            v268.buy3 = ui.Button({Name = "Robux3", Text = "", TextSize = 17, Style = "Success", Radius = 10, LayoutOrder = 3, Sound = false, Size = udim2FromOffset(150, 46), Parent = ui13})
-            v268.save3 = saveBadge(v268.buy3)
+            v270.buy3 = ui.Button({Name = "Robux3", Text = "", TextSize = 17, Style = "Success", Radius = 10, LayoutOrder = 3, Sound = false, Size = udim2FromOffset(150, 46), Parent = ui13})
+            v270.save3 = saveBadge(v270.buy3)
 
-            for _, v288 in {v268.buy1, v268.buy3} do
-                v288.Instance.SelectionImageObject = ui2
-                v288.Label.AutoLocalize = false
-                v288.Label.RichText = true
+            for _, v290 in {v270.buy1, v270.buy3} do
+                v290.Instance.SelectionImageObject = ui2
+                v290.Label.AutoLocalize = false
+                v290.Label.RichText = true
             end
 
-            if v268.buy1 then
-                v268.buy1.Activated:Connect(
+            if v270.buy1 then
+                v270.buy1.Activated:Connect(
                     function()
                         --[[
-                          line: 665
+                          line: 669
                           upvalues:
                             buyCrate (ref,  index: 1)
                             a197 (copy, index: 2)
-                            v268 (copy, index: 3)
+                            v270 (copy, index: 3)
                         ]]
-                        buyCrate(a197.id, false, v268.buy1.Instance)
+                        buyCrate(a197.id, false, v270.buy1.Instance)
                     end
                 )
             end
 
-            v268.buy3.Activated:Connect(
+            v270.buy3.Activated:Connect(
                 function()
                     --[[
-                      line: 669
+                      line: 673
                       upvalues:
                         buyCrate (ref,  index: 1)
                         a197 (copy, index: 2)
-                        v268 (copy, index: 3)
+                        v270 (copy, index: 3)
                     ]]
-                    buyCrate(a197.id, true, v268.buy3.Instance)
+                    buyCrate(a197.id, true, v270.buy3.Instance)
                 end
             )
         end
 
-        return v268
+        return v270
     end
 
-    local function paintSub(a290)
+    local function paintSub(a292)
         --[[
           name: paintSub
-          line: 677
+          line: 681
           upvalues:
             data (copy, index: 1)
             skins (copy, index: 2)
             a25 (copy, index: 3)
             formattedText (copy, index: 4)
         ]]
-        local v291
-        local v292
-        local v293 = if a290.fan then nil else a290.previewShown
-        local v294 = v293 and data.Get(v293)
+        local v293
+        local v294
+        local v295 = if a292.fan then nil else a292.previewShown
+        local v296 = v295 and data.Get(v295)
         local count = 0
 
-        for _, skin in a290.skins do
+        for _, skin in a292.skins do
             if skins.Owns(skin) then
                 count += 1
             end
         end
 
-        if not (0 < #a290.skins) then
-            v291 = a290.secret and "" or a25.Loc.T("SKINS REVEALED SOON")
+        if not (0 < #a292.skins) then
+            v293 = a292.secret and "" or a25.Loc.T("SKINS REVEALED SOON")
         else
-            v291 = a25.Loc.T(string.format("%d / %d OWNED", count, #a290.skins))
+            v293 = a25.Loc.T(string.format("%d / %d OWNED", count, #a292.skins))
         end
 
-        local barFill = a290.barFill
+        local barFill = a292.barFill
         local udim2FromScale = UDim2.fromScale
 
-        if not (0 < #a290.skins) then
-            v292 = 0
+        if not (0 < #a292.skins) then
+            v294 = 0
         else
-            local v300 = count / #a290.skins
-            local v301 = not (0 < count) and 0 or 0.04
-            v292 = math.max(v300, v301)
+            local v302 = count / #a292.skins
+            local v303 = not (0 < count) and 0 or 0.04
+            v294 = math.max(v302, v303)
         end
 
-        barFill.Size = udim2FromScale(v292, 1)
+        barFill.Size = udim2FromScale(v294, 1)
 
-        if v294 then
-            local sub = a290.sub
+        if v296 then
+            local sub = a292.sub
             local stringFormat = string.format
-            local color = data.Rarity(v294.rarity).color
-            sub.Text = stringFormat("<font color=\"%s\">%s</font><font color=\"%s\">  ·  %s</font>", string.format("#%02X%02X%02X", math.floor((color.R * 255) + 0.5), math.floor((color.G * 255) + 0.5), (math.floor((color.B * 255) + 0.5))), string.upper(v294.name), formattedText, v291)
+            local color = data.Rarity(v296.rarity).color
+            sub.Text = stringFormat("<font color=\"%s\">%s</font><font color=\"%s\">  ·  %s</font>", string.format("#%02X%02X%02X", math.floor((color.R * 255) + 0.5), math.floor((color.G * 255) + 0.5), (math.floor((color.B * 255) + 0.5))), string.upper(v296.name), formattedText, v293)
 
             return
         end
 
-        a290.sub.Text = string.format("<font color=\"%s\">%s</font>", formattedText, v291)
+        a292.sub.Text = string.format("<font color=\"%s\">%s</font>", formattedText, v293)
     end
 
-    local function showPreview(a306, skin, a308: boolean?)
+    local function showPreview(a308, skin, a310: boolean?)
         --[[
           name: showPreview
-          line: 696
+          line: 700
           upvalues:
             data (copy, index: 1)
             weaponIcon (copy, index: 2)
             paintSub (copy, index: 3)
             ui (copy, index: 4)
         ]]
-        local v309 = data.Get(skin)
-        if not v309 then
+        local v311 = data.Get(skin)
+        if not v311 then
             return
         end
 
-        a306.previewShown = skin
-        local v310 = a306.state ~= "open"
+        a308.previewShown = skin
+        local v312 = a308.state ~= "open"
 
         local function apply()
             --[[
               name: apply
-              line: 703
+              line: 707
               upvalues:
                 weaponIcon (copy, index: 1)
-                a306 (copy, index: 2)
-                v309 (copy, index: 3)
+                a308 (copy, index: 2)
+                v311 (copy, index: 3)
                 skin (copy, index: 4)
-                v310 (copy, index: 5)
+                v312 (copy, index: 5)
                 data (copy, index: 6)
                 paintSub (copy, index: 7)
             ]]
-            weaponIcon.Set(a306.previewIcon, v309.weapon, {glow = false, outline = false, skin = skin})
-            weaponIcon.SetDim(a306.previewIcon, v310)
-            a306.glow.ImageColor3 = data.Rarity(v309.rarity).color:Lerp(Color3.new(1, 1, 1), 0.3)
-            paintSub(a306)
+            weaponIcon.Set(a308.previewIcon, v311.weapon, {glow = false, outline = false, skin = skin})
+            weaponIcon.SetDim(a308.previewIcon, v312)
+            a308.glow.ImageColor3 = data.Rarity(v311.rarity).color:Lerp(Color3.new(1, 1, 1), 0.3)
+            paintSub(a308)
         end
 
         task.spawn(
             function()
                 --[[
-                  line: 709
+                  line: 713
                   upvalues:
                     weaponIcon (copy, index: 1)
-                    v309 (copy, index: 2)
+                    v311 (copy, index: 2)
                     skin (copy, index: 3)
-                    a306 (copy, index: 4)
-                    a308 (copy, index: 5)
+                    a308 (copy, index: 4)
+                    a310 (copy, index: 5)
                     apply (copy, index: 6)
                     ui (copy, index: 7)
                 ]]
-                weaponIcon.Preload(v309.weapon, skin, 4)
+                weaponIcon.Preload(v311.weapon, skin, 4)
 
-                if a306.previewShown ~= skin or not a306.holder.Parent then
+                if a308.previewShown ~= skin or not a308.holder.Parent then
                     return
                 end
 
-                if a308 then
+                if a310 then
                     apply()
-                    ui.ResetFade(a306.previewIcon)
+                    ui.ResetFade(a308.previewIcon)
 
                     return
                 end
 
-                ui.FadeOut(a306.previewIcon, TweenInfo.new(0.15))
+                ui.FadeOut(a308.previewIcon, TweenInfo.new(0.15))
                 task.wait(0.15)
 
-                if a306.previewShown ~= skin or not a306.holder.Parent then
+                if a308.previewShown ~= skin or not a308.holder.Parent then
                     return
                 end
 
-                ui.Unfade(a306.previewIcon)
+                ui.Unfade(a308.previewIcon)
                 apply()
-                ui.ResetFade(a306.previewIcon)
-                ui.FadeIn(a306.previewIcon, TweenInfo.new(0.15))
+                ui.ResetFade(a308.previewIcon)
+                ui.FadeIn(a308.previewIcon, TweenInfo.new(0.15))
             end
         )
     end
 
-    local function fillFan(a313)
+    local function fillFan(a315)
         --[[
           name: fillFan
-          line: 731
+          line: 735
           upvalues:
             data (copy, index: 1)
             weaponIcon (copy, index: 2)
             paintSub (copy, index: 3)
         ]]
-        local v314 = a313.state ~= "open"
+        local v316 = a315.state ~= "open"
 
-        for skinKey, v316 in a313.fan do
-            local skin = a313.skins[skinKey]
+        for skinKey, v318 in a315.fan do
+            local skin = a315.skins[skinKey]
 
-            if const v318 = data.Get(skin) then
-                local glow = a313.avatar ~= nil
+            if const v320 = data.Get(skin) then
+                local glow = a315.avatar ~= nil
                 local set = weaponIcon.Set
-                local weapon = v318.weapon
-                local v322 = {outline = false, skin = skin, glow = glow, glowColor = if glow then data.Rarity(v318.rarity).color else nil}
-                v322.glowTransparency = glow and 0.55 or nil
-                set(v316, weapon, v322)
-                weaponIcon.SetDim(v316, v314)
+                local weapon = v320.weapon
+                local v324 = {outline = false, skin = skin, glow = glow, glowColor = if glow then data.Rarity(v320.rarity).color else nil}
+                v324.glowTransparency = glow and 0.55 or nil
+                set(v318, weapon, v324)
+                weaponIcon.SetDim(v318, v316)
             end
         end
 
-        a313.fanSet = true
-        paintSub(a313)
+        a315.fanSet = true
+        paintSub(a315)
     end
 
-    local function nextPreview(a324, a325: nil)
+    local function nextPreview(a326, a327: nil)
         --[[
           name: nextPreview
-          line: 746
+          line: 750
           upvalues:
             fillFan (copy, index: 1)
             showPreview (copy, index: 2)
         ]]
-        if #a324.skins == 0 then
+        if #a326.skins == 0 then
             return
         end
 
-        if not a324.fan then
-            a324.previewIdx = (a324.previewIdx % #a324.skins) + 1
-            showPreview(a324, a324.skins[a324.previewIdx], a325)
+        if not a326.fan then
+            a326.previewIdx = (a326.previewIdx % #a326.skins) + 1
+            showPreview(a326, a326.skins[a326.previewIdx], a327)
 
             return
         end
 
-        if a325 or not a324.fanSet then
-            fillFan(a324)
+        if a327 or not a326.fanSet then
+            fillFan(a326)
         end
     end
 
-    local function paintHeader(a327)
+    local function paintHeader(a329)
         --[[
           name: paintHeader
-          line: 761
+          line: 765
           upvalues:
             v49 (copy, index: 1)
             paintSubtitle (copy, index: 2)
             win (copy, index: 3)
             a25 (copy, index: 4)
         ]]
-        v49.Refresh(a327)
+        v49.Refresh(a329)
         paintSubtitle()
         win.Title.Text = "SHOP"
         local setPlus = v49.SetPlus
-        local v329 = a25.MenuManager.Has("Quests")
+        local v331 = a25.MenuManager.Has("Quests")
             and function()
                 --[[
                   line: 149
@@ -1413,13 +1415,13 @@ function v9.Init(a25)
                 end
             end
             or nil
-        setPlus("tickets", v329)
+        setPlus("tickets", v331)
     end
 
-    local function paintCard(a331)
+    local function paintCard(a333)
         --[[
           name: paintCard
-          line: 766
+          line: 770
           upvalues:
             skins (copy, index: 1)
             data (copy, index: 2)
@@ -1431,92 +1433,92 @@ function v9.Init(a25)
             fmtLeft2 (copy, index: 8)
             paintSub (copy, index: 9)
         ]]
-        local v332 = skins.Tickets()
-        local v333 = skins.CratePrice(a331.id)
-        local enabled = skins.CanBuyCrate(a331.id)
+        local v334 = skins.Tickets()
+        local v335 = skins.CratePrice(a333.id)
+        local enabled = skins.CanBuyCrate(a333.id)
 
-        if a331.buy3 then
-            local v335 = if data.RobuxOnly(a331.id) then mockPriceSignature else mockPrice
-            local v336 = skins.CrateProduct(a331.id, false)
-            local v337 = skins.CrateProduct(a331.id, true)
+        if a333.buy3 then
+            local v337 = if data.RobuxOnly(a333.id) then mockPriceSignature else mockPrice
+            local v338 = skins.CrateProduct(a333.id, false)
+            local v339 = skins.CrateProduct(a333.id, true)
 
-            if a331.buy1 then
-                a331.buy1.Instance.Visible = enabled
-                a331.buy1:SetText(robuxText(v336, v335.single, ""))
-                a331.buy1:SetEnabled(not economy.Pending(v336))
+            if a333.buy1 then
+                a333.buy1.Instance.Visible = enabled
+                a333.buy1:SetText(robuxText(v338, v337.single, ""))
+                a333.buy1:SetEnabled(not economy.Pending(v338))
             end
 
-            a331.buy3.Instance.Visible = enabled
-            a331.buy3:SetText(robuxText(v337, v335.triple, "3 ×  "))
-            a331.buy3:SetEnabled(not economy.Pending(v337))
+            a333.buy3.Instance.Visible = enabled
+            a333.buy3:SetText(robuxText(v339, v337.triple, "3 ×  "))
+            a333.buy3:SetEnabled(not economy.Pending(v339))
 
-            if a331.save3 then
-                a331.save3(v336, v337, v335)
+            if a333.save3 then
+                a333.save3(v338, v339, v337)
             end
 
-            if a331.robuxMain then
-                a331.robuxMain:SetText(robuxText(v336, v335.single, a25.Loc.T("OPEN") .. "  ·  "))
-                local robuxMain = a331.robuxMain
-                enabled = enabled and not economy.Pending(v336)
+            if a333.robuxMain then
+                a333.robuxMain:SetText(robuxText(v338, v337.single, a25.Loc.T("OPEN") .. "  ·  "))
+                local robuxMain = a333.robuxMain
+                enabled = enabled and not economy.Pending(v338)
                 robuxMain:SetEnabled(enabled)
-                a331.robuxMain.Label.AutoLocalize = false
+                a333.robuxMain.Label.AutoLocalize = false
             end
         end
 
         local count = 0
-        local skinCount = #a331.skins
+        local skinCount = #a333.skins
 
-        for _, skin in a331.skins do
+        for _, skin in a333.skins do
             if skins.Owns(skin) then
                 count += 1
             end
         end
 
         local allCollected = 0 < skinCount and skinCount <= count
-        a331.allCollected = allCollected
+        a333.allCollected = allCollected
 
-        if a331.open and a331.creator then
-            a331.open:SetStyle("Success")
-            a331.open:SetText(string.format("%s  ·  %d %s", a25.Loc.T("OPEN"), skins.FreeOpens(a331.id), a25.Loc.T("FREE")))
-            a331.open.Label.AutoLocalize = false
-        elseif a331.open then
+        if a333.open and a333.creator then
+            a333.open:SetStyle("Success")
+            a333.open:SetText(string.format("%s  ·  %d %s", a25.Loc.T("OPEN"), skins.FreeOpens(a333.id), a25.Loc.T("FREE")))
+            a333.open.Label.AutoLocalize = false
+        elseif a333.open then
             local text
-            local v345 = v332 < v333
-            local open = a331.open
+            local v347 = v334 < v335
+            local open = a333.open
             local style = allCollected and "Dark" or "Primary"
             open:SetStyle(style)
-            a331.open:SetEnabled(not allCollected)
-            local open2 = a331.open
+            a333.open:SetEnabled(not allCollected)
+            local open2 = a333.open
 
             if allCollected then
                 text = a25.Loc.T("ALL COLLECTED")
             else
-                text = if v345 then string.format("%s  ·  %d / %d  ›", a25.Loc.T("GET TICKETS"), v332, v333) else a25.Loc.T("OPEN")
+                text = if v347 then string.format("%s  ·  %d / %d  ›", a25.Loc.T("GET TICKETS"), v334, v335) else a25.Loc.T("OPEN")
             end
 
             open2:SetText(text)
-            a331.open.Label.AutoLocalize = false
+            a333.open.Label.AutoLocalize = false
 
-            if a331.openPrice then
-                a331.openPrice.Frame.Visible = not v345 and not allCollected
+            if a333.openPrice then
+                a333.openPrice.Frame.Visible = not v347 and not allCollected
             end
         end
 
-        if a331.lockBtn and not a331.spent and (0 < #a331.skins or a331.teaser) then
-            local lockBtn = a331.lockBtn
-            local text = if a331.opensAt then a25.Loc.T("OPENS IN") .. " " .. a25.Loc.T(fmtLeft2(a331.opensAt - skins.Now())) else a25.Loc.T("COMING SOON")
+        if a333.lockBtn and not a333.spent and (0 < #a333.skins or a333.teaser) then
+            local lockBtn = a333.lockBtn
+            local text = if a333.opensAt then a25.Loc.T("OPENS IN") .. " " .. a25.Loc.T(fmtLeft2(a333.opensAt - skins.Now())) else a25.Loc.T("COMING SOON")
             lockBtn:SetText(text)
         end
 
-        paintSub(a331)
+        paintSub(a333)
     end
 
-    local v351 = nil
+    local v353 = nil
 
-    local function paintAll(a353)
+    local function paintAll(a355)
         --[[
           name: paintAll
-          line: 820
+          line: 824
           upvalues:
             v49 (copy, index: 1)
             paintSubtitle (copy, index: 2)
@@ -1524,13 +1526,13 @@ function v9.Init(a25)
             a25 (copy, index: 4)
             v144 (copy, index: 5)
             paintCard (copy, index: 6)
-            v351 (ref,  index: 7)
+            v353 (ref,  index: 7)
         ]]
-        v49.Refresh(a353)
+        v49.Refresh(a355)
         paintSubtitle()
         win.Title.Text = "SHOP"
         local setPlus = v49.SetPlus
-        local v355 = a25.MenuManager.Has("Quests")
+        local v357 = a25.MenuManager.Has("Quests")
             and function()
                 --[[
                   line: 149
@@ -1542,363 +1544,363 @@ function v9.Init(a25)
                 end
             end
             or nil
-        setPlus("tickets", v355)
+        setPlus("tickets", v357)
 
-        for _, v357 in v144 do
-            paintCard(v357)
+        for _, v359 in v144 do
+            paintCard(v359)
         end
 
-        if v351 then
-            v351.Paint()
+        if v353 then
+            v353.Paint()
         end
     end
 
-    local v358 = {{0.3, 0.36, 1.15, -38, 3}, {0.76, 0.36, 1.05, -52, 3}, {0.42, 0.78, 0.8, -60, 2}, {0.84, 0.8, 0.8, -30, 2}, {0.02, 0.3, 0.66, -22, 1}, {0.54, 0.16, 0.56, -68, 1}, {0.9, 0.16, 0.55, -35, 1}, {0.62, 0.58, 0.55, -12, 1}}
+    local v360 = {{0.3, 0.36, 1.15, -38, 3}, {0.76, 0.36, 1.05, -52, 3}, {0.42, 0.78, 0.8, -60, 2}, {0.84, 0.8, 0.8, -30, 2}, {0.02, 0.3, 0.66, -22, 1}, {0.54, 0.16, 0.56, -68, 1}, {0.9, 0.16, 0.55, -35, 1}, {0.62, 0.58, 0.55, -12, 1}}
 
-    local function placeCrate(a360, size: number)
+    local function placeCrate(a362, size: number)
         --[[
           name: placeCrate
-          line: 843
+          line: 847
           upvalues:
             udim2FromOffset (copy, index: 1)
             SkinArt (copy, index: 2)
             data (copy, index: 3)
         ]]
-        a360.crateBox.Size = udim2FromOffset(size, size)
+        a362.crateBox.Size = udim2FromOffset(size, size)
 
-        if a360.secret then
+        if a362.secret then
             return
         end
 
-        if a360.crateArt then
-            a360.crateArt.Frame:Destroy()
+        if a362.crateArt then
+            a362.crateArt.Frame:Destroy()
         end
 
         local crate = SkinArt.Crate
-        local v363 = {ZIndex = 4, Crate = data.Crate(a360.id), Accent = a360.look.accent, Mystery = a360.state ~= "open", Size = size, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = a360.crateBox}
-        a360.crateArt = crate(v363)
+        local v365 = {ZIndex = 4, Crate = data.Crate(a362.id), Accent = a362.look.accent, Mystery = a362.state ~= "open", Size = size, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = a362.crateBox}
+        a362.crateArt = crate(v365)
     end
 
-    local function layoutFoot(a365, a366, a367, a368, a369, a370, compact, a372: boolean)
+    local function layoutFoot(a367, a368, a369, a370, a371, a372, compact, a374: boolean)
         --[[
           name: layoutFoot
-          line: 855
+          line: 859
           upvalues:
             udim2FromOffset (copy, index: 1)
         ]]
-        local visible = a365.buy3 ~= nil and a365.buy3.Instance.Visible
-        local visible2 = a365.row2.Visible
-        a365.foot.Position = udim2FromOffset(a366, a367)
-        local foot = a365.foot
-        local v376 = if visible2 then a370 + 8 else 0
-        foot.Size = udim2FromOffset(a368, a369 + v376)
-        a365.main.Instance.Position = udim2FromOffset(0, 0)
-        a365.main.Instance.Size = udim2FromOffset(a368, a369)
-        local textSize = compact and 17 or 58 <= a369 and 22 or 19
-        a365.main.Label.TextSize = textSize
+        local visible = a367.buy3 ~= nil and a367.buy3.Instance.Visible
+        local visible2 = a367.row2.Visible
+        a367.foot.Position = udim2FromOffset(a368, a369)
+        local foot = a367.foot
+        local v378 = if visible2 then a372 + 8 else 0
+        foot.Size = udim2FromOffset(a370, a371 + v378)
+        a367.main.Instance.Position = udim2FromOffset(0, 0)
+        a367.main.Instance.Size = udim2FromOffset(a370, a371)
+        local textSize = compact and 17 or 58 <= a371 and 22 or 19
+        a367.main.Label.TextSize = textSize
 
-        if a365.openPrice then
-            a365.openPrice.Label.TextSize = textSize
+        if a367.openPrice then
+            a367.openPrice.Label.TextSize = textSize
         end
 
-        a365.row2.Position = udim2FromOffset(0, a369 + 8)
-        a365.row2.Size = udim2FromOffset(a368, a370)
+        a367.row2.Position = udim2FromOffset(0, a371 + 8)
+        a367.row2.Size = udim2FromOffset(a370, a372)
 
-        if a365.odds then
-            local v378
-            local visible3 = a372 or not visible
-            a365.odds.Instance.Visible = visible3
+        if a367.odds then
+            local v380
+            local visible3 = a374 or not visible
+            a367.odds.Instance.Visible = visible3
 
             if visible then
-                v378 = compact and 76 or 110
+                v380 = compact and 76 or 110
             else
-                v378 = a368
+                v380 = a370
             end
 
-            a365.odds.Instance.Size = udim2FromOffset(v378, a370)
-            a365.odds.Label.TextSize = compact and 14 or 16
+            a367.odds.Instance.Size = udim2FromOffset(v380, a372)
+            a367.odds.Label.TextSize = compact and 14 or 16
 
             if visible then
-                local v380 = not visible3 and 0 or v378 + 8
-                local v381 = a368 - v380
-                local v382 = a365.buy1 and 8 or 0
-                local v383 = v381 - v382
-                local v384 = not a365.buy1 and 0 or math.floor(v383 * 0.45)
+                local v382 = not visible3 and 0 or v380 + 8
+                local v383 = a370 - v382
+                local v384 = a367.buy1 and 8 or 0
+                local v385 = v383 - v384
+                local v386 = not a367.buy1 and 0 or math.floor(v385 * 0.45)
 
-                if a365.buy1 then
-                    a365.buy1.Instance.Size = udim2FromOffset(v384, a370)
-                    a365.buy1.Label.TextSize = compact and 15 or 17
+                if a367.buy1 then
+                    a367.buy1.Instance.Size = udim2FromOffset(v386, a372)
+                    a367.buy1.Label.TextSize = compact and 15 or 17
                 end
 
-                a365.buy3.Instance.Size = udim2FromOffset(v383 - v384, a370)
-                a365.buy3.Label.TextSize = compact and 15 or 17
+                a367.buy3.Instance.Size = udim2FromOffset(v385 - v386, a372)
+                a367.buy3.Label.TextSize = compact and 15 or 17
             end
         end
     end
 
-    local function layoutBanner(a386, a387, a388, compact)
+    local function layoutBanner(a388, a389, a390, compact)
         --[[
           name: layoutBanner
-          line: 888
+          line: 892
           upvalues:
             udim2FromOffset (copy, index: 1)
             layoutPlate (copy, index: 2)
-            v358 (copy, index: 3)
+            v360 (copy, index: 3)
             placeCrate (copy, index: 4)
             layoutFoot (copy, index: 5)
         ]]
-        local v390
-        local v391
         local v392
         local v393
         local v394
         local v395
         local v396
         local v397
-        a386.holder.Size = udim2FromOffset(a387, a388)
-        a386.art.Position = udim2FromOffset(0, 0)
-        a386.art.Size = UDim2.fromScale(1, 1)
-        local v398 = compact and 16 or 30
-        local v399 = math.floor((math.min(a387 * 0.5, 600))) - v398
+        local v398
+        local v399
+        a388.holder.Size = udim2FromOffset(a389, a390)
+        a388.art.Position = udim2FromOffset(0, 0)
+        a388.art.Size = UDim2.fromScale(1, 1)
+        local v400 = compact and 16 or 30
+        local v401 = math.floor((math.min(a389 * 0.5, 600))) - v400
 
-        if a386.avatar then
-            v390 = 0.52
+        if a388.avatar then
+            v392 = 0.52
         else
-            v390 = 0.69
+            v392 = 0.69
         end
 
-        local flooredValue = math.floor(a387 * v390)
-        local flooredValue2 = math.floor(a388 * 0.43)
+        local flooredValue = math.floor(a389 * v392)
+        local flooredValue2 = math.floor(a390 * 0.43)
 
         if compact then
-            v391 = 0.66
+            v393 = 0.66
         else
-            v391 = 0.74
+            v393 = 0.74
         end
 
-        local v402 = a388 * v391
-        local v403 = a386.avatar and 0.21 or 0.25
-        local flooredValue3 = math.floor((math.min(v402, a387 * v403)))
+        local v404 = a390 * v393
+        local v405 = a388.avatar and 0.21 or 0.25
+        local flooredValue3 = math.floor((math.min(v404, a389 * v405)))
 
-        if a386.avatar then
-            a386.avatar.Frame.AnchorPoint = Vector2.new(0.5, 1)
-            a386.avatar.Frame.Size = udim2FromOffset(math.floor(a388 * 2.3), (math.floor(a388 * 1.18)))
-            a386.avatar.Frame.Position = udim2FromOffset(flooredValue, a388)
+        if a388.avatar then
+            a388.avatar.Frame.AnchorPoint = Vector2.new(0.5, 1)
+            a388.avatar.Frame.Size = udim2FromOffset(math.floor(a390 * 2.3), (math.floor(a390 * 1.18)))
+            a388.avatar.Frame.Position = udim2FromOffset(flooredValue, a390)
         end
 
-        if a386.plate then
-            layoutPlate(a386.plate, a387, a388, compact)
+        if a388.plate then
+            layoutPlate(a388.plate, a389, a390, compact)
         end
 
-        a386.rays.Size = udim2FromOffset(a388 * 2, a388 * 2)
-        a386.rays.Position = udim2FromOffset(flooredValue, flooredValue2)
-        local glow = a386.glow
-        local v406 = a386.avatar and 1.9 or 1.4
-        local flooredValue4 = math.floor(a388 * v406)
+        a388.rays.Size = udim2FromOffset(a390 * 2, a390 * 2)
+        a388.rays.Position = udim2FromOffset(flooredValue, flooredValue2)
+        local glow = a388.glow
+        local v408 = a388.avatar and 1.9 or 1.4
+        local flooredValue4 = math.floor(a390 * v408)
 
-        if a386.avatar then
-            v392 = 1.6
+        if a388.avatar then
+            v394 = 1.6
         else
-            v392 = 1.15
+            v394 = 1.15
         end
 
-        glow.Size = udim2FromOffset(flooredValue4, (math.floor(a388 * v392)))
-        a386.glow.Position = udim2FromOffset(flooredValue, flooredValue2)
+        glow.Size = udim2FromOffset(flooredValue4, (math.floor(a390 * v394)))
+        a388.glow.Position = udim2FromOffset(flooredValue, flooredValue2)
 
-        if a386.fan and a386.avatar then
-            local v408 = a387 * 0.7
-            local v409 = a387 * 0.28
-            local v410 = math.min(a388 * 0.56, v409 * 0.52)
+        if a388.fan and a388.avatar then
+            local v410 = a389 * 0.7
+            local v411 = a389 * 0.28
+            local v412 = math.min(a390 * 0.56, v411 * 0.52)
 
-            for v411, v412 in a386.fan do
-                local v413 = v358[v411]
-                v412.Visible = v413 ~= nil
+            for v413, v414 in a388.fan do
+                local v415 = v360[v413]
+                v414.Visible = v415 ~= nil
 
-                if v413 then
-                    v412.ZIndex = v413[5]
-                    local flooredValue5 = math.floor(v410 * v413[3])
-                    v412.Size = udim2FromOffset(flooredValue5, flooredValue5)
-                    v412.Position = udim2FromOffset(math.floor(v408 + (v409 * v413[1])), (math.floor(a388 * v413[2])))
-                    v412.Rotation = v413[4]
+                if v415 then
+                    v414.ZIndex = v415[5]
+                    local flooredValue5 = math.floor(v412 * v415[3])
+                    v414.Size = udim2FromOffset(flooredValue5, flooredValue5)
+                    v414.Position = udim2FromOffset(math.floor(v410 + (v411 * v415[1])), (math.floor(a390 * v415[2])))
+                    v414.Rotation = v415[4]
                 end
             end
-        elseif a386.fan then
-            for v415, v416 in a386.fan do
+        elseif a388.fan then
+            for v417, v418 in a388.fan do
                 local flooredValue6
-                local v418 = v415 ~= 2 and (v415 ~= 3 and 0 or 1) or -1
-                local flooredValue7 = if v418 == 0 then flooredValue3 else math.floor(flooredValue3 * 0.86)
-                v416.Size = udim2FromOffset(flooredValue7, flooredValue7)
-                local v420 = flooredValue + v418 * math.floor(flooredValue3 * 0.6)
+                local v420 = v417 ~= 2 and (v417 ~= 3 and 0 or 1) or -1
+                local flooredValue7 = if v420 == 0 then flooredValue3 else math.floor(flooredValue3 * 0.86)
+                v418.Size = udim2FromOffset(flooredValue7, flooredValue7)
+                local v422 = flooredValue + v420 * math.floor(flooredValue3 * 0.6)
 
-                if v418 == 0 then
+                if v420 == 0 then
                     flooredValue6 = 0
                 else
                     flooredValue6 = math.floor(flooredValue3 * 0.12)
                 end
 
-                v416.Position = udim2FromOffset(v420, flooredValue2 + flooredValue6)
-                v416.Rotation = (v418 * 32) + -45
+                v418.Position = udim2FromOffset(v422, flooredValue2 + flooredValue6)
+                v418.Rotation = (v420 * 32) + -45
             end
         end
 
-        a386.crateBox.AnchorPoint = Vector2.new(0.5, 1)
-        local crateBox = a386.crateBox
+        a388.crateBox.AnchorPoint = Vector2.new(0.5, 1)
+        local crateBox = a388.crateBox
 
-        if a386.avatar then
-            v393 = flooredValue + math.floor(a388 * 0.5)
+        if a388.avatar then
+            v395 = flooredValue + math.floor(a390 * 0.5)
         else
-            v393 = flooredValue
+            v395 = flooredValue
         end
 
-        crateBox.Position = udim2FromOffset(v393, a388 - math.floor(a388 * 0.02))
+        crateBox.Position = udim2FromOffset(v395, a390 - math.floor(a390 * 0.02))
 
-        if a386.avatar then
-            v394 = 0.4
+        if a388.avatar then
+            v396 = 0.4
         else
-            v394 = 0.44
+            v396 = 0.44
         end
 
-        placeCrate(a386, (math.floor((math.clamp(a388 * v394, 90, 220)))))
-        a386.tags.Position = udim2FromOffset(v398, v398)
+        placeCrate(a388, (math.floor((math.clamp(a390 * v396, 90, 220)))))
+        a388.tags.Position = udim2FromOffset(v400, v400)
 
         if compact then
-            v395 = 6
+            v397 = 6
         else
-            v395 = 12
+            v397 = 12
         end
 
-        local v422 = v398 + (v395 + 26)
-        local textSize = compact and 34 or math.floor((math.clamp(a388 * 0.2, 48, 78)))
-        a386.nameLabel.Position = udim2FromOffset(v398 - 2, v422)
-        a386.nameLabel.TextSize = textSize
-        a386.nameLabel.Size = udim2FromOffset(v399 + v398, textSize + 2)
-        local v424 = compact and 2 or 6
-        v422 += textSize + v424
-        a386.sub.Position = udim2FromOffset(v398, v422)
-        a386.sub.TextSize = compact and 14 or 17
-        a386.sub.Size = udim2FromOffset(v399, 22)
-        v422 += 26
-        a386.bar.Position = udim2FromOffset(v398, v422)
-        local bar = a386.bar
-        local v426 = math.min(v399, 300)
+        local v424 = v400 + (v397 + 26)
+        local textSize = compact and 34 or math.floor((math.clamp(a390 * 0.2, 48, 78)))
+        a388.nameLabel.Position = udim2FromOffset(v400 - 2, v424)
+        a388.nameLabel.TextSize = textSize
+        a388.nameLabel.Size = udim2FromOffset(v401 + v400, textSize + 2)
+        local v426 = compact and 2 or 6
+        v424 += textSize + v426
+        a388.sub.Position = udim2FromOffset(v400, v424)
+        a388.sub.TextSize = compact and 14 or 17
+        a388.sub.Size = udim2FromOffset(v401, 22)
+        v424 += 26
+        a388.bar.Position = udim2FromOffset(v400, v424)
+        local bar = a388.bar
+        local v428 = math.min(v401, 300)
 
         if compact then
-            v396 = 5
+            v398 = 5
         else
-            v396 = 7
+            v398 = 7
         end
 
-        bar.Size = udim2FromOffset(v426, v396)
-        local v427 = compact and 5 or 7
-        local v428 = compact and 8 or 16
-        v422 += v427 + v428
-        local v429 = compact and 48 or 62
-        local v430 = compact and 42 or 48
-        local v431 = math.min(v399, 480)
+        bar.Size = udim2FromOffset(v428, v398)
+        local v429 = compact and 5 or 7
+        local v430 = compact and 8 or 16
+        v424 += v429 + v430
+        local v431 = compact and 48 or 62
+        local v432 = compact and 42 or 48
+        local v433 = math.min(v401, 480)
 
-        if a386.row2.Visible then
-            v397 = v430 + 8
+        if a388.row2.Visible then
+            v399 = v432 + 8
         else
-            v397 = 0
+            v399 = 0
         end
 
-        local v432 = v429 + v397
+        local v434 = v431 + v399
 
-        if a386.split then
-            a386.split.Position = udim2FromOffset(v398, v422)
-            a386.split.Size = udim2FromOffset(v399, 26)
-            a386.split.Visible = ((v422 + 26) + 10) <= ((a388 - v398) - v432)
+        if a388.split then
+            a388.split.Position = udim2FromOffset(v400, v424)
+            a388.split.Size = udim2FromOffset(v401, 26)
+            a388.split.Visible = ((v424 + 26) + 10) <= ((a390 - v400) - v434)
         end
 
-        layoutFoot(a386, v398, (a388 - v398) - v432, v431, v429, v430, compact, true)
+        layoutFoot(a388, v400, (a390 - v400) - v434, v433, v431, v432, compact, true)
 
-        if a386.previewBtn then
-            local flooredValue8 = math.floor(a387 * 0.5)
-            a386.previewBtn.Position = udim2FromOffset(flooredValue8, 0)
-            a386.previewBtn.Size = udim2FromOffset(a387 - flooredValue8, a388)
+        if a388.previewBtn then
+            local flooredValue8 = math.floor(a389 * 0.5)
+            a388.previewBtn.Position = udim2FromOffset(flooredValue8, 0)
+            a388.previewBtn.Size = udim2FromOffset(a389 - flooredValue8, a390)
         end
     end
 
-    local function layoutTile(a435, a436, a437, compact)
+    local function layoutTile(a437, a438, a439, compact)
         --[[
           name: layoutTile
-          line: 975
+          line: 979
           upvalues:
             udim2FromOffset (copy, index: 1)
             placeCrate (copy, index: 2)
             layoutFoot (copy, index: 3)
         ]]
-        a435.holder.Size = udim2FromOffset(a436, a437)
-        local v439 = compact and 8 or 10
-        local v440 = compact and 0.4 or 0.44
-        local flooredValue = math.floor(a436 * v440)
-        local v442 = a437 - v439 * 2
-        a435.art.Position = udim2FromOffset(v439, v439)
-        a435.art.Size = udim2FromOffset(flooredValue, v442)
-        a435.rays.Size = udim2FromOffset(v442 * 2, v442 * 2)
-        a435.rays.Position = UDim2.fromScale(0.5, 0.5)
-        a435.glow.Size = UDim2.fromScale(1.2, 0.95)
-        a435.glow.Position = UDim2.fromScale(0.5, 0.48)
-        local flooredValue2 = math.floor((math.min(flooredValue * 0.98, v442 * 0.94)))
-        a435.previewIcon.Size = udim2FromOffset(flooredValue2, flooredValue2)
-        a435.previewIcon.Position = udim2FromOffset(math.floor((math.min(flooredValue * 0.56, (flooredValue - 2) - (flooredValue2 / 2)))), (math.floor(v442 * 0.44)))
+        a437.holder.Size = udim2FromOffset(a438, a439)
+        local v441 = compact and 8 or 10
+        local v442 = compact and 0.4 or 0.44
+        local flooredValue = math.floor(a438 * v442)
+        local v444 = a439 - v441 * 2
+        a437.art.Position = udim2FromOffset(v441, v441)
+        a437.art.Size = udim2FromOffset(flooredValue, v444)
+        a437.rays.Size = udim2FromOffset(v444 * 2, v444 * 2)
+        a437.rays.Position = UDim2.fromScale(0.5, 0.5)
+        a437.glow.Size = UDim2.fromScale(1.2, 0.95)
+        a437.glow.Position = UDim2.fromScale(0.5, 0.48)
+        local flooredValue2 = math.floor((math.min(flooredValue * 0.98, v444 * 0.94)))
+        a437.previewIcon.Size = udim2FromOffset(flooredValue2, flooredValue2)
+        a437.previewIcon.Position = udim2FromOffset(math.floor((math.min(flooredValue * 0.56, (flooredValue - 2) - (flooredValue2 / 2)))), (math.floor(v444 * 0.44)))
 
-        if #a435.skins ~= 0 then
-            a435.crateBox.AnchorPoint = Vector2.new(0, 1)
-            a435.crateBox.Position = UDim2.new(0, 2, 1, -2)
-            placeCrate(a435, (math.floor((math.clamp(flooredValue * 0.6, 60, 140)))))
+        if #a437.skins ~= 0 then
+            a437.crateBox.AnchorPoint = Vector2.new(0, 1)
+            a437.crateBox.Position = UDim2.new(0, 2, 1, -2)
+            placeCrate(a437, (math.floor((math.clamp(flooredValue * 0.6, 60, 140)))))
         else
-            a435.crateBox.AnchorPoint = Vector2.new(0.5, 0.5)
-            a435.crateBox.Position = UDim2.fromScale(0.5, 0.54)
-            placeCrate(a435, (math.floor(math.min(flooredValue, v442) * 0.72)))
+            a437.crateBox.AnchorPoint = Vector2.new(0.5, 0.5)
+            a437.crateBox.Position = UDim2.fromScale(0.5, 0.54)
+            placeCrate(a437, (math.floor(math.min(flooredValue, v444) * 0.72)))
         end
 
-        if a435.mystery then
-            a435.mystery.TextSize = math.floor(math.min(flooredValue, v442) * 0.62)
+        if a437.mystery then
+            a437.mystery.TextSize = math.floor(math.min(flooredValue, v444) * 0.62)
         end
 
-        a435.tags.Position = udim2FromOffset(8, 8)
-        local v444 = v439 + flooredValue
-        local v445 = compact and 12 or 18
-        local v446 = v444 + v445
-        local v447 = a436 - v446
-        local v448 = compact and 10 or 16
-        local v449 = v447 - v448
-        local v450 = compact and 10 or 18
+        a437.tags.Position = udim2FromOffset(8, 8)
+        local v446 = v441 + flooredValue
+        local v447 = compact and 12 or 18
+        local v448 = v446 + v447
+        local v449 = a438 - v448
+        local v450 = compact and 10 or 16
+        local v451 = v449 - v450
+        local v452 = compact and 10 or 18
         local textSize = compact and 22 or 30
-        a435.nameLabel.Position = udim2FromOffset(v446, v450)
-        a435.nameLabel.TextSize = textSize
-        a435.nameLabel.Size = udim2FromOffset(v449, textSize + 2)
-        a435.sub.Position = udim2FromOffset(v446, (v450 + textSize) + 4)
-        a435.sub.TextSize = compact and 12 or 14
-        a435.sub.TextWrapped = not compact
-        local sub = a435.sub
-        local v453 = compact and 16 or 36
-        sub.Size = udim2FromOffset(v449, v453)
-        local bar = a435.bar
-        local v455 = v450 + textSize + 4
-        local v456 = compact and 20 or 42
-        bar.Position = udim2FromOffset(v446, v455 + v456)
-        local bar2 = a435.bar
-        local v458 = compact and 5 or 6
-        bar2.Size = udim2FromOffset(v449, v458)
-        local v459 = compact and 40 or 50
-        local v460 = compact and 36 or 42
-        local v461 = not a435.row2.Visible and 0 or v460 + 8
-        local v462 = v459 + v461
-        local v463 = compact and 10 or 14
-        layoutFoot(a435, v446, (a437 - v463) - v462, v449, v459, v460, compact, false)
+        a437.nameLabel.Position = udim2FromOffset(v448, v452)
+        a437.nameLabel.TextSize = textSize
+        a437.nameLabel.Size = udim2FromOffset(v451, textSize + 2)
+        a437.sub.Position = udim2FromOffset(v448, (v452 + textSize) + 4)
+        a437.sub.TextSize = compact and 12 or 14
+        a437.sub.TextWrapped = not compact
+        local sub = a437.sub
+        local v455 = compact and 16 or 36
+        sub.Size = udim2FromOffset(v451, v455)
+        local bar = a437.bar
+        local v457 = v452 + textSize + 4
+        local v458 = compact and 20 or 42
+        bar.Position = udim2FromOffset(v448, v457 + v458)
+        local bar2 = a437.bar
+        local v460 = compact and 5 or 6
+        bar2.Size = udim2FromOffset(v451, v460)
+        local v461 = compact and 40 or 50
+        local v462 = compact and 36 or 42
+        local v463 = not a437.row2.Visible and 0 or v462 + 8
+        local v464 = v461 + v463
+        local v465 = compact and 10 or 14
+        layoutFoot(a437, v448, (a439 - v465) - v464, v451, v461, v462, compact, false)
 
-        if a435.previewBtn then
-            a435.previewBtn.Position = udim2FromOffset(v439, v439)
-            a435.previewBtn.Size = udim2FromOffset(flooredValue, v442)
+        if a437.previewBtn then
+            a437.previewBtn.Position = udim2FromOffset(v441, v441)
+            a437.previewBtn.Size = udim2FromOffset(flooredValue, v444)
         end
     end
 
     local function layoutWindow()
         --[[
           name: layoutWindow
-          line: 1027
+          line: 1031
           upvalues:
             ui (copy, index: 1)
             compact (ref,  index: 2)
@@ -1918,137 +1920,137 @@ function v9.Init(a25)
             v113 (copy, index: 16)
             v114 (copy, index: 17)
         ]]
-        local v465
-        local v466, flooredValue
-        local v468
-        local v469
+        local v467
+        local v468, flooredValue
         local v470
+        local v471
+        local v472
         local compact2 = ui.Compact
         compact = compact2
-        local v472, v473 = Cards.LargeWindow(win, 1280, 720)
+        local v474, v475 = Cards.LargeWindow(win, 1280, 720)
         win.Subtitle.TextSize = compact2 and 14 or 17
         v49.Place(win)
-        local v474 = v472 - 44
-        local v475 = v473 - 80 - 32
+        local v476 = v474 - 44
+        local v477 = v475 - 80 - 32
 
-        for _, v477 in v144 do
-            if v477.buy1 then
-                v477.buy1.Instance.Visible = skins.CanBuyCrate(v477.id)
+        for _, v479 in v144 do
+            if v479.buy1 then
+                v479.buy1.Instance.Visible = skins.CanBuyCrate(v479.id)
             end
 
-            if v477.buy3 then
-                v477.buy3.Instance.Visible = skins.CanBuyCrate(v477.id)
+            if v479.buy3 then
+                v479.buy3.Instance.Visible = skins.CanBuyCrate(v479.id)
             end
         end
 
-        local v478 = {}
+        local v480 = {}
 
         for index = 2, #v144 do
-            table.insert(v478, v144[index])
+            table.insert(v480, v144[index])
         end
 
-        local length = #v478
-        local v481 = compact2 and 10 or 16
+        local length = #v480
+        local v483 = compact2 and 10 or 16
 
         if not (0 < length) then
-            v465 = v475
+            v467 = v477
         else
-            local v482 = compact2 and 0.53 or 0.62
-            v465 = math.floor(v475 * v482)
+            local v484 = compact2 and 0.53 or 0.62
+            v467 = math.floor(v477 * v484)
         end
 
-        ui4.Size = udim2FromOffset(v474, v465)
+        ui4.Size = udim2FromOffset(v476, v467)
 
         if v144[1] then
-            layoutBanner(v144[1], v474, v465, compact2)
+            layoutBanner(v144[1], v476, v467, compact2)
         end
 
-        local v483 = v465 + v481
-        local v484 = v475 - v483
+        local v485 = v467 + v483
+        local v486 = v477 - v485
         ui3.Visible = 0 < length
-        ui3.Position = udim2FromOffset(-12, v483 - 12)
-        ui3.Size = UDim2.new(1, 24, 0, v484 + 24)
-        local v485 = compact2 and 280 or 360
-        local v486 = compact2 and 9999 or 560
-        local v487 = v99.forceFit or math.max(1, (math.floor((v474 + v481) / (v485 + v481))))
+        ui3.Position = udim2FromOffset(-12, v485 - 12)
+        ui3.Size = UDim2.new(1, 24, 0, v486 + 24)
+        local v487 = compact2 and 280 or 360
+        local v488 = compact2 and 9999 or 560
+        local v489 = v99.forceFit or math.max(1, (math.floor((v476 + v483) / (v487 + v483))))
 
-        if length <= v487 then
-            v466 = math.min(v486, (math.floor((v474 - (v481 * (length - 1))) / math.max(1, length))))
-            flooredValue = math.floor((v474 - (length * v466 + ((length - 1) * v481))) / 2)
+        if length <= v489 then
+            v468 = math.min(v488, (math.floor((v476 - (v483 * (length - 1))) / math.max(1, length))))
+            flooredValue = math.floor((v476 - (length * v468 + ((length - 1) * v483))) / 2)
         else
-            v466 = math.floor((v474 - (v481 * v487)) / (v487 + 0.32))
+            v468 = math.floor((v476 - (v483 * v489)) / (v489 + 0.32))
             flooredValue = 0
         end
 
-        local v488 = length * v466 + math.max(0, length - 1) * v481
-        v99.step = v466 + v481
-        v99.fit = v487
-        v99.maxX = math.max(0, v488 - v474)
-        ui3.CanvasSize = udim2FromOffset(v488 + 24, 0)
+        local v490 = length * v468 + math.max(0, length - 1) * v483
+        v99.step = v468 + v483
+        v99.fit = v489
+        v99.maxX = math.max(0, v490 - v476)
+        ui3.CanvasSize = udim2FromOffset(v490 + 24, 0)
 
-        for v489, v490 in v478 do
-            v490.holder.Position = udim2FromOffset(12 + flooredValue + ((v489 - 1) * (v466 + v481)), 12)
-            layoutTile(v490, v466, v484, compact2)
+        for v491, v492 in v480 do
+            v492.holder.Position = udim2FromOffset(12 + flooredValue + ((v491 - 1) * (v468 + v483)), 12)
+            layoutTile(v492, v468, v486, compact2)
         end
 
-        local v491 = compact2 and 44 or 54
+        local v493 = compact2 and 44 or 54
 
-        for _, v493 in {v104, v105} do
-            v493.Size = udim2FromOffset(v491, v491)
+        for _, v495 in {v104, v105} do
+            v495.Size = udim2FromOffset(v493, v493)
 
-            if const scaler = v493:FindFirstChild("Scaler") then
+            if const scaler = v495:FindFirstChild("Scaler") then
                 scaler.TextSize = compact2 and 32 or 38
             end
         end
 
-        local v495 = compact2 and 16 or 20
-        v104.Position = udim2FromOffset(v495, v483 + math.floor(v484 / 2))
+        local v497 = compact2 and 16 or 20
+        v104.Position = udim2FromOffset(v497, v485 + math.floor(v486 / 2))
 
         if compact2 then
-            v468 = 16
+            v470 = 16
         else
-            v468 = 20
+            v470 = 20
         end
 
-        v105.Position = udim2FromOffset(v474 - v468, v483 + math.floor(v484 / 2))
-        v113.Position = udim2FromOffset(-14, v483 - 12)
-        v113.Size = UDim2.new(0, 76, 0, v484 + 24)
-        v114.Position = UDim2.new(1, -64, 0, v483 - 12)
-        v114.Size = UDim2.new(0, 78, 0, v484 + 24)
+        v105.Position = udim2FromOffset(v476 - v470, v485 + math.floor(v486 / 2))
+        v113.Position = udim2FromOffset(-14, v485 - 12)
+        v113.Size = UDim2.new(0, 76, 0, v486 + 24)
+        v114.Position = UDim2.new(1, -64, 0, v485 - 12)
+        v114.Size = UDim2.new(0, 78, 0, v486 + 24)
         local x = ui3.CanvasPosition.X
         local offset = ui3.CanvasSize.X.Offset
 
         if not (0 < offset) then
-            v469 = 1
+            v471 = 1
         else
-            v469 = math.max(0.01, ui3.AbsoluteCanvasSize.X / offset)
+            v471 = math.max(0.01, ui3.AbsoluteCanvasSize.X / offset)
         end
 
-        local clampedValue = math.clamp(x / v469, 0, v99.maxX)
+        local clampedValue = math.clamp(x / v471, 0, v99.maxX)
         local offset2 = ui3.CanvasSize.X.Offset
 
         if not (0 < offset2) then
-            v470 = 1
+            v472 = 1
         else
-            v470 = math.max(0.01, ui3.AbsoluteCanvasSize.X / offset2)
+            v472 = math.max(0.01, ui3.AbsoluteCanvasSize.X / offset2)
         end
 
-        local x3 = clampedValue * v470
+        local x3 = clampedValue * v472
         ui3.CanvasPosition = Vector2.new(x3, 0)
         local x2 = ui3.CanvasPosition.X
         local offset3 = ui3.CanvasSize.X.Offset
-        local v503 = not (0 < offset3) and 1 or math.max(0.01, ui3.AbsoluteCanvasSize.X / offset3)
-        local v504 = x2 / v503
-        v104.Visible = (0 < v99.maxX) and (4 < v504)
-        v105.Visible = (0 < v99.maxX) and (v504 < v99.maxX - 4)
+        local v505 = not (0 < offset3) and 1 or math.max(0.01, ui3.AbsoluteCanvasSize.X / offset3)
+        local v506 = x2 / v505
+        v104.Visible = (0 < v99.maxX) and (4 < v506)
+        v105.Visible = (0 < v99.maxX) and (v506 < v99.maxX - 4)
         v113.Visible = v104.Visible
         v114.Visible = v105.Visible
     end
 
-    local function buildCards(a506: boolean?)
+    local function buildCards(a508: boolean?)
         --[[
           name: buildCards
-          line: 1104
+          line: 1108
           upvalues:
             skins (copy, index: 1)
             ordered (copy, index: 2)
@@ -2057,54 +2059,54 @@ function v9.Init(a25)
             weaponIcon (copy, index: 5)
             makeCard (copy, index: 6)
         ]]
-        local v507 = skins.ShopCrates()
+        local v509 = skins.ShopCrates()
         local parts = {}
 
-        for _, v510 in v507 do
-            local id = v510.id
-            local state = v510.state
-            local v513 = v510.secret and 0 or #ordered(v510.id)
-            local text = tostring(v513)
-            local v515 = v510.creator
-                and (v510.free and "=f" or skins.CanBuyCrate(v510.id) and "=r" or "=c")
+        for _, v512 in v509 do
+            local id = v512.id
+            local state = v512.state
+            local v515 = v512.secret and 0 or #ordered(v512.id)
+            local text = tostring(v515)
+            local v517 = v512.creator
+                and (v512.free and "=f" or skins.CanBuyCrate(v512.id) and "=r" or "=c")
                 or ""
-            local v516 = v510.plate and "=p" or ""
-            table.insert(parts, id .. "=" .. state .. "=" .. text .. v515 .. v516)
+            local v518 = v512.plate and "=p" or ""
+            table.insert(parts, id .. "=" .. state .. "=" .. text .. v517 .. v518)
         end
 
         local text = table.concat(parts, ",")
 
-        if text == text2 and not a506 and 0 < #v144 then
+        if text == text2 and not a508 and 0 < #v144 then
             return false
         end
 
         text2 = text
 
-        for _, v519 in v144 do
-            if v519.stopFx then
-                v519.stopFx()
+        for _, v521 in v144 do
+            if v521.stopFx then
+                v521.stopFx()
             end
 
-            v519.fx:Clear()
-            weaponIcon.Set(v519.previewIcon, nil)
-            local v520 = v519.fan or {}
+            v521.fx:Clear()
+            weaponIcon.Set(v521.previewIcon, nil)
+            local v522 = v521.fan or {}
 
-            for _, v522 in v520 do
-                weaponIcon.Set(v522, nil)
+            for _, v524 in v522 do
+                weaponIcon.Set(v524, nil)
             end
 
-            if v519.avatar then
-                v519.avatar:Destroy()
+            if v521.avatar then
+                v521.avatar:Destroy()
             end
 
-            v519.holder:Destroy()
+            v521.holder:Destroy()
         end
 
         table.clear(v144)
 
-        for layoutOrder, v524 in v507 do
+        for layoutOrder, v526 in v509 do
             local kind = layoutOrder ~= 1 and "tile" or "banner"
-            table.insert(v144, (makeCard(v524, layoutOrder, kind)))
+            table.insert(v144, (makeCard(v526, layoutOrder, kind)))
         end
 
         return true
@@ -2114,17 +2116,17 @@ function v9.Init(a25)
     ui.Corner(UDim.new(0, 16)).Parent = ancestor
     local parent2 = ui.Panel({Name = "Card", BackgroundTransparency = 0, StrokeTransparency = 0.5, ZIndex = 21, Active = true, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = udim2FromOffset(900, 600), Radius = UDim.new(0, 16), Parent = ancestor})
     local uiStroke = parent2:FindFirstChildOfClass("UIStroke")
-    local v529 = ""
-    local v530 = label({Name = "Title", AutoLocalize = false, Text = "", TextSize = 28, ZIndex = 22, Position = udim2FromOffset(24, 16), Size = UDim2.new(1, -100, 0, 32), FontFace = fonts.Display, Parent = parent2})
-    local v531 = label({Name = "Sub", Text = "Every skin inside and its exact chance, each time you open one.", TextSize = 14, ZIndex = 22, Position = udim2FromOffset(24, 50), Size = UDim2.new(1, -100, 0, 18), FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, Parent = parent2})
-    local v532 = ui.IconButton({Name = "Close", IconName = "cross", Sound = "Close", ZIndex = 23, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = udim2FromOffset(44, 44), Color = colors.Raised, HoverColor = colors.Danger, Parent = parent2})
-    v532.SelectionImageObject = ui2
+    local v531 = ""
+    local v532 = label({Name = "Title", AutoLocalize = false, Text = "", TextSize = 28, ZIndex = 22, Position = udim2FromOffset(24, 16), Size = UDim2.new(1, -100, 0, 32), FontFace = fonts.Display, Parent = parent2})
+    local v533 = label({Name = "Sub", Text = "Every skin inside and its exact chance, each time you open one.", TextSize = 14, ZIndex = 22, Position = udim2FromOffset(24, 50), Size = UDim2.new(1, -100, 0, 18), FontFace = fonts.SemiBold, TextColor3 = colors.TextDim, Parent = parent2})
+    local v534 = ui.IconButton({Name = "Close", IconName = "cross", Sound = "Close", ZIndex = 23, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = udim2FromOffset(44, 44), Color = colors.Raised, HoverColor = colors.Danger, Parent = parent2})
+    v534.SelectionImageObject = ui2
     local parent3 = ui.new("ScrollingFrame", {Name = "Skins", ScrollBarThickness = 4, ZIndex = 22, Position = udim2FromOffset(18, 80), Size = UDim2.new(1, -36, 1, -230), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarImageColor3 = colors.TextMuted, VerticalScrollBarInset = Enum.ScrollBarInset.Always, Parent = parent2})
     local ui5 = ui.new("UIGridLayout", {CellSize = udim2FromOffset(160, 190), CellPadding = udim2FromOffset(10, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent3})
     ui.Padding(4, 4, 4, 4).Parent = parent3
     local ui6 = ui.new("Frame", {Name = "Split", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 24, 1, -114), Size = UDim2.new(1, -48, 0, 26), ZIndex = 22, (ui.List(Enum.FillDirection.Horizontal, 6, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Center)), Parent = parent2})
-    local v536 = label({Name = "Note", Text = "Each open rolls a rarity first, then one of its skins evenly. Tickets and Robux have the same odds. A duplicate gives tickets back.", TextSize = 13, TextWrapped = true, ZIndex = 22, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 24, 1, -76), Size = UDim2.new(1, -48, 0, 32), FontFace = fonts.SemiBold, TextColor3 = colors.TextMuted, TextYAlignment = Enum.TextYAlignment.Top, Parent = parent2})
-    local v537, v538 = (function(options)
+    local v538 = label({Name = "Note", Text = "Each open rolls a rarity first, then one of its skins evenly. Tickets and Robux have the same odds. A duplicate gives tickets back.", TextSize = 13, TextWrapped = true, ZIndex = 22, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 24, 1, -76), Size = UDim2.new(1, -48, 0, 32), FontFace = fonts.SemiBold, TextColor3 = colors.TextMuted, TextYAlignment = Enum.TextYAlignment.Top, Parent = parent2})
+    local v539, v540 = (function(options)
         --[[
           name: ticketButton
           line: 351
@@ -2133,23 +2135,23 @@ function v9.Init(a25)
             SkinArt (copy, index: 2)
             ui2 (copy, index: 3)
         ]]
-        local v540 = ui.Button(options)
-        local v541 = SkinArt.Amount("tickets", {Size = options.TextSize or 20, ZIndex = (options.ZIndex or 1) + 1, Parent = v540.Content})
-        v541.Frame.LayoutOrder = 2
-        v540.Instance.SelectionImageObject = ui2
+        local v542 = ui.Button(options)
+        local v543 = SkinArt.Amount("tickets", {Size = options.TextSize or 20, ZIndex = (options.ZIndex or 1) + 1, Parent = v542.Content})
+        v543.Frame.LayoutOrder = 2
+        v542.Instance.SelectionImageObject = ui2
 
-        return v540, v541
+        return v542, v543
     end)({Name = "Open", Text = "OPEN", TextSize = 20, Style = "Primary", ZIndex = 23, Sound = false, Size = udim2FromOffset(260, 50), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Parent = parent2})
-    local v542 = ui.Button({Name = "Soon", Text = "", TextSize = 18, Style = "Dark", Enabled = false, ZIndex = 23, Size = udim2FromOffset(320, 50), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Icon = ui.Glyph("lock-closed", 18, colors.TextMuted), Parent = parent2})
-    v542.Label.AutoLocalize = false
-    local v543 = {}
+    local v544 = ui.Button({Name = "Soon", Text = "", TextSize = 18, Style = "Dark", Enabled = false, ZIndex = 23, Size = udim2FromOffset(320, 50), AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Icon = ui.Glyph("lock-closed", 18, colors.TextMuted), Parent = parent2})
+    v544.Label.AutoLocalize = false
+    local v545 = {}
 
-    local function buildContents(a545)
+    local function buildContents(a547)
         --[[
           name: buildContents
-          line: 1190
+          line: 1194
           upvalues:
-            v543 (copy, index: 1)
+            v545 (copy, index: 1)
             weaponIcon (copy, index: 2)
             parent3 (copy, index: 3)
             data (copy, index: 4)
@@ -2166,11 +2168,11 @@ function v9.Init(a25)
             fillSplit (copy, index: 15)
             ui6 (copy, index: 16)
         ]]
-        for _, v547 in v543 do
-            weaponIcon.Set(v547, nil)
+        for _, v549 in v545 do
+            weaponIcon.Set(v549, nil)
         end
 
-        table.clear(v543)
+        table.clear(v545)
 
         for _, child in parent3:GetChildren() do
             if child:IsA("GuiObject") then
@@ -2178,39 +2180,39 @@ function v9.Init(a25)
             end
         end
 
-        local v550 = data.Odds(a545)
+        local v552 = data.Odds(a547)
 
-        for layoutOrder, v552 in ordered(a545) do
-            local v553 = data.Get(v552)
-            local v554 = data.Rarity(v553.rarity)
-            local parent = ui.new("Frame", {Name = v552, LayoutOrder = layoutOrder, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 22, (ui.Corner(12)), Parent = parent3})
-            ui.Gradient(v554.color:Lerp(colors.Panel, 0.6), colors.PanelLo, 90).Parent = parent
-            ui.Stroke(v554.color, 1.5, 0.45).Parent = parent
-            ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.6, ZIndex = 22, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(1, 0.7), ImageColor3 = v554.color, Parent = parent})
+        for layoutOrder, v554 in ordered(a547) do
+            local v555 = data.Get(v554)
+            local v556 = data.Rarity(v555.rarity)
+            local parent = ui.new("Frame", {Name = v554, LayoutOrder = layoutOrder, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 22, (ui.Corner(12)), Parent = parent3})
+            ui.Gradient(v556.color:Lerp(colors.Panel, 0.6), colors.PanelLo, 90).Parent = parent
+            ui.Stroke(v556.color, 1.5, 0.45).Parent = parent
+            ui.Image(ui.Assets.Icons.Glow, {Name = "Glow", ImageTransparency = 0.6, ZIndex = 22, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.36), Size = UDim2.fromScale(1, 0.7), ImageColor3 = v556.color, Parent = parent})
             local ui2 = ui.new("Frame", {Name = "Icon", ZIndex = 23, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 8), Size = UDim2.new(1, -12, 0.56, 0), Parent = parent})
-            weaponIcon.Set(ui2, v553.weapon, {glow = false, outline = false, skin = v552, spin = 3 <= v554.rank})
-            table.insert(v543, ui2)
-            label({Name = "SkinName", AutoLocalize = false, TextSize = 17, ZIndex = 23, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -48), Size = UDim2.new(1, -20, 0, 20), Text = string.upper(v553.name), FontFace = fonts.Display, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent})
-            label({Name = "Weapon", TextSize = 11, ZIndex = 23, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -32), Size = UDim2.new(1, -20, 0, 14), Text = string.upper(weaponInfo.Name(v553.weapon)), TextColor3 = colors.TextMuted, Parent = parent})
-            local parent2 = ui.new("Frame", {Name = "Strip", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = v554.color, ZIndex = 23, (ui.Corner(12)), Parent = parent})
-            ui.new("Frame", {Name = "Cap", BorderSizePixel = 0, ZIndex = 23, Size = UDim2.new(1, 0, 0, 12), BackgroundColor3 = v554.color, Parent = parent2})
-            label({Name = "Rarity", TextSize = 11, ZIndex = 24, Position = udim2FromOffset(10, 0), Size = UDim2.new(0.6, -10, 1, 0), Text = v554.name, TextColor3 = SkinArt.TextOn(v554.color), Parent = parent2})
-            local v558 = {Name = "Chance", AutoLocalize = false, TextSize = 14, ZIndex = 24, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 0), Size = UDim2.new(0.4, 0, 1, 0)}
-            local v559 = (v550[v552] or 0) * 100
-            v558.Text = string.format("%." .. 2 .. "f%%", v559)
-            v558.FontFace = fonts.Display
-            v558.TextColor3 = SkinArt.TextOn(v554.color)
-            v558.TextXAlignment = Enum.TextXAlignment.Right
-            v558.Parent = parent2
-            label(v558)
+            weaponIcon.Set(ui2, v555.weapon, {glow = false, outline = false, skin = v554, spin = 3 <= v556.rank})
+            table.insert(v545, ui2)
+            label({Name = "SkinName", AutoLocalize = false, TextSize = 17, ZIndex = 23, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -48), Size = UDim2.new(1, -20, 0, 20), Text = string.upper(v555.name), FontFace = fonts.Display, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent})
+            label({Name = "Weapon", TextSize = 11, ZIndex = 23, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -32), Size = UDim2.new(1, -20, 0, 14), Text = string.upper(weaponInfo.Name(v555.weapon)), TextColor3 = colors.TextMuted, Parent = parent})
+            local parent2 = ui.new("Frame", {Name = "Strip", AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.new(1, 0, 0, 26), BackgroundColor3 = v556.color, ZIndex = 23, (ui.Corner(12)), Parent = parent})
+            ui.new("Frame", {Name = "Cap", BorderSizePixel = 0, ZIndex = 23, Size = UDim2.new(1, 0, 0, 12), BackgroundColor3 = v556.color, Parent = parent2})
+            label({Name = "Rarity", TextSize = 11, ZIndex = 24, Position = udim2FromOffset(10, 0), Size = UDim2.new(0.6, -10, 1, 0), Text = v556.name, TextColor3 = SkinArt.TextOn(v556.color), Parent = parent2})
+            local v560 = {Name = "Chance", AutoLocalize = false, TextSize = 14, ZIndex = 24, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 0), Size = UDim2.new(0.4, 0, 1, 0)}
+            local v561 = (v552[v554] or 0) * 100
+            v560.Text = string.format("%." .. 2 .. "f%%", v561)
+            v560.FontFace = fonts.Display
+            v560.TextColor3 = SkinArt.TextOn(v556.color)
+            v560.TextXAlignment = Enum.TextXAlignment.Right
+            v560.Parent = parent2
+            label(v560)
 
-            if skins.Owns(v552) then
+            if skins.Owns(v554) then
                 local parent4 = ui.new("Frame", {Name = "Owned", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 8), Size = udim2FromOffset(24, 24), BackgroundColor3 = colors.Success, ZIndex = 24, ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.Void, 2, 0.2)), Parent = parent})
                 ui.Icon("check", 14, colors.TextDark, {ZIndex = 25, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = parent4})
             end
         end
 
-        fillSplit(ui6, a545, 12)
+        fillSplit(ui6, a547, 12)
 
         for _, descendant in ui6:GetDescendants() do
             if descendant:IsA("GuiObject") then
@@ -2222,71 +2224,71 @@ function v9.Init(a25)
     local function layoutContents()
         --[[
           name: layoutContents
-          line: 1229
+          line: 1233
           upvalues:
             win (copy, index: 1)
             compact (ref,  index: 2)
             parent2 (copy, index: 3)
             udim2FromOffset (copy, index: 4)
             ui5 (copy, index: 5)
-            v531 (copy, index: 6)
+            v533 (copy, index: 6)
             parent3 (copy, index: 7)
             ui6 (copy, index: 8)
-            v536 (copy, index: 9)
+            v538 (copy, index: 9)
         ]]
-        local v564
-        local v565
+        local v566
+        local v567
         local offset = win.Holder.Size.X.Offset
         local offset2 = win.Holder.Size.Y.Offset
-        local v568 = offset - 40
-        local v569 = compact and 1100 or 960
-        local v570 = math.min(v568, v569)
-        parent2.Size = udim2FromOffset(v570, (math.min(offset2 - 30, 640)))
-        local v571 = v570 - 36 - 8
+        local v570 = offset - 40
+        local v571 = compact and 1100 or 960
+        local v572 = math.min(v570, v571)
+        parent2.Size = udim2FromOffset(v572, (math.min(offset2 - 30, 640)))
+        local v573 = v572 - 36 - 8
 
         if compact then
-            v564 = 150
+            v566 = 150
         else
-            v564 = 170
+            v566 = 170
         end
 
-        local clampedValue = math.clamp(math.floor(v571 / v564), 3, 6)
-        local flooredValue = math.floor((((v570 - 36) - 8) - 14 - ((clampedValue - 1) * 10)) / clampedValue)
+        local clampedValue = math.clamp(math.floor(v573 / v566), 3, 6)
+        local flooredValue = math.floor((((v572 - 36) - 8) - 14 - ((clampedValue - 1) * 10)) / clampedValue)
         ui5.CellSize = udim2FromOffset(flooredValue, (math.floor(flooredValue * 1.18)))
-        v531.Visible = not compact
+        v533.Visible = not compact
 
         if compact then
-            v565 = 56
+            v567 = 56
         else
-            v565 = 80
+            v567 = 80
         end
 
-        parent3.Position = udim2FromOffset(18, v565)
+        parent3.Position = udim2FromOffset(18, v567)
         local newUDim2 = UDim2.new
-        local v575 = compact and 56 or 80
-        local v576 = -v575
-        local v577 = compact and 110 or 150
-        parent3.Size = newUDim2(1, -36, 1, v576 - v577)
+        local v577 = compact and 56 or 80
+        local v578 = -v577
+        local v579 = compact and 110 or 150
+        parent3.Size = newUDim2(1, -36, 1, v578 - v579)
         newUDim2 = UDim2.new
-        local v578 = compact and -76 or -114
-        ui6.Position = newUDim2(0, 24, 1, v578)
-        v536.Visible = not compact
+        local v580 = compact and -76 or -114
+        ui6.Position = newUDim2(0, 24, 1, v580)
+        v538.Visible = not compact
     end
 
-    openContents = function(a579)
+    openContents = function(a581)
         --[[
           name: openContents
-          line: 1243
+          line: 1247
           upvalues:
             data (copy, index: 1)
             skins (copy, index: 2)
-            v529 (ref,  index: 3)
-            v530 (copy, index: 4)
+            v531 (ref,  index: 3)
+            v532 (copy, index: 4)
             uiStroke (copy, index: 5)
-            v537 (copy, index: 6)
-            v542 (copy, index: 7)
-            v536 (copy, index: 8)
-            v538 (copy, index: 9)
+            v539 (copy, index: 6)
+            v544 (copy, index: 7)
+            v538 (copy, index: 8)
+            v540 (copy, index: 9)
             a25 (copy, index: 10)
             fmtLeft2 (copy, index: 11)
             layoutContents (copy, index: 12)
@@ -2296,36 +2298,36 @@ function v9.Init(a25)
             theme (copy, index: 16)
             parent2 (copy, index: 17)
             guiService (copy, index: 18)
-            v532 (copy, index: 19)
+            v534 (copy, index: 19)
         ]]
-        local v580 = data.Crate(a579)
+        local v582 = data.Crate(a581)
 
-        if not v580 or #v580.skins == 0 or skins.CrateState(a579) == "off" then
+        if not v582 or #v582.skins == 0 or skins.CrateState(a581) == "off" then
             return
         end
 
-        v529 = a579
-        local v581 = skins.CrateLook(a579)
-        local v582, v583 = skins.CrateState(a579)
-        v530.Text = v581.name
-        uiStroke.Color = v581.accent
-        local visible = v582 ~= "open"
-        local v585 = data.RobuxOnly(a579)
-        v537.Instance.Visible = not visible and not v585
-        v542.Instance.Visible = visible
-        local text2 = 0 < skins.FreeOpens(a579) and "Each open rolls a rarity first, then one of its skins evenly."
-            or v585
+        v531 = a581
+        local v583 = skins.CrateLook(a581)
+        local v584, v585 = skins.CrateState(a581)
+        v532.Text = v583.name
+        uiStroke.Color = v583.accent
+        local visible = v584 ~= "open"
+        local v587 = data.RobuxOnly(a581)
+        v539.Instance.Visible = not visible and not v587
+        v544.Instance.Visible = visible
+        local text2 = 0 < skins.FreeOpens(a581) and "Each open rolls a rarity first, then one of its skins evenly."
+            or v587
                 and "Robux only. Each open rolls a rarity first, then one of its skins evenly. A duplicate gives tickets back."
             or "Each open rolls a rarity first, then one of its skins evenly. Tickets and Robux have the same odds. A duplicate gives tickets back."
-        v536.Text = text2
-        v538.Set(skins.CratePrice(a579))
-        local v587 = skins.Tickets()
-        local style = not (skins.CratePrice(a579) <= v587) and "Dark" or "Primary"
-        v537:SetStyle(style)
-        local text = if v583 then a25.Loc.T("OPENS IN") .. " " .. a25.Loc.T(fmtLeft2(v583 - skins.Now())) else a25.Loc.T("COMING SOON")
-        v542:SetText(text)
+        v538.Text = text2
+        v540.Set(skins.CratePrice(a581))
+        local v589 = skins.Tickets()
+        local style = not (skins.CratePrice(a581) <= v589) and "Dark" or "Primary"
+        v539:SetStyle(style)
+        local text = if v585 then a25.Loc.T("OPENS IN") .. " " .. a25.Loc.T(fmtLeft2(v585 - skins.Now())) else a25.Loc.T("COMING SOON")
+        v544:SetText(text)
         layoutContents()
-        buildContents(a579)
+        buildContents(a581)
         ancestor.Visible = true
         ancestor.BackgroundTransparency = 1
         ui.Tween(ancestor, theme.Tween.Smooth, {BackgroundTransparency = 0.35})
@@ -2333,21 +2335,21 @@ function v9.Init(a25)
         a25.Sounds.Play("Open")
 
         if ui.Gamepad then
-            guiService.SelectedObject = if not visible and not v585 then v537.Instance else v532
+            guiService.SelectedObject = if not visible and not v587 then v539.Instance else v534
         end
     end
 
     local function closeContents()
         --[[
           name: closeContents
-          line: 1275
+          line: 1279
           upvalues:
             ancestor (copy, index: 1)
-            v543 (copy, index: 2)
+            v545 (copy, index: 2)
             weaponIcon (copy, index: 3)
             guiService (copy, index: 4)
             v144 (copy, index: 5)
-            v529 (ref,  index: 6)
+            v531 (ref,  index: 6)
         ]]
         if not ancestor.Visible then
             return
@@ -2355,8 +2357,8 @@ function v9.Init(a25)
 
         ancestor.Visible = false
 
-        for _, v592 in v543 do
-            weaponIcon.Set(v592, nil)
+        for _, v594 in v545 do
+            weaponIcon.Set(v594, nil)
         end
 
         local selectedObject = guiService.SelectedObject
@@ -2364,53 +2366,53 @@ function v9.Init(a25)
         if selectedObject and selectedObject:IsDescendantOf(ancestor) then
             guiService.SelectedObject = nil
 
-            for _, v595 in v144 do
-                if v595.id == v529 and v595.odds then
-                    guiService.SelectedObject = v595.odds.Instance
+            for _, v597 in v144 do
+                if v597.id == v531 and v597.odds then
+                    guiService.SelectedObject = v597.odds.Instance
                 end
             end
         end
     end
 
-    v532.Activated:Connect(closeContents)
+    v534.Activated:Connect(closeContents)
     ancestor.Activated:Connect(closeContents)
-    v537.Activated:Connect(
+    v539.Activated:Connect(
         function()
             --[[
-              line: 1295
+              line: 1299
               upvalues:
                 openCrate (ref,  index: 1)
-                v529 (ref,  index: 2)
-                v537 (copy, index: 3)
+                v531 (ref,  index: 2)
+                v539 (copy, index: 3)
             ]]
-            openCrate(v529, v537.Instance)
+            openCrate(v531, v539.Instance)
         end
     )
-    local v596 = nil
+    local v598 = nil
 
-    v351 = CratePreview.Mount(
+    v353 = CratePreview.Mount(
         a25,
         {
             win = win,
             parent = content,
             selectionLook = ui2,
-            openCrate = (function(a597, a598)
+            openCrate = (function(a599, a600)
                 --[[
                   name: openCrate
-                  line: 1305
+                  line: 1309
                   upvalues:
                     openCrate (ref, index: 1)
                 ]]
-                openCrate(a597, a598)
+                openCrate(a599, a600)
             end),
-            buyCrate = (function(a599, a600, a601)
+            buyCrate = (function(a601, a602, a603)
                 --[[
                   name: buyCrate
-                  line: 1308
+                  line: 1312
                   upvalues:
                     buyCrate (ref, index: 1)
                 ]]
-                buyCrate(a599, a600, a601)
+                buyCrate(a601, a602, a603)
             end),
             getTickets = (function()
                 --[[
@@ -2430,7 +2432,7 @@ function v9.Init(a25)
             saveBadge = saveBadge,
             mockPrice = mockPrice,
             mockPriceSignature = mockPriceSignature,
-            fmtLeft = (function(a602: number)
+            fmtLeft = (function(a604: number)
                 --[[
                   name: fmtLeft
                   line: 86
@@ -2438,32 +2440,32 @@ function v9.Init(a25)
                     a25 (copy, index: 1)
                     fmtLeft2 (copy, index: 2)
                 ]]
-                return a25.Loc.T(fmtLeft2(a602))
+                return a25.Loc.T(fmtLeft2(a604))
             end),
             onBack = (function()
                 --[[
                   name: onBack
-                  line: 1317
+                  line: 1321
                   upvalues:
-                    v596 (ref, index: 1)
+                    v598 (ref, index: 1)
                 ]]
-                v596()
+                v598()
             end)
         }
     )
 
-    openPreview = function(a603, a604)
+    openPreview = function(a605, a606)
         --[[
           name: openPreview
-          line: 1321
+          line: 1325
           upvalues:
             skins (copy, index: 1)
             ancestor (copy, index: 2)
             closeContents (copy, index: 3)
-            v351 (ref,  index: 4)
+            v353 (ref,  index: 4)
             parent (copy, index: 5)
         ]]
-        if skins.CrateState(a603) == "off" then
+        if skins.CrateState(a605) == "off" then
             return false
         end
 
@@ -2471,7 +2473,7 @@ function v9.Init(a25)
             closeContents()
         end
 
-        if not v351.Show(a603, a604) then
+        if not v353.Show(a605, a606) then
             return false
         end
 
@@ -2480,89 +2482,89 @@ function v9.Init(a25)
         return true
     end
 
-    v596 = function()
+    v598 = function()
         --[[
-          line: 1334
+          line: 1338
           upvalues:
-            v351 (ref,  index: 1)
+            v353 (ref,  index: 1)
             parent (copy, index: 2)
             v144 (copy, index: 3)
             ui (copy, index: 4)
             guiService (copy, index: 5)
         ]]
-        if not v351.Shown() then
+        if not v353.Shown() then
             return
         end
 
-        local v605 = v351.CrateId()
-        v351.Hide()
+        local v607 = v353.CrateId()
+        v353.Hide()
         parent.Visible = true
 
-        for v606, v607 in v144 do
-            ui.Enter(v607.holder, Vector2.new(-18, 0), ((v606 - 1) * 0.04) + 0.02)
-            v607.lastTurn = os.clock() + ((v606 - 1) * 0.8)
+        for v608, v609 in v144 do
+            ui.Enter(v609.holder, Vector2.new(-18, 0), ((v608 - 1) * 0.04) + 0.02)
+            v609.lastTurn = os.clock() + ((v608 - 1) * 0.8)
         end
 
         if ui.Gamepad then
-            for _, v609 in v144 do
-                if v609.id == v605 and v609.previewBtn then
-                    guiService.SelectedObject = v609.previewBtn
+            for _, v611 in v144 do
+                if v611.id == v607 and v611.previewBtn then
+                    guiService.SelectedObject = v611.previewBtn
                 end
             end
         end
     end
 
-    local v610 = false
+    local v612 = false
     local stepped = false
 
-    local function stepAside(a613)
+    local function stepAside(a615)
         --[[
           name: stepAside
-          line: 1357
+          line: 1361
           upvalues:
             stepped (ref,  index: 1)
             win (copy, index: 2)
         ]]
-        stepped = a613
-        win.Holder.Visible = not a613
+        stepped = a615
+        win.Holder.Visible = not a615
     end
 
-    local function setOpenEnabled(a615: boolean)
+    local function setOpenEnabled(a617: boolean)
         --[[
           name: setOpenEnabled
-          line: 1361
+          line: 1365
           upvalues:
             v144 (copy, index: 1)
-            v537 (copy, index: 2)
-            v351 (ref,  index: 3)
+            v539 (copy, index: 2)
+            v353 (ref,  index: 3)
         ]]
-        for _, v617 in v144 do
-            if v617.open then
-                v617.open:SetEnabled(a615)
+        for _, v619 in v144 do
+            if v619.open then
+                v619.open:SetEnabled(a617)
             end
         end
 
-        v537:SetEnabled(a615)
-        v351.SetOpenEnabled(a615)
+        v539:SetEnabled(a617)
+        v353.SetOpenEnabled(a617)
     end
 
-    local function mainButton(a619)
+    local function mainButton(a621)
         --[[
           name: mainButton
-          line: 1370
+          line: 1374
           upvalues:
-            v351 (ref,  index: 1)
+            v353 (ref,  index: 1)
             v144 (copy, index: 2)
         ]]
-        if v351.Shown() and v351.CrateId() == a619 then
-            return v351.OpenButton() or v351.DefaultSelect()
+        if v353.Shown() and v353.CrateId() == a621 then
+            return v353.OpenButton() or v353.DefaultSelect()
         end
 
-        for _, v621 in v144 do
-            if v621.id == a619 then
-                if v621.open or v621.robuxMain then
-                    local v622 = v621.open or v621.robuxMain
-                    return v622.Instance
+        for _, v623 in v144 do
+            if v623.id == a621 then
+                if v623.open or v623.robuxMain then
+                    local v624 = v623.open or v623.robuxMain
+                    return v624.Instance
                 end
             end
         end
@@ -2570,10 +2572,10 @@ function v9.Init(a25)
         return nil
     end
 
-    local function onRevealClosed(a624)
+    local function onRevealClosed(a626)
         --[[
           name: onRevealClosed
-          line: 1381
+          line: 1385
           upvalues:
             stepped (ref,  index: 1)
             win (copy, index: 2)
@@ -2582,14 +2584,14 @@ function v9.Init(a25)
             paintSubtitle (copy, index: 5)
             v144 (copy, index: 6)
             paintCard (copy, index: 7)
-            v351 (ref,  index: 8)
+            v353 (ref,  index: 8)
             ui (copy, index: 9)
             guiService (copy, index: 10)
             mainButton (copy, index: 11)
         ]]
-        return function(a625)
+        return function(a627)
             --[[
-              line: 1382
+              line: 1386
               upvalues:
                 stepped (ref,  index: 1)
                 win (copy, index: 2)
@@ -2598,26 +2600,26 @@ function v9.Init(a25)
                 paintSubtitle (copy, index: 5)
                 v144 (copy, index: 6)
                 paintCard (copy, index: 7)
-                v351 (ref,  index: 8)
+                v353 (ref,  index: 8)
                 ui (copy, index: 9)
                 guiService (copy, index: 10)
                 mainButton (copy, index: 11)
-                a624 (copy, index: 12)
+                a626 (copy, index: 12)
             ]]
             stepped = false
             win.Holder.Visible = true
 
-            if a625 then
-                local v626
+            if a627 then
+                local v628
 
                 if a25.MenuManager.Has("Quests") then
                     a25.MenuManager.Open("Quests")
-                    v626 = true
+                    v628 = true
                 else
-                    v626 = false
+                    v628 = false
                 end
 
-                if v626 then
+                if v628 then
                     return
                 end
             end
@@ -2630,7 +2632,7 @@ function v9.Init(a25)
             paintSubtitle()
             win.Title.Text = "SHOP"
             local setPlus = v49.SetPlus
-            local v628 = a25.MenuManager.Has("Quests")
+            local v630 = a25.MenuManager.Has("Quests")
                 and function()
                     --[[
                       line: 149
@@ -2642,29 +2644,29 @@ function v9.Init(a25)
                     end
                 end
                 or nil
-            setPlus("tickets", v628)
+            setPlus("tickets", v630)
 
-            for _, v630 in v144 do
-                paintCard(v630)
+            for _, v632 in v144 do
+                paintCard(v632)
             end
 
-            if v351 then
-                v351.Paint()
+            if v353 then
+                v353.Paint()
             end
 
             if ui.Gamepad then
-                guiService.SelectedObject = mainButton(a624)
+                guiService.SelectedObject = mainButton(a626)
             end
         end
     end
 
-    openCrate = function(a631, a632)
+    openCrate = function(a633, a634)
         --[[
           name: openCrate
-          line: 1397
+          line: 1401
           upvalues:
             skins (copy, index: 1)
-            v610 (ref,  index: 2)
+            v612 (ref,  index: 2)
             data (copy, index: 3)
             a25 (copy, index: 4)
             ui (copy, index: 5)
@@ -2674,43 +2676,43 @@ function v9.Init(a25)
             win (copy, index: 9)
             v144 (copy, index: 10)
             paintCard (copy, index: 11)
-            v351 (ref,  index: 12)
+            v353 (ref,  index: 12)
             closeContents (copy, index: 13)
             stepped (ref,  index: 14)
             crateOpen (copy, index: 15)
             guiService (copy, index: 16)
             mainButton (copy, index: 17)
         ]]
-        local free = 0 < skins.FreeOpens(a631)
+        local free = 0 < skins.FreeOpens(a633)
 
-        if not v610 and skins.CrateState(a631) == "open" then
-            if data.RobuxOnly(a631) then
+        if not v612 and skins.CrateState(a633) == "open" then
+            if data.RobuxOnly(a633) then
                 if not free then
                     return
                 end
             end
 
-            local v634 = skins.CratePrice(a631)
+            local v636 = skins.CratePrice(a633)
 
             if not free then
-                if skins.Tickets() < v634 then
+                if skins.Tickets() < v636 then
                     a25.Sounds.Play("Error")
-                    ui.Shake(a632, 6)
-                    a25.Toast(string.format("You need %d more tickets", v634 - skins.Tickets()), "warning")
+                    ui.Shake(a634, 6)
+                    a25.Toast(string.format("You need %d more tickets", v636 - skins.Tickets()), "warning")
                     v49.Bump("tickets")
 
                     return
                 end
             end
 
-            v610 = true
+            v612 = true
             setOpenEnabled(false)
             local keysBefore = skins.Tickets()
-            local v636, v637 = skins.Open(a631)
-            v610 = false
+            local v638, v639 = skins.Open(a633)
+            v612 = false
             setOpenEnabled(true)
 
-            if v636 then
+            if v638 then
                 if not win.IsOpen then
                     return
                 end
@@ -2721,14 +2723,14 @@ function v9.Init(a25)
                 win.Holder.Visible = false
 
                 if not crateOpen.Play(
-                    a631,
-                    v637,
+                    a633,
+                    v639,
                     {
                         keysBefore = keysBefore,
                         free = free,
-                        onClose = (function(a638)
+                        onClose = (function(a640)
                             --[[
-                              line: 1382
+                              line: 1386
                               upvalues:
                                 stepped (ref,  index: 1)
                                 win (copy, index: 2)
@@ -2737,26 +2739,26 @@ function v9.Init(a25)
                                 paintSubtitle (copy, index: 5)
                                 v144 (copy, index: 6)
                                 paintCard (copy, index: 7)
-                                v351 (ref,  index: 8)
+                                v353 (ref,  index: 8)
                                 ui (copy, index: 9)
                                 guiService (copy, index: 10)
                                 mainButton (copy, index: 11)
-                                a631 (copy, index: 12)
+                                a633 (copy, index: 12)
                             ]]
                             stepped = false
                             win.Holder.Visible = true
 
-                            if a638 then
-                                local v639
+                            if a640 then
+                                local v641
 
                                 if a25.MenuManager.Has("Quests") then
                                     a25.MenuManager.Open("Quests")
-                                    v639 = true
+                                    v641 = true
                                 else
-                                    v639 = false
+                                    v641 = false
                                 end
 
-                                if v639 then
+                                if v641 then
                                     return
                                 end
                             end
@@ -2769,7 +2771,7 @@ function v9.Init(a25)
                             paintSubtitle()
                             win.Title.Text = "SHOP"
                             local setPlus = v49.SetPlus
-                            local v641 = a25.MenuManager.Has("Quests")
+                            local v643 = a25.MenuManager.Has("Quests")
                                 and function()
                                     --[[
                                       line: 149
@@ -2781,18 +2783,18 @@ function v9.Init(a25)
                                     end
                                 end
                                 or nil
-                            setPlus("tickets", v641)
+                            setPlus("tickets", v643)
 
-                            for _, v643 in v144 do
-                                paintCard(v643)
+                            for _, v645 in v144 do
+                                paintCard(v645)
                             end
 
-                            if v351 then
-                                v351.Paint()
+                            if v353 then
+                                v353.Paint()
                             end
 
                             if ui.Gamepad then
-                                guiService.SelectedObject = mainButton(a631)
+                                guiService.SelectedObject = mainButton(a633)
                             end
                         end)
                     }
@@ -2806,17 +2808,17 @@ function v9.Init(a25)
                 return
             end
 
-            local v644
+            local v646
             a25.Sounds.Play("Error")
-            ui.Shake(a632, 6)
-            a25.Toast(tostring(v637), "error")
+            ui.Shake(a634, 6)
+            a25.Toast(tostring(v639), "error")
             v49.Refresh(nil)
             paintSubtitle()
             win.Title.Text = "SHOP"
             local setPlus = v49.SetPlus
 
             if a25.MenuManager.Has("Quests") then
-                v644 = function()
+                v646 = function()
                     --[[
                       line: 149
                       upvalues:
@@ -2827,25 +2829,25 @@ function v9.Init(a25)
                     end
                 end
             else
-                v644 = nil
+                v646 = nil
             end
 
-            setPlus("tickets", v644)
+            setPlus("tickets", v646)
 
-            for _, v647 in v144 do
-                paintCard(v647)
+            for _, v649 in v144 do
+                paintCard(v649)
             end
 
-            if v351 then
-                v351.Paint()
+            if v353 then
+                v353.Paint()
             end
         end
     end
 
-    buyCrate = function(a648, a649, a650)
+    buyCrate = function(a650, a651, a652)
         --[[
           name: buyCrate
-          line: 1435
+          line: 1439
           upvalues:
             skins (copy, index: 1)
             economy (copy, index: 2)
@@ -2856,27 +2858,27 @@ function v9.Init(a25)
             win (copy, index: 7)
             v144 (copy, index: 8)
             paintCard (copy, index: 9)
-            v351 (ref,  index: 10)
+            v353 (ref,  index: 10)
         ]]
-        if not skins.CanBuyCrate(a648) or skins.CrateState(a648) ~= "open" then
+        if not skins.CanBuyCrate(a650) or skins.CrateState(a650) ~= "open" then
             return
         end
 
-        if economy.Pending(skins.CrateProduct(a648, a649)) then
+        if economy.Pending(skins.CrateProduct(a650, a651)) then
             return
         end
 
         a25.Sounds.Play("Click")
 
-        if not skins.BuyCrate(a648, a649) then
-            ui.Shake(a650, 5)
+        if not skins.BuyCrate(a650, a651) then
+            ui.Shake(a652, 5)
         end
 
         v49.Refresh(nil)
         paintSubtitle()
         win.Title.Text = "SHOP"
         local setPlus = v49.SetPlus
-        local v652 = a25.MenuManager.Has("Quests")
+        local v654 = a25.MenuManager.Has("Quests")
             and function()
                 --[[
                   line: 149
@@ -2888,40 +2890,49 @@ function v9.Init(a25)
                 end
             end
             or nil
-        setPlus("tickets", v652)
+        setPlus("tickets", v654)
 
-        for _, v654 in v144 do
-            paintCard(v654)
+        for _, v656 in v144 do
+            paintCard(v656)
         end
 
-        if v351 then
-            v351.Paint()
+        if v353 then
+            v353.Paint()
         end
     end
 
     local function preloadReveal()
         --[[
           name: preloadReveal
-          line: 1451
+          line: 1455
           upvalues:
             skins (copy, index: 1)
             CreatorReveal (copy, index: 2)
             a25 (copy, index: 3)
+            data (copy, index: 4)
+            CreatorAvatar (copy, index: 5)
         ]]
         local creatorCrate = game:GetService("Players").LocalPlayer:GetAttribute("CreatorCrate")
 
         if type(creatorCrate) == "string" and skins.Creator(creatorCrate) then
             CreatorReveal.Preload(a25, creatorCrate)
+            return
+        end
+
+        for _, crate in data.CRATES do
+            if crate.creatorUserId and skins.CrateState(crate.id) == "open" then
+                CreatorAvatar.Preload(crate.creatorUserId, crate.creatorWeapon)
+            end
         end
     end
 
     game:GetService("Players").LocalPlayer:GetAttributeChangedSignal("CreatorCrate"):Connect(preloadReveal)
     task.delay(4, preloadReveal)
 
-    revealCreator = function(a657)
+    revealCreator = function(a661)
         --[[
           name: revealCreator
-          line: 1459
+          line: 1471
           upvalues:
             crateOpen (copy, index: 1)
             stepped (ref,  index: 2)
@@ -2937,7 +2948,7 @@ function v9.Init(a25)
             paintSubtitle (copy, index: 12)
             v144 (copy, index: 13)
             paintCard (copy, index: 14)
-            v351 (ref,  index: 15)
+            v353 (ref,  index: 15)
             weaponIcon (copy, index: 16)
             fillFan (copy, index: 17)
             showPreview (copy, index: 18)
@@ -2954,13 +2965,13 @@ function v9.Init(a25)
 
             if not CreatorReveal.Play(
                 a25,
-                a657,
-                function(a658)
+                a661,
+                function(a662)
                     --[[
-                      line: 1466
+                      line: 1478
                       upvalues:
                         skins (copy, index: 1)
-                        a657 (copy, index: 2)
+                        a661 (copy, index: 2)
                         stepped (ref,  index: 3)
                         win (copy, index: 4)
                         state (copy, index: 5)
@@ -2971,7 +2982,7 @@ function v9.Init(a25)
                         paintSubtitle (copy, index: 10)
                         v144 (copy, index: 11)
                         paintCard (copy, index: 12)
-                        v351 (ref,  index: 13)
+                        v353 (ref,  index: 13)
                         weaponIcon (copy, index: 14)
                         fillFan (copy, index: 15)
                         showPreview (copy, index: 16)
@@ -2980,12 +2991,12 @@ function v9.Init(a25)
                         openCrate (ref,  index: 19)
                         mainButton (copy, index: 20)
                     ]]
-                    skins.SetCreatorRevealed(a657, true)
+                    skins.SetCreatorRevealed(a661, true)
                     stepped = false
                     win.Holder.Visible = true
 
                     if not win.IsOpen then
-                        if not a658 or state.InMatch() then
+                        if not a662 or state.InMatch() then
                             return
                         end
 
@@ -2998,7 +3009,7 @@ function v9.Init(a25)
                         paintSubtitle()
                         win.Title.Text = "SHOP"
                         local setPlus = v49.SetPlus
-                        local v660 = a25.MenuManager.Has("Quests")
+                        local v664 = a25.MenuManager.Has("Quests")
                             and function()
                                 --[[
                                   line: 149
@@ -3010,55 +3021,55 @@ function v9.Init(a25)
                                 end
                             end
                             or nil
-                        setPlus("tickets", v660)
+                        setPlus("tickets", v664)
 
-                        for _, v662 in v144 do
-                            paintCard(v662)
+                        for _, v666 in v144 do
+                            paintCard(v666)
                         end
 
-                        if v351 then
-                            v351.Paint()
+                        if v353 then
+                            v353.Paint()
                         end
 
-                        for v663, v664 in v144 do
-                            weaponIcon.PreloadSkins(v664.skins)
+                        for v667, v668 in v144 do
+                            weaponIcon.PreloadSkins(v668.skins)
 
-                            if #v664.skins ~= 0 then
-                                if v664.fan then
-                                    fillFan(v664)
+                            if #v668.skins ~= 0 then
+                                if v668.fan then
+                                    fillFan(v668)
                                 else
-                                    v664.previewIdx = (v664.previewIdx % #v664.skins) + 1
-                                    showPreview(v664, v664.skins[v664.previewIdx], true)
+                                    v668.previewIdx = (v668.previewIdx % #v668.skins) + 1
+                                    showPreview(v668, v668.skins[v668.previewIdx], true)
                                 end
                             end
 
-                            if v664.state ~= "open" or not (0 < #v664.skins) then
-                                ui.Enter(v664.holder, Vector2.new(0, 18), (v663 * 0.05) + 0.04)
+                            if v668.state ~= "open" or not (0 < #v668.skins) then
+                                ui.Enter(v668.holder, Vector2.new(0, 18), (v667 * 0.05) + 0.04)
                             else
-                                local fx = v664.fx
-                                local v666 = {mode = "box", kind = "sparkle", speed = 30, grav = -50, size = 14, life = 1.5, box = if v664.fan then Vector2.new(260, 130) else Vector2.new(120, 70)}
-                                v666.colors = {v664.look.accent, theme.Lighten(v664.look.accent, 0.35)}
-                                v664.stopFx = fx:Emit(1.6, v666)
-                                ui.Enter(v664.holder, Vector2.new(0, 18), (v663 * 0.05) + 0.04)
+                                local fx = v668.fx
+                                local v670 = {mode = "box", kind = "sparkle", speed = 30, grav = -50, size = 14, life = 1.5, box = if v668.fan then Vector2.new(260, 130) else Vector2.new(120, 70)}
+                                v670.colors = {v668.look.accent, theme.Lighten(v668.look.accent, 0.35)}
+                                v668.stopFx = fx:Emit(1.6, v670)
+                                ui.Enter(v668.holder, Vector2.new(0, 18), (v667 * 0.05) + 0.04)
                             end
                         end
                     end
 
-                    if a658 then
+                    if a662 then
                         task.delay(
                             0.35,
                             function()
                                 --[[
-                                  line: 1488
+                                  line: 1500
                                   upvalues:
                                     win (copy, index: 1)
                                     stepped (ref,  index: 2)
                                     openCrate (ref,  index: 3)
-                                    a657 (copy, index: 4)
+                                    a661 (copy, index: 4)
                                     mainButton (copy, index: 5)
                                 ]]
                                 if win.IsOpen and not stepped then
-                                    openCrate(a657, (mainButton(a657) or win.Holder))
+                                    openCrate(a661, (mainButton(a661) or win.Holder))
                                 end
                             end
                         )
@@ -3072,9 +3083,9 @@ function v9.Init(a25)
         end
     end
 
-    skins.ResultsHandler = function(a667, a668)
+    skins.ResultsHandler = function(a671, a672)
         --[[
-          line: 1501
+          line: 1513
           upvalues:
             state (copy, index: 1)
             crateOpen (copy, index: 2)
@@ -3086,12 +3097,12 @@ function v9.Init(a25)
             paintSubtitle (copy, index: 8)
             v144 (copy, index: 9)
             paintCard (copy, index: 10)
-            v351 (ref,  index: 11)
+            v353 (ref,  index: 11)
             ui (copy, index: 12)
             guiService (copy, index: 13)
             mainButton (copy, index: 14)
         ]]
-        if state.InMatch() or #a668 == 0 or crateOpen.IsPlaying() then
+        if state.InMatch() or #a672 == 0 or crateOpen.IsPlaying() then
             return false
         end
 
@@ -3102,19 +3113,19 @@ function v9.Init(a25)
             win.Holder.Visible = false
         end
 
-        local v669 = {}
+        local v673 = {}
 
-        for index = 2, #a668 do
-            table.insert(v669, a668[index])
+        for index = 2, #a672 do
+            table.insert(v673, a672[index])
         end
 
         local play = crateOpen.Play
-        local v672 = a668[1]
-        local v673 = {free = true, queue = if 0 < #v669 then v669 else nil}
+        local v676 = a672[1]
+        local v677 = {free = true, queue = if 0 < #v673 then v673 else nil}
 
-        v673.onClose = function(a674)
+        v677.onClose = function(a678)
             --[[
-              line: 1382
+              line: 1386
               upvalues:
                 stepped (ref,  index: 1)
                 win (copy, index: 2)
@@ -3123,26 +3134,26 @@ function v9.Init(a25)
                 paintSubtitle (copy, index: 5)
                 v144 (copy, index: 6)
                 paintCard (copy, index: 7)
-                v351 (ref,  index: 8)
+                v353 (ref,  index: 8)
                 ui (copy, index: 9)
                 guiService (copy, index: 10)
                 mainButton (copy, index: 11)
-                a667 (copy, index: 12)
+                a671 (copy, index: 12)
             ]]
             stepped = false
             win.Holder.Visible = true
 
-            if a674 then
-                local v675
+            if a678 then
+                local v679
 
                 if a25.MenuManager.Has("Quests") then
                     a25.MenuManager.Open("Quests")
-                    v675 = true
+                    v679 = true
                 else
-                    v675 = false
+                    v679 = false
                 end
 
-                if v675 then
+                if v679 then
                     return
                 end
             end
@@ -3155,7 +3166,7 @@ function v9.Init(a25)
             paintSubtitle()
             win.Title.Text = "SHOP"
             local setPlus = v49.SetPlus
-            local v677 = a25.MenuManager.Has("Quests")
+            local v681 = a25.MenuManager.Has("Quests")
                 and function()
                     --[[
                       line: 149
@@ -3167,28 +3178,28 @@ function v9.Init(a25)
                     end
                 end
                 or nil
-            setPlus("tickets", v677)
+            setPlus("tickets", v681)
 
-            for _, v679 in v144 do
-                paintCard(v679)
+            for _, v683 in v144 do
+                paintCard(v683)
             end
 
-            if v351 then
-                v351.Paint()
+            if v353 then
+                v353.Paint()
             end
 
             if ui.Gamepad then
-                guiService.SelectedObject = mainButton(a667)
+                guiService.SelectedObject = mainButton(a671)
             end
         end
 
-        local v680 = play(a667, v672, v673)
-        if not v680 then
+        local v684 = play(a671, v676, v677)
+        if not v684 then
             stepped = false
             win.Holder.Visible = true
         end
 
-        return v680
+        return v684
     end
 
     local timestamp = os.clock()
@@ -3196,7 +3207,7 @@ function v9.Init(a25)
     runService.RenderStepped:Connect(
         function(deltaTime: number)
             --[[
-              line: 1522
+              line: 1534
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3204,7 +3215,7 @@ function v9.Init(a25)
                 timestamp (copy, index: 4)
                 skins (copy, index: 5)
                 v144 (copy, index: 6)
-                v358 (copy, index: 7)
+                v360 (copy, index: 7)
                 nextPreview (copy, index: 8)
             ]]
             if not win.IsOpen or stepped or not parent.Visible then
@@ -3215,32 +3226,32 @@ function v9.Init(a25)
             skins.Tickets()
             local timestamp2 = os.clock()
 
-            for v685, v686 in v144 do
-                local rays = v686.rays
+            for v689, v690 in v144 do
+                local rays = v690.rays
                 local rotation = rays.Rotation
-                local v689 = v685 % 2 ~= 0 and 6 or -7
-                rays.Rotation = rotation + (deltaTime * v689)
+                local v693 = v689 % 2 ~= 0 and 6 or -7
+                rays.Rotation = rotation + (deltaTime * v693)
 
-                if v686.crateArt then
-                    local v690 = v686.state == "open" and (v686.fan and 0.018 or 0.025) or 0.01
-                    v686.crateArt.Frame.Position = UDim2.fromScale(0.5, (math.sin((elapsedTime * 2.1) + v685) * v690) + 0.5)
+                if v690.crateArt then
+                    local v694 = v690.state == "open" and (v690.fan and 0.018 or 0.025) or 0.01
+                    v690.crateArt.Frame.Position = UDim2.fromScale(0.5, (math.sin((elapsedTime * 2.1) + v689) * v694) + 0.5)
                 end
 
-                if v686.plate then
-                    local rays2 = v686.plate.rays
+                if v690.plate then
+                    local rays2 = v690.plate.rays
                     rays2.Rotation += (deltaTime * 6)
-                    v686.plate.glow.ImageTransparency = (math.sin(elapsedTime * 2.2) * 0.12) + 0.42
+                    v690.plate.glow.ImageTransparency = (math.sin(elapsedTime * 2.2) * 0.12) + 0.42
                 end
 
-                if v686.fan then
-                    for v692, v693 in v686.fan do
-                        local v694 = v692 ~= 2 and (v692 ~= 3 and 0 or 1) or -1
-                        local v695 = if v686.avatar and v358[v692] then v358[v692][4] else v694 * 32 + -45
-                        v693.Rotation = v695 + (math.sin((elapsedTime * 0.9) + (v692 * 1.7)) * 2.2)
+                if v690.fan then
+                    for v696, v697 in v690.fan do
+                        local v698 = v696 ~= 2 and (v696 ~= 3 and 0 or 1) or -1
+                        local v699 = if v690.avatar and v360[v696] then v360[v696][4] else v698 * 32 + -45
+                        v697.Rotation = v699 + (math.sin((elapsedTime * 0.9) + (v696 * 1.7)) * 2.2)
                     end
-                elseif 2.5 <= timestamp2 - v686.lastTurn then
-                    v686.lastTurn = timestamp2
-                    nextPreview(v686)
+                elseif 2.5 <= timestamp2 - v690.lastTurn then
+                    v690.lastTurn = timestamp2
+                    nextPreview(v690)
                 end
             end
         end
@@ -3251,7 +3262,7 @@ function v9.Init(a25)
         1,
         function()
             --[[
-              line: 1555
+              line: 1567
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
@@ -3262,25 +3273,25 @@ function v9.Init(a25)
                 a25 (copy, index: 7)
                 v144 (copy, index: 8)
                 paintCard (copy, index: 9)
-                v351 (ref,  index: 10)
+                v353 (ref,  index: 10)
                 fillFan (copy, index: 11)
                 showPreview (copy, index: 12)
-                v596 (ref,  index: 13)
+                v598 (ref,  index: 13)
             ]]
             if not win.IsOpen or stepped then
                 return
             end
 
             if not buildCards() then
-                if not v351.Tick() then
-                    v596()
+                if not v353.Tick() then
+                    v598()
                 end
 
                 paintSubtitle()
 
-                for _, v697 in v144 do
-                    if v697.state ~= "open" then
-                        paintCard(v697)
+                for _, v701 in v144 do
+                    if v701.state ~= "open" then
+                        paintCard(v701)
                     end
                 end
 
@@ -3292,7 +3303,7 @@ function v9.Init(a25)
             paintSubtitle()
             win.Title.Text = "SHOP"
             local setPlus = v49.SetPlus
-            local v699 = a25.MenuManager.Has("Quests")
+            local v703 = a25.MenuManager.Has("Quests")
                 and function()
                     --[[
                       line: 149
@@ -3304,29 +3315,29 @@ function v9.Init(a25)
                     end
                 end
                 or nil
-            setPlus("tickets", v699)
+            setPlus("tickets", v703)
 
-            for _, v701 in v144 do
-                paintCard(v701)
+            for _, v705 in v144 do
+                paintCard(v705)
             end
 
-            if v351 then
-                v351.Paint()
+            if v353 then
+                v353.Paint()
             end
 
-            for _, v703 in v144 do
-                if #v703.skins ~= 0 then
-                    if v703.fan then
-                        fillFan(v703)
+            for _, v707 in v144 do
+                if #v707.skins ~= 0 then
+                    if v707.fan then
+                        fillFan(v707)
                     else
-                        v703.previewIdx = (v703.previewIdx % #v703.skins) + 1
-                        showPreview(v703, v703.skins[v703.previewIdx], true)
+                        v707.previewIdx = (v707.previewIdx % #v707.skins) + 1
+                        showPreview(v707, v707.skins[v707.previewIdx], true)
                     end
                 end
             end
 
-            if not v351.Tick() then
-                v596()
+            if not v353.Tick() then
+                v598()
             end
         end
     )
@@ -3336,14 +3347,14 @@ function v9.Init(a25)
     skins.Changed:Connect(
         function()
             --[[
-              line: 1582
+              line: 1594
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
                 skins (copy, index: 3)
                 canBuyCrates (ref,  index: 4)
                 layoutWindow (copy, index: 5)
-                v351 (ref,  index: 6)
+                v353 (ref,  index: 6)
                 v49 (copy, index: 7)
                 paintSubtitle (copy, index: 8)
                 a25 (copy, index: 9)
@@ -3351,12 +3362,12 @@ function v9.Init(a25)
                 paintCard (copy, index: 11)
             ]]
             if win.IsOpen and not stepped then
-                local v705
+                local v709
 
                 if skins.CanBuyCrates() ~= canBuyCrates then
                     canBuyCrates = skins.CanBuyCrates()
                     layoutWindow()
-                    v351.Layout()
+                    v353.Layout()
                 end
 
                 v49.Refresh(nil)
@@ -3365,7 +3376,7 @@ function v9.Init(a25)
                 local setPlus = v49.SetPlus
 
                 if a25.MenuManager.Has("Quests") then
-                    v705 = function()
+                    v709 = function()
                         --[[
                           line: 149
                           upvalues:
@@ -3376,19 +3387,19 @@ function v9.Init(a25)
                         end
                     end
 
-                    v705 = v144
+                    v709 = v144
                 else
-                    v705, v705 = nil, v144
+                    v709, v709 = nil, v144
                 end
 
-                setPlus("tickets", v705)
+                setPlus("tickets", v709)
 
-                for _, v708 in v705 do
-                    paintCard(v708)
+                for _, v712 in v709 do
+                    paintCard(v712)
                 end
 
-                if v351 then
-                    v351.Paint()
+                if v353 then
+                    v353.Paint()
                 end
             end
         end
@@ -3397,19 +3408,19 @@ function v9.Init(a25)
     economy.Changed:Connect(
         function()
             --[[
-              line: 1593
+              line: 1605
               upvalues:
                 win (copy, index: 1)
                 v144 (copy, index: 2)
                 paintCard (copy, index: 3)
-                v351 (ref,  index: 4)
+                v353 (ref,  index: 4)
             ]]
             if win.IsOpen then
-                for _, v710 in v144 do
-                    paintCard(v710)
+                for _, v714 in v144 do
+                    paintCard(v714)
                 end
 
-                v351.Paint()
+                v353.Paint()
             end
         end
     )
@@ -3417,23 +3428,23 @@ function v9.Init(a25)
     wallet.Changed:Connect(
         function()
             --[[
-              line: 1602
+              line: 1614
               upvalues:
                 win (copy, index: 1)
                 stepped (ref,  index: 2)
                 v49 (copy, index: 3)
                 v144 (copy, index: 4)
                 paintCard (copy, index: 5)
-                v351 (ref,  index: 6)
+                v353 (ref,  index: 6)
             ]]
             if win.IsOpen and not stepped then
                 v49.Refresh()
 
-                for _, v712 in v144 do
-                    paintCard(v712)
+                for _, v716 in v144 do
+                    paintCard(v716)
                 end
 
-                v351.Paint()
+                v353.Paint()
             end
         end
     )
@@ -3441,13 +3452,13 @@ function v9.Init(a25)
     local function defaultSelect()
         --[[
           name: defaultSelect
-          line: 1613
+          line: 1625
           upvalues:
             crateOpen (copy, index: 1)
             ancestor (copy, index: 2)
-            v537 (copy, index: 3)
-            v532 (copy, index: 4)
-            v351 (ref,  index: 5)
+            v539 (copy, index: 3)
+            v534 (copy, index: 4)
+            v353 (ref,  index: 5)
             v144 (copy, index: 6)
         ]]
         if crateOpen.IsPlaying() then
@@ -3455,24 +3466,24 @@ function v9.Init(a25)
         end
 
         if ancestor.Visible then
-            if v537.Instance.Visible then
-                return v537.Instance
+            if v539.Instance.Visible then
+                return v539.Instance
             end
 
-            return v532
+            return v534
         end
 
-        if v351.Shown() then
-            return v351.DefaultSelect()
+        if v353.Shown() then
+            return v353.DefaultSelect()
         end
 
         if v144[1] and v144[1].plate then
             return v144[1].plate.button.Instance
         end
 
-        for _, v715 in v144 do
-            if v715.open then
-                return v715.open.Instance
+        for _, v719 in v144 do
+            if v719.open then
+                return v719.open.Instance
             end
         end
 
@@ -3486,7 +3497,7 @@ function v9.Init(a25)
     local function openWindow(window)
         --[[
           name: openWindow
-          line: 1635
+          line: 1647
           upvalues:
             win (copy, index: 1)
             openContents (ref,  index: 2)
@@ -3496,7 +3507,7 @@ function v9.Init(a25)
             layoutWindow (copy, index: 6)
             ancestor (copy, index: 7)
             stepped (ref,  index: 8)
-            v351 (ref,  index: 9)
+            v353 (ref,  index: 9)
             parent (copy, index: 10)
             v49 (copy, index: 11)
             paintSubtitle (copy, index: 12)
@@ -3534,7 +3545,7 @@ function v9.Init(a25)
         ancestor.Visible = false
         stepped = false
         win.Holder.Visible = true
-        v351.Hide()
+        v353.Hide()
         parent.Visible = true
         win:Open()
 
@@ -3546,7 +3557,7 @@ function v9.Init(a25)
         paintSubtitle()
         win.Title.Text = "SHOP"
         local setPlus = v49.SetPlus
-        local v722 = a25.MenuManager.Has("Quests")
+        local v726 = a25.MenuManager.Has("Quests")
             and function()
                 --[[
                   line: 149
@@ -3558,44 +3569,44 @@ function v9.Init(a25)
                 end
             end
             or nil
-        setPlus("tickets", v722)
+        setPlus("tickets", v726)
 
-        for _, v724 in v144 do
-            paintCard(v724)
+        for _, v728 in v144 do
+            paintCard(v728)
         end
 
-        if v351 then
-            v351.Paint()
-        end
-
-        for v725, v726 in v144 do
-            weaponIcon.PreloadSkins(v726.skins)
-            v726.previewIdx = 0
-            v726.lastTurn = os.clock() + ((v725 - 1) * 0.8)
-
-            if #v726.skins ~= 0 then
-                if v726.fan then
-                    fillFan(v726)
-                else
-                    v726.previewIdx = (v726.previewIdx % #v726.skins) + 1
-                    showPreview(v726, v726.skins[v726.previewIdx], true)
-                end
-            end
-
-            if v726.state == "open" then
-                if not (0 < #v726.skins) then
-                    continue
-                end
-
-                local fx = v726.fx
-                local v728 = {mode = "box", kind = "sparkle", speed = 30, grav = -50, size = 14, life = 1.5, box = if v726.fan then Vector2.new(260, 130) else Vector2.new(120, 70)}
-                v728.colors = {v726.look.accent, theme.Lighten(v726.look.accent, 0.35)}
-                v726.stopFx = fx:Emit(1.6, v728)
-            end
+        if v353 then
+            v353.Paint()
         end
 
         for v729, v730 in v144 do
-            ui.Enter(v730.holder, Vector2.new(0, 18), (v729 * 0.05) + 0.04)
+            weaponIcon.PreloadSkins(v730.skins)
+            v730.previewIdx = 0
+            v730.lastTurn = os.clock() + ((v729 - 1) * 0.8)
+
+            if #v730.skins ~= 0 then
+                if v730.fan then
+                    fillFan(v730)
+                else
+                    v730.previewIdx = (v730.previewIdx % #v730.skins) + 1
+                    showPreview(v730, v730.skins[v730.previewIdx], true)
+                end
+            end
+
+            if v730.state == "open" then
+                if not (0 < #v730.skins) then
+                    continue
+                end
+
+                local fx = v730.fx
+                local v732 = {mode = "box", kind = "sparkle", speed = 30, grav = -50, size = 14, life = 1.5, box = if v730.fan then Vector2.new(260, 130) else Vector2.new(120, 70)}
+                v732.colors = {v730.look.accent, theme.Lighten(v730.look.accent, 0.35)}
+                v730.stopFx = fx:Emit(1.6, v732)
+            end
+        end
+
+        for v733, v734 in v144 do
+            ui.Enter(v734.holder, Vector2.new(0, 18), (v733 * 0.05) + 0.04)
         end
 
         if a25.SeenShop then
@@ -3607,7 +3618,7 @@ function v9.Init(a25)
                 0.25,
                 function()
                     --[[
-                      line: 1676
+                      line: 1688
                       upvalues:
                         win (copy, index: 1)
                         openContents (ref,  index: 2)
@@ -3624,7 +3635,7 @@ function v9.Init(a25)
             task.defer(
                 function()
                     --[[
-                      line: 1683
+                      line: 1695
                       upvalues:
                         guiService (copy, index: 1)
                         defaultSelect (copy, index: 2)
@@ -3635,14 +3646,14 @@ function v9.Init(a25)
         end
     end
 
-    local function closeWindow(a732)
+    local function closeWindow(a736)
         --[[
           name: closeWindow
-          line: 1688
+          line: 1700
           upvalues:
             crateOpen (copy, index: 1)
             closeContents (copy, index: 2)
-            v351 (ref,  index: 3)
+            v353 (ref,  index: 3)
             v144 (copy, index: 4)
             guiService (copy, index: 5)
             win (copy, index: 6)
@@ -3652,15 +3663,15 @@ function v9.Init(a25)
         end
 
         closeContents()
-        v351.Hide()
+        v353.Hide()
 
-        for _, v734 in v144 do
-            if v734.stopFx then
-                v734.stopFx()
-                v734.stopFx = nil
+        for _, v738 in v144 do
+            if v738.stopFx then
+                v738.stopFx()
+                v738.stopFx = nil
             end
 
-            v734.fx:Clear()
+            v738.fx:Clear()
         end
 
         local selectedObject = guiService.SelectedObject
@@ -3669,20 +3680,20 @@ function v9.Init(a25)
             guiService.SelectedObject = nil
         end
 
-        win:Close(a732)
+        win:Close(a736)
     end
 
     local function back()
         --[[
           name: back
-          line: 1708
+          line: 1720
           upvalues:
             crateOpen (copy, index: 1)
             CreatorReveal (copy, index: 2)
             ancestor (copy, index: 3)
             closeContents (copy, index: 4)
-            v351 (ref,  index: 5)
-            v596 (ref,  index: 6)
+            v353 (ref,  index: 5)
+            v598 (ref,  index: 6)
         ]]
         if crateOpen.IsPlaying() then
             return crateOpen.Back()
@@ -3697,8 +3708,8 @@ function v9.Init(a25)
             return true
         end
 
-        if v351.Shown() then
-            v596()
+        if v353.Shown() then
+            v598()
             return true
         end
 
@@ -3708,13 +3719,13 @@ function v9.Init(a25)
     a25.MenuManager.Register("Shop", {open = openWindow, close = closeWindow, select = defaultSelect, back = back})
 
     state.PlayerStateChanged:Connect(
-        function(a737)
+        function(a741)
             --[[
-              line: 1731
+              line: 1743
               upvalues:
                 a25 (copy, index: 1)
             ]]
-            if a737 == "Match" and a25.MenuManager.IsOpen("Shop") then
+            if a741 == "Match" and a25.MenuManager.IsOpen("Shop") then
                 a25.MenuManager.Close("Shop", true)
             end
         end
@@ -3723,13 +3734,13 @@ function v9.Init(a25)
     local function relayout()
         --[[
           name: relayout
-          line: 1736
+          line: 1748
           upvalues:
             win (copy, index: 1)
             layoutWindow (copy, index: 2)
             ancestor (copy, index: 3)
             layoutContents (copy, index: 4)
-            v351 (ref,  index: 5)
+            v353 (ref,  index: 5)
             v49 (copy, index: 6)
             paintSubtitle (copy, index: 7)
             a25 (copy, index: 8)
@@ -3743,13 +3754,13 @@ function v9.Init(a25)
                 layoutContents()
             end
 
-            v351.Layout()
+            v353.Layout()
             win.Refit()
             v49.Refresh(true)
             paintSubtitle()
             win.Title.Text = "SHOP"
             local setPlus = v49.SetPlus
-            local v740 = a25.MenuManager.Has("Quests")
+            local v744 = a25.MenuManager.Has("Quests")
                 and function()
                     --[[
                       line: 149
@@ -3761,14 +3772,14 @@ function v9.Init(a25)
                     end
                 end
                 or nil
-            setPlus("tickets", v740)
+            setPlus("tickets", v744)
 
-            for _, v742 in v144 do
-                paintCard(v742)
+            for _, v746 in v144 do
+                paintCard(v746)
             end
 
-            if v351 then
-                v351.Paint()
+            if v353 then
+                v353.Paint()
             end
         end
     end
@@ -3776,9 +3787,9 @@ function v9.Init(a25)
     ui.LayoutChanged:Connect(relayout)
     ui.OnResize(relayout)
 
-    a25.Debug.shop = function(a743, stateKey, a745)
+    a25.Debug.shop = function(a747, stateKey, a749)
         --[[
-          line: 1759
+          line: 1771
           upvalues:
             a25 (copy, index: 1)
             skins (copy, index: 2)
@@ -3786,7 +3797,7 @@ function v9.Init(a25)
             layoutWindow (copy, index: 4)
             ancestor (copy, index: 5)
             layoutContents (copy, index: 6)
-            v351 (ref,  index: 7)
+            v353 (ref,  index: 7)
             v49 (copy, index: 8)
             paintSubtitle (copy, index: 9)
             v144 (copy, index: 10)
@@ -3801,8 +3812,8 @@ function v9.Init(a25)
             ui3 (copy, index: 19)
             v99 (copy, index: 20)
             scrollTo (copy, index: 21)
-            v529 (ref,  index: 22)
-            v543 (copy, index: 23)
+            v531 (ref,  index: 22)
+            v545 (copy, index: 23)
             stepped (ref,  index: 24)
             crateOpen (copy, index: 25)
             guiService (copy, index: 26)
@@ -3812,10 +3823,10 @@ function v9.Init(a25)
         local viewports
         local contents
 
-        if a743 == "open" then
+        if a747 == "open" then
             local crate
             local open = a25.MenuManager.Open
-            local v750 = {}
+            local v754 = {}
 
             if type(stateKey) ~= "string" then
                 crate = nil
@@ -3823,22 +3834,22 @@ function v9.Init(a25)
                 crate = stateKey
             end
 
-            v750.crate = crate
-            open("Shop", v750)
-        elseif a743 == "mock" then
-            local v751
+            v754.crate = crate
+            open("Shop", v754)
+        elseif a747 == "mock" then
+            local v755
 
             if type(stateKey) ~= "table" then
-                v751 = {shop = true, tickets = 35, robux = true}
+                v755 = {shop = true, tickets = 35, robux = true}
             else
-                v751 = stateKey
+                v755 = stateKey
             end
 
-            if v751.shop == nil then
-                v751.shop = true
+            if v755.shop == nil then
+                v755.shop = true
             end
 
-            skins.SetMock(v751)
+            skins.SetMock(v755)
 
             if win.IsOpen then
                 layoutWindow()
@@ -3847,45 +3858,7 @@ function v9.Init(a25)
                     layoutContents()
                 end
 
-                v351.Layout()
-                win.Refit()
-                v49.Refresh(true)
-                paintSubtitle()
-                win.Title.Text = "SHOP"
-                local setPlus = v49.SetPlus
-                local v753 = a25.MenuManager.Has("Quests")
-                    and function()
-                        --[[
-                          line: 149
-                          upvalues:
-                            a25 (copy, index: 1)
-                        ]]
-                        if a25.MenuManager.Has("Quests") then
-                            a25.MenuManager.Open("Quests")
-                        end
-                    end
-                    or nil
-                setPlus("tickets", v753)
-
-                for _, v755 in v144 do
-                    paintCard(v755)
-                end
-
-                if v351 then
-                    v351.Paint()
-                end
-            end
-        elseif a743 == "unmock" then
-            skins.SetMock(nil)
-
-            if win.IsOpen then
-                layoutWindow()
-
-                if ancestor.Visible then
-                    layoutContents()
-                end
-
-                v351.Layout()
+                v353.Layout()
                 win.Refit()
                 v49.Refresh(true)
                 paintSubtitle()
@@ -3909,67 +3882,12 @@ function v9.Init(a25)
                     paintCard(v759)
                 end
 
-                if v351 then
-                    v351.Paint()
+                if v353 then
+                    v353.Paint()
                 end
             end
-        elseif a743 == "state" and type(stateKey) == "string" then
-            local v760 = skins.Mock() or {shop = true, tickets = 35, robux = true}
-            v760.states = v760.states or {}
-            v760.states[stateKey] = a745 ~= "soon" and "open" or "soon"
-            skins.SetMock(v760)
-        elseif a743 == "tickets" and skins.Mock() then
-            local v761 = skins.Mock()
-            v761.tickets = tonumber(stateKey) or 0
-            skins.SetMock(v761)
-        elseif a743 == "contents" and type(stateKey) == "string" then
-            openContents(stateKey)
-        elseif a743 == "closeContents" then
-            closeContents()
-        elseif a743 == "open1" then
-            local v762
-
-            if type(stateKey) ~= "string" then
-                v762 = v144[1] and v144[1].id
-            else
-                v762 = stateKey
-            end
-
-            local v763 = v762 and mainButton(v762)
-
-            if v762 and v763 then
-                task.spawn(openCrate, v762, v763)
-            end
-        elseif a743 == "buy" and type(stateKey) == "string" then
-            task.spawn(buyCrate, stateKey, a745 == true, win.Holder)
-        elseif a743 == "reveal" then
-            local v764
-            local taskSpawn = task.spawn
-            local revealCreator2 = revealCreator
-
-            if type(stateKey) ~= "string" then
-                v764 = "tanqr"
-            else
-                v764 = stateKey
-            end
-
-            taskSpawn(revealCreator2, v764)
-        elseif a743 == "zap" then
-            for _, v768 in v144 do
-                if v768.avatar then
-                    v768.avatar:Zap((tonumber(stateKey)))
-                end
-            end
-        elseif a743 == "revealClose" then
-            CreatorReveal.Close(stateKey == true)
-        elseif a743 == "scroll" then
-            local v769 = stateKey ~= -1 and 1 or -1
-            local x = ui3.CanvasPosition.X
-            local offset = ui3.CanvasSize.X.Offset
-            local v772 = not (0 < offset) and 1 or math.max(0.01, ui3.AbsoluteCanvasSize.X / offset)
-            scrollTo((math.floor((x / v772 / v99.step) + 0.5) + v769) * v99.step)
-        elseif a743 == "fit" then
-            v99.forceFit = tonumber(stateKey)
+        elseif a747 == "unmock" then
+            skins.SetMock(nil)
 
             if win.IsOpen then
                 layoutWindow()
@@ -3978,13 +3896,13 @@ function v9.Init(a25)
                     layoutContents()
                 end
 
-                v351.Layout()
+                v353.Layout()
                 win.Refit()
                 v49.Refresh(true)
                 paintSubtitle()
                 win.Title.Text = "SHOP"
                 local setPlus = v49.SetPlus
-                local v774 = a25.MenuManager.Has("Quests")
+                local v761 = a25.MenuManager.Has("Quests")
                     and function()
                         --[[
                           line: 149
@@ -3996,20 +3914,113 @@ function v9.Init(a25)
                         end
                     end
                     or nil
-                setPlus("tickets", v774)
+                setPlus("tickets", v761)
 
-                for _, v776 in v144 do
-                    paintCard(v776)
+                for _, v763 in v144 do
+                    paintCard(v763)
                 end
 
-                if v351 then
-                    v351.Paint()
+                if v353 then
+                    v353.Paint()
+                end
+            end
+        elseif a747 == "state" and type(stateKey) == "string" then
+            local v764 = skins.Mock() or {shop = true, tickets = 35, robux = true}
+            v764.states = v764.states or {}
+            v764.states[stateKey] = a749 ~= "soon" and "open" or "soon"
+            skins.SetMock(v764)
+        elseif a747 == "tickets" and skins.Mock() then
+            local v765 = skins.Mock()
+            v765.tickets = tonumber(stateKey) or 0
+            skins.SetMock(v765)
+        elseif a747 == "contents" and type(stateKey) == "string" then
+            openContents(stateKey)
+        elseif a747 == "closeContents" then
+            closeContents()
+        elseif a747 == "open1" then
+            local v766
+
+            if type(stateKey) ~= "string" then
+                v766 = v144[1] and v144[1].id
+            else
+                v766 = stateKey
+            end
+
+            local v767 = v766 and mainButton(v766)
+
+            if v766 and v767 then
+                task.spawn(openCrate, v766, v767)
+            end
+        elseif a747 == "buy" and type(stateKey) == "string" then
+            task.spawn(buyCrate, stateKey, a749 == true, win.Holder)
+        elseif a747 == "reveal" then
+            local v768
+            local taskSpawn = task.spawn
+            local revealCreator2 = revealCreator
+
+            if type(stateKey) ~= "string" then
+                v768 = "tanqr"
+            else
+                v768 = stateKey
+            end
+
+            taskSpawn(revealCreator2, v768)
+        elseif a747 == "zap" then
+            for _, v772 in v144 do
+                if v772.avatar then
+                    v772.avatar:Zap((tonumber(stateKey)))
+                end
+            end
+        elseif a747 == "revealClose" then
+            CreatorReveal.Close(stateKey == true)
+        elseif a747 == "scroll" then
+            local v773 = stateKey ~= -1 and 1 or -1
+            local x = ui3.CanvasPosition.X
+            local offset = ui3.CanvasSize.X.Offset
+            local v776 = not (0 < offset) and 1 or math.max(0.01, ui3.AbsoluteCanvasSize.X / offset)
+            scrollTo((math.floor((x / v776 / v99.step) + 0.5) + v773) * v99.step)
+        elseif a747 == "fit" then
+            v99.forceFit = tonumber(stateKey)
+
+            if win.IsOpen then
+                layoutWindow()
+
+                if ancestor.Visible then
+                    layoutContents()
+                end
+
+                v353.Layout()
+                win.Refit()
+                v49.Refresh(true)
+                paintSubtitle()
+                win.Title.Text = "SHOP"
+                local setPlus = v49.SetPlus
+                local v778 = a25.MenuManager.Has("Quests")
+                    and function()
+                        --[[
+                          line: 149
+                          upvalues:
+                            a25 (copy, index: 1)
+                        ]]
+                        if a25.MenuManager.Has("Quests") then
+                            a25.MenuManager.Open("Quests")
+                        end
+                    end
+                    or nil
+                setPlus("tickets", v778)
+
+                for _, v780 in v144 do
+                    paintCard(v780)
+                end
+
+                if v353 then
+                    v353.Paint()
                 end
             end
         end
 
-        local v777 = 0
-        viewports = v777
+        local v781 = 0
+        viewports = v781
 
         for _, descendant in win.Root:GetDescendants() do
             if descendant:IsA("ViewportFrame") then
@@ -4019,66 +4030,66 @@ function v9.Init(a25)
 
         local parts = {}
 
-        for _, v782 in v144 do
+        for _, v786 in v144 do
             local stringFormat = string.format
-            local id = v782.id
-            local state = v782.state
-            local text = v782.main.Label.Text
-            local v787
+            local id = v786.id
+            local state = v786.state
+            local text = v786.main.Label.Text
+            local v791
 
-            if not v782.buy3 or not v782.buy3.Instance.Visible then
-                v787 = "no robux"
-                table.insert(parts, stringFormat("%s:%s %s | %s", id, state, text, v787))
+            if not v786.buy3 or not v786.buy3.Instance.Visible then
+                v791 = "no robux"
+                table.insert(parts, stringFormat("%s:%s %s | %s", id, state, text, v791))
             else
-                local v788
+                local v792
 
-                if v782.buy1 then
-                    v788 = v782.buy1.Label.Text
+                if v786.buy1 then
+                    v792 = v786.buy1.Label.Text
                 else
-                    v788 = not v782.robuxMain and "" or v782.robuxMain.Label.Text
+                    v792 = not v786.robuxMain and "" or v786.robuxMain.Label.Text
                 end
 
-                v787 = v788 .. " / " .. v782.buy3.Label.Text
-                table.insert(parts, stringFormat("%s:%s %s | %s", id, state, text, v787))
+                v791 = v792 .. " / " .. v786.buy3.Label.Text
+                table.insert(parts, stringFormat("%s:%s %s | %s", id, state, text, v791))
             end
         end
 
-        local v789 = {open = win.IsOpen, shopOn = skins.ShopOn(), tickets = v49.Tickets.Amount.Label.Text, subtitle = win.Subtitle.Text, cards = table.concat(parts, " || ")}
+        local v793 = {open = win.IsOpen, shopOn = skins.ShopOn(), tickets = v49.Tickets.Amount.Label.Text, subtitle = win.Subtitle.Text, cards = table.concat(parts, " || ")}
 
         if ancestor.Visible then
-            contents = v529
+            contents = v531
             contents = contents or false
         else
             contents = false
         end
 
-        v789.contents = contents
-        v789.preview = v351.Shown() and v351.CrateId() or false
-        v789.contentsTiles = #v543
-        v789.viewports = viewports
-        v789.stepped = stepped
-        v789.playing = crateOpen.IsPlaying()
-        v789.quests = a25.MenuManager.Has("Quests")
-        v789.selected = if guiService.SelectedObject then guiService.SelectedObject:GetFullName() else false
-        v789.carousel = string.format("x %d / %d, step %d, fit %d, arrows %s %s", ui3.CanvasPosition.X, v99.maxX, v99.step, v99.fit, tostring(v104.Visible), (tostring(v105.Visible)))
+        v793.contents = contents
+        v793.preview = v353.Shown() and v353.CrateId() or false
+        v793.contentsTiles = #v545
+        v793.viewports = viewports
+        v793.stepped = stepped
+        v793.playing = crateOpen.IsPlaying()
+        v793.quests = a25.MenuManager.Has("Quests")
+        v793.selected = if guiService.SelectedObject then guiService.SelectedObject:GetFullName() else false
+        v793.carousel = string.format("x %d / %d, step %d, fit %d, arrows %s %s", ui3.CanvasPosition.X, v99.maxX, v99.step, v99.fit, tostring(v104.Visible), (tostring(v105.Visible)))
 
-        return v789
+        return v793
     end
 
-    a25.Debug.crate = function(crate, a791, a792)
+    a25.Debug.crate = function(crate, a795, a796)
         --[[
-          line: 1843
+          line: 1855
           upvalues:
-            v596 (ref,  index: 1)
-            v351 (ref,  index: 2)
+            v598 (ref,  index: 1)
+            v353 (ref,  index: 2)
             skins (copy, index: 3)
             win (copy, index: 4)
             a25 (copy, index: 5)
             openPreview (ref,  index: 6)
         ]]
         if crate == "back" then
-            v596()
-            return v351.State()
+            v598()
+            return v353.State()
         end
 
         if type(crate) == "string" then
@@ -4088,32 +4099,32 @@ function v9.Init(a25)
 
             local skin
 
-            if a791 ~= "select" then
+            if a795 ~= "select" then
                 skin = nil
-            elseif type(a792) ~= "string" then
+            elseif type(a796) ~= "string" then
                 skin = nil
             else
-                skin = a792
+                skin = a796
             end
 
             if win.IsOpen then
-                if not v351.Shown() or v351.CrateId() ~= crate then
+                if not v353.Shown() or v353.CrateId() ~= crate then
                     openPreview(crate, skin)
-                elseif skin and not v351.Select(skin) then
+                elseif skin and not v353.Select(skin) then
                     return "no skin " .. skin .. " in " .. crate
                 end
             else
                 a25.MenuManager.Open("Shop", {crate = crate, skin = skin})
             end
 
-            if a791 == "effect" then
-                local v794 = v351.State()
-                v794.played = v351.PlayEffect()
-                return v794
+            if a795 == "effect" then
+                local v798 = v353.State()
+                v798.played = v353.PlayEffect()
+                return v798
             end
         end
 
-        return v351.State()
+        return v353.State()
     end
 end
 

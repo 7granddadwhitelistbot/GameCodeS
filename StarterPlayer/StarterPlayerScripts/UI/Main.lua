@@ -471,7 +471,7 @@ end
 
 local v80 = {"Notifications", "LobbyHud", "MatchSettings", "RankedSwitch", "SeasonButton", "Hotbar", "ActionHints", "Nameplates", "TouchLayout", "Economy", "Party", "Joining", "DropReveal", "ChatTags", "CustomLobby", "Onboarding", "Moderation", "Overwatch", "CheaterBanned", "WalletHud"}
 local v81 = {"MatchHud", "GunHud", "TabList", "KillFeed", "Decider", "Banners", "Celebration", "Spectate", "LoadoutSwap", "TeamChat"}
-local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "SeasonStart", "RankSkins", "GoldenOffer"}
+local v82 = {"Leaderboards", "CustomLive", "MoveDebug", "TribeHall", "News", "CrateNews", "SeasonStart", "RankSkins", "GoldenOffer"}
 local v83 = {
     Mode = "ModeSelect",
     Ranks = "RankRoad",
@@ -484,6 +484,7 @@ local v83 = {
     CustomHost = "CustomHost",
     Tribe = "Tribe",
     News = "News",
+    CrateNews = "CrateNews",
     Trailer = "SeasonTrailer",
     GoldenOffer = "GoldenOffer",
     Shop = "Crates",

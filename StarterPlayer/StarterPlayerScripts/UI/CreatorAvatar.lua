@@ -1,7 +1,7 @@
 local function onHead(a2, a3)
     --[[
       name: onHead
-      line: 278
+      line: 282
     ]]
     local handle = a2:FindFirstChild("Handle")
 
@@ -204,6 +204,10 @@ local function snapshot(userId)
 
     local v59 = v51 ~= nil
 
+    if not v51 and userId then
+        return nil, nil
+    end
+
     if not v51 then
         local localPlayer = players.LocalPlayer
         local character = localPlayer and localPlayer.Character
@@ -223,7 +227,7 @@ local function snapshot(userId)
         success, v51 = pcall(
             function()
                 --[[
-                  line: 168
+                  line: 172
                   upvalues:
                     character (copy, index: 1)
                 ]]
@@ -329,7 +333,7 @@ local function snapshot(userId)
     pcall(
         function()
             --[[
-              line: 232
+              line: 236
               upvalues:
                 humanoid (copy, index: 1)
             ]]
@@ -362,7 +366,7 @@ end
 function v15.Preload(userId, a88)
     --[[
       name: Preload
-      line: 254
+      line: 258
       upvalues:
         snapshot (copy, index: 1)
         arm (copy, index: 2)
@@ -399,7 +403,7 @@ end
 local function inkOf(descendant, parent: Model)
     --[[
       name: inkOf
-      line: 292
+      line: 296
       upvalues:
         color3 (copy, index: 1)
     ]]
@@ -416,7 +420,7 @@ local function inkOf(descendant, parent: Model)
     pcall(
         function()
             --[[
-              line: 301
+              line: 305
               upvalues:
                 v98 (copy, index: 1)
             ]]
@@ -437,7 +441,7 @@ local v101 = {Torso = "UpperTorso", ["Left Arm"] = "LeftUpperArm", ["Right Arm"]
 local function fit(instance: Instance?, worldPivot, a105)
     --[[
       name: fit
-      line: 316
+      line: 320
     ]]
     local v106 = instance:GetAttribute("Size")
 
@@ -467,7 +471,7 @@ end
 local function boneFor(descendant)
     --[[
       name: boneFor
-      line: 335
+      line: 339
       upvalues:
         replicatedStorage (copy, index: 1)
         v101 (copy, index: 2)
@@ -502,7 +506,7 @@ end
 local function frame(properties)
     --[[
       name: frame
-      line: 353
+      line: 357
     ]]
     local frame = Instance.new("Frame")
     frame.BorderSizePixel = 0
@@ -517,7 +521,7 @@ end
 function v15.new(parent, options)
     --[[
       name: new
-      line: 362
+      line: 366
       upvalues:
         ambient (copy, index: 1)
         lightColor (copy, index: 2)
@@ -555,7 +559,7 @@ function v15.new(parent, options)
     local function vpf(name: string, zIndex: number)
         --[[
           name: vpf
-          line: 368
+          line: 372
           upvalues:
             ambient (copy, index: 1)
             lightColor (copy, index: 2)
@@ -649,7 +653,7 @@ function v15.new(parent, options)
     instance.Changed:Connect(
         function(value: number)
             --[[
-              line: 420
+              line: 424
               upvalues:
                 humanoidRootPart (ref, index: 1)
                 v164 (ref, index: 2)
@@ -663,7 +667,7 @@ function v15.new(parent, options)
     local function build()
         --[[
           name: build
-          line: 426
+          line: 430
           upvalues:
             snapshot (copy, index: 1)
             v134 (copy, index: 2)
@@ -714,7 +718,7 @@ function v15.new(parent, options)
 
         v158._frame = function()
             --[[
-              line: 446
+              line: 450
               upvalues:
                 parent (copy, index: 1)
                 humanoidRootPart2 (copy, index: 2)
@@ -781,7 +785,7 @@ function v15.new(parent, options)
             pcall(
                 function()
                     --[[
-                      line: 491
+                      line: 495
                       upvalues:
                         animator (copy, index: 1)
                         v191 (copy, index: 2)
@@ -797,7 +801,7 @@ function v15.new(parent, options)
             pcall(
                 function()
                     --[[
-                      line: 498
+                      line: 502
                       upvalues:
                         animationId (copy, index: 1)
                         animator (copy, index: 2)
@@ -822,7 +826,7 @@ function v15.new(parent, options)
         task.spawn(
             function()
                 --[[
-                  line: 509
+                  line: 513
                   upvalues:
                     contentProvider (copy, index: 1)
                     parent (copy, index: 2)
@@ -847,7 +851,7 @@ function v15.new(parent, options)
             task.defer(
                 function()
                     --[[
-                      line: 524
+                      line: 528
                       upvalues:
                         driver (copy, index: 1)
                         v158 (copy, index: 2)
@@ -878,7 +882,7 @@ function v15.new(parent, options)
             task.spawn(
                 function()
                     --[[
-                      line: 543
+                      line: 547
                       upvalues:
                         v158 (copy, index: 1)
                         pose (copy, index: 2)
@@ -900,7 +904,7 @@ function v15.new(parent, options)
     local function project(position)
         --[[
           name: project
-          line: 555
+          line: 559
           upvalues:
             frame (copy, index: 1)
             currentCamera (copy, index: 2)
@@ -918,7 +922,7 @@ function v15.new(parent, options)
     local function bolt(vector2: Vector2, vector22: Vector2, a217: number, a218: number, a219)
         --[[
           name: bolt
-          line: 567
+          line: 571
           upvalues:
             frame (copy, index: 1)
             color (copy, index: 2)
@@ -987,7 +991,7 @@ function v15.new(parent, options)
     function v158.Zap(a242, a243, a244)
         --[[
           name: Zap
-          line: 607
+          line: 611
           upvalues:
             v160 (ref,  index: 1)
             v159 (ref,  index: 2)
@@ -1037,7 +1041,7 @@ function v15.new(parent, options)
         task.spawn(
             function()
                 --[[
-                  line: 619
+                  line: 623
                   upvalues:
                     vector2 (copy, index: 1)
                     absoluteSize (copy, index: 2)
@@ -1080,7 +1084,7 @@ function v15.new(parent, options)
             0.05,
             function()
                 --[[
-                  line: 645
+                  line: 649
                   upvalues:
                     v159 (ref,  index: 1)
                     head2 (copy, index: 2)
@@ -1137,7 +1141,7 @@ function v15.new(parent, options)
                             ;(function(descendant)
                                 --[[
                                   name: hide
-                                  line: 660
+                                  line: 664
                                   upvalues:
                                     v261 (copy, index: 1)
                                     inkOf (copy, index: 2)
@@ -1225,7 +1229,7 @@ function v15.new(parent, options)
                     (a243 or 0.3),
                     function()
                         --[[
-                          line: 728
+                          line: 732
                           upvalues:
                             v261 (copy, index: 1)
                             ink (copy, index: 2)
@@ -1244,7 +1248,7 @@ function v15.new(parent, options)
                             pcall(
                                 function()
                                     --[[
-                                      line: 730
+                                      line: 734
                                       upvalues:
                                         v285 (copy, index: 1)
                                     ]]
@@ -1285,7 +1289,7 @@ function v15.new(parent, options)
     function v158.Play(a287, childName: string, options)
         --[[
           name: Play
-          line: 757
+          line: 761
           upvalues:
             v158 (copy, index: 1)
             v134 (copy, index: 2)
@@ -1324,7 +1328,7 @@ function v15.new(parent, options)
         local success, result = pcall(
             function()
                 --[[
-                  line: 779
+                  line: 783
                   upvalues:
                     animator (copy, index: 1)
                     child (copy, index: 2)
@@ -1371,7 +1375,7 @@ function v15.new(parent, options)
             result.Stopped:Once(
                 function()
                     --[[
-                      line: 807
+                      line: 811
                       upvalues:
                         v159 (ref,  index: 1)
                         v165 (ref,  index: 2)
@@ -1392,7 +1396,7 @@ function v15.new(parent, options)
     function v158.Silhouette(a304, a305, a306)
         --[[
           name: Silhouette
-          line: 816
+          line: 820
           upvalues:
             body (copy, index: 1)
         ]]
@@ -1410,7 +1414,7 @@ function v15.new(parent, options)
     function v158.Tip(a308)
         --[[
           name: Tip
-          line: 820
+          line: 824
           upvalues:
             v161 (ref,  index: 1)
             frame (copy, index: 2)
@@ -1453,7 +1457,7 @@ function v15.new(parent, options)
     function v158.Trail(a317, options)
         --[[
           name: Trail
-          line: 848
+          line: 852
           upvalues:
             v161 (ref,  index: 1)
             parent3 (copy, index: 2)
@@ -1505,7 +1509,7 @@ function v15.new(parent, options)
         local function wedge(a341, a342, a343, color, a345)
             --[[
               name: wedge
-              line: 886
+              line: 890
               upvalues:
                 trail (copy, index: 1)
                 v339 (ref,  index: 2)
@@ -1570,7 +1574,7 @@ function v15.new(parent, options)
         task.spawn(
             function()
                 --[[
-                  line: 921
+                  line: 925
                   upvalues:
                     options (copy, index: 1)
                     v319 (copy, index: 2)
@@ -1597,7 +1601,7 @@ function v15.new(parent, options)
                 local function pivot()
                     --[[
                       name: pivot
-                      line: 930
+                      line: 934
                       upvalues:
                         rightShoulder (copy, index: 1)
                         rightUpperArm (copy, index: 2)
@@ -1640,7 +1644,7 @@ function v15.new(parent, options)
                             local function at(alpha: number)
                                 --[[
                                   name: at
-                                  line: 950
+                                  line: 954
                                   upvalues:
                                     v372 (copy, index: 1)
                                     position (ref,  index: 2)
@@ -1723,7 +1727,7 @@ function v15.new(parent, options)
     function v158.Destroy(a397)
         --[[
           name: Destroy
-          line: 998
+          line: 1002
           upvalues:
             v159 (ref,  index: 1)
             v158 (copy, index: 2)
@@ -1743,7 +1747,7 @@ function v15.new(parent, options)
     task.spawn(
         function()
             --[[
-              line: 1008
+              line: 1012
               upvalues:
                 players (copy, index: 1)
                 v159 (ref,  index: 2)

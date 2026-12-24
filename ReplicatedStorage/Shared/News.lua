@@ -1,1 +1,1 @@
-return {CURRENT = "season1-2026-12", SINCE = 1797008400}
+return {CURRENT = "season1-2026-12", SINCE = 1797008400, CRATE = table.freeze({id = "tanqr-2026-12", crate = "tanqr", since = 1798109790})}
