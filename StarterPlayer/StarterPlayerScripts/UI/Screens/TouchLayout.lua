@@ -10,7 +10,7 @@ local v8 = nil
 local function hideChat()
     --[[
       name: hideChat
-      line: 33
+      line: 37
       upvalues:
         v8 (ref,  index: 1)
         textChatService (copy, index: 2)
@@ -25,7 +25,7 @@ local function hideChat()
     pcall(
         function()
             --[[
-              line: 38
+              line: 42
               upvalues:
                 textChatService (copy, index: 1)
                 v10 (copy, index: 2)
@@ -55,7 +55,7 @@ end
 local function restoreChat()
     --[[
       name: restoreChat
-      line: 54
+      line: 58
       upvalues:
         v8 (ref,  index: 1)
         textChatService (copy, index: 2)
@@ -71,7 +71,7 @@ local function restoreChat()
     pcall(
         function()
             --[[
-              line: 60
+              line: 64
               upvalues:
                 textChatService (copy, index: 1)
                 v14 (copy, index: 2)
@@ -95,12 +95,20 @@ local function restoreChat()
     )
 end
 
-local v17 = {{name = "Attack", gui = "CombatTouch", root = "Root", label = "ATTACK"}, {name = "Secondary", gui = "CombatTouch", root = "Root", label = "ALT"}, {name = "Reload", gui = "CombatTouch", root = "Root", label = "RELOAD"}, {name = "Jump", gui = "CharacterTouch", root = "Buttons", label = "JUMP"}, {name = "Slide", gui = "CharacterTouch", root = "Buttons", label = "SLIDE"}, {name = "View", gui = "CharacterTouch", root = "Buttons", label = "1P / 3P"}}
+local v17 = {
+    {name = "Attack", gui = "CombatTouch", root = "Root", label = "ATTACK"},
+    {name = "Secondary", gui = "CombatTouch", root = "Root", label = "ALT"},
+    {name = "Reload", gui = "CombatTouch", root = "Root", label = "RELOAD"},
+    {name = "Jump", gui = "CharacterTouch", root = "Buttons", label = "JUMP"},
+    {name = "Slide", gui = "CharacterTouch", root = "Buttons", label = "SLIDE"},
+    {name = "View", gui = "CharacterTouch", root = "Buttons", label = "1P / 3P"},
+    {name = "Swap", gui = "CombatTouch", root = "Root", label = "SWAP"}
+}
 
 function v7.Init(a18)
     --[[
       name: Init
-      line: 89
+      line: 97
       upvalues:
         players (copy, index: 1)
         v17 (copy, index: 2)
@@ -122,7 +130,7 @@ function v7.Init(a18)
     local function guiOf(a27)
         --[[
           name: guiOf
-          line: 95
+          line: 103
           upvalues:
             playerGui (copy, index: 1)
         ]]
@@ -138,7 +146,7 @@ function v7.Init(a18)
     local function buttonOf(a30)
         --[[
           name: buttonOf
-          line: 99
+          line: 107
           upvalues:
             playerGui (copy, index: 1)
         ]]
@@ -147,11 +155,11 @@ function v7.Init(a18)
         local v33 = v32 and v32:FindFirstChild(a30.root)
         local v34 = v33 and v33:FindFirstChild(a30.name)
 
-        if v34 and v34:IsA("GuiObject") then
-            return v34
+        if not v34 or not v34:IsA("GuiObject") or a30.name == "Swap" and not v34.Visible then
+            return nil
         end
 
-        return nil
+        return v34
     end
 
     local editing = false
@@ -159,7 +167,7 @@ function v7.Init(a18)
     local function savedValue(a37)
         --[[
           name: savedValue
-          line: 108
+          line: 117
           upvalues:
             state (copy, index: 1)
         ]]
@@ -173,32 +181,66 @@ function v7.Init(a18)
         return setting
     end
 
+    local v40 = ""
+
+    local function setHotbar(hotbar)
+        --[[
+          name: setHotbar
+          line: 123
+          upvalues:
+            v40 (ref,  index: 1)
+            a18 (copy, index: 2)
+        ]]
+        if hotbar ~= v40 and a18.Hotbar and a18.Hotbar.SetLayout then
+            v40 = hotbar
+            a18.Hotbar.SetLayout(hotbar)
+        end
+    end
+
     local function applySaved()
         --[[
           name: applySaved
-          line: 113
+          line: 129
           upvalues:
             editing (ref,  index: 1)
-            v17 (copy, index: 2)
-            playerGui (copy, index: 3)
-            state (copy, index: 4)
+            state (copy, index: 2)
+            v40 (ref,  index: 3)
+            a18 (copy, index: 4)
+            v17 (copy, index: 5)
+            playerGui (copy, index: 6)
         ]]
+        local touchHotbar
+
         if editing then
             return
         end
 
-        for _, v42 in v17 do
-            local v43 = playerGui:FindFirstChild(v42.gui)
+        local settings = state.Profile and state.Profile.settings
+        local touchHotbar2 = type(settings) == "table" and settings.touch_Hotbar
 
-            if not v43 or not v43:IsA("ScreenGui") then
-                v43 = nil
+        if type(touchHotbar2) ~= "string" then
+            touchHotbar = ""
+        else
+            touchHotbar = touchHotbar2
+        end
+
+        if touchHotbar ~= v40 and a18.Hotbar and a18.Hotbar.SetLayout then
+            v40 = touchHotbar
+            a18.Hotbar.SetLayout(touchHotbar)
+        end
+
+        for _, v48 in v17 do
+            local v49 = playerGui:FindFirstChild(v48.gui)
+
+            if not v49 or not v49:IsA("ScreenGui") then
+                v49 = nil
             end
 
-            if v43 then
+            if v49 then
                 local setting
-                local name = v42.name
-                local settings = state.Profile and state.Profile.settings
-                local setting2 = type(settings) == "table" and settings["touch_" .. name]
+                local name = v48.name
+                local settings2 = state.Profile and state.Profile.settings
+                local setting2 = type(settings2) == "table" and settings2["touch_" .. name]
 
                 if type(setting2) == "string" then
                     setting = setting2
@@ -206,13 +248,13 @@ function v7.Init(a18)
                     setting = ""
                 end
 
-                local v48 = if setting ~= "" then setting else nil
+                local v54 = if setting ~= "" then setting else nil
 
-                if v43:GetAttribute("Override_" .. v42.name) == v48 then
+                if v49:GetAttribute("Override_" .. v48.name) == v54 then
                     continue
                 end
 
-                v43:SetAttribute("Override_" .. v42.name, v48)
+                v49:SetAttribute("Override_" .. v48.name, v54)
             end
         end
     end
@@ -220,13 +262,13 @@ function v7.Init(a18)
     state.ProfileChanged:Connect(applySaved)
 
     playerGui.ChildAdded:Connect(
-        function(a49)
+        function(a55)
             --[[
-              line: 129
+              line: 146
               upvalues:
                 applySaved (copy, index: 1)
             ]]
-            if a49.Name == "CombatTouch" or a49.Name == "CharacterTouch" then
+            if a55.Name == "CombatTouch" or a55.Name == "CharacterTouch" then
                 task.defer(applySaved)
             end
         end
@@ -235,85 +277,254 @@ function v7.Init(a18)
     task.defer(applySaved)
     local screenGui = nil
     local ui2 = nil
-    local v52 = {}
-    local v53 = {}
-    local v54 = {}
+    local v58 = {}
+    local v59 = {}
+    local v60 = {}
     local name2 = nil
     local ui3 = nil
     local text = ""
-    local v58 = 0
+    local v64 = 0
 
     local function rootSize()
         --[[
           name: rootSize
-          line: 148
+          line: 166
           upvalues:
             ui2 (ref, index: 1)
         ]]
         return ui2.AbsoluteSize
     end
 
-    local function encode(a61, a62)
+    local function encode(a67, a68)
         --[[
           name: encode
-          line: 154
+          line: 172
           upvalues:
             ui2 (ref, index: 1)
         ]]
         local absoluteSize = ui2.AbsoluteSize
-        return string.format("%d,%d,%d", math.floor(((a61.x / absoluteSize.X) * 1000) + 0.5), math.floor(((a61.y / absoluteSize.Y) * 1000) + 0.5), (math.floor(((a61.d / math.max(a62, 1)) * 1000) + 0.5)))
+        return string.format("%d,%d,%d", math.floor(((a67.x / absoluteSize.X) * 1000) + 0.5), math.floor(((a67.y / absoluteSize.Y) * 1000) + 0.5), (math.floor(((a67.d / math.max(a68, 1)) * 1000) + 0.5)))
     end
 
-    local function push(a65)
+    local function encodeHotbar(a71)
+        --[[
+          name: encodeHotbar
+          line: 176
+          upvalues:
+            ui2 (ref, index: 1)
+        ]]
+        local flooredValue = math.floor(((a71.k or 1) * 1000) + 0.5)
+
+        if not a71.home then
+            local absoluteSize = ui2.AbsoluteSize
+            return string.format("%d,%d,%d", math.max(1, (math.floor(((a71.x / absoluteSize.X) * 1000) + 0.5))), math.max(1, (math.floor(((a71.y / absoluteSize.Y) * 1000) + 0.5))), flooredValue)
+        end
+
+        if flooredValue == 1000 then
+            return ""
+        end
+
+        return "0,0," .. flooredValue
+    end
+
+    local function slotCount()
+        --[[
+          name: slotCount
+          line: 185
+          upvalues:
+            state (copy, index: 1)
+        ]]
+        local v75
+        local loadout = state.Profile and state.Profile.loadout
+        local items = type(loadout) == "table" and loadout.items
+
+        if type(items) ~= "table" then
+            v75 = 4
+        else
+            v75 = #items
+        end
+
+        return (math.clamp(v75, 4, 6))
+    end
+
+    local function hotbarPx(a79)
+        --[[
+          name: hotbarPx
+          line: 190
+          upvalues:
+            a18 (copy, index: 1)
+            state (copy, index: 2)
+            ui (copy, index: 3)
+        ]]
+        local v80
+
+        if a18.HotbarSize then
+            local v81
+            local hotbarSize = a18.HotbarSize
+            local loadout = state.Profile and state.Profile.loadout
+            local items = type(loadout) == "table" and loadout.items
+
+            if type(items) ~= "table" then
+                v81 = 4
+            else
+                v81 = #items
+            end
+
+            v80 = hotbarSize(a79, (math.clamp(v81, 4, 6)))
+        else
+            v80 = Vector2.new(322, 88) * a79
+        end
+
+        return v80 * ui.Scale
+    end
+
+    local function homeHotbar(k)
+        --[[
+          name: homeHotbar
+          line: 194
+          upvalues:
+            ui2 (ref,  index: 1)
+            a18 (copy, index: 2)
+            state (copy, index: 3)
+            ui (copy, index: 4)
+        ]]
+        local v87
+        local absoluteSize = ui2.AbsoluteSize
+
+        if a18.HotbarSize then
+            local v89
+            local hotbarSize = a18.HotbarSize
+            local loadout = state.Profile and state.Profile.loadout
+            local items = type(loadout) == "table" and loadout.items
+
+            if type(items) ~= "table" then
+                v89 = 4
+            else
+                v89 = #items
+            end
+
+            v87 = hotbarSize(k, (math.clamp(v89, 4, 6)))
+        else
+            v87 = Vector2.new(322, 88) * k
+        end
+
+        local v93 = v87 * ui.Scale
+        local v94 = {home = true, x = absoluteSize.X / 2}
+        local y = absoluteSize.Y
+        local v96 = ui.Compact and 8 or 18
+        v94.y = y - (v96 * ui.Scale) - (v93.Y / 2)
+        v94.d = v93.X
+        v94.h = v93.Y
+        v94.k = k
+
+        return v94
+    end
+
+    local function readHotbar(a98)
+        --[[
+          name: readHotbar
+          line: 198
+          upvalues:
+            a18 (copy, index: 1)
+            ui2 (ref,  index: 2)
+            state (copy, index: 3)
+            ui (copy, index: 4)
+            v59 (copy, index: 5)
+            homeHotbar (copy, index: 6)
+        ]]
+        local v99 = if a18.Hotbar and a18.Hotbar.ParseLayout then a18.Hotbar.ParseLayout(a98) else nil
+
+        if v99 and v99.free then
+            local v100
+            local absoluteSize = ui2.AbsoluteSize
+            local k = v99.k
+
+            if a18.HotbarSize then
+                local v103
+                local hotbarSize = a18.HotbarSize
+                local loadout = state.Profile and state.Profile.loadout
+                local items = type(loadout) == "table" and loadout.items
+
+                if type(items) ~= "table" then
+                    v103 = 4
+                else
+                    v103 = #items
+                end
+
+                v100 = hotbarSize(k, (math.clamp(v103, 4, 6)))
+            else
+                v100 = Vector2.new(322, 88) * k
+            end
+
+            local v107 = v100 * ui.Scale
+            v59.Hotbar = {home = false, x = v99.x * absoluteSize.X, y = v99.y * absoluteSize.Y, d = v107.X, h = v107.Y, k = v99.k}
+
+            return
+        end
+
+        local v108 = not v99 and 1 or v99.k
+        v59.Hotbar = homeHotbar(v108)
+    end
+
+    local function push(a110)
         --[[
           name: push
-          line: 158
+          line: 207
           upvalues:
-            v53 (copy, index: 1)
-            v17 (copy, index: 2)
-            playerGui (copy, index: 3)
-            encode (copy, index: 4)
+            v59 (copy, index: 1)
+            encodeHotbar (copy, index: 2)
+            v40 (ref,  index: 3)
+            a18 (copy, index: 4)
+            v17 (copy, index: 5)
+            playerGui (copy, index: 6)
+            buttonOf (copy, index: 7)
+            encode (copy, index: 8)
         ]]
-        local v66 = v53[a65]
+        local v111 = v59[a110]
 
-        for _, v68 in v17 do
-            if v68.name == a65 then
-                local v69 = playerGui:FindFirstChild(v68.gui)
+        if a110 == "Hotbar" then
+            if v111 then
+                local v112 = encodeHotbar(v111)
 
-                if not v69 or not v69:IsA("ScreenGui") then
-                    v69 = nil
+                if v112 ~= v40 and a18.Hotbar and a18.Hotbar.SetLayout then
+                    v40 = v112
+                    a18.Hotbar.SetLayout(v112)
+                end
+            end
+
+            return
+        end
+
+        for _, v114 in v17 do
+            if v114.name == a110 then
+                local v115 = playerGui:FindFirstChild(v114.gui)
+
+                if not v115 or not v115:IsA("ScreenGui") then
+                    v115 = nil
                 end
 
-                local v70 = playerGui:FindFirstChild(v68.gui)
+                local v116 = buttonOf(v114)
 
-                if not v70 or not v70:IsA("ScreenGui") then
-                    v70 = nil
-                end
-
-                local v71 = v70 and v70:FindFirstChild(v68.root)
-                local v72 = v71 and v71:FindFirstChild(v68.name)
-                local v73 = if v72 and v72:IsA("GuiObject") then v72 else nil
-
-                if not v69 then
+                if not v115 then
                     continue
                 end
 
-                if not v73 then
+                if not v116 then
                     continue
                 end
 
-                if not v66 then
+                if not v111 then
                     continue
                 end
 
-                local v74 = v73:GetAttribute("DefaultSize")
-                local v75 = "Override_" .. a65
+                local v117 = v116:GetAttribute("DefaultSize")
+                local v118 = "Override_" .. a110
 
-                if type(v74) ~= "number" then
-                    v74 = v66.d
+                if type(v117) ~= "number" then
+                    v117 = v111.d
                 end
 
-                v69:SetAttribute(v75, encode(v66, v74))
+                v115:SetAttribute(v118, encode(v111, v117))
             end
         end
     end
@@ -321,118 +532,258 @@ function v7.Init(a18)
     local function readLive()
         --[[
           name: readLive
-          line: 172
+          line: 227
           upvalues:
             ui2 (ref,  index: 1)
             v17 (copy, index: 2)
-            playerGui (copy, index: 3)
-            v53 (copy, index: 4)
+            buttonOf (copy, index: 3)
+            v59 (copy, index: 4)
         ]]
         local ui = ui2
 
-        for _, v79 in v17 do
-            local v80 = playerGui:FindFirstChild(v79.gui)
+        for _, v122 in v17 do
+            local v123 = buttonOf(v122)
 
-            if not v80 or not v80:IsA("ScreenGui") then
-                v80 = nil
-            end
-
-            local v81 = v80 and v80:FindFirstChild(v79.root)
-            local v82 = v81 and v81:FindFirstChild(v79.name)
-            local v83 = if v82 and v82:IsA("GuiObject") then v82 else nil
-
-            if v83 and 4 < v83.AbsoluteSize.X then
-                local v84 = v83.AbsolutePosition + (v83.AbsoluteSize / 2) - ui.AbsolutePosition
-                v53[v79.name] = {x = v84.X, y = v84.Y, d = v83.AbsoluteSize.X}
+            if v123 and 4 < v123.AbsoluteSize.X then
+                local v124 = v123.AbsolutePosition + (v123.AbsoluteSize / 2) - ui.AbsolutePosition
+                v59[v122.name] = {x = v124.X, y = v124.Y, d = v123.AbsoluteSize.X}
+            elseif not v123 then
+                v59[v122.name] = nil
             end
         end
     end
 
     local ui4 = nil
-    local v86 = 0
+    local v126 = 0
 
-    local function hotbarRect()
+    local function stripRect(a128: boolean)
         --[[
-          name: hotbarRect
-          line: 185
+          name: stripRect
+          line: 243
           upvalues:
             ui2 (ref,  index: 1)
             a18 (copy, index: 2)
             ui (copy, index: 3)
+            v59 (copy, index: 4)
         ]]
         local absoluteSize = ui2.AbsoluteSize
-        local v89 = not a18.HotbarWidth and 404 or a18.HotbarWidth()
-        local x = v89 * ui.Scale + 16
-        local v91 = not a18.HotbarTop and 84 or a18.HotbarTop()
-        local y = (v91 + 58) * ui.Scale
+        local v130 = not a18.HotbarWidth and 404 or a18.HotbarWidth()
+        local x = v130 * ui.Scale + 16
+        local v132 = 0
+
+        if a128 then
+            local hotbar = v59.Hotbar
+
+            if hotbar and hotbar.home then
+                v132 = (absoluteSize.Y - (hotbar.y - ((hotbar.h or 0) / 2))) / ui.Scale
+            else
+                v132 = not a18.HotbarTop and 84 or a18.HotbarTop()
+            end
+
+            local v134 = if hotbar and hotbar.home then hotbar.d else 0
+            x = math.max(x, v134 + 16)
+        end
+
+        local y = (v132 + 58) * ui.Scale
 
         return Vector2.new((absoluteSize.X / 2) - (x / 2), absoluteSize.Y - y), Vector2.new(x, y)
     end
 
-    local function hitsBox(a94, a95, a96)
+    local function hotbarRect()
         --[[
-          name: hitsBox
-          line: 191
+          name: hotbarRect
+          line: 255
+          upvalues:
+            v59 (copy, index: 1)
+            stripRect (copy, index: 2)
         ]]
-        local x = math.clamp(a94.x, a95.X, a95.X + a96.X)
-        local y = math.clamp(a94.y, a95.Y, a95.Y + a96.Y)
-
-        return (Vector2.new(x, y) - Vector2.new(a94.x, a94.y)).Magnitude < a94.d / 2
+        local hotbar = v59.Hotbar
+        return stripRect(((hotbar == nil) or (hotbar.home == true)))
     end
 
-    local function valid(a100, a101)
+    local function boxesHit(vector2: Vector2, vector22: Vector2, a141, a142)
         --[[
-          name: valid
-          line: 196
+          name: boxesHit
+          line: 259
+        ]]
+        return vector2.X < a141.X + a142.X
+            and a141.X < vector2.X + vector22.X
+            and vector2.Y < a141.Y + a142.Y
+            and (a141.Y < vector2.Y + vector22.Y)
+    end
+
+    local function hitsBox(a144, a145, a146)
+        --[[
+          name: hitsBox
+          line: 262
+        ]]
+        local x = math.clamp(a144.x, a145.X, a145.X + a146.X)
+        local y = math.clamp(a144.y, a145.Y, a145.Y + a146.Y)
+
+        return (Vector2.new(x, y) - Vector2.new(a144.x, a144.y)).Magnitude < a144.d / 2
+    end
+
+    local function validHotbar(a150)
+        --[[
+          name: validHotbar
+          line: 268
           upvalues:
             ui2 (ref,  index: 1)
             ui4 (ref,  index: 2)
-            hitsBox (copy, index: 3)
-            hotbarRect (copy, index: 4)
-            guiService (copy, index: 5)
-            v86 (ref,  index: 6)
-            v53 (copy, index: 7)
-            v52 (copy, index: 8)
+            guiService (copy, index: 3)
+            v126 (ref,  index: 4)
+            ui (copy, index: 5)
+            a18 (copy, index: 6)
+            v59 (copy, index: 7)
+            v58 (copy, index: 8)
+            hitsBox (copy, index: 9)
+            boxesHit (copy, index: 10)
         ]]
         local absoluteSize = ui2.AbsoluteSize
-        local v103 = a101.d / 2
+        local vector2 = Vector2.new(a150.d, (a150.h or a150.d))
+        local vector22 = Vector2.new(a150.x, a150.y) - vector2 / 2
 
-        if not (a101.x - v103 < 0) and not (a101.y - v103 < 0) then
-            local v104 = a101.x + v103
+        if not (vector22.X < 0) and not (vector22.Y < 0) then
+            local v154 = vector22.X + vector2.X
 
-            if not (absoluteSize.X < v104) then
-                local v105 = a101.y + v103
+            if not (absoluteSize.X < v154) then
+                local v155 = vector22.Y + vector2.Y
 
-                if not (absoluteSize.Y < v105) then
-                    local ui = ui4
+                if not (absoluteSize.Y < v155) then
+                    local ui3 = ui4
 
-                    if ui
+                    if ui3
                         and ui2
-                        and hitsBox(a101, ui.AbsolutePosition - ui2.AbsolutePosition, ui.AbsoluteSize)
+                        and boxesHit(vector22, vector2, ui3.AbsolutePosition - ui2.AbsolutePosition, ui3.AbsoluteSize)
                     then
-                        return false
-                    end
-
-                    local vector2, v108 = hotbarRect()
-
-                    if hitsBox(a101, vector2, v108) then
                         return false
                     end
 
                     local topbarInset = guiService.TopbarInset
-                    v86 = math.max(v86, topbarInset.Min.X)
+                    v126 = math.max(v126, topbarInset.Min.X)
 
                     if 0 < topbarInset.Height
-                        and hitsBox(a101, Vector2.zero, Vector2.new(v86, topbarInset.Max.Y))
+                        and boxesHit(vector22, vector2, Vector2.zero, (Vector2.new(v126, topbarInset.Max.Y)))
                     then
                         return false
                     end
 
-                    for v110, v111 in v53 do
-                        if v110 ~= a100
-                            and v52[v110]
-                            and v52[v110].frame.Visible
-                            and (Vector2.new(a101.x, a101.y) - Vector2.new(v111.x, v111.y)).Magnitude < (v103 + (v111.d / 2)) + 6
+                    if a150.home then
+                        vector22 -= Vector2.new(8, 58 * ui.Scale)
+                        vector2 += Vector2.new(16, 58 * ui.Scale)
+                    else
+                        local absoluteSize2 = ui2.AbsoluteSize
+                        local v159 = not a18.HotbarWidth and 404 or a18.HotbarWidth()
+                        local x = v159 * ui.Scale + 16
+                        local y = 58 * ui.Scale
+
+                        if boxesHit(vector22, vector2, Vector2.new((absoluteSize2.X / 2) - (x / 2), absoluteSize2.Y - y), (Vector2.new(x, y))) then
+                            return false
+                        end
+                    end
+
+                    for v162, v163 in v59 do
+                        if v162 ~= "Hotbar" then
+                            if not v58[v162] then
+                                continue
+                            end
+
+                            if not v58[v162].frame.Visible then
+                                continue
+                            end
+
+                            local v164 = {x = v163.x, y = v163.y}
+                            local d = v163.d
+                            local v166 = a150.home and 0 or 12
+                            v164.d = d + v166
+
+                            if not hitsBox(v164, vector22, vector2) then
+                                continue
+                            end
+
+                            return false
+                        end
+                    end
+
+                    return true
+                end
+            end
+        end
+
+        return false
+    end
+
+    local function valid(a168, a169)
+        --[[
+          name: valid
+          line: 301
+          upvalues:
+            validHotbar (copy, index: 1)
+            ui2 (ref,  index: 2)
+            ui4 (ref,  index: 3)
+            hitsBox (copy, index: 4)
+            v59 (copy, index: 5)
+            stripRect (copy, index: 6)
+            guiService (copy, index: 7)
+            v126 (ref,  index: 8)
+            v58 (copy, index: 9)
+        ]]
+        if a168 == "Hotbar" then
+            return (validHotbar(a169))
+        end
+
+        local absoluteSize = ui2.AbsoluteSize
+        local v171 = a169.d / 2
+
+        if not (a169.x - v171 < 0) and not (a169.y - v171 < 0) then
+            local v172 = a169.x + v171
+
+            if not (absoluteSize.X < v172) then
+                local v173 = a169.y + v171
+
+                if not (absoluteSize.Y < v173) then
+                    local ui = ui4
+
+                    if ui
+                        and ui2
+                        and hitsBox(a169, ui.AbsolutePosition - ui2.AbsolutePosition, ui.AbsoluteSize)
+                    then
+                        return false
+                    end
+
+                    local hotbar = v59.Hotbar
+                    local v176 = hotbar == nil or hotbar.home == true
+                    local vector2, v178 = stripRect(v176)
+
+                    if hitsBox(a169, vector2, v178) then
+                        return false
+                    end
+
+                    local topbarInset = guiService.TopbarInset
+                    v126 = math.max(v126, topbarInset.Min.X)
+
+                    if 0 < topbarInset.Height
+                        and hitsBox(a169, Vector2.zero, Vector2.new(v126, topbarInset.Max.Y))
+                    then
+                        return false
+                    end
+
+                    local hotbar2 = v59.Hotbar
+
+                    if hotbar2 and not hotbar2.home then
+                        local vector22 = Vector2.new(hotbar2.d, (hotbar2.h or hotbar2.d))
+
+                        if hitsBox({x = a169.x, y = a169.y, d = a169.d + 12}, Vector2.new(hotbar2.x, hotbar2.y) - (vector22 / 2), vector22) then
+                            return false
+                        end
+                    end
+
+                    for v182, v183 in v59 do
+                        if v182 ~= a168
+                            and v182 ~= "Hotbar"
+                            and v58[v182]
+                            and v58[v182].frame.Visible
+                            and (Vector2.new(a169.x, a169.y) - Vector2.new(v183.x, v183.y)).Magnitude < (v171 + (v183.d / 2)) + 6
                         then
                             return false
                         end
@@ -446,233 +797,324 @@ function v7.Init(a18)
         return false
     end
 
-    local function clampInside(a113)
+    local function clampInside(a185)
         --[[
           name: clampInside
-          line: 228
+          line: 343
           upvalues:
             ui2 (ref, index: 1)
         ]]
         local absoluteSize = ui2.AbsoluteSize
-        local minValue = a113.d / 2
+        local minValue = a185.d / 2
 
-        return {x = math.clamp(a113.x, minValue, absoluteSize.X - minValue), y = math.clamp(a113.y, minValue, absoluteSize.Y - minValue), d = a113.d}
+        return {x = math.clamp(a185.x, minValue, absoluteSize.X - minValue), y = math.clamp(a185.y, minValue, absoluteSize.Y - minValue), d = a185.d}
     end
 
-    local function snap(a117)
+    local function hotbarAt(x, y, k)
+        --[[
+          name: hotbarAt
+          line: 349
+          upvalues:
+            homeHotbar (copy, index: 1)
+            ui2 (ref,  index: 2)
+        ]]
+        local v192 = homeHotbar(k)
+
+        if (Vector2.new(x, y) - Vector2.new(v192.x, v192.y)).Magnitude < 30 then
+            return v192
+        end
+
+        local absoluteSize = ui2.AbsoluteSize
+        local v194 = v192.d / 2
+        local v195 = (v192.h or 0) / 2
+
+        return {home = false, x = math.clamp(x, math.min(v194, absoluteSize.X / 2), (math.max(absoluteSize.X - v194, absoluteSize.X / 2))), y = math.clamp(y, math.min(v195, absoluteSize.Y / 2), (math.max(absoluteSize.Y - v195, absoluteSize.Y / 2))), d = v192.d, h = v192.h, k = k}
+    end
+
+    local function snap(a197)
         --[[
           name: snap
-          line: 233
+          line: 362
         ]]
-        return math.floor((a117 / 8) + 0.5) * 8
+        return math.floor((a197 / 8) + 0.5) * 8
     end
 
     local function paintHandles()
         --[[
           name: paintHandles
-          line: 237
+          line: 366
           upvalues:
-            v52 (copy, index: 1)
-            v53 (copy, index: 2)
-            name2 (ref,  index: 3)
-            colors (copy, index: 4)
-            ui3 (ref,  index: 5)
-            v58 (ref,  index: 6)
-            text (ref,  index: 7)
+            v58 (copy, index: 1)
+            v59 (copy, index: 2)
+            state (copy, index: 3)
+            name2 (ref,  index: 4)
+            colors (copy, index: 5)
+            ui3 (ref,  index: 6)
+            v64 (ref,  index: 7)
+            text (ref,  index: 8)
         ]]
-        for v119, v120 in v52 do
-            local v121 = v53[v119]
-            v120.frame.Visible = v121 ~= nil
+        local _
 
-            if v121 then
-                v120.frame.Position = UDim2.fromOffset(v121.x, v121.y)
-                v120.frame.Size = UDim2.fromOffset(v121.d, v121.d)
+        for v200, v201 in v58 do
+            local v202 = v59[v200]
+            v201.frame.Visible = v202 ~= nil
+
+            if v202 then
+                v201.frame.Position = UDim2.fromOffset(v202.x, v202.y)
+                v201.frame.Size = UDim2.fromOffset(v202.d, (v202.h or v202.d))
+
+                if v201.slots then
+                    local v203
+                    local loadout = state.Profile and state.Profile.loadout
+                    local items = type(loadout) == "table" and loadout.items
+
+                    if type(items) == "table" then
+                        v203 = #items
+                    else
+                        v203 = 4
+                    end
+
+                    local v206 = math.max(math.clamp(v203, 4, 6), 1)
+                    local v207 = (v202.h or 0) * 76 / 88
+
+                    for v208, slot in v201.slots do
+                        local v210
+                        slot.Visible = v208 <= v206
+                        slot.Size = UDim2.fromOffset(v207, v207)
+                        local udim2FromOffset = UDim2.fromOffset
+                        local v212 = v208 - 1
+
+                        if 1 < v206 then
+                            v210 = (v202.d - v207) / (v206 - 1)
+                        else
+                            v210 = 0
+                        end
+
+                        slot.Position = udim2FromOffset(v212 * v210, (v202.h or 0) - v207)
+                    end
+                end
             end
 
-            local visible = v119 == name2
-            v120.stroke.Color = if visible then colors.Accent else colors.Text
-            v120.stroke.Transparency = visible and 0 or 0.35
-            v120.stroke.Thickness = visible and 3 or 2
-            v120.knob.Visible = visible
-            v120.frame.BackgroundTransparency = visible and 0.8 or 0.9
+            local visible = v200 == name2
+            v201.stroke.Color = if visible then colors.Accent else colors.Text
+            v201.stroke.Transparency = visible and 0 or 0.35
+            v201.stroke.Thickness = visible and 3 or 2
+            v201.knob.Visible = visible
+            v201.frame.BackgroundTransparency = visible and 0.8 or 0.9
         end
 
         if ui3 then
-            local v123 = name2 and v53[name2]
+            local v214 = name2 and v59[name2]
 
-            if os.clock() < v58 then
+            if os.clock() < v64 then
                 ui3.Text = text
                 ui3.TextColor3 = colors.Danger
 
                 return
             end
 
-            ui3.Text = not v123 and "TAP A BUTTON"
-                or string.format("%s  ·  %d", v52[name2].spec.label, (math.floor(v123.d)))
-            ui3.TextColor3 = if v123 then colors.Text else colors.TextDim
+            ui3.Text = not v214 and "TAP A BUTTON"
+                or (if v214.k then string.format("%s  ·  %d%%", v58[name2].spec.label, (math.floor((v214.k * 100) + 0.5))) else string.format("%s  ·  %d", v58[name2].spec.label, (math.floor(v214.d))))
+            ui3.TextColor3 = if v214 then colors.Text else colors.TextDim
         end
     end
 
-    local function flash(a125)
+    local function flash(a216)
         --[[
           name: flash
-          line: 264
+          line: 402
           upvalues:
             text (ref,  index: 1)
-            v58 (ref,  index: 2)
+            v64 (ref,  index: 2)
             paintHandles (copy, index: 3)
         ]]
-        local v126 = os.clock() + 1.2
-        text = a125
-        v58 = v126
+        local v217 = os.clock() + 1.2
+        text = a216
+        v64 = v217
         paintHandles()
     end
 
-    local function tryMove(a128, a129)
+    local function tryMove(a219, a220)
         --[[
           name: tryMove
-          line: 269
+          line: 407
           upvalues:
-            clampInside (copy, index: 1)
-            valid (copy, index: 2)
-            text (ref,  index: 3)
-            v58 (ref,  index: 4)
-            paintHandles (copy, index: 5)
-            v53 (copy, index: 6)
-            push (copy, index: 7)
-        ]]
-        a129 = clampInside({x = math.floor((a129.x / 8) + 0.5) * 8, y = math.floor((a129.y / 8) + 0.5) * 8, d = a129.d})
-
-        if valid(a128, a129) then
-            v53[a128] = a129
-            push(a128)
-            v58 = 0
-            paintHandles()
-
-            return true
-        end
-
-        local v130 = os.clock() + 1.2
-        text = "TOO CLOSE"
-        v58 = v130
-        paintHandles()
-
-        return false
-    end
-
-    local function tryResize(a132, a133)
-        --[[
-          name: tryResize
-          line: 281
-          upvalues:
-            v53 (copy, index: 1)
+            hotbarAt (copy, index: 1)
             clampInside (copy, index: 2)
             valid (copy, index: 3)
             text (ref,  index: 4)
-            v58 (ref,  index: 5)
+            v64 (ref,  index: 5)
             paintHandles (copy, index: 6)
-            push (copy, index: 7)
+            v59 (copy, index: 7)
+            push (copy, index: 8)
         ]]
-        local v134 = v53[a132]
-        if not v134 then
+        local v221 = if a219 == "Hotbar" then hotbarAt(math.floor((a220.x / 8) + 0.5) * 8, math.floor((a220.y / 8) + 0.5) * 8, (a220.k
+            or 1)) else clampInside({x = math.floor((a220.x / 8) + 0.5) * 8, y = math.floor((a220.y / 8) + 0.5) * 8, d = a220.d})
+
+        if not valid(a219, v221) then
+            local v222 = os.clock() + 1.2
+            text = "TOO CLOSE"
+            v64 = v222
+            paintHandles()
+
             return false
         end
 
-        local d = math.clamp(math.floor((a133 / 4) + 0.5) * 4, 52, 170)
-        local v136 = clampInside({x = v134.x, y = v134.y, d = d})
-
-        if valid(a132, v136) then
-            v53[a132] = v136
-            push(a132)
-            paintHandles()
-
-            return true
-        end
-
-        local v137 = os.clock() + 1.2
-        text = "NO ROOM"
-        v58 = v137
+        v59[a219] = v221
+        push(a219)
+        v64 = 0
         paintHandles()
 
-        return false
+        return true
     end
 
-    local v138 = nil
+    local function tryResize(a224, a225)
+        --[[
+          name: tryResize
+          line: 419
+          upvalues:
+            v59 (copy, index: 1)
+            a18 (copy, index: 2)
+            state (copy, index: 3)
+            ui (copy, index: 4)
+            homeHotbar (copy, index: 5)
+            hotbarAt (copy, index: 6)
+            clampInside (copy, index: 7)
+            valid (copy, index: 8)
+            text (ref,  index: 9)
+            v64 (ref,  index: 10)
+            paintHandles (copy, index: 11)
+            push (copy, index: 12)
+        ]]
+        local v226
+        local v227 = v59[a224]
+        if not v227 then
+            return false
+        end
 
-    local function pointerOf(a140)
+        if a224 ~= "Hotbar" then
+            v226 = clampInside({x = v227.x, y = v227.y, d = math.clamp(math.floor((a225 / 4) + 0.5) * 4, 52, 170)})
+        else
+            local v228
+
+            if a18.HotbarSize then
+                local v229
+                local hotbarSize = a18.HotbarSize
+                local loadout = state.Profile and state.Profile.loadout
+                local items = type(loadout) == "table" and loadout.items
+
+                if type(items) ~= "table" then
+                    v229 = 4
+                else
+                    v229 = #items
+                end
+
+                v228 = hotbarSize(1, (math.clamp(v229, 4, 6)))
+            else
+                v228 = Vector2.new(322, 88) * 1
+            end
+
+            local clampedValue = math.clamp(math.floor(((a225 / (v228 * ui.Scale).X) * 20) + 0.5) / 20, 0.6, 1.5)
+
+            if v227.home then
+                v226 = homeHotbar(clampedValue)
+            else
+                v226 = hotbarAt(v227.x, v227.y, clampedValue)
+            end
+        end
+
+        if not valid(a224, v226) then
+            local v234 = os.clock() + 1.2
+            text = "NO ROOM"
+            v64 = v234
+            paintHandles()
+
+            return false
+        end
+
+        v59[a224] = v226
+        push(a224)
+        paintHandles()
+
+        return true
+    end
+
+    local v235 = nil
+
+    local function pointerOf(a237)
         --[[
           name: pointerOf
-          line: 300
+          line: 443
           upvalues:
             ui2 (ref,  index: 1)
             ui (copy, index: 2)
         ]]
         local ui3 = ui2
 
-        if a140.UserInputType == Enum.UserInputType.Touch then
-            return Vector2.new(a140.Position.X, a140.Position.Y) - ui3.AbsolutePosition
+        if a237.UserInputType == Enum.UserInputType.Touch then
+            return Vector2.new(a237.Position.X, a237.Position.Y) - ui3.AbsolutePosition
         end
 
         return ui.PointerAbs() - ui3.AbsolutePosition
     end
 
-    local function hideOthers(a143)
+    local function hideOthers(a240)
         --[[
           name: hideOthers
-          line: 309
+          line: 452
           upvalues:
             a18 (copy, index: 1)
             v8 (ref,  index: 2)
             textChatService (copy, index: 3)
             starterGui (copy, index: 4)
         ]]
-        a18.SetHudHidden("TouchEditor", a143)
+        a18.SetHudHidden("TouchEditor", a240)
 
         if a18.TopbarSettings and a18.TopbarSettings.SetHidden then
-            a18.TopbarSettings.SetHidden("TouchEditor", a143)
+            a18.TopbarSettings.SetHidden("TouchEditor", a240)
         end
 
-        if a143 then
+        if a240 then
             if v8 then
                 return
             end
 
-            local v144 = {}
+            local v241 = {}
 
             pcall(
                 function()
                     --[[
-                      line: 38
+                      line: 42
                       upvalues:
                         textChatService (copy, index: 1)
-                        v144 (copy, index: 2)
+                        v241 (copy, index: 2)
                         starterGui (copy, index: 3)
                     ]]
                     local chatWindowConfiguration = textChatService:FindFirstChildOfClass("ChatWindowConfiguration")
                     local chatInputBarConfiguration = textChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 
                     if chatWindowConfiguration then
-                        v144.window = chatWindowConfiguration.Enabled
+                        v241.window = chatWindowConfiguration.Enabled
                         chatWindowConfiguration.Enabled = false
                     end
 
                     if chatInputBarConfiguration then
-                        v144.bar = chatInputBarConfiguration.Enabled
+                        v241.bar = chatInputBarConfiguration.Enabled
                         chatInputBarConfiguration.Enabled = false
                     end
 
-                    v144.core = starterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
+                    v241.core = starterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
                     starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
                 end
             )
 
-            v8 = v144
+            v8 = v241
 
             return
         end
 
-        local v147 = v8
-        if not v147 then
+        local v244 = v8
+        if not v244 then
             return
         end
 
@@ -681,36 +1123,36 @@ function v7.Init(a18)
         pcall(
             function()
                 --[[
-                  line: 60
+                  line: 64
                   upvalues:
                     textChatService (copy, index: 1)
-                    v147 (copy, index: 2)
+                    v244 (copy, index: 2)
                     starterGui (copy, index: 3)
                 ]]
                 local chatWindowConfiguration = textChatService:FindFirstChildOfClass("ChatWindowConfiguration")
                 local chatInputBarConfiguration = textChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 
-                if chatWindowConfiguration and v147.window ~= nil then
-                    chatWindowConfiguration.Enabled = v147.window
+                if chatWindowConfiguration and v244.window ~= nil then
+                    chatWindowConfiguration.Enabled = v244.window
                 end
 
-                if chatInputBarConfiguration and v147.bar ~= nil then
-                    chatInputBarConfiguration.Enabled = v147.bar
+                if chatInputBarConfiguration and v244.bar ~= nil then
+                    chatInputBarConfiguration.Enabled = v244.bar
                 end
 
-                if v147.core ~= nil then
-                    starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, v147.core)
+                if v244.core ~= nil then
+                    starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, v244.core)
                 end
             end
         )
     end
 
-    local v150 = nil
+    local v247 = nil
 
     local function build()
         --[[
           name: build
-          line: 322
+          line: 465
           upvalues:
             playerGui (copy, index: 1)
             screenGui (ref,  index: 2)
@@ -722,21 +1164,24 @@ function v7.Init(a18)
             fonts (copy, index: 8)
             runService (copy, index: 9)
             editing (ref,  index: 10)
-            hotbarRect (copy, index: 11)
-            v17 (copy, index: 12)
-            theme (copy, index: 13)
-            v52 (copy, index: 14)
-            v138 (ref,  index: 15)
-            v53 (copy, index: 16)
+            v59 (copy, index: 11)
+            stripRect (copy, index: 12)
+            v17 (copy, index: 13)
+            theme (copy, index: 14)
+            v58 (copy, index: 15)
+            v235 (ref,  index: 16)
             a18 (copy, index: 17)
             ui4 (ref,  index: 18)
             guiService (copy, index: 19)
             ui3 (ref,  index: 20)
-            tryResize (copy, index: 21)
-            readLive (copy, index: 22)
-            v150 (ref,  index: 23)
-            userInputService (copy, index: 24)
-            tryMove (copy, index: 25)
+            state (copy, index: 21)
+            tryResize (copy, index: 22)
+            v40 (ref,  index: 23)
+            readHotbar (copy, index: 24)
+            readLive (copy, index: 25)
+            v247 (ref,  index: 26)
+            userInputService (copy, index: 27)
+            tryMove (copy, index: 28)
         ]]
         local trTouchEditor = Instance.new("ScreenGui")
         trTouchEditor.Name = "TR_TouchEditor"
@@ -760,7 +1205,7 @@ function v7.Init(a18)
         parent.Activated:Connect(
             function()
                 --[[
-                  line: 349
+                  line: 492
                   upvalues:
                     name2 (ref,  index: 1)
                     paintHandles (copy, index: 2)
@@ -771,41 +1216,92 @@ function v7.Init(a18)
         )
 
         local parent3 = ui.new("Frame", {Name = "HotbarZone", BackgroundColor3 = colors.Text, BackgroundTransparency = 0.9, ZIndex = 2, ui.Corner(10), (ui.Stroke(colors.Text, 1, 0.7)), Parent = parent})
-        ui.new("TextLabel", {Text = "HOTBAR", TextSize = 13, ZIndex = 2, Size = UDim2.fromScale(1, 1), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = parent3})
+        ui.new("TextLabel", {Text = "HEALTH", TextSize = 13, ZIndex = 2, Size = UDim2.fromScale(1, 1), TextYAlignment = Enum.TextYAlignment.Top, FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = parent3})
 
         runService.Heartbeat:Connect(
             function()
                 --[[
-                  line: 371
+                  line: 515
                   upvalues:
                     editing (ref,  index: 1)
-                    hotbarRect (copy, index: 2)
-                    parent3 (copy, index: 3)
+                    v59 (copy, index: 2)
+                    stripRect (copy, index: 3)
+                    parent3 (copy, index: 4)
                 ]]
                 if editing then
-                    local vector2, v158 = hotbarRect()
-                    parent3.Position = UDim2.fromOffset(vector2.X, vector2.Y)
-                    parent3.Size = UDim2.fromOffset(v158.X, v158.Y)
+                    local hotbar = v59.Hotbar
+                    local v255 = hotbar == nil or hotbar.home == true
+                    local vector2, _ = stripRect(v255)
+                    local vector22 = vector2
+                    parent3.Position = UDim2.fromOffset(vector22.X, vector22.Y)
+                    local v259
+                    parent3.Size = UDim2.fromOffset(v259.X, v259.Y)
                 end
             end
         )
 
-        for _, spec in v17 do
-            local ui5 = ui.new("TextButton", {Name = spec.name, AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = colors.Accent, BackgroundTransparency = 0.9, Text = "", AutoButtonColor = false, ZIndex = 5, (ui.Corner(theme.Radius.Pill)), Parent = parent})
+        local values = table.clone(v17)
+        table.insert(values, {name = "Hotbar", gui = "", root = "", label = "HOTBAR"})
+
+        for _, spec in values do
+            local slots
+            local v264 = spec.name == "Hotbar"
+            local newUi = ui.new
+            local v266 = {Name = spec.name, AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = colors.Accent, BackgroundTransparency = 0.9, Text = "", AutoButtonColor = false, ZIndex = 5}
+            local corner = ui.Corner
+            local v268 = v264 and 12 or theme.Radius.Pill
+            v266[1] = (corner(v268))
+            v266.Parent = parent
+            local ui5 = newUi("TextButton", v266)
             local stroke = ui.Stroke(colors.Text, 2, 0.35)
             stroke.Parent = ui5
-            local ui6 = ui.new("TextLabel", {TextSize = 12, ZIndex = 5, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 4), Size = UDim2.fromOffset(120, 16), Text = spec.label, FontFace = fonts.Heavy, TextColor3 = colors.TextDim, Parent = ui5})
+            local newUi2 = ui.new
+            local v272 = {TextSize = 12, ZIndex = 5}
+            local newVector2 = Vector2.new
+            local y = v264 and 0.5 or 0
+            v272.AnchorPoint = newVector2(0.5, y)
+            v272.Position = if v264 then UDim2.fromScale(0.5, 0.56) else UDim2.new(0.5, 0, 1, 4)
+            v272.Size = UDim2.fromOffset(120, 16)
+            v272.Text = spec.label
+            v272.FontFace = fonts.Heavy
+            v272.TextColor3 = colors.TextDim
+            v272.Parent = ui5
+            local ui6 = newUi2("TextLabel", v272)
             ui.TextStroke(colors.Void, 1, 0.3).Parent = ui6
-            local knob = ui.new("TextButton", {Name = "Resize", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.854, 0.854), Size = UDim2.fromOffset(30, 30), BackgroundColor3 = colors.Accent, Text = "", AutoButtonColor = false, Visible = false, ZIndex = 7, ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.Text, 2, 0)), Parent = ui5})
-            v52[spec.name] = {spec = spec, frame = ui5, stroke = stroke, label = ui6, knob = knob}
+            local newUi3 = ui.new
+            local v277 = {Name = "Resize", AnchorPoint = Vector2.new(0.5, 0.5), Position = if v264 then UDim2.fromScale(1, 0) else UDim2.fromScale(0.854, 0.854)}
+            v277.Size = UDim2.fromOffset(30, 30)
+            v277.BackgroundColor3 = colors.Accent
+            v277.Text = ""
+            v277.AutoButtonColor = false
+            v277.Visible = false
+            v277.ZIndex = 7
+            v277[1], v277[2] = ui.Corner(theme.Radius.Pill), (ui.Stroke(colors.Text, 2, 0))
+            v277.Parent = ui5
+            local knob = newUi3("TextButton", v277)
+
+            if v264 then
+                slots = {}
+
+                for index = 1, 6 do
+                    slots[index] = ui.new("Frame", {Name = "Slot" .. index, BackgroundColor3 = colors.Panel, BackgroundTransparency = 0.35, ZIndex = 4, ui.Corner(8), (ui.Stroke(colors.Text, 1, 0.6)), Parent = ui5})
+                end
+
+                ui6.ZIndex = 6
+                ui6.TextColor3 = colors.Text
+            else
+                slots = nil
+            end
+
+            v58[spec.name] = {spec = spec, frame = ui5, stroke = stroke, label = ui6, knob = knob, slots = slots}
 
             local function begin(input, mode: string)
                 --[[
                   name: begin
-                  line: 420
+                  line: 577
                   upvalues:
-                    v138 (ref,  index: 1)
-                    v53 (copy, index: 2)
+                    v235 (ref,  index: 1)
+                    v59 (copy, index: 2)
                     spec (copy, index: 3)
                     name2 (ref,  index: 4)
                     ui2 (ref,  index: 5)
@@ -817,21 +1313,21 @@ function v7.Init(a18)
 
                 if userInputType ~= Enum.UserInputType.Touch and userInputType ~= Enum.UserInputType.MouseButton1
                     or input.UserInputState ~= Enum.UserInputState.Begin
-                    or v138
+                    or v235
                 then
                     return
                 end
 
-                local v169 = v53[spec.name]
-                if not v169 then
+                local v284 = v59[spec.name]
+                if not v284 then
                     return
                 end
 
                 name2 = spec.name
                 local ui3 = ui2
-                local v171 = if input.UserInputType == Enum.UserInputType.Touch then Vector2.new(input.Position.X, input.Position.Y) - ui3.AbsolutePosition else ui.PointerAbs() - ui3.AbsolutePosition
-                local offset = v171 - Vector2.new(v169.x, v169.y)
-                v138 = {input = input, name = spec.name, mode = mode, offset = offset, d0 = v169.d, dist0 = math.max(offset.Magnitude, 8)}
+                local v286 = if input.UserInputType == Enum.UserInputType.Touch then Vector2.new(input.Position.X, input.Position.Y) - ui3.AbsolutePosition else ui.PointerAbs() - ui3.AbsolutePosition
+                local offset = v286 - Vector2.new(v284.x, v284.y)
+                v235 = {input = input, name = spec.name, mode = mode, offset = offset, d0 = v284.d, dist0 = math.max(offset.Magnitude, 8)}
                 paintHandles()
                 a18.Sounds.Play("Select")
             end
@@ -839,7 +1335,7 @@ function v7.Init(a18)
             ui5.InputBegan:Connect(
                 function(input)
                     --[[
-                      line: 436
+                      line: 593
                       upvalues:
                         begin (copy, index: 1)
                     ]]
@@ -849,7 +1345,7 @@ function v7.Init(a18)
             knob.InputBegan:Connect(
                 function(input)
                     --[[
-                      line: 439
+                      line: 596
                       upvalues:
                         begin (copy, index: 1)
                     ]]
@@ -865,45 +1361,45 @@ function v7.Init(a18)
         local function placeBar()
             --[[
               name: placeBar
-              line: 461
+              line: 618
               upvalues:
                 parent (copy, index: 1)
                 guiService (copy, index: 2)
                 ui7 (copy, index: 3)
                 parent4 (copy, index: 4)
             ]]
-            local v178
+            local v293
             local absoluteSize = parent.AbsoluteSize
             local topbarInset = guiService.TopbarInset
 
             if not (1000 <= absoluteSize.X) then
-                v178 = 1
+                v293 = 1
             else
-                v178 = 1.15
+                v293 = 1.15
             end
 
-            local v181 = 12
-            local v182 = (v178 * 44) / 2 + 8
-            local v183 = absoluteSize.X - 12
+            local v296 = 12
+            local v297 = (v293 * 44) / 2 + 8
+            local v298 = absoluteSize.X - 12
 
             if 0 < topbarInset.Height then
-                v181 = topbarInset.Min.X + 8
-                v182 = topbarInset.Min.Y + topbarInset.Height / 2
-                v183 = math.min(v183, topbarInset.Max.X - 8)
+                v296 = topbarInset.Min.X + 8
+                v297 = topbarInset.Min.Y + topbarInset.Height / 2
+                v298 = math.min(v298, topbarInset.Max.X - 8)
             end
 
-            local scale = math.min(v178, (v183 - v181) / 476)
+            local scale = math.min(v293, (v298 - v296) / 476)
 
             if 0.8 <= scale then
                 ui7.Scale = scale
-                parent4.Position = UDim2.fromOffset(v181, v182)
+                parent4.Position = UDim2.fromOffset(v296, v297)
 
                 return
             end
 
-            local scale2 = math.min(v178, (absoluteSize.X - 24) / 476)
+            local scale2 = math.min(v293, (absoluteSize.X - 24) / 476)
             ui7.Scale = scale2
-            parent4.Position = UDim2.fromOffset((absoluteSize.X - (scale2 * 476)) / 2, math.max(v182 + 22, 44) + 6 + ((scale2 * 44) / 2))
+            parent4.Position = UDim2.fromOffset((absoluteSize.X - (scale2 * 476)) / 2, math.max(v297 + 22, 44) + 6 + ((scale2 * 44) / 2))
         end
 
         placeBar()
@@ -911,49 +1407,82 @@ function v7.Init(a18)
         guiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeBar)
         ui3 = ui.new("TextLabel", {Name = "Selected", Text = "", TextSize = 14, LayoutOrder = 1, ZIndex = 10, Size = UDim2.fromOffset(116, 36), FontFace = fonts.Heavy, TextColor3 = colors.TextDim, TextTruncate = Enum.TextTruncate.AtEnd, Parent = parent4})
 
-        local function stepBtn(name: string, iconName: string, layoutOrder: number, a190: number)
+        local function stepBtn(name: string, iconName: string, layoutOrder: number, a305: number)
             --[[
               name: stepBtn
-              line: 496
+              line: 653
               upvalues:
                 ui (copy, index: 1)
                 colors (copy, index: 2)
                 parent4 (copy, index: 3)
                 name2 (ref,  index: 4)
-                v53 (copy, index: 5)
-                tryResize (copy, index: 6)
-                a18 (copy, index: 7)
+                v59 (copy, index: 5)
+                a18 (copy, index: 6)
+                state (copy, index: 7)
+                tryResize (copy, index: 8)
             ]]
-            local v191 = ui.IconButton({IconScale = 0.42, Transparency = 0.1, ZIndex = 10, Name = name, IconName = iconName, Size = UDim2.fromOffset(36, 36), Color = colors.Raised, LayoutOrder = layoutOrder, Parent = parent4})
+            local v306 = ui.IconButton({IconScale = 0.42, Transparency = 0.1, ZIndex = 10, Name = name, IconName = iconName, Size = UDim2.fromOffset(36, 36), Color = colors.Raised, LayoutOrder = layoutOrder, Parent = parent4})
 
-            v191.Activated:Connect(
+            v306.Activated:Connect(
                 function()
                     --[[
-                      line: 508
+                      line: 665
                       upvalues:
                         name2 (ref,  index: 1)
-                        v53 (copy, index: 2)
-                        tryResize (copy, index: 3)
-                        a190 (copy, index: 4)
-                        a18 (copy, index: 5)
+                        v59 (copy, index: 2)
+                        a18 (copy, index: 3)
+                        state (copy, index: 4)
+                        ui (copy, index: 5)
+                        a305 (copy, index: 6)
+                        tryResize (copy, index: 7)
                     ]]
-                    if name2 and v53[name2] then
-                        if tryResize(name2, v53[name2].d + a190) then
+                    if name2 and v59[name2] then
+                        local v307
+                        local v308 = v59[name2]
+
+                        if v308.k then
+                            local v309
+
+                            if a18.HotbarSize then
+                                local v310
+                                local hotbarSize = a18.HotbarSize
+                                local loadout = state.Profile and state.Profile.loadout
+                                local items = type(loadout) == "table" and loadout.items
+
+                                if type(items) ~= "table" then
+                                    v310 = 4
+                                else
+                                    v310 = #items
+                                end
+
+                                v309 = hotbarSize(1, (math.clamp(v310, 4, 6)))
+                            else
+                                v309 = Vector2.new(322, 88) * 1
+                            end
+
+                            v307 = (v309 * ui.Scale).X * 0.05 * math.sign(a305)
+                        else
+                            v307 = a305
+                        end
+
+                        if tryResize(name2, v308.d + v307) then
                             local pitch
                             local play = a18.Sounds.Play
-                            local v194 = {}
+                            local v316 = {}
 
-                            if not (0 < a190) then
+                            if not (0 < a305) then
                                 pitch = 0.9
                             else
                                 pitch = 1.15
                             end
 
-                            v194.pitch = pitch
-                            play("Tick", v194)
-                        else
-                            a18.Sounds.Play("Error")
+                            v316.pitch = pitch
+                            play("Tick", v316)
+
+                            return
                         end
+
+                        a18.Sounds.Play("Error")
                     end
                 end
             )
@@ -963,16 +1492,16 @@ function v7.Init(a18)
         stepBtn("Bigger", "plus", 3, 8)
         ui.new("Frame", {Name = "Gap", LayoutOrder = 4, Size = UDim2.fromOffset(6, 1), Parent = parent4})
 
-        local function action(name: string, text: string, style: string, a199: number, layoutOrder: number, a201)
+        local function action(name: string, text: string, style: string, a321: number, layoutOrder: number, a323)
             --[[
               name: action
-              line: 521
+              line: 680
               upvalues:
                 ui (copy, index: 1)
                 parent4 (copy, index: 2)
             ]]
-            local v202 = ui.Button({TextSize = 15, Radius = 10, ZIndex = 10, Name = name, Text = text, Style = style, Size = UDim2.fromOffset(a199, 36), LayoutOrder = layoutOrder, Parent = parent4})
-            v202.Activated:Connect(a201)
+            local v324 = ui.Button({TextSize = 15, Radius = 10, ZIndex = 10, Name = name, Text = text, Style = style, Size = UDim2.fromOffset(a321, 36), LayoutOrder = layoutOrder, Parent = parent4})
+            v324.Activated:Connect(a323)
         end
 
         action(
@@ -983,33 +1512,44 @@ function v7.Init(a18)
             5,
             function()
                 --[[
-                  line: 525
+                  line: 684
                   upvalues:
                     v17 (copy, index: 1)
                     playerGui (copy, index: 2)
-                    readLive (copy, index: 3)
-                    v53 (copy, index: 4)
-                    paintHandles (copy, index: 5)
+                    v40 (ref,  index: 3)
+                    a18 (copy, index: 4)
+                    readHotbar (copy, index: 5)
+                    readLive (copy, index: 6)
+                    v59 (copy, index: 7)
+                    paintHandles (copy, index: 8)
                 ]]
-                for _, v204 in v17 do
-                    local v205 = playerGui:FindFirstChild(v204.gui)
+                for _, v326 in v17 do
+                    local v327 = playerGui:FindFirstChild(v326.gui)
 
-                    if not v205 or not v205:IsA("ScreenGui") then
-                        v205 = nil
+                    if not v327 or not v327:IsA("ScreenGui") then
+                        v327 = nil
                     end
 
-                    if v205 then
-                        v205:SetAttribute("Override_" .. v204.name, nil)
+                    if v327 then
+                        v327:SetAttribute("Override_" .. v326.name, nil)
                     end
                 end
 
+                if v40 ~= "" and a18.Hotbar and a18.Hotbar.SetLayout then
+                    v40 = ""
+                    a18.Hotbar.SetLayout("")
+                end
+
+                readHotbar("")
                 task.wait()
                 task.wait()
                 readLive()
 
-                for v206 in v53 do
-                    v53[v206].x = math.floor((v53[v206].x / 8) + 0.5) * 8
-                    v53[v206].y = math.floor((v53[v206].y / 8) + 0.5) * 8
+                for v328 in v59 do
+                    if v328 ~= "Hotbar" then
+                        v59[v328].x = math.floor((v59[v328].x / 8) + 0.5) * 8
+                        v59[v328].y = math.floor((v59[v328].y / 8) + 0.5) * 8
+                    end
                 end
 
                 paintHandles()
@@ -1024,11 +1564,11 @@ function v7.Init(a18)
             6,
             function()
                 --[[
-                  line: 541
+                  line: 705
                   upvalues:
-                    v150 (ref, index: 1)
+                    v247 (ref, index: 1)
                 ]]
-                v150(false)
+                v247(false)
             end
         )
         action(
@@ -1039,78 +1579,78 @@ function v7.Init(a18)
             7,
             function()
                 --[[
-                  line: 544
+                  line: 708
                   upvalues:
-                    v150 (ref, index: 1)
+                    v247 (ref, index: 1)
                 ]]
-                v150(true)
+                v247(true)
             end
         )
 
         userInputService.InputChanged:Connect(
             function(input2: InputObject)
                 --[[
-                  line: 549
+                  line: 713
                   upvalues:
-                    v138 (ref,  index: 1)
+                    v235 (ref,  index: 1)
                     ui2 (ref,  index: 2)
                     ui (copy, index: 3)
-                    v53 (copy, index: 4)
+                    v59 (copy, index: 4)
                     tryMove (copy, index: 5)
                     tryResize (copy, index: 6)
                 ]]
-                local v208 = v138
-                if not v208 then
+                local v330 = v235
+                if not v330 then
                     return
                 end
 
-                if v208.input.UserInputType ~= Enum.UserInputType.Touch then
+                if v330.input.UserInputType ~= Enum.UserInputType.Touch then
                     if input2.UserInputType ~= Enum.UserInputType.MouseMovement then
                         return
                     end
-                elseif input2 ~= v208.input then
+                elseif input2 ~= v330.input then
                     return
                 end
 
-                local input = v208.input
+                local input = v330.input
                 local ui3 = ui2
-                local v211 = if input.UserInputType == Enum.UserInputType.Touch then Vector2.new(input.Position.X, input.Position.Y) - ui3.AbsolutePosition else ui.PointerAbs() - ui3.AbsolutePosition
-                local v212 = v53[v208.name]
-                if not v212 then
+                local v333 = if input.UserInputType == Enum.UserInputType.Touch then Vector2.new(input.Position.X, input.Position.Y) - ui3.AbsolutePosition else ui.PointerAbs() - ui3.AbsolutePosition
+                local v334 = v59[v330.name]
+                if not v334 then
                     return
                 end
 
-                if v208.mode == "move" then
-                    tryMove(v208.name, {x = v211.X - v208.offset.X, y = v211.Y - v208.offset.Y, d = v212.d})
+                if v330.mode == "move" then
+                    tryMove(v330.name, {x = v333.X - v330.offset.X, y = v333.Y - v330.offset.Y, d = v334.d, h = v334.h, k = v334.k})
                     return
                 end
 
-                local magnitude = (v211 - Vector2.new(v212.x, v212.y)).Magnitude
-                tryResize(v208.name, v208.d0 * magnitude / v208.dist0)
+                local magnitude = (v333 - Vector2.new(v334.x, v334.y)).Magnitude
+                tryResize(v330.name, v330.d0 * magnitude / v330.dist0)
             end
         )
 
         local function ended(inputObject: InputObject)
             --[[
               name: ended
-              line: 574
+              line: 738
               upvalues:
-                v138 (ref, index: 1)
+                v235 (ref, index: 1)
             ]]
-            local v216 = v138
-            if not v216 then
+            local v338 = v235
+            if not v338 then
                 return
             end
 
-            if v216.input.UserInputType ~= Enum.UserInputType.Touch then
+            if v338.input.UserInputType ~= Enum.UserInputType.Touch then
                 if inputObject.UserInputType ~= Enum.UserInputType.MouseButton1 then
                     return
                 end
-            elseif inputObject ~= v216.input then
+            elseif inputObject ~= v338.input then
                 return
             end
 
-            v138 = nil
+            v235 = nil
         end
 
         userInputService.InputEnded:Connect(ended)
@@ -1119,11 +1659,11 @@ function v7.Init(a18)
         runService.Heartbeat:Connect(
             function()
                 --[[
-                  line: 593
+                  line: 757
                   upvalues:
                     editing (ref,  index: 1)
-                    v138 (ref,  index: 2)
-                    v53 (copy, index: 3)
+                    v235 (ref,  index: 2)
+                    v59 (copy, index: 3)
                     readLive (copy, index: 4)
                     paintHandles (copy, index: 5)
                 ]]
@@ -1131,12 +1671,12 @@ function v7.Init(a18)
                     return
                 end
 
-                local name = v138 and v138.name
-                local v218 = name and v53[name]
+                local name = v235 and v235.name
+                local v340 = name and v59[name]
                 readLive()
 
-                if name and v218 then
-                    v53[name] = v218
+                if name and v340 then
+                    v59[name] = v340
                 end
 
                 paintHandles()
@@ -1147,25 +1687,27 @@ function v7.Init(a18)
     local function open()
         --[[
           name: open
-          line: 607
+          line: 771
           upvalues:
             editing (ref,  index: 1)
             screenGui (ref,  index: 2)
             build (copy, index: 3)
-            v86 (ref,  index: 4)
+            v126 (ref,  index: 4)
             guiService (copy, index: 5)
             a18 (copy, index: 6)
             v8 (ref,  index: 7)
             textChatService (copy, index: 8)
             starterGui (copy, index: 9)
-            v54 (copy, index: 10)
+            v60 (copy, index: 10)
             v17 (copy, index: 11)
             playerGui (copy, index: 12)
-            name2 (ref,  index: 13)
-            v58 (ref,  index: 14)
-            v53 (copy, index: 15)
-            readLive (copy, index: 16)
-            paintHandles (copy, index: 17)
+            v40 (ref,  index: 13)
+            name2 (ref,  index: 14)
+            v64 (ref,  index: 15)
+            v59 (copy, index: 16)
+            readHotbar (copy, index: 17)
+            readLive (copy, index: 18)
+            paintHandles (copy, index: 19)
         ]]
         if editing then
             return
@@ -1176,7 +1718,7 @@ function v7.Init(a18)
         end
 
         editing = true
-        v86 = guiService.TopbarInset.Min.X
+        v126 = guiService.TopbarInset.Min.X
         a18.MenuManager.CloseAll(true)
         a18.MenuManager.PushMouse("TouchEditor")
         a18.SetHudHidden("TouchEditor", true)
@@ -1186,110 +1728,124 @@ function v7.Init(a18)
         end
 
         if not v8 then
-            local v220 = {}
+            local v342 = {}
 
             pcall(
                 function()
                     --[[
-                      line: 38
+                      line: 42
                       upvalues:
                         textChatService (copy, index: 1)
-                        v220 (copy, index: 2)
+                        v342 (copy, index: 2)
                         starterGui (copy, index: 3)
                     ]]
                     local chatWindowConfiguration = textChatService:FindFirstChildOfClass("ChatWindowConfiguration")
                     local chatInputBarConfiguration = textChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 
                     if chatWindowConfiguration then
-                        v220.window = chatWindowConfiguration.Enabled
+                        v342.window = chatWindowConfiguration.Enabled
                         chatWindowConfiguration.Enabled = false
                     end
 
                     if chatInputBarConfiguration then
-                        v220.bar = chatInputBarConfiguration.Enabled
+                        v342.bar = chatInputBarConfiguration.Enabled
                         chatInputBarConfiguration.Enabled = false
                     end
 
-                    v220.core = starterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
+                    v342.core = starterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
                     starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, false)
                 end
             )
 
-            v8 = v220
+            v8 = v342
         end
 
-        table.clear(v54)
+        table.clear(v60)
 
-        for _, v224 in v17 do
-            local v225 = playerGui:FindFirstChild(v224.gui)
+        for _, v346 in v17 do
+            local v347 = playerGui:FindFirstChild(v346.gui)
 
-            if not v225 or not v225:IsA("ScreenGui") then
-                v225 = nil
+            if not v347 or not v347:IsA("ScreenGui") then
+                v347 = nil
             end
 
-            if v225 then
-                v54[v224.name] = v225:GetAttribute("Override_" .. v224.name)
-                v225:SetAttribute("EditPreview", true)
+            if v347 then
+                v60[v346.name] = v347:GetAttribute("Override_" .. v346.name)
+                v347:SetAttribute("EditPreview", true)
             end
         end
 
+        v60.Hotbar = v40
         name2 = nil
-        v58 = 0
+        v64 = 0
         screenGui.Enabled = true
         task.wait()
         task.wait()
-        table.clear(v53)
+        table.clear(v59)
+        readHotbar(v40)
         readLive()
         paintHandles()
         a18.Sounds.Play("Open")
     end
 
-    v150 = function(a226)
+    v247 = function(a348)
         --[[
-          line: 638
+          line: 804
           upvalues:
             editing (ref,  index: 1)
-            v138 (ref,  index: 2)
+            v235 (ref,  index: 2)
             v17 (copy, index: 3)
             playerGui (copy, index: 4)
-            v54 (copy, index: 5)
-            screenGui (ref,  index: 6)
+            v60 (copy, index: 5)
+            v40 (ref,  index: 6)
             a18 (copy, index: 7)
-            v8 (ref,  index: 8)
-            textChatService (copy, index: 9)
-            starterGui (copy, index: 10)
-            state (copy, index: 11)
-            applySaved (copy, index: 12)
+            screenGui (ref,  index: 8)
+            v8 (ref,  index: 9)
+            textChatService (copy, index: 10)
+            starterGui (copy, index: 11)
+            state (copy, index: 12)
+            applySaved (copy, index: 13)
         ]]
         if not editing then
             return
         end
 
-        v138 = nil
-        local v227 = {}
+        v235 = nil
+        local v349 = {}
 
-        for _, v229 in v17 do
-            local v230 = playerGui:FindFirstChild(v229.gui)
+        for _, v351 in v17 do
+            local v352 = playerGui:FindFirstChild(v351.gui)
 
-            if not v230 or not v230:IsA("ScreenGui") then
-                v230 = nil
+            if not v352 or not v352:IsA("ScreenGui") then
+                v352 = nil
             end
 
-            if v230 then
-                local v231 = v230:GetAttribute("Override_" .. v229.name)
-                local name = v229.name
+            if v352 then
+                local v353 = v352:GetAttribute("Override_" .. v351.name)
+                local name = v351.name
 
-                if type(v231) ~= "string" then
-                    v231 = ""
+                if type(v353) ~= "string" then
+                    v353 = ""
                 end
 
-                v227[name] = v231
+                v349[name] = v353
 
-                if not a226 then
-                    v230:SetAttribute("Override_" .. v229.name, v54[v229.name])
+                if not a348 then
+                    v352:SetAttribute("Override_" .. v351.name, v60[v351.name])
                 end
 
-                v230:SetAttribute("EditPreview", nil)
+                v352:SetAttribute("EditPreview", nil)
+            end
+        end
+
+        v349.Hotbar = v40
+
+        if not a348 then
+            local hotbar = v60.Hotbar or ""
+
+            if hotbar ~= v40 and a18.Hotbar and a18.Hotbar.SetLayout then
+                v40 = hotbar
+                a18.Hotbar.SetLayout(hotbar)
             end
         end
 
@@ -1302,73 +1858,72 @@ function v7.Init(a18)
             a18.TopbarSettings.SetHidden("TouchEditor", false)
         end
 
-        if const v233 = v8 then
+        if const v356 = v8 then
             v8 = nil
 
             pcall(
                 function()
                     --[[
-                      line: 60
+                      line: 64
                       upvalues:
                         textChatService (copy, index: 1)
-                        v233 (copy, index: 2)
+                        v356 (copy, index: 2)
                         starterGui (copy, index: 3)
                     ]]
                     local chatWindowConfiguration = textChatService:FindFirstChildOfClass("ChatWindowConfiguration")
                     local chatInputBarConfiguration = textChatService:FindFirstChildOfClass("ChatInputBarConfiguration")
 
-                    if chatWindowConfiguration and v233.window ~= nil then
-                        chatWindowConfiguration.Enabled = v233.window
+                    if chatWindowConfiguration and v356.window ~= nil then
+                        chatWindowConfiguration.Enabled = v356.window
                     end
 
-                    if chatInputBarConfiguration and v233.bar ~= nil then
-                        chatInputBarConfiguration.Enabled = v233.bar
+                    if chatInputBarConfiguration and v356.bar ~= nil then
+                        chatInputBarConfiguration.Enabled = v356.bar
                     end
 
-                    if v233.core ~= nil then
-                        starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, v233.core)
+                    if v356.core ~= nil then
+                        starterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, v356.core)
                     end
                 end
             )
         end
 
-        if not a226 then
+        if not a348 then
             a18.Sounds.Play("Close")
             return
         end
 
-        local v236
+        local v359
         a18.Sounds.Play("Equip")
         local settings = state.Profile.settings
 
         if type(settings) == "table" then
-            v236 = settings
+            v359 = settings
         else
             local settings2 = {}
             state.Profile.settings = settings2
-            v236 = settings2
+            v359 = settings2
         end
 
         task.spawn(
             function()
                 --[[
-                  line: 666
+                  line: 836
                   upvalues:
-                    v17 (copy, index: 1)
-                    v227 (copy, index: 2)
-                    state (copy, index: 3)
-                    a18 (copy, index: 4)
-                    v236 (ref,  index: 5)
-                    applySaved (copy, index: 6)
+                    v349 (copy, index: 1)
+                    state (copy, index: 2)
+                    a18 (copy, index: 3)
+                    v359 (ref,  index: 4)
+                    applySaved (copy, index: 5)
                 ]]
-                local v239 = true
+                local v362 = true
+                local v363 = {}
+                local _
 
-                for _, v241 in v17 do
+                for v365, v366 in v349 do
                     local setting
-                    local v243 = v227[v241.name] or ""
-                    local name = v241.name
                     local settings = state.Profile and state.Profile.settings
-                    local setting2 = type(settings) == "table" and settings["touch_" .. name]
+                    local setting2 = type(settings) == "table" and settings["touch_" .. v365]
 
                     if type(setting2) == "string" then
                         setting = setting2
@@ -1376,19 +1931,25 @@ function v7.Init(a18)
                         setting = ""
                     end
 
-                    if setting ~= v243 then
-                        if a18.ProfileAction("SetSetting", "touch_" .. v241.name, v243) then
-                            v236["touch_" .. v241.name] = v243
-                        else
-                            v239 = false
+                    if setting ~= v366 then
+                        v363["touch_" .. v365] = v366
+                    end
+                end
+
+                if next(v363) ~= nil then
+                    v362 = a18.ProfileAction("SetSettings", v363) == true
+
+                    if v362 then
+                        for v370, v371 in v363 do
+                            v359[v370] = v371
                         end
                     end
                 end
 
                 local toast = a18.Toast
-                local v248 = v239 and "Controls saved" or "Couldn't save every button"
-                local v249 = v239 and "info" or "error"
-                toast(v248, v249)
+                local v373 = v362 and "Controls saved" or "Couldn't save every button"
+                local v374 = v362 and "info" or "error"
+                toast(v373, v374)
                 applySaved()
             end
         )
@@ -1397,33 +1958,33 @@ function v7.Init(a18)
     state.PlayerStateChanged:Connect(
         function()
             --[[
-              line: 688
+              line: 862
               upvalues:
                 editing (ref, index: 1)
-                v150 (ref, index: 2)
+                v247 (ref, index: 2)
             ]]
             if editing then
-                v150(false)
+                v247(false)
             end
         end
     )
 
     a18.OpenTouchEditor = function()
         --[[
-          line: 694
+          line: 868
           upvalues:
             open (copy, index: 1)
         ]]
         task.spawn(open)
     end
 
-    a18.Debug.touchEditor = function(a250, key, a252, a253)
+    a18.Debug.touchEditor = function(a375, key, a377, a378)
         --[[
-          line: 697
+          line: 871
           upvalues:
             open (copy, index: 1)
-            v150 (ref,  index: 2)
-            v53 (copy, index: 3)
+            v247 (ref,  index: 2)
+            v59 (copy, index: 3)
             tryMove (copy, index: 4)
             tryResize (copy, index: 5)
             ui4 (ref,  index: 6)
@@ -1432,35 +1993,50 @@ function v7.Init(a18)
             name2 (ref,  index: 9)
             ui3 (ref,  index: 10)
         ]]
-        if a250 == "open" then
+        if a375 == "open" then
             task.spawn(open)
-        elseif a250 == "save" then
-            v150(true)
-        elseif a250 == "cancel" then
-            v150(false)
-        elseif a250 == "move" and type(key) == "string" and v53[key] then
-            local v254 = {}
-            local v255 = tonumber(a252) or v53[key].x
-            v254.x = v255
-            local v256 = tonumber(a253) or v53[key].y
-            v254.y = v256
-            v254.d = v53[key].d
-            tryMove(key, v254)
-        elseif a250 == "size" and type(key) == "string" then
-            tryResize(key, (tonumber(a252) or 80))
+        elseif a375 == "save" then
+            v247(true)
+        elseif a375 == "cancel" then
+            v247(false)
+        elseif a375 == "move" and type(key) == "string" and v59[key] then
+            local v379 = {}
+            local v380 = tonumber(a377) or v59[key].x
+            v379.x = v380
+            local v381 = tonumber(a378) or v59[key].y
+            v379.y = v381
+            v379.d = v59[key].d
+            v379.h = v59[key].h
+            v379.k = v59[key].k
+            tryMove(key, v379)
+        elseif a375 == "size" and type(key) == "string" then
+            tryResize(key, (tonumber(a377) or 80))
         end
 
         local rects = {}
 
-        for v258, v259 in v53 do
-            rects[v258] = string.format("%d,%d,%d", v259.x, v259.y, v259.d)
+        for v383, v384 in v59 do
+            local formattedText
+            local formattedText2 = string.format("%d,%d,%d", v384.x, v384.y, v384.d)
+
+            if v384.k then
+                local stringFormat = string.format
+                local h = v384.h or 0
+                local k = v384.k
+                local v390 = v384.home and "home" or "free"
+                formattedText = stringFormat(",%d,%.2f,%s", h, k, v390)
+            else
+                formattedText = ""
+            end
+
+            rects[v383] = formattedText2 .. formattedText
         end
 
         local bar = if const ui = ui4 then {x = ui.AbsolutePosition.X, y = ui.AbsolutePosition.Y, w = ui.AbsoluteSize.X, h = ui.AbsoluteSize.Y} else nil
         local topbarInset = guiService.TopbarInset
-        local v263 = {editing = editing, rects = rects, selected = name2, bar = bar, inset = {topbarInset.Min.X, topbarInset.Min.Y, topbarInset.Max.X, topbarInset.Max.Y}}
-        v263.label = ui3 and ui3.Text
-        return v263
+        local v394 = {editing = editing, rects = rects, selected = name2, bar = bar, inset = {topbarInset.Min.X, topbarInset.Min.Y, topbarInset.Max.X, topbarInset.Max.Y}}
+        v394.label = ui3 and ui3.Text
+        return v394
     end
 end
 

@@ -22,7 +22,7 @@ local v19 = {0, 5, 10, 20, 30, 50}
 local function ago(a21)
     --[[
       name: ago
-      line: 52
+      line: 53
     ]]
     if type(a21) ~= "number" or a21 <= 0 then
         return ""
@@ -48,7 +48,7 @@ end
 local function untilText(a24)
     --[[
       name: untilText
-      line: 67
+      line: 68
     ]]
     if type(a24) ~= "number" then
         return ""
@@ -70,7 +70,7 @@ end
 function v10.Init(a26)
     --[[
       name: Init
-      line: 80
+      line: 81
       upvalues:
         players (copy, index: 1)
         v12 (copy, index: 2)
@@ -121,7 +121,7 @@ function v10.Init(a26)
             OnCloseRequested = (function()
                 --[[
                   name: OnCloseRequested
-                  line: 99
+                  line: 100
                   upvalues:
                     menuManager (copy, index: 1)
                 ]]
@@ -140,7 +140,7 @@ function v10.Init(a26)
     local function roleIn(a47)
         --[[
           name: roleIn
-          line: 127
+          line: 128
           upvalues:
             localPlayer (copy, index: 1)
             tribes (copy, index: 2)
@@ -166,7 +166,7 @@ function v10.Init(a26)
         local function myTribe()
             --[[
               name: myTribe
-              line: 136
+              line: 137
               upvalues:
                 v42 (ref,  index: 1)
                 roleIn (copy, index: 2)
@@ -188,7 +188,7 @@ function v10.Init(a26)
         local function settled()
             --[[
               name: settled
-              line: 144
+              line: 145
               upvalues:
                 timestamp (ref, index: 1)
             ]]
@@ -199,7 +199,7 @@ function v10.Init(a26)
     local function label(a57)
         --[[
           name: label
-          line: 149
+          line: 150
           upvalues:
             fonts (copy, index: 1)
             colors (copy, index: 2)
@@ -224,7 +224,7 @@ function v10.Init(a26)
     local function caps(text, options)
         --[[
           name: caps
-          line: 163
+          line: 164
           upvalues:
             label (copy, index: 1)
             fonts (copy, index: 2)
@@ -247,7 +247,7 @@ function v10.Init(a26)
     local function section(text: string, a68, a69, layoutOrder, parent, a72)
         --[[
           name: section
-          line: 182
+          line: 183
           upvalues:
             ui (copy, index: 1)
             udim2FromOffset (copy, index: 2)
@@ -279,7 +279,7 @@ function v10.Init(a26)
     local function card(name, parent, options)
         --[[
           name: card
-          line: 196
+          line: 197
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
@@ -301,7 +301,7 @@ function v10.Init(a26)
     local function column(name: string, parent, a88: number)
         --[[
           name: column
-          line: 215
+          line: 216
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -312,7 +312,7 @@ function v10.Init(a26)
     local function clear(a90)
         --[[
           name: clear
-          line: 228
+          line: 229
         ]]
         for _, child in a90:GetChildren() do
             if child:IsA("GuiObject") then
@@ -325,7 +325,7 @@ function v10.Init(a26)
         local function sigOf(a94)
             --[[
               name: sigOf
-              line: 236
+              line: 237
               upvalues:
                 httpService (copy, index: 1)
             ]]
@@ -341,7 +341,7 @@ function v10.Init(a26)
     local function smallButton(text, style: string, parent, callback, options)
         --[[
           name: smallButton
-          line: 241
+          line: 242
           upvalues:
             ui (copy, index: 1)
             udim2FromOffset (copy, index: 2)
@@ -362,7 +362,7 @@ function v10.Init(a26)
         v107.Activated:Connect(
             function()
                 --[[
-                  line: 256
+                  line: 257
                   upvalues:
                     timestamp (ref,  index: 1)
                     callback (copy, index: 2)
@@ -384,7 +384,7 @@ function v10.Init(a26)
         local function tagText(a109)
             --[[
               name: tagText
-              line: 267
+              line: 268
               upvalues:
                 TribeEmblem (copy, index: 1)
             ]]
@@ -405,7 +405,7 @@ function v10.Init(a26)
         local function tribeLine(a113)
             --[[
               name: tribeLine
-              line: 272
+              line: 273
               upvalues:
                 TribeEmblem (copy, index: 1)
             ]]
@@ -427,7 +427,7 @@ function v10.Init(a26)
     local function heroTile(parent, a120, layoutOrder: number)
         --[[
           name: heroTile
-          line: 277
+          line: 278
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
@@ -445,7 +445,7 @@ function v10.Init(a26)
             function(imageColor3)
                 --[[
                   name: tint
-                  line: 290
+                  line: 291
                   upvalues:
                     v123 (copy, index: 1)
                     colors (copy, index: 2)
@@ -459,7 +459,7 @@ function v10.Init(a26)
     local function statTile(parent, text: string, layoutOrder: number)
         --[[
           name: statTile
-          line: 299
+          line: 300
           upvalues:
             ui (copy, index: 1)
             colors (copy, index: 2)
@@ -500,7 +500,7 @@ function v10.Init(a26)
     local function makeTab(name: string, text: string, a145: string)
         --[[
           name: makeTab
-          line: 333
+          line: 334
           upvalues:
             ui (copy, index: 1)
             udim2FromOffset (copy, index: 2)
@@ -525,7 +525,7 @@ function v10.Init(a26)
     local function paintTabs()
         --[[
           name: paintTabs
-          line: 365
+          line: 366
           upvalues:
             v138 (copy, index: 1)
             target (ref,  index: 2)
@@ -543,7 +543,7 @@ function v10.Init(a26)
     local function showTab(a156)
         --[[
           name: showTab
-          line: 375
+          line: 376
           upvalues:
             v138 (copy, index: 1)
             target (ref,  index: 2)
@@ -576,7 +576,7 @@ function v10.Init(a26)
     local function setTabs(tabs)
         --[[
           name: setTabs
-          line: 393
+          line: 394
           upvalues:
             v139 (ref,  index: 1)
             v138 (copy, index: 2)
@@ -610,7 +610,7 @@ function v10.Init(a26)
         v173.button.Activated:Connect(
             function()
                 --[[
-                  line: 417
+                  line: 418
                   upvalues:
                     target (ref,  index: 1)
                     v172 (copy, index: 2)
@@ -628,7 +628,7 @@ function v10.Init(a26)
         v173.button.MouseEnter:Connect(
             function()
                 --[[
-                  line: 423
+                  line: 424
                   upvalues:
                     target (ref,  index: 1)
                     v172 (copy, index: 2)
@@ -645,7 +645,7 @@ function v10.Init(a26)
         v173.button.MouseLeave:Connect(
             function()
                 --[[
-                  line: 428
+                  line: 429
                   upvalues:
                     ui (copy, index: 1)
                     v173 (copy, index: 2)
@@ -680,7 +680,7 @@ function v10.Init(a26)
         local function closeDialog()
             --[[
               name: closeDialog
-              line: 463
+              line: 464
               upvalues:
                 dialog (ref,  index: 1)
                 parent3 (copy, index: 2)
@@ -702,7 +702,7 @@ function v10.Init(a26)
     parent3.Activated:Connect(
         function()
             --[[
-              line: 471
+              line: 472
               upvalues:
                 timestamp2 (ref,  index: 1)
                 dialog (ref,  index: 2)
@@ -727,7 +727,7 @@ function v10.Init(a26)
     local function openDialog(text: string, text2, a187, callback)
         --[[
           name: openDialog
-          line: 477
+          line: 478
           upvalues:
             clear (copy, index: 1)
             parent4 (copy, index: 2)
@@ -767,7 +767,7 @@ function v10.Init(a26)
             v194.Activated:Connect(
                 function()
                     --[[
-                      line: 514
+                      line: 515
                       upvalues:
                         timestamp2 (ref,  index: 1)
                         dialog (ref,  index: 2)
@@ -814,7 +814,7 @@ function v10.Init(a26)
     local function act(a197: string, ...)
         --[[
           name: act
-          line: 535
+          line: 536
           upvalues:
             v43 (ref,  index: 1)
             tribes (copy, index: 2)
@@ -859,7 +859,7 @@ function v10.Init(a26)
     local function rowStat(parent, text, text2: string, layoutOrder: number, a218)
         --[[
           name: rowStat
-          line: 623
+          line: 624
           upvalues:
             ui (copy, index: 1)
             udim2FromOffset (copy, index: 2)
@@ -878,7 +878,7 @@ function v10.Init(a26)
     local function openable(ui2, a223, a224)
         --[[
           name: openable
-          line: 630
+          line: 631
           upvalues:
             timestamp (ref,  index: 1)
             a26 (copy, index: 2)
@@ -889,7 +889,7 @@ function v10.Init(a26)
         ui2.Activated:Connect(
             function()
                 --[[
-                  line: 631
+                  line: 632
                   upvalues:
                     timestamp (ref,  index: 1)
                     a26 (copy, index: 2)
@@ -908,7 +908,7 @@ function v10.Init(a26)
         ui2.MouseEnter:Connect(
             function()
                 --[[
-                  line: 638
+                  line: 639
                   upvalues:
                     ui (copy, index: 1)
                     a223 (copy, index: 2)
@@ -924,7 +924,7 @@ function v10.Init(a26)
         ui2.MouseLeave:Connect(
             function()
                 --[[
-                  line: 643
+                  line: 644
                   upvalues:
                     ui (copy, index: 1)
                     a223 (copy, index: 2)
@@ -939,7 +939,7 @@ function v10.Init(a26)
     local function tribeRow(a227, parent, layoutOrder, callback)
         --[[
           name: tribeRow
-          line: 648
+          line: 649
           upvalues:
             ui (copy, index: 1)
             v27 (ref,  index: 2)
@@ -1013,7 +1013,7 @@ function v10.Init(a26)
     local function joinButton(a247, a248, size: UDim2?)
         --[[
           name: joinButton
-          line: 698
+          line: 699
           upvalues:
             v42 (ref,  index: 1)
             localPlayer (copy, index: 2)
@@ -1027,7 +1027,7 @@ function v10.Init(a26)
         local function sized(a251)
             --[[
               name: sized
-              line: 699
+              line: 700
               upvalues:
                 size (copy, index: 1)
             ]]
@@ -1056,7 +1056,7 @@ function v10.Init(a26)
                 a248,
                 function()
                     --[[
-                      line: 710
+                      line: 711
                       upvalues:
                         openDialog (copy, index: 1)
                         a247 (copy, index: 2)
@@ -1082,7 +1082,7 @@ function v10.Init(a26)
                                 fn = (function()
                                     --[[
                                       name: fn
-                                      line: 712
+                                      line: 713
                                       upvalues:
                                         act (copy, index: 1)
                                         a247 (copy, index: 2)
@@ -1105,7 +1105,7 @@ function v10.Init(a26)
         if child.MAX_MEMBERS <= number then
             local callback = function()
                 --[[
-                  line: 719
+                  line: 720
                 ]]
             end
 
@@ -1123,7 +1123,7 @@ function v10.Init(a26)
         if a247.joinMode == "invite" then
             local callback = function()
                 --[[
-                  line: 721
+                  line: 722
                 ]]
             end
 
@@ -1143,7 +1143,7 @@ function v10.Init(a26)
 
             local callback = function()
                 --[[
-                  line: 723
+                  line: 724
                 ]]
             end
 
@@ -1181,7 +1181,7 @@ function v10.Init(a26)
             a248,
             function()
                 --[[
-                  line: 727
+                  line: 728
                   upvalues:
                     v255 (copy, index: 1)
                     a26 (copy, index: 2)
@@ -1243,7 +1243,7 @@ function v10.Init(a26)
     local function rowsSig()
         --[[
           name: rowsSig
-          line: 755
+          line: 756
           upvalues:
             v42 (ref,  index: 1)
             roleIn (copy, index: 2)
@@ -1289,7 +1289,7 @@ function v10.Init(a26)
     local function drawRows(a295, a296: boolean)
         --[[
           name: drawRows
-          line: 765
+          line: 766
           upvalues:
             v282 (ref,  index: 1)
             rowsSig (copy, index: 2)
@@ -1321,7 +1321,7 @@ function v10.Init(a26)
                     layoutOrder,
                     function(parent)
                         --[[
-                          line: 772
+                          line: 773
                           upvalues:
                             v42 (ref,  index: 1)
                             roleIn (copy, index: 2)
@@ -1354,7 +1354,7 @@ function v10.Init(a26)
                                 parent,
                                 function()
                                     --[[
-                                      line: 778
+                                      line: 779
                                       upvalues:
                                         v45 (ref,  index: 1)
                                         v298 (copy, index: 2)
@@ -1382,7 +1382,7 @@ function v10.Init(a26)
     local function runSearch()
         --[[
           name: runSearch
-          line: 791
+          line: 792
           upvalues:
             ui3 (copy, index: 1)
             v206 (ref,  index: 2)
@@ -1526,7 +1526,7 @@ function v10.Init(a26)
         local function redrawRows()
             --[[
               name: redrawRows
-              line: 842
+              line: 843
               upvalues:
                 v280 (ref,  index: 1)
                 v281 (ref,  index: 2)
@@ -1544,7 +1544,7 @@ function v10.Init(a26)
     local function paintSort()
         --[[
           name: paintSort
-          line: 847
+          line: 848
           upvalues:
             v207 (copy, index: 1)
             v206 (ref,  index: 2)
@@ -1560,7 +1560,7 @@ function v10.Init(a26)
         v330.Activated:Connect(
             function()
                 --[[
-                  line: 854
+                  line: 855
                   upvalues:
                     v206 (ref,  index: 1)
                     v329 (copy, index: 2)
@@ -1582,7 +1582,7 @@ function v10.Init(a26)
     ui3.FocusLost:Connect(
         function()
             --[[
-              line: 863
+              line: 864
               upvalues:
                 runSearch (copy, index: 1)
             ]]
@@ -1596,7 +1596,7 @@ function v10.Init(a26)
     local function renderFindLeft(a335)
         --[[
           name: renderFindLeft
-          line: 874
+          line: 875
           upvalues:
             clear (copy, index: 1)
             parent5 (copy, index: 2)
@@ -1648,7 +1648,7 @@ function v10.Init(a26)
         task.spawn(
             function()
                 --[[
-                  line: 888
+                  line: 889
                   upvalues:
                     v344 (copy, index: 1)
                     count2 (ref,  index: 2)
@@ -1686,7 +1686,7 @@ function v10.Init(a26)
             v351.Activated:Connect(
                 function()
                     --[[
-                      line: 908
+                      line: 909
                       upvalues:
                         timestamp (ref,  index: 1)
                         v339 (copy, index: 2)
@@ -1725,7 +1725,7 @@ function v10.Init(a26)
                 local function paintBuy()
                     --[[
                       name: paintBuy
-                      line: 934
+                      line: 935
                       upvalues:
                         economy (copy, index: 1)
                         v355 (copy, index: 2)
@@ -1745,7 +1745,7 @@ function v10.Init(a26)
                 v360 = economy.Changed:Connect(
                     function()
                         --[[
-                          line: 941
+                          line: 942
                           upvalues:
                             v355 (copy, index: 1)
                             paintBuy (copy, index: 2)
@@ -1763,7 +1763,7 @@ function v10.Init(a26)
                 v355.Activated:Connect(
                     function()
                         --[[
-                          line: 948
+                          line: 949
                           upvalues:
                             timestamp (ref,  index: 1)
                             economy (copy, index: 2)
@@ -1854,7 +1854,7 @@ function v10.Init(a26)
                         ui2,
                         function()
                             --[[
-                              line: 982
+                              line: 983
                               upvalues:
                                 act (copy, index: 1)
                                 tribe (copy, index: 2)
@@ -1885,7 +1885,7 @@ function v10.Init(a26)
                         ui2,
                         function()
                             --[[
-                              line: 988
+                              line: 989
                               upvalues:
                                 act (copy, index: 1)
                                 tribe (copy, index: 2)
@@ -1901,7 +1901,7 @@ function v10.Init(a26)
 
     v141.Find = function()
         --[[
-          line: 996
+          line: 997
           upvalues:
             paintSort (copy, index: 1)
             runSearch (copy, index: 2)
@@ -1916,28 +1916,28 @@ function v10.Init(a26)
         founded = (function(a383)
             --[[
               name: founded
-              line: 1006
+              line: 1007
             ]]
             return (`{a383.name} founded the tribe`)
         end),
         joined = (function(a384)
             --[[
               name: joined
-              line: 1009
+              line: 1010
             ]]
             return (`{a384.name} joined`)
         end),
         left = (function(a385)
             --[[
               name: left
-              line: 1012
+              line: 1013
             ]]
             return (`{a385.name} left`)
         end),
         kicked = (function(a386)
             --[[
               name: kicked
-              line: 1015
+              line: 1016
               upvalues:
                 ui (copy, index: 1)
             ]]
@@ -1952,35 +1952,39 @@ function v10.Init(a26)
         promoted = (function(a388)
             --[[
               name: promoted
-              line: 1019
+              line: 1020
             ]]
             return (`{a388.name} is now an Elder`)
         end),
         demoted = (function(a389)
             --[[
               name: demoted
-              line: 1022
+              line: 1023
             ]]
             return (`{a389.name} is now a Member`)
         end),
         chief = (function(a390)
             --[[
               name: chief
-              line: 1025
+              line: 1026
             ]]
             return (`{a390.name} is now the Chief`)
         end),
         renamed = (function(a391)
             --[[
               name: renamed
-              line: 1028
+              line: 1029
             ]]
+            if a391.tag then
+                return (`The tribe is now [{a391.tag}] {a391.name}`)
+            end
+
             return (`The tribe is now called {a391.name}`)
         end),
         took = (function(a392)
             --[[
               name: took
-              line: 1031
+              line: 1032
               upvalues:
                 tribes (copy, index: 1)
             ]]
@@ -1993,7 +1997,7 @@ function v10.Init(a26)
         lost = (function(a393)
             --[[
               name: lost
-              line: 1034
+              line: 1035
               upvalues:
                 tribes (copy, index: 1)
             ]]
@@ -2006,7 +2010,7 @@ function v10.Init(a26)
     local function heldChips(a397, parent, layoutOrder: number, backgroundColor3, predicate, text: string)
         --[[
           name: heldChips
-          line: 1055
+          line: 1056
           upvalues:
             ui (copy, index: 1)
             card (copy, index: 2)
@@ -2041,7 +2045,7 @@ function v10.Init(a26)
                 parent3,
                 function()
                     --[[
-                      line: 1061
+                      line: 1062
                       upvalues:
                         showTab (copy, index: 1)
                     ]]
@@ -2075,7 +2079,7 @@ function v10.Init(a26)
             parent4.Activated:Connect(
                 function()
                     --[[
-                      line: 1076
+                      line: 1077
                       upvalues:
                         timestamp (ref,  index: 1)
                         a26 (copy, index: 2)
@@ -2095,7 +2099,7 @@ function v10.Init(a26)
             task.spawn(
                 function()
                     --[[
-                      line: 1086
+                      line: 1087
                       upvalues:
                         tribes (copy, index: 1)
                         predicate (copy, index: 2)
@@ -2124,7 +2128,7 @@ function v10.Init(a26)
     local function renderOverview(tribe)
         --[[
           name: renderOverview
-          line: 1102
+          line: 1103
           upvalues:
             count3 (ref,  index: 1)
             clear (copy, index: 2)
@@ -2247,7 +2251,7 @@ function v10.Init(a26)
             v456,
             function(a459)
                 --[[
-                  line: 1141
+                  line: 1142
                   upvalues:
                     ui (copy, index: 1)
                 ]]
@@ -2265,7 +2269,7 @@ function v10.Init(a26)
                 ui3,
                 function()
                     --[[
-                      line: 1147
+                      line: 1148
                       upvalues:
                         a26 (copy, index: 1)
                     ]]
@@ -2284,7 +2288,7 @@ function v10.Init(a26)
             ui3,
             function()
                 --[[
-                  line: 1151
+                  line: 1152
                   upvalues:
                     tribe (copy, index: 1)
                     openDialog (copy, index: 2)
@@ -2307,7 +2311,7 @@ function v10.Init(a26)
                             fn = (function()
                                 --[[
                                   name: fn
-                                  line: 1156
+                                  line: 1157
                                   upvalues:
                                     act (copy, index: 1)
                                     a26 (copy, index: 2)
@@ -2483,7 +2487,7 @@ function v10.Init(a26)
             backgroundColor32,
             function()
                 --[[
-                  line: 1264
+                  line: 1265
                   upvalues:
                     v433 (copy, index: 1)
                     count3 (ref,  index: 2)
@@ -2585,7 +2589,7 @@ function v10.Init(a26)
         local function canManage(a531, a532)
             --[[
               name: canManage
-              line: 1312
+              line: 1313
             ]]
             return not (a531 ~= "chief" or a532 == "chief") or (a531 == "elder" and a532 == "member")
         end
@@ -2594,7 +2598,7 @@ function v10.Init(a26)
     local function manage(value, tribe)
         --[[
           name: manage
-          line: 1316
+          line: 1317
           upvalues:
             roleIn (copy, index: 1)
             act (copy, index: 2)
@@ -2614,7 +2618,7 @@ function v10.Init(a26)
                         fn = (function()
                             --[[
                               name: fn
-                              line: 1321
+                              line: 1322
                               upvalues:
                                 act (copy, index: 1)
                                 value (copy, index: 2)
@@ -2631,7 +2635,7 @@ function v10.Init(a26)
                         fn = (function()
                             --[[
                               name: fn
-                              line: 1325
+                              line: 1326
                               upvalues:
                                 act (copy, index: 1)
                                 value (copy, index: 2)
@@ -2649,7 +2653,7 @@ function v10.Init(a26)
                     fn = (function()
                         --[[
                           name: fn
-                          line: 1329
+                          line: 1330
                           upvalues:
                             openDialog (copy, index: 1)
                             value (copy, index: 2)
@@ -2665,7 +2669,7 @@ function v10.Init(a26)
                                     fn = (function()
                                         --[[
                                           name: fn
-                                          line: 1331
+                                          line: 1332
                                           upvalues:
                                             act (copy, index: 1)
                                             value (copy, index: 2)
@@ -2689,7 +2693,7 @@ function v10.Init(a26)
                 fn = (function()
                     --[[
                       name: fn
-                      line: 1338
+                      line: 1339
                       upvalues:
                         value (copy, index: 1)
                         tribe (copy, index: 2)
@@ -2739,7 +2743,7 @@ function v10.Init(a26)
                                 fn = (function()
                                     --[[
                                       name: fn
-                                      line: 1347
+                                      line: 1348
                                       upvalues:
                                         act (copy, index: 1)
                                         value (copy, index: 2)
@@ -2763,7 +2767,7 @@ function v10.Init(a26)
     local function memberRow(value, tribe, layoutOrder)
         --[[
           name: memberRow
-          line: 1362
+          line: 1363
           upvalues:
             roleIn (copy, index: 1)
             localPlayer (copy, index: 2)
@@ -2913,7 +2917,7 @@ function v10.Init(a26)
                 parent5.Activated:Connect(
                     function()
                         --[[
-                          line: 1426
+                          line: 1427
                           upvalues:
                             timestamp (ref,  index: 1)
                             a26 (copy, index: 2)
@@ -2942,7 +2946,7 @@ function v10.Init(a26)
                 parent6.Activated:Connect(
                     function()
                         --[[
-                          line: 1440
+                          line: 1441
                           upvalues:
                             timestamp (ref,  index: 1)
                             openDialog (copy, index: 2)
@@ -2965,7 +2969,7 @@ function v10.Init(a26)
                                     fn = (function()
                                         --[[
                                           name: fn
-                                          line: 1445
+                                          line: 1446
                                           upvalues:
                                             act (copy, index: 1)
                                             value (copy, index: 2)
@@ -2994,7 +2998,7 @@ function v10.Init(a26)
                 parent7.Activated:Connect(
                     function()
                         --[[
-                          line: 1458
+                          line: 1459
                           upvalues:
                             timestamp (ref,  index: 1)
                             manage (copy, index: 2)
@@ -3015,7 +3019,7 @@ function v10.Init(a26)
     local function invitePicker()
         --[[
           name: invitePicker
-          line: 1468
+          line: 1469
           upvalues:
             openDialog (copy, index: 1)
             ui (copy, index: 2)
@@ -3039,7 +3043,7 @@ function v10.Init(a26)
             {{text = "DONE"}},
             function(parent)
                 --[[
-                  line: 1469
+                  line: 1470
                   upvalues:
                     ui (copy, index: 1)
                     v42 (ref,  index: 2)
@@ -3099,7 +3103,7 @@ function v10.Init(a26)
                                 parent2,
                                 function()
                                     --[[
-                                      line: 1487
+                                      line: 1488
                                       upvalues:
                                         act (copy, index: 1)
                                         player (copy, index: 2)
@@ -3136,7 +3140,7 @@ function v10.Init(a26)
         local function lookupName(userId, callback)
             --[[
               name: lookupName
-              line: 1508
+              line: 1509
               upvalues:
                 v605 (copy, index: 1)
                 players (copy, index: 2)
@@ -3149,7 +3153,7 @@ function v10.Init(a26)
             task.spawn(
                 function()
                     --[[
-                      line: 1513
+                      line: 1514
                       upvalues:
                         players (copy, index: 1)
                         userId (copy, index: 2)
@@ -3159,7 +3163,7 @@ function v10.Init(a26)
                     local success, name = pcall(
                         function()
                             --[[
-                              line: 1514
+                              line: 1515
                               upvalues:
                                 players (copy, index: 1)
                                 userId (copy, index: 2)
@@ -3180,7 +3184,7 @@ function v10.Init(a26)
     local function pendingRow(a612, layoutOrder)
         --[[
           name: pendingRow
-          line: 1523
+          line: 1524
           upvalues:
             ui (copy, index: 1)
             v27 (ref,  index: 2)
@@ -3232,7 +3236,7 @@ function v10.Init(a26)
         local function sub(a625)
             --[[
               name: sub
-              line: 1533
+              line: 1534
               upvalues:
                 a612 (copy, index: 1)
                 ago (copy, index: 2)
@@ -3262,7 +3266,7 @@ function v10.Init(a26)
         if not display and not name and 0 < number then
             local v629 = function(text)
                 --[[
-                  line: 1541
+                  line: 1542
                   upvalues:
                     v622 (copy, index: 1)
                 ]]
@@ -3281,7 +3285,7 @@ function v10.Init(a26)
                 task.spawn(
                     function()
                         --[[
-                          line: 1513
+                          line: 1514
                           upvalues:
                             players (copy, index: 1)
                             number (copy, index: 2)
@@ -3291,7 +3295,7 @@ function v10.Init(a26)
                         local success, name = pcall(
                             function()
                                 --[[
-                                  line: 1514
+                                  line: 1515
                                   upvalues:
                                     players (copy, index: 1)
                                     number (copy, index: 2)
@@ -3317,7 +3321,7 @@ function v10.Init(a26)
             ui2,
             function()
                 --[[
-                  line: 1548
+                  line: 1549
                   upvalues:
                     act (copy, index: 1)
                     number (copy, index: 2)
@@ -3335,7 +3339,7 @@ function v10.Init(a26)
     local function renderMembers(tribe)
         --[[
           name: renderMembers
-          line: 1555
+          line: 1556
           upvalues:
             clear (copy, index: 1)
             parent16 (copy, index: 2)
@@ -3391,7 +3395,7 @@ function v10.Init(a26)
                 ui5,
                 function()
                     --[[
-                      line: 1570
+                      line: 1571
                       upvalues:
                         invitePicker (copy, index: 1)
                     ]]
@@ -3429,7 +3433,7 @@ function v10.Init(a26)
                     ui2,
                     function()
                         --[[
-                          line: 1587
+                          line: 1588
                           upvalues:
                             act (copy, index: 1)
                             v650 (copy, index: 2)
@@ -3444,7 +3448,7 @@ function v10.Init(a26)
                     ui2,
                     function()
                         --[[
-                          line: 1590
+                          line: 1591
                           upvalues:
                             act (copy, index: 1)
                             v650 (copy, index: 2)
@@ -3467,7 +3471,7 @@ function v10.Init(a26)
             values,
             function(left, right)
                 --[[
-                  line: 1600
+                  line: 1601
                   upvalues:
                     v656 (copy, index: 1)
                 ]]
@@ -3537,7 +3541,7 @@ function v10.Init(a26)
         local function boardValue(a684)
             --[[
               name: boardValue
-              line: 1692
+              line: 1693
               upvalues:
                 v673 (ref, index: 1)
             ]]
@@ -3549,7 +3553,7 @@ function v10.Init(a26)
     local function boardRow(a687, a688, parent, layoutOrder: number, a691: boolean)
         --[[
           name: boardRow
-          line: 1696
+          line: 1697
           upvalues:
             v27 (ref,  index: 1)
             ui (copy, index: 2)
@@ -3672,7 +3676,7 @@ function v10.Init(a26)
     local function paintPeriod()
         --[[
           name: paintPeriod
-          line: 1770
+          line: 1771
           upvalues:
             v674 (copy, index: 1)
             v673 (ref,  index: 2)
@@ -3721,7 +3725,7 @@ function v10.Init(a26)
     local function drawPin(a739)
         --[[
           name: drawPin
-          line: 1805
+          line: 1806
           upvalues:
             v673 (ref,  index: 1)
             httpService (copy, index: 2)
@@ -3797,7 +3801,7 @@ function v10.Init(a26)
     local function showBoard(a750, a751: number)
         --[[
           name: showBoard
-          line: 1829
+          line: 1830
           upvalues:
             v42 (ref,  index: 1)
             roleIn (copy, index: 2)
@@ -3851,7 +3855,7 @@ function v10.Init(a26)
         local function pin()
             --[[
               name: pin
-              line: 1841
+              line: 1842
               upvalues:
                 v756 (copy, index: 1)
                 v753 (ref,  index: 2)
@@ -3877,7 +3881,7 @@ function v10.Init(a26)
                 task.spawn(
                     function()
                         --[[
-                          line: 1845
+                          line: 1846
                           upvalues:
                             tribes (copy, index: 1)
                             v765 (copy, index: 2)
@@ -3948,7 +3952,7 @@ function v10.Init(a26)
         local function build(key: number)
             --[[
               name: build
-              line: 1867
+              line: 1868
               upvalues:
                 v757 (copy, index: 1)
                 boardRow (copy, index: 2)
@@ -3973,7 +3977,7 @@ function v10.Init(a26)
             task.spawn(
                 function()
                     --[[
-                      line: 1878
+                      line: 1879
                       upvalues:
                         v757 (copy, index: 1)
                         v778 (copy, index: 2)
@@ -4002,7 +4006,7 @@ function v10.Init(a26)
         local function loadBoard()
             --[[
               name: loadBoard
-              line: 1892
+              line: 1893
               upvalues:
                 count4 (ref,  index: 1)
                 v673 (ref,  index: 2)
@@ -4111,7 +4115,7 @@ function v10.Init(a26)
             v805.Activated:Connect(
                 function()
                     --[[
-                      line: 1928
+                      line: 1929
                       upvalues:
                         v673 (ref,  index: 1)
                         v804 (copy, index: 2)
@@ -4151,7 +4155,7 @@ function v10.Init(a26)
             local function holderOf(mapKey)
                 --[[
                   name: holderOf
-                  line: 1954
+                  line: 1955
                   upvalues:
                     v814 (ref, index: 1)
                 ]]
@@ -4171,7 +4175,7 @@ function v10.Init(a26)
         local function regionAt(a821, a822)
             --[[
               name: regionAt
-              line: 1966
+              line: 1967
               upvalues:
                 TribeMapGrid (copy, index: 1)
                 v819 (copy, index: 2)
@@ -4209,7 +4213,7 @@ function v10.Init(a26)
             local function selectTerritory(a834)
                 --[[
                   name: selectTerritory
-                  line: 1988
+                  line: 1989
                   upvalues:
                     timestamp (ref,  index: 1)
                     v813 (ref,  index: 2)
@@ -4233,7 +4237,7 @@ function v10.Init(a26)
 
         v832 = function()
             --[[
-              line: 2000
+              line: 2001
               upvalues:
                 v811 (copy, index: 1)
                 v814 (ref,  index: 2)
@@ -4374,7 +4378,7 @@ function v10.Init(a26)
                     parent.Activated:Connect(
                         function()
                             --[[
-                              line: 2102
+                              line: 2103
                               upvalues:
                                 timestamp (ref,  index: 1)
                                 a26 (copy, index: 2)
@@ -4409,7 +4413,7 @@ function v10.Init(a26)
             ui2.Activated:Connect(
                 function()
                     --[[
-                      line: 2025
+                      line: 2026
                       upvalues:
                         ui2 (copy, index: 1)
                         ui (copy, index: 2)
@@ -4532,7 +4536,7 @@ function v10.Init(a26)
                     parent.Activated:Connect(
                         function()
                             --[[
-                              line: 2081
+                              line: 2082
                               upvalues:
                                 mapKey (copy, index: 1)
                                 timestamp (ref,  index: 2)
@@ -4562,7 +4566,7 @@ function v10.Init(a26)
 
         v818 = function(mapKey)
             --[[
-              line: 2114
+              line: 2115
               upvalues:
                 clear (copy, index: 1)
                 parent23 (copy, index: 2)
@@ -4629,7 +4633,7 @@ function v10.Init(a26)
                     parent3.Activated:Connect(
                         function()
                             --[[
-                              line: 2131
+                              line: 2132
                               upvalues:
                                 timestamp (ref,  index: 1)
                                 a26 (copy, index: 2)
@@ -4774,7 +4778,7 @@ function v10.Init(a26)
                 v941,
                 function(left, right)
                     --[[
-                      line: 2194
+                      line: 2195
                     ]]
                     local n = left.n
                     return right.n < n
@@ -4822,7 +4826,7 @@ function v10.Init(a26)
 
         v141.Territories = function()
             --[[
-              line: 2213
+              line: 2214
               upvalues:
                 v814 (ref,  index: 1)
                 tribes (copy, index: 2)
@@ -4882,7 +4886,7 @@ function v10.Init(a26)
             task.defer(
                 function()
                     --[[
-                      line: 2231
+                      line: 2232
                       upvalues:
                         v832 (ref, index: 1)
                         v818 (ref, index: 2)
@@ -4905,7 +4909,7 @@ function v10.Init(a26)
         local function viewMemberRow(value, layoutOrder)
             --[[
               name: viewMemberRow
-              line: 2248
+              line: 2249
               upvalues:
                 v27 (ref,  index: 1)
                 ui (copy, index: 2)
@@ -4994,7 +4998,7 @@ function v10.Init(a26)
         local function renderView(a1000, a1001: boolean)
             --[[
               name: renderView
-              line: 2308
+              line: 2309
               upvalues:
                 clear (copy, index: 1)
                 parent27 (copy, index: 2)
@@ -5038,7 +5042,7 @@ function v10.Init(a26)
                 ui.new("Frame", {Name = "BackRow", LayoutOrder = 0, Size = UDim2.new(1, -6, 0, 40), Parent = parent27}),
                 function()
                     --[[
-                      line: 2313
+                      line: 2314
                       upvalues:
                         showTab (copy, index: 1)
                         v971 (ref,  index: 2)
@@ -5141,7 +5145,7 @@ function v10.Init(a26)
                     backgroundColor3,
                     function()
                         --[[
-                          line: 2359
+                          line: 2360
                           upvalues:
                             v1033 (copy, index: 1)
                             count6 (ref,  index: 2)
@@ -5178,7 +5182,7 @@ function v10.Init(a26)
                 values,
                 function(left, right)
                     --[[
-                      line: 2375
+                      line: 2376
                       upvalues:
                         v1038 (copy, index: 1)
                     ]]
@@ -5210,7 +5214,7 @@ function v10.Init(a26)
 
         v45 = function(a1049, a1050)
             --[[
-              line: 2392
+              line: 2393
               upvalues:
                 v42 (ref,  index: 1)
                 roleIn (copy, index: 2)
@@ -5271,7 +5275,7 @@ function v10.Init(a26)
             task.spawn(
                 function()
                     --[[
-                      line: 2416
+                      line: 2417
                       upvalues:
                         tribes (copy, index: 1)
                         a1049 (copy, index: 2)
@@ -5310,7 +5314,7 @@ function v10.Init(a26)
                         ui2,
                         function()
                             --[[
-                              line: 2426
+                              line: 2427
                               upvalues:
                                 showTab (copy, index: 1)
                                 v971 (ref,  index: 2)
@@ -5341,7 +5345,7 @@ function v10.Init(a26)
     ;(function(parent, a1065: number)
         --[[
           name: pad
-          line: 211
+          line: 212
           upvalues:
             ui (copy, index: 1)
         ]]
@@ -5358,7 +5362,7 @@ function v10.Init(a26)
     local function field(name: string, text: string, placeholderText: string, a1077, layoutOrder: number, parent)
         --[[
           name: field
-          line: 2450
+          line: 2451
           upvalues:
             ui (copy, index: 1)
             caps (copy, index: 2)
@@ -5379,7 +5383,7 @@ function v10.Init(a26)
         ui2:GetPropertyChangedSignal("Text"):Connect(
             function()
                 --[[
-                  line: 2472
+                  line: 2473
                   upvalues:
                     ui2 (copy, index: 1)
                     a1077 (copy, index: 2)
@@ -5397,7 +5401,7 @@ function v10.Init(a26)
         ui2.Focused:Connect(
             function()
                 --[[
-                  line: 2479
+                  line: 2480
                   upvalues:
                     ui (copy, index: 1)
                     v1083 (copy, index: 2)
@@ -5410,7 +5414,7 @@ function v10.Init(a26)
         ui2.FocusLost:Connect(
             function()
                 --[[
-                  line: 2482
+                  line: 2483
                   upvalues:
                     ui (copy, index: 1)
                     v1083 (copy, index: 2)
@@ -5426,43 +5430,47 @@ function v10.Init(a26)
 
     local v1085 = field("Tag", "TAG  ·  2 TO 4 LETTERS OR NUMBERS", "NITE", child.TAG_MAX, 3, parent29)
     local v1086 = field("TribeName", "NAME", "Night Owls", child.NAME_MAX, 4, parent29)
-    local parent34 = ui.new("Frame", {Name = "JoinWrap", LayoutOrder = 5, Size = UDim2.new(1, -6, 0, 86), Parent = parent29})
-    caps("WHO CAN JOIN", {Parent = parent34})
-    local parent35 = ui.new("Frame", {Name = "JoinMode", Position = udim2FromOffset(0, 20), Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = backgroundColor3, BackgroundTransparency = 0.25, ui.Corner(theme.Radius.Pill), ui.Padding(4, 4, 4, 4), (ui.List(Enum.FillDirection.Horizontal, 4)), Parent = parent34})
-    local v1089 = label({Name = "JoinDesc", Text = "", TextSize = 13, FontFace = fonts.SemiBold, TextColor3 = textColor3, Position = udim2FromOffset(4, 66), Size = UDim2.new(1, -8, 0, 16), Parent = parent34})
-    local v1090 = {}
+    local parent34 = ui.new("Frame", {Name = "RenameWrap", LayoutOrder = 5, Visible = false, Size = UDim2.new(1, -6, 0, 46), Parent = parent29})
+    local v1088 = ui.Button({Name = "Rename", Text = "", Style = "Dark", TextSize = 16, Radius = 10, Size = UDim2.fromScale(1, 1), Parent = parent34})
+    v1088.Label.RichText = true
+    local v1089 = label({Name = "Ready", Text = "Rename unlocked: type a new tag or name, then save", TextSize = 14, TextWrapped = true, Visible = false, FontFace = fonts.SemiBold, TextColor3 = colors.Accent, TextTruncate = Enum.TextTruncate.None, Size = UDim2.fromScale(1, 1), Parent = parent34})
+    local parent35 = ui.new("Frame", {Name = "JoinWrap", LayoutOrder = 6, Size = UDim2.new(1, -6, 0, 86), Parent = parent29})
+    caps("WHO CAN JOIN", {Parent = parent35})
+    local parent36 = ui.new("Frame", {Name = "JoinMode", Position = udim2FromOffset(0, 20), Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = backgroundColor3, BackgroundTransparency = 0.25, ui.Corner(theme.Radius.Pill), ui.Padding(4, 4, 4, 4), (ui.List(Enum.FillDirection.Horizontal, 4)), Parent = parent35})
+    local v1092 = label({Name = "JoinDesc", Text = "", TextSize = 13, FontFace = fonts.SemiBold, TextColor3 = textColor3, Position = udim2FromOffset(4, 66), Size = UDim2.new(1, -8, 0, 16), Parent = parent35})
+    local v1093 = {}
 
     for layoutOrder, name in child.JOIN_MODES do
-        v1090[name] = ui.new("TextButton", {Name = name, Text = v17[name], AutoButtonColor = false, FontFace = fonts.Heavy, TextSize = 13, TextColor3 = colors.TextDim, Size = UDim2.new(0.3333333333333333, -3, 1, 0), LayoutOrder = layoutOrder, BackgroundColor3 = colors.Accent, BackgroundTransparency = 1, (ui.Corner(theme.Radius.Pill)), Parent = parent35})
+        v1093[name] = ui.new("TextButton", {Name = name, Text = v17[name], AutoButtonColor = false, FontFace = fonts.Heavy, TextSize = 13, TextColor3 = colors.TextDim, Size = UDim2.new(0.3333333333333333, -3, 1, 0), LayoutOrder = layoutOrder, BackgroundColor3 = colors.Accent, BackgroundTransparency = 1, (ui.Corner(theme.Radius.Pill)), Parent = parent36})
     end
 
-    local parent36 = ui.new("Frame", {Name = "LevelWrap", LayoutOrder = 6, Size = UDim2.new(1, -6, 0, 66), Parent = parent29})
-    caps("MINIMUM LEVEL TO JOIN", {Parent = parent36})
-    local parent37 = ui.new("Frame", {Name = "Stepper", Position = udim2FromOffset(0, 20), Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = backgroundColor3, BackgroundTransparency = 0.25, (ui.Corner(theme.Radius.Pill)), Parent = parent36})
-    local v1095 = label({Name = "Value", Text = "", TextSize = 18, FontFace = fonts.Display, TextXAlignment = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), Parent = parent37})
-    local v1096 = ui.IconButton({Name = "Minus", Text = "-", TextSize = 24, Radius = 17, Size = udim2FromOffset(34, 34), Position = udim2FromOffset(4, 4), Color = colors.Raised, Parent = parent37})
-    local v1097 = ui.IconButton({Name = "Plus", Text = "+", TextSize = 22, Radius = 17, Size = udim2FromOffset(34, 34), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 4), Color = colors.Raised, Parent = parent37})
+    local parent37 = ui.new("Frame", {Name = "LevelWrap", LayoutOrder = 7, Size = UDim2.new(1, -6, 0, 66), Parent = parent29})
+    caps("MINIMUM LEVEL TO JOIN", {Parent = parent37})
+    local parent38 = ui.new("Frame", {Name = "Stepper", Position = udim2FromOffset(0, 20), Size = UDim2.new(1, 0, 0, 42), BackgroundColor3 = backgroundColor3, BackgroundTransparency = 0.25, (ui.Corner(theme.Radius.Pill)), Parent = parent37})
+    local v1098 = label({Name = "Value", Text = "", TextSize = 18, FontFace = fonts.Display, TextXAlignment = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), Parent = parent38})
+    local v1099 = ui.IconButton({Name = "Minus", Text = "-", TextSize = 24, Radius = 17, Size = udim2FromOffset(34, 34), Position = udim2FromOffset(4, 4), Color = colors.Raised, Parent = parent38})
+    local v1100 = ui.IconButton({Name = "Plus", Text = "+", TextSize = 22, Radius = 17, Size = udim2FromOffset(34, 34), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 4), Color = colors.Raised, Parent = parent38})
     section("EMBLEM", #child.ICONS, "pick one", 1, parent30)
-    local parent38 = ui.new("Frame", {Name = "Icons", LayoutOrder = 2, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
-    ui.new("UIGridLayout", {FillDirectionMaxCells = 12, CellSize = udim2FromOffset(v27.cell, v27.cell), CellPadding = udim2FromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent38})
+    local parent39 = ui.new("Frame", {Name = "Icons", LayoutOrder = 2, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
+    ui.new("UIGridLayout", {FillDirectionMaxCells = 12, CellSize = udim2FromOffset(v27.cell, v27.cell), CellPadding = udim2FromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent39})
     section("COLOUR", nil, "the crest", 3, parent30)
-    local parent39 = ui.new("Frame", {Name = "Color1", LayoutOrder = 4, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
-    ui.new("UIGridLayout", {FillDirectionMaxCells = 12, CellSize = udim2FromOffset(v27.swatch, v27.swatch), CellPadding = udim2FromOffset(10, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent39})
-    section("SECOND COLOUR", nil, "the icon and rim", 5, parent30)
-    local parent40 = ui.new("Frame", {Name = "Color2", LayoutOrder = 6, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
+    local parent40 = ui.new("Frame", {Name = "Color1", LayoutOrder = 4, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
     ui.new("UIGridLayout", {FillDirectionMaxCells = 12, CellSize = udim2FromOffset(v27.swatch, v27.swatch), CellPadding = udim2FromOffset(10, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent40})
-    local parent41 = ui.new("Frame", {Name = "Buttons", Size = UDim2.new(1, -6, 0, 54), LayoutOrder = 20, (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Right)), Parent = parent30})
+    section("SECOND COLOUR", nil, "the icon and rim", 5, parent30)
+    local parent41 = ui.new("Frame", {Name = "Color2", LayoutOrder = 6, Size = UDim2.new(1, -6, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = parent30})
+    ui.new("UIGridLayout", {FillDirectionMaxCells = 12, CellSize = udim2FromOffset(v27.swatch, v27.swatch), CellPadding = udim2FromOffset(10, 10), SortOrder = Enum.SortOrder.LayoutOrder, Parent = parent41})
+    local parent42 = ui.new("Frame", {Name = "Buttons", Size = UDim2.new(1, -6, 0, 54), LayoutOrder = 20, (ui.List(Enum.FillDirection.Horizontal, 10, Enum.HorizontalAlignment.Right)), Parent = parent30})
     label({Name = "Credit", Text = "Emblem icons by Lorc, Delapouite, Caro Asercion, Carl Olsen and sbed from game-icons.net, CC BY 3.0 (creativecommons.org/licenses/by/3.0), recoloured", TextSize = 12, TextWrapped = true, LayoutOrder = 21, FontFace = fonts.Medium, TextColor3 = colors.TextMuted, TextTruncate = Enum.TextTruncate.None, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.new(1, -6, 0, 0), Parent = parent30})
-    local v1102 = ui.Button({Name = "Cancel", Text = "BACK", Style = "Dark", LayoutOrder = 1, Size = udim2FromOffset(150, 52), Parent = parent41})
-    local v1103 = ui.Button({Name = "Submit", Text = "FOUND TRIBE", Style = "Primary", LayoutOrder = 2, Size = udim2FromOffset(240, 52), Parent = parent41})
-    local v1104 = {}
-    local v1105 = {}
-    local v1106 = {}
+    local v1105 = ui.Button({Name = "Cancel", Text = "BACK", Style = "Dark", LayoutOrder = 1, Size = udim2FromOffset(150, 52), Parent = parent42})
+    local v1106 = ui.Button({Name = "Submit", Text = "FOUND TRIBE", Style = "Primary", LayoutOrder = 2, Size = udim2FromOffset(240, 52), Parent = parent42})
+    local v1107 = {}
+    local v1108 = {}
+    local v1109 = {}
 
     local function paintForm()
         --[[
           name: paintForm
-          line: 2522
+          line: 2528
           upvalues:
             tribeEmblem (copy, index: 1)
             v1059 (ref,  index: 2)
@@ -5472,78 +5480,78 @@ function v10.Init(a26)
             TribeEmblem (copy, index: 6)
             v1072 (copy, index: 7)
             localPlayer (copy, index: 8)
-            v1104 (copy, index: 9)
-            v1105 (copy, index: 10)
-            v1106 (copy, index: 11)
-            v1090 (copy, index: 12)
+            v1107 (copy, index: 9)
+            v1108 (copy, index: 10)
+            v1109 (copy, index: 11)
+            v1093 (copy, index: 12)
             colors (copy, index: 13)
-            v1089 (copy, index: 14)
+            v1092 (copy, index: 14)
             v18 (copy, index: 15)
-            v1095 (copy, index: 16)
+            v1098 (copy, index: 16)
         ]]
-        local v1108
+        local v1111
         tribeEmblem:Set(v1059.icon, v1059.color1, v1059.color2, v1059.tag)
         v1067(child.Color(v1059.color1))
-        local v1109 = child.CleanTag(v1085.Text)
-        local v1110 = TribeEmblem.TagColor(v1059.color1)
+        local v1112 = child.CleanTag(v1085.Text)
+        local v1113 = TribeEmblem.TagColor(v1059.color1)
         local stringFormat = string.format
         local number = tonumber(localPlayer:GetAttribute("Level")) or 1
-        local v1113 = v1110:ToHex()
+        local v1116 = v1113:ToHex()
 
-        if v1109 == "" then
-            v1108 = "TAG"
+        if v1112 == "" then
+            v1111 = "TAG"
         else
-            v1108 = v1109
+            v1111 = v1112
         end
 
-        v1072.Text = stringFormat("<font color=\"#AEB5C2\">[%d]</font> <font color=\"#%s\">[%s]</font> %s", number, v1113, v1108, localPlayer.DisplayName)
+        v1072.Text = stringFormat("<font color=\"#AEB5C2\">[%d]</font> <font color=\"#%s\">[%s]</font> %s", number, v1116, v1111, localPlayer.DisplayName)
 
-        for v1114, v1115 in v1104 do
-            v1115.emblem:Set(v1114, v1059.color1, v1059.color2, nil)
-            v1115.stroke.Transparency = v1114 ~= v1059.icon and 1 or 0
-            v1115.button.BackgroundTransparency = v1114 ~= v1059.icon and 0.45 or 0.1
+        for v1117, v1118 in v1107 do
+            v1118.emblem:Set(v1117, v1059.color1, v1059.color2, nil)
+            v1118.stroke.Transparency = v1117 ~= v1059.icon and 1 or 0
+            v1118.button.BackgroundTransparency = v1117 ~= v1059.icon and 0.45 or 0.1
         end
 
-        for v1116, v1117 in v1105 do
-            v1117.Transparency = v1116 ~= v1059.color1 and 1 or 0
+        for v1119, v1120 in v1108 do
+            v1120.Transparency = v1119 ~= v1059.color1 and 1 or 0
         end
 
-        for v1118, v1119 in v1106 do
-            v1119.Transparency = v1118 ~= v1059.color2 and 1 or 0
+        for v1121, v1122 in v1109 do
+            v1122.Transparency = v1121 ~= v1059.color2 and 1 or 0
         end
 
-        for v1120, v1121 in v1090 do
-            v1121.BackgroundTransparency = v1120 ~= v1059.joinMode and 1 or 0
-            v1121.TextColor3 = if v1120 == v1059.joinMode then colors.Text else colors.TextDim
+        for v1123, v1124 in v1093 do
+            v1124.BackgroundTransparency = v1123 ~= v1059.joinMode and 1 or 0
+            v1124.TextColor3 = if v1123 == v1059.joinMode then colors.Text else colors.TextDim
         end
 
-        v1089.Text = v18[v1059.joinMode] or ""
-        v1095.Text = not (0 < v1059.minLevel) and "ANY LEVEL" or `LEVEL {v1059.minLevel}+`
+        v1092.Text = v18[v1059.joinMode] or ""
+        v1098.Text = not (0 < v1059.minLevel) and "ANY LEVEL" or `LEVEL {v1059.minLevel}+`
     end
 
-    for v1122 = 1, #child.ICONS do
+    for v1125 = 1, #child.ICONS do
         do
-            local ui7 = ui.new("TextButton", {Name = "Icon" .. v1122, Text = "", AutoButtonColor = false, LayoutOrder = v1122, BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.45, (ui.Corner(10)), Parent = parent38})
+            local ui7 = ui.new("TextButton", {Name = "Icon" .. v1125, Text = "", AutoButtonColor = false, LayoutOrder = v1125, BackgroundColor3 = colors.PanelHi, BackgroundTransparency = 0.45, (ui.Corner(10)), Parent = parent39})
 
             do
                 local stroke = ui.Stroke(colors.Accent, 2, 1)
                 stroke.Parent = ui7
-                v1104[v1122] = {button = ui7, stroke = stroke, emblem = TribeEmblem.new(v27.cell - 6, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui7})}
+                v1107[v1125] = {button = ui7, stroke = stroke, emblem = TribeEmblem.new(v27.cell - 6, {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Parent = ui7})}
             end
 
             ui7.Activated:Connect(
                 function()
                     --[[
-                      line: 2552
+                      line: 2558
                       upvalues:
                         v1059 (ref,  index: 1)
-                        v1122 (copy, index: 2)
+                        v1125 (copy, index: 2)
                         a26 (copy, index: 3)
                         paintForm (copy, index: 4)
                         ui (copy, index: 5)
                         tribeEmblem (copy, index: 6)
                     ]]
-                    v1059.icon = v1122
+                    v1059.icon = v1125
                     a26.Sounds.Play("Click")
                     paintForm()
                     ui.Pop(tribeEmblem.Instance, 0.9)
@@ -5552,49 +5560,53 @@ function v10.Init(a26)
         end
     end
 
-    for v1125, backgroundColor32 in child.COLORS do
-        for v1127, parent42 in {parent39, parent40} do
-            do
-                local parent43 = ui.new("TextButton", {Name = "C" .. v1125, Text = "", AutoButtonColor = false, LayoutOrder = v1125, BackgroundColor3 = backgroundColor32, (ui.Corner(theme.Radius.Pill)), Parent = parent42})
-                local v1130 = ui.Stroke(colors.Text, 3, 1)
-                v1130.Parent = parent43
+    for v1128, backgroundColor32 in child.COLORS do
+        do
+            local v1130 = v1128
 
-                if v1127 == 1 then
-                    v1105[v1125] = v1130
-                else
-                    v1106[v1125] = v1130
-                end
+            for v1131, parent43 in {parent40, parent41} do
+                do
+                    local parent44 = ui.new("TextButton", {Name = "C" .. v1130, Text = "", AutoButtonColor = false, LayoutOrder = v1130, BackgroundColor3 = backgroundColor32, (ui.Corner(theme.Radius.Pill)), Parent = parent43})
+                    local v1134 = ui.Stroke(colors.Text, 3, 1)
+                    v1134.Parent = parent44
 
-                parent43.Activated:Connect(
-                    function()
-                        --[[
-                          line: 2569
-                          upvalues:
-                            v1127 (copy, index: 1)
-                            v1059 (ref,  index: 2)
-                            v1125 (copy, index: 3)
-                            a26 (copy, index: 4)
-                            paintForm (copy, index: 5)
-                        ]]
-                        if v1127 ~= 1 then
-                            v1059.color2 = v1125
-                        else
-                            v1059.color1 = v1125
-                        end
-
-                        a26.Sounds.Play("Click")
-                        paintForm()
+                    if v1131 == 1 then
+                        v1108[v1130] = v1134
+                    else
+                        v1109[v1130] = v1134
                     end
-                )
+
+                    parent44.Activated:Connect(
+                        function()
+                            --[[
+                              line: 2575
+                              upvalues:
+                                v1131 (copy, index: 1)
+                                v1059 (ref,  index: 2)
+                                v1128 (copy, index: 3)
+                                a26 (copy, index: 4)
+                                paintForm (copy, index: 5)
+                            ]]
+                            if v1131 ~= 1 then
+                                v1059.color2 = v1128
+                            else
+                                v1059.color1 = v1128
+                            end
+
+                            a26.Sounds.Play("Click")
+                            paintForm()
+                        end
+                    )
+                end
             end
         end
     end
 
-    for joinMode, v1132 in v1090 do
-        v1132.Activated:Connect(
+    for joinMode, v1136 in v1093 do
+        v1136.Activated:Connect(
             function()
                 --[[
-                  line: 2581
+                  line: 2587
                   upvalues:
                     v1059 (ref,  index: 1)
                     joinMode (copy, index: 2)
@@ -5609,64 +5621,64 @@ function v10.Init(a26)
     end
 
     do
-        local function stepLevel(a1134)
+        local function stepLevel(a1138)
             --[[
               name: stepLevel
-              line: 2587
-              upvalues:
-                v19 (copy, index: 1)
-                v1059 (ref,  index: 2)
-                paintForm (copy, index: 3)
-                ui (copy, index: 4)
-                v1095 (copy, index: 5)
-            ]]
-            local index = table.find(v19, v1059.minLevel) or 1
-            v1059.minLevel = v19[math.clamp(index + a1134, 1, #v19)]
-            paintForm()
-            ui.Bump(v1095, 0.12)
-        end
-    end
-
-    v1096.Activated:Connect(
-        function()
-            --[[
               line: 2593
               upvalues:
                 v19 (copy, index: 1)
                 v1059 (ref,  index: 2)
                 paintForm (copy, index: 3)
                 ui (copy, index: 4)
-                v1095 (copy, index: 5)
+                v1098 (copy, index: 5)
             ]]
             local index = table.find(v19, v1059.minLevel) or 1
-            v1059.minLevel = v19[math.clamp(index + -1, 1, #v19)]
+            v1059.minLevel = v19[math.clamp(index + a1138, 1, #v19)]
             paintForm()
-            ui.Bump(v1095, 0.12)
+            ui.Bump(v1098, 0.12)
         end
-    )
+    end
 
-    v1097.Activated:Connect(
+    v1099.Activated:Connect(
         function()
             --[[
-              line: 2596
+              line: 2599
               upvalues:
                 v19 (copy, index: 1)
                 v1059 (ref,  index: 2)
                 paintForm (copy, index: 3)
                 ui (copy, index: 4)
-                v1095 (copy, index: 5)
+                v1098 (copy, index: 5)
+            ]]
+            local index = table.find(v19, v1059.minLevel) or 1
+            v1059.minLevel = v19[math.clamp(index + -1, 1, #v19)]
+            paintForm()
+            ui.Bump(v1098, 0.12)
+        end
+    )
+
+    v1100.Activated:Connect(
+        function()
+            --[[
+              line: 2602
+              upvalues:
+                v19 (copy, index: 1)
+                v1059 (ref,  index: 2)
+                paintForm (copy, index: 3)
+                ui (copy, index: 4)
+                v1098 (copy, index: 5)
             ]]
             local index = table.find(v19, v1059.minLevel) or 1
             v1059.minLevel = v19[math.clamp(index + 1, 1, #v19)]
             paintForm()
-            ui.Bump(v1095, 0.12)
+            ui.Bump(v1098, 0.12)
         end
     )
 
     v1085:GetPropertyChangedSignal("Text"):Connect(
         function()
             --[[
-              line: 2599
+              line: 2605
               upvalues:
                 v1085 (copy, index: 1)
                 paintForm (copy, index: 2)
@@ -5683,53 +5695,146 @@ function v10.Init(a26)
     )
 
     v1086:GetPropertyChangedSignal("Text"):Connect(paintForm)
+    local timestamp4 = -math.huge
 
-    a26.OpenTribeForm = function(a1139)
+    do
+        local function canRename()
+            --[[
+              name: canRename
+              line: 2616
+              upvalues:
+                v1058 (ref, index: 1)
+                v42 (ref, index: 2)
+            ]]
+            return v1058 == "create" or v42 ~= nil and 0 < (tonumber(v42.renames) or 0)
+        end
+    end
+
+    local function paintRename()
         --[[
-          line: 2609
+          name: paintRename
+          line: 2620
+          upvalues:
+            v1058 (ref,  index: 1)
+            v42 (ref,  index: 2)
+            v1085 (copy, index: 3)
+            v1086 (copy, index: 4)
+            colors (copy, index: 5)
+            a26 (copy, index: 6)
+            parent34 (copy, index: 7)
+            v1089 (copy, index: 8)
+            v1088 (copy, index: 9)
+        ]]
+        local v1146
+        local v1147 = v1058 == "create" or v42 ~= nil and 0 < (tonumber(v42.renames) or 0)
+
+        for _, v1149 in {v1085, v1086} do
+            v1149.TextEditable = v1147
+            v1149.TextColor3 = if v1147 then colors.Text else colors.TextDim
+        end
+
+        local economy = a26.Economy
+        local canBuy = economy ~= nil and economy.CanBuy("tribe_rename")
+        parent34.Visible = v1058 == "settings" and (v1147 or canBuy)
+        v1089.Visible = v1147
+        v1088.Instance.Visible = not v1147
+
+        if not v1147 and canBuy then
+            local text
+            v1146 = economy.Pending("tribe_rename")
+            v1088:SetEnabled(not v1146)
+
+            if v1146 then
+                text = "ONE MOMENT…"
+            else
+                text = string.format("CHANGE NAME & TAG   <font color=\"#FFFFFF\">%s</font> %s", economy.ROBUX, economy.PriceAmount("tribe_rename"))
+            end
+
+            v1088:SetText(text)
+        end
+    end
+
+    v1088.Activated:Connect(
+        function()
+            --[[
+              line: 2637
+              upvalues:
+                timestamp (ref,  index: 1)
+                v1058 (ref,  index: 2)
+                v42 (ref,  index: 3)
+                a26 (copy, index: 4)
+                timestamp4 (ref,  index: 5)
+            ]]
+            if 0.5 <= os.clock() - timestamp then
+                local v1153 = v1058 == "create" or v42 ~= nil and 0 < (tonumber(v42.renames) or 0)
+
+                if not v1153 and a26.Economy and not a26.Economy.Pending("tribe_rename") then
+                    timestamp4 = os.clock()
+                    a26.Economy.Buy("tribe_rename")
+                end
+            end
+        end
+    )
+
+    if a26.Economy then
+        a26.Economy.Changed:Connect(
+            function()
+                --[[
+                  line: 2644
+                  upvalues:
+                    target (ref,  index: 1)
+                    paintRename (copy, index: 2)
+                ]]
+                if target == "Form" then
+                    paintRename()
+                end
+            end
+        )
+    end
+
+    a26.OpenTribeForm = function(a1154)
+        --[[
+          line: 2651
           upvalues:
             v1058 (ref,  index: 1)
             v42 (ref,  index: 2)
             v1059 (ref,  index: 3)
             v1085 (copy, index: 4)
-            colors (copy, index: 5)
-            v1086 (copy, index: 6)
-            v1103 (copy, index: 7)
-            child (copy, index: 8)
-            paintForm (copy, index: 9)
+            v1086 (copy, index: 5)
+            v1106 (copy, index: 6)
+            child (copy, index: 7)
+            paintForm (copy, index: 8)
+            paintRename (copy, index: 9)
             showTab (copy, index: 10)
             parent29 (copy, index: 11)
             parent30 (copy, index: 12)
             ui (copy, index: 13)
             guiService (copy, index: 14)
         ]]
-        v1058 = a1139
+        v1058 = a1154
         local tribe = v42 and v42.tribe
 
-        if a1139 ~= "settings" or type(tribe) ~= "table" then
+        if a1154 ~= "settings" or type(tribe) ~= "table" then
             v1059 = {tag = "", name = "", joinMode = "open", minLevel = 0, icon = math.random(1, #child.ICONS), color1 = math.random(1, 14), color2 = child.WHITE}
             v1085.Text = ""
-            v1085.TextEditable = true
-            v1085.TextColor3 = colors.Text
             v1086.Text = ""
-            v1103:SetText("FOUND TRIBE")
+            v1106:SetText("FOUND TRIBE")
         else
             v1059 = {tag = tribe.tag, name = tribe.name, icon = tribe.icon, color1 = tribe.color1, color2 = tribe.color2, joinMode = tribe.joinMode, minLevel = tonumber(tribe.minLevel)
                 or 0}
             v1085.Text = tribe.tag
-            v1085.TextEditable = false
-            v1085.TextColor3 = colors.TextDim
             v1086.Text = tribe.name
-            v1103:SetText("SAVE")
+            v1106:SetText("SAVE")
         end
 
         paintForm()
+        paintRename()
         showTab("Form")
         parent29.CanvasPosition = Vector2.zero
         parent30.CanvasPosition = Vector2.zero
 
         if ui.Gamepad then
-            guiService.SelectedObject = v1103.Instance
+            guiService.SelectedObject = v1106.Instance
         end
     end
 
@@ -5737,7 +5842,7 @@ function v10.Init(a26)
         local function afterSave()
             --[[
               name: afterSave
-              line: 2637
+              line: 2676
               upvalues:
                 tribes (copy, index: 1)
                 target (ref,  index: 2)
@@ -5745,9 +5850,9 @@ function v10.Init(a26)
                 v42 (ref,  index: 4)
                 showTab (copy, index: 5)
             ]]
-            local v1142 = tribes.Home(true)
+            local v1157 = tribes.Home(true)
             target = nil
-            v44(v1142 or v42)
+            v44(v1157 or v42)
 
             if v42 and type(v42.tribe) == "table" then
                 showTab("Overview")
@@ -5759,51 +5864,52 @@ function v10.Init(a26)
         local function leaveForm()
             --[[
               name: leaveForm
-              line: 2645
+              line: 2684
               upvalues:
                 showTab (copy, index: 1)
                 v42 (ref,  index: 2)
             ]]
-            local v1144 = v42 and v42.tribe and "Overview" or "Find"
-            showTab(v1144)
+            local v1159 = v42 and v42.tribe and "Overview" or "Find"
+            showTab(v1159)
         end
     end
 
-    v1102.Activated:Connect(
+    v1105.Activated:Connect(
         function()
             --[[
-              line: 2648
+              line: 2687
               upvalues:
                 timestamp (ref,  index: 1)
                 showTab (copy, index: 2)
                 v42 (ref,  index: 3)
             ]]
             if 0.5 <= os.clock() - timestamp then
-                local v1145 = v42 and v42.tribe and "Overview" or "Find"
-                showTab(v1145)
+                local v1160 = v42 and v42.tribe and "Overview" or "Find"
+                showTab(v1160)
             end
         end
     )
 
-    v1103.Activated:Connect(
+    v1106.Activated:Connect(
         function()
             --[[
-              line: 2653
+              line: 2692
               upvalues:
                 timestamp (ref,  index: 1)
                 child (copy, index: 2)
                 v1085 (copy, index: 3)
                 v1086 (copy, index: 4)
-                v1058 (ref,  index: 5)
-                a26 (copy, index: 6)
-                ui (copy, index: 7)
-                act (copy, index: 8)
-                v1059 (ref,  index: 9)
-                tribes (copy, index: 10)
-                target (ref,  index: 11)
-                v44 (ref,  index: 12)
-                v42 (ref,  index: 13)
+                v42 (ref,  index: 5)
+                v1058 (ref,  index: 6)
+                a26 (copy, index: 7)
+                ui (copy, index: 8)
+                act (copy, index: 9)
+                v1059 (ref,  index: 10)
+                tribes (copy, index: 11)
+                target (ref,  index: 12)
+                v44 (ref,  index: 13)
                 showTab (copy, index: 14)
+                openDialog (copy, index: 15)
             ]]
             if not (0.5 <= os.clock() - timestamp) then
                 return
@@ -5811,15 +5917,20 @@ function v10.Init(a26)
 
             local tag = child.CleanTag(v1085.Text)
             local name = child.CleanName(v1086.Text)
+            local tribe = v42 and v42.tribe
+            local v1164 = v1058 ~= "create"
+                and (v1058 == "create" or v42 ~= nil and 0 < (tonumber(v42.renames) or 0))
+                and type(tribe) == "table"
+                and (tag ~= tribe.tag or name ~= tribe.name)
 
-            if v1058 == "create" and not child.ValidTag(tag) then
+            if (v1058 == "create" or v1164) and not (child.ValidTag(tag)) then
                 a26.Toast(child.Message("bad_tag"), "error")
                 ui.Shake(v1085.Parent, 6)
 
                 return
             end
 
-            if not child.ValidName(name) then
+            if (v1058 == "create" or v1164) and not (child.ValidName(name)) then
                 a26.Toast(child.Message("bad_name"), "error")
                 ui.Shake(v1086.Parent, 6)
 
@@ -5827,22 +5938,72 @@ function v10.Init(a26)
             end
 
             if v1058 ~= "create" then
-                if act("Settings", {name = name, icon = v1059.icon, color1 = v1059.color1, color2 = v1059.color2, joinMode = v1059.joinMode, minLevel = v1059.minLevel}) then
-                    a26.Toast("Tribe saved", "success")
-                    local v1148 = tribes.Home(true)
-                    target = nil
-                    v44(v1148 or v42)
+                local function save()
+                    --[[
+                      name: save
+                      line: 2718
+                      upvalues:
+                        act (copy, index: 1)
+                        v1059 (ref,  index: 2)
+                        a26 (copy, index: 3)
+                        tribes (copy, index: 4)
+                        target (ref,  index: 5)
+                        v44 (ref,  index: 6)
+                        v42 (ref,  index: 7)
+                        showTab (copy, index: 8)
+                    ]]
+                    if act("Settings", {icon = v1059.icon, color1 = v1059.color1, color2 = v1059.color2, joinMode = v1059.joinMode, minLevel = v1059.minLevel}) then
+                        a26.Toast("Tribe saved", "success")
+                        local v1166 = tribes.Home(true)
+                        target = nil
+                        v44(v1166 or v42)
 
-                    if v42 and type(v42.tribe) == "table" then
-                        showTab("Overview")
+                        if v42 and type(v42.tribe) == "table" then
+                            showTab("Overview")
+                        end
                     end
+                end
+
+                if v1164 then
+                    openDialog(
+                        "Rename the tribe?",
+                        `It becomes [{tag}] {name}. This uses your rename.`,
+                        {
+                            {
+                                text = "RENAME",
+                                style = "Primary",
+                                fn = (function()
+                                    --[[
+                                      name: fn
+                                      line: 2730
+                                      upvalues:
+                                        act (copy, index: 1)
+                                        tag (copy, index: 2)
+                                        tribe (copy, index: 3)
+                                        name (copy, index: 4)
+                                        a26 (copy, index: 5)
+                                        save (copy, index: 6)
+                                    ]]
+                                    local v1167 = {tag = if tag ~= tribe.tag then tag else nil, name = if name ~= tribe.name then name else nil}
+
+                                    if act("Rename", v1167) then
+                                        a26.Sounds.Play("Queue_Join")
+                                        save()
+                                    end
+                                end)
+                            },
+                            {text = "BACK"}
+                        }
+                    )
+                else
+                    save()
                 end
             elseif act("Create", {tag = tag, name = name, icon = v1059.icon, color1 = v1059.color1, color2 = v1059.color2, joinMode = v1059.joinMode, minLevel = v1059.minLevel}) then
                 a26.Sounds.Play("Queue_Join")
                 a26.Toast(`[{tag}] {name} is founded!`, "success")
-                local v1149 = tribes.Home(true)
+                local v1168 = tribes.Home(true)
                 target = nil
-                v44(v1149 or v42)
+                v44(v1168 or v42)
 
                 if v42 and type(v42.tribe) == "table" then
                     showTab("Overview")
@@ -5853,24 +6014,69 @@ function v10.Init(a26)
 
     if a26.Economy then
         a26.Economy.Event:Connect(
-            function(a1150)
+            function(a1169, a1170)
                 --[[
-                  line: 2687
+                  line: 2744
                   upvalues:
                     tribes (copy, index: 1)
                     a26 (copy, index: 2)
-                    timestamp3 (ref,  index: 3)
+                    v42 (ref,  index: 3)
                     v39 (copy, index: 4)
                     target (ref,  index: 5)
+                    v1058 (ref,  index: 6)
+                    paintRename (copy, index: 7)
+                    timestamp4 (ref,  index: 8)
+                    timestamp3 (ref,  index: 9)
                 ]]
-                if a1150 ~= "TribePass" then
+                if a1169 ~= "TribePass" then
+                    return
+                end
+
+                if type(a1170) == "table" and a1170.rename then
+                    task.spawn(
+                        function()
+                            --[[
+                              line: 2750
+                              upvalues:
+                                tribes (copy, index: 1)
+                                a26 (copy, index: 2)
+                                v42 (ref,  index: 3)
+                                v39 (copy, index: 4)
+                                target (ref,  index: 5)
+                                v1058 (ref,  index: 6)
+                                paintRename (copy, index: 7)
+                                timestamp4 (ref,  index: 8)
+                            ]]
+                            local v1171 = tribes.Home(true)
+                            a26.Sounds.Play("Queue_Join")
+                            a26.Toast("Rename unlocked! Pick a new name and tag", "success")
+
+                            if type(v1171) == "table" then
+                                v42 = v1171
+                            end
+
+                            if not v39.IsOpen or type(v42) ~= "table" or type(v42.tribe) ~= "table" then
+                                return
+                            end
+
+                            if target == "Form" and v1058 == "settings" then
+                                paintRename()
+                                return
+                            end
+
+                            if os.clock() - timestamp4 < 120 then
+                                a26.OpenTribeForm("settings")
+                            end
+                        end
+                    )
+
                     return
                 end
 
                 task.spawn(
                     function()
                         --[[
-                          line: 2691
+                          line: 2768
                           upvalues:
                             tribes (copy, index: 1)
                             a26 (copy, index: 2)
@@ -5878,15 +6084,15 @@ function v10.Init(a26)
                             v39 (copy, index: 4)
                             target (ref,  index: 5)
                         ]]
-                        local v1151 = tribes.Home(true)
+                        local v1172 = tribes.Home(true)
                         a26.Sounds.Play("Queue_Join")
                         a26.Toast("Founding unlocked! Make your tribe", "success")
-                        local v1152 = os.clock() - timestamp3 < 120
+                        local v1173 = os.clock() - timestamp3 < 120
 
-                        if v1152
+                        if v1173
                             and v39.IsOpen
-                            and type(v1151) == "table"
-                            and not v1151.tribe
+                            and type(v1172) == "table"
+                            and not v1172.tribe
                             and target ~= "Form"
                         then
                             a26.OpenTribeForm("create")
@@ -5901,7 +6107,7 @@ function v10.Init(a26)
         local function layout()
             --[[
               name: layout
-              line: 2704
+              line: 2781
               upvalues:
                 v27 (ref,  index: 1)
                 ui (copy, index: 2)
@@ -5924,39 +6130,39 @@ function v10.Init(a26)
                 ui2 (copy, index: 19)
             ]]
             v27 = if ui.Compact then v12 else v11
-            local v1154 = ui.CanvasSize()
-            local v1155 = ui.TopInset()
+            local v1175 = ui.CanvasSize()
+            local v1176 = ui.TopInset()
 
             if ui.Compact then
-                v39.Holder.Size = udim2FromOffset(math.floor((math.min(1180, v1154.X - 24))), (math.floor((math.min(680, (v1154.Y - v1155) - 12)))))
+                v39.Holder.Size = udim2FromOffset(math.floor((math.min(1180, v1175.X - 24))), (math.floor((math.min(680, (v1175.Y - v1176) - 12)))))
             else
-                v39.Holder.Size = udim2FromOffset(math.floor((math.clamp(v1154.X - 200, 1040, 1280))), (math.floor((math.clamp((v1154.Y - v1155) - 90, 620, 760)))))
+                v39.Holder.Size = udim2FromOffset(math.floor((math.clamp(v1175.X - 200, 1040, 1280))), (math.floor((math.clamp((v1175.Y - v1176) - 90, 620, 760)))))
             end
 
-            local v1156 = v39.Holder.Size.X.Offset - 44
-            local v1157 = (v39.Holder.Size.Y.Offset - 80) - 32 - (v27.tab + 14)
+            local v1177 = v39.Holder.Size.X.Offset - 44
+            local v1178 = (v39.Holder.Size.Y.Offset - 80) - 32 - (v27.tab + 14)
             local left = v27.left
 
-            for _, v1160 in {{parent5, parent6}, {parent12, parent13}, {parent29, parent30}, {parent27, parent28}} do
-                v1160[1].Size = udim2FromOffset(left, v1157)
-                v1160[2].Position = udim2FromOffset(left + v27.gap, 0)
-                v1160[2].Size = udim2FromOffset((v1156 - left) - v27.gap, v1157)
+            for _, v1181 in {{parent5, parent6}, {parent12, parent13}, {parent29, parent30}, {parent27, parent28}} do
+                v1181[1].Size = udim2FromOffset(left, v1178)
+                v1181[2].Position = udim2FromOffset(left + v27.gap, 0)
+                v1181[2].Size = udim2FromOffset((v1177 - left) - v27.gap, v1178)
             end
 
-            local v1161 = v42 ~= nil and type(v42.tribe) == "table"
-            parent5.Visible = not v1161
+            local v1182 = v42 ~= nil and type(v42.tribe) == "table"
+            parent5.Visible = not v1182
 
-            if v1161 then
+            if v1182 then
                 parent6.Position = udim2FromOffset(0, 0)
-                parent6.Size = udim2FromOffset(v1156, v1157)
+                parent6.Size = udim2FromOffset(v1177, v1178)
             end
 
-            local v1162 = ui.Compact and 290 or 330
-            parent22.Size = udim2FromOffset((v1156 - v1162) - v27.gap, v1157)
-            parent23.Position = udim2FromOffset(v1156 - v1162, 0)
-            parent23.Size = udim2FromOffset(v1162, v1157)
-            local v1163 = ui.Compact and 180 or 200
-            ui6.CellSize = udim2FromOffset(v1163, 150)
+            local v1183 = ui.Compact and 290 or 330
+            parent22.Size = udim2FromOffset((v1177 - v1183) - v27.gap, v1178)
+            parent23.Position = udim2FromOffset(v1177 - v1183, 0)
+            parent23.Size = udim2FromOffset(v1183, v1178)
+            local v1184 = ui.Compact and 180 or 200
+            ui6.CellSize = udim2FromOffset(v1184, 150)
             ui2.Visible = not ui.Compact
             v39.Refit()
         end
@@ -5964,7 +6170,7 @@ function v10.Init(a26)
         ui.LayoutChanged:Connect(
             function()
                 --[[
-                  line: 2736
+                  line: 2813
                   upvalues:
                     v39 (copy, index: 1)
                     layout (copy, index: 2)
@@ -5978,7 +6184,7 @@ function v10.Init(a26)
         ui.ScaleChanged:Connect(
             function()
                 --[[
-                  line: 2741
+                  line: 2818
                   upvalues:
                     v39 (copy, index: 1)
                     layout (copy, index: 2)
@@ -5989,11 +6195,11 @@ function v10.Init(a26)
             end
         )
 
-        local v1164 = nil
+        local v1185 = nil
 
-        v44 = function(a1165)
+        v44 = function(a1186)
             --[[
-              line: 2748
+              line: 2825
               upvalues:
                 v42 (ref,  index: 1)
                 v39 (copy, index: 2)
@@ -6008,7 +6214,7 @@ function v10.Init(a26)
                 TribeEmblem (copy, index: 11)
                 ui (copy, index: 12)
                 textColor32 (copy, index: 13)
-                v1164 (ref,  index: 14)
+                v1185 (ref,  index: 14)
                 target (ref,  index: 15)
                 v973 (ref,  index: 16)
                 tab (copy, index: 17)
@@ -6018,9 +6224,9 @@ function v10.Init(a26)
                 layout (copy, index: 21)
                 paintTabs (copy, index: 22)
             ]]
-            v42 = a1165
+            v42 = a1186
 
-            if not a1165 then
+            if not a1186 then
                 v39.Title.AutoLocalize = true
                 v39.Title.Text = "TRIBES"
                 ui2.Text = ""
@@ -6031,7 +6237,7 @@ function v10.Init(a26)
                 return
             end
 
-            local tribe = a1165.tribe
+            local tribe = a1186.tribe
 
             if type(tribe) ~= "table" then
                 v39.Title.AutoLocalize = true
@@ -6043,12 +6249,12 @@ function v10.Init(a26)
                     target = nil
                 end
 
-                v1164 = false
+                v1185 = false
                 tab.text.Text = "FIND A TRIBE"
                 setTabs({"Find", "Leaderboard", "Territories"})
-                renderFindLeft(a1165)
+                renderFindLeft(a1186)
             else
-                local v1167
+                local v1188
                 local text
                 v39.Title.AutoLocalize = false
                 v39.Title.Text = string.upper((tostring(tribe.name)))
@@ -6057,14 +6263,14 @@ function v10.Init(a26)
                 local tag = TribeEmblem.Tag
 
                 if type(tribe) ~= "table" then
-                    v1167 = tribe
+                    v1188 = tribe
                 else
-                    v1167 = tribe.tag
+                    v1188 = tribe.tag
                 end
 
-                local v1172 = tag(v1167)
-                local v1173 = number ~= 1 and "members" or "member"
-                subtitle.Text = `{v1172}  ·  {number} {v1173}  ·  {(ui.FormatNumber((tonumber(tribe.weekRenown)
+                local v1193 = tag(v1188)
+                local v1194 = number ~= 1 and "members" or "member"
+                subtitle.Text = `{v1193}  ·  {number} {v1194}  ·  {(ui.FormatNumber((tonumber(tribe.weekRenown)
                     or 0)))} Glory this week`
 
                 if tribe.rank then
@@ -6075,7 +6281,7 @@ function v10.Init(a26)
 
                 ui2.Text = text
 
-                if v1164 == false and (target == "Find" or target == "View") then
+                if v1185 == false and (target == "Find" or target == "View") then
                     target = nil
                 end
 
@@ -6083,7 +6289,7 @@ function v10.Init(a26)
                     target = nil
                 end
 
-                v1164 = true
+                v1185 = true
                 tab.text.Text = "BROWSE"
                 setTabs({"Overview", "Members", "Find", "Leaderboard", "Territories"})
                 renderOverview(tribe)
@@ -6095,9 +6301,9 @@ function v10.Init(a26)
         end
 
         tribes.HomeChanged:Connect(
-            function(a1174)
+            function(a1195)
                 --[[
-                  line: 2794
+                  line: 2871
                   upvalues:
                     v39 (copy, index: 1)
                     target (ref,  index: 2)
@@ -6109,7 +6315,7 @@ function v10.Init(a26)
                     drawRows (copy, index: 8)
                 ]]
                 if v39.IsOpen and target ~= "Form" then
-                    v44(a1174)
+                    v44(a1195)
 
                     if v280 and not v281 and target == "Find" and rowsSig() ~= v282 then
                         drawRows(v280, false)
@@ -6126,14 +6332,14 @@ function v10.Init(a26)
                 open = (function(key)
                     --[[
                       name: open
-                      line: 2803
+                      line: 2880
                       upvalues:
                         count7 (ref,  index: 1)
                         timestamp (ref,  index: 2)
                         a26 (copy, index: 3)
                         layout (copy, index: 4)
                         target (ref,  index: 5)
-                        v1164 (ref,  index: 6)
+                        v1185 (ref,  index: 6)
                         v44 (ref,  index: 7)
                         tribes (copy, index: 8)
                         v138 (copy, index: 9)
@@ -6146,12 +6352,12 @@ function v10.Init(a26)
                         drawRows (copy, index: 16)
                     ]]
                     count7 += 1
-                    local v1177 = count7
+                    local v1198 = count7
                     timestamp = os.clock()
                     a26.SetHudHidden("Tribe", true)
                     layout()
                     target = nil
-                    v1164 = nil
+                    v1185 = nil
                     v44(tribes.Cached())
 
                     if type(key) == "string" and v138[key] then
@@ -6163,10 +6369,10 @@ function v10.Init(a26)
                     task.spawn(
                         function()
                             --[[
-                              line: 2816
+                              line: 2893
                               upvalues:
                                 tribes (copy, index: 1)
-                                v1177 (copy, index: 2)
+                                v1198 (copy, index: 2)
                                 count7 (ref,  index: 3)
                                 v39 (copy, index: 4)
                                 target (ref,  index: 5)
@@ -6177,11 +6383,11 @@ function v10.Init(a26)
                                 v282 (ref,  index: 10)
                                 drawRows (copy, index: 11)
                             ]]
-                            local v1178 = tribes.Home(true)
+                            local v1199 = tribes.Home(true)
 
-                            if v1177 == count7 and v39.IsOpen then
+                            if v1198 == count7 and v39.IsOpen then
                                 if target ~= "Form" then
-                                    v44(v1178)
+                                    v44(v1199)
                                 end
 
                                 if v280 and not v281 and target == "Find" and rowsSig() ~= v282 then
@@ -6191,10 +6397,10 @@ function v10.Init(a26)
                         end
                     )
                 end),
-                close = (function(a1179)
+                close = (function(a1200)
                     --[[
                       name: close
-                      line: 2826
+                      line: 2903
                       upvalues:
                         count2 (ref,  index: 1)
                         count6 (ref,  index: 2)
@@ -6224,20 +6430,20 @@ function v10.Init(a26)
                     v1085:ReleaseFocus()
                     v1086:ReleaseFocus()
                     ui3:ReleaseFocus()
-                    v39:Close(a1179)
+                    v39:Close(a1200)
                 end),
                 select = (function()
                     --[[
                       name: select
-                      line: 2836
+                      line: 2913
                       upvalues:
                         v139 (ref,  index: 1)
                         v138 (copy, index: 2)
                     ]]
-                    local v1180 = v139[1]
+                    local v1201 = v139[1]
 
-                    if v1180 and v138[v1180] then
-                        return v138[v1180].button
+                    if v1201 and v138[v1201] then
+                        return v138[v1201].button
                     end
 
                     return nil
@@ -6245,7 +6451,7 @@ function v10.Init(a26)
                 back = (function()
                     --[[
                       name: back
-                      line: 2840
+                      line: 2917
                       upvalues:
                         dialog (ref,  index: 1)
                         parent3 (copy, index: 2)
@@ -6271,8 +6477,8 @@ function v10.Init(a26)
                     end
 
                     if target == "Form" then
-                        local v1181 = v42 and v42.tribe and "Overview" or "Find"
-                        showTab(v1181)
+                        local v1202 = v42 and v42.tribe and "Overview" or "Find"
+                        showTab(v1202)
 
                         return true
                     end
@@ -6289,21 +6495,21 @@ function v10.Init(a26)
     end
 
     state.PlayerStateChanged:Connect(
-        function(a1182)
+        function(a1203)
             --[[
-              line: 2856
+              line: 2933
               upvalues:
                 menuManager (copy, index: 1)
             ]]
-            if a1182 == "Match" and menuManager.IsOpen("Tribe") then
+            if a1203 == "Match" and menuManager.IsOpen("Tribe") then
                 menuManager.Close("Tribe", true)
             end
         end
     )
 
-    a26.Debug.tribe = function(a1183, options)
+    a26.Debug.tribe = function(a1204, options)
         --[[
-          line: 2864
+          line: 2941
           upvalues:
             menuManager (copy, index: 1)
             showTab (copy, index: 2)
@@ -6313,43 +6519,43 @@ function v10.Init(a26)
             v1086 (copy, index: 6)
             v44 (ref,  index: 7)
             timestamp (ref,  index: 8)
-            v1103 (copy, index: 9)
+            v1106 (copy, index: 9)
             v39 (copy, index: 10)
             target (ref,  index: 11)
             v42 (ref,  index: 12)
             dialog (ref,  index: 13)
         ]]
-        if a1183 == "open" then
+        if a1204 == "open" then
             menuManager.Open("Tribe", options)
-        elseif a1183 == "tab" then
+        elseif a1204 == "tab" then
             showTab((tostring(options)))
-        elseif a1183 == "view" then
+        elseif a1204 == "view" then
             v45((tonumber(options) or 0), nil)
-        elseif a1183 == "form" then
+        elseif a1204 == "form" then
             a26.OpenTribeForm((tostring((options or "create"))))
-        elseif a1183 == "fill" and type(options) == "table" then
+        elseif a1204 == "fill" and type(options) == "table" then
             v1085.Text = tostring((options.tag or ""))
             v1086.Text = tostring((options.name or ""))
-        elseif a1183 == "home" and type(options) == "table" then
+        elseif a1204 == "home" and type(options) == "table" then
             v44(options)
-        elseif a1183 == "submit" then
+        elseif a1204 == "submit" then
             timestamp = -math.huge
             task.spawn(
                 function()
                     --[[
-                      line: 2880
+                      line: 2957
                       upvalues:
-                        v1103 (copy, index: 1)
+                        v1106 (copy, index: 1)
                     ]]
-                    v1103.Activated:Fire()
+                    v1106.Activated:Fire()
                 end
             )
         end
 
-        local v1185 = {open = v39.IsOpen, tab = target or false}
-        v1185.inTribe = v42 ~= nil and v42.tribe ~= false
-        v1185.dialog = dialog
-        return v1185
+        local v1206 = {open = v39.IsOpen, tab = target or false}
+        v1206.inTribe = v42 ~= nil and v42.tribe ~= false
+        v1206.dialog = dialog
+        return v1206
     end
 end
 

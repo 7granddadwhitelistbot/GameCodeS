@@ -182,6 +182,8 @@ end
 local v27 = {
     filtered = "That isn't allowed. Try something else.",
     tag_taken = "That tag is taken.",
+    same_name = "That's already your tag and name.",
+    rename_pass = "You need a rename first.",
     in_tribe = "Leave your tribe first.",
     cooldown = "You left a tribe a moment ago. You can join another in a few minutes.",
     not_found = "That tribe doesn't exist any more.",
@@ -208,7 +210,7 @@ local v27 = {
 function v1.Message(key)
     --[[
       name: Message
-      line: 171
+      line: 173
       upvalues:
         v27 (copy, index: 1)
     ]]
@@ -220,7 +222,7 @@ local v29 = nil
 function v1.TopGiftTickets(weekKey)
     --[[
       name: TopGiftTickets
-      line: 178
+      line: 180
       upvalues:
         v1 (copy, index: 1)
         v29 (ref,  index: 2)
@@ -241,7 +243,7 @@ function v1.TopGiftTickets(weekKey)
         local success, Season = pcall(
             function()
                 --[[
-                  line: 188
+                  line: 190
                   upvalues:
                     season (copy, index: 1)
                 ]]

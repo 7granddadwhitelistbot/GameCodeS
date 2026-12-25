@@ -48,6 +48,7 @@ return {
         crate_tanqr = 3747179312,
         crate_tanqr_x3 = 3747179321,
         tribe_found = 3718000546,
+        tribe_rename = 3751771289,
         pass_s1 = 3743216758
     }
 }
