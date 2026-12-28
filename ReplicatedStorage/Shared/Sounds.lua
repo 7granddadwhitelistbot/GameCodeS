@@ -127,6 +127,7 @@ local v3 = {
     Melee_Charge = {id = 81514395642268, vol = 0.55, jitter = 0, src = "AB Weapons/Sword/b_Sword_Alt_Charge.wav", use = "combat: axe charge start", roll = roll.melee},
     Spear_Stab = {id = 99029938714428, vol = 0.75, jitter = 0.06, src = "BW weapons/spear/spear_stab_1.ogg", use = "combat: spear stab", roll = roll.melee},
     Spear_Charge = {id = 86042464991708, vol = 0.55, jitter = 0, src = "BW weapons/spear/spear_charge.ogg", use = "combat: spear lunge charge", roll = roll.melee},
+    Spear_Tired = {id = 76369685858365, vol = 0.9, pitch = 0.62, src = "AB Weapons/Bow/b_Bow_Arrow_Hit_Block.wav, slowed to a dull wooden thud", use = "combat: a lunge kept wound up too long: the spear drops", roll = roll.melee},
     Spear_Lunge = {id = 128001816559066, vol = 0.8, jitter = 0.04, src = "AB Weapons/Sword/b_Sword_Alt_Lunge.wav (+ Lunge)", use = "combat: spear charged lunge release", roll = roll.melee, layers = {{"Lunge", 0.6}}},
     Spear_Hit = {id = 72220943963461, vol = 0.85, jitter = 0.05, src = "BW weapons/spear/spear_hit.ogg", use = "combat: spear / javelin hits a body", roll = roll.hit},
     Dagger_Swing = {vol = 0.65, jitter = 0.07, src = "BW weapons/dagger/dagger_swing_1/2.ogg", use = "combat: dagger slash", variants = {{"Dagger_Swing_1", 127692867370593}, {"Dagger_Swing_2", 92827046997594}}, roll = roll.melee},
@@ -328,7 +329,7 @@ local v4 = {UI = "UI", Music = "Music", Ambience = "Ambient"}
 function v1.Get(key)
     --[[
       name: Get
-      line: 707
+      line: 708
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -338,7 +339,7 @@ end
 function v1.All()
     --[[
       name: All
-      line: 711
+      line: 712
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -348,7 +349,7 @@ end
 function v1.groupOf(text: string)
     --[[
       name: groupOf
-      line: 716
+      line: 717
       upvalues:
         v3 (copy, index: 1)
         v4 (copy, index: 2)

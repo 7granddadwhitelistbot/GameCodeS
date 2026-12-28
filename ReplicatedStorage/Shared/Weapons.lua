@@ -291,7 +291,7 @@ local v15 = {
         unlock = false,
         stats = {damage = 6.5, rate = 5, range = 5},
         details = {{"Damage", "34 (lunge 50)"}, {"Reach", "13"}, {"Kill", "3 pokes / lunge + 2"}},
-        tuning = {damage = 34, cooldown = 0.5, comboWindow = 1.1, range = 13, arc = 30, maxTargets = 2, knockback = 12, speedMult = 1, combo = {1, 1}, lunge = {damage = 50, charge = 0.6, cooldown = 1.8, speed = 72, distance = 16, range = 14, knockback = 38, speedMult = 0.55}}
+        tuning = {damage = 34, cooldown = 0.5, comboWindow = 1.1, range = 13, arc = 30, maxTargets = 2, knockback = 12, speedMult = 1, combo = {1, 1}, lunge = {damage = 50, charge = 0.6, hold = 2, tire = 1, cooldown = 1.8, speed = 72, distance = 16, range = 14, knockback = 38, speedMult = 0.55}}
     },
     {
         id = "obsidian_dagger",
@@ -621,7 +621,7 @@ table.sort(
     v15,
     function(left, right)
         --[[
-          line: 1391
+          line: 1395
           upvalues:
             v21 (copy, index: 1)
             v25 (copy, index: 2)
@@ -678,7 +678,7 @@ end
 function v3.Get(key)
     --[[
       name: Get
-      line: 1431
+      line: 1435
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -692,7 +692,7 @@ end
 function v3.All()
     --[[
       name: All
-      line: 1438
+      line: 1442
       upvalues:
         v15 (copy, index: 1)
     ]]
@@ -702,7 +702,7 @@ end
 function v3.IsGunGameOnly(key)
     --[[
       name: IsGunGameOnly
-      line: 1443
+      line: 1447
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -713,7 +713,7 @@ end
 function v3.GunGameOnly()
     --[[
       name: GunGameOnly
-      line: 1450
+      line: 1454
       upvalues:
         v17 (copy, index: 1)
     ]]
@@ -723,7 +723,7 @@ end
 function v3.IsStagingOnly(key)
     --[[
       name: IsStagingOnly
-      line: 1456
+      line: 1460
       upvalues:
         v16 (copy, index: 1)
     ]]
@@ -733,7 +733,7 @@ end
 function v3.ByCategory(key)
     --[[
       name: ByCategory
-      line: 1460
+      line: 1464
       upvalues:
         v20 (copy, index: 1)
     ]]
@@ -743,7 +743,7 @@ end
 function v3.IsValid(key)
     --[[
       name: IsValid
-      line: 1464
+      line: 1468
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -753,7 +753,7 @@ end
 function v3.IsHotbar(key)
     --[[
       name: IsHotbar
-      line: 1469
+      line: 1473
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -764,7 +764,7 @@ end
 function v3.IsArmor(key)
     --[[
       name: IsArmor
-      line: 1474
+      line: 1478
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -775,7 +775,7 @@ end
 function v3.Cost(a51)
     --[[
       name: Cost
-      line: 1480
+      line: 1484
       upvalues:
         v19 (copy, index: 1)
         v3 (copy, index: 2)
@@ -816,7 +816,7 @@ end
 function v3.AmmoOf(key)
     --[[
       name: AmmoOf
-      line: 1509
+      line: 1513
       upvalues:
         v19 (copy, index: 1)
         v3 (copy, index: 2)
@@ -834,7 +834,7 @@ end
 function v3.AmmoNeeded(a63)
     --[[
       name: AmmoNeeded
-      line: 1517
+      line: 1521
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -858,7 +858,7 @@ end
 function v3.MissingAmmo(a70)
     --[[
       name: MissingAmmo
-      line: 1534
+      line: 1538
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -868,7 +868,7 @@ function v3.MissingAmmo(a70)
     local function has(key)
         --[[
           name: has
-          line: 1537
+          line: 1541
           upvalues:
             v72 (copy, index: 1)
         ]]
@@ -907,7 +907,7 @@ end
 function v3.AmmoRounds(a82, key)
     --[[
       name: AmmoRounds
-      line: 1556
+      line: 1560
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -924,7 +924,7 @@ end
 function v3.FromSlots(targets)
     --[[
       name: FromSlots
-      line: 1564
+      line: 1568
       upvalues:
         v3 (copy, index: 1)
         v19 (copy, index: 2)
@@ -953,7 +953,7 @@ end
 local function defaultCopy()
     --[[
       name: defaultCopy
-      line: 1578
+      line: 1582
       upvalues:
         v3 (copy, index: 1)
     ]]
@@ -963,7 +963,7 @@ end
 function v3.Validate(a92)
     --[[
       name: Validate
-      line: 1601
+      line: 1605
       upvalues:
         defaultCopy (copy, index: 1)
         v3 (copy, index: 2)
@@ -979,7 +979,7 @@ function v3.Validate(a92)
     local function fail(a96)
         --[[
           name: fail
-          line: 1606
+          line: 1610
           upvalues:
             v94 (ref, index: 1)
         ]]
@@ -1095,7 +1095,7 @@ function v3.Validate(a92)
         local function over()
             --[[
               name: over
-              line: 1685
+              line: 1689
               upvalues:
                 v3 (copy, index: 1)
                 v113 (copy, index: 2)
@@ -1107,7 +1107,7 @@ function v3.Validate(a92)
         local function dropUnusedAmmo()
             --[[
               name: dropUnusedAmmo
-              line: 1688
+              line: 1692
               upvalues:
                 v3 (copy, index: 1)
                 v113 (copy, index: 2)
@@ -1211,7 +1211,7 @@ end
 function v3.BySlot(key)
     --[[
       name: BySlot
-      line: 1728
+      line: 1732
       upvalues:
         v24 (copy, index: 1)
     ]]
@@ -1221,7 +1221,7 @@ end
 function v3.SlotOf(key)
     --[[
       name: SlotOf
-      line: 1732
+      line: 1736
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -1232,7 +1232,7 @@ end
 function v3.IsStarter(key)
     --[[
       name: IsStarter
-      line: 1738
+      line: 1742
       upvalues:
         v19 (copy, index: 1)
     ]]
@@ -1242,7 +1242,7 @@ end
 function v3.SanitizeLoadout(a140)
     --[[
       name: SanitizeLoadout
-      line: 1743
+      line: 1747
       upvalues:
         v3 (copy, index: 1)
         v19 (copy, index: 2)

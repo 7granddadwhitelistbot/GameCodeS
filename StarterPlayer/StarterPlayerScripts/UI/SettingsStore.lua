@@ -2,7 +2,8 @@ local replicatedStorage = game:GetService("ReplicatedStorage")
 local soundService = game:GetService("SoundService")
 local Signal = require(replicatedStorage:WaitForChild("Shared"):WaitForChild("Signal"))
 local Keybinds = require(replicatedStorage.Shared:WaitForChild("Keybinds"))
-local v5 = {
+local Crosshair = require(replicatedStorage.Shared:WaitForChild("Crosshair"))
+local v6 = {
     Changed = Signal.new(),
     DEFAULTS = {sensitivity = 1, padSensitivity = 1, padInvertY = 0, fov = 70, aimZoom = 1, aimSensitivity = 1, music = 0.6, sfx = 1, firstPerson = 0, viewBobbing = 1, friendsOnlyInvites = 0, aimAssist = 1, attackAim = 1, swapButton = 0, crosshair = 1, trueAim = 1, crosshairColor = 0, outlineColor = 0, mmNoBots = 0, mmAutoRegion = 1, mmRegions = 0, mmPremium = 0, mmRanked = 1, modeSel = 0, shopSeen = 0},
     MEMORY = {modeSel = true, shopSeen = true},
@@ -34,14 +35,22 @@ local v5 = {
         shopSeen = {0, 1}
     }
 }
-local values = table.clone(v5.DEFAULTS)
-local v7 = false
-local v8 = nil
+local v7 = {}
+
+for _, setting in Crosshair.SETTINGS do
+    v6.DEFAULTS[setting.key] = setting.default
+    v6.RANGES[setting.key] = {setting.min, setting.max}
+    v7[setting.key] = setting.attribute
+end
+
+local values = table.clone(v6.DEFAULTS)
+local v11 = false
+local v12 = nil
 
 local function shared(childName: string)
     --[[
       name: shared
-      line: 62
+      line: 75
       upvalues:
         replicatedStorage (copy, index: 1)
     ]]
@@ -58,39 +67,40 @@ local function shared(childName: string)
     return nil
 end
 
-local v14 = {}
+local v18 = {}
 
-local function setGroup(childName: string, a17)
+local function setGroup(childName: string, a21)
     --[[
       name: setGroup
-      line: 74
+      line: 87
       upvalues:
         soundService (copy, index: 1)
-        v14 (copy, index: 2)
+        v18 (copy, index: 2)
     ]]
     local child = soundService:FindFirstChild(childName)
 
     if child and child:IsA("SoundGroup") then
-        if not v14[child] then
-            v14[child] = child.Volume
+        if not v18[child] then
+            v18[child] = child.Volume
         end
 
-        child.Volume = v14[child] * a17
+        child.Volume = v18[child] * a21
     end
 end
 
 local function apply(valueKey)
     --[[
       name: apply
-      line: 84
+      line: 97
       upvalues:
         values (copy, index: 1)
         replicatedStorage (copy, index: 2)
-        soundService (copy, index: 3)
-        v14 (copy, index: 4)
+        v7 (copy, index: 3)
+        soundService (copy, index: 4)
+        v18 (copy, index: 5)
     ]]
     local result
-    local value2 = values[valueKey]
+    local value = values[valueKey]
 
     if valueKey ~= "sensitivity" and valueKey ~= "fov" and valueKey ~= "aimZoom" and valueKey ~= "aimSensitivity" then
         local result2
@@ -105,7 +115,7 @@ local function apply(valueKey)
                         return
                     end
 
-                    local touchAttackLookOff = value2 < 0.5 or nil
+                    local touchAttackLookOff = value < 0.5 or nil
                     localPlayer:SetAttribute("TouchAttackLookOff", touchAttackLookOff)
 
                     return
@@ -118,7 +128,7 @@ local function apply(valueKey)
                     end
 
                     local touchSwap
-                    local flooredValue = math.floor(value2 + 0.5)
+                    local flooredValue = math.floor(value + 0.5)
 
                     if not (0 < flooredValue) then
                         touchSwap = nil
@@ -136,6 +146,15 @@ local function apply(valueKey)
                     and valueKey ~= "crosshairColor"
                     and valueKey ~= "outlineColor"
                 then
+                    if v7[valueKey] then
+                        if const localPlayer = game:GetService("Players").LocalPlayer then
+                            localPlayer:SetAttribute(v7[valueKey], value)
+                            return
+                        end
+
+                        return
+                    end
+
                     if valueKey ~= "music" and valueKey ~= "sfx" then
                         return
                     end
@@ -167,14 +186,14 @@ local function apply(valueKey)
                                     continue
                                 end
 
-                                if not v14[child] then
-                                    v14[child] = child.Volume
+                                if not v18[child] then
+                                    v18[child] = child.Volume
                                 end
 
-                                child.Volume = v14[child] * value2
+                                child.Volume = v18[child] * value
                             end
                         else
-                            pcall(result4.SetVolume, childName, value2)
+                            pcall(result4.SetVolume, childName, value)
                         end
                     end
 
@@ -188,14 +207,14 @@ local function apply(valueKey)
 
                 if valueKey ~= "crosshair" and valueKey ~= "trueAim" then
                     local attribute = valueKey ~= "crosshairColor" and "OutlineColor" or "CrosshairColor"
-                    localPlayer:SetAttribute(attribute, (math.floor(value2 + 0.5)))
+                    localPlayer:SetAttribute(attribute, (math.floor(value + 0.5)))
 
                     return
                 end
 
                 local attribute = valueKey ~= "crosshair" and "TrueAimOff" or "CrosshairOff"
-                local value = value2 < 0.5 or nil
-                localPlayer:SetAttribute(attribute, value)
+                local value2 = value < 0.5 or nil
+                localPlayer:SetAttribute(attribute, value2)
 
                 return
             elseif const camera = replicatedStorage.Shared:FindFirstChild("Camera") then
@@ -214,20 +233,20 @@ local function apply(valueKey)
                 result3 = nil
             end
 
-            local v45 = result3
-            if v45 then
+            local v50 = result3
+            if v50 then
                 if valueKey ~= "firstPerson" then
-                    v45 = if valueKey == "aimAssist" then result3.SetAimAssist else result3.SetViewBobbing
+                    v50 = if valueKey == "aimAssist" then result3.SetAimAssist else result3.SetViewBobbing
                 else
-                    v45 = result3.SetFirstPerson
+                    v50 = result3.SetFirstPerson
                 end
             end
 
-            if type(v45) ~= "function" then
+            if type(v50) ~= "function" then
                 return
             end
 
-            pcall(v45, 0.5 <= value2)
+            pcall(v50, 0.5 <= value)
 
             return
         elseif const camera = replicatedStorage.Shared:FindFirstChild("Camera") then
@@ -253,11 +272,11 @@ local function apply(valueKey)
         end
 
         if valueKey == "padSensitivity" then
-            pcall(padLook.SetSensitivity, value2)
+            pcall(padLook.SetSensitivity, value)
             return
         end
 
-        pcall(padLook.SetInvertY, 0.5 <= value2)
+        pcall(padLook.SetInvertY, 0.5 <= value)
 
         return
     end
@@ -276,77 +295,95 @@ local function apply(valueKey)
         end
     end
 
-    local v53 = result
-    if v53 then
+    local v58 = result
+    if v58 then
         if valueKey == "sensitivity" then
-            v53 = result.SetSensitivity
+            v58 = result.SetSensitivity
         elseif valueKey == "fov" then
-            v53 = result.SetFOV
+            v58 = result.SetFOV
         else
-            v53 = if valueKey == "aimZoom" then result.SetAimZoom else result.SetAimSensitivity
+            v58 = if valueKey == "aimZoom" then result.SetAimZoom else result.SetAimSensitivity
         end
     end
 
-    if type(v53) ~= "function" then
+    if type(v58) ~= "function" then
         return
     end
 
-    pcall(v53, value2)
+    pcall(v58, value)
 end
 
-function v5.Get(defaultKey)
+function v6.Get(defaultKey)
     --[[
       name: Get
-      line: 144
+      line: 162
       upvalues:
         values (copy, index: 1)
-        v5 (copy, index: 2)
+        v6 (copy, index: 2)
     ]]
-    return values[defaultKey] or v5.DEFAULTS[defaultKey] or 0
+    return values[defaultKey] or v6.DEFAULTS[defaultKey] or 0
 end
 
-local v55 = {}
+local v60 = {}
+local queueSettings = nil
 
-function v5.Set(rangeKey, a57, a58)
+local function savedValue(valueKey)
+    --[[
+      name: savedValue
+      line: 168
+      upvalues:
+        values (copy, index: 1)
+    ]]
+    return math.floor((values[valueKey] * 1000) + 0.5) / 1000
+end
+
+function v6.Set(rangeKey, a65, a66)
     --[[
       name: Set
-      line: 151
+      line: 174
       upvalues:
-        v5 (copy, index: 1)
+        v6 (copy, index: 1)
         values (copy, index: 2)
         apply (copy, index: 3)
-        v8 (ref,  index: 4)
-        v55 (copy, index: 5)
+        v12 (ref,  index: 4)
+        v60 (copy, index: 5)
+        queueSettings (ref,  index: 6)
     ]]
-    if const range = v5.RANGES[rangeKey] then
-        a57 = math.clamp(a57, range[1], range[2])
+    if const range = v6.RANGES[rangeKey] then
+        a65 = math.clamp(a65, range[1], range[2])
     end
 
-    values[rangeKey] = a57
+    values[rangeKey] = a65
     apply(rangeKey)
-    v5.Changed:Fire(rangeKey, a57)
+    v6.Changed:Fire(rangeKey, a65)
 
-    if a58 and v8 then
-        v55[rangeKey] = (v55[rangeKey] or 0) + 1
-        local v60 = v55[rangeKey]
+    if a66 and v12 then
+        v60[rangeKey] = (v60[rangeKey] or 0) + 1
+
+        if a66 == "batch" then
+            queueSettings("", {rangeKey})
+            return
+        end
+
+        local v68 = v60[rangeKey]
 
         local function send()
             --[[
               name: send
-              line: 162
+              line: 189
               upvalues:
-                v55 (copy, index: 1)
+                v60 (copy, index: 1)
                 rangeKey (copy, index: 2)
-                v60 (copy, index: 3)
-                v8 (ref,  index: 4)
+                v68 (copy, index: 3)
+                v12 (ref,  index: 4)
                 values (copy, index: 5)
             ]]
-            if v55[rangeKey] == v60 and not v8.State.Mock then
-                v8.Remotes.Invoke("ProfileAction", "SetSetting", rangeKey, math.floor((values[rangeKey] * 1000) + 0.5) / 1000)
+            if v60[rangeKey] == v68 and not v12.State.Mock then
+                v12.Remotes.Invoke("ProfileAction", "SetSetting", rangeKey, math.floor((values[rangeKey] * 1000) + 0.5) / 1000)
             end
         end
 
-        if a58 ~= "now" then
+        if a66 ~= "now" then
             task.delay(0.8, send)
         else
             task.spawn(send)
@@ -354,69 +391,70 @@ function v5.Set(rangeKey, a57, a58)
     end
 end
 
-local v62 = {}
-local v63 = false
+local v70 = {}
+local v71 = false
 local timestamp = -math.huge
 
 local function flushKeybinds()
     --[[
       name: flushKeybinds
-      line: 179
+      line: 206
       upvalues:
-        v63 (ref,  index: 1)
-        v8 (ref,  index: 2)
-        v62 (copy, index: 3)
+        v71 (ref,  index: 1)
+        v12 (ref,  index: 2)
+        v70 (copy, index: 3)
         timestamp (ref,  index: 4)
         flushKeybinds (copy, index: 5)
-        Keybinds (copy, index: 6)
+        values (copy, index: 6)
+        Keybinds (copy, index: 7)
     ]]
-    v63 = false
+    v71 = false
 
-    if not v8 or v8.State.Mock or next(v62) == nil then
-        table.clear(v62)
+    if not v12 or v12.State.Mock or next(v70) == nil then
+        table.clear(v70)
         return
     end
 
-    local v66 = 2.2 - (os.clock() - timestamp)
+    local v74 = 2.2 - (os.clock() - timestamp)
 
-    if 0 < v66 then
-        v63 = true
-        task.delay(v66, flushKeybinds)
+    if 0 < v74 then
+        v71 = true
+        task.delay(v74, flushKeybinds)
 
         return
     end
 
-    local v67 = {}
-    local v68 = {}
+    local v75 = {}
+    local v76 = {}
 
-    for v69 in v62 do
-        v67[v69] = Keybinds.SettingValueFor(v69)
-        table.insert(v68, v69)
+    for valueKey in v70 do
+        v75[valueKey] = if values[valueKey] ~= nil then math.floor((values[valueKey] * 1000) + 0.5) / 1000 else Keybinds.SettingValueFor(valueKey)
+        table.insert(v76, valueKey)
 
-        if 24 <= #v68 then
+        if 24 <= #v76 then
             break
         end
     end
 
-    for _, v71 in v68 do
-        v62[v71] = nil
+    for _, v79 in v76 do
+        v70[v79] = nil
     end
 
     timestamp = os.clock()
-    local v72, v73 = v8.Remotes.Invoke("ProfileAction", "SetSettings", v67)
+    local v80, v81 = v12.Remotes.Invoke("ProfileAction", "SetSettings", v75)
 
-    if next(v62) ~= nil and not v63 then
-        v63 = true
+    if next(v70) ~= nil and not v71 then
+        v71 = true
         task.delay(2.3, flushKeybinds)
     end
 
-    if not v72 or v73 ~= true then
-        for _, v75 in v68 do
-            v62[v75] = true
+    if not v80 or v81 ~= true then
+        for _, v83 in v76 do
+            v70[v83] = true
         end
 
-        if not v63 then
-            v63 = true
+        if not v71 then
+            v71 = true
             task.delay(3, flushKeybinds)
         end
     end
@@ -424,170 +462,159 @@ end
 
 local timestamp2 = -math.huge
 
-local function queueKeys(a78, a79)
+queueSettings = function(a85, a86)
     --[[
-      name: queueKeys
-      line: 221
+      name: queueSettings
+      line: 248
       upvalues:
-        timestamp2 (ref,  index: 1)
-        v62 (copy, index: 2)
-        v63 (ref,  index: 3)
-        flushKeybinds (copy, index: 4)
+        v70 (copy, index: 1)
+        v71 (ref,  index: 2)
+        flushKeybinds (copy, index: 3)
     ]]
-    timestamp2 = os.clock()
-
-    for _, v81 in a79 do
-        v62[a78 .. v81] = true
+    for _, v88 in a86 do
+        v70[a85 .. v88] = true
     end
 
-    if not v63 then
-        v63 = true
+    if not v71 then
+        v71 = true
         task.delay(0.6, flushKeybinds)
     end
 end
 
-function v5.SaveKeybinds(a82)
+local function queueKeys(a90, a91)
+    --[[
+      name: queueKeys
+      line: 257
+      upvalues:
+        timestamp2 (ref, index: 1)
+        queueSettings (ref, index: 2)
+    ]]
+    timestamp2 = os.clock()
+    queueSettings(a90, a91)
+end
+
+function v6.SaveKeybinds(a92)
     --[[
       name: SaveKeybinds
-      line: 231
+      line: 261
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
-        v62 (copy, index: 3)
-        v63 (ref,  index: 4)
-        flushKeybinds (copy, index: 5)
+        queueSettings (ref,  index: 3)
     ]]
     local prefix = Keybinds.PREFIX
     timestamp2 = os.clock()
-
-    for _, v85 in a82 do
-        v62[prefix .. v85] = true
-    end
-
-    if not v63 then
-        v63 = true
-        task.delay(0.6, flushKeybinds)
-    end
+    queueSettings(prefix, a92)
 end
 
-function v5.SavePadBinds(a86)
+function v6.SavePadBinds(a94)
     --[[
       name: SavePadBinds
-      line: 235
+      line: 265
       upvalues:
         Keybinds (copy, index: 1)
         timestamp2 (ref,  index: 2)
-        v62 (copy, index: 3)
-        v63 (ref,  index: 4)
-        flushKeybinds (copy, index: 5)
+        queueSettings (ref,  index: 3)
     ]]
     local padPrefix = Keybinds.PAD_PREFIX
     timestamp2 = os.clock()
-
-    for _, v89 in a86 do
-        v62[padPrefix .. v89] = true
-    end
-
-    if not v63 then
-        v63 = true
-        task.delay(0.6, flushKeybinds)
-    end
+    queueSettings(padPrefix, a94)
 end
 
-function v5.PendingKeys()
+function v6.PendingKeys()
     --[[
       name: PendingKeys
-      line: 239
+      line: 269
       upvalues:
-        v62 (copy, index: 1)
+        v70 (copy, index: 1)
     ]]
-    local v90 = {}
+    local v96 = {}
 
-    for v91 in v62 do
-        table.insert(v90, v91)
+    for v97 in v70 do
+        table.insert(v96, v97)
     end
 
-    table.sort(v90)
+    table.sort(v96)
 
-    return v90
+    return v96
 end
 
-function v5.Init(a92)
+function v6.Init(a98)
     --[[
       name: Init
-      line: 248
+      line: 278
       upvalues:
-        v8 (ref,  index: 1)
-        v7 (ref,  index: 2)
+        v12 (ref,  index: 1)
+        v11 (ref,  index: 2)
         Keybinds (copy, index: 3)
-        v5 (copy, index: 4)
+        v6 (copy, index: 4)
         values (copy, index: 5)
         apply (copy, index: 6)
-        v62 (copy, index: 7)
-        v63 (ref,  index: 8)
+        v70 (copy, index: 7)
+        v71 (ref,  index: 8)
         timestamp2 (ref,  index: 9)
         replicatedStorage (copy, index: 10)
     ]]
     local result
-    v8 = a92
+    v12 = a98
 
-    local function fromProfile(a95)
+    local function fromProfile(a101)
         --[[
           name: fromProfile
-          line: 250
+          line: 280
           upvalues:
-            v7 (ref,  index: 1)
+            v11 (ref,  index: 1)
             Keybinds (copy, index: 2)
-            v5 (copy, index: 3)
+            v6 (copy, index: 3)
             values (copy, index: 4)
             apply (copy, index: 5)
         ]]
-        if v7 or type(a95) ~= "table" or type(a95.settings) ~= "table" then
+        if v11 or type(a101) ~= "table" or type(a101.settings) ~= "table" then
             return
         end
 
-        v7 = true
-        Keybinds.Load(a95.settings)
+        v11 = true
+        Keybinds.Load(a101.settings)
 
-        for settingKey in v5.DEFAULTS do
-            local setting = a95.settings[settingKey]
+        for settingKey in v6.DEFAULTS do
+            local setting = a101.settings[settingKey]
 
             if type(setting) == "number" then
                 values[settingKey] = setting
             end
         end
 
-        for valueKey in v5.DEFAULTS do
+        for valueKey in v6.DEFAULTS do
             apply(valueKey)
-            v5.Changed:Fire(valueKey, values[valueKey])
+            v6.Changed:Fire(valueKey, values[valueKey])
         end
     end
 
-    a92.State.ProfileChanged:Connect(fromProfile)
+    a98.State.ProfileChanged:Connect(fromProfile)
 
-    if a92.State.HasProfile then
-        fromProfile(a92.State.Profile)
+    if a98.State.HasProfile then
+        fromProfile(a98.State.Profile)
     end
 
-    a92.State.ProfileChanged:Connect(
-        function(a99)
+    a98.State.ProfileChanged:Connect(
+        function(a105)
             --[[
-              line: 273
+              line: 303
               upvalues:
-                v7 (ref,  index: 1)
-                v62 (copy, index: 2)
-                v63 (ref,  index: 3)
+                v11 (ref,  index: 1)
+                v70 (copy, index: 2)
+                v71 (ref,  index: 3)
                 timestamp2 (ref,  index: 4)
                 Keybinds (copy, index: 5)
             ]]
-            if v7
-                and type(a99) == "table"
-                and type(a99.settings) == "table"
-                and next(v62) == nil
-                and not v63
+            if v11
+                and type(a105) == "table"
+                and type(a105.settings) == "table"
+                and next(v70) == nil
+                and not v71
                 and 6 < os.clock() - timestamp2
             then
-                Keybinds.Load(a99.settings)
+                Keybinds.Load(a105.settings)
             end
         end
     )
@@ -608,18 +635,18 @@ function v5.Init(a92)
 
     if result and typeof(result.FirstPersonChanged) == "RBXScriptSignal" then
         result.FirstPersonChanged:Connect(
-            function(a103)
+            function(a109)
                 --[[
-                  line: 283
+                  line: 313
                   upvalues:
-                    v5 (copy, index: 1)
+                    v6 (copy, index: 1)
                 ]]
-                local v104 = 0.5 <= v5.Get("firstPerson")
+                local v110 = 0.5 <= v6.Get("firstPerson")
 
-                if v104 ~= a103 then
-                    local set = v5.Set
-                    local v106 = a103 and 1 or 0
-                    set("firstPerson", v106, true)
+                if v110 ~= a109 then
+                    local set = v6.Set
+                    local v112 = a109 and 1 or 0
+                    set("firstPerson", v112, true)
                 end
             end
         )
@@ -629,16 +656,16 @@ function v5.Init(a92)
         3,
         function()
             --[[
-              line: 290
+              line: 320
               upvalues:
-                v5 (copy, index: 1)
+                v6 (copy, index: 1)
                 apply (copy, index: 2)
             ]]
-            for valueKey in v5.DEFAULTS do
+            for valueKey in v6.DEFAULTS do
                 apply(valueKey)
             end
         end
     )
 end
 
-return v5
+return v6

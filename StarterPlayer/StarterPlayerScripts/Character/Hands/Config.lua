@@ -39,6 +39,7 @@ return table.freeze(
         WALL = table.freeze({NEAR = 0.5, FAR = 1.8, BACK = 0.35, DOWN = 0.2, PITCH = 24, ROLL = 14, HZ = {4.2, 3.4}, DAMPING = {0.7, 0.62}}),
         KICK = table.freeze({FIRST = 1.15, REST = 0.9, PAUSE = 0.35, MOST = 1.9, AIM_SHARE = 0.42, MOVE_SHARE = 0.5}),
         LEFT = table.freeze({TWIST = 30, FADE = 11, ARC = {-0.16, -0.3, 0.12}}),
+        STRAIN = table.freeze({HZ = 11, AT = 0.055, TURN = 5, RATE = 14, SINK = {-0.16, -9}}),
         PUT = table.freeze({RATE = 26, DOWN = 1.3, PITCH = 30}),
         HURT = table.freeze({AT = 40, MOST = 1.4}),
         DEFAULT_WEIGHT = table.freeze({hand = 1, sway = 1, arm = 1, gun = 1, lead = 0, knock = 1, step = 1, noise = 0.2})

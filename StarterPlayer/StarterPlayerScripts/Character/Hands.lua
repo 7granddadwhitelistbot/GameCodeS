@@ -59,158 +59,161 @@ local share = 0
 local part2 = nil
 local v60 = {}
 local v61 = {}
+local v62 = math.huge
+local v63 = math.huge
+local v64 = 0
 local count = 0
-local v63 = 0
+local v66 = 0
 local leftOut = false
-local v65 = 0
-local v66 = false
+local v68 = 0
+local v69 = false
 local cframe = nil
-local v68 = {0, 0, 0, 0, 0, 0}
+local v71 = {0, 0, 0, 0, 0, 0}
 local cframe2 = CFrame.new(0.55, -1.15, -0.55)
-local v70 = 0.13 / shrink
-local v71 = 0
-local v72 = 0
-local v73 = 1
+local v73 = 0.13 / shrink
+local v74 = 0
+local v75 = 0
+local v76 = 1
 
-local function vec3(a75)
+local function vec3(a78)
     --[[
       name: vec3
-      line: 160
+      line: 162
     ]]
-    return (Vector3.new(a75[1], a75[2], a75[3]))
+    return (Vector3.new(a78[1], a78[2], a78[3]))
 end
 
-local function turned(a77, a78, a79)
+local function turned(a80, a81, a82)
     --[[
       name: turned
-      line: 164
+      line: 166
     ]]
-    return CFrame.Angles(0, math.rad(a78), 0) * CFrame.Angles(math.rad(a77), 0, 0) * CFrame.Angles(0, 0, (math.rad(a79)))
+    return CFrame.Angles(0, math.rad(a81), 0) * CFrame.Angles(math.rad(a80), 0, 0) * CFrame.Angles(0, 0, (math.rad(a82)))
 end
 
-function v9.Owns(a80, a81)
+function v9.Owns(a83, a84)
     --[[
       name: Owns
-      line: 169
+      line: 171
       upvalues:
         Holds (copy, index: 1)
     ]]
-    return Holds.get(a80, a81) ~= nil
+    return Holds.get(a83, a84) ~= nil
 end
 
-function v9.Len(a82, a83)
+function v9.Len(a85, a86)
     --[[
       name: Len
-      line: 174
+      line: 176
       upvalues:
         Holds (copy, index: 1)
         shrink (copy, index: 2)
     ]]
-    return if const v84 = Holds.get(a82, a83) then v84.len * shrink else nil
+    return if const v87 = Holds.get(a85, a86) then v87.len * shrink else nil
 end
 
-local function canonicalOf(a86)
+local function canonicalOf(a89)
     --[[
       name: canonicalOf
-      line: 180
+      line: 182
     ]]
-    return a86.model:GetPivot() * (a86.norm * a86.gripInv * a86.pivotRel):Inverse()
+    return a89.model:GetPivot() * (a89.norm * a89.gripInv * a89.pivotRel):Inverse()
 end
 
-local function measure(a88, a89)
+local function measure(a91, a92)
     --[[
       name: measure
-      line: 184
+      line: 186
       upvalues:
         shrink (copy, index: 1)
         parts (copy, index: 2)
     ]]
-    local v90 = a88.model:GetPivot() * (a88.norm * a88.gripInv * a88.pivotRel):Inverse()
+    local v93 = a91.model:GetPivot() * (a91.norm * a91.gripInv * a91.pivotRel):Inverse()
 
-    local function at(a92)
+    local function at(a95)
         --[[
           name: at
-          line: 186
+          line: 188
           upvalues:
-            v90 (copy, index: 1)
+            v93 (copy, index: 1)
             shrink (copy, index: 2)
         ]]
-        if a92 then
-            return v90:PointToObjectSpace(a92.WorldPosition) / shrink
+        if a95 then
+            return v93:PointToObjectSpace(a95.WorldPosition) / shrink
         end
 
         return nil
     end
 
-    local v94 = if const muzzle = a88.muzzle then v90:PointToObjectSpace(muzzle.WorldPosition) / shrink else nil
+    local v97 = if const muzzle = a91.muzzle then v93:PointToObjectSpace(muzzle.WorldPosition) / shrink else nil
 
-    if not v94 then
-        v94 = if const tipAtt = a88.tipAtt then v90:PointToObjectSpace(tipAtt.WorldPosition) / shrink else nil
+    if not v97 then
+        v97 = if const tipAtt = a91.tipAtt then v93:PointToObjectSpace(tipAtt.WorldPosition) / shrink else nil
     end
 
-    if not v94 then
-        local boundingBox, v97 = a88.model:GetBoundingBox()
-        local v98 = v90:PointToObjectSpace(boundingBox.Position) / shrink
-        v94 = if a89.gun then Vector3.new(0, v98.Y, (-v97.Magnitude / shrink) * 0.5) else Vector3.new(0, (v97.Magnitude / shrink) * 0.5, 0)
+    if not v97 then
+        local boundingBox, v100 = a91.model:GetBoundingBox()
+        local v101 = v93:PointToObjectSpace(boundingBox.Position) / shrink
+        v97 = if a92.gun then Vector3.new(0, v101.Y, (-v100.Magnitude / shrink) * 0.5) else Vector3.new(0, (v100.Magnitude / shrink) * 0.5, 0)
     end
 
-    local muzzle2 = v94
-    local support = a89.support
-    local v101 = math.max(muzzle2.Y, 0)
+    local muzzle2 = v97
+    local support = a92.support
+    local v104 = math.max(muzzle2.Y, 0)
     local back = 0
     table.clear(parts)
 
-    for _, descendant in a88.model:GetDescendants() do
+    for _, descendant in a91.model:GetDescendants() do
         if descendant:IsA("BasePart") then
             if descendant.Transparency < 0.95 and descendant:GetAttribute("OffHand") ~= true then
-                local v105 = v90:ToObjectSpace(descendant.CFrame)
-                local v106 = descendant.Size / 2
-                local v107 = Vector3.new(1e+09, 1e+09, 1e+09)
-                local v108 = Vector3.new(-1e+09, -1e+09, -1e+09)
+                local v108 = v93:ToObjectSpace(descendant.CFrame)
+                local v109 = descendant.Size / 2
+                local v110 = Vector3.new(1e+09, 1e+09, 1e+09)
+                local v111 = Vector3.new(-1e+09, -1e+09, -1e+09)
 
-                for _, v110 in {-1, 1} do
-                    for _, v112 in {-1, 1} do
-                        for _, v114 in {-1, 1} do
-                            local v115 = v105 * Vector3.new(v110 * v106.X, v112 * v106.Y, v114 * v106.Z) / shrink
-                            v107 = v107:Min(v115)
-                            v108 = v108:Max(v115)
+                for _, v113 in {-1, 1} do
+                    for _, v115 in {-1, 1} do
+                        for _, v117 in {-1, 1} do
+                            local v118 = v108 * Vector3.new(v113 * v109.X, v115 * v109.Y, v117 * v109.Z) / shrink
+                            v110 = v110:Min(v118)
+                            v111 = v111:Max(v118)
                         end
                     end
                 end
 
-                v101 = math.max(v101, v108.Y)
-                back = math.max(back, v108.Z)
-                table.insert(parts, string.format("%s y%.2f..%.2f z%.2f..%.2f x%.2f..%.2f", descendant.Name, v107.Y, v108.Y, v107.Z, v108.Z, v107.X, v108.X))
+                v104 = math.max(v104, v111.Y)
+                back = math.max(back, v111.Z)
+                table.insert(parts, string.format("%s y%.2f..%.2f z%.2f..%.2f x%.2f..%.2f", descendant.Name, v110.Y, v111.Y, v110.Z, v111.Z, v110.X, v111.X))
             end
         end
     end
 
-    local v116 = {muzzle = muzzle2, support = if support then muzzle2 * support[1] - Vector3.new(0, support[2], 0) else nil}
-    v116.sightY = v101 + a89.sight
-    v116.back = back
-    return v116
+    local v119 = {muzzle = muzzle2, support = if support then muzzle2 * support[1] - Vector3.new(0, support[2], 0) else nil}
+    v119.sightY = v104 + a92.sight
+    v119.back = back
+    return v119
 end
 
-local function newFeel(a118, a119)
+local function newFeel(a121, a122)
     --[[
       name: newFeel
-      line: 229
+      line: 231
       upvalues:
         feel (ref,  index: 1)
         Feel (copy, index: 2)
         Config (copy, index: 3)
     ]]
     local newFeel = Feel.new
-    local kick = a118.kick
-    local weight = a118.weight
-    local v123 = not a118.gun and 0.2 or Config.AIM.TIME
-    feel = newFeel(kick, weight, v123, a119)
+    local kick = a121.kick
+    local weight = a121.weight
+    local v126 = not a121.gun and 0.2 or Config.AIM.TIME
+    feel = newFeel(kick, weight, v126, a122)
 end
 
-local function start(a125: string, a126, a127, clampedValue: number)
+local function start(a128: string, a129, a130, clampedValue: number)
     --[[
       name: start
-      line: 233
+      line: 235
       upvalues:
         v35 (ref,  index: 1)
         v36 (ref,  index: 2)
@@ -233,25 +236,25 @@ local function start(a125: string, a126, a127, clampedValue: number)
     v35 = nil
     v36 = nil
 
-    if a125 == "swing" and move == "swing" and v19 then
-        local v129 = if not (a127 < v29) then math.clamp((a127 - v21) / moveTime, 0, 1) else v30
-        v35 = Moves.body(v19, v129, {})
+    if a128 == "swing" and move == "swing" and v19 then
+        local v132 = if not (a130 < v29) then math.clamp((a130 - v21) / moveTime, 0, 1) else v30
+        v35 = Moves.body(v19, v132, {})
 
         if v19.leftBody then
-            v36 = Moves.body({body = v19.leftBody}, v129, {})
+            v36 = Moves.body({body = v19.leftBody}, v132, {})
         end
     end
 
-    if move ~= "" and a125 ~= "shot" then
+    if move ~= "" and a128 ~= "shot" then
         alpha = 1
         v50 = v49
     end
 
-    v19 = a126
-    move = not a126 and "" or a125
-    v21 = a127
-    local v130 = clampedValue or a126 and a126.time or 1
-    moveTime = math.max(v130, 0.05)
+    v19 = a129
+    move = not a129 and "" or a128
+    v21 = a130
+    local v133 = clampedValue or a129 and a129.time or 1
+    moveTime = math.max(v133, 0.05)
     v23 = -1e-06
     v26 = nil
     v29 = -1
@@ -260,31 +263,31 @@ local function start(a125: string, a126, a127, clampedValue: number)
     table.clear(v33)
 end
 
-local function carried(a132, a133, a134)
+local function carried(a135, a136, a137)
     --[[
       name: carried
-      line: 255
+      line: 257
       upvalues:
         move (ref, index: 1)
     ]]
-    if a133 and move == "swing" and a134 < 0.12 then
-        local v135 = a134 / 0.12
-        local v136 = 1 - v135 * v135 * (3 - (v135 * 2))
-        a132[1] += (a133[1] * v136)
-        a132[2] += (a133[2] * v136)
-        a132[3] += (a133[3] * v136)
-        a132[4] += (a133[4] * v136)
-        a132[5] += (a133[5] * v136)
-        a132[6] += (a133[6] * v136)
+    if a136 and move == "swing" and a137 < 0.12 then
+        local v138 = a137 / 0.12
+        local v139 = 1 - v138 * v138 * (3 - (v138 * 2))
+        a135[1] += (a136[1] * v139)
+        a135[2] += (a136[2] * v139)
+        a135[3] += (a136[3] * v139)
+        a135[4] += (a136[4] * v139)
+        a135[5] += (a136[5] * v139)
+        a135[6] += (a136[6] * v139)
     end
 
-    return a132
+    return a135
 end
 
-function v9.Begin(a137, a138)
+function v9.Begin(a140, a141)
     --[[
       name: Begin
-      line: 267
+      line: 269
       upvalues:
         total (ref,  index: 1)
         v15 (ref,  index: 2)
@@ -322,45 +325,48 @@ function v9.Begin(a137, a138)
         alpha2 (ref,  index: 34)
         v60 (copy, index: 35)
         v61 (copy, index: 36)
-        leftOut (ref,  index: 37)
-        cframe (ref,  index: 38)
-        v44 (ref,  index: 39)
-        v45 (ref,  index: 40)
-        v56 (ref,  index: 41)
-        rootY (ref,  index: 42)
-        fx (copy, index: 43)
+        v62 (ref,  index: 37)
+        v63 (ref,  index: 38)
+        v64 (ref,  index: 39)
+        leftOut (ref,  index: 40)
+        cframe (ref,  index: 41)
+        v44 (ref,  index: 42)
+        v45 (ref,  index: 43)
+        v56 (ref,  index: 44)
+        rootY (ref,  index: 45)
+        fx (copy, index: 46)
     ]]
-    a138 -= total
-    v15 = a137
-    local v139 = Holds.get(a137.kind, a137.id)
-    v16 = v139
+    a141 -= total
+    v15 = a140
+    local v142 = Holds.get(a140.kind, a140.id)
+    v16 = v142
 
-    if not v139 then
+    if not v142 then
         return
     end
 
-    v18 = measure(a137, v139)
-    local v140 = v18
+    v18 = measure(a140, v142)
+    local v143 = v18
     v24 = 0
     v25 = 0
 
-    if v139.gun then
-        v24, v25 = Hip.turn(vector.create(v139.hip[1], v139.hip[2], v139.hip[3]), v140.muzzle.Y)
+    if v142.gun then
+        v24, v25 = Hip.turn(vector.create(v142.hip[1], v142.hip[2], v142.hip[3]), v143.muzzle.Y)
     end
 
     table.clear(v42)
 
-    for v141, v142 in Moves.rest do
-        v42[v141] = v142
+    for v144, v145 in Moves.rest do
+        v42[v144] = v145
     end
 
-    local v143 = Moves.draw(a137.kind, a138)
-    Moves.body(v143, 0, v43)
+    local v146 = Moves.draw(a140.kind, a141)
+    Moves.body(v146, 0, v43)
     local newFeel = Feel.new
-    local kick = v139.kick
-    local weight = v139.weight
-    local v147 = not v139.gun and 0.2 or Config.AIM.TIME
-    feel = newFeel(kick, weight, v147, v43)
+    local kick = v142.kick
+    local weight = v142.weight
+    local v150 = not v142.gun and 0.2 or Config.AIM.TIME
+    feel = newFeel(kick, weight, v150, v43)
     v35 = nil
     v36 = nil
 
@@ -369,10 +375,10 @@ function v9.Begin(a137, a138)
         v50 = v49
     end
 
-    v19 = v143
-    move = v143 and "draw" or ""
-    v21 = a138
-    local time = v143 and v143.time or 1
+    v19 = v146
+    move = v146 and "draw" or ""
+    v21 = a141
+    local time = v146 and v146.time or 1
     moveTime = math.max(time, 0.05)
     v23 = -1e-06
     v26 = nil
@@ -387,6 +393,9 @@ function v9.Begin(a137, a138)
     alpha2 = 0
     table.clear(v60)
     table.clear(v61)
+    v62 = math.huge
+    v63 = math.huge
+    v64 = 0
     leftOut = false
     cframe = nil
     v44 = nil
@@ -399,7 +408,7 @@ end
 function v9.Reset()
     --[[
       name: Reset
-      line: 298
+      line: 301
       upvalues:
         v15 (ref,  index: 1)
         v16 (ref,  index: 2)
@@ -428,10 +437,10 @@ function v9.Reset()
     rootY = nil
 end
 
-function v9.Event(a149, a150, a151)
+function v9.Event(a152, a153, a154)
     --[[
       name: Event
-      line: 307
+      line: 310
       upvalues:
         total (ref,  index: 1)
         v15 (ref,  index: 2)
@@ -462,22 +471,24 @@ function v9.Event(a149, a150, a151)
         v27 (ref,  index: 27)
         v28 (ref,  index: 28)
         v60 (copy, index: 29)
-        v61 (copy, index: 30)
+        v62 (ref,  index: 30)
         v63 (ref,  index: 31)
-        Config (copy, index: 32)
+        v61 (copy, index: 32)
+        v66 (ref,  index: 33)
+        Config (copy, index: 34)
     ]]
-    a151 -= total
-    local v152 = v15
+    a154 -= total
+    local v155 = v15
     local feel2 = feel
 
-    if not v152 or not feel2 then
+    if not v155 or not feel2 then
         return
     end
 
-    if a149 ~= "Fire" then
-        if a149 == "Reload" then
-            local v154 = math.max(0.2, (tonumber(a150.time) or 1.2))
-            local v155 = Moves.reload(v152.kind, a151)
+    if a152 ~= "Fire" then
+        if a152 == "Reload" then
+            local v157 = math.max(0.2, (tonumber(a153.time) or 1.2))
+            local v158 = Moves.reload(v155.kind, a154)
             v35 = nil
             v36 = nil
 
@@ -486,11 +497,11 @@ function v9.Event(a149, a150, a151)
                 v50 = v49
             end
 
-            v19 = v155
-            move = v155 and "reload" or ""
-            v21 = a151
-            local v156 = v154 or v155 and v155.time or 1
-            moveTime = math.max(v156, 0.05)
+            v19 = v158
+            move = v158 and "reload" or ""
+            v21 = a154
+            local v159 = v157 or v158 and v158.time or 1
+            moveTime = math.max(v159, 0.05)
             v23 = -1e-06
             v26 = nil
             v29 = -1
@@ -501,51 +512,51 @@ function v9.Event(a149, a150, a151)
             return
         end
 
-        if a149 ~= "ReloadEnd" then
-            if a149 == "Swing" then
-                local v157
+        if a152 ~= "ReloadEnd" then
+            if a152 == "Swing" then
+                local v160
                 count += 1
-                local number = tonumber(a150.hitDelay) or 0.12
-                local v159 = tonumber(a150.step) or count
-                v34 = v159
+                local number = tonumber(a153.hitDelay) or 0.12
+                local v162 = tonumber(a153.step) or count
+                v34 = v162
 
                 if v16.dual then
                     local dual = Moves.dual
-                    local kind = v152.kind
-                    local finisher = a150.finisher == true
-                    local v163 = a150.oneHanded == true or leftOut
-                    v157 = dual(kind, v159, finisher, v163)
+                    local kind = v155.kind
+                    local finisher = a153.finisher == true
+                    local v166 = a153.oneHanded == true or leftOut
+                    v160 = dual(kind, v162, finisher, v166)
                 else
-                    v157 = Moves.swing(v152.kind, v159, a150.finisher == true)
+                    v160 = Moves.swing(v155.kind, v162, a153.finisher == true)
                 end
 
-                start("swing", v157, a151, (math.clamp(number / Moves.BLOW, 0.36, 0.9)))
+                start("swing", v160, a154, (math.clamp(number / Moves.BLOW, 0.36, 0.9)))
 
                 return
             end
 
-            if a149 ~= "Struck" then
-                if a149 == "Heavy" then
+            if a152 ~= "Struck" then
+                if a152 == "Heavy" then
                     v60.charge = false
-                    local number = tonumber(a150.hitDelay) or 0.16
-                    start("swing", Moves.heavy(v152.kind), a151, (math.clamp(number / Moves.BLOW, 0.45, 1)))
+                    local number = tonumber(a153.hitDelay) or 0.16
+                    start("swing", Moves.heavy(v155.kind), a154, (math.clamp(number / Moves.BLOW, 0.45, 1)))
 
                     return
                 end
 
-                if a149 == "Lunge" then
+                if a152 == "Lunge" then
                     v60.charge = false
-                    local v165 = if v16.fists then Moves.dash() else Moves.lunge(v152.kind)
-                    start("swing", v165, a151, (math.clamp((tonumber(a150.time) or 0.25) + 0.3, 0.4, 1)))
+                    local v168 = if v16.fists then Moves.dash() else Moves.lunge(v155.kind)
+                    start("swing", v168, a154, (math.clamp((tonumber(a153.time) or 0.25) + 0.3, 0.4, 1)))
 
                     return
                 end
 
-                if a149 ~= "Hurl" then
-                    if a149 == "Catch" then
+                if a152 ~= "Hurl" then
+                    if a152 == "Catch" then
                         if leftOut or move == "hurl" then
                             leftOut = false
-                            local v166 = Moves.catch()
+                            local v169 = Moves.catch()
                             v35 = nil
                             v36 = nil
 
@@ -554,10 +565,10 @@ function v9.Event(a149, a150, a151)
                                 v50 = v49
                             end
 
-                            v19 = v166
-                            move = v166 and "catch" or ""
-                            v21 = a151
-                            local time = v166 and v166.time or 1
+                            v19 = v169
+                            move = v169 and "catch" or ""
+                            v21 = a154
+                            local time = v169 and v169.time or 1
                             moveTime = math.max(time, 0.05)
                             v23 = -1e-06
                             v26 = nil
@@ -567,70 +578,15 @@ function v9.Event(a149, a150, a151)
                             table.clear(v33)
                         end
                     else
-                        if a149 == "Draw" then
-                            v60.draw = a150.on == true
+                        if a152 == "Draw" then
+                            v60.draw = a153.on == true
                             return
                         end
 
-                        if a149 == "Release" then
+                        if a152 == "Release" then
                             v60.draw = false
-                            Feel.knock(feel2, "twang", (math.clamp(tonumber(a150.charge) or 1, 0.3, 1)))
-                            local v168 = Moves.release(not v16.bow)
-                            v35 = nil
-                            v36 = nil
-
-                            if move ~= "" then
-                                alpha = 1
-                                v50 = v49
-                            end
-
-                            v19 = v168
-                            move = v168 and "release" or ""
-                            v21 = a151
-                            local time = v168 and v168.time or 1
-                            moveTime = math.max(time, 0.05)
-                            v23 = -1e-06
-                            v26 = nil
-                            v29 = -1
-                            v31 = false
-                            v32 = nil
-                            table.clear(v33)
-
-                            return
-                        end
-
-                        if a149 == "Charge" then
-                            v60.charge = a150.on == true
-                            return
-                        end
-
-                        if a149 == "Block" then
-                            v60.block = a150.on == true
-                            return
-                        end
-
-                        if a149 == "Parry" then
-                            v60.parry = a150.on == true
-                            return
-                        end
-
-                        if a149 == "Parried" then
-                            v60.parry = false
-                            Feel.knock(feel2, "block", 1.2)
-                            table.insert(v55, {0, "block_spark", "Katana_Parry"})
-
-                            return
-                        end
-
-                        if a149 == "Windup" then
-                            v60.wind = a150.on == true
-                            return
-                        end
-
-                        if a149 == "Throw" then
-                            local v170 = v60.wind == true or v61.wind ~= nil and 0.5 < v61.wind[1]
-                            v60.wind = false
-                            local v171 = Moves.throw(v152.kind, v170)
+                            Feel.knock(feel2, "twang", (math.clamp(tonumber(a153.charge) or 1, 0.3, 1)))
+                            local v171 = Moves.release(not v16.bow)
                             v35 = nil
                             v36 = nil
 
@@ -640,8 +596,8 @@ function v9.Event(a149, a150, a151)
                             end
 
                             v19 = v171
-                            move = v171 and "throw" or ""
-                            v21 = a151
+                            move = v171 and "release" or ""
+                            v21 = a154
                             local time = v171 and v171.time or 1
                             moveTime = math.max(time, 0.05)
                             v23 = -1e-06
@@ -654,8 +610,28 @@ function v9.Event(a149, a150, a151)
                             return
                         end
 
-                        if a149 == "Place" then
-                            local v173 = Moves.place()
+                        if a152 == "Charge" then
+                            v60.charge = a153.on == true
+                            local number = tonumber(a153.shakes)
+                            local number2 = tonumber(a153.drops)
+
+                            if not number or not number2 then
+                                v62 = math.huge
+                                v63 = math.huge
+
+                                return
+                            end
+
+                            local v175 = a154 + number
+                            local v176 = a154 + number2
+                            v62 = v175
+                            v63 = v176
+
+                            return
+                        end
+
+                        if a152 == "Tired" then
+                            local v177 = Moves.tired()
                             v35 = nil
                             v36 = nil
 
@@ -664,10 +640,10 @@ function v9.Event(a149, a150, a151)
                                 v50 = v49
                             end
 
-                            v19 = v173
-                            move = v173 and "place" or ""
-                            v21 = a151
-                            local time = v173 and v173.time or 1
+                            v19 = v177
+                            move = v177 and "tired" or ""
+                            v21 = a154
+                            local time = v177 and v177.time or 1
                             moveTime = math.max(time, 0.05)
                             v23 = -1e-06
                             v26 = nil
@@ -679,30 +655,105 @@ function v9.Event(a149, a150, a151)
                             return
                         end
 
-                        if a149 == "Use" then
-                            v60.use = a150.on == true
-                            v63 = a151
+                        if a152 == "Block" then
+                            v60.block = a153.on == true
+                            return
+                        end
 
-                            if a150.done then
+                        if a152 == "Parry" then
+                            v60.parry = a153.on == true
+                            return
+                        end
+
+                        if a152 == "Parried" then
+                            v60.parry = false
+                            Feel.knock(feel2, "block", 1.2)
+                            table.insert(v55, {0, "block_spark", "Katana_Parry"})
+
+                            return
+                        end
+
+                        if a152 == "Windup" then
+                            v60.wind = a153.on == true
+                            return
+                        end
+
+                        if a152 == "Throw" then
+                            local v179 = v60.wind == true or v61.wind ~= nil and 0.5 < v61.wind[1]
+                            v60.wind = false
+                            local v180 = Moves.throw(v155.kind, v179)
+                            v35 = nil
+                            v36 = nil
+
+                            if move ~= "" then
+                                alpha = 1
+                                v50 = v49
+                            end
+
+                            v19 = v180
+                            move = v180 and "throw" or ""
+                            v21 = a154
+                            local time = v180 and v180.time or 1
+                            moveTime = math.max(time, 0.05)
+                            v23 = -1e-06
+                            v26 = nil
+                            v29 = -1
+                            v31 = false
+                            v32 = nil
+                            table.clear(v33)
+
+                            return
+                        end
+
+                        if a152 == "Place" then
+                            local v182 = Moves.place()
+                            v35 = nil
+                            v36 = nil
+
+                            if move ~= "" then
+                                alpha = 1
+                                v50 = v49
+                            end
+
+                            v19 = v182
+                            move = v182 and "place" or ""
+                            v21 = a154
+                            local time = v182 and v182.time or 1
+                            moveTime = math.max(time, 0.05)
+                            v23 = -1e-06
+                            v26 = nil
+                            v29 = -1
+                            v31 = false
+                            v32 = nil
+                            table.clear(v33)
+
+                            return
+                        end
+
+                        if a152 == "Use" then
+                            v60.use = a153.on == true
+                            v66 = a154
+
+                            if a153.done then
                                 Feel.knock(feel2, "laid", 1)
                                 table.insert(v55, {0, "sparkle"})
                             end
-                        elseif a149 == "Hurt" then
-                            local v175
-                            local clampedValue = math.clamp((tonumber(a150.amount) or 10) / Config.HURT.AT, 0.2, Config.HURT.MOST)
+                        elseif a152 == "Hurt" then
+                            local v184
+                            local clampedValue = math.clamp((tonumber(a153.amount) or 10) / Config.HURT.AT, 0.2, Config.HURT.MOST)
                             local knock = Feel.knock
 
-                            if a150.blocked then
-                                v175 = "block"
+                            if a153.blocked then
+                                v184 = "block"
                             else
-                                v175 = "hurt"
+                                v184 = "hurt"
                             end
 
-                            knock(feel2, v175, clampedValue)
+                            knock(feel2, v184, clampedValue)
                         end
                     end
                 elseif not leftOut then
-                    local v178 = Moves.hurl()
+                    local v187 = Moves.hurl()
                     v35 = nil
                     v36 = nil
 
@@ -711,10 +762,10 @@ function v9.Event(a149, a150, a151)
                         v50 = v49
                     end
 
-                    v19 = v178
-                    move = v178 and "hurl" or ""
-                    v21 = a151
-                    local time = v178 and v178.time or 1
+                    v19 = v187
+                    move = v187 and "hurl" or ""
+                    v21 = a154
+                    local time = v187 and v187.time or 1
                     moveTime = math.max(time, 0.05)
                     v23 = -1e-06
                     v26 = nil
@@ -726,29 +777,29 @@ function v9.Event(a149, a150, a151)
             else
                 if move == "swing" then
                     local lean = Moves.lean
-                    local v181 = v19
-                    local v182, v183 = lean(v181, v152.kind, a150.finisher == true)
-                    a150.lean = {v182, v183}
+                    local v190 = v19
+                    local v191, v192 = lean(v190, v155.kind, a153.finisher == true)
+                    a153.lean = {v191, v192}
                 end
 
-                if move == "swing" and v19 and 0 < (tonumber(a150.hits) or 1) then
-                    local v184 = (a151 - v21) / moveTime
+                if move == "swing" and v19 and 0 < (tonumber(a153.hits) or 1) then
+                    local v193 = (a154 - v21) / moveTime
                     local stopFor = Moves.stopFor
-                    local kind = v152.kind
-                    local v187 = a150.finisher == true or a150.heavy == true
-                    v27, v28 = stopFor(kind, v187)
+                    local kind = v155.kind
+                    local v196 = a153.finisher == true or a153.heavy == true
+                    v27, v28 = stopFor(kind, v196)
 
-                    if v184 < Moves.BLOW + 0.02 then
+                    if v193 < Moves.BLOW + 0.02 then
                         v26 = Moves.BLOW
                         return
                     end
 
-                    if v184 < 0.5 then
-                        v26 = v184
+                    if v193 < 0.5 then
+                        v26 = v193
                     end
                 end
             end
-        elseif move == "reload" and a151 - v21 < moveTime * 0.98 then
+        elseif move == "reload" and a154 - v21 < moveTime * 0.98 then
             v35 = nil
             v36 = nil
 
@@ -759,7 +810,7 @@ function v9.Event(a149, a150, a151)
 
             v19 = nil
             move = ""
-            v21 = a151
+            v21 = a154
             moveTime = 1
             v23 = -1e-06
             v26 = nil
@@ -769,17 +820,17 @@ function v9.Event(a149, a150, a151)
             table.clear(v33)
         end
     else
-        local clampedValue = math.clamp((tonumber(a150.kick) or 6) / 8, 0.6, 1.5)
+        local clampedValue = math.clamp((tonumber(a153.kick) or 6) / 8, 0.6, 1.5)
         Feel.shot(feel2, clampedValue)
-        local v189 = Moves.shot(v152.kind)
+        local v198 = Moves.shot(v155.kind)
 
         if move ~= "draw" then
             v35 = nil
             v36 = nil
-            v19 = v189
-            move = v189 and "shot" or ""
-            v21 = a151
-            local time = v189 and v189.time or 1
+            v19 = v198
+            move = v198 and "shot" or ""
+            v21 = a154
+            local time = v198 and v198.time or 1
             moveTime = math.max(time, 0.05)
             v23 = -1e-06
             v26 = nil
@@ -791,18 +842,18 @@ function v9.Event(a149, a150, a151)
             return
         end
 
-        if v189 and v189.fx then
-            for _, v192 in v189.fx do
-                table.insert(v55, v192)
+        if v198 and v198.fx then
+            for _, v201 in v198.fx do
+                table.insert(v55, v201)
             end
         end
     end
 end
 
-local function running(a194)
+local function running(a203)
     --[[
       name: running
-      line: 414
+      line: 426
       upvalues:
         v19 (ref,  index: 1)
         v31 (ref,  index: 2)
@@ -820,17 +871,17 @@ local function running(a194)
         return nil, 0
     end
 
-    v31 = a194 < v29
+    v31 = a203 < v29
 
     if v31 then
         return v19, v30
     end
 
-    local v195 = (a194 - v21) / moveTime
+    local v204 = (a203 - v21) / moveTime
 
-    if v26 and v26 <= v195 then
+    if v26 and v26 <= v204 then
         v30 = v26
-        v29 = a194 + v27
+        v29 = a203 + v27
         v21 = v29 - (v30 * moveTime)
         v32 = v29
         v26 = nil
@@ -839,23 +890,23 @@ local function running(a194)
         return v19, v30
     end
 
-    if not (1 <= v195) then
-        return v19, v195
+    if not (1 <= v204) then
+        return v19, v204
     end
 
     if v19.movers then
-        for v196, mover in v19.movers do
-            v42[v196] = Track.sample(mover, 1)
+        for v205, mover in v19.movers do
+            v42[v205] = Track.sample(mover, 1)
         end
     end
 
     return v19, 1
 end
 
-local function tell(a199, a200, a201)
+local function tell(a208, a209, a210)
     --[[
       name: tell
-      line: 448
+      line: 460
       upvalues:
         feel (ref,  index: 1)
         Track (copy, index: 2)
@@ -866,31 +917,31 @@ local function tell(a199, a200, a201)
     ]]
     local feel2 = feel
 
-    if a199.knocks then
-        for _, v204 in Track.crossed(a199.knocks, a200, a201) do
+    if a208.knocks then
+        for _, v213 in Track.crossed(a208.knocks, a209, a210) do
             if v31 then
-                table.insert(v33, v204)
+                table.insert(v33, v213)
             else
-                Feel.knock(feel2, v204)
+                Feel.knock(feel2, v213)
             end
         end
     end
 
-    if a199.fx then
-        for _, v206 in a199.fx do
-            local v207 = v206[1]
+    if a208.fx then
+        for _, v215 in a208.fx do
+            local v216 = v215[1]
 
-            if a200 < v207 and v207 <= a201 then
-                table.insert(fx, v206)
+            if a209 < v216 and v216 <= a210 then
+                table.insert(fx, v215)
             end
         end
     end
 end
 
-local function spotOf(a209, a210, a211, a212)
+local function spotOf(a218, a219, a220, a221)
     --[[
       name: spotOf
-      line: 470
+      line: 482
       upvalues:
         v18 (ref,  index: 1)
         v16 (ref,  index: 2)
@@ -899,98 +950,98 @@ local function spotOf(a209, a210, a211, a212)
         movers (copy, index: 5)
         alpha2 (ref,  index: 6)
     ]]
-    local v213 = v18
-    local v214 = v16
+    local v222 = v18
+    local v223 = v16
     local holding = Arms.holding
     local newCFrame = CFrame.new
     local belt = hands.BELT
-    local startValue = holding(a209, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
+    local startValue = holding(a218, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
 
-    if a210 == "belt" then
+    if a219 == "belt" then
         return startValue
     end
 
-    if a210 == "muzzle" then
-        return Arms.holding(a209, "Left", (a211 * CFrame.new(v213.muzzle + Vector3.new(-0.30000001192092896, 0.019999999552965164, -0.14000000059604645))) * CFrame.Angles(-1.3962634015954636, 0, 0), false)
+    if a219 == "muzzle" then
+        return Arms.holding(a218, "Left", (a220 * CFrame.new(v222.muzzle + Vector3.new(-0.30000001192092896, 0.019999999552965164, -0.14000000059604645))) * CFrame.Angles(-1.3962634015954636, 0, 0), false)
     end
 
-    if a210 == "over" then
-        return Arms.holding(a209, "Left", (a211 * CFrame.new(v213.muzzle + Vector3.new(-0.11999999731779099, 0.05999999865889549, -0.41999998688697815))) * CFrame.Angles(-1.3962634015954636, 0, 0), false)
+    if a219 == "over" then
+        return Arms.holding(a218, "Left", (a220 * CFrame.new(v222.muzzle + Vector3.new(-0.11999999731779099, 0.05999999865889549, -0.41999998688697815))) * CFrame.Angles(-1.3962634015954636, 0, 0), false)
     end
 
-    if a210 == "pan" and a212.pan then
-        return Arms.holding(a209, "Left", (a211 * CFrame.new(a212.pan + Vector3.new(0.019999999552965164, 0.05999999865889549, 0.03999999910593033))) * CFrame.Angles(0, 0, -1.0471975511965976), false)
+    if a219 == "pan" and a221.pan then
+        return Arms.holding(a218, "Left", (a220 * CFrame.new(a221.pan + Vector3.new(0.019999999552965164, 0.05999999865889549, 0.03999999910593033))) * CFrame.Angles(0, 0, -1.0471975511965976), false)
     end
 
-    if a210 == "rod" then
-        local v219 = a212.rod
-            or v213.muzzle + Vector3.new(0, 0, (-math.max((movers.rod or 2.6) - 2, 0.25) * 0.8) * v213.muzzle.Magnitude)
-        return Arms.fist(a209, "Left", (a211 * CFrame.new(v219)) * CFrame.Angles(1.5707963267948966, 0, 0), 30, 0)
+    if a219 == "rod" then
+        local v228 = a221.rod
+            or v222.muzzle + Vector3.new(0, 0, (-math.max((movers.rod or 2.6) - 2, 0.25) * 0.8) * v222.muzzle.Magnitude)
+        return Arms.fist(a218, "Left", (a220 * CFrame.new(v228)) * CFrame.Angles(1.5707963267948966, 0, 0), 30, 0)
     end
 
-    if a210 == "string" and a212.string then
-        return Arms.holding(a209, "Left", (a211 * CFrame.new(a212.string)) * CFrame.Angles(0, 0, 1.5707963267948966), false)
+    if a219 == "string" and a221.string then
+        return Arms.holding(a218, "Left", (a220 * CFrame.new(a221.string)) * CFrame.Angles(0, 0, 1.5707963267948966), false)
     end
 
-    if a210 == "rail" then
-        return Arms.holding(a209, "Left", a211 * CFrame.new((v213.muzzle * 0.45) + Vector3.new(-0.07999999821186066, 0.10000000149011612, 0)), false)
+    if a219 == "rail" then
+        return Arms.holding(a218, "Left", a220 * CFrame.new((v222.muzzle * 0.45) + Vector3.new(-0.07999999821186066, 0.10000000149011612, 0)), false)
     end
 
-    if not v213.support then
+    if not v222.support then
         local holding2 = Arms.holding
         local newCFrame2 = CFrame.new
         local around = hands.AROUND
 
-        return startValue:Lerp(holding2(a209, "Left", a211 * newCFrame2((Vector3.new(around[1], around[2], around[3]))), false), alpha2)
+        return startValue:Lerp(holding2(a218, "Left", a220 * newCFrame2((Vector3.new(around[1], around[2], around[3]))), false), alpha2)
     end
 
-    if v214.gun then
-        return (Arms.holding(a209, "Left", a211 * CFrame.new(v213.support), true))
+    if v223.gun then
+        return (Arms.holding(a218, "Left", a220 * CFrame.new(v222.support), true))
     end
 
-    return (Arms.fist(a209, "Left", a211 * CFrame.new(v213.support), 0, 0))
+    return (Arms.fist(a218, "Left", a220 * CFrame.new(v222.support), 0, 0))
 end
 
-local function leftOn(a224, a225, a226, a227)
+local function leftOn(a233, a234, a235, a236)
     --[[
       name: leftOn
-      line: 508
+      line: 520
       upvalues:
         v19 (ref,  index: 1)
         spotOf (copy, index: 2)
         Track (copy, index: 3)
         Config (copy, index: 4)
     ]]
-    local v228 = v19
+    local v237 = v19
 
-    if not v228 or not v228.left then
-        return spotOf(a224, "hold", a225, a227)
+    if not v237 or not v237.left then
+        return spotOf(a233, "hold", a234, a236)
     end
 
-    local v229, v230, alpha = Track.between(v228.left, a226)
-    local startValue = spotOf(a224, v229, a225, a227)
-    local targetValue = spotOf(a224, v230, a225, a227)
-    local v234 = math.sin(math.pi * alpha)
+    local v238, v239, alpha = Track.between(v237.left, a235)
+    local startValue = spotOf(a233, v238, a234, a236)
+    local targetValue = spotOf(a233, v239, a234, a236)
+    local v243 = math.sin(math.pi * alpha)
     local magnitude = (targetValue.Position - startValue.Position).Magnitude
-    local cframe = CFrame.Angles(0, math.rad(Config.LEFT.TWIST) * v234 * math.min(magnitude * 2, 1), 0)
-    local v237 = startValue:Lerp(targetValue, alpha) * cframe
+    local cframe = CFrame.Angles(0, math.rad(Config.LEFT.TWIST) * v243 * math.min(magnitude * 2, 1), 0)
+    local v246 = startValue:Lerp(targetValue, alpha) * cframe
     local arc = Config.LEFT.ARC
 
-    return v237 + (Vector3.new(arc[1], arc[2], arc[3]) * (magnitude * v234))
+    return v246 + (Vector3.new(arc[1], arc[2], arc[3]) * (magnitude * v243))
 end
 
-local function wrapAngle(a240)
+local function wrapAngle(a249)
     --[[
       name: wrapAngle
-      line: 521
+      line: 533
     ]]
-    return ((a240 + math.pi) % math.tau) - math.pi
+    return ((a249 + math.pi) % math.tau) - math.pi
 end
 
-local function posed(a242, a243: number)
+local function posed(a251, a252: number)
     --[[
       name: posed
-      line: 526
+      line: 538
       upvalues:
         v16 (ref,  index: 1)
         v61 (copy, index: 2)
@@ -999,46 +1050,46 @@ local function posed(a242, a243: number)
     ]]
     local poses = v16 and v16.poses
     if not poses then
-        return a242
+        return a251
     end
 
-    for v245, pose in poses do
-        local v247
+    for v254, pose in poses do
+        local v256
 
-        if const v248 = v61[v245] then
-            v247 = v248
+        if const v257 = v61[v254] then
+            v256 = v257
         else
-            v247 = {0, 0}
-            v61[v245] = v247
+            v256 = {0, 0}
+            v61[v254] = v256
         end
 
         local follow = Spring.follow
-        local v250 = v247[1]
-        local v251 = v247[2]
-        local v252 = v60[v245] and 1 or 0
-        local v253, v254 = follow(v250, v251, v252, 16, a243)
-        v247[1] = v253
-        v247[2] = v254
+        local v259 = v256[1]
+        local v260 = v256[2]
+        local v261 = v60[v254] and 1 or 0
+        local v262, v263 = follow(v259, v260, v261, 16, a252)
+        v256[1] = v262
+        v256[2] = v263
 
-        if 0.001 < v247[1] then
+        if 0.001 < v256[1] then
             for index = 1, 6 do
-                a242[index] += (pose[index] * v247[1])
+                a251[index] += (pose[index] * v256[1])
             end
         end
     end
 
-    return a242
+    return a251
 end
 
-local function bowFrame(bow, offset, a259: number, a260, bowFull)
+local function bowFrame(bow, offset, a268: number, a269, bowFull)
     --[[
       name: bowFrame
-      line: 548
+      line: 560
       upvalues:
         shrink (copy, index: 1)
-        v71 (ref,  index: 2)
+        v74 (ref,  index: 2)
         v16 (ref,  index: 3)
-        v70 (copy, index: 4)
+        v73 (copy, index: 4)
         v12 (copy, index: 5)
         Config (copy, index: 6)
         turned (copy, index: 7)
@@ -1047,64 +1098,64 @@ local function bowFrame(bow, offset, a259: number, a260, bowFull)
     local pitch
     local drop
     local cant
-    local v266 = bow.rest / shrink
-    local v267 = bow.top - bow.bottom
-    local v268 = v267 - Vector3.new(-0, -0, -1) * v267:Dot(Vector3.new(-0, -0, -1))
-    local v269 = not (1e-04 < v268.Magnitude) and Vector3.new(0, 1, 0) or v268.Unit
-    local v270 = CFrame.fromMatrix(Vector3.new(0, 0, 0), v269:Cross(Vector3.new(0, 0, 1)), v269, Vector3.new(0, 0, 1))
-    local v271 = v71
-    local v272 = if bowFull and 0 < bowFull then bowFull / shrink else 1.9
-    local v273 = v16
+    local v275 = bow.rest / shrink
+    local v276 = bow.top - bow.bottom
+    local v277 = v276 - Vector3.new(-0, -0, -1) * v276:Dot(Vector3.new(-0, -0, -1))
+    local v278 = not (1e-04 < v277.Magnitude) and Vector3.new(0, 1, 0) or v277.Unit
+    local v279 = CFrame.fromMatrix(Vector3.new(0, 0, 0), v278:Cross(Vector3.new(0, 0, 1)), v278, Vector3.new(0, 0, 1))
+    local v280 = v74
+    local v281 = if bowFull and 0 < bowFull then bowFull / shrink else 1.9
+    local v282 = v16
 
-    if v273 and v273.nock then
-        local nock = v273.nock
+    if v282 and v282.nock then
+        local nock = v282.nock
         vector3 = Vector3.new(nock[1], nock[2], nock[3])
     else
         vector3 = Vector3.new(0, -0.25, -0.41999998688697815)
     end
 
-    local vector32 = Vector3.new(vector3.X, math.min(vector3.Y, (-v70 * v12) / a259), vector3.Z)
-    local vector33 = vector32 + Vector3.new(0, 0, -v272)
-    local v277 = -vector33.Z
+    local vector32 = Vector3.new(vector3.X, math.min(vector3.Y, (-v73 * v12) / a268), vector3.Z)
+    local vector33 = vector32 + Vector3.new(0, 0, -v281)
+    local v286 = -vector33.Z
 
-    if v273 and v273.pitch then
-        pitch = v273.pitch
+    if v282 and v282.pitch then
+        pitch = v282.pitch
     else
         pitch = 20
     end
 
-    local v278 = math.rad(pitch) * (1 - v271)
-    local v279 = CFrame.fromAxisAngle(Vector3.new(1, 0, 0), -v278)
-    local worldSpaceVector = v279:VectorToWorldSpace(Vector3.new(-0, -0, -1))
+    local v287 = math.rad(pitch) * (1 - v280)
+    local v288 = CFrame.fromAxisAngle(Vector3.new(1, 0, 0), -v287)
+    local worldSpaceVector = v288:VectorToWorldSpace(Vector3.new(-0, -0, -1))
 
-    if v273 and v273.drop then
-        drop = v273.drop
+    if v282 and v282.drop then
+        drop = v282.drop
     else
         drop = 0.1
     end
 
-    local v281 = Vector3.new(0, (-drop * v277) * (v12 / a259), 0.2) * (1 - v271)
-    local v282 = vector32 + v279:VectorToWorldSpace(vector33 - vector32) + v281
+    local v290 = Vector3.new(0, (-drop * v286) * (v12 / a268), 0.2) * (1 - v280)
+    local v291 = vector32 + v288:VectorToWorldSpace(vector33 - vector32) + v290
 
-    if v273 and v273.cant then
-        cant = v273.cant
+    if v282 and v282.cant then
+        cant = v282.cant
     else
         cant = 24
     end
 
-    local v283 = math.rad(40 + ((cant - 40) * v271))
-    local vector34 = Vector3.new(math.sin(v283), math.cos(v283), 0)
+    local v292 = math.rad(40 + ((cant - 40) * v280))
+    local vector34 = Vector3.new(math.sin(v292), math.cos(v292), 0)
     local unit = (vector34 - (worldSpaceVector * vector34:Dot(worldSpaceVector))).Unit
-    local v286 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit:Cross(-worldSpaceVector), unit, -worldSpaceVector) * v270:Inverse()
-    local v287 = v282 + Vector3.new(offset[1], offset[2] - (Config.PUT.DOWN * a260), offset[3])
+    local v295 = CFrame.fromMatrix(Vector3.new(0, 0, 0), unit:Cross(-worldSpaceVector), unit, -worldSpaceVector) * v279:Inverse()
+    local v296 = v291 + Vector3.new(offset[1], offset[2] - (Config.PUT.DOWN * a269), offset[3])
 
-    return (CFrame.new(v287) * turned(offset[4], offset[5], offset[6])) * v286 * CFrame.new(-v266)
+    return (CFrame.new(v296) * turned(offset[4], offset[5], offset[6])) * v295 * CFrame.new(-v275)
 end
 
-function v9.Step(a288)
+function v9.Step(a297)
     --[[
       name: Step
-      line: 590
+      line: 602
       upvalues:
         v15 (ref,  index: 1)
         v16 (ref,  index: 2)
@@ -1118,7 +1169,7 @@ function v9.Step(a288)
         v55 (copy, index: 10)
         v60 (copy, index: 11)
         Moves (copy, index: 12)
-        v63 (ref,  index: 13)
+        v66 (ref,  index: 13)
         Feel (copy, index: 14)
         running (copy, index: 15)
         share (ref,  index: 16)
@@ -1138,335 +1189,363 @@ function v9.Step(a288)
         v45 (ref,  index: 30)
         rootY (ref,  index: 31)
         raised (ref,  index: 32)
-        v71 (ref,  index: 33)
+        v74 (ref,  index: 33)
         posed (copy, index: 34)
         carried (copy, index: 35)
         v31 (ref,  index: 36)
         moveTime (ref,  index: 37)
         v43 (copy, index: 38)
         v35 (ref,  index: 39)
-        v12 (copy, index: 40)
-        v73 (ref,  index: 41)
-        alpha2 (ref,  index: 42)
-        v47 (ref,  index: 43)
-        v48 (ref,  index: 44)
-        Spring (copy, index: 45)
-        turned (copy, index: 46)
-        v24 (ref,  index: 47)
-        v25 (ref,  index: 48)
-        v72 (ref,  index: 49)
-        bowFrame (copy, index: 50)
-        v53 (ref,  index: 51)
-        cframe (ref,  index: 52)
-        leftOut (ref,  index: 53)
-        v65 (ref,  index: 54)
-        v66 (ref,  index: 55)
-        v68 (copy, index: 56)
-        v36 (ref,  index: 57)
-        shrink (copy, index: 58)
+        v62 (ref,  index: 40)
+        v63 (ref,  index: 41)
+        v64 (ref,  index: 42)
+        v12 (copy, index: 43)
+        v76 (ref,  index: 44)
+        alpha2 (ref,  index: 45)
+        v47 (ref,  index: 46)
+        v48 (ref,  index: 47)
+        Spring (copy, index: 48)
+        turned (copy, index: 49)
+        v24 (ref,  index: 50)
+        v25 (ref,  index: 51)
+        v75 (ref,  index: 52)
+        bowFrame (copy, index: 53)
+        v53 (ref,  index: 54)
+        cframe (ref,  index: 55)
+        leftOut (ref,  index: 56)
+        v68 (ref,  index: 57)
+        v69 (ref,  index: 58)
+        v71 (copy, index: 59)
+        v36 (ref,  index: 60)
+        shrink (copy, index: 61)
     ]]
-    local v289 = v15
-    local v290 = v16
+    local v298 = v15
+    local v299 = v16
     local feel2 = feel
-    local v292 = v18
+    local v301 = v18
 
-    if not v289 or not v290 or not feel2 or not v292 then
+    if not v298 or not v299 or not feel2 or not v301 then
         return nil
     end
 
     local blocked
     local steady
-    local v295
-    local v296 = math.clamp(a288.dt, 0.004166666666666667, 0.1)
+    local v304
+    local v305 = math.clamp(a297.dt, 0.004166666666666667, 0.1)
 
     if clampedValue < 1 then
-        local now2 = a288.now
-        local now3 = now or a288.now
-        local v299 = math.max(now2 - now3, 0)
-        local v300 = math.min(v299 * clampedValue, 0.1)
+        local now2 = a297.now
+        local now3 = now or a297.now
+        local v308 = math.max(now2 - now3, 0)
+        local v309 = math.min(v308 * clampedValue, 0.1)
 
         if 0 < v39 then
-            local v301 = math.min(v39, v299, 0.016666666666666666)
-            v300 += v301
-            v39 -= v301
+            local v310 = math.min(v39, v308, 0.016666666666666666)
+            v309 += v310
+            v39 -= v310
         end
 
-        total += (v299 - v300)
-        v296 = math.max(v300, 1e-04)
+        total += (v308 - v309)
+        v305 = math.max(v309, 1e-04)
     end
 
-    now = a288.now
-    local v302 = a288.now - total
+    now = a297.now
+    local v311 = a297.now - total
     table.clear(fx)
     table.move(v55, 1, #v55, 1, fx)
     table.clear(v55)
-    local v303 = v60.use and (Moves.USE[v289.id] or Moves.USE[v289.kind])
+    local v312 = v60.use and (Moves.USE[v298.id] or Moves.USE[v298.kind])
 
-    if v303 and v63 <= v302 then
-        v63 = v302 + v303.every
-        table.insert(fx, v303.fx)
+    if v312 and v66 <= v311 then
+        v66 = v311 + v312.every
+        table.insert(fx, v312.fx)
         Feel.knock(feel2, "bite", 0.5)
     end
 
-    local v304, v305 = running(v302)
+    local v313, v314 = running(v311)
     share = 0
 
-    if v304 then
-        tell(v304, v23, v305)
-        v23 = v305
+    if v313 then
+        tell(v313, v23, v314)
+        v23 = v314
 
-        if v32 and v32 <= v302 then
+        if v32 and v32 <= v311 then
             v32 = nil
 
-            for _, v307 in v33 do
-                Feel.knock(feel2, v307)
+            for _, v316 in v33 do
+                Feel.knock(feel2, v316)
             end
 
             table.clear(v33)
             Feel.knock(feel2, "blow", v28)
         end
 
-        if 1 <= v305 then
+        if 1 <= v314 then
             v19 = nil
             move = ""
-            v305 = 0
-            v304 = nil
+            v314 = 0
+            v313 = nil
         end
 
-        share = v305
+        share = v314
     end
 
-    alpha *= math.exp(-Config.LEFT.FADE * v296)
+    alpha *= math.exp(-Config.LEFT.FADE * v305)
     table.clear(movers)
 
-    for v308, v309 in v42 do
-        movers[v308] = v309
+    for v317, v318 in v42 do
+        movers[v317] = v318
     end
 
-    if v304 and v304.movers then
-        for v310, mover in v304.movers do
-            movers[v310] = Track.sample(mover, v305)
+    if v313 and v313.movers then
+        for v319, mover in v313.movers do
+            movers[v319] = Track.sample(mover, v314)
         end
     end
 
-    local lookVector = a288.cam.LookVector
+    local lookVector = a297.cam.LookVector
     local rotationY = math.atan2(-lookVector.X, -lookVector.Z)
-    local v314 = math.asin((math.clamp(lookVector.Y, -1, 1)))
-    local v315 = 0
-    local v316 = 0
+    local v323 = math.asin((math.clamp(lookVector.Y, -1, 1)))
+    local v324 = 0
+    local v325 = 0
 
     if v44 and v45 then
-        v315 = ((rotationY - v44) + math.pi) % math.tau - math.pi
-        v316 = v314 - v45
+        v324 = ((rotationY - v44) + math.pi) % math.tau - math.pi
+        v325 = v323 - v45
 
-        if 1.2 < math.abs(v315) or 1.2 < math.abs(v316) then
-            v315 = 0
-            v316 = 0
+        if 1.2 < math.abs(v324) or 1.2 < math.abs(v325) then
+            v324 = 0
+            v325 = 0
         end
     end
 
     v44 = rotationY
-    v45 = v314
-    local v317 = a288.vel
-    if not v317 then
+    v45 = v323
+    local v326 = a297.vel
+    if not v326 then
         local y
-        local v319 = not rootY and 0 or (a288.rootY - rootY) / v296
+        local v328 = not rootY and 0 or (a297.rootY - rootY) / v305
 
-        if not (150 < math.abs(v319)) then
-            y = v319
+        if not (150 < math.abs(v328)) then
+            y = v328
         else
             y = 0
         end
 
-        v317 = Vector3.new(0, y, 0)
+        v326 = Vector3.new(0, y, 0)
     end
 
-    rootY = a288.rootY
-    local objectSpaceVector = CFrame.Angles(0, rotationY, 0):VectorToObjectSpace(v317)
-    local aims = a288.aiming and v290.gun and move ~= "reload"
-    local v322 = not v290.gun and 0.2 or Config.AIM.TIME
+    rootY = a297.rootY
+    local objectSpaceVector = CFrame.Angles(0, rotationY, 0):VectorToObjectSpace(v326)
+    local aims = a297.aiming and v299.gun and move ~= "reload"
+    local v331 = not v299.gun and 0.2 or Config.AIM.TIME
     local clampedValue2 = raised
-    local v324 = if aims then v296 else -v296
-    raised = math.clamp(clampedValue2 + (v324 / v322), 0, 1)
-    blocked = if const wall = a288.wall then math.clamp((Config.WALL.FAR - wall) / (Config.WALL.FAR - Config.WALL.NEAR), 0, 1) else 0
+    local v333 = if aims then v305 else -v305
+    raised = math.clamp(clampedValue2 + (v333 / v331), 0, 1)
+    blocked = if const wall = a297.wall then math.clamp((Config.WALL.FAR - wall) / (Config.WALL.FAR - Config.WALL.NEAR), 0, 1) else 0
     local step = Feel.step
-    local v327 = {yaw = math.deg(v315), pitch = math.deg(v316), velocity = vector.create(objectSpaceVector.X, objectSpaceVector.Y, objectSpaceVector.Z), grounded = a288.grounded, crouched = a288.sliding, aims = aims, raised = raised, aim = feel2.pose.at[1]}
+    local v336 = {yaw = math.deg(v324), pitch = math.deg(v325), velocity = vector.create(objectSpaceVector.X, objectSpaceVector.Y, objectSpaceVector.Z), grounded = a297.grounded, crouched = a297.sliding, aims = aims, raised = raised, aim = feel2.pose.at[1]}
 
-    if v290.bow then
-        steady = math.clamp(v71, 0, 1)
+    if v299.bow then
+        steady = math.clamp(v74, 0, 1)
     else
         steady = feel2.pose.at[1]
     end
 
-    v327.steady = steady
-    v327.phase = a288.bobPhase % math.tau
+    v336.steady = steady
+    v336.phase = a297.bobPhase % math.tau
     local body = Moves.body
-    local v329 = if move == "swing" and not v31 then math.min(v305 + (0 / moveTime), 1) else v305
-    v327.goal = posed(carried(body(v304, v329, v43), v35, v305), v296)
-    v327.strike = move == "swing"
-    v327.still = v31
-    local sprinting = a288.sliding and move ~= "reload"
-    v327.sprinting = sprinting
-    v327.blocked = blocked
-    local v331 = step(feel2, v327, v296)
-    local offset = v331.offset
-    local v333 = v12 / math.tan((math.rad(math.clamp(a288.fov, 20, 110) / 2)))
-    v73 = v333
-    local vector3 = Vector3.new(v290.hip[1], v290.hip[2], v290.hip[3] * v333)
-    local y = -v292.sightY
+    local v338 = if move == "swing" and not v31 then math.min(v314 + (0 / moveTime), 1) else v314
+    v336.goal = posed(carried(body(v313, v338, v43), v35, v314), v305)
+    v336.strike = move == "swing"
+    v336.still = v31
+    local sprinting = a297.sliding and move ~= "reload"
+    v336.sprinting = sprinting
+    v336.blocked = blocked
+    local v340 = step(feel2, v336, v305)
+    local offset = v340.offset
+    local v342 = Vector3.new(0, 0, 0)
+    local vector3 = Vector3.new(0, 0, 0)
+    local strain = Config.STRAIN
+    local v345 = if v60.charge and v62 < v311 then math.clamp((v311 - v62) / math.max(v63 - v62, 0.05), 0, 1) * 0.7 + 0.3 else 0
+    v64 += ((v345 - v64) * (1 - math.exp(-strain.RATE * v305)))
 
-    if v290.cheek then
-        v295 = math.max(v292.back - v290.cheek, 0.6)
-    else
-        v295 = v290.eye * v333
+    if 0.001 < v64 then
+        local function tremor(a347)
+            --[[
+              name: tremor
+              line: 722
+              upvalues:
+                v311 (copy, index: 1)
+                strain (copy, index: 2)
+                v64 (ref,  index: 3)
+            ]]
+            return math.clamp(math.noise(v311 * strain.HZ, (a347 * 7.31) + 0.5, 0.41) * 2, -1, 1) * v64
+        end
+
+        local v348 = v64 * v64
+        v342 = Vector3.new(math.clamp(math.noise(v311 * strain.HZ, 7.81, 0.41) * 2, -1, 1) * v64, math.clamp(math.noise(v311 * strain.HZ, 15.12, 0.41) * 2, -1, 1) * v64, (math.clamp(math.noise(v311 * strain.HZ, 22.43, 0.41) * 2, -1, 1) * v64) * 0.5) * strain.AT + Vector3.new(0, 1, 0) * (strain.SINK[1] * v348)
+        vector3 = Vector3.new(((math.clamp(math.noise(v311 * strain.HZ, 29.74, 0.41) * 2, -1, 1) * v64) * strain.TURN) + (strain.SINK[2] * v348), (math.clamp(math.noise(v311 * strain.HZ, 37.05, 0.41) * 2, -1, 1) * v64 * strain.TURN) * 0.7, (math.clamp(math.noise(v311 * strain.HZ, 44.36, 0.41) * 2, -1, 1) * v64) * strain.TURN)
     end
 
-    local vector32 = Vector3.new(0, y, -v295)
-    local v337 = v331.aim[1]
-    local v338 = v331.aim[2]
+    local v349 = v12 / math.tan((math.rad(math.clamp(a297.fov, 20, 110) / 2)))
+    v76 = v349
+    local vector32 = Vector3.new(v299.hip[1], v299.hip[2], v299.hip[3] * v349)
+    local y = -v301.sightY
 
-    if not v290.gun then
-        v337 = 0
-        v338 = 0
+    if v299.cheek then
+        v304 = math.max(v301.back - v299.cheek, 0.6)
+    else
+        v304 = v299.eye * v349
+    end
+
+    local vector33 = Vector3.new(0, y, -v304)
+    local v353 = v340.aim[1]
+    local v354 = v340.aim[2]
+
+    if not v299.gun then
+        v353 = 0
+        v354 = 0
     end
 
     local arc = Config.AIM.ARC
-    local v340 = math.sin(math.pi * v337)
-    local v341 = math.sin(math.pi * v338)
+    local v356 = math.sin(math.pi * v353)
+    local v357 = math.sin(math.pi * v354)
     local sprint = Config.SPRINT
     local wall2 = Config.WALL
-    local v344 = 1 - math.clamp(v337, 0, 1)
-    alpha2 = 1 - v344
-    local v345 = v331.sprint[1] * v344
-    local v346 = v331.sprint[2] * v344
-    local v347 = vector3 + ((vector32 - vector3) * v337) + Vector3.new((offset[1] + (arc[1] * v340)) + (sprint.at[1] * v345), ((offset[2] + (arc[2] * v340)) + (sprint.at[2] * v345)) - (v331.wall[1] * wall2.DOWN), (offset[3] + (arc[3] * v340)) + (sprint.at[3] * v345) + (v331.wall[1] * wall2.BACK))
+    local v360 = 1 - math.clamp(v353, 0, 1)
+    alpha2 = 1 - v360
+    local v361 = v340.sprint[1] * v360
+    local v362 = v340.sprint[2] * v360
+    local v363 = vector32 + ((vector33 - vector32) * v353) + Vector3.new((offset[1] + (arc[1] * v356)) + (sprint.at[1] * v361), ((offset[2] + (arc[2] * v356)) + (sprint.at[2] * v361)) - (v340.wall[1] * wall2.DOWN), (offset[3] + (arc[3] * v356)) + (sprint.at[3] * v361) + (v340.wall[1] * wall2.BACK)) + v342
 
-    if not v290.gun then
-        v347 = Vector3.new(v347.X, v347.Y, (math.min(v347.Z, -(v290.near or 0.85) * v333)))
+    if not v299.gun then
+        v363 = Vector3.new(v363.X, v363.Y, (math.min(v363.Z, -(v299.near or 0.85) * v349)))
     end
 
-    local v348 = 1 - v338
+    local v364 = 1 - v354
     local follow = Spring.follow
-    local v350 = v47
-    local v351 = v48
-    local v352 = a288.dropping and 1 or 0
-    local v353, v354 = follow(v350, v351, v352, Config.PUT.RATE, v296)
-    v47 = v353
-    v48 = v354
-    local v355 = v347 - Vector3.new(0, 1, 0) * (Config.PUT.DOWN * v47)
-    local v356 = 0
+    local v366 = v47
+    local v367 = v48
+    local v368 = a297.dropping and 1 or 0
+    local v369, v370 = follow(v366, v367, v368, Config.PUT.RATE, v305)
+    v47 = v369
+    v48 = v370
+    local v371 = v363 - Vector3.new(0, 1, 0) * (Config.PUT.DOWN * v47)
+    local v372 = 0
 
-    if v290.gun then
-        local v357 = math.max(-v292.muzzle.Z, 0.5)
-        local v358 = v290.tilt
-            or math.deg((math.asin((math.clamp((v292.sightY - v292.muzzle.Y - (v290.front or 0.05)) / v357, -0.07, 0.07)))))
-        v356 = v358
+    if v299.gun then
+        local v373 = math.max(-v301.muzzle.Z, 0.5)
+        local v374 = v299.tilt
+            or math.deg((math.asin((math.clamp((v301.sightY - v301.muzzle.Y - (v299.front or 0.05)) / v373, -0.07, 0.07)))))
+        v372 = v374
     end
 
-    local v359 = CFrame.new(v355) * turned((((((((v290.turn[1] + v24) * v348) + (v356 * v337)) + offset[4]) + (arc[4] * v341)) + (sprint.turn[1] * v346)) - (v331.wall[2] * wall2.PITCH)) - (v47 * Config.PUT.PITCH), (((((v290.turn[2] + v25) * v348) + (0 * v337)) + offset[5]) + (arc[5] * v341)) + (sprint.turn[2] * v346), (((v290.turn[3] * v348) + offset[6]) + (arc[6] * v341)) + (sprint.turn[3] * v346) + (v331.wall[2] * wall2.ROLL))
+    local v375 = CFrame.new(v371)
+        * turned((((((((v299.turn[1] + v24) * v364) + (v372 * v353)) + offset[4]) + (arc[4] * v357)) + (sprint.turn[1] * v362)) - (v340.wall[2] * wall2.PITCH) - (v47 * Config.PUT.PITCH)) + vector3.X, ((((((v299.turn[2] + v25) * v364) + (0 * v353)) + offset[5]) + (arc[5] * v357)) + (sprint.turn[2] * v362)) + vector3.Y, (((v299.turn[3] * v364) + offset[6]) + (arc[6] * v357)) + (sprint.turn[3] * v362) + (v340.wall[2] * wall2.ROLL) + vector3.Z)
 
-    if v290.gun then
-        local v360 = math.atan(((v290.clear or 0.08) * v12) / v333) * math.clamp(v337, 0, 1)
-        v359 = CFrame.Angles(-v360, 0, 0) * v359
+    if v299.gun then
+        local v376 = math.atan(((v299.clear or 0.08) * v12) / v349) * math.clamp(v353, 0, 1)
+        v375 = CFrame.Angles(-v376, 0, 0) * v375
     end
 
-    if v290.bow and v15 and v15.bow then
+    if v299.bow and v15 and v15.bow then
         local follow2 = Spring.follow
-        local v362 = v71
-        local v363 = v72
-        local v364 = v60.draw and 1 or 0
-        v71, v72 = follow2(v362, v363, v364, 9, v296)
-        v359 = bowFrame(v15.bow, offset, v333, v47, a288.bowFull)
+        local v378 = v74
+        local v379 = v75
+        local v380 = v60.draw and 1 or 0
+        v74, v75 = follow2(v378, v379, v380, 9, v305)
+        v375 = bowFrame(v15.bow, offset, v349, v47, a297.bowFull)
     end
 
-    v53 = v359
-    local v365 = v290.hideItem == true
+    v53 = v375
+    local v381 = v299.hideItem == true
 
-    if v304 and v304.hide then
-        v365 = v365 or v304.hide[1] <= v305 and v305 < v304.hide[2]
+    if v313 and v313.hide then
+        v381 = v381 or v313.hide[1] <= v314 and v314 < v313.hide[2]
     end
 
     local left = nil
     cframe = nil
 
-    if v290.dual then
-        if v304 and move == "hurl" and v304.leftHide and v304.leftHide[1] <= v305 and not leftOut then
+    if v299.dual then
+        if v313 and move == "hurl" and v313.leftHide and v313.leftHide[1] <= v314 and not leftOut then
             leftOut = true
-            v65 = v302
-            v66 = false
+            v68 = v311
+            v69 = false
         end
 
         local body2 = Moves.body
-        local v368 = v304 and v304.leftBody and {body = v304.leftBody} or nil
-        local v369 = body2(v368, v305, v68)
-        local v370 = if v304 then v36 else nil
-        local v371 = carried(v369, v370, v305)
-        local vector33 = Vector3.new((-v290.hip[1] - (offset[1] - v43[1])) + v371[1], ((v290.hip[2] + (offset[2] - v43[2])) + v371[2]) - (Config.PUT.DOWN * v47), (v290.hip[3] * v333 + (offset[3] - v43[3])) + v371[3])
-        local vector34 = Vector3.new(vector33.X, vector33.Y, (math.min(vector33.Z, -(v290.near or 0.85) * v333)))
-        cframe = CFrame.new(vector34) * turned(((v290.turn[1] + (offset[4] - v43[4])) + v371[4]) - (v47 * Config.PUT.PITCH), (-v290.turn[2] - (offset[5] - v43[5])) + v371[5], -v290.turn[3] - (offset[6] - v43[6]) + v371[6])
-        local v374 = leftOut
-            or v304 ~= nil and v304.leftHide ~= nil and v304.leftHide[1] <= v305 and v305 < v304.leftHide[2]
+        local v384 = v313 and v313.leftBody and {body = v313.leftBody} or nil
+        local v385 = body2(v384, v314, v71)
+        local v386 = if v313 then v36 else nil
+        local v387 = carried(v385, v386, v314)
+        local vector34 = Vector3.new((-v299.hip[1] - (offset[1] - v43[1])) + v387[1], ((v299.hip[2] + (offset[2] - v43[2])) + v387[2]) - (Config.PUT.DOWN * v47), (v299.hip[3] * v349 + (offset[3] - v43[3])) + v387[3])
+        local vector35 = Vector3.new(vector34.X, vector34.Y, (math.min(vector34.Z, -(v299.near or 0.85) * v349)))
+        cframe = CFrame.new(vector35) * turned(((v299.turn[1] + (offset[4] - v43[4])) + v387[4]) - (v47 * Config.PUT.PITCH), (-v299.turn[2] - (offset[5] - v43[5])) + v387[5], -v299.turn[3] - (offset[6] - v43[6]) + v387[6])
+        local v390 = leftOut
+            or v313 ~= nil and v313.leftHide ~= nil and v313.leftHide[1] <= v314 and v314 < v313.leftHide[2]
 
-        if not v374 and not v290.hideItem then
+        if not v390 and not v299.hideItem then
             local cframe2 = cframe
             left = CFrame.new(cframe2.Position * shrink) * cframe2.Rotation
         end
 
-        if v374 then
+        if v390 then
             cframe = nil
         end
     end
 
-    return {left = left, frame = CFrame.new(v359.Position * shrink) * v359.Rotation, movers = movers, hidden = v365, fx = fx}
+    return {left = left, frame = CFrame.new(v375.Position * shrink) * v375.Rotation, movers = movers, hidden = v381, fx = fx}
 end
 
-local function gripOf(a377, key: string)
+local function gripOf(a393, key: string)
     --[[
       name: gripOf
-      line: 815
+      line: 845
     ]]
-    local weld = a377[key].hand.weld
+    local weld = a393[key].hand.weld
     local part1 = weld.Part1
-    local v381 = part1 and part1:FindFirstChild(key .. "GripAttachment")
+    local v397 = part1 and part1:FindFirstChild(key .. "GripAttachment")
 
-    if part1 and v381 and v381:IsA("Attachment") then
-        return (a377.root.CFrame * weld.C0) * weld.C1:Inverse() * v381.CFrame
+    if part1 and v397 and v397:IsA("Attachment") then
+        return (a393.root.CFrame * weld.C0) * weld.C1:Inverse() * v397.CFrame
     end
 
     return nil
 end
 
-local function armScale(a383)
+local function armScale(a399)
     --[[
       name: armScale
-      line: 828
+      line: 858
       upvalues:
         shrink (copy, index: 1)
         Config (copy, index: 2)
         v16 (ref,  index: 3)
     ]]
-    local v384
-    local number = tonumber(a383.viewScale)
+    local v400
+    local number = tonumber(a399.viewScale)
 
     if number and 0 < number then
-        v384 = math.clamp(number / shrink, 0.3, 0.8)
+        v400 = math.clamp(number / shrink, 0.3, 0.8)
     else
-        v384 = Config.HANDS.ARM_SCALE
+        v400 = Config.HANDS.ARM_SCALE
     end
 
-    local v386 = v16
+    local v402 = v16
 
-    if v386 and (v386.gun or v386.bow) then
-        return (math.min(v384, 0.42))
+    if v402 and (v402.gun or v402.bow) then
+        return (math.min(v400, 0.42))
     end
 
-    return v384
+    return v400
 end
 
-function v9.Draw(parent: Instance?, a388, a389, a390, a391)
+function v9.Draw(parent: Instance?, a404, a405, a406, a407)
     --[[
       name: Draw
-      line: 836
+      line: 866
       upvalues:
         v16 (ref,  index: 1)
         v18 (ref,  index: 2)
@@ -1477,7 +1556,7 @@ function v9.Draw(parent: Instance?, a388, a389, a390, a391)
         v53 (ref,  index: 7)
         movers (copy, index: 8)
         v49 (ref,  index: 9)
-        v73 (ref,  index: 10)
+        v76 (ref,  index: 10)
         cframe2 (copy, index: 11)
         turned (copy, index: 12)
         cframe (ref,  index: 13)
@@ -1492,190 +1571,190 @@ function v9.Draw(parent: Instance?, a388, a389, a390, a391)
         part2 (ref,  index: 22)
         color (copy, index: 23)
     ]]
-    local v392 = v16
-    local v393 = v18
+    local v408 = v16
+    local v409 = v18
 
-    if not v392 or not v393 or a389 ~= v15 then
+    if not v408 or not v409 or a405 ~= v15 then
         Arms.hideAll()
         return
     end
 
-    local v394
-    local v395
-    local v396
-    local v397 = Arms.of(a390)
-    if not v397 then
+    local v410
+    local v411
+    local v412
+    local v413 = Arms.of(a406)
+    if not v413 then
         return
     end
 
     local resize = Arms.resize
-    local number = tonumber(a389.viewScale)
+    local number = tonumber(a405.viewScale)
 
     if number and 0 < number then
-        v394 = math.clamp(number / shrink, 0.3, 0.8)
+        v410 = math.clamp(number / shrink, 0.3, 0.8)
     else
-        v394 = Config.HANDS.ARM_SCALE
+        v410 = Config.HANDS.ARM_SCALE
     end
 
-    local v400 = v16
+    local v416 = v16
 
-    if not v400 or not v400.gun and not v400.bow then
-        v395 = v394
+    if not v416 or not v416.gun and not v416.bow then
+        v411 = v410
     else
-        v395 = math.min(v394, 0.42)
+        v411 = math.min(v410, 0.42)
     end
 
-    resize(v397, v395)
-    local v401 = {}
-    local v402 = a388 * CFrame.new(v53.Position * shrink) * v53.Rotation
+    resize(v413, v411)
+    local v417 = {}
+    local v418 = a404 * CFrame.new(v53.Position * shrink) * v53.Rotation
 
-    if a389.pan then
-        v401.pan = v402:PointToObjectSpace(a389.pan.WorldPosition) / shrink
+    if a405.pan then
+        v417.pan = v418:PointToObjectSpace(a405.pan.WorldPosition) / shrink
     end
 
-    local part, worldSpaceFwd, size, position, v407
-    local v408
-    local v409, v410 = false, false
-    local rod = a389.rod
+    local part, worldSpaceFwd, size, position, v423
+    local v424
+    local v425, v426 = false, false
+    local rod = a405.rod
 
     if rod and rod.part then
         part = rod.part
-        worldSpaceFwd = a389.handle.CFrame:VectorToWorldSpace(rod.fwd)
+        worldSpaceFwd = a405.handle.CFrame:VectorToWorldSpace(rod.fwd)
         size = part.Size
         local x = size.X
 
         if not (size.Y <= x) then
-            v409 = true
+            v425 = true
         else
             local x2 = size.X
 
             if not (size.Z <= x2) then
-                v409 = true
+                v425 = true
             else
-                v408 = part.CFrame.RightVector
-                v410 = true
+                v424 = part.CFrame.RightVector
+                v426 = true
             end
         end
     end
 
-    if v409 then
+    if v425 then
         local y = size.Y
 
         if not (size.Z <= y) then
-            v408 = part.CFrame.LookVector
+            v424 = part.CFrame.LookVector
         else
-            v408 = part.CFrame.UpVector
+            v424 = part.CFrame.UpVector
         end
 
-        v410 = true
+        v426 = true
     end
 
-    if v410 then
-        local v415
-        local v416 = math.max(size.X, size.Y, size.Z) / 2
+    if v426 then
+        local v431
+        local v432 = math.max(size.X, size.Y, size.Z) / 2
         position = part.Position
-        v407 = v408 * v416
+        v423 = v424 * v432
 
-        if not (0 <= v408:Dot(worldSpaceFwd)) then
-            v415 = -1
+        if not (0 <= v424:Dot(worldSpaceFwd)) then
+            v431 = -1
         else
-            v415 = 1
+            v431 = 1
         end
 
-        v401.rod = v402:PointToObjectSpace(position + (v407 * v415)) / shrink
+        v417.rod = v418:PointToObjectSpace(position + (v423 * v431)) / shrink
     end
 
-    if const xbow = a389.xbow then
+    if const xbow = a405.xbow then
         local string = movers.string or 0
-        v401.string = xbow.nut:Lerp(xbow.brace, string) / shrink
+        v417.string = xbow.nut:Lerp(xbow.brace, string) / shrink
     end
 
-    if v392.bow then
-        v49 = Arms.fist(v397, "Left", v53, 8, -6)
-        local v419 = not a391 and Vector3.new(0, 0, 0) or (v53 * CFrame.new(a391 / shrink)).Position
-        local v420 = v419 - Vector3.new(-0.10000000149011612, 0.550000011920929, 0) * (1 - math.clamp(((-v419.Z / v73) - 0.25) / 0.85, 0, 1))
+    if v408.bow then
+        v49 = Arms.fist(v413, "Left", v53, 8, -6)
+        local v435 = not a407 and Vector3.new(0, 0, 0) or (v53 * CFrame.new(a407 / shrink)).Position
+        local v436 = v435 - Vector3.new(-0.10000000149011612, 0.550000011920929, 0) * (1 - math.clamp(((-v435.Z / v76) - 0.25) / 0.85, 0, 1))
 
-        if a391 then
-            v396 = Arms.fist(v397, "Right", CFrame.new(v420) * v53.Rotation, 0, 0)
+        if a407 then
+            v412 = Arms.fist(v413, "Right", CFrame.new(v436) * v53.Rotation, 0, 0)
         else
-            v396 = Arms.fist(v397, "Right", cframe2 * v53.Rotation, 0, 0)
+            v412 = Arms.fist(v413, "Right", cframe2 * v53.Rotation, 0, 0)
         end
-    elseif v392.onLeft then
-        local onLeft = v392.onLeft
-        v49 = Arms.fist(v397, "Left", v53 * turned(onLeft[1], onLeft[2], onLeft[3]), 0, 0)
-        local v422 = v53.Position - Vector3.new(v392.hip[1], v392.hip[2], v392.hip[3] * v73)
-        v396 = Arms.fist(v397, "Right", CFrame.new(Vector3.new(0.6200000047683716, -0.7799999713897705, -1.149999976158142) + (v422 * 0.4)) * CFrame.Angles(-0.4363323129985824, 0.17453292519943295, 0), 0, 0)
-    elseif v392.fists then
-        v396 = Arms.fist(v397, "Right", v53, 0, 0)
+    elseif v408.onLeft then
+        local onLeft = v408.onLeft
+        v49 = Arms.fist(v413, "Left", v53 * turned(onLeft[1], onLeft[2], onLeft[3]), 0, 0)
+        local v438 = v53.Position - Vector3.new(v408.hip[1], v408.hip[2], v408.hip[3] * v76)
+        v412 = Arms.fist(v413, "Right", CFrame.new(Vector3.new(0.6200000047683716, -0.7799999713897705, -1.149999976158142) + (v438 * 0.4)) * CFrame.Angles(-0.4363323129985824, 0.17453292519943295, 0), 0, 0)
+    elseif v408.fists then
+        v412 = Arms.fist(v413, "Right", v53, 0, 0)
 
         if const cframe3 = cframe then
-            v49 = Arms.fist(v397, "Left", cframe3, 0, 0)
+            v49 = Arms.fist(v413, "Left", cframe3, 0, 0)
         else
             local holding = Arms.holding
             local newCFrame = CFrame.new
             local belt = hands.BELT
-            v49 = holding(v397, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
+            v49 = holding(v413, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
         end
-    elseif v392.dual then
-        v396 = Arms.holding(v397, "Right", v53, false)
+    elseif v408.dual then
+        v412 = Arms.holding(v413, "Right", v53, false)
 
         if const cframe4 = cframe then
-            v49 = Arms.fist(v397, "Left", cframe4, 0, 0)
+            v49 = Arms.fist(v413, "Left", cframe4, 0, 0)
         else
             local holding = Arms.holding
             local newCFrame = CFrame.new
             local belt = hands.BELT
-            v49 = holding(v397, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
+            v49 = holding(v413, "Left", newCFrame((Vector3.new(belt[1], belt[2], belt[3]))), false)
         end
     else
-        local v431
+        local v447
 
-        if not v392.aimRight or not (0 < alpha2) then
-            v431 = v53
+        if not v408.aimRight or not (0 < alpha2) then
+            v447 = v53
         else
-            local v432 = v53
+            local v448 = v53
             local newCFrame = CFrame.new
-            local aimRight = v392.aimRight
-            v431 = v432 * newCFrame(Vector3.new(aimRight[1], aimRight[2], aimRight[3]) * alpha2)
+            local aimRight = v408.aimRight
+            v447 = v448 * newCFrame(Vector3.new(aimRight[1], aimRight[2], aimRight[3]) * alpha2)
         end
 
-        v396 = Arms.holding(v397, "Right", v431, false)
-        v49 = leftOn(v397, v53, share, v401):Lerp(v50, alpha)
+        v412 = Arms.holding(v413, "Right", v447, false)
+        v49 = leftOn(v413, v53, share, v417):Lerp(v50, alpha)
     end
 
-    v397.model.Parent = parent
-    local v435 = v392.left
+    v413.model.Parent = parent
+    local v451 = v408.left
     local lsh = movers.lsh
-    local v437 = v19
+    local v453 = v19
 
-    if lsh and 0 < lsh and v437 and v437.leftFrom and v392.left then
-        local left = v392.left
-        local leftFrom = v437.leftFrom
-        v435 = {left[1] + ((leftFrom[1] - left[1]) * lsh), left[2] + ((leftFrom[2] - left[2]) * lsh), left[3] + ((leftFrom[3] - left[3]) * lsh)}
+    if lsh and 0 < lsh and v453 and v453.leftFrom and v408.left then
+        local left = v408.left
+        local leftFrom = v453.leftFrom
+        v451 = {left[1] + ((leftFrom[1] - left[1]) * lsh), left[2] + ((leftFrom[2] - left[2]) * lsh), left[3] + ((leftFrom[3] - left[3]) * lsh)}
     end
 
-    Arms.draw(v397, a388, v396, v49, nil, v392.shoulder, shrink, v435)
+    Arms.draw(v413, a404, v412, v49, nil, v408.shoulder, shrink, v451)
 
-    if v392.fists and not v392.hideItem then
-        local v440 = gripOf(v397, "Right")
+    if v408.fists and not v408.hideItem then
+        local v456 = gripOf(v413, "Right")
 
-        if v440 and a389.model then
-            a389.model:PivotTo(v440 * a389.gripInv * a389.pivotRel)
+        if v456 and a405.model then
+            a405.model:PivotTo(v456 * a405.gripInv * a405.pivotRel)
         end
 
-        local leftFist = a389.leftFist
-        local v442 = gripOf(v397, "Left")
+        local leftFist = a405.leftFist
+        local v458 = gripOf(v413, "Left")
 
-        if leftFist and v442 then
-            leftFist.part.CFrame = v442 * leftFist.rel
+        if leftFist and v458 then
+            leftFist.part.CFrame = v458 * leftFist.rel
 
-            for _, v444 in leftFist.extra do
-                v444.part.CFrame = leftFist.part.CFrame * v444.rel
+            for _, v460 in leftFist.extra do
+                v460.part.CFrame = leftFist.part.CFrame * v460.rel
             end
         end
     end
 
-    if 0.01 < (movers.rod or 0) and not a389.rod then
+    if 0.01 < (movers.rod or 0) and not a405.rod then
         local handsRamrod = part2
         if not handsRamrod then
             handsRamrod = Instance.new("Part")
@@ -1691,13 +1770,13 @@ function v9.Draw(parent: Instance?, a388, a389, a390, a391)
             part2 = handsRamrod
         end
 
-        local x = 0.8 * v393.muzzle.Magnitude
-        local position2 = (v49 * CFrame.new(v397.Left.grip)).Position
+        local x = 0.8 * v409.muzzle.Magnitude
+        local position2 = (v49 * CFrame.new(v413.Left.grip)).Position
         local worldSpaceVector = v53:VectorToWorldSpace(Vector3.new(0, 0, 1))
-        local v449 = position2 + worldSpaceVector * ((x / 2) - 0.05)
-        local v450 = CFrame.fromMatrix(v449 * shrink, worldSpaceVector, worldSpaceVector:Cross(Vector3.new(1, 0, 0)).Unit)
+        local v465 = position2 + worldSpaceVector * ((x / 2) - 0.05)
+        local v466 = CFrame.fromMatrix(v465 * shrink, worldSpaceVector, worldSpaceVector:Cross(Vector3.new(1, 0, 0)).Unit)
         handsRamrod.Size = Vector3.new(x, 0.05, 0.05) * shrink
-        handsRamrod.CFrame = a388 * v450
+        handsRamrod.CFrame = a404 * v466
         handsRamrod.Parent = parent
 
         return
@@ -1711,7 +1790,7 @@ end
 function v9.Hide()
     --[[
       name: Hide
-      line: 959
+      line: 989
       upvalues:
         Arms (copy, index: 1)
         part2 (ref,  index: 2)
@@ -1726,7 +1805,7 @@ end
 function v9.Start()
     --[[
       name: Start
-      line: 966
+      line: 996
       upvalues:
         Arms (copy, index: 1)
     ]]
@@ -1734,10 +1813,10 @@ function v9.Start()
     Arms.of(nil)
 end
 
-function v9.ReleaseIn(a451)
+function v9.ReleaseIn(a467)
     --[[
       name: ReleaseIn
-      line: 972
+      line: 1002
       upvalues:
         total (ref, index: 1)
         v19 (ref, index: 2)
@@ -1745,33 +1824,33 @@ function v9.ReleaseIn(a451)
         v21 (ref, index: 4)
         moveTime (ref, index: 5)
     ]]
-    a451 -= total
-    local v452 = v19
+    a467 -= total
+    local v468 = v19
 
-    return if not v452 or move ~= "throw" and move ~= "place" and move ~= "hurl" then 0 elseif const v453 = v452.loose
-        or v452.hide and v452.hide[1] then (math.max(0, (v21 + (v453 * moveTime)) - a451)) else 0
+    return if not v468 or move ~= "throw" and move ~= "place" and move ~= "hurl" then 0 elseif const v469 = v468.loose
+        or v468.hide and v468.hide[1] then (math.max(0, (v21 + (v469 * moveTime)) - a467)) else 0
 end
 
-function v9.Throwing(a454)
+function v9.Throwing(a470)
     --[[
       name: Throwing
-      line: 983
+      line: 1013
       upvalues:
         v9 (copy, index: 1)
     ]]
-    return 0 < v9.ReleaseIn(a454)
+    return 0 < v9.ReleaseIn(a470)
 end
 
-function v9.SetLeftOut(a455, a456)
+function v9.SetLeftOut(a471, a472)
     --[[
       name: SetLeftOut
-      line: 989
+      line: 1019
       upvalues:
         total (ref,  index: 1)
-        v66 (ref,  index: 2)
+        v69 (ref,  index: 2)
         leftOut (ref,  index: 3)
         move (ref,  index: 4)
-        v65 (ref,  index: 5)
+        v68 (ref,  index: 5)
         Moves (copy, index: 6)
         v35 (ref,  index: 7)
         v36 (ref,  index: 8)
@@ -1788,19 +1867,19 @@ function v9.SetLeftOut(a455, a456)
         v32 (ref,  index: 19)
         v33 (copy, index: 20)
     ]]
-    local v457 = a456 - total
+    local v473 = a472 - total
 
-    if a455 then
-        v66 = true
+    if a471 then
+        v69 = true
 
         if not leftOut and move ~= "hurl" then
             leftOut = true
-            v65 = v457
+            v68 = v473
         end
-    elseif leftOut and move ~= "hurl" and (v66 or 1 < v457 - v65) then
+    elseif leftOut and move ~= "hurl" and (v69 or 1 < v473 - v68) then
         leftOut = false
-        v66 = false
-        local v458 = Moves.catch()
+        v69 = false
+        local v474 = Moves.catch()
         v35 = nil
         v36 = nil
 
@@ -1809,10 +1888,10 @@ function v9.SetLeftOut(a455, a456)
             v50 = v49
         end
 
-        v19 = v458
-        move = v458 and "catch" or ""
-        v21 = v457
-        local time = v458 and v458.time or 1
+        v19 = v474
+        move = v474 and "catch" or ""
+        v21 = v473
+        local time = v474 and v474.time or 1
         moveTime = math.max(time, 0.05)
         v23 = -1e-06
         v26 = nil
@@ -1826,7 +1905,7 @@ end
 function v9.State()
     --[[
       name: State
-      line: 1003
+      line: 1033
       upvalues:
         v18 (ref,  index: 1)
         Arms (copy, index: 2)
@@ -1846,32 +1925,32 @@ function v9.State()
         leftOut (ref,  index: 16)
         v19 (ref,  index: 17)
     ]]
-    local v460 = v18
-    local v461 = Arms.of(nil)
-    local v462 = {}
-    v462.kind = v15 and v15.kind
-    v462.move = move
-    v462.share = share
-    v462.moveTime = moveTime
-    v462.stopping = v31
-    v462.stopAt = v26
-    v462.clock = os.clock() - total
-    v462.muzzle = v460 and {v460.muzzle.X, v460.muzzle.Y, v460.muzzle.Z}
-    v462.support = v460 and v460.support and {v460.support.X, v460.support.Y, v460.support.Z}
-    v462.sightY = v460 and v460.sightY
-    v462.raised = raised
-    v462.back = v460 and v460.back
-    v462.parts = parts
-    v462.hipTurn = {v24, v25}
-    v462.arms = v461 ~= nil
-    v462.gun = {v53.X, v53.Y, v53.Z}
-    v462.frame = v53
-    v462.up = {v53.UpVector.X, v53.UpVector.Y, v53.UpVector.Z}
-    v462.armScale = v461 and v461.scale
-    v462.step = v34
-    v462.leftOut = leftOut
-    v462.lefty = v19 ~= nil and v19.leftBody ~= nil
-    return v462
+    local v476 = v18
+    local v477 = Arms.of(nil)
+    local v478 = {}
+    v478.kind = v15 and v15.kind
+    v478.move = move
+    v478.share = share
+    v478.moveTime = moveTime
+    v478.stopping = v31
+    v478.stopAt = v26
+    v478.clock = os.clock() - total
+    v478.muzzle = v476 and {v476.muzzle.X, v476.muzzle.Y, v476.muzzle.Z}
+    v478.support = v476 and v476.support and {v476.support.X, v476.support.Y, v476.support.Z}
+    v478.sightY = v476 and v476.sightY
+    v478.raised = raised
+    v478.back = v476 and v476.back
+    v478.parts = parts
+    v478.hipTurn = {v24, v25}
+    v478.arms = v477 ~= nil
+    v478.gun = {v53.X, v53.Y, v53.Z}
+    v478.frame = v53
+    v478.up = {v53.UpVector.X, v53.UpVector.Y, v53.UpVector.Z}
+    v478.armScale = v477 and v477.scale
+    v478.step = v34
+    v478.leftOut = leftOut
+    v478.lefty = v19 ~= nil and v19.leftBody ~= nil
+    return v478
 end
 
 v9.SetHold = Holds.set
@@ -1879,7 +1958,7 @@ v9.SetHold = Holds.set
 function v9.TryBlow(tryBody)
     --[[
       name: TryBlow
-      line: 1036
+      line: 1066
       upvalues:
         Moves (copy, index: 1)
     ]]
@@ -1891,7 +1970,7 @@ v9.BLOW = Moves.BLOW
 function v9.SwingShare()
     --[[
       name: SwingShare
-      line: 1042
+      line: 1072
       upvalues:
         move (ref, index: 1)
         share (ref, index: 2)
@@ -1906,25 +1985,25 @@ end
 function v9.Lost()
     --[[
       name: Lost
-      line: 1047
+      line: 1077
       upvalues:
         total (ref, index: 1)
     ]]
     return total
 end
 
-function v9.SetClock(a464: number, a465)
+function v9.SetClock(a480: number, a481)
     --[[
       name: SetClock
-      line: 1052
+      line: 1082
       upvalues:
         clampedValue (ref, index: 1)
         v39 (ref, index: 2)
     ]]
-    clampedValue = math.clamp(a464, 0, 1)
+    clampedValue = math.clamp(a480, 0, 1)
 
     if not (1 <= clampedValue) then
-        v39 += math.max((a465 or 0), 0)
+        v39 += math.max((a481 or 0), 0)
     else
         v39 = 0
     end

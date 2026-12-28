@@ -1,7 +1,7 @@
 local function Ready(self)
     --[[
       name: Ready
-      line: 260
+      line: 262
     ]]
     local timestamp = os.clock()
     return self.busyUntil <= timestamp and self:Cooldown() <= timestamp - self.lastSwing
@@ -22,7 +22,7 @@ local v13 = {}
 function Class.new(ctx)
     --[[
       name: new
-      line: 28
+      line: 29
       upvalues:
         Class (copy, index: 1)
     ]]
@@ -57,7 +57,7 @@ end
 function Class.OneHanded(self)
     --[[
       name: OneHanded
-      line: 58
+      line: 59
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -78,7 +78,7 @@ end
 function Class.Cooldown(self)
     --[[
       name: Cooldown
-      line: 70
+      line: 71
     ]]
     if self:OneHanded() then
         return self.tuning.oneHanded.cooldown or 0.45
@@ -90,7 +90,7 @@ end
 function Class.Equip(self)
     --[[
       name: Equip
-      line: 77
+      line: 78
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -125,7 +125,7 @@ function Class.Equip(self)
             tool:GetAttributeChangedSignal("Refreshed"):Connect(
                 function()
                     --[[
-                      line: 96
+                      line: 97
                       upvalues:
                         Simulation (copy, index: 1)
                         ctx (copy, index: 2)
@@ -159,7 +159,7 @@ function Class.Equip(self)
             tool:GetAttributeChangedSignal("Thrown"):Connect(
                 function()
                     --[[
-                      line: 109
+                      line: 110
                       upvalues:
                         tool (copy, index: 1)
                         thrown (ref,  index: 2)
@@ -203,7 +203,7 @@ function Class.Equip(self)
                             v26,
                             function()
                                 --[[
-                                  line: 129
+                                  line: 130
                                   upvalues:
                                     tool (copy, index: 1)
                                     ctx (copy, index: 2)
@@ -229,7 +229,7 @@ end
 function Class.Unequip(self)
     --[[
       name: Unequip
-      line: 142
+      line: 143
       upvalues:
         Touch (copy, index: 1)
         Util (copy, index: 2)
@@ -266,6 +266,7 @@ function Class.Unequip(self)
         Util.StopAnim(ctx.animator, self.preset.hold, 0.15)
     end
 
+    Util.StopAnim(ctx.animator, self.preset.tired, 0.1)
     Hud.SetCharge(0)
     Hud.SetGuard(nil)
 end
@@ -273,7 +274,7 @@ end
 function Class.Detect(self, a35, a36: number, a37: number)
     --[[
       name: Detect
-      line: 170
+      line: 172
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -334,7 +335,7 @@ function Class.Detect(self, a35, a36: number, a37: number)
         v47,
         function(left, right)
             --[[
-              line: 207
+              line: 209
             ]]
             return left.dist < right.dist
         end
@@ -351,7 +352,7 @@ end
 local function predictImpacts(hits, hitSound, a64, a65, root, weaponId)
     --[[
       name: predictImpacts
-      line: 221
+      line: 223
       upvalues:
         Util (copy, index: 1)
         Effects (copy, index: 2)
@@ -408,7 +409,7 @@ Class.Ready = Ready
 function Class.Swing(self)
     --[[
       name: Swing
-      line: 265
+      line: 267
       upvalues:
         Util (copy, index: 1)
         Class (copy, index: 2)
@@ -455,6 +456,7 @@ function Class.Swing(self)
     local v89 = if oneHanded then preset.oneSwings else nil
     v89 = v89 or preset.swings or {}
     local v90 = v89[((combo - 1) % math.max(1, #v89)) + 1]
+    Util.StopAnim(ctx.animator, preset.tired, 0.05)
     local playAnim = Util.PlayAnim
     local animator = ctx.animator
     local swingSpeed = preset.swingSpeed or 1
@@ -491,7 +493,7 @@ function Class.Swing(self)
             function()
                 --[[
                   name: whoosh
-                  line: 301
+                  line: 304
                   upvalues:
                     Util (copy, index: 1)
                     preset (copy, index: 2)
@@ -530,7 +532,7 @@ function Class.Swing(self)
             hitDelay2 * 0.6,
             function()
                 --[[
-                  line: 316
+                  line: 319
                   upvalues:
                     Effects (copy, index: 1)
                     ctx (copy, index: 2)
@@ -548,7 +550,7 @@ function Class.Swing(self)
         hitDelay2,
         function()
             --[[
-              line: 320
+              line: 323
               upvalues:
                 self (copy, index: 1)
                 ctx (copy, index: 2)
@@ -617,7 +619,7 @@ local timestamp = -math.huge
 function Class.CanGuard(self)
     --[[
       name: CanGuard
-      line: 367
+      line: 370
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -638,7 +640,7 @@ end
 function Class.GuardBroken(self)
     --[[
       name: GuardBroken
-      line: 372
+      line: 375
       upvalues:
         Combat (copy, index: 1)
     ]]
@@ -651,7 +653,7 @@ end
 function Class.DrawGuard(self)
     --[[
       name: DrawGuard
-      line: 378
+      line: 381
       upvalues:
         Combat (copy, index: 1)
         Hud (copy, index: 2)
@@ -673,7 +675,7 @@ end
 function Class.SetBlock(self, block2)
     --[[
       name: SetBlock
-      line: 390
+      line: 393
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -733,7 +735,7 @@ end
 function Class.SpecialInfo(self, a149)
     --[[
       name: SpecialInfo
-      line: 428
+      line: 431
     ]]
     local v150 = if a149 == "Heavy" then self.tuning.heavy else self.tuning.lunge
     return v150 or {}
@@ -742,7 +744,7 @@ end
 function Class.SpecialReady(self, a152, a153)
     --[[
       name: SpecialReady
-      line: 437
+      line: 440
       upvalues:
         Simulation (copy, index: 1)
     ]]
@@ -763,9 +765,10 @@ end
 function Class.StartCharge(self, a157)
     --[[
       name: StartCharge
-      line: 448
+      line: 451
       upvalues:
         Util (copy, index: 1)
+        Combat (copy, index: 2)
     ]]
     local ctx = self.ctx
     local timestamp = os.clock()
@@ -779,27 +782,29 @@ function Class.StartCharge(self, a157)
     self.chargeStart = timestamp
     self.bufferedAt = nil
     self.fullPlayed = false
+    self.straining = nil
     ctx.send("Charge", {on = true, tool = ctx.tool, kind = a157})
-    ctx.emit("Charge", {on = true, kind = a157, time = v160.charge or 0.6})
+    local shakes, drops = Combat.LungeHold(v160)
+    ctx.emit("Charge", {on = true, kind = a157, time = v160.charge or 0.6, shakes = shakes, drops = drops})
     local playHold = Util.PlayHold
     local animator = ctx.animator
-    local v163 = if a157 == "Heavy" then self.preset.heavyCharge else self.preset.lungeCharge
-    playHold(animator, v163, 1)
+    local v165 = if a157 == "Heavy" then self.preset.heavyCharge else self.preset.lungeCharge
+    playHold(animator, v165, 1)
     Util.Sound((self.preset.chargeSound or "Charge_Up"), ctx.root)
-    local v164 = Util.ProbeValues()
+    local v166 = Util.ProbeValues()
     local speedMult = v160.speedMult or 0.55
-    local v166 = ctx.setSpeed("Charge", speedMult)
-    local v167 = v164 and v164.k * (speedMult or 1)
+    local v168 = ctx.setSpeed("Charge", speedMult)
+    local v169 = v166 and v166.k * (speedMult or 1)
 
-    if v166 ~= v167 then
+    if v168 ~= v169 then
         Util.Hooked()
     end
 end
 
-function Class.CancelCharge(self)
+function Class.CancelCharge(self, a171)
     --[[
       name: CancelCharge
-      line: 469
+      line: 475
       upvalues:
         Util (copy, index: 1)
         Hud (copy, index: 2)
@@ -813,26 +818,69 @@ function Class.CancelCharge(self)
         ctx.emit("Charge", {on = false, kind = charging})
         local stopAnim = Util.StopAnim
         local animator = ctx.animator
-        local v173 = if charging == "Heavy" then self.preset.heavyCharge else self.preset.lungeCharge
-        stopAnim(animator, v173, 0.1)
+        local v176 = if charging == "Heavy" then self.preset.heavyCharge else self.preset.lungeCharge
+        stopAnim(animator, v176, 0.1)
+
+        if not a171 then
+            Util.StopAnim(ctx.animator, self.preset.tired, 0.12)
+        end
     end
 
     ctx.setSpeed("Charge", nil)
     Hud.SetCharge(0)
 end
 
+function Class.Tire(self)
+    --[[
+      name: Tire
+      line: 493
+      upvalues:
+        Hud (copy, index: 1)
+        Util (copy, index: 2)
+    ]]
+    local ctx = self.ctx
+    local v179 = self:SpecialInfo(self.charging or "Lunge")
+    self:CancelCharge(true)
+    self.lastSpecial = os.clock()
+    Hud.SetArc((v179.cooldown or 1), Color3.fromRGB(228, 232, 240))
+    local straining = self.straining
+
+    if straining and straining.IsPlaying then
+        straining:AdjustSpeed(1)
+    end
+
+    task.delay(
+        (self.preset.tiredHit or 0),
+        function()
+            --[[
+              line: 503
+              upvalues:
+                ctx (copy, index: 1)
+                straining (copy, index: 2)
+                Util (copy, index: 3)
+                self (copy, index: 4)
+            ]]
+            if ctx.alive() and (not straining or straining.IsPlaying) then
+                Util.Sound((self.preset.tiredSound or "Spear_Tired"), ctx.root)
+            end
+        end
+    )
+
+    ctx.emit("Tired", {})
+end
+
 function Class.Dash(self)
     --[[
       name: Dash
-      line: 484
+      line: 514
       upvalues:
         Util (copy, index: 1)
     ]]
     local ctx = self.ctx
-    local v176 = self:SpecialInfo("Lunge")
+    local v183 = self:SpecialInfo("Lunge")
     local timestamp = os.clock()
 
-    if not self:SpecialReady(v176, timestamp) or timestamp < self.busyUntil or not Util.CanAct() then
+    if not self:SpecialReady(v183, timestamp) or timestamp < self.busyUntil or not Util.CanAct() then
         return
     end
 
@@ -846,16 +894,17 @@ end
 function Class.ReleaseCharge(self)
     --[[
       name: ReleaseCharge
-      line: 498
+      line: 528
       upvalues:
-        Util (copy, index: 1)
-        Hud (copy, index: 2)
-        Effects (copy, index: 3)
-        predictImpacts (copy, index: 4)
-        Simulation (copy, index: 5)
-        v13 (copy, index: 6)
+        Combat (copy, index: 1)
+        Util (copy, index: 2)
+        Hud (copy, index: 3)
+        Effects (copy, index: 4)
+        predictImpacts (copy, index: 5)
+        Simulation (copy, index: 6)
+        v13 (copy, index: 7)
     ]]
-    local v179
+    local v186
     local ctx = self.ctx
     local tuning = self.tuning
     local preset = self.preset
@@ -864,10 +913,18 @@ function Class.ReleaseCharge(self)
         return
     end
 
-    local v184 = self:SpecialInfo(charging)
+    local v191 = self:SpecialInfo(charging)
+    local v192 = os.clock() - self.chargeStart
 
-    if os.clock() - self.chargeStart < (v184.charge or 0.6) then
+    if v192 < (v191.charge or 0.6) then
         self:CancelCharge()
+        return
+    end
+
+    local _, v194 = Combat.LungeHold(v191)
+
+    if v194 and v194 <= v192 then
+        self:Tire()
         return
     end
 
@@ -875,20 +932,21 @@ function Class.ReleaseCharge(self)
     self.lastSpecial = os.clock()
     local stopAnim = Util.StopAnim
     local animator = ctx.animator
-    local v187 = if charging == "Heavy" then preset.heavyCharge else preset.lungeCharge
-    stopAnim(animator, v187, 0.05)
+    local v197 = if charging == "Heavy" then preset.heavyCharge else preset.lungeCharge
+    stopAnim(animator, v197, 0.05)
+    Util.StopAnim(ctx.animator, preset.tired, 0.03)
     ctx.setSpeed("Charge", nil)
     Hud.SetCharge(0)
-    Hud.SetArc((v184.cooldown or 1), Color3.fromRGB(228, 232, 240))
+    Hud.SetArc((v191.cooldown or 1), Color3.fromRGB(228, 232, 240))
     local meleeAssist = Util.MeleeAssist
 
     if charging ~= "Heavy" then
-        v179 = (v184.range or 12) + (v184.distance or 16) * 0.5
+        v186 = (v191.range or 12) + (v191.distance or 16) * 0.5
     else
-        v179 = v184.range or (tuning.range or 9) + 1
+        v186 = v191.range or (tuning.range or 9) + 1
     end
 
-    meleeAssist(v179, charging ~= "Heavy")
+    meleeAssist(v186, charging ~= "Heavy")
     Util.FaceCamera()
 
     if charging == "Heavy" then
@@ -904,15 +962,15 @@ function Class.ReleaseCharge(self)
                 heavyDelay * 0.6,
                 function()
                     --[[
-                      line: 529
+                      line: 566
                       upvalues:
                         Effects (copy, index: 1)
                         ctx (copy, index: 2)
                         preset (copy, index: 3)
-                        v184 (copy, index: 4)
+                        v191 (copy, index: 4)
                         tuning (copy, index: 5)
                     ]]
-                    Effects.Slash(ctx.char, 1, true, preset.slashColor, (v184.range or tuning.range))
+                    Effects.Slash(ctx.char, 1, true, preset.slashColor, (v191.range or tuning.range))
                 end
             )
         end
@@ -921,12 +979,12 @@ function Class.ReleaseCharge(self)
             heavyDelay,
             function()
                 --[[
-                  line: 533
+                  line: 570
                   upvalues:
                     ctx (copy, index: 1)
                     Util (copy, index: 2)
                     self (copy, index: 3)
-                    v184 (copy, index: 4)
+                    v191 (copy, index: 4)
                     tuning (copy, index: 5)
                     predictImpacts (copy, index: 6)
                     preset (copy, index: 7)
@@ -937,10 +995,10 @@ function Class.ReleaseCharge(self)
                 end
 
                 Util.FaceCamera()
-                local v190 = v184.range or (tuning.range or 9) + 1
-                local hits = self:Detect(v190, math.min((tuning.arc or 60) + 10, 90), tuning.maxTargets or 2)
+                local v200 = v191.range or (tuning.range or 9) + 1
+                local hits = self:Detect(v200, math.min((tuning.arc or 60) + 10, 90), tuning.maxTargets or 2)
                 ctx.send("Swing", {heavy = true, tool = ctx.tool, dir = Util.GetAimRay().Direction, hits = hits})
-                predictImpacts(hits, (preset.hitSound or "Hit_Melee_Heavy"), v184.damage, nil, ctx.root, ctx.weaponId)
+                predictImpacts(hits, (preset.hitSound or "Hit_Melee_Heavy"), v191.damage, nil, ctx.root, ctx.weaponId)
                 ctx.emit("Struck", {heavy = true, hits = #hits})
 
                 if preset.slam == false then
@@ -949,27 +1007,27 @@ function Class.ReleaseCharge(self)
                         Util.Recoil(1.5, 0)
                     end
                 else
-                    local v192
+                    local v202
                     local shake = Util.Shake
 
                     if not (0 < #hits) then
-                        v192 = 0.45
-                        v192 = Util
+                        v202 = 0.45
+                        v202 = Util
                     else
-                        v192 = 0.9
-                        v192 = Util
+                        v202 = 0.9
+                        v202 = Util
                     end
 
-                    shake(v192, 0.25)
-                    local recoil = v192.Recoil
-                    local v195 = not (0 < #hits) and 1.2 or 2.5
-                    recoil(v195, 0)
+                    shake(v202, 0.25)
+                    local recoil = v202.Recoil
+                    local v205 = not (0 < #hits) and 1.2 or 2.5
+                    recoil(v205, 0)
                 end
 
                 if preset.slam ~= false then
-                    local v196 = ctx.root.CFrame * CFrame.new(0, -2.8, -4)
-                    Effects.Burst("Ground_Slam", v196)
-                    Effects.GroundScuff(v196.Position)
+                    local v206 = ctx.root.CFrame * CFrame.new(0, -2.8, -4)
+                    Effects.Burst("Ground_Slam", v206)
+                    Effects.GroundScuff(v206.Position)
                 end
             end
         )
@@ -980,12 +1038,12 @@ function Class.ReleaseCharge(self)
     self.busyUntil = os.clock() + 0.45
     local root = ctx.root
     local aimRay = Util.GetAimRay()
-    local v199 = Vector3.new(aimRay.Direction.X, 0, aimRay.Direction.Z)
+    local v209 = Vector3.new(aimRay.Direction.X, 0, aimRay.Direction.Z)
 
-    if not (0.05 < v199.Magnitude) then
-        v199 = root.CFrame.LookVector
+    if not (0.05 < v209.Magnitude) then
+        v209 = root.CFrame.LookVector
     else
-        v199 = v199.Unit
+        v209 = v209.Unit
     end
 
     Util.PlayAnim(ctx.animator, (preset.lunge or "Spear_Stab"), (preset.lungeAnimSpeed or 0.8), 0.03)
@@ -999,14 +1057,14 @@ function Class.ReleaseCharge(self)
                 0.08,
                 function()
                     --[[
-                      line: 573
+                      line: 610
                       upvalues:
                         Effects (copy, index: 1)
                         ctx (copy, index: 2)
                         preset (copy, index: 3)
-                        v184 (copy, index: 4)
+                        v191 (copy, index: 4)
                     ]]
-                    Effects.Slash(ctx.char, 1, true, preset.slashColor, (v184.range or 8) + 2)
+                    Effects.Slash(ctx.char, 1, true, preset.slashColor, (v191.range or 8) + 2)
                 end
             )
         end
@@ -1014,7 +1072,7 @@ function Class.ReleaseCharge(self)
 
     Simulation.Pulse("Lunge", 0.15)
     v13[ctx.weaponId] = workspace:GetServerTimeNow()
-    local time = math.clamp((v184.distance or 16) / (v184.speed or 70), 0.12, 0.35)
+    local time = math.clamp((v191.distance or 16) / (v191.speed or 70), 0.12, 0.35)
     Util.FovKick(6, 0.05, time + 0.05)
 
     if preset.lungeLines and Util.InFirstPerson() then
@@ -1022,7 +1080,7 @@ function Class.ReleaseCharge(self)
     end
 
     ctx.emit("Lunge", {time = time})
-    local v201 = {}
+    local v211 = {}
     local hits = {}
 
     for index = 0, 3 do
@@ -1030,18 +1088,18 @@ function Class.ReleaseCharge(self)
             (time / 3) * index,
             function()
                 --[[
-                  line: 591
+                  line: 628
                   upvalues:
                     self (copy, index: 1)
-                    v184 (copy, index: 2)
+                    v191 (copy, index: 2)
                     tuning (copy, index: 3)
-                    v201 (copy, index: 4)
+                    v211 (copy, index: 4)
                     hits (copy, index: 5)
                 ]]
-                for _, v205 in self:Detect(v184.range or 12, v184.arc or 35, tuning.maxTargets or 2) do
-                    if not v201[v205] and #hits < (tuning.maxTargets or 2) then
-                        v201[v205] = true
-                        table.insert(hits, v205)
+                for _, v215 in self:Detect(v191.range or 12, v191.arc or 35, tuning.maxTargets or 2) do
+                    if not v211[v215] and #hits < (tuning.maxTargets or 2) then
+                        v211[v215] = true
+                        table.insert(hits, v215)
                     end
                 end
             end
@@ -1052,22 +1110,22 @@ function Class.ReleaseCharge(self)
         time,
         function()
             --[[
-              line: 600
+              line: 637
               upvalues:
                 ctx (copy, index: 1)
-                v199 (ref,  index: 2)
+                v209 (ref,  index: 2)
                 hits (copy, index: 3)
                 predictImpacts (copy, index: 4)
                 preset (copy, index: 5)
-                v184 (copy, index: 6)
+                v191 (copy, index: 6)
                 Util (copy, index: 7)
             ]]
             if not ctx.alive() then
                 return
             end
 
-            ctx.send("Swing", {lunge = true, tool = ctx.tool, dir = v199, hits = hits})
-            predictImpacts(hits, (preset.hitSound or "Hit_Melee_Heavy"), v184.damage, nil, ctx.root, ctx.weaponId)
+            ctx.send("Swing", {lunge = true, tool = ctx.tool, dir = v209, hits = hits})
+            predictImpacts(hits, (preset.hitSound or "Hit_Melee_Heavy"), v191.damage, nil, ctx.root, ctx.weaponId)
 
             if 0 < #hits then
                 Util.Shake(0.6, 0.15)
@@ -1080,7 +1138,7 @@ end
 function Class.ParryReady(self)
     --[[
       name: ParryReady
-      line: 621
+      line: 658
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -1105,9 +1163,9 @@ function Class.ParryReady(self)
 
     if self.busyUntil <= timestamp then
         canAct = false
-        local v211 = timestamp - self.lastSwing
+        local v221 = timestamp - self.lastSwing
 
-        if self:Cooldown() <= v211 then
+        if self:Cooldown() <= v221 then
             canAct = Util.CanAct()
         end
     end
@@ -1118,7 +1176,7 @@ end
 function Class.RaiseParry(self)
     --[[
       name: RaiseParry
-      line: 636
+      line: 673
       upvalues:
         Util (copy, index: 1)
     ]]
@@ -1139,19 +1197,19 @@ function Class.RaiseParry(self)
     Util.PlayHold(ctx.animator, (self.preset.parryHold or self.preset.parry), 1)
     Util.Sound((self.preset.parrySound or "Katana_Flick"), ctx.root)
     local speedMult = parry.speedMult or 0.7
-    local v216 = Util.ProbeValues()
-    local v217 = ctx.setSpeed("Parry", speedMult)
-    local v218 = v216 and v216.k * (speedMult or 1)
+    local v226 = Util.ProbeValues()
+    local v227 = ctx.setSpeed("Parry", speedMult)
+    local v228 = v226 and v226.k * (speedMult or 1)
 
-    if v217 ~= v218 then
+    if v227 ~= v228 then
         Util.Hooked()
     end
 end
 
-function Class.LowerParry(self, a220, a221, a222)
+function Class.LowerParry(self, a230, a231, a232)
     --[[
       name: LowerParry
-      line: 661
+      line: 698
       upvalues:
         Hud (copy, index: 1)
         Util (copy, index: 2)
@@ -1164,20 +1222,20 @@ function Class.LowerParry(self, a220, a221, a222)
     self.parrying = false
     local parry = self.tuning.parry
 
-    if not a221 and type(parry) == "table" then
+    if not a231 and type(parry) == "table" then
         local cooldown = parry.cooldown or 1.6
         self.parryReadyAt = math.max(self.parryReadyAt, os.clock() + cooldown)
 
-        if not a222 then
+        if not a232 then
             Hud.SetArc(cooldown, Color3.fromRGB(150, 196, 236))
         end
     end
 
-    if a220 then
+    if a230 then
         ctx.send("Parry", {on = false, tool = ctx.tool})
     end
 
-    if not a221 then
+    if not a231 then
         ctx.emit("Parry", {on = false})
     end
 
@@ -1188,7 +1246,7 @@ end
 function Class.ParryUsed(self)
     --[[
       name: ParryUsed
-      line: 686
+      line: 723
       upvalues:
         Hud (copy, index: 1)
     ]]
@@ -1204,20 +1262,20 @@ function Class.ParryUsed(self)
     self:LowerParry(false, true)
 end
 
-function Class.OnDenied(self, a230)
+function Class.OnDenied(self, a240)
     --[[
       name: OnDenied
-      line: 700
+      line: 737
       upvalues:
         Hud (copy, index: 1)
     ]]
-    if a230 == "ParryRefused" then
+    if a240 == "ParryRefused" then
         if self.parrying then
             self.parryReadyAt = math.max(self.parryReadyAt, os.clock() + 0.5)
             self:LowerParry(false, true)
             self.ctx.emit("Parry", {on = false})
         end
-    elseif a230 == "NoCharges" then
+    elseif a240 == "NoCharges" then
         Hud.Toast("NONE LEFT THIS ROUND", Color3.fromRGB(255, 120, 90))
     end
 end
@@ -1225,7 +1283,7 @@ end
 function Class.Hurl(self)
     --[[
       name: Hurl
-      line: 714
+      line: 751
       upvalues:
         Util (copy, index: 1)
         Combat (copy, index: 2)
@@ -1261,15 +1319,15 @@ function Class.Hurl(self)
     self.bufferedAt = nil
     Util.FaceCamera()
     local origin = Util.ShotOrigin(nil)
-    local v238 = Util.AimPoint((throw.range or 170))
-    local v239 = Util.AssistDirection(origin, Util.AimDirection(origin), true)
+    local v248 = Util.AimPoint((throw.range or 170))
+    local v249 = Util.AssistDirection(origin, Util.AimDirection(origin), true)
     local speed = throw.speed or 120
     local gravity = throw.gravity or 0
-    local magnitude = (v238 - origin).Magnitude
+    local magnitude = (v248 - origin).Magnitude
 
     if 0 < gravity and 1 < magnitude then
-        local v243 = magnitude / speed
-        v239 = (v239 * magnitude + Vector3.new(0, ((0.5 * gravity) * v243) * v243, 0)).Unit
+        local v253 = magnitude / speed
+        v249 = (v249 * magnitude + Vector3.new(0, ((0.5 * gravity) * v253) * v253, 0)).Unit
     end
 
     local id = ctx.nextId()
@@ -1277,9 +1335,9 @@ function Class.Hurl(self)
     Util.PlayAnim(ctx.animator, self.preset.throw, 1.2, 0.03)
     Util.Sound((self.preset.throwSound or "Hatchet_Throw"), ctx.root)
     Combat.ShowOffHand(ctx.tool, false)
-    Effects.Projectile(Effects.MyKey(id), "Hatchet", origin, v239 * speed, gravity, ctx.char, {damage = (throw.damage
+    Effects.Projectile(Effects.MyKey(id), "Hatchet", origin, v249 * speed, gravity, ctx.char, {damage = (throw.damage
         or 40) * Util.ItemBonus(ctx.weaponId), tuning = throw})
-    ctx.send("Hurl", {tool = ctx.tool, origin = origin, dir = v239, id = id})
+    ctx.send("Hurl", {tool = ctx.tool, origin = origin, dir = v249, id = id})
     Hud.SetArc((throw.returnTime or 5), Color3.fromRGB(214, 170, 120))
     Touch.SetAltDim(true)
     local tool = ctx.tool
@@ -1288,7 +1346,7 @@ function Class.Hurl(self)
         0.85,
         function()
             --[[
-              line: 755
+              line: 792
               upvalues:
                 tool (copy, index: 1)
                 self (copy, index: 2)
@@ -1313,17 +1371,17 @@ function Class.Hurl(self)
     )
 end
 
-function Class.Input(self, a248, a249)
+function Class.Input(self, a258, a259)
     --[[
       name: Input
-      line: 768
+      line: 805
     ]]
     local tuning = self.tuning
 
-    if a248 == "Primary" then
-        self.holding = a249
+    if a258 == "Primary" then
+        self.holding = a259
 
-        if a249 then
+        if a259 then
             self.guardFirst = false
 
             if self.blocking then
@@ -1338,11 +1396,11 @@ function Class.Input(self, a248, a249)
                 self.bufferedAt = os.clock()
             end
         end
-    elseif a248 == "Secondary" then
+    elseif a258 == "Secondary" then
         if tuning.parry then
-            self.parryHeld = a249
+            self.parryHeld = a259
 
-            if a249 then
+            if a259 then
                 self:RaiseParry()
                 return
             end
@@ -1353,26 +1411,26 @@ function Class.Input(self, a248, a249)
         end
 
         if tuning.throw then
-            if a249 then
+            if a259 then
                 self:Hurl()
             end
         else
             if tuning.block then
-                self.blockHeld = a249
+                self.blockHeld = a259
 
-                if a249 then
+                if a259 then
                     self.guardFirst = true
                     self.bufferedAt = nil
                 end
 
-                local block = a249 and self:CanGuard()
+                local block = a259 and self:CanGuard()
                 self:SetBlock(block)
 
                 return
             end
 
             if tuning.heavy then
-                if a249 then
+                if a259 then
                     self:StartCharge("Heavy")
                     return
                 end
@@ -1383,11 +1441,11 @@ function Class.Input(self, a248, a249)
             end
 
             if tuning.lunge and (tuning.lunge.charge or 0.6) <= 0 then
-                if a249 then
+                if a259 then
                     self:Dash()
                 end
             elseif tuning.lunge then
-                if a249 then
+                if a259 then
                     self:StartCharge("Lunge")
                     return
                 end
@@ -1398,20 +1456,21 @@ function Class.Input(self, a248, a249)
     end
 end
 
-function Class.Update(self, a253)
+function Class.Update(self, a263)
     --[[
       name: Update
-      line: 823
+      line: 860
       upvalues:
-        Util (copy, index: 1)
-        Hud (copy, index: 2)
+        Combat (copy, index: 1)
+        Util (copy, index: 2)
+        Hud (copy, index: 3)
     ]]
     local parry = self.tuning.parry
 
     if self.parrying and type(parry) == "table" and type(parry.maxHold) == "number" then
-        local v255 = os.clock() - self.parryUpAt
+        local v265 = os.clock() - self.parryUpAt
 
-        if parry.maxHold <= v255 then
+        if parry.maxHold <= v265 then
             self:LowerParry(true)
         end
     end
@@ -1443,22 +1502,34 @@ function Class.Update(self, a253)
     end
 
     if self.charging then
-        local v256 = self:SpecialInfo(self.charging)
-        local clampedValue = math.clamp((os.clock() - self.chargeStart) / (v256.charge or 0.6), 0, 1)
+        local v266 = self:SpecialInfo(self.charging)
+        local v267 = os.clock() - self.chargeStart
+        local v268, v269 = Combat.LungeHold(v266)
+
+        if v269 and v269 <= v267 then
+            self:Tire()
+            return
+        end
+
+        if v268 and v269 and v268 <= v267 and not self.straining then
+            self.straining = Util.PlayAnim(self.ctx.animator, self.preset.tired, 1 / math.max(v269 - v268, 0.1), 0.1)
+        end
+
+        local clampedValue = math.clamp(v267 / (v266.charge or 0.6), 0, 1)
 
         if 1 <= clampedValue and not self.fullPlayed then
             self.fullPlayed = true
             Util.Sound("Charge_Full", self.ctx.root)
         end
 
-        Hud.SetCharge(clampedValue)
+        Hud.SetCharge(clampedValue, Combat.LungeStrain(v266, v267))
     end
 end
 
 function Class.Interrupt(self)
     --[[
       name: Interrupt
-      line: 862
+      line: 909
     ]]
     if self.blocking then
         self:SetBlock(false)

@@ -890,6 +890,22 @@ function v4.lunge(key)
 end
 
 local v202 = {
+    time = 1.8,
+    body = {x = {{0, 0}, {0.28, 0.05}, {0.69, 0.04}, {0.92, -0.01}, {1, 0}}, y = {{0, 0}, {0.06, -0.15}, {0.16, -0.22}, {0.26, -0.4}, {0.334, -0.6}, {0.4, -0.5}, {0.47, -0.55}, {0.69, -0.5}, {0.92, 0.03}, {1, 0}}, z = {{0, 0}, {0.334, 0.1}, {0.69, 0.08}, {1, 0}}, pitch = {{0, 0}, {0.06, -8}, {0.16, -11}, {0.26, -20}, {0.34, -31}, {0.42, -25}, {0.5, -28}, {0.69, -26}, {0.92, 2}, {1, 0}}, yaw = {{0, 0}, {0.34, 6}, {0.69, 5}, {1, 0}}, roll = {{0, 0}, {0.34, -10}, {0.69, -8}, {0.92, 1}, {1, 0}}},
+    knocks = {{at = 0.334, name = "heft"}, {at = 0.86, name = "grip"}}
+}
+
+function v4.tired()
+    --[[
+      name: tired
+      line: 1036
+      upvalues:
+        v202 (copy, index: 1)
+    ]]
+    return v202
+end
+
+local v203 = {
     x = {{0, 0}, {0.13, 0.03}, {0.2, 0.05}, {0.38, 0.12}, {0.5, -0.1, whip}, {0.6, -0.24}, {0.8, 0}},
     y = {{0, 0}, {0.12, -0.13}, {0.2, -0.15}, {0.37, 0.4}, {0.5, 0.2, whip}, {0.64, -0.8}, {0.78, -0.8}, {1, 0}},
     z = {{0, 0}, {0.12, -0.06}, {0.21, -0.02}, {0.39, 0.36}, {0.495, -0.5, whip}, {0.62, -0.3}, {0.8, 0}},
@@ -899,254 +915,254 @@ local v202 = {
 }
 v4.WOUND = {0.12, 0.4, 0.36, 54, -14, -16}
 
-local function from(a204, a205)
+local function from(a205, a206)
     --[[
       name: from
-      line: 1037
+      line: 1057
       upvalues:
         Track (copy, index: 1)
     ]]
-    local v206 = {}
+    local v207 = {}
 
-    for v207, v208 in a204 do
-        local v209 = {{0, Track.sample(v208, a205)}}
+    for v208, v209 in a205 do
+        local v210 = {{0, Track.sample(v209, a206)}}
 
-        for _, v211 in v208 do
-            local v212 = v211[1]
+        for _, v212 in v209 do
+            local v213 = v212[1]
 
-            if a205 + 0.001 < v212 then
-                table.insert(v209, {(v211[1] - a205) / (1 - a205), v211[2], v211[3]})
+            if a206 + 0.001 < v213 then
+                table.insert(v210, {(v212[1] - a206) / (1 - a206), v212[2], v212[3]})
             end
         end
 
-        v206[v207] = v209
+        v207[v208] = v210
     end
 
-    return v206
+    return v207
 end
 
-local function thrown(a214, time: number, a216: boolean?, fx: nil)
+local function thrown(a215, time: number, a217: boolean?, fx: nil)
     --[[
       name: thrown
-      line: 1054
+      line: 1074
       upvalues:
         from (copy, index: 1)
-        v202 (copy, index: 2)
+        v203 (copy, index: 2)
     ]]
-    local v218 = (0.55 - a214) / (1 - a214)
-    local v219 = {time = time, body = from(v202, a214), knocks = {{name = "swung", at = v218}}, hide = if a216 then nil else {v218, (0.78 - a214) / (1 - a214)}}
-    v219.loose = v218
-    v219.fx = fx
-    return v219
+    local v219 = (0.55 - a215) / (1 - a215)
+    local v220 = {time = time, body = from(v203, a215), knocks = {{name = "swung", at = v219}}, hide = if a217 then nil else {v219, (0.78 - a215) / (1 - a215)}}
+    v220.loose = v219
+    v220.fx = fx
+    return v220
 end
 
-local v220 = {x = {{0, 0}, {0.2, 0.1}, {0.42, -0.2, whip}, {0.62, -0.3}, {1, 0}}, y = {{0, 0}, {0.2, 0.25}, {0.42, 0.15, whip}, {0.62, -0.9}, {0.8, -0.9}, {1, 0}}, z = {{0, 0}, {0.2, 0.5}, {0.41, -0.9, whip}, {0.62, -0.4}, {0.85, 0}}, pitch = {{0, 0}, {0.2, 10}, {0.42, -10, whip}, {0.62, -40}, {1, 0}}, yaw = {{0, 0}, {0.2, -8}, {0.42, 10}, {1, 0}}, roll = {{0, 0}, {0.2, -10}, {0.42, 8}, {1, 0}}}
+local v221 = {x = {{0, 0}, {0.2, 0.1}, {0.42, -0.2, whip}, {0.62, -0.3}, {1, 0}}, y = {{0, 0}, {0.2, 0.25}, {0.42, 0.15, whip}, {0.62, -0.9}, {0.8, -0.9}, {1, 0}}, z = {{0, 0}, {0.2, 0.5}, {0.41, -0.9, whip}, {0.62, -0.4}, {0.85, 0}}, pitch = {{0, 0}, {0.2, 10}, {0.42, -10, whip}, {0.62, -40}, {1, 0}}, yaw = {{0, 0}, {0.2, -8}, {0.42, 10}, {1, 0}}, roll = {{0, 0}, {0.2, -10}, {0.42, 8}, {1, 0}}}
 
-function v4.throw(a221, a222)
+function v4.throw(a222, a223)
     --[[
       name: throw
-      line: 1076
+      line: 1096
       upvalues:
         from (copy, index: 1)
-        v220 (copy, index: 2)
+        v221 (copy, index: 2)
         thrown (copy, index: 3)
     ]]
-    if a221 ~= "Javelin" then
-        if a221 == "Knives" then
+    if a222 ~= "Javelin" then
+        if a222 == "Knives" then
             return (thrown(0.38, 0.36))
         end
 
-        if a221 == "Sling" then
-            local v223 = a222 and 0.38 or 0.25
-            return (thrown(v223, 0.55, true))
+        if a222 == "Sling" then
+            local v224 = a223 and 0.38 or 0.25
+            return (thrown(v224, 0.55, true))
         end
 
-        local v224 = a222 and 0.38 or 0.22
+        local v225 = a223 and 0.38 or 0.22
 
-        return (thrown(v224, 0.6))
+        return (thrown(v225, 0.6))
     end
 
     local time
-    local v226 = a222 and 0.2 or 0
-    local v227 = (0.42 - v226) / (1 - v226)
-    local v228 = {}
+    local v227 = a223 and 0.2 or 0
+    local v228 = (0.42 - v227) / (1 - v227)
+    local v229 = {}
 
-    if a222 then
+    if a223 then
         time = 0.55
     else
         time = 0.7
     end
 
-    v228.time = time
-    v228.body = from(v220, v226)
-    v228.knocks = {{name = "swung", at = v227}}
-    v228.hide = {v227, (0.8 - v226) / (1 - v226)}
-    v228.loose = v227
+    v229.time = time
+    v229.body = from(v221, v227)
+    v229.knocks = {{name = "swung", at = v228}}
+    v229.hide = {v228, (0.8 - v227) / (1 - v227)}
+    v229.loose = v228
 
-    return v228
+    return v229
 end
 
-local v229 = {time = 0.7, loose = 0.42, body = {x = {{0, 0}, {0.3, -0.3}, {0.5, -0.32}, {1, 0}}, y = {{0, 0}, {0.12, 0.08}, {0.36, -0.6, throw}, {0.5, -0.62}, {0.62, -1.1}, {0.8, -1.1}, {1, 0}}, z = {{0, 0}, {0.36, -0.5}, {0.5, -0.5}, {0.8, 0}}, pitch = {{0, 0}, {0.12, 8}, {0.36, -38, throw}, {0.5, -40}, {1, 0}}, yaw = {{0, 0}, {0.36, 20}, {1, 0}}}, knocks = {{at = 0.36, name = "laid"}}, hide = {0.42, 0.8}}
+local v230 = {time = 0.7, loose = 0.42, body = {x = {{0, 0}, {0.3, -0.3}, {0.5, -0.32}, {1, 0}}, y = {{0, 0}, {0.12, 0.08}, {0.36, -0.6, throw}, {0.5, -0.62}, {0.62, -1.1}, {0.8, -1.1}, {1, 0}}, z = {{0, 0}, {0.36, -0.5}, {0.5, -0.5}, {0.8, 0}}, pitch = {{0, 0}, {0.12, 8}, {0.36, -38, throw}, {0.5, -40}, {1, 0}}, yaw = {{0, 0}, {0.36, 20}, {1, 0}}}, knocks = {{at = 0.36, name = "laid"}}, hide = {0.42, 0.8}}
 
 function v4.place()
     --[[
       name: place
-      line: 1109
+      line: 1129
       upvalues:
-        v229 (copy, index: 1)
+        v230 (copy, index: 1)
     ]]
-    return v229
+    return v230
 end
 
 v4.USE = {bandage = {every = 0.25, fx = {0, "beat", "Bandage_Wrap"}}, healing_herbs = {every = 0.2, fx = {0, "crumbs", "Herbs_Chew"}}, healing_tonic = {every = 0.25, fx = {0, "beat"}}, war_horn = {every = 0.214, fx = {0, "ring"}}}
-local v230 = {x = {{0, 0}, {0.1, 0.06}, {0.215, -0.3, whip}, {0.4, -0.2}, {1, 0}}, y = {{0, 0}, {0.1, -0.05}, {0.215, 0.22, whip}, {0.4, 0.14}, {1, 0}}, z = {{0, 0}, {0.1, 0.18}, {0.205, -0.75, whip}, {0.4, -0.45}, {1, 0}}, pitch = {{0, 0}, {0.1, 6}, {0.215, -4}, {1, 0}}, yaw = {{0, 0}, {0.1, -8}, {0.215, 14, whip}, {1, 0}}, roll = {{0, 0}, {0.1, -10}, {0.215, 30, whip}, {0.4, 20}, {1, 0}}}
-local v231 = {x = {{0, 0}, {0.12, 0.08}, {0.215, -0.26, whip}, {0.45, -0.2}, {1, 0}}, y = {{0, 0}, {0.12, -0.3}, {0.215, 0.4, whip}, {0.45, 0.32}, {1, 0}}, z = {{0, 0}, {0.12, 0.1}, {0.205, -0.5, whip}, {0.45, -0.3}, {1, 0}}, pitch = {{0, 0}, {0.12, -20}, {0.215, 30, whip}, {0.45, 20}, {1, 0}}, yaw = {{0, 0}, {0.12, -6}, {0.215, 10}, {1, 0}}, roll = {{0, 0}, {0.12, -6}, {0.215, 12}, {1, 0}}}
+local v231 = {x = {{0, 0}, {0.1, 0.06}, {0.215, -0.3, whip}, {0.4, -0.2}, {1, 0}}, y = {{0, 0}, {0.1, -0.05}, {0.215, 0.22, whip}, {0.4, 0.14}, {1, 0}}, z = {{0, 0}, {0.1, 0.18}, {0.205, -0.75, whip}, {0.4, -0.45}, {1, 0}}, pitch = {{0, 0}, {0.1, 6}, {0.215, -4}, {1, 0}}, yaw = {{0, 0}, {0.1, -8}, {0.215, 14, whip}, {1, 0}}, roll = {{0, 0}, {0.1, -10}, {0.215, 30, whip}, {0.4, 20}, {1, 0}}}
+local v232 = {x = {{0, 0}, {0.12, 0.08}, {0.215, -0.26, whip}, {0.45, -0.2}, {1, 0}}, y = {{0, 0}, {0.12, -0.3}, {0.215, 0.4, whip}, {0.45, 0.32}, {1, 0}}, z = {{0, 0}, {0.12, 0.1}, {0.205, -0.5, whip}, {0.45, -0.3}, {1, 0}}, pitch = {{0, 0}, {0.12, -20}, {0.215, 30, whip}, {0.45, 20}, {1, 0}}, yaw = {{0, 0}, {0.12, -6}, {0.215, 10}, {1, 0}}, roll = {{0, 0}, {0.12, -6}, {0.215, 12}, {1, 0}}}
 
-local function lefty(a233, fx, a235)
+local function lefty(a234, fx, a236)
     --[[
       name: lefty
-      line: 1140
+      line: 1160
       upvalues:
         scaled (copy, index: 1)
     ]]
-    return {body = scaled(a233, 0.12, -1), leftBody = scaled(a233, 1, -1), knocks = {{at = 0.215, name = a235 or "swung"}}, fx = fx}
+    return {body = scaled(a234, 0.12, -1), leftBody = scaled(a234, 1, -1), knocks = {{at = 0.215, name = a236 or "swung"}}, fx = fx}
 end
 
-function v4.dual(a236, a237, a238, a239)
+function v4.dual(a237, a238, a239, a240)
     --[[
       name: dual
-      line: 1148
+      line: 1168
       upvalues:
         blow (copy, index: 1)
         scaled (copy, index: 2)
-        v231 (copy, index: 3)
+        v232 (copy, index: 3)
         v125 (copy, index: 4)
-        v230 (copy, index: 5)
+        v231 (copy, index: 5)
         lefty (copy, index: 6)
     ]]
-    local v240 = a236 == "Gauntlets"
-    local fx = not v240 and {{0.215, "flare"}} or nil
+    local v241 = a237 == "Gauntlets"
+    local fx = not v241 and {{0.215, "flare"}} or nil
 
-    if a238 then
-        if v240 then
+    if a239 then
+        if v241 then
             local fx2 = {{0.215, "flare"}}
-            return (blow(scaled(v231, 1.1), fx2, "blow"))
+            return (blow(scaled(v232, 1.1), fx2, "blow"))
         end
 
         return (blow(v125.Hatchets.heavy, fx, "blow"))
     end
 
-    local v243 = if v240 then v230 else v125.Hatchets.one
+    local v244 = if v241 then v231 else v125.Hatchets.one
 
-    if a237 % 2 == 0 and not a239 then
-        local v244 = v240 and "blow" or nil
-        return (lefty(v243, fx, v244))
+    if a238 % 2 == 0 and not a240 then
+        local v245 = v241 and "blow" or nil
+        return (lefty(v244, fx, v245))
     end
 
-    local v245 = v240 and "blow" or nil
+    local v246 = v241 and "blow" or nil
 
-    return (blow(v243, fx, v245))
+    return (blow(v244, fx, v246))
 end
 
 function v4.dash()
     --[[
       name: dash
-      line: 1161
+      line: 1181
       upvalues:
         scaled (copy, index: 1)
-        v230 (copy, index: 2)
+        v231 (copy, index: 2)
     ]]
-    return {body = scaled(v230, 1.25), leftBody = scaled(v230, 0.6, -1), knocks = {{at = 0.215, name = "blow"}}, fx = {{0.215, "flare"}}}
+    return {body = scaled(v231, 1.25), leftBody = scaled(v231, 0.6, -1), knocks = {{at = 0.215, name = "blow"}}, fx = {{0.215, "flare"}}}
 end
 
 function v4.hurl()
     --[[
       name: hurl
-      line: 1165
+      line: 1185
       upvalues:
         thrown (copy, index: 1)
         scaled (copy, index: 2)
     ]]
-    local v246 = thrown(0.3, 0.42)
-    return {time = v246.time, body = scaled(v246.body, 0.15, -1), leftBody = scaled(v246.body, 1, -1), knocks = v246.knocks, leftHide = {v246.loose, 1}, loose = v246.loose}
+    local v247 = thrown(0.3, 0.42)
+    return {time = v247.time, body = scaled(v247.body, 0.15, -1), leftBody = scaled(v247.body, 1, -1), knocks = v247.knocks, leftHide = {v247.loose, 1}, loose = v247.loose}
 end
 
-local v247 = {time = 0.32, body = {}, leftBody = {x = {{0, 0.1}, {1, 0}}, y = {{0, -0.9}, {0.6, 0.04, whip}, {1, 0}}, z = {{0, 0.2}, {1, 0}}, pitch = {{0, -50}, {0.6, 6}, {1, 0}}, roll = {{0, 30}, {1, 0}}}, knocks = {{at = 0.6, name = "grip"}}, fx = {{0.5, "beat", "Hatchet_Catch"}}}
+local v248 = {time = 0.32, body = {}, leftBody = {x = {{0, 0.1}, {1, 0}}, y = {{0, -0.9}, {0.6, 0.04, whip}, {1, 0}}, z = {{0, 0.2}, {1, 0}}, pitch = {{0, -50}, {0.6, 6}, {1, 0}}, roll = {{0, 30}, {1, 0}}}, knocks = {{at = 0.6, name = "grip"}}, fx = {{0.5, "beat", "Hatchet_Catch"}}}
 
 function v4.catch()
     --[[
       name: catch
-      line: 1190
+      line: 1210
       upvalues:
-        v247 (copy, index: 1)
+        v248 (copy, index: 1)
     ]]
-    return v247
+    return v248
 end
 
-for _, v249 in {"Hatchets", "Gauntlets"} do
-    local v250 = v249 ~= "Gauntlets" and "Hatchet_Catch" or "Fist_Equip"
-    v52[v249] = draws(0.38, nil, {{0.8, "beat", v250}}, callback)
+for _, v250 in {"Hatchets", "Gauntlets"} do
+    local v251 = v250 ~= "Gauntlets" and "Hatchet_Catch" or "Fist_Equip"
+    v52[v250] = draws(0.38, nil, {{0.8, "beat", v251}}, callback)
 end
 
 local body2 = {x = {{0, 0}, {0.06, -0.03, whip}, {0.4, 0}}, y = {{0, 0}, {0.06, -0.05, whip}, {0.3, 0.01}, {0.6, 0}}, z = {{0, 0}, {0.06, -0.1, whip}, {0.4, 0}}, pitch = {{0, 0}, {0.06, 6, whip}, {0.4, -1}, {0.7, 0}}, roll = {{0, 0}, {0.08, -6}, {0.5, 0}}}
 
-function v4.release(a252)
+function v4.release(a253)
     --[[
       name: release
-      line: 1206
+      line: 1226
       upvalues:
         body2 (copy, index: 1)
     ]]
-    local v253 = {time = 0.55, body = body2, knocks = {{at = 0.02, name = "twang"}}, fx = if a252 then {{0, "twang"}, {0.55, "glint", "Crossbow_Ready"}} else {{0, "twang"}, {0.55, "nock", "Equip_Bow"}}}
-    return v253
+    local v254 = {time = 0.55, body = body2, knocks = {{at = 0.02, name = "twang"}}, fx = if a253 then {{0, "twang"}, {0.55, "glint", "Crossbow_Ready"}} else {{0, "twang"}, {0.55, "nock", "Equip_Bow"}}}
+    return v254
 end
 
 v52.Bow = draws(0.36, nil, {{0.72, "nock", "Equip_Bow"}})
 
-local function pick(a255, a256)
+local function pick(a256, a257)
     --[[
       name: pick
-      line: 1216
+      line: 1236
       upvalues:
         v4 (copy, index: 1)
     ]]
-    if a255 then
-        return a255[v4.version(a256, #a255)]
+    if a256 then
+        return a256[v4.version(a257, #a256)]
     end
 
     return nil
 end
 
-function v4.draw(key, a258)
+function v4.draw(key, a259)
     --[[
       name: draw
-      line: 1221
+      line: 1241
       upvalues:
         v52 (copy, index: 1)
         v4 (copy, index: 2)
     ]]
-    return if const v259 = v52[key] then v259[v4.version(a258, #v259)] else nil
+    return if const v260 = v52[key] then v260[v4.version(a259, #v260)] else nil
 end
 
 function v4.shot(key)
     --[[
       name: shot
-      line: 1225
+      line: 1245
       upvalues:
         v67 (copy, index: 1)
     ]]
     return v67[key]
 end
 
-function v4.reload(key, a262)
+function v4.reload(key, a263)
     --[[
       name: reload
-      line: 1229
+      line: 1249
       upvalues:
         v96 (copy, index: 1)
         v4 (copy, index: 2)
     ]]
-    return if const v263 = v96[key] then v263[v4.version(a262, #v263)] else nil
+    return if const v264 = v96[key] then v264[v4.version(a263, #v264)] else nil
 end
 
 v4.rest = {hammer = 0, frizzen = 0, rod = 0, string = 0, bolt = 1}
@@ -1154,27 +1170,27 @@ v4.rest = {hammer = 0, frizzen = 0, rod = 0, string = 0, bolt = 1}
 function v4.all()
     --[[
       name: all
-      line: 1237
+      line: 1257
       upvalues:
         v52 (copy, index: 1)
         v67 (copy, index: 2)
         v96 (copy, index: 3)
     ]]
-    local v264 = {}
+    local v265 = {}
 
-    for v265, v266 in v52 do
-        v264["draw " .. v265] = v266
+    for v266, v267 in v52 do
+        v265["draw " .. v266] = v267
     end
 
-    for v267, v268 in v67 do
-        v264["shot " .. v267] = {v268}
+    for v268, v269 in v67 do
+        v265["shot " .. v268] = {v269}
     end
 
-    for v269, v270 in v96 do
-        v264["reload " .. v269] = v270
+    for v270, v271 in v96 do
+        v265["reload " .. v270] = v271
     end
 
-    return v264
+    return v265
 end
 
 return v4

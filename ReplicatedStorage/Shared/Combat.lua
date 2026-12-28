@@ -255,93 +255,123 @@ function v2.MoveSpeed(a42, a43, a44, a45, a46, a47)
     return clampedValue, v54
 end
 
-function v2.RunSpeed(a55)
+function v2.LungeHold(options)
+    --[[
+      name: LungeHold
+      line: 206
+    ]]
+    if type(options) ~= "table" or type(options.hold) ~= "number" then
+        return nil, nil
+    end
+
+    local v56 = (options.charge or 0.6) + options.hold
+
+    return v56, v56 + (options.tire or 2)
+end
+
+function v2.LungeStrain(a57, a58)
+    --[[
+      name: LungeStrain
+      line: 215
+      upvalues:
+        v2 (copy, index: 1)
+    ]]
+    local v59, v60 = v2.LungeHold(a57)
+
+    if v59 and v60 and not (a58 < v59) then
+        return (math.clamp((a58 - v59) / math.max(v60 - v59, 0.05), 0, 1) * 0.7) + 0.3
+    end
+
+    return 0
+end
+
+function v2.RunSpeed(a61)
     --[[
       name: RunSpeed
-      line: 210
+      line: 229
       upvalues:
         v2 (copy, index: 1)
         v16 (copy, index: 2)
     ]]
-    local v56
-    local v57 = v2.Tuning(a55)
-    local v58 = v2.Kind(a55) or "Fists"
-    local v59 = v16[v58] or "Melee"
-    local v60 = {}
+    local v62
+    local v63 = v2.Tuning(a61)
+    local v64 = v2.Kind(a61) or "Fists"
+    local v65 = v16[v64] or "Melee"
+    local v66 = {}
 
-    if v59 == "Bow" then
-        v56 = {{"charge", "drawing"}, {"aim", "aiming"}}
-    elseif v59 == "Throw" then
-        v56 = v2.IsDrawn(v58) and {{"charge", "winding up"}} or {{"aim", "aiming"}}
-    elseif v59 == "Gun" then
-        v56 = {{"aim", "aiming"}, {"reload", "reloading"}}
-    elseif v59 == "Use" then
-        v56 = v58 == "Herbs" and {{"use", "healing"}} or v58 ~= "Horn" and {} or {{"use", "blowing"}}
-    elseif v57.parry then
-        v56 = v60
-    elseif v57.throw then
-        v56 = v60
+    if v65 == "Bow" then
+        v62 = {{"charge", "drawing"}, {"aim", "aiming"}}
+    elseif v65 == "Throw" then
+        v62 = v2.IsDrawn(v64) and {{"charge", "winding up"}} or {{"aim", "aiming"}}
+    elseif v65 == "Gun" then
+        v62 = {{"aim", "aiming"}, {"reload", "reloading"}}
+    elseif v65 == "Use" then
+        v62 = v64 == "Herbs" and {{"use", "healing"}} or v64 ~= "Horn" and {} or {{"use", "blowing"}}
+    elseif v63.parry then
+        v62 = v66
+    elseif v63.throw then
+        v62 = v66
     else
-        local v61 = v57.heavy or v57.lunge
+        local v67 = v63.heavy or v63.lunge
 
-        if type(v57.block) ~= "table" then
-            if type(v61) ~= "table" then
-                v56 = v60
+        if type(v63.block) ~= "table" then
+            if type(v67) ~= "table" then
+                v62 = v66
             else
-                v56 = 0 < (v61.charge or 0.6) and {{"charge", "charging"}} or v60
+                v62 = 0 < (v67.charge or 0.6) and {{"charge", "charging"}} or v66
             end
         else
-            v56 = {{"block", "blocking"}}
+            v62 = {{"block", "blocking"}}
         end
     end
 
-    local v62 = v2.MoveSpeed(a55, false, false, false, false, false)
-    local v63 = {}
+    local v68 = v2.MoveSpeed(a61, false, false, false, false, false)
+    local v69 = {}
 
-    for _, v65 in v56 do
-        local v66 = v65[1]
+    for _, v71 in v62 do
+        local v72 = v71[1]
         local moveSpeed = v2.MoveSpeed
-        local v68 = v66 == "aim"
-        local v69 = v66 == "charge"
-        local v70 = v66 == "block"
-        local v71 = v66 == "reload"
-        local mult = moveSpeed(a55, v68, v69, v70, v71, v66 == "use")
+        local v74 = v72 == "aim"
+        local v75 = v72 == "charge"
+        local v76 = v72 == "block"
+        local v77 = v72 == "reload"
+        local mult = moveSpeed(a61, v74, v75, v76, v77, v72 == "use")
 
-        if 0.001 < math.abs(mult - v62) then
-            table.insert(v63, {move = v65[2], mult = mult})
+        if 0.001 < math.abs(mult - v68) then
+            table.insert(v69, {move = v71[2], mult = mult})
         end
     end
 
     table.sort(
-        v63,
+        v69,
         function(left, right)
             --[[
-              line: 241
+              line: 260
             ]]
             return left.mult < right.mult
         end
     )
 
-    return v62, v63
+    return v68, v69
 end
 
-function v2.BindOffHand(a75, a76)
+function v2.BindOffHand(a81, a82)
     --[[
       name: BindOffHand
-      line: 250
+      line: 269
     ]]
-    if not a75 or not a76 then
+    if not a81 or not a82 then
         return
     end
 
-    for _, child in a75:GetChildren() do
+    for _, child in a81:GetChildren() do
         if child:IsA("BasePart") then
             if child:GetAttribute("OffHand") ~= true then
                 continue
             end
 
             local offHandWeld = child:FindFirstChild("OffHandWeld")
-            local leftHand = a76:FindFirstChild("LeftHand")
+            local leftHand = a82:FindFirstChild("LeftHand")
             local leftGripAttachment = leftHand and leftHand:FindFirstChild("LeftGripAttachment")
 
             if not offHandWeld then
@@ -372,76 +402,76 @@ function v2.BindOffHand(a75, a76)
     end
 end
 
-function v2.ShowOffHand(a82, a83)
+function v2.ShowOffHand(a88, a89)
     --[[
       name: ShowOffHand
-      line: 269
+      line: 288
     ]]
-    if not a82 then
+    if not a88 then
         return
     end
 
-    for _, child in a82:GetChildren() do
+    for _, child in a88:GetChildren() do
         if child:IsA("BasePart") then
             if child:GetAttribute("OffHand") ~= true then
                 continue
             end
 
-            child.Transparency = a83 and 0 or 1
+            child.Transparency = a89 and 0 or 1
 
             for _, descendant in child:GetDescendants() do
                 if descendant:IsA("BasePart") then
-                    descendant.Transparency = a83 and 0 or 1
+                    descendant.Transparency = a89 and 0 or 1
                 end
             end
         end
     end
 end
 
-function v2.FindCharacter(a88)
+function v2.FindCharacter(a94)
     --[[
       name: FindCharacter
-      line: 286
+      line: 305
     ]]
-    local v89, humanoid
-    v89 = a88
+    local v95, humanoid
+    v95 = a94
 
-    while v89 and v89 ~= workspace do
-        if v89:IsA("Model") then
-            humanoid = v89:FindFirstChildOfClass("Humanoid")
+    while v95 and v95 ~= workspace do
+        if v95:IsA("Model") then
+            humanoid = v95:FindFirstChildOfClass("Humanoid")
 
             if humanoid then
-                return v89, humanoid
+                return v95, humanoid
             end
         end
 
-        v89 = v89.Parent
+        v95 = v95.Parent
     end
 
     return nil, nil
 end
 
-function v2.IsHeadPart(a91)
+function v2.IsHeadPart(a97)
     --[[
       name: IsHeadPart
-      line: 301
+      line: 320
     ]]
-    if not a91 then
+    if not a97 then
         return false
     end
 
-    if a91.Name == "Head" then
+    if a97.Name == "Head" then
         return true
     end
 
-    local v92, v93, v94 = false, false, false
-    local parent = a91.Parent
+    local v98, v99, v100 = false, false, false
+    local parent = a97.Parent
 
     if parent and parent:IsA("Accessory") then
         local success, accessoryType = pcall(
             function()
                 --[[
-                  line: 310
+                  line: 329
                   upvalues:
                     parent (copy, index: 1)
                 ]]
@@ -452,39 +482,39 @@ function v2.IsHeadPart(a91)
         if success then
             if accessoryType ~= Enum.AccessoryType.Hat and accessoryType ~= Enum.AccessoryType.Hair then
                 if accessoryType ~= Enum.AccessoryType.Face then
-                    v93 = true
+                    v99 = true
                 else
-                    v92 = true
+                    v98 = true
                 end
             else
-                v92 = true
+                v98 = true
             end
         else
-            v93 = true
+            v99 = true
         end
     end
 
-    if v92 then
+    if v98 then
         return true
     end
 
-    if v93 then
+    if v99 then
         if const handle = parent:FindFirstChild("Handle") then
             if not handle:FindFirstChild("HatAttachment") and not handle:FindFirstChild("HairAttachment") then
                 if handle:FindFirstChild("FaceFrontAttachment") then
-                    v94 = true
+                    v100 = true
                 end
             else
-                v94 = true
+                v100 = true
             end
         end
     end
 
-    if v94 then
+    if v100 then
         return true
     end
 
-    for _, child in a91:GetChildren() do
+    for _, child in a97:GetChildren() do
         if not child:IsA("WeldConstraint") then
             if not child:IsA("JointInstance") then
                 continue
@@ -495,14 +525,14 @@ function v2.IsHeadPart(a91)
             end
         end
 
-        local v101 = child.Part0
+        local v107 = child.Part0
         local part1 = child.Part1
 
-        if v101 == a91 then
-            v101 = part1
+        if v107 == a97 then
+            v107 = part1
         end
 
-        if v101 and v101.Name == "Head" and v101.Parent == a91.Parent then
+        if v107 and v107.Name == "Head" and v107.Parent == a97.Parent then
             return true
         end
     end
@@ -510,103 +540,103 @@ function v2.IsHeadPart(a91)
     return false
 end
 
-function v2.SpreadDir(a103, a104: number, a105: number, a106)
+function v2.SpreadDir(a109, a110: number, a111: number, a112)
     --[[
       name: SpreadDir
-      line: 339
+      line: 358
     ]]
     local vector3
 
-    if a104 <= 0 then
-        return a103
+    if a110 <= 0 then
+        return a109
     end
 
-    local random = Random.new((math.floor(a105) * 7919 + (a106 * 104729)) % 2147483647)
+    local random = Random.new((math.floor(a111) * 7919 + (a112 * 104729)) % 2147483647)
 
-    if not (0.95 < math.abs(a103.Y)) then
+    if not (0.95 < math.abs(a109.Y)) then
         vector3 = Vector3.new(0, 1, 0)
     else
         vector3 = Vector3.new(1, 0, 0)
     end
 
-    local unit = a103:Cross(vector3).Unit
-    local unit2 = unit:Cross(a103).Unit
-    local v111 = math.rad(a104) * math.sqrt((random:NextNumber()))
-    local v112 = random:NextNumber() * math.pi * 2
-    local v113 = unit * math.cos(v112) + unit2 * math.sin(v112)
+    local unit = a109:Cross(vector3).Unit
+    local unit2 = unit:Cross(a109).Unit
+    local v117 = math.rad(a110) * math.sqrt((random:NextNumber()))
+    local v118 = random:NextNumber() * math.pi * 2
+    local v119 = unit * math.cos(v118) + unit2 * math.sin(v118)
 
-    return CFrame.fromAxisAngle(v113, v111):VectorToWorldSpace(a103).Unit
+    return CFrame.fromAxisAngle(v119, v117):VectorToWorldSpace(a109).Unit
 end
 
-function v2.SeedFor(a114: number, a115: number)
+function v2.SeedFor(a120: number, a121: number)
     --[[
       name: SeedFor
-      line: 355
+      line: 374
     ]]
-    return (math.floor(a114) * 40503 + math.floor(a115)) % 2147483647
+    return (math.floor(a120) * 40503 + math.floor(a121)) % 2147483647
 end
 
-function v2.PelletDirs(a116, size: number, a118, a119)
+function v2.PelletDirs(a122, size: number, a124, a125)
     --[[
       name: PelletDirs
-      line: 360
+      line: 379
       upvalues:
         v2 (copy, index: 1)
     ]]
     local values = table.create(size)
-    values[1] = a116
+    values[1] = a122
 
     for valueKey = 2, size do
-        values[valueKey] = v2.SpreadDir(a116, a118, a119, valueKey)
+        values[valueKey] = v2.SpreadDir(a122, a124, a125, valueKey)
     end
 
     return values
 end
 
-function v2.Falloff(a122, a123)
+function v2.Falloff(a128, a129)
     --[[
       name: Falloff
-      line: 370
+      line: 389
     ]]
-    local falloff = a122.falloff
+    local falloff = a128.falloff
 
     if type(falloff) ~= "table" then
         return 1
     end
 
-    if a123 <= falloff.start then
+    if a129 <= falloff.start then
         return 1
     end
 
-    if falloff.finish <= a123 then
+    if falloff.finish <= a129 then
         return falloff.minMult
     end
 
-    local v125 = (a123 - falloff.start) / (falloff.finish - falloff.start)
+    local v131 = (a129 - falloff.start) / (falloff.finish - falloff.start)
 
-    return 1 + ((falloff.minMult - 1) * v125)
+    return 1 + ((falloff.minMult - 1) * v131)
 end
 
-function v2.DrawnShot(options, a127: number)
+function v2.DrawnShot(options, a133: number)
     --[[
       name: DrawnShot
-      line: 386
+      line: 405
     ]]
-    local clampedValue = math.clamp(a127, 0, 1)
+    local clampedValue = math.clamp(a133, 0, 1)
     local damage = options.damage or 0
-    local v130 = options.damageMin or damage
-    local v131 = options.speedMin or options.speed or 100
-    local v132 = options.speedMax or options.speed or v131
+    local v136 = options.damageMin or damage
+    local v137 = options.speedMin or options.speed or 100
+    local v138 = options.speedMax or options.speed or v137
 
-    return v130 + ((damage - v130) * clampedValue), v131 + ((v132 - v131) * clampedValue)
+    return v136 + ((damage - v136) * clampedValue), v137 + ((v138 - v137) * clampedValue)
 end
 
-function v2.ShotSpeed(a133)
+function v2.ShotSpeed(a139)
     --[[
       name: ShotSpeed
-      line: 396
+      line: 415
     ]]
-    return a133.speed or a133.speedMax or 200
+    return a139.speed or a139.speedMax or 200
 end
 
 return v2

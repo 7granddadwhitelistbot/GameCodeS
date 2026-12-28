@@ -244,7 +244,8 @@ function v5.OnFighterEvent(a37, a38, charge)
             end
 
             local v63 = if text == "Heavy" then v41.heavy else v41.lunge
-            local v64 = {kind = text, on = on}
+            local shakes, drops = Combat.LungeHold(v63)
+            local v66 = {kind = text, on = on}
 
             if type(v63) ~= "table" then
                 charge2 = 0.6
@@ -252,71 +253,82 @@ function v5.OnFighterEvent(a37, a38, charge)
                 charge2 = v63.charge or 0.6
             end
 
-            v64.time = charge2
-            local v65 = viewModel()
+            v66.time = charge2
+            v66.shakes = shakes
+            v66.drops = drops
+            local v67 = viewModel()
 
-            if v65 and v22.active then
-                pcall(v65.ExternalEvent, "Charge", v64)
+            if v67 and v22.active then
+                pcall(v67.ExternalEvent, "Charge", v66)
+            end
+
+            if a38.tired then
+                local v68 = {}
+                local v69 = viewModel()
+
+                if v69 and v22.active then
+                    pcall(v69.ExternalEvent, "Tired", v68)
+                end
             end
         end
     elseif a37 == "Projectile" then
         if v42 ~= "Bow" then
             if Combat.UsesAmmo(v42) then
-                local v66 = {aimed = false, kick = v41.kick or 2}
-                local v67 = viewModel()
+                local v70 = {aimed = false, kick = v41.kick or 2}
+                local v71 = viewModel()
 
-                if v67 and v22.active then
-                    pcall(v67.ExternalEvent, "Fire", v66)
+                if v71 and v22.active then
+                    pcall(v71.ExternalEvent, "Fire", v70)
                 end
             else
-                local v68 = {charge = charge}
-                local v69 = viewModel()
+                local v72 = {charge = charge}
+                local v73 = viewModel()
 
-                if v69 and v22.active then
-                    pcall(v69.ExternalEvent, "Throw", v68)
+                if v73 and v22.active then
+                    pcall(v73.ExternalEvent, "Throw", v72)
                 end
             end
         else
-            local v70 = {charge = charge}
-            local v71 = viewModel()
+            local v74 = {charge = charge}
+            local v75 = viewModel()
 
-            if v71 and v22.active then
-                pcall(v71.ExternalEvent, "Release", v70)
+            if v75 and v22.active then
+                pcall(v75.ExternalEvent, "Release", v74)
             end
         end
     elseif a37 == "Reload" then
-        local v72 = {}
-        local v73 = tonumber(a38.duration) or v41.reloadTime or 1.2
-        v72.time = v73
-        local v74 = viewModel()
+        local v76 = {}
+        local v77 = tonumber(a38.duration) or v41.reloadTime or 1.2
+        v76.time = v77
+        local v78 = viewModel()
 
-        if v74 and v22.active then
-            pcall(v74.ExternalEvent, "Reload", v72)
+        if v78 and v22.active then
+            pcall(v78.ExternalEvent, "Reload", v76)
         end
     elseif a37 == "Use" then
         if typeof(a38.position) ~= "Vector3" then
-            local v75 = {on = true}
-            local v76 = tonumber(a38.duration) or v41.useTime or 1
-            v75.time = v76
-            local v77 = viewModel()
+            local v79 = {on = true}
+            local v80 = tonumber(a38.duration) or v41.useTime or 1
+            v79.time = v80
+            local v81 = viewModel()
 
-            if v77 and v22.active then
-                pcall(v77.ExternalEvent, "Use", v75)
+            if v81 and v22.active then
+                pcall(v81.ExternalEvent, "Use", v79)
             end
         else
-            local v78 = {}
-            local v79 = viewModel()
+            local v82 = {}
+            local v83 = viewModel()
 
-            if v79 and v22.active then
-                pcall(v79.ExternalEvent, "Place", v78)
+            if v83 and v22.active then
+                pcall(v83.ExternalEvent, "Place", v82)
             end
         end
     elseif a37 == "Heal" then
-        local v80 = {on = false, done = true}
-        local v81 = viewModel()
+        local v84 = {on = false, done = true}
+        local v85 = viewModel()
 
-        if v81 and v22.active then
-            pcall(v81.ExternalEvent, "Use", v80)
+        if v85 and v22.active then
+            pcall(v85.ExternalEvent, "Use", v84)
         end
     end
 end
@@ -324,23 +336,23 @@ end
 function v5.Hurt(amount, blocked)
     --[[
       name: Hurt
-      line: 220
+      line: 224
       upvalues:
         viewModel (copy, index: 1)
         v22 (copy, index: 2)
     ]]
-    local v84 = {amount = amount, blocked = blocked}
-    local v85 = viewModel()
+    local v88 = {amount = amount, blocked = blocked}
+    local v89 = viewModel()
 
-    if v85 and v22.active then
-        pcall(v85.ExternalEvent, "Hurt", v84)
+    if v89 and v22.active then
+        pcall(v89.ExternalEvent, "Hurt", v88)
     end
 end
 
-function v5.Frame(a86, a87, a88, a89)
+function v5.Frame(a90, a91, a92, a93)
     --[[
       name: Frame
-      line: 226
+      line: 230
       upvalues:
         v23 (copy, index: 1)
         v22 (copy, index: 2)
@@ -352,62 +364,62 @@ function v5.Frame(a86, a87, a88, a89)
         number6 (ref,  index: 8)
     ]]
     local clampedValue
-    v23.valid = v22.active and a87.present and a87.view and a89
-    v23.yaw, v23.pitch, v23.fov = a87.viewYaw, a87.viewPitch, a87.fov
-    v23.first = a87.first == true
-    v23.aimCam = a87.aimCam == true
+    v23.valid = v22.active and a91.present and a91.view and a93
+    v23.yaw, v23.pitch, v23.fov = a91.viewYaw, a91.viewPitch, a91.fov
+    v23.first = a91.first == true
+    v23.aimCam = a91.aimCam == true
     v23.eye = nil
     v23.bobY = 0
     v23.bobRoll = 0
 
-    if not a87.present then
+    if not a91.present then
         v22.lastPos = nil
         return v23
     end
 
-    local position = a87.cf.Position
-    local v92 = bit32.btest(a87.flags, 2)
-    local v93 = bit32.btest(a87.flags, 4)
-    local v94 = 0
+    local position = a91.cf.Position
+    local v96 = bit32.btest(a91.flags, 2)
+    local v97 = bit32.btest(a91.flags, 4)
+    local v98 = 0
     local lastPos = v22.lastPos
 
-    if lastPos and 0 < a86 then
-        local v96 = position - lastPos
-        v94 = Vector3.new(v96.X, 0, v96.Z).Magnitude / a86
+    if lastPos and 0 < a90 then
+        local v100 = position - lastPos
+        v98 = Vector3.new(v100.X, 0, v100.Z).Magnitude / a90
 
-        if 80 < v94 then
-            v94 = 0
+        if 80 < v98 then
+            v98 = 0
         end
     end
 
     v22.lastPos = position
-    v22.speed += ((v94 - v22.speed) * (1 - math.exp(a86 * -12)))
+    v22.speed += ((v98 - v22.speed) * (1 - math.exp(a90 * -12)))
 
-    if not v92 or v93 then
+    if not v96 or v97 then
         clampedValue = 0
     else
         clampedValue = math.clamp((v22.speed - 1) / (number3 - 1), 0, 1.25)
     end
 
-    v22.amount += ((clampedValue - v22.amount) * (1 - math.exp(-number4 * a86)))
+    v22.amount += ((clampedValue - v22.amount) * (1 - math.exp(-number4 * a90)))
 
-    if v92 then
-        v22.phase = (v22.phase + (((v94 * a86 / number2) * 2) * math.pi)) % 12.566370614359172
+    if v96 then
+        v22.phase = (v22.phase + (((v98 * a90 / number2) * 2) * math.pi)) % 12.566370614359172
     end
 
     if not v23.valid or not v23.first then
         v22.eyeOff = nil
     else
-        local head = a88 and a88:FindFirstChild("Head")
-        local v98 = if head and head:IsA("BasePart") then head.Position.Y - position.Y else 1.5
-        local v99 = v98 + 0.25
+        local head = a92 and a92:FindFirstChild("Head")
+        local v102 = if head and head:IsA("BasePart") then head.Position.Y - position.Y else 1.5
+        local v103 = v102 + 0.25
         local eyeOff = v22.eyeOff
-        local y = if eyeOff == nil then v99 else eyeOff + (v99 - eyeOff) * (1 - math.exp(-number * a86))
+        local y = if eyeOff == nil then v103 else eyeOff + (v103 - eyeOff) * (1 - math.exp(-number * a90))
         v22.eyeOff = y
         local vector3 = Vector3.new(-math.sin(v23.yaw), 0, -math.cos(v23.yaw))
         v23.eye = position + Vector3.new(0, y, 0) - (vector3 * 0.3)
 
-        if a87.bobbing and 0 < v22.amount then
+        if a91.bobbing and 0 < v22.amount then
             v23.bobY = (-math.cos(v22.phase * 2) * 0.5) * number5 * v22.amount
             v23.bobRoll = math.sin(v22.phase) * number6 * v22.amount
         end
@@ -416,10 +428,10 @@ function v5.Frame(a86, a87, a88, a89)
     return v23
 end
 
-function v5.AfterCamera(dt, a104, rig, a106, a107, a108, charges)
+function v5.AfterCamera(dt, a108, rig, a110, a111, a112, charges)
     --[[
       name: AfterCamera
-      line: 279
+      line: 283
       upvalues:
         v22 (copy, index: 1)
         setHidden (copy, index: 2)
@@ -428,73 +440,73 @@ function v5.AfterCamera(dt, a104, rig, a106, a107, a108, charges)
         v24 (copy, index: 5)
         Combat (copy, index: 6)
     ]]
-    local v110
+    local v114
 
     if not v22.active then
         return
     end
 
-    local present = a107 and a106 and a104.present
+    local present = a111 and a110 and a108.present
     local hiddenModel = if present then rig else nil
 
-    if hiddenModel ~= v22.hiddenModel or hiddenModel and a108 ~= v22.hiddenItem then
+    if hiddenModel ~= v22.hiddenModel or hiddenModel and a112 ~= v22.hiddenItem then
         if v22.hiddenModel ~= hiddenModel then
             setHidden(v22.hiddenModel, false)
         end
 
         setHidden(hiddenModel, true)
         v22.hiddenModel = hiddenModel
-        v22.hiddenItem = a108
+        v22.hiddenItem = a112
     end
 
-    local v113 = bit32.btest(a104.flags, 8)
+    local v117 = bit32.btest(a108.flags, 8)
 
-    if v113 ~= v22.lastBlock then
-        v22.lastBlock = v113
-        local v114 = {on = v113}
-        local v115 = viewModel()
+    if v117 ~= v22.lastBlock then
+        v22.lastBlock = v117
+        local v118 = {on = v117}
+        local v119 = viewModel()
 
-        if v115 and v22.active then
-            pcall(v115.ExternalEvent, "Block", v114)
+        if v119 and v22.active then
+            pcall(v119.ExternalEvent, "Block", v118)
         end
     end
 
-    local v116 = viewModel()
-    if not v116 then
+    local v120 = viewModel()
+    if not v120 then
         return
     end
 
     local camera = workspace.CurrentCamera
-    local v118 = nil
+    local v122 = nil
 
     if present then
         if camera then
             if v22.params then
-                v110 = if const raycastResult = workspace:Spherecast(camera.CFrame.Position, 0.15, camera.CFrame.LookVector * 1.8, v22.params) then raycastResult.Distance else nil
+                v114 = if const raycastResult = workspace:Spherecast(camera.CFrame.Position, 0.15, camera.CFrame.LookVector * 1.8, v22.params) then raycastResult.Distance else nil
             else
-                v110 = v118
+                v114 = v122
             end
         else
-            v110 = v118
+            v114 = v122
         end
     else
-        v110 = v118
+        v114 = v122
     end
 
     v24.dt = dt
     v24.visible = present
-    v24.id = a108
-    v24.kind = if a108 then Combat.Kind(a108) else nil
+    v24.id = a112
+    v24.kind = if a112 then Combat.Kind(a112) else nil
     v24.charges = charges
-    v24.grounded = bit32.btest(a104.flags, 2)
-    v24.rootY = a104.cf.Position.Y
-    v24.sliding = bit32.btest(a104.flags, 4)
-    v24.aiming = a104.aimCam == true
+    v24.grounded = bit32.btest(a108.flags, 2)
+    v24.rootY = a108.cf.Position.Y
+    v24.sliding = bit32.btest(a108.flags, 4)
+    v24.aiming = a108.aimCam == true
     v24.bobPhase = v22.phase
     v24.bobAmount = v22.amount
-    v24.wall = v110
+    v24.wall = v114
     v24.rig = rig
-    pcall(v116.ExternalFrame, v24)
+    pcall(v120.ExternalFrame, v24)
 end
 
 return v5

@@ -10,7 +10,7 @@ local v4 = {
     Katana = {crosshair = "Melee", hold = "Katana_Hold", parry = "Katana_Parry", parryHold = "Katana_ParryHold", swingSound = "Katana_Swing", hitSound = "Katana_Hit", parrySound = "Katana_Flick", hitDelay = 0.08, equip = "Katana_Draw", trail = 0.24, shake = 0.16, swings = {"Katana_Slash1", "Katana_Slash2", "Katana_Slash3", "Katana_Slash4"}, slashColor = Color3.fromRGB(150, 196, 236)},
     Hatchets = {crosshair = "Melee", hold = "Hatchets_Hold", throw = "Hatchets_Throw", swingSound = "Hatchet_Swing", hitSound = "Hatchet_Hit", throwSound = "Hatchet_Throw", hitDelay = 0.08, equip = "Hatchet_Catch", trail = 0.2, shake = 0.16, swings = {"Hatchets_ChopR", "Hatchets_ChopL", "Hatchets_ChopR", "Hatchets_Double"}, oneSwings = {"Hatchets_ChopR", "Hatchets_Backhand"}, slashColor = Color3.fromRGB(214, 170, 120)},
     Axe = {crosshair = "Melee", hold = "Hold_Heavy", heavyCharge = "Axe_Charge", heavySwing = "Axe_Heavy", swingSound = "Axe_Swing", heavySound = "Axe_Heavy", chargeSound = "Melee_Charge", hitSound = "Axe_Hit", hitDelay = 0.2, heavyDelay = 0.16, equip = "Equip_Heavy", trail = 0.4, shake = 0.3, swings = {"Axe_Swing1", "Axe_Swing2"}, slashColor = slashColor},
-    Spear = {crosshair = "Melee", hold = "Hold_Spear", lungeCharge = "Spear_Charge", lunge = "Spear_Stab", swingSound = "Spear_Stab", lungeSound = "Spear_Lunge", chargeSound = "Spear_Charge", hitSound = "Spear_Hit", hitDelay = 0.1, equip = "Equip_Blade", trail = 0.25, noSlash = true, swings = {"Spear_Stab"}, slashColor = slashColor},
+    Spear = {crosshair = "Melee", hold = "Hold_Spear", lungeCharge = "Spear_Charge", lunge = "Spear_Stab", tired = "Spear_Tired", tiredHit = 0.6, swingSound = "Spear_Stab", lungeSound = "Spear_Lunge", chargeSound = "Spear_Charge", tiredSound = "Spear_Tired", hitSound = "Spear_Hit", hitDelay = 0.1, equip = "Equip_Blade", trail = 0.25, noSlash = true, swings = {"Spear_Stab"}, slashColor = slashColor},
     Dagger = {crosshair = "Melee", hold = "Hold_Sword", swingSound = "Dagger_Swing", hitSound = "Dagger_Hit", critSound = "Backstab", hitDelay = 0.06, equip = "Equip_Blade", trail = 0.18, swings = {"Dagger_Swing1", "Dagger_Swing2"}, slashColor = slashColor2},
     Club = {crosshair = "Melee", hold = "Hold_Heavy", swingSound = "Club_Swing", hitSound = "Club_Hit", hitDelay = 0.17, equip = "Equip_Heavy", trail = 0.35, shake = 0.35, swingSpeed = 1.1, swings = {"Axe_Swing1", "Axe_Swing2"}, slashColor = slashColor3},
     Bow = {crosshair = "Bow", hold = "Hold_Bow", draw = "Bow_Draw", aim = "Bow_Aim", fire = "Bow_Fire", drawSound = "ShortBow_Draw", fullSound = "Bow_Full", fireSound = "ShortBow_Fire", bodySound = "Arrow_Flesh", worldSound = "Arrow_Thunk", equip = "Equip_Bow", glow = Color3.fromRGB(255, 196, 110)},
@@ -43,7 +43,7 @@ return {
     For = (function(key, a8)
         --[[
           name: For
-          line: 394
+          line: 399
           upvalues:
             v4 (copy, index: 1)
             v5 (copy, index: 2)
@@ -78,7 +78,7 @@ return {
     Kind = (function(a16)
         --[[
           name: Kind
-          line: 417
+          line: 422
           upvalues:
             v4 (copy, index: 1)
         ]]
